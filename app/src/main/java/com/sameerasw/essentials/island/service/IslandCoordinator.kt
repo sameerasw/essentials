@@ -53,6 +53,7 @@ import com.sameerasw.essentials.island.model.SideBubble
 import com.sameerasw.essentials.island.model.SideBubblePriority
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.plugins.alarm.AlarmPlugin
+import com.sameerasw.essentials.island.plugins.recording.RecordingPlugin
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinatePlugin
 import com.sameerasw.essentials.island.plugins.calendar.CalendarPlugin
@@ -163,6 +164,7 @@ class IslandCoordinator(
         NetworkPlugin(),
         SignalPlugin(),
         HotspotPlugin(),
+        RecordingPlugin(),
         StarlinkPlugin(),
         DevicesPlugin(),
         BriefPlugin(),

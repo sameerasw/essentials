@@ -849,6 +849,11 @@ object FeatureRegistry {
                             "island_show_hotspot",
                         ),
                         SearchSetting(
+                            R.string.island_show_recording_title,
+                            R.string.island_recording_desc,
+                            "island_show_recording",
+                        ),
+                        SearchSetting(
                             R.string.island_show_starlink_title,
                             R.string.island_starlink_desc,
                             "island_show_starlink",

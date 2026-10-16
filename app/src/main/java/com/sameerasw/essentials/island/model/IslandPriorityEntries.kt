@@ -9,6 +9,7 @@ object IslandPriorityEntries {
         Entry("live_updates", setOf("progress"), IslandPriority.PROGRESS),
         Entry("notifications", setOf("notifications"), IslandPriority.NOTIFICATION),
         Entry("flashlight", setOf("flashlight"), IslandPriority.FLASHLIGHT),
+        Entry("recording", setOf("recording"), IslandPriority.RECORDING),
         Entry("navigation", setOf("navigation"), IslandPriority.NAVIGATION),
         Entry("timer", setOf("timer"), IslandPriority.TIMER),
         Entry("media", setOf("media"), IslandPriority.MEDIA),

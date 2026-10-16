@@ -25,6 +25,7 @@ object IslandPriority {
     const val PROGRESS = 8
     const val NOTIFICATION = 10
     const val FLASHLIGHT = 20
+    const val RECORDING = 21
     const val NAVIGATION = 22
     const val TIMER = 25
     const val MEDIA = 30
@@ -189,6 +190,8 @@ class IslandItem(
     val stack: List<StackIcon> = emptyList(),
     val queued: List<StackIcon>? = null,
     val priorityGroup: String? = null,
+    // Hides every other item while shown, except calls.
+    val exclusive: Boolean = false,
     // Rendered inside a colored chip when Island chips is enabled.
     val chip: Boolean = key in IslandChips.items,
     val expandedSurfaceStyle: ExpandedSurfaceStyle = ExpandedSurfaceStyle.Layered,
@@ -230,6 +233,7 @@ class IslandItem(
         chip = chip,
         expandedSurfaceStyle = expandedSurfaceStyle,
         expandedParticles = expandedParticles,
+        exclusive = exclusive,
     ).also { it.userPriority = userPriority }
 
     fun withChip(value: Boolean) = IslandItem(
@@ -268,6 +272,7 @@ class IslandItem(
         chip = value,
         expandedSurfaceStyle = expandedSurfaceStyle,
         expandedParticles = expandedParticles,
+        exclusive = exclusive,
     ).also { it.userPriority = userPriority }
 
     val effectivePriority: Int get() = priorityOverride ?: userPriority ?: priority

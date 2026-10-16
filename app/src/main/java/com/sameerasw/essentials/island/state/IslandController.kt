@@ -3,6 +3,7 @@ package com.sameerasw.essentials.island.state
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.IslandItem
+import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.model.PluginRequest
 import com.sameerasw.essentials.island.model.QueueOverflow
@@ -352,8 +353,8 @@ class IslandController(
         expandedKey = null
     }
 
-    private fun allItems(): Map<String, IslandItem> =
-        itemsBySource
+    private fun allItems(): Map<String, IslandItem> {
+        val items = itemsBySource
             .flatMap { (source, items) ->
                 val visible = items
                     .filter { allowedByVisibilityRules(it.priorityGroup ?: source, it) }
@@ -363,7 +364,9 @@ class IslandController(
                 if (hideHere) visible.filter { it.sourcePackage != hiddenPackage } else visible
             }
             .map(::inlineBubbleIfDisabled)
-            .associateBy { it.key }
+        val visible = if (items.any { it.exclusive }) items.filter { it.exclusive || it.effectivePriority < IslandPriority.TIME } else items
+        return visible.associateBy { it.key }
+    }
 
     private fun inlineBubbleIfDisabled(item: IslandItem): IslandItem {
         val bubble = item.sideBubble
