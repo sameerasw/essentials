@@ -1457,6 +1457,8 @@
     <string name="live_wallpaper_zoom_effect">Zoom effect</string>
     <string name="live_wallpaper_dock">Dock</string>
     <string name="live_wallpaper_dock_padding">Dock padding</string>
+    <string name="live_wallpaper_dock_padding_x">X padding</string>
+    <string name="live_wallpaper_dock_padding_y">Y padding</string>
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>

@@ -39,6 +39,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -120,6 +121,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -210,7 +212,8 @@ fun WallpaperScreen(
     var progressiveBlurEnabled by remember { mutableStateOf(repository.isLiveWallpaperProgressiveBlurEnabled()) }
     var zoomEffectEnabled by remember { mutableStateOf(repository.isLiveWallpaperZoomEffectEnabled()) }
     var dockEnabled by remember { mutableStateOf(repository.isLiveWallpaperDockEnabled()) }
-    var dockPadding by remember { mutableFloatStateOf(repository.getLiveWallpaperDockPadding()) }
+    var dockPaddingX by remember { mutableFloatStateOf(repository.getLiveWallpaperDockPaddingX()) }
+    var dockPaddingY by remember { mutableFloatStateOf(repository.getLiveWallpaperDockPaddingY()) }
     var dockOpacity by remember { mutableFloatStateOf(repository.getLiveWallpaperDockOpacity()) }
     var dockCornerRadius by remember { mutableFloatStateOf(repository.getLiveWallpaperDockCornerRadius()) }
     var glassBlur by remember { mutableFloatStateOf(repository.getLiveWallpaperGlassBlur()) }
@@ -701,10 +704,11 @@ fun WallpaperScreen(
                 progressiveBlurHeight = progressiveBlurHeight,
                 showDock = dockEnabled && isAccessibilityGranted && (!showSettingsSheet || expandedLiveSection == LIVE_SECTION_DOCK),
                 dockBounds = liveDockBounds,
-                dockAnchorBottomPx = {
-                    if (showSettingsSheet && !sheetTopPx.isNaN()) sheetTopPx - with(density) { 48.dp.toPx() } else null
+                dockAnchorCenterYPx = {
+                    if (showSettingsSheet && !sheetTopPx.isNaN()) (sheetTopPx - with(density) { SHEET_HANDLE_HEIGHT.toPx() }) / 2f else null
                 },
-                dockPadding = dockPadding,
+                dockPaddingX = dockPaddingX,
+                dockPaddingY = dockPaddingY,
                 dockCornerRadius = dockCornerRadius,
                 showClock = clockEnabled && (!showSettingsSheet || expandedLiveSection == LIVE_SECTION_CLOCK),
                 clockText = clockText,
@@ -980,6 +984,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_blur_height,
                                 value = progressiveBlurHeight,
                                 valueRange = 0.05f..0.4f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT_DEFAULT,
                                 onValueChange = {
                                     progressiveBlurHeight = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1018,21 +1023,36 @@ fun WallpaperScreen(
                             shape = wallpaperSectionShape(2, lastLiveIndex),
                         ) {
                             WallpaperSliderRow(
-                                titleRes = R.string.live_wallpaper_dock_padding,
-                                value = dockPadding,
+                                titleRes = R.string.live_wallpaper_dock_padding_x,
+                                value = dockPaddingX,
                                 valueRange = 0f..32f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_DOCK_PADDING_DEFAULT,
                                 onValueChange = {
-                                    dockPadding = it
+                                    dockPaddingX = it
                                     HapticUtil.performSliderHaptic(view)
                                 },
                                 onValueChangeFinished = {
-                                    repository.setLiveWallpaperDockPadding(dockPadding)
+                                    repository.setLiveWallpaperDockPaddingX(dockPaddingX)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_dock_padding_y,
+                                value = dockPaddingY,
+                                valueRange = 0f..32f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_DOCK_PADDING_DEFAULT,
+                                onValueChange = {
+                                    dockPaddingY = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperDockPaddingY(dockPaddingY)
                                 },
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_dock_corner_radius,
                                 value = dockCornerRadius,
                                 valueRange = 0f..48f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT,
                                 onValueChange = {
                                     dockCornerRadius = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1045,6 +1065,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_glass_opacity,
                                 value = dockOpacity,
                                 valueRange = 0f..1f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_DOCK_OPACITY_DEFAULT,
                                 onValueChange = {
                                     dockOpacity = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1057,6 +1078,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_glass_blur,
                                 value = glassBlur,
                                 valueRange = 0f..64f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_GLASS_BLUR_DEFAULT,
                                 onValueChange = {
                                     glassBlur = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1101,6 +1123,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_size,
                                 value = clockSize,
                                 valueRange = 24f..400f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT,
                                 onValueChange = {
                                     clockSize = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1113,6 +1136,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_position,
                                 value = clockPosition,
                                 valueRange = 0.05f..0.95f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_POSITION_DEFAULT,
                                 onValueChange = {
                                     clockPosition = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1125,6 +1149,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_horizontal_position,
                                 value = clockHorizontalPosition,
                                 valueRange = 0.05f..0.95f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION_DEFAULT,
                                 onValueChange = {
                                     clockHorizontalPosition = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1137,6 +1162,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_weight,
                                 value = clockWeight,
                                 valueRange = 1f..1000f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_WEIGHT_DEFAULT,
                                 onValueChange = {
                                     clockWeight = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1149,6 +1175,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_width,
                                 value = clockWidth,
                                 valueRange = 25f..151f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_WIDTH_DEFAULT,
                                 onValueChange = {
                                     clockWidth = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1161,6 +1188,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_stretch,
                                 value = clockStretch,
                                 valueRange = 0.5f..2f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_STRETCH_DEFAULT,
                                 onValueChange = {
                                     clockStretch = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1173,6 +1201,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_letter_spacing,
                                 value = clockLetterSpacing,
                                 valueRange = -0.2f..0.5f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_LETTER_SPACING_DEFAULT,
                                 onValueChange = {
                                     clockLetterSpacing = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1185,6 +1214,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_round,
                                 value = clockRound,
                                 valueRange = 0f..100f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_ROUND_DEFAULT,
                                 onValueChange = {
                                     clockRound = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1197,6 +1227,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_slant,
                                 value = clockSlant,
                                 valueRange = -10f..0f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_SLANT_DEFAULT,
                                 onValueChange = {
                                     clockSlant = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1209,6 +1240,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_clock_grade,
                                 value = clockGrade,
                                 valueRange = 0f..100f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_GRADE_DEFAULT,
                                 onValueChange = {
                                     clockGrade = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1221,6 +1253,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_glass_opacity,
                                 value = dockOpacity,
                                 valueRange = 0f..1f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_DOCK_OPACITY_DEFAULT,
                                 onValueChange = {
                                     dockOpacity = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1233,6 +1266,7 @@ fun WallpaperScreen(
                                 titleRes = R.string.live_wallpaper_glass_blur,
                                 value = glassBlur,
                                 valueRange = 0f..64f,
+                                defaultValue = SettingsRepository.LIVE_WALLPAPER_GLASS_BLUR_DEFAULT,
                                 onValueChange = {
                                     glassBlur = it
                                     HapticUtil.performSliderHaptic(view)
@@ -1747,8 +1781,9 @@ fun DailyWallpaperLiveItem(
 private fun PreviewDock(
     painter: Painter,
     dockBounds: AndroidRect?,
-    anchorBottomPx: () -> Float?,
-    paddingDp: Float,
+    anchorCenterYPx: () -> Float?,
+    paddingXDp: Float,
+    paddingYDp: Float,
     opacity: Float,
     cornerRadiusDp: Float,
     blurDp: Float,
@@ -1759,7 +1794,8 @@ private fun PreviewDock(
     val density = LocalDensity.current
     var originInWindow by remember { mutableStateOf(Offset.Zero) }
 
-    val paddingPx = with(density) { paddingDp.dp.toPx() }
+    val padXPx = with(density) { paddingXDp.dp.toPx() }
+    val padYPx = with(density) { paddingYDp.dp.toPx() }
     val realIconsRect =
         dockBounds?.let {
             Rect(
@@ -1780,14 +1816,14 @@ private fun PreviewDock(
             )
         }
     val iconsRect = realIconsRect
-    val shiftY: () -> Int = { anchorBottomPx()?.let { (it - paddingPx - iconsRect.bottom).roundToInt() } ?: 0 }
+    val shiftY: () -> Int = { anchorCenterYPx()?.let { (it - iconsRect.center.y).roundToInt() } ?: 0 }
     val iconCount = (iconsRect.width / (iconsRect.height * 1.25f)).roundToInt().coerceIn(1, 7)
     val container =
         Rect(
-            iconsRect.left - paddingPx,
-            iconsRect.top - paddingPx,
-            iconsRect.right + paddingPx,
-            iconsRect.bottom + paddingPx,
+            iconsRect.left - padXPx,
+            iconsRect.top - padYPx,
+            iconsRect.right + padXPx,
+            iconsRect.bottom + padYPx,
         )
     val shape = RoundedCornerShape(with(density) { minOf(container.height / 2f, cornerRadiusDp.dp.toPx()).toDp() })
     val isNight = isSystemInDarkTheme()
@@ -1843,7 +1879,7 @@ private fun PreviewDock(
                 modifier =
                     Modifier
                         .matchParentSize()
-                        .padding(with(density) { paddingPx.toDp() }),
+                        .padding(horizontal = paddingXDp.dp, vertical = paddingYDp.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -1916,9 +1952,11 @@ private fun WallpaperSliderRow(
     titleRes: Int,
     value: Float,
     valueRange: ClosedFloatingPointRange<Float>,
+    defaultValue: Float,
     onValueChange: (Float) -> Unit,
     onValueChangeFinished: () -> Unit,
 ) {
+    val view = LocalView.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -1929,7 +1967,18 @@ private fun WallpaperSliderRow(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2,
-            modifier = Modifier.width(112.dp),
+            modifier =
+                Modifier
+                    .width(112.dp)
+                    .pointerInput(defaultValue) {
+                        detectTapGestures(
+                            onLongPress = {
+                                HapticUtil.performHeavyHaptic(view)
+                                onValueChange(defaultValue)
+                                onValueChangeFinished()
+                            },
+                        )
+                    },
         )
         Slider(
             value = value,
@@ -2163,8 +2212,9 @@ private fun LiveWallpaperHomePreview(
     progressiveBlurHeight: Float,
     showDock: Boolean,
     dockBounds: AndroidRect?,
-    dockAnchorBottomPx: () -> Float?,
-    dockPadding: Float,
+    dockAnchorCenterYPx: () -> Float?,
+    dockPaddingX: Float,
+    dockPaddingY: Float,
     dockCornerRadius: Float,
     showClock: Boolean,
     clockText: String,
@@ -2204,8 +2254,9 @@ private fun LiveWallpaperHomePreview(
             PreviewDock(
                 painter = painter,
                 dockBounds = dockBounds,
-                anchorBottomPx = dockAnchorBottomPx,
-                paddingDp = dockPadding,
+                anchorCenterYPx = dockAnchorCenterYPx,
+                paddingXDp = dockPaddingX,
+                paddingYDp = dockPaddingY,
                 opacity = glassOpacity,
                 cornerRadiusDp = dockCornerRadius,
                 blurDp = glassBlur,
@@ -2372,3 +2423,4 @@ private fun PreviewGlassClock(
 private const val PREVIEW_EDGE_BLUR_DP = 28f
 private const val PREVIEW_EDGE_BLUR_STEPS = 4
 private const val PREVIEW_SCRIM_ALPHA = 0.18f
+private val SHEET_HANDLE_HEIGHT = 36.dp

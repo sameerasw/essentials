@@ -160,6 +160,8 @@ class LiveWallpaperService : WallpaperService() {
                     SettingsRepository.KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_PADDING,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_PADDING_X,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_PADDING_Y,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_OPACITY,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS,
                     SettingsRepository.KEY_LIVE_WALLPAPER_GLASS_BLUR,
@@ -1027,8 +1029,9 @@ class LiveWallpaperService : WallpaperService() {
             height: Int,
         ) {
             val density = resources.displayMetrics.density
-            val padding = repository.getLiveWallpaperDockPadding() * density
-            val container = RectF(icons.left - padding, icons.top - padding, icons.right + padding, icons.bottom + padding)
+            val padX = repository.getLiveWallpaperDockPaddingX() * density
+            val padY = repository.getLiveWallpaperDockPaddingY() * density
+            val container = RectF(icons.left - padX, icons.top - padY, icons.right + padX, icons.bottom + padY)
             val corner = minOf(container.height() / 2f, repository.getLiveWallpaperDockCornerRadius() * density)
             dockClipPath.reset()
             dockClipPath.addRoundRect(container, corner, corner, Path.Direction.CW)

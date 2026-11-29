@@ -925,6 +925,8 @@ class SettingsRepository(
         const val KEY_LIVE_WALLPAPER_DOCK = "dock"
         const val KEY_LIVE_WALLPAPER_DOCK_PADDING = "dock_padding"
         const val LIVE_WALLPAPER_DOCK_PADDING_DEFAULT = 12f
+        const val KEY_LIVE_WALLPAPER_DOCK_PADDING_X = "dock_padding_x"
+        const val KEY_LIVE_WALLPAPER_DOCK_PADDING_Y = "dock_padding_y"
         const val KEY_LIVE_WALLPAPER_DOCK_OPACITY = "dock_opacity"
         const val KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS = "dock_corner_radius"
         const val LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT = 32f
@@ -2996,6 +2998,18 @@ class SettingsRepository(
 
     fun setLiveWallpaperDockPadding(padding: Float) =
         liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING, padding).apply()
+
+    fun getLiveWallpaperDockPaddingX(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING_X, getLiveWallpaperDockPadding())
+
+    fun setLiveWallpaperDockPaddingX(padding: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING_X, padding).apply()
+
+    fun getLiveWallpaperDockPaddingY(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING_Y, getLiveWallpaperDockPadding())
+
+    fun setLiveWallpaperDockPaddingY(padding: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING_Y, padding).apply()
 
     fun getLiveWallpaperDockOpacity(): Float =
         liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_OPACITY, LIVE_WALLPAPER_DOCK_OPACITY_DEFAULT)
