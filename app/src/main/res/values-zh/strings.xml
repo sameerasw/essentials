@@ -1575,7 +1575,7 @@
     <string name="flashlight_overheat_desc">长时间使用降低亮度</string>
     <string name="about_desc_power_battery">微调 Android 内部省电模式的常量策略。自定义开启省电模式时的行为，例如亮度限制、位置限制、振动开关、后台同步延迟和传感器状态。</string>
     <string name="feat_power_battery_title">電源與電池</string>
-    <string name="feat_power_battery_desc">优化功耗</string>
+    <string name="feat_power_battery_desc">優化功耗</string>
     <string name="label_low_power_trigger_level">自定义触发级别</string>
     <string name="label_advertise_is_enabled">启用广播</string>
     <string name="desc_advertise_is_enabled">向应用程序报告已启用省电模式。</string>
