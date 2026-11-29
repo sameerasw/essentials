@@ -21,19 +21,19 @@
     <string name="check_pre_releases_label">Cek Pra-rilis</string>
     <string name="check_pre_releases_desc">Mungkin tidak stabil</string>
     <string name="label_default_tab">Tab bawaan</string>
-    <string name="label_toolbar">Customize toolbar</string>
-    <string name="toolbar_section_hidden">Hidden from toolbar</string>
+    <string name="label_toolbar">Kostumisasi toolbar</string>
+    <string name="toolbar_section_hidden">Sembunyikan dari toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
-    <string name="toolbar_show_tab_names">Show tab names</string>
-    <string name="toolbar_show_tab_names_unavailable">Tab names can only be shown when the toolbar has up to %1$d items. Hide some tabs to make room for their names.</string>
+    <string name="toolbar_show_tab_names">Tampilkan nama tab</string>
+    <string name="toolbar_show_tab_names_unavailable">Nama tab hanya dapat ditampilkan saat toolbar punya %1$d item. Sembunyikan beberapa tab untuk memberi ruang untuk nama.</string>
     <string name="action_customize">Customize</string>
     <string name="header_greeting_name">Hello %1$s!</string>
-    <string name="label_your_name">Your name</string>
-    <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
-    <string name="modes_active_count">%1$d active</string>
+    <string name="label_your_name">Nama</string>
+    <string name="modes_none_active">Tidak ada yang aktif</string>
+    <string name="tab_modes">Mode</string>
+    <string name="modes_active_count">%1$d aktif</string>
     <string name="modes_empty">No modes yet</string>
-    <string name="modes_unsupported">Modes need Android 15 or newer</string>
+    <string name="modes_unsupported">Mode perlu Android 15 atau terbaru</string>
     <string name="action_new_mode">New mode</string>
     <string name="mode_editor_edit_title">Edit mode</string>
     <string name="mode_name_hint">Mode name</string>
@@ -96,8 +96,8 @@
     <string name="flashlight_options_title">Opsi senter</string>
     <string name="flashlight_options_desc">Sesuaikan pemudaran dan opsi lainnya</string>
     <string name="setting_pitch_black_theme_title">Tema hitam murni</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="setting_app_color_title">Warna aplikasi</string>
+    <string name="setting_use_system_font_title">Gunakan font sistem</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
@@ -1183,7 +1183,7 @@ Izin menulis pengaturan aman diperlukan untuk mengaktifkannya, dan aksesibilitas
     <string name="status_up_to_date">You are up to date</string>
     <string name="warning_pre_release">This is a pre-release version and might be unstable.</string>
     <string name="release_notes_format">Release Notes %1$s</string>
-    <string name="action_view_on_github">View on GitHub</string>
+    <string name="action_view_on_github">Lihat di GitHub</string>
     <string name="action_download_apk">Download APK</string>
     <!-- Haptic Types -->
     <string name="haptic_none">None</string>
@@ -1200,8 +1200,8 @@ Izin menulis pengaturan aman diperlukan untuk mengaktifkannya, dan aksesibilitas
     <string name="action_website">Website</string>
     <string name="action_contact">Contact</string>
     <string name="action_telegram">Telegram</string>
-    <string name="action_support">Support</string>
-    <string name="label_other_apps">Other Apps</string>
+    <string name="action_support">Dukung</string>
+    <string name="label_other_apps">Aplikasi lainnya</string>
     <string name="app_airsync">AirSync</string>
     <string name="app_zenzero">ZenZero</string>
     <string name="app_canvas">Canvas</string>
@@ -1212,7 +1212,7 @@ Izin menulis pengaturan aman diperlukan untuk mengaktifkannya, dan aksesibilitas
     <string name="need_more_support_reach_out">Need more support? Reach out,</string>
     <string name="action_collapse">Collapse</string>
     <string name="action_expand">Perbesar</string>
-    <string name="support_group_label">Support Group</string>
+    <string name="support_group_label">Grup dukungan</string>
     <string name="email_label">Email</string>
     <string name="send_email_chooser_title">Send email</string>
     <string name="error_no_email_app">No email app available</string>
@@ -1257,10 +1257,19 @@ Alternatif keamanan:
     <string name="about_desc_power_battery">Fine-tune Android\'s internal Battery Saver constants policy. Customize behavior such as brightness limit, location throttling, vibration toggle, background sync deferrals, and sensor states when battery saver is turned on.</string>
     <string name="instruction_section_lighting_title">Notification lighting does not work</string>
     <string name="instruction_section_lighting_desc">It depends on the OEM. Some like OneUI does not seem to allow overlays above the AOD preventing the lighting effects being shown. In this case, try the ambient display as a workaround. </string>
-    <string name="instruction_section_button_title">Button remap does not work while display is off</string>
-    <string name="instruction_section_button_desc">Some OEMs limit the accessibility service reporting once the display is actually off but they may still work while the AOD is on. \nIn this case, you may able to use button remaps with AOD on but not with off. \n\nAs a workaround, you will need to use Shizuku permissions and turn on the \'Use Shizuku or Root\' toggle in button remap settings which identifies and listen to hardware input events.\nThis is not guaranteed to work on all devices and needs testing.\n\nAnd even if it\'s on, Shizuku method only will be used when it\'s needed. Otherwise it will always fallback to Accessibility which also handles the blocking of the actual input during long press.</string>
-    <string name="instruction_section_flashlight_title">Flashlight brightness does not work</string>
-    <string name="instruction_section_flashlight_desc">Only a limited number of devices got hardware and software support adjusting the flashlight intensity. \n\n\'The minimum version of Android is 13 (SDK33).\nFlashlight brightness control only supports HAL version 3.8 and higher, so among the supported devices, the latest ones (For example, Pixel 6/7, Samsung S23, etc.)\'\npolodarb/Flashlight-Tiramisu</string>
+    <string name="instruction_section_button_title">Atur ulang tombol tak berfungsi saat layar mati</string>
+    <string name="instruction_section_button_desc">Beberapa OEM membatasi kemampuan layanan aksesibilitas setelah layar mati tapi mungkin masih bekerja saat AOD menyala.
+
+Alternatifnya, kamu akan membutuhkan izin Shizuku dan mengaktifkan \"gunakan Shizuku\" di bagian atur tombol yang akan mengidentifikasi dan mendengarkan input hardware.
+Ini tak dijamin bekerja pada semua device dan diperlukan pengetesan.
+
+Meski aktif, metode Shizuku hanya akan digunakan saat diperlukan. Jika tidak, akan selalu beralih ke aksesibilitas yang menangani pencegahan input saat tekan lama.</string>
+    <string name="instruction_section_flashlight_title">Kecerahan senter tak berfungsi </string>
+    <string name="instruction_section_flashlight_desc">Hanya perangkat tertentu yang punya dukungan hardward dan software untuk mengatur intensitas senter.
+
+Versi minimal yang diperlukan adalah Android 13 (SDK33).
+Kontrol senter hanya mendukung versi HAL 3.8 atau yang lebih tinggi, diantara perangkat yang didukung, yang terbaru (contohnya, Pixel 6/7, Samsung S23, dll)
+polodarb/Flashlight-Tiramisu</string>
     <string name="instruction_section_about_title">Ini aplikasi apaan dah?</string>
     <string name="instruction_section_about_desc">Good question,\n\nI always wanted to extract the most out of my devices as I\'ve been a rooted user for ever since I got my first Project Treble device. And I\'ve been loving the Tasker app which is like the god when comes automation and utilizing every possible API and internal features of Android.\n\nSo I am not unrooted and back on stock Android beta experience and wanted to get the most out from what is possible with given privileges. Might as well share them. So with my beginner knowledge in Kotlin Jetpack and with the support of many research and assist tools and also the great community, I built an all-in-one app containing everything I wanted to be in my Android with given permissions. And here it is.\n\nFeature requests are welcome, I will consider and see if they are achievable with available permissions and my skills. Nowadays what is not possible. :)\n\nWhy not on Play Store?\nI don\'t wanna risk getting my Developer account banned due to the highly sensitive and internal permissions and APIs being used in the app. But with the way Android sideloading is headed, let\'s see what we have to do. I do understand the concerns of sideloaded apps being malicious.\nWhile we are at the topic, Checkout my other app AirSync if you are a mac + Android user. *shameless plug*\n\nEnjoy, Keep building! (っ◕‿◕)っ</string>
     <!-- Bug Reporting -->
@@ -1479,13 +1488,13 @@ Alternatif keamanan:
     <string name="feat_safe_volume_title">Matikan peringatan volume aman</string>
     <string name="feat_safe_volume_desc">Suppress loud volume dialog</string>
     <string name="about_desc_safe_volume">European regulations require smartphones to warn when going above certain volume levels (85dB). This warning must be shown once after every reboot or after 20 hours of continuous music playback. Use this toggle to disable it permanently.</string>
-    <string name="instruction_section_safe_volume_title">Why disable safe volume warnings?</string>
-    <string name="instruction_section_safe_volume_desc">To protect hearing, EU regulations mandate a popup warning when volume exceeds 85dB. Since this popup triggers once after every boot or after 20 cumulative hours of audio output, it can disrupt media playback. Enabling this bypasses the restriction permanently by writing to the audio_safe_volume_state Global setting.</string>
+    <string name="instruction_section_safe_volume_title">Kenapa harus matikan peringatan volume aman?</string>
+    <string name="instruction_section_safe_volume_desc">Untuk melindungi pendengaran, regulasi Eropa mewajibkan peringatan popup ketika volume mencapai 85dB. Karena popup ini terpicu sekali setiap boot atau 20 jam output audio, ini dapat menganggu playback media. Mengaktifkan ini menembus pembatasannya secara permanen dengan menulis audio_safe_volume_state di pengaturan global.</string>
     <string name="feat_notification_snoozing_title">Tunda notifikasi</string>
     <string name="feat_notification_snoozing_desc">Jadwalkan ulang notifikasi</string>
     <string name="about_desc_notification_snoozing">Enable the notification snooze button on the notifications, and configure the custom interval options and default duration to defer notifications for later viewing.</string>
-    <string name="instruction_section_notification_snoozing_title">How to use Notification Snoozing?</string>
-    <string name="instruction_section_notification_snoozing_desc">Once enabled, swipe down or slightly pull a notification to expose the snooze (clock) icon/ or long press or tap the snooze button if already visible. Tap it to reschedule. The available durations and the default snooze time can be customized inside the settings menu. Writes to secure settings and global settings properties.</string>
+    <string name="instruction_section_notification_snoozing_title">Bagaimana cara menggunakan tunda notifikasi?</string>
+    <string name="instruction_section_notification_snoozing_desc">Setelah diaktifkan, geser kebawah atau tarik sedikit notifikasi untuk menampilkan ikon tunda/ atau tahan lama lalu tekan tombol tunda setelah terlihat. Tekan untuk menjadwalkan ulang. Durasi yang tersedia dan waktu default tunda dapat diatur di pengaturan. Tulis ke properti pengaturan aman dan pengaturan global.</string>
     <string name="title_snooze_durations">Snooze Durations</string>
     <string name="label_snooze_default">Default snooze time</string>
     <string name="label_snooze_option_1">Option 1</string>
@@ -1594,8 +1603,8 @@ Alternatif keamanan:
     <string name="search_refresh_rate_reset_desc">Clear the custom refresh rate override</string>
     <string name="feat_aod_force_turn_off_title">Matikan paksa AOD</string>
     <string name="feat_aod_force_turn_off_desc">Matikan AOD secara paksa ketika tak ada notifikasi. Membutuhkan izin aksesibilitas.</string>
-    <string name="feat_auto_accessibility_title">Auto accessibility</string>
-    <string name="feat_auto_accessibility_desc">Automatically grants the accessibility permission on app launch if missing using WRITE_SECURE_SETTINGS.</string>
+    <string name="feat_auto_accessibility_title">Aksesibilitas otomatis</string>
+    <string name="feat_auto_accessibility_desc">Secara otomatis izinkan permintaan izin aksesibilitas saat aplikasi diluncurkan menggunakan WRITE_SECURE_SETTINGS.</string>
     <string name="label_help_guide">Bantuan dan Pedoman</string>
     <string name="tab_your_android">Your Android</string>
     <string name="label_device_storage">Penyimpanan</string>
@@ -1930,7 +1939,7 @@ Alternatif keamanan:
     <string name="island_transparency_title">Island transparency</string>
     <string name="island_transparency_intensity_title">Intensitas transparansi</string>
     <string name="island_backdrop_blur_title">Backdrop blur</string>
-    <string name="island_backdrop_blur_incompatible_chip">Device is reporting incompatible</string>
+    <string name="island_backdrop_blur_incompatible_chip">Perangkat tidak kompatibel</string>
     <string name="island_backdrop_blur_unavailable_os">Backdrop blur needs Android 12 or newer. This device runs an older version, so the system can\'t blur what is behind the island.</string>
     <string name="island_backdrop_blur_unavailable_disabled">Sistem mu sepertinya menonaktifkan blur jendela. Ini biasanya terjadi saat hemat daya aktif, ketika \"matikan blur jendela\" diaktifkan di Opsi Developer, atau perangkat tak mendukung. Opsi ini akan terbuka otomatis setelah blur jendela diaktifkan kembali.</string>
     <string name="island_backdrop_blur_unavailable_api">This device\'s system doesn\'t expose the blur feature the island needs for backdrop blur, so it can\'t be enabled here.</string>
@@ -1982,9 +1991,9 @@ Alternatif keamanan:
     <string name="island_starlink_alert_mast">Mast not vertical</string>
     <string name="island_starlink_alert_ethernet">Slow ethernet</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
-    <string name="island_persistent_order_title">Persistent ordering</string>
-    <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
+    <string name="island_persistent_order_title">Susunan tetap</string>
+    <string name="island_persistent_order_info">Mode ini memprioritaskan susunan island daripada memindahkannya untuk keseimbangan terbaik. Mungkin menyebabkan rongga tak terduga.</string>
+    <string name="island_timeout_after_marquee_title">Tunggu teks bergulir selesai</string>
     <string name="island_calendar_icon_only_title">Icon only</string>
     <string name="config_share_row_title">Share my config</string>
     <string name="config_share_action_share">Share</string>
@@ -2051,14 +2060,14 @@ Alternatif keamanan:
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
     <string name="action_reset_tour">Reset tour</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Desain UI</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
     <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
+    <string name="feat_app_ops_desc">Kontrol apa yang dapat dilakukan aplikasi</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
     <string name="app_ops_apps_page">Apps</string>
     <string name="app_ops_ops_page">Operations</string>
@@ -2086,7 +2095,7 @@ Alternatif keamanan:
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="setting_show_whats_new_title">Tampilkan apa yang baru</string>
     <string name="translation_logged_in_as">Login sebagai %1$s</string>
     <string name="setting_hidden_debugging_title">Dukungan debugging tersembunyi </string>
     <string name="feat_app_volume_title">Volume aplikasi</string>
@@ -2304,4 +2313,30 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="setting_privileged_mode_title">Hak akses</string>
     <string name="shizuku_auth_token_label">Token autentikasi Shizuku </string>
     <string name="external_control_token_title">Kontrol token eksternal</string>
+    <string name="app_volume_hint">Aplikasi yang memainkan suara akan terlihat disini. Tekan aplikasi untuk mengubah volumenya, atau hapus untuk mengembalikannya ke volume normal.</string>
+    <string name="app_volume_add_app">Tambah aplikasi</string>
+    <string name="app_volume_add_app_desc">Atur volume sebelum aplikasi diputar</string>
+    <string name="app_volume_apps_section">Aplikasi</string>
+    <string name="feat_widget_stack_title">Tumpuk widget</string>
+    <string name="feat_widget_stack_desc">Tumpuk widget dan beralih diantaranya</string>
+    <string name="widget_stack_add_to_home">Tambah tumpukan ke beranda </string>
+    <string name="widget_stack_add_to_home_desc">Lalu pilih apa yang ditampilkan </string>
+    <string name="island_call_ring_shake_title">Buat bergetar saat berdering</string>
+    <string name="island_battery_charging_anim_title">Animasikan outline saat mengisi daya</string>
+    <string name="island_battery_critical_anim_title">Detak saat baterai kritis</string>
+    <string name="island_battery_status_icon_title">Tampilkan ikon status</string>
+    <string name="island_sound_mode_vibrate_shake_title">Guncang saat beralih ke mode getar</string>
+    <string name="label_developer_options">Opsi developer</string>
+    <string name="auto_backup_title">Backup konfig otomatis</string>
+    <string name="action_licenses_and_credits">Lisensi</string>
+    <string name="label_top_contributors">Kontributor teratas</string>
+    <string name="subreddit_description">Tempat untuk diskusi tentang Essentials dan aplikasi yang dibuat olehku. Gabung komunitas dan berkontribusi ke projek, dapatkan bantuan dan pelajari satu atau dua hal baru. ( ´ ▽ ` )ﾉ</string>
+    <string name="setting_app_icon_title">Ikon aplikasi</string>
+    <string name="setting_app_icon_desc">Kostumisasi ikon layar beranda </string>
+    <string name="settings_section_customizations">Kostumisasi</string>
+    <string name="app_icon_legacy">Lama</string>
+    <string name="instruction_section_genai_title"> GenAI dalam perangkat (Gemini Nano)</string>
+    <string name="instruction_section_freezetags_title">Bekukan aplikasi &amp; pembekuan pintar</string>
+    <string name="instruction_section_diy_title">Automasi DIY</string>
+    <string name="instruction_section_backup_title">Cadangkan &amp; pulihkan</string>
 </resources>
