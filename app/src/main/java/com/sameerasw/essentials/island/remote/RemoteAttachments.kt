@@ -28,6 +28,7 @@ object RemoteAttachments {
             anchor = payload.anchor,
             matchTitle = payload.matchTitle,
             beat = payload.beatMs?.let { IslandBeat(it, payload.beatOffsetMs ?: 0f) },
+            movingLights = payload.movingLights,
         ) { widthPx, settled ->
             val density = LocalDensity.current
             val reported = handler.reportedHeightPx(surfaceKey)
