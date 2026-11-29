@@ -64,7 +64,7 @@
     <string name="how_to_use_tab_modes">Нажмите +, чтобы создать режим или связать системный режим. Откройте режим, чтобы выбрать, что включает его и что он меняет. Используйте переключатель, чтобы включить его или выключить самостоятельно. </string>
     <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
-    <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
+    <string name="about_desc_tab_your_android">С первого взгляда смотрите характеристики своего устройства и отслеживайте обновления приложений, за которыми вы следите на GitHub. </string>
     <string name="diy_calendar_match">Match</string>
     <string name="diy_calendar_title_contains">Event title contains</string>
     <string name="diy_calendar_working_location">Working location only</string>
@@ -96,7 +96,7 @@
     <string name="flashlight_options_title">Настройки фонарика</string>
     <string name="flashlight_options_desc">Отрегулируйте затухание и другие настройки</string>
     <string name="setting_pitch_black_theme_title">Темная тема</string>
-    <string name="setting_app_color_title">App color</string>
+    <string name="setting_app_color_title">Цвет приложения</string>
     <string name="setting_use_system_font_title">Использовать системный шрифт </string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
@@ -1876,7 +1876,7 @@
     <string name="island_expanded_timeout_desc">Длительность после второго всё сворачиваться в капсулу (от 0 до бесконечности)</string>
     <string name="feat_conscious_gate_desc">Пауза перед открыванием выбранных приложений</string>
     <string name="haptic_mode_stronger">Повышенный</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Дизайн UI</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -2303,9 +2303,7 @@
     <string name="privileged_mode_root">Рут</string>
     <string name="privileged_mode_porter">Портер </string>
     <string name="shizuku_auth_token_label">Токен авторизации Shizuku</string>
-    <string name="shizuku_auth_token_help">В сидзуку, в разделе «Контролирование Сидзуку с приложениями автоматизации», откройте «Просмотр интенсивно», скопируйте и вставьте токен авторства из раздела «Дополнительные услуги».
-
-Это позволяет Essentials автоматизировать и перезапускать Сидзуку по требованию в таких функциях, как Shut-Up </string>
+    <string name="shizuku_auth_token_help">В сидзуку, в разделе «Контролирование Shizuku с приложениями автоматизации», откройте «Просмотр интенсивно», скопируйте и вставьте токен авторства из раздела «Дополнительные услуги». Это позволяет Essentials автоматизировать и перезапускать Сидзуку по требованию в таких функциях, как Shut-Up</string>
     <string name="shizuku_auth_token_title">Токен Shizuku</string>
     <string name="external_control_token_title">Токен внешнего управления</string>
     <string name="btn_import_config">Импортировать Конфиг </string>
