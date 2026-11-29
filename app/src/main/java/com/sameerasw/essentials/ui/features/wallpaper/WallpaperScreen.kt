@@ -57,7 +57,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -73,6 +72,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
@@ -705,7 +705,7 @@ fun WallpaperScreen(
                 showDock = dockEnabled && isAccessibilityGranted && (!showSettingsSheet || expandedLiveSection == LIVE_SECTION_DOCK),
                 dockBounds = liveDockBounds,
                 dockAnchorCenterYPx = {
-                    if (showSettingsSheet && !sheetTopPx.isNaN()) (sheetTopPx - with(density) { SHEET_HANDLE_HEIGHT.toPx() }) / 2f else null
+                    if (showSettingsSheet && !sheetTopPx.isNaN()) sheetTopPx / 2f else null
                 },
                 dockPaddingX = dockPaddingX,
                 dockPaddingY = dockPaddingY,
@@ -846,14 +846,18 @@ fun WallpaperScreen(
                     sheetTopPx = Float.NaN
                 },
                 scrimColor = Color.Transparent,
+                dragHandle = {
+                    Box(modifier = Modifier.onGloballyPositioned { sheetTopPx = it.positionInWindow().y }) {
+                        BottomSheetDefaults.DragHandle()
+                    }
+                },
+                scrollState = settingsSheetScroll,
+                maxContentHeight = LocalConfiguration.current.screenHeightDp.dp * 0.5f,
             ) {
                 Column(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.5f)
-                            .onGloballyPositioned { sheetTopPx = it.positionInWindow().y }
-                            .verticalScroll(settingsSheetScroll)
                             .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
@@ -2423,4 +2427,3 @@ private fun PreviewGlassClock(
 private const val PREVIEW_EDGE_BLUR_DP = 28f
 private const val PREVIEW_EDGE_BLUR_STEPS = 4
 private const val PREVIEW_SCRIM_ALPHA = 0.18f
-private val SHEET_HANDLE_HEIGHT = 36.dp

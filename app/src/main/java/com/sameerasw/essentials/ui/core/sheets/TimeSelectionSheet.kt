@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -50,6 +48,7 @@ import com.sameerasw.essentials.ui.core.pickers.MultiSegmentedPicker
 import com.sameerasw.essentials.utils.HapticUtil
 import java.util.Calendar
 import com.sameerasw.essentials.domain.diy.State as DIYState
+import androidx.compose.foundation.rememberScrollState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,13 +96,13 @@ fun TimeSelectionSheet(
     EssentialsBottomSheet(
         onDismissRequest = onDismiss,
         dragHandle = null,
+        scrollState = rememberScrollState(),
     ) {
         Column(
             modifier =
                 Modifier
                     .padding(24.dp)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+                    .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

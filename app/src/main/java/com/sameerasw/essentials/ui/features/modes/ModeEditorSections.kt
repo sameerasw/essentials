@@ -33,9 +33,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -73,6 +71,7 @@ import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import androidx.compose.foundation.rememberScrollState
 
 private val FREEZE_CATEGORIES =
     listOf(
@@ -388,12 +387,11 @@ fun ModeExitTripRow(
     }
 
     if (showPicker) {
-        EssentialsBottomSheet(onDismissRequest = { showPicker = false }) {
+        EssentialsBottomSheet(onDismissRequest = { showPicker = false }, scrollState = rememberScrollState()) {
             Column(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp)
                         .padding(bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),

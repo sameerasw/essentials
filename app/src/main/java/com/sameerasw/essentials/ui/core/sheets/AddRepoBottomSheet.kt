@@ -21,9 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -64,6 +62,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.TimeUtil
 import com.sameerasw.essentials.viewmodels.AppUpdatesViewModel
 import kotlinx.coroutines.delay
+import androidx.compose.foundation.rememberScrollState
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -140,13 +139,13 @@ fun AddRepoBottomSheet(
                 HapticUtil.performUIHaptic(view)
                 showReadme = false
             },
+            scrollState = rememberScrollState(),
         ) {
             Column(
                 modifier =
                     Modifier
                         .fillMaxSize()
-                        .padding(16.dp)
-                        .verticalScroll(rememberScrollState()),
+                        .padding(16.dp),
             ) {
                 TranslatableText(
                     stringResId = R.string.label_readme,
@@ -172,13 +171,13 @@ fun AddRepoBottomSheet(
     EssentialsBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
+        scrollState = rememberScrollState(),
     ) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

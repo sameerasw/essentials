@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +48,7 @@ import com.sameerasw.essentials.viewmodels.MainViewModel
 import java.text.DateFormatSymbols
 import java.util.Calendar
 import com.sameerasw.essentials.domain.diy.State as DIYState
+import androidx.compose.foundation.rememberScrollState
 
 private val CONDITION_TEMPLATES: List<ModeCondition> =
     listOf(
@@ -223,12 +222,11 @@ private fun ConditionKindSheet(
     onDismiss: () -> Unit,
     onPick: (ModeCondition) -> Unit,
 ) {
-    EssentialsBottomSheet(onDismissRequest = onDismiss) {
+    EssentialsBottomSheet(onDismissRequest = onDismiss, scrollState = rememberScrollState()) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
                     .padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),

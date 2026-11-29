@@ -80,6 +80,7 @@ import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.viewmodels.AppOpsViewModel
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheetDefaults
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -660,10 +661,10 @@ private fun AppOpsAppSheet(
     val restricted = entries.values.count { it.mode.isRestricted }
     var otherExpanded by remember { mutableStateOf(false) }
 
-    com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet(onDismissRequest = onDismiss) {
+    com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet(onDismissRequest = onDismiss, insetContent = false) {
         LazyColumn(
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
+            contentPadding = com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheetDefaults.contentPadding(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             item(key = "header") {
