@@ -850,47 +850,91 @@ class MainActivity : AppCompatActivity() {
                                             else -> ""
                                         }
                                     val barMode = if (((barAtHome || pageTab == DIYTabs.FREEZE) && isSearchActive) || detailSearch != null) "search" else "bar"
-                                    Box(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        contentAlignment = Alignment.BottomCenter,
+                                    androidx.compose.animation.AnimatedVisibility(
+                                        visible = detailSpec?.hidden != true,
+                                        enter = fadeIn() + slideInVertically { it },
+                                        exit = fadeOut() + slideOutVertically { it },
                                     ) {
-                                        AnimatedContent(
-                                            targetState = barMode,
-                                            transitionSpec = { fadeIn() togetherWith fadeOut() },
-                                            label = "bottom_bar",
-                                        ) { mode ->
-                                            val morphBounds =
-                                                if (transition.isRunning) {
-                                                    Modifier.sharedBounds(bottomBarState, this@AnimatedContent)
-                                                } else {
-                                                    Modifier
-                                                }
-                                            if (mode == "search") {
-                                                LaunchedEffect(Unit) { searchFocusRequester.requestFocus() }
-                                                Surface(
-                                                    modifier =
+                                        Box(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            contentAlignment = Alignment.BottomCenter,
+                                        ) {
+                                            AnimatedContent(
+                                                targetState = barMode,
+                                                transitionSpec = { fadeIn() togetherWith fadeOut() },
+                                                label = "bottom_bar",
+                                            ) { mode ->
+                                                val morphBounds =
+                                                    if (transition.isRunning) {
+                                                        Modifier.sharedBounds(bottomBarState, this@AnimatedContent)
+                                                    } else {
                                                         Modifier
-                                                            .then(morphBounds)
-                                                            .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
-                                                            .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
-                                                            .fillMaxWidth(),
-                                                    shape = SearchBarDefaults.inputFieldShape,
-                                                    color = SearchBarDefaults.colors().containerColor,
-                                                    shadowElevation = 6.dp,
-                                                ) {
-                                                    if (detailSearch != null) {
+                                                    }
+                                                if (mode == "search") {
+                                                    LaunchedEffect(Unit) { searchFocusRequester.requestFocus() }
+                                                    Surface(
+                                                        modifier =
+                                                            Modifier
+                                                                .then(morphBounds)
+                                                                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+                                                                .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
+                                                                .fillMaxWidth(),
+                                                        shape = SearchBarDefaults.inputFieldShape,
+                                                        color = SearchBarDefaults.colors().containerColor,
+                                                        shadowElevation = 6.dp,
+                                                    ) {
+                                                        if (detailSearch != null) {
+                                                            SearchBarDefaults.InputField(
+                                                                detailSearch.state,
+                                                                onSearch = { focusManager.clearFocus() },
+                                                                expanded = true,
+                                                                onExpandedChange = {},
+                                                                modifier = Modifier.focusRequester(searchFocusRequester),
+                                                                placeholder = { Text(detailSearch.placeholder, maxLines = 1) },
+                                                                leadingIcon = {
+                                                                    IconButton(onClick = {
+                                                                        HapticUtil.performVirtualKeyHaptic(view)
+                                                                        focusManager.clearFocus()
+                                                                        detailSearch.onClose()
+                                                                    }) {
+                                                                        Icon(
+                                                                            painter = painterResource(id = R.drawable.rounded_arrow_back_24),
+                                                                            contentDescription = stringResource(R.string.content_desc_back),
+                                                                        )
+                                                                    }
+                                                                },
+                                                                trailingIcon = {
+                                                                    if (detailSearch.state.text.isNotEmpty()) {
+                                                                        IconButton(onClick = { detailSearch.state.clearText() }) {
+                                                                            Icon(
+                                                                                painter = painterResource(id = R.drawable.rounded_close_24),
+                                                                                contentDescription = stringResource(R.string.action_clear),
+                                                                            )
+                                                                        }
+                                                                    }
+                                                                },
+                                                            )
+                                                        } else {
                                                         SearchBarDefaults.InputField(
-                                                            detailSearch.state,
-                                                            onSearch = { focusManager.clearFocus() },
+                                                            query = searchQuery,
+                                                            onQueryChange = onSearchQueryChange,
+                                                            onSearch = {
+                                                                focusManager.clearFocus()
+                                                                if (isFreezeSearch) freezeSearchSubmitSignal++
+                                                            },
                                                             expanded = true,
                                                             onExpandedChange = {},
                                                             modifier = Modifier.focusRequester(searchFocusRequester),
-                                                            placeholder = { Text(detailSearch.placeholder, maxLines = 1) },
+                                                            placeholder = {
+                                                                Text(
+                                                                    stringResource(if (isFreezeSearch) R.string.search_frozen_apps_placeholder else R.string.search_placeholder),
+                                                                    maxLines = 1,
+                                                                )
+                                                            },
                                                             leadingIcon = {
                                                                 IconButton(onClick = {
                                                                     HapticUtil.performVirtualKeyHaptic(view)
-                                                                    focusManager.clearFocus()
-                                                                    detailSearch.onClose()
+                                                                    closeSearch()
                                                                 }) {
                                                                     Icon(
                                                                         painter = painterResource(id = R.drawable.rounded_arrow_back_24),
@@ -899,8 +943,10 @@ class MainActivity : AppCompatActivity() {
                                                                 }
                                                             },
                                                             trailingIcon = {
-                                                                if (detailSearch.state.text.isNotEmpty()) {
-                                                                    IconButton(onClick = { detailSearch.state.clearText() }) {
+                                                                if (!isFreezeSearch && viewModel.isSearching.value) {
+                                                                    LoadingIndicator(modifier = Modifier.size(32.dp))
+                                                                } else if (searchQuery.isNotEmpty()) {
+                                                                    IconButton(onClick = { onSearchQueryChange("") }) {
                                                                         Icon(
                                                                             painter = painterResource(id = R.drawable.rounded_close_24),
                                                                             contentDescription = stringResource(R.string.action_clear),
@@ -909,274 +955,234 @@ class MainActivity : AppCompatActivity() {
                                                                 }
                                                             },
                                                         )
-                                                    } else {
-                                                    SearchBarDefaults.InputField(
-                                                        query = searchQuery,
-                                                        onQueryChange = onSearchQueryChange,
-                                                        onSearch = {
-                                                            focusManager.clearFocus()
-                                                            if (isFreezeSearch) freezeSearchSubmitSignal++
-                                                        },
-                                                        expanded = true,
-                                                        onExpandedChange = {},
-                                                        modifier = Modifier.focusRequester(searchFocusRequester),
-                                                        placeholder = {
-                                                            Text(
-                                                                stringResource(if (isFreezeSearch) R.string.search_frozen_apps_placeholder else R.string.search_placeholder),
-                                                                maxLines = 1,
-                                                            )
-                                                        },
-                                                        leadingIcon = {
-                                                            IconButton(onClick = {
-                                                                HapticUtil.performVirtualKeyHaptic(view)
-                                                                closeSearch()
-                                                            }) {
-                                                                Icon(
-                                                                    painter = painterResource(id = R.drawable.rounded_arrow_back_24),
-                                                                    contentDescription = stringResource(R.string.content_desc_back),
-                                                                )
-                                                            }
-                                                        },
-                                                        trailingIcon = {
-                                                            if (!isFreezeSearch && viewModel.isSearching.value) {
-                                                                LoadingIndicator(modifier = Modifier.size(32.dp))
-                                                            } else if (searchQuery.isNotEmpty()) {
-                                                                IconButton(onClick = { onSearchQueryChange("") }) {
-                                                                    Icon(
-                                                                        painter = painterResource(id = R.drawable.rounded_close_24),
-                                                                        contentDescription = stringResource(R.string.action_clear),
-                                                                    )
-                                                                }
-                                                            }
-                                                        },
-                                                    )
+                                                        }
                                                     }
-                                                }
-                                            } else {
-                                                DisposableEffect(isDetail) {
-                                                    if (isDetail) splashLogoHandoff.targetBounds = null
-                                                    onDispose { splashLogoHandoff.targetBounds = null }
-                                                }
-                                                TourAnchor(TourStep.TOOLBAR to !isDetail, modifier = morphBounds) {
-                                                    EssentialsFloatingToolbar(
-                                                        selectedIndex = pagerState.currentPage,
-                                                        itemSlots = DIYTabs.entries.size,
-                                                        onLongClick = { showToolbarConfigSheet = true },
-                                                        isCustomizing = showToolbarConfigSheet,
-                                                        showLabels = viewModel.isToolbarShowLabels.value && tabs.size <= DIYTabs.MAX_LABELED_TOOLBAR_ITEMS,
-                                                        title = if (isDetail) detailSpec?.title ?: routeTitle else null,
-                                                        isBeta = isDetail && detailSpec?.isBeta == true,
-                                                        onBackClick = if (isDetail) detailSpec?.onBack ?: { navViewModel.pop() } else null,
-                                                    backCollapsed = isDetail && bottomBarHost.dismissProgress >= AppNavTransitions.thresholdProgress,
-                                                        items =
-                                                            tabs.mapIndexed { index, tab ->
-                                                                ToolbarItem(
-                                                                    iconRes = tab.iconRes,
-                                                                    labelRes = tab.title,
-                                                                    onClick = {
-                                                                        HapticUtil.performUIHaptic(view)
-                                                                        scope.launch {
-                                                                            jumpToTab(index)
-                                                                        }
-                                                                    },
-                                                                    badge =
-                                                                        if (tab == DIYTabs.SETTINGS && (isTranslationModeActive || isUpdateAvailable)) {
-                                                                            { SettingsTabBadge(isTranslationModeActive) }
-                                                                        } else if (WhatsNewState.isNewFeature(WhatsNewRegistry.tabId(tab))) {
-                                                                            { Badge(modifier = Modifier.offset(x = (-4).dp, y = 4.dp), containerColor = LocalContentColor.current) }
-                                                                        } else {
-                                                                            null
-                                                                        },
-                                                                    iconScale = if (tab == DIYTabs.ESSENTIALS) 1.2f else 1f,
-                                                                    onIconPlaced = if (tab == DIYTabs.ESSENTIALS) { bounds -> splashLogoHandoff.targetBounds = bounds } else null,
-                                                                    iconAlpha = if (tab == DIYTabs.ESSENTIALS) { { splashLogoHandoff.toolbarLogoAlpha.floatValue } } else null,
-                                                                    iconSlot = if (tab == DIYTabs.ESSENTIALS) { { splashLogoHandoff.toolbarLogoSlot.floatValue } } else null,
-                                                                    tourSteps =
-                                                                        if (tab == DIYTabs.SETTINGS) {
-                                                                            listOf(TourStep.DESIGN_SWITCH to (!isDetail && UiDesignState.isSamsung && UiDesignState.resolved == UiDesign.ONE_UI))
-                                                                        } else {
-                                                                            emptyList()
-                                                                        },
-                                                                    effect =
-                                                                        when (tab) {
-                                                                            DIYTabs.ESSENTIALS -> ToolbarIconEffect.LOGO
-                                                                            DIYTabs.FREEZE -> ToolbarIconEffect.REVEAL
-                                                                            DIYTabs.YOUR_ANDROID -> ToolbarIconEffect.SHAKE
-                                                                            DIYTabs.DIY -> ToolbarIconEffect.FILL
-                                                                            DIYTabs.MODES -> ToolbarIconEffect.SHINE
-                                                                            DIYTabs.SETTINGS -> ToolbarIconEffect.SPIN
-                                                                        },
-                                                                )
-                                                            },
-                                                        floatingActionButton = {
-                                                            var fabCenter by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
-                                                            Box(
-                                                                Modifier.onGloballyPositioned { fabCenter = it.boundsInRoot().center },
-                                                            ) {
-                                                                TourAnchor(
-                                                                    TourStep.SEARCH_FAB to (!isDetail && currentTab == DIYTabs.ESSENTIALS),
-                                                                    TourStep.BUG_REPORT_FAB to (!isDetail && currentTab == DIYTabs.SETTINGS),
-                                                                    TourStep.HELP_FAB to (isDetail && detailSpec?.fabIconRes == null),
-                                                                ) {
-                                                                    FloatingActionButton(
+                                                } else {
+                                                    DisposableEffect(isDetail) {
+                                                        if (isDetail) splashLogoHandoff.targetBounds = null
+                                                        onDispose { splashLogoHandoff.targetBounds = null }
+                                                    }
+                                                    TourAnchor(TourStep.TOOLBAR to !isDetail, modifier = morphBounds) {
+                                                        EssentialsFloatingToolbar(
+                                                            selectedIndex = pagerState.currentPage,
+                                                            itemSlots = DIYTabs.entries.size,
+                                                            onLongClick = { showToolbarConfigSheet = true },
+                                                            isCustomizing = showToolbarConfigSheet,
+                                                            showLabels = viewModel.isToolbarShowLabels.value && tabs.size <= DIYTabs.MAX_LABELED_TOOLBAR_ITEMS,
+                                                            title = if (isDetail) detailSpec?.title ?: routeTitle else null,
+                                                            isBeta = isDetail && detailSpec?.isBeta == true,
+                                                            onBackClick = if (isDetail) detailSpec?.onBack ?: { navViewModel.pop() } else null,
+                                                        backCollapsed = isDetail && bottomBarHost.dismissProgress >= AppNavTransitions.thresholdProgress,
+                                                            items =
+                                                                tabs.mapIndexed { index, tab ->
+                                                                    ToolbarItem(
+                                                                        iconRes = tab.iconRes,
+                                                                        labelRes = tab.title,
                                                                         onClick = {
-                                                                            HapticUtil.performVirtualKeyHaptic(view)
-                                                                            if (isDetail) {
-                                                                                (detailSpec?.fabAction ?: detailSpec?.onHelpClick)?.invoke()
-                                                                            } else when (currentTab) {
-                                                                                DIYTabs.ESSENTIALS -> {
-                                                                                    AppRipple.fire(fabCenter)
-                                                                                    isSearchActive = true
-                                                                                }
-
-                                                                                DIYTabs.YOUR_ANDROID -> {
-                                                                                    if (gitHubUser != null) {
-                                                                                        showFabProfileMenu = true
-                                                                                    } else {
-                                                                                        showGitHubAuthSheet = true
-                                                                                    }
-                                                                                }
-
-                                                                                DIYTabs.SETTINGS -> {
-                                                                                    showBugReportSheet = true
-                                                                                }
-
-                                                                                DIYTabs.FREEZE -> {
-                                                                                    AppRipple.fire(fabCenter)
-                                                                                    isSearchActive = true
-                                                                                }
-
-                                                                                DIYTabs.DIY -> {
-                                                                                    showNewAutomationSheet = true
-                                                                                }
-
-                                                                                DIYTabs.MODES -> {
-                                                                                    showNewModeSheet = true
-                                                                                }
+                                                                            HapticUtil.performUIHaptic(view)
+                                                                            scope.launch {
+                                                                                jumpToTab(index)
                                                                             }
                                                                         },
-                                                                        containerColor = fabContainerColor(),
-                                                                        contentColor = fabContentColor(),
-                                                                        shape = MaterialTheme.shapes.large,
-                                                                        elevation =
-                                                                            androidx.compose.material3.FloatingActionButtonDefaults.elevation(
-                                                                                0.dp,
-                                                                                0.dp,
-                                                                                0.dp,
-                                                                                0.dp,
-                                                                            ),
-                                                                    ) {
-                                                                        val fabKey: Any = if (isDetail) "detail:${detailSpec?.fabIconRes}" else currentTab
-                                                                        AnimatedContent(
-                                                                            targetState = fabKey,
-                                                                            transitionSpec = {
-                                                                                (fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.6f)) togetherWith
-                                                                                    (fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.6f))
-                                                                            },
-                                                                            label = "fab_icon",
-                                                                        ) { key ->
-                                                                            if (key !is DIYTabs) {
-                                                                                Icon(
-                                                                                    painter = painterResource(id = detailSpec?.fabIconRes ?: R.drawable.rounded_help_24),
-                                                                                    contentDescription = detailSpec?.fabContentDescription ?: stringResource(R.string.action_help_guide),
-                                                                                )
+                                                                        badge =
+                                                                            if (tab == DIYTabs.SETTINGS && (isTranslationModeActive || isUpdateAvailable)) {
+                                                                                { SettingsTabBadge(isTranslationModeActive) }
+                                                                            } else if (WhatsNewState.isNewFeature(WhatsNewRegistry.tabId(tab))) {
+                                                                                { Badge(modifier = Modifier.offset(x = (-4).dp, y = 4.dp), containerColor = LocalContentColor.current) }
                                                                             } else {
-                                                                                when (key) {
+                                                                                null
+                                                                            },
+                                                                        iconScale = if (tab == DIYTabs.ESSENTIALS) 1.2f else 1f,
+                                                                        onIconPlaced = if (tab == DIYTabs.ESSENTIALS) { bounds -> splashLogoHandoff.targetBounds = bounds } else null,
+                                                                        iconAlpha = if (tab == DIYTabs.ESSENTIALS) { { splashLogoHandoff.toolbarLogoAlpha.floatValue } } else null,
+                                                                        iconSlot = if (tab == DIYTabs.ESSENTIALS) { { splashLogoHandoff.toolbarLogoSlot.floatValue } } else null,
+                                                                        tourSteps =
+                                                                            if (tab == DIYTabs.SETTINGS) {
+                                                                                listOf(TourStep.DESIGN_SWITCH to (!isDetail && UiDesignState.isSamsung && UiDesignState.resolved == UiDesign.ONE_UI))
+                                                                            } else {
+                                                                                emptyList()
+                                                                            },
+                                                                        effect =
+                                                                            when (tab) {
+                                                                                DIYTabs.ESSENTIALS -> ToolbarIconEffect.LOGO
+                                                                                DIYTabs.FREEZE -> ToolbarIconEffect.REVEAL
+                                                                                DIYTabs.YOUR_ANDROID -> ToolbarIconEffect.SHAKE
+                                                                                DIYTabs.DIY -> ToolbarIconEffect.FILL
+                                                                                DIYTabs.MODES -> ToolbarIconEffect.SHINE
+                                                                                DIYTabs.SETTINGS -> ToolbarIconEffect.SPIN
+                                                                            },
+                                                                    )
+                                                                },
+                                                            floatingActionButton = {
+                                                                var fabCenter by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+                                                                Box(
+                                                                    Modifier.onGloballyPositioned { fabCenter = it.boundsInRoot().center },
+                                                                ) {
+                                                                    TourAnchor(
+                                                                        TourStep.SEARCH_FAB to (!isDetail && currentTab == DIYTabs.ESSENTIALS),
+                                                                        TourStep.BUG_REPORT_FAB to (!isDetail && currentTab == DIYTabs.SETTINGS),
+                                                                        TourStep.HELP_FAB to (isDetail && detailSpec?.fabIconRes == null),
+                                                                    ) {
+                                                                        FloatingActionButton(
+                                                                            onClick = {
+                                                                                HapticUtil.performVirtualKeyHaptic(view)
+                                                                                if (isDetail) {
+                                                                                    (detailSpec?.fabAction ?: detailSpec?.onHelpClick)?.invoke()
+                                                                                } else when (currentTab) {
                                                                                     DIYTabs.ESSENTIALS -> {
-                                                                                        Icon(
-                                                                                            painter = painterResource(id = R.drawable.rounded_search_24),
-                                                                                            contentDescription = stringResource(R.string.label_search_content_description),
-                                                                                        )
+                                                                                        AppRipple.fire(fabCenter)
+                                                                                        isSearchActive = true
                                                                                     }
 
                                                                                     DIYTabs.YOUR_ANDROID -> {
                                                                                         if (gitHubUser != null) {
-                                                                                            coil.compose.AsyncImage(
-                                                                                                model = gitHubUser!!.avatarUrl,
-                                                                                                contentDescription = stringResource(R.string.action_profile),
-                                                                                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                                                                                modifier =
-                                                                                                    Modifier
-                                                                                                        .size(24.dp)
-                                                                                                        .clip(androidx.compose.foundation.shape.CircleShape),
-                                                                                                placeholder = painterResource(id = R.drawable.brand_github),
-                                                                                                error = painterResource(id = R.drawable.brand_github),
-                                                                                            )
+                                                                                            showFabProfileMenu = true
                                                                                         } else {
-                                                                                            Icon(
-                                                                                                painter = painterResource(id = R.drawable.brand_github),
-                                                                                                contentDescription = stringResource(R.string.action_sign_in_github),
-                                                                                            )
+                                                                                            showGitHubAuthSheet = true
                                                                                         }
                                                                                     }
 
                                                                                     DIYTabs.SETTINGS -> {
-                                                                                        Icon(
-                                                                                            painter = painterResource(id = R.drawable.rounded_bug_report_24),
-                                                                                            contentDescription = stringResource(R.string.action_report_bug),
-                                                                                        )
+                                                                                        showBugReportSheet = true
                                                                                     }
 
                                                                                     DIYTabs.FREEZE -> {
-                                                                                        Icon(
-                                                                                            painter = painterResource(id = R.drawable.rounded_search_24),
-                                                                                            contentDescription = stringResource(R.string.label_search_content_description),
-                                                                                        )
+                                                                                        AppRipple.fire(fabCenter)
+                                                                                        isSearchActive = true
                                                                                     }
 
                                                                                     DIYTabs.DIY -> {
-                                                                                        Icon(
-                                                                                            painter = painterResource(id = R.drawable.rounded_add_24),
-                                                                                            contentDescription = stringResource(R.string.diy_editor_new_title),
-                                                                                        )
+                                                                                        showNewAutomationSheet = true
                                                                                     }
 
                                                                                     DIYTabs.MODES -> {
-                                                                                        Icon(
-                                                                                            painter = painterResource(id = R.drawable.rounded_add_24),
-                                                                                            contentDescription = stringResource(R.string.action_new_mode),
-                                                                                        )
+                                                                                        showNewModeSheet = true
+                                                                                    }
+                                                                                }
+                                                                            },
+                                                                            containerColor = fabContainerColor(),
+                                                                            contentColor = fabContentColor(),
+                                                                            shape = MaterialTheme.shapes.large,
+                                                                            elevation =
+                                                                                androidx.compose.material3.FloatingActionButtonDefaults.elevation(
+                                                                                    0.dp,
+                                                                                    0.dp,
+                                                                                    0.dp,
+                                                                                    0.dp,
+                                                                                ),
+                                                                        ) {
+                                                                            val fabKey: Any = if (isDetail) "detail:${detailSpec?.fabIconRes}" else currentTab
+                                                                            AnimatedContent(
+                                                                                targetState = fabKey,
+                                                                                transitionSpec = {
+                                                                                    (fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.6f)) togetherWith
+                                                                                        (fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.6f))
+                                                                                },
+                                                                                label = "fab_icon",
+                                                                            ) { key ->
+                                                                                if (key !is DIYTabs) {
+                                                                                    Icon(
+                                                                                        painter = painterResource(id = detailSpec?.fabIconRes ?: R.drawable.rounded_help_24),
+                                                                                        contentDescription = detailSpec?.fabContentDescription ?: stringResource(R.string.action_help_guide),
+                                                                                    )
+                                                                                } else {
+                                                                                    when (key) {
+                                                                                        DIYTabs.ESSENTIALS -> {
+                                                                                            Icon(
+                                                                                                painter = painterResource(id = R.drawable.rounded_search_24),
+                                                                                                contentDescription = stringResource(R.string.label_search_content_description),
+                                                                                            )
+                                                                                        }
+
+                                                                                        DIYTabs.YOUR_ANDROID -> {
+                                                                                            if (gitHubUser != null) {
+                                                                                                coil.compose.AsyncImage(
+                                                                                                    model = gitHubUser!!.avatarUrl,
+                                                                                                    contentDescription = stringResource(R.string.action_profile),
+                                                                                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                                                                                    modifier =
+                                                                                                        Modifier
+                                                                                                            .size(24.dp)
+                                                                                                            .clip(androidx.compose.foundation.shape.CircleShape),
+                                                                                                    placeholder = painterResource(id = R.drawable.brand_github),
+                                                                                                    error = painterResource(id = R.drawable.brand_github),
+                                                                                                )
+                                                                                            } else {
+                                                                                                Icon(
+                                                                                                    painter = painterResource(id = R.drawable.brand_github),
+                                                                                                    contentDescription = stringResource(R.string.action_sign_in_github),
+                                                                                                )
+                                                                                            }
+                                                                                        }
+
+                                                                                        DIYTabs.SETTINGS -> {
+                                                                                            Icon(
+                                                                                                painter = painterResource(id = R.drawable.rounded_bug_report_24),
+                                                                                                contentDescription = stringResource(R.string.action_report_bug),
+                                                                                            )
+                                                                                        }
+
+                                                                                        DIYTabs.FREEZE -> {
+                                                                                            Icon(
+                                                                                                painter = painterResource(id = R.drawable.rounded_search_24),
+                                                                                                contentDescription = stringResource(R.string.label_search_content_description),
+                                                                                            )
+                                                                                        }
+
+                                                                                        DIYTabs.DIY -> {
+                                                                                            Icon(
+                                                                                                painter = painterResource(id = R.drawable.rounded_add_24),
+                                                                                                contentDescription = stringResource(R.string.diy_editor_new_title),
+                                                                                            )
+                                                                                        }
+
+                                                                                        DIYTabs.MODES -> {
+                                                                                            Icon(
+                                                                                                painter = painterResource(id = R.drawable.rounded_add_24),
+                                                                                                contentDescription = stringResource(R.string.action_new_mode),
+                                                                                            )
+                                                                                        }
                                                                                     }
                                                                                 }
                                                                             }
                                                                         }
                                                                     }
-                                                                }
 
-                                                                if (((!isDetail && currentTab == DIYTabs.YOUR_ANDROID) || pageTab == DIYTabs.YOUR_ANDROID) && gitHubUser != null) {
-                                                                    SegmentedDropdownMenu(
-                                                                        expanded = showFabProfileMenu,
-                                                                        onDismissRequest = { showFabProfileMenu = false },
-                                                                    ) {
-                                                                        SegmentedDropdownMenuItem(
-                                                                            text = { Text(gitHubUser!!.name ?: gitHubUser!!.login) },
-                                                                            onClick = { showFabProfileMenu = false },
-                                                                            leadingIcon = {
-                                                                                Icon(
-                                                                                    painter = painterResource(id = R.drawable.brand_github),
-                                                                                    contentDescription = null,
-                                                                                )
-                                                                            },
-                                                                        )
-                                                                        SegmentedDropdownMenuItem(
-                                                                            text = { TranslatableText(R.string.action_sign_out) },
-                                                                            onClick = {
-                                                                                gitHubAuthViewModel.signOut(context)
-                                                                                showFabProfileMenu = false
-                                                                            },
-                                                                            leadingIcon = {
-                                                                                Icon(
-                                                                                    painter = painterResource(id = R.drawable.rounded_logout_24),
-                                                                                    contentDescription = null,
-                                                                                )
-                                                                            },
-                                                                        )
+                                                                    if (((!isDetail && currentTab == DIYTabs.YOUR_ANDROID) || pageTab == DIYTabs.YOUR_ANDROID) && gitHubUser != null) {
+                                                                        SegmentedDropdownMenu(
+                                                                            expanded = showFabProfileMenu,
+                                                                            onDismissRequest = { showFabProfileMenu = false },
+                                                                        ) {
+                                                                            SegmentedDropdownMenuItem(
+                                                                                text = { Text(gitHubUser!!.name ?: gitHubUser!!.login) },
+                                                                                onClick = { showFabProfileMenu = false },
+                                                                                leadingIcon = {
+                                                                                    Icon(
+                                                                                        painter = painterResource(id = R.drawable.brand_github),
+                                                                                        contentDescription = null,
+                                                                                    )
+                                                                                },
+                                                                            )
+                                                                            SegmentedDropdownMenuItem(
+                                                                                text = { TranslatableText(R.string.action_sign_out) },
+                                                                                onClick = {
+                                                                                    gitHubAuthViewModel.signOut(context)
+                                                                                    showFabProfileMenu = false
+                                                                                },
+                                                                                leadingIcon = {
+                                                                                    Icon(
+                                                                                        painter = painterResource(id = R.drawable.rounded_logout_24),
+                                                                                        contentDescription = null,
+                                                                                    )
+                                                                                },
+                                                                            )
+                                                                        }
                                                                     }
-                                                                }
 
-                                                            }
-                                                        },
-                                                    )
+                                                                }
+                                                            },
+                                                        )
+                                                    }
                                                 }
                                             }
                                         }

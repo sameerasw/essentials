@@ -928,6 +928,30 @@ class SettingsRepository(
         const val KEY_LIVE_WALLPAPER_DOCK_OPACITY = "dock_opacity"
         const val KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS = "dock_corner_radius"
         const val LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT = 32f
+        const val KEY_LIVE_WALLPAPER_GLASS_BLUR = "glass_blur"
+        const val LIVE_WALLPAPER_GLASS_BLUR_DEFAULT = 28f
+        const val KEY_LIVE_WALLPAPER_CLOCK = "clock"
+        const val KEY_LIVE_WALLPAPER_CLOCK_SIZE = "clock_size"
+        const val LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT = 96f
+        const val KEY_LIVE_WALLPAPER_CLOCK_WEIGHT = "clock_weight"
+        const val LIVE_WALLPAPER_CLOCK_WEIGHT_DEFAULT = 700f
+        const val KEY_LIVE_WALLPAPER_CLOCK_WIDTH = "clock_width"
+        const val LIVE_WALLPAPER_CLOCK_WIDTH_DEFAULT = 100f
+        const val KEY_LIVE_WALLPAPER_CLOCK_ROUND = "clock_round"
+        const val LIVE_WALLPAPER_CLOCK_ROUND_DEFAULT = 100f
+        const val KEY_LIVE_WALLPAPER_CLOCK_24H = "clock_24h"
+        const val KEY_LIVE_WALLPAPER_CLOCK_POSITION = "clock_position"
+        const val LIVE_WALLPAPER_CLOCK_POSITION_DEFAULT = 0.22f
+        const val KEY_LIVE_WALLPAPER_CLOCK_GRADE = "clock_grade"
+        const val LIVE_WALLPAPER_CLOCK_GRADE_DEFAULT = 0f
+        const val KEY_LIVE_WALLPAPER_CLOCK_SLANT = "clock_slant"
+        const val LIVE_WALLPAPER_CLOCK_SLANT_DEFAULT = 0f
+        const val KEY_LIVE_WALLPAPER_CLOCK_STRETCH = "clock_stretch"
+        const val LIVE_WALLPAPER_CLOCK_STRETCH_DEFAULT = 1f
+        const val KEY_LIVE_WALLPAPER_CLOCK_LETTER_SPACING = "clock_letter_spacing"
+        const val LIVE_WALLPAPER_CLOCK_LETTER_SPACING_DEFAULT = 0f
+        const val KEY_LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION = "clock_horizontal_position"
+        const val LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION_DEFAULT = 0.5f
         const val KEY_LIVE_WALLPAPER_ALBUM_ART = "album_art"
         const val LIVE_WALLPAPER_ALBUM_ART_NONE = "none"
         const val LIVE_WALLPAPER_ALBUM_ART_LOCK = "lock"
@@ -2984,6 +3008,82 @@ class SettingsRepository(
 
     fun setLiveWallpaperDockCornerRadius(radius: Float) =
         liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS, radius).apply()
+
+    fun getLiveWallpaperGlassBlur(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_GLASS_BLUR, LIVE_WALLPAPER_GLASS_BLUR_DEFAULT)
+
+    fun setLiveWallpaperGlassBlur(radius: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_GLASS_BLUR, radius).apply()
+
+    fun isLiveWallpaperClockEnabled(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK, false)
+
+    fun setLiveWallpaperClockEnabled(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK, enabled).apply()
+
+    fun getLiveWallpaperClockSize(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_SIZE, LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT)
+
+    fun setLiveWallpaperClockSize(size: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_SIZE, size).apply()
+
+    fun getLiveWallpaperClockWeight(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_WEIGHT, LIVE_WALLPAPER_CLOCK_WEIGHT_DEFAULT)
+
+    fun setLiveWallpaperClockWeight(weight: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_WEIGHT, weight).apply()
+
+    fun getLiveWallpaperClockWidth(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_WIDTH, LIVE_WALLPAPER_CLOCK_WIDTH_DEFAULT)
+
+    fun setLiveWallpaperClockWidth(width: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_WIDTH, width).apply()
+
+    fun getLiveWallpaperClockRound(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_ROUND, LIVE_WALLPAPER_CLOCK_ROUND_DEFAULT)
+
+    fun setLiveWallpaperClockRound(round: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_ROUND, round).apply()
+
+    fun isLiveWallpaperClock24h(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK_24H, true)
+
+    fun setLiveWallpaperClock24h(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK_24H, enabled).apply()
+
+    fun getLiveWallpaperClockPosition(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_POSITION, LIVE_WALLPAPER_CLOCK_POSITION_DEFAULT)
+
+    fun setLiveWallpaperClockPosition(position: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_POSITION, position).apply()
+
+    fun getLiveWallpaperClockGrade(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_GRADE, LIVE_WALLPAPER_CLOCK_GRADE_DEFAULT)
+
+    fun setLiveWallpaperClockGrade(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_GRADE, value).apply()
+
+    fun getLiveWallpaperClockSlant(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_SLANT, LIVE_WALLPAPER_CLOCK_SLANT_DEFAULT)
+
+    fun setLiveWallpaperClockSlant(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_SLANT, value).apply()
+
+    fun getLiveWallpaperClockStretch(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_STRETCH, LIVE_WALLPAPER_CLOCK_STRETCH_DEFAULT)
+
+    fun setLiveWallpaperClockStretch(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_STRETCH, value).apply()
+
+    fun getLiveWallpaperClockLetterSpacing(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_LETTER_SPACING, LIVE_WALLPAPER_CLOCK_LETTER_SPACING_DEFAULT)
+
+    fun setLiveWallpaperClockLetterSpacing(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_LETTER_SPACING, value).apply()
+
+    fun getLiveWallpaperClockHorizontalPosition(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION, LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION_DEFAULT)
+
+    fun setLiveWallpaperClockHorizontalPosition(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION, value).apply()
 
     fun getLiveWallpaperAlbumArtMode(): String =
         liveWallpaperPrefs.getString(KEY_LIVE_WALLPAPER_ALBUM_ART, LIVE_WALLPAPER_ALBUM_ART_NONE) ?: LIVE_WALLPAPER_ALBUM_ART_NONE

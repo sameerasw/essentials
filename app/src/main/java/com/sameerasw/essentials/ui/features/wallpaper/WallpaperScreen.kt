@@ -9,31 +9,23 @@
 
 package com.sameerasw.essentials.ui.composables.wallpaper
 
-import com.sameerasw.essentials.translation.TranslatableText
-import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
-import com.sameerasw.essentials.ui.navigation.BottomBarSpec
-import com.sameerasw.essentials.ui.navigation.AppRoute
-import android.content.Intent
-import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
-import com.sameerasw.essentials.ui.core.cards.IconToggleItem
-import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
-import com.sameerasw.essentials.FeatureSettingsActivity
-import com.sameerasw.essentials.services.LiveWallpaperService
-import androidx.compose.ui.unit.Dp
-import android.content.Context
-import android.content.ComponentName
+import android.R as AndroidR
 import android.app.WallpaperManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Rect as AndroidRect
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
-import com.sameerasw.essentials.ui.activities.WallpaperStagingActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -45,27 +37,13 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import kotlin.math.roundToInt
-import com.sameerasw.essentials.services.handlers.WallpaperDockBridge
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.layout.positionInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.geometry.Rect
-import android.graphics.Rect as AndroidRect
-import android.R as AndroidR
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.draw.blur
-import androidx.compose.runtime.collectAsState
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -78,7 +56,9 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -103,65 +83,104 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Slider
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
-import androidx.compose.material3.Slider
-import com.sameerasw.essentials.ui.core.controls.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asComposePath
+import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
+import coil.compose.rememberAsyncImagePainter
+import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.ui.components.EssentialsFloatingToolbar
+import com.sameerasw.essentials.domain.registry.PermissionRegistry
+import com.sameerasw.essentials.services.LiveWallpaperClock
+import com.sameerasw.essentials.services.LiveWallpaperService
+import com.sameerasw.essentials.services.handlers.WallpaperDockBridge
+import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.activities.WallpaperStagingActivity
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
+import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
+import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.controls.Switch
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
+import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.core.sheets.PermissionItem
+import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
-import com.sameerasw.essentials.domain.registry.PermissionRegistry
-import com.sameerasw.essentials.ui.core.sheets.PermissionItem
-import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.navigation.AppRoute
+import com.sameerasw.essentials.ui.navigation.BottomBarSpec
+import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import java.util.Date
+import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -194,6 +213,27 @@ fun WallpaperScreen(
     var dockPadding by remember { mutableFloatStateOf(repository.getLiveWallpaperDockPadding()) }
     var dockOpacity by remember { mutableFloatStateOf(repository.getLiveWallpaperDockOpacity()) }
     var dockCornerRadius by remember { mutableFloatStateOf(repository.getLiveWallpaperDockCornerRadius()) }
+    var glassBlur by remember { mutableFloatStateOf(repository.getLiveWallpaperGlassBlur()) }
+    var clockEnabled by remember { mutableStateOf(repository.isLiveWallpaperClockEnabled()) }
+    var clockSize by remember { mutableFloatStateOf(repository.getLiveWallpaperClockSize()) }
+    var clockWeight by remember { mutableFloatStateOf(repository.getLiveWallpaperClockWeight()) }
+    var clockWidth by remember { mutableFloatStateOf(repository.getLiveWallpaperClockWidth()) }
+    var clockRound by remember { mutableFloatStateOf(repository.getLiveWallpaperClockRound()) }
+    var clock24h by remember { mutableStateOf(repository.isLiveWallpaperClock24h()) }
+    var clockPosition by remember { mutableFloatStateOf(repository.getLiveWallpaperClockPosition()) }
+    var clockHorizontalPosition by remember { mutableFloatStateOf(repository.getLiveWallpaperClockHorizontalPosition()) }
+    var clockStretch by remember { mutableFloatStateOf(repository.getLiveWallpaperClockStretch()) }
+    var clockLetterSpacing by remember { mutableFloatStateOf(repository.getLiveWallpaperClockLetterSpacing()) }
+    var clockSlant by remember { mutableFloatStateOf(repository.getLiveWallpaperClockSlant()) }
+    var clockGrade by remember { mutableFloatStateOf(repository.getLiveWallpaperClockGrade()) }
+    var sheetTopPx by remember { mutableFloatStateOf(Float.NaN) }
+    val clockNow by produceState(System.currentTimeMillis()) {
+        while (true) {
+            delay(60_000L - System.currentTimeMillis() % 60_000L)
+            value = System.currentTimeMillis()
+        }
+    }
+    val clockText = LiveWallpaperClock.format(clock24h, Date(clockNow))
     val liveDockBounds by WallpaperDockBridge.bounds.collectAsState()
     var isAccessibilityGranted by remember { mutableStateOf(PermissionUtils.isAccessibilityServiceEnabled(context)) }
     var showDockPermissionSheet by remember { mutableStateOf(false) }
@@ -202,7 +242,9 @@ fun WallpaperScreen(
     var applyLock by remember { mutableStateOf(repository.getDailyWallpaperApplyLock()) }
 
     var showHelpSheet by remember { mutableStateOf(false) }
-    var showSettingsCard by remember { mutableStateOf(false) }
+    var showSettingsSheet by remember { mutableStateOf(false) }
+    var expandedLiveSection by rememberSaveable { mutableStateOf<String?>(null) }
+    val settingsSheetScroll = rememberScrollState()
     var isDailyLivePreviewExpanded by remember { mutableStateOf(false) }
 
     val pagerState =
@@ -215,6 +257,11 @@ fun WallpaperScreen(
                 },
             pageCount = { 3 },
         )
+    val showLivePreview =
+        isDailyLivePreviewExpanded &&
+            pagerState.currentPage == 1 &&
+            selectedVideo == SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE &&
+            wallpaperInfo != null
 
     val pickerLauncher =
         rememberLauncherForActivityResult(
@@ -609,66 +656,6 @@ fun WallpaperScreen(
                         }
                     }
 
-                    AnimatedVisibility(
-                        visible =
-                            isDailyLivePreviewExpanded &&
-                                selectedVideo == SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE &&
-                                wallpaperInfo != null,
-                        enter = fadeIn(animationSpec = tween(350)) + scaleIn(animationSpec = tween(350), initialScale = 0.92f),
-                        exit = fadeOut(animationSpec = tween(300)) + scaleOut(animationSpec = tween(300), targetScale = 0.92f),
-                    ) {
-                        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                            val previewBlurHeightPx = constraints.maxHeight * progressiveBlurHeight
-                            val previewBlurRadiusPx = with(density) { 28.dp.toPx() }
-                            val previewBlurRadius = if (progressiveBlurEnabled) previewBlurRadiusPx else 0f
-                            SubcomposeAsyncImage(
-                                model = wallpaperInfo?.urlMobile,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier =
-                                    Modifier
-                                        .fillMaxSize()
-                                        .clickable {
-                                            HapticUtil.performUIHaptic(view)
-                                            isDailyLivePreviewExpanded = false
-                                        }.progressiveBlur(
-                                            blurRadius = previewBlurRadius,
-                                            height = previewBlurHeightPx,
-                                            direction = BlurDirection.TOP,
-                                            showGradientOverlay = false,
-                                        ).progressiveBlur(
-                                            blurRadius = previewBlurRadius,
-                                            height = previewBlurHeightPx,
-                                            direction = BlurDirection.BOTTOM,
-                                            showGradientOverlay = false,
-                                        ),
-                                loading = {
-                                    Box(
-                                        modifier =
-                                            Modifier
-                                                .fillMaxSize()
-                                                .background(MaterialTheme.colorScheme.surfaceContainer),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        LoadingIndicator()
-                                    }
-                                },
-                            )
-
-                            if (dockEnabled && isAccessibilityGranted) {
-                                PreviewDock(
-                                    imageUrl = wallpaperInfo?.urlMobile,
-                                    dockBounds = liveDockBounds,
-                                    paddingDp = dockPadding,
-                                    opacity = dockOpacity,
-                                    cornerRadiusDp = dockCornerRadius,
-                                    topPx = with(density) { (statusBarHeight + 96.dp).toPx() },
-                                    containerWidthPx = constraints.maxWidth,
-                                    containerHeightPx = constraints.maxHeight,
-                                )
-                            }
-                        }
-                    }
                 }
             }
         }
@@ -703,6 +690,47 @@ fun WallpaperScreen(
         }
 
         AnimatedVisibility(
+            visible = showLivePreview,
+            enter = fadeIn(animationSpec = tween(350)) + scaleIn(animationSpec = tween(350), initialScale = 0.92f),
+            exit = fadeOut(animationSpec = tween(300)) + scaleOut(animationSpec = tween(300), targetScale = 0.92f),
+            modifier = Modifier.zIndex(4f),
+        ) {
+            LiveWallpaperHomePreview(
+                imageUrl = wallpaperInfo?.urlMobile,
+                progressiveBlurEnabled = progressiveBlurEnabled,
+                progressiveBlurHeight = progressiveBlurHeight,
+                showDock = dockEnabled && isAccessibilityGranted && (!showSettingsSheet || expandedLiveSection == LIVE_SECTION_DOCK),
+                dockBounds = liveDockBounds,
+                dockAnchorBottomPx = {
+                    if (showSettingsSheet && !sheetTopPx.isNaN()) sheetTopPx - with(density) { 48.dp.toPx() } else null
+                },
+                dockPadding = dockPadding,
+                dockCornerRadius = dockCornerRadius,
+                showClock = clockEnabled && (!showSettingsSheet || expandedLiveSection == LIVE_SECTION_CLOCK),
+                clockText = clockText,
+                clockStyle =
+                    LiveWallpaperClock.Style(
+                        sizePx = with(density) { clockSize.dp.toPx() },
+                        weight = clockWeight,
+                        width = clockWidth,
+                        round = clockRound,
+                        grade = clockGrade,
+                        slant = clockSlant,
+                        stretch = clockStretch,
+                        letterSpacing = clockLetterSpacing,
+                        xFraction = clockHorizontalPosition,
+                        yFraction = clockPosition,
+                    ),
+                glassOpacity = dockOpacity,
+                glassBlur = glassBlur,
+                onTap = {
+                    HapticUtil.performUIHaptic(view)
+                    isDailyLivePreviewExpanded = false
+                },
+            )
+        }
+
+        AnimatedVisibility(
             visible = (pagerState.currentPage == 0 && wallpaperInfo != null) || pagerState.currentPage == 1,
             enter =
                 fadeIn(animationSpec = tween(400)) +
@@ -724,326 +752,13 @@ fun WallpaperScreen(
                 Modifier
                     .align(Alignment.BottomCenter)
                     .padding(horizontal = 24.dp)
-                    .padding(top = statusBarHeight + 16.dp, bottom = 96.dp + bottomPadding)
+                    .padding(bottom = 96.dp + bottomPadding)
                     .zIndex(2f),
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                AnimatedVisibility(
-                    visible = showSettingsCard,
-                    modifier = Modifier.weight(1f, fill = false),
-                    enter =
-                        expandVertically(animationSpec = tween(300)) +
-                            fadeIn(
-                                animationSpec =
-                                    tween(
-                                        300,
-                                    ),
-                            ),
-                    exit =
-                        shrinkVertically(animationSpec = tween(300)) +
-                            fadeOut(
-                                animationSpec =
-                                    tween(
-                                        300,
-                                    ),
-                            ),
-                ) {
-                    Column(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 12.dp)
-                                .clip(RoundedCornerShape(24.dp))
-                                .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                    ) {
-                        val hasCustomVideos = repository.getLiveWallpaperCustomVideos().isNotEmpty()
-                        val isDailyLive = selectedVideo == SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE
-                        val lastLiveIndex = (if (isDailyLive) 2 else 0) + if (hasCustomVideos) 1 else 0
-                        if (pagerState.currentPage == 0) {
-                            WallpaperSettingsSection(shape = wallpaperSectionShape(0, 1)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                ) {
-                                    Column(
-                                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                                    ) {
-                                        TranslatableText(
-                                            stringResId = R.string.label_wallpaper_auto_update,
-                                            style =
-                                                MaterialTheme.typography.titleMedium.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                ),
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                        )
-                                        if (isAutoUpdateEnabled && !dailyWallpaperAutoUpdateTime.isNullOrEmpty()) {
-                                            val timeText =
-                                                if (isDailyWallpaperShowLastTime) {
-                                                    stringResource(
-                                                        R.string.label_wallpaper_last_checked,
-                                                        dailyWallpaperLastCheckedFormatted,
-                                                    )
-                                                } else {
-                                                    val showTime =
-                                                        if (dailyWallpaperNextAutoUpdateTime > 0L) {
-                                                            stringResource(
-                                                                R.string.label_wallpaper_hours,
-                                                                dailyWallpaperNextAutoUpdateTime.toInt(),
-                                                            )
-                                                        } else {
-                                                            stringResource(R.string.label_wallpaper_a_few_minutes)
-                                                        }
-                                                    stringResource(
-                                                        R.string.label_wallpaper_next_check,
-                                                        showTime,
-                                                    )
-                                                }
-                                            Text(
-                                                text = timeText,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier =
-                                                    Modifier.clickable(
-                                                        enabled = true,
-                                                        onClick = {
-                                                            HapticUtil.performUIHaptic(view)
-                                                            viewModel.setDailyWallpaperShowLastTime()
-                                                        },
-                                                    ),
-                                            )
-                                        }
-                                    }
-                                    Switch(
-                                        checked = isAutoUpdateEnabled,
-                                        onCheckedChange = { checked ->
-                                            HapticUtil.performUIHaptic(view)
-                                            viewModel.setDailyWallpaperAutoUpdate(
-                                                checked,
-                                                context,
-                                            )
-                                        },
-                                    )
-                                }
-                            }
-                            WallpaperSettingsSection(shape = wallpaperSectionShape(1, 1)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement =
-                                        Arrangement.spacedBy(
-                                            ButtonGroupDefaults.ConnectedSpaceBetween,
-                                        ),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    ToggleButton(
-                                        checked = applyHome,
-                                        onCheckedChange = {
-                                            if (!applyHome || applyLock) {
-                                                HapticUtil.performUIHaptic(view)
-                                                applyHome = !applyHome
-                                                repository.setDailyWallpaperApplyHome(applyHome)
-                                            }
-                                        },
-                                        shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
-                                        modifier = Modifier.weight(1f),
-                                    ) {
-                                        TranslatableText(R.string.wallpaper_home_screen)
-                                    }
-                                    ToggleButton(
-                                        checked = applyLock,
-                                        onCheckedChange = {
-                                            if (!applyLock || applyHome) {
-                                                HapticUtil.performUIHaptic(view)
-                                                applyLock = !applyLock
-                                                repository.setDailyWallpaperApplyLock(applyLock)
-                                            }
-                                        },
-                                        shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
-                                        modifier = Modifier.weight(1f),
-                                    ) {
-                                        TranslatableText(R.string.wallpaper_lock_screen)
-                                    }
-                                }
-                            }
-                        } else if (isDailyLive) {
-                            WallpaperSettingsSection(shape = wallpaperSectionShape(0, lastLiveIndex)) {
-                                WallpaperSwitchRow(
-                                    titleRes = R.string.live_wallpaper_progressive_blur,
-                                    checked = progressiveBlurEnabled,
-                                    onCheckedChange = { checked ->
-                                        HapticUtil.performUIHaptic(view)
-                                        progressiveBlurEnabled = checked
-                                        repository.setLiveWallpaperProgressiveBlurEnabled(checked)
-                                    },
-                                )
-                                AnimatedVisibility(
-                                    visible = progressiveBlurEnabled,
-                                    enter = expandVertically(animationSpec = tween(300)) + fadeIn(animationSpec = tween(300)),
-                                    exit = shrinkVertically(animationSpec = tween(300)) + fadeOut(animationSpec = tween(300)),
-                                ) {
-                                    WallpaperSliderRow(
-                                        titleRes = R.string.live_wallpaper_blur_height,
-                                        iconRes = R.drawable.rounded_blur_linear_24,
-                                        value = progressiveBlurHeight,
-                                        valueRange = 0.05f..0.4f,
-                                        onValueChange = {
-                                            progressiveBlurHeight = it
-                                            HapticUtil.performSliderHaptic(view)
-                                        },
-                                        onValueChangeFinished = {
-                                            repository.setLiveWallpaperProgressiveBlurHeight(progressiveBlurHeight)
-                                        },
-                                    )
-                                }
-                            }
-                            WallpaperSettingsSection(shape = wallpaperSectionShape(1, lastLiveIndex)) {
-                                WallpaperSwitchRow(
-                                    titleRes = R.string.live_wallpaper_zoom_effect,
-                                    checked = zoomEffectEnabled,
-                                    onCheckedChange = { checked ->
-                                        HapticUtil.performUIHaptic(view)
-                                        zoomEffectEnabled = checked
-                                        repository.setLiveWallpaperZoomEffectEnabled(checked)
-                                    },
-                                )
-                            }
-                            WallpaperSettingsSection(shape = wallpaperSectionShape(2, lastLiveIndex)) {
-                                WallpaperSwitchRow(
-                                    titleRes = R.string.live_wallpaper_dock,
-                                    checked = dockEnabled && isAccessibilityGranted,
-                                    onCheckedChange = { checked ->
-                                        HapticUtil.performUIHaptic(view)
-                                        if (checked && !isAccessibilityGranted) {
-                                            showDockPermissionSheet = true
-                                        } else {
-                                            dockEnabled = checked
-                                            repository.setLiveWallpaperDockEnabled(checked)
-                                        }
-                                    },
-                                )
-                                AnimatedVisibility(
-                                    visible = dockEnabled && isAccessibilityGranted,
-                                    enter = expandVertically(animationSpec = tween(300)) + fadeIn(animationSpec = tween(300)),
-                                    exit = shrinkVertically(animationSpec = tween(300)) + fadeOut(animationSpec = tween(300)),
-                                ) {
-                                    Column {
-                                        WallpaperSliderRow(
-                                            titleRes = R.string.live_wallpaper_dock_padding,
-                                            iconRes = R.drawable.rounded_padding_24,
-                                            value = dockPadding,
-                                            valueRange = 0f..32f,
-                                            onValueChange = {
-                                                dockPadding = it
-                                                HapticUtil.performSliderHaptic(view)
-                                            },
-                                            onValueChangeFinished = {
-                                                repository.setLiveWallpaperDockPadding(dockPadding)
-                                            },
-                                        )
-                                        WallpaperSliderRow(
-                                            titleRes = R.string.live_wallpaper_dock_opacity,
-                                            iconRes = R.drawable.rounded_opacity_24,
-                                            value = dockOpacity,
-                                            valueRange = 0f..1f,
-                                            onValueChange = {
-                                                dockOpacity = it
-                                                HapticUtil.performSliderHaptic(view)
-                                            },
-                                            onValueChangeFinished = {
-                                                repository.setLiveWallpaperDockOpacity(dockOpacity)
-                                            },
-                                        )
-                                        WallpaperSliderRow(
-                                            titleRes = R.string.live_wallpaper_dock_corner_radius,
-                                            iconRes = R.drawable.rounded_rounded_corner_24,
-                                            value = dockCornerRadius,
-                                            valueRange = 0f..48f,
-                                            onValueChange = {
-                                                dockCornerRadius = it
-                                                HapticUtil.performSliderHaptic(view)
-                                            },
-                                            onValueChangeFinished = {
-                                                repository.setLiveWallpaperDockCornerRadius(dockCornerRadius)
-                                            },
-                                        )
-                                    }
-                                }
-                            }
-                        } else {
-                            WallpaperSettingsSection(shape = wallpaperSectionShape(0, lastLiveIndex)) {
-                                TranslatableText(
-                                    stringResId = R.string.live_wallpaper_playback_trigger_title,
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-
-                                val options =
-                                    listOf(
-                                        SettingsRepository.LIVE_WALLPAPER_TRIGGER_UNLOCK to
-                                            stringResource(
-                                                R.string.live_wallpaper_trigger_unlock,
-                                            ),
-                                        SettingsRepository.LIVE_WALLPAPER_TRIGGER_SCREEN_ON to
-                                            stringResource(
-                                                R.string.live_wallpaper_trigger_screen_on,
-                                            ),
-                                    )
-
-                                SegmentedPicker(
-                                    items = options,
-                                    selectedItem =
-                                        options.find { it.first == playbackTrigger }
-                                            ?: options.first(),
-                                    onItemSelected = { option ->
-                                        HapticUtil.performUIHaptic(view)
-                                        playbackTrigger = option.first
-                                        repository.saveLiveWallpaperPlaybackTrigger(option.first)
-                                    },
-                                    labelProvider = { it.second },
-                                    containerColor = Color.Transparent,
-                                    contentPadding = PaddingValues(0.dp),
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                            }
-                        }
-
-                        if (pagerState.currentPage != 0 && hasCustomVideos) {
-                            Button(
-                                onClick = {
-                                    HapticUtil.performHeavyHaptic(view)
-                                    repository.saveLiveWallpaperCustomVideos(emptyList())
-                                    availableVideos =
-                                        repository.getLiveWallpaperAvailableVideos()
-                                    selectedVideo =
-                                        repository.getLiveWallpaperSelectedVideo()
-                                },
-                                colors =
-                                    ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                                    ),
-                                shape = wallpaperSectionShape(lastLiveIndex, lastLiveIndex),
-                                modifier =
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .height(56.dp),
-                            ) {
-                                Icon(
-                                    painter = painterResource(id = R.drawable.rounded_delete_24),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                TranslatableText(stringResId = R.string.label_clear_custom_videos)
-                            }
-                        }
-                    }
-                }
-
                 SplitButtonLayout(
                     leadingButton = {
                         SplitButtonDefaults.LeadingButton(
@@ -1085,14 +800,20 @@ fun WallpaperScreen(
                         SplitButtonDefaults.TrailingButton(
                             onClick = {
                                 HapticUtil.performUIHaptic(view)
-                                showSettingsCard = !showSettingsCard
+                                if (pagerState.currentPage == 1 &&
+                                    selectedVideo == SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE &&
+                                    wallpaperInfo != null
+                                ) {
+                                    isDailyLivePreviewExpanded = true
+                                }
+                                showSettingsSheet = true
                             },
                             modifier = Modifier.height(56.dp),
                         ) {
                             Icon(
                                 painter =
                                     painterResource(
-                                        id = if (showSettingsCard) R.drawable.rounded_keyboard_arrow_down_24 else R.drawable.rounded_keyboard_arrow_up_24,
+                                        id = R.drawable.rounded_settings_24,
                                     ),
                                 contentDescription = stringResource(R.string.label_options),
                                 modifier = Modifier.size(24.dp),
@@ -1110,8 +831,488 @@ fun WallpaperScreen(
                     title = stringResource(R.string.feat_daily_wallpaper_title),
                     onBack = onBack,
                     onHelpClick = { showHelpSheet = true },
+                    hidden = showLivePreview,
                 ),
         )
+
+        if (showSettingsSheet) {
+            EssentialsBottomSheet(
+                onDismissRequest = {
+                    showSettingsSheet = false
+                    sheetTopPx = Float.NaN
+                },
+                scrimColor = Color.Transparent,
+            ) {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.5f)
+                            .onGloballyPositioned { sheetTopPx = it.positionInWindow().y }
+                            .verticalScroll(settingsSheetScroll)
+                            .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    val hasCustomVideos = repository.getLiveWallpaperCustomVideos().isNotEmpty()
+                    val isDailyLive = selectedVideo == SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE
+                    val lastLiveIndex = (if (isDailyLive) 3 else 0) + if (hasCustomVideos) 1 else 0
+                    if (pagerState.currentPage == 0) {
+                        WallpaperSettingsSection(shape = wallpaperSectionShape(0, 1)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                ) {
+                                    TranslatableText(
+                                        stringResId = R.string.label_wallpaper_auto_update,
+                                        style =
+                                            MaterialTheme.typography.titleMedium.copy(
+                                                fontWeight = FontWeight.Bold,
+                                            ),
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                    if (isAutoUpdateEnabled && !dailyWallpaperAutoUpdateTime.isNullOrEmpty()) {
+                                        val timeText =
+                                            if (isDailyWallpaperShowLastTime) {
+                                                stringResource(
+                                                    R.string.label_wallpaper_last_checked,
+                                                    dailyWallpaperLastCheckedFormatted,
+                                                )
+                                            } else {
+                                                val showTime =
+                                                    if (dailyWallpaperNextAutoUpdateTime > 0L) {
+                                                        stringResource(
+                                                            R.string.label_wallpaper_hours,
+                                                            dailyWallpaperNextAutoUpdateTime.toInt(),
+                                                        )
+                                                    } else {
+                                                        stringResource(R.string.label_wallpaper_a_few_minutes)
+                                                    }
+                                                stringResource(
+                                                    R.string.label_wallpaper_next_check,
+                                                    showTime,
+                                                )
+                                            }
+                                        Text(
+                                            text = timeText,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier =
+                                                Modifier.clickable(
+                                                    enabled = true,
+                                                    onClick = {
+                                                        HapticUtil.performUIHaptic(view)
+                                                        viewModel.setDailyWallpaperShowLastTime()
+                                                    },
+                                                ),
+                                        )
+                                    }
+                                }
+                                Switch(
+                                    checked = isAutoUpdateEnabled,
+                                    onCheckedChange = { checked ->
+                                        HapticUtil.performUIHaptic(view)
+                                        viewModel.setDailyWallpaperAutoUpdate(
+                                            checked,
+                                            context,
+                                        )
+                                    },
+                                )
+                            }
+                        }
+                        WallpaperSettingsSection(shape = wallpaperSectionShape(1, 1)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement =
+                                    Arrangement.spacedBy(
+                                        ButtonGroupDefaults.ConnectedSpaceBetween,
+                                    ),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                ToggleButton(
+                                    checked = applyHome,
+                                    onCheckedChange = {
+                                        if (!applyHome || applyLock) {
+                                            HapticUtil.performUIHaptic(view)
+                                            applyHome = !applyHome
+                                            repository.setDailyWallpaperApplyHome(applyHome)
+                                        }
+                                    },
+                                    shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    TranslatableText(R.string.wallpaper_home_screen)
+                                }
+                                ToggleButton(
+                                    checked = applyLock,
+                                    onCheckedChange = {
+                                        if (!applyLock || applyHome) {
+                                            HapticUtil.performUIHaptic(view)
+                                            applyLock = !applyLock
+                                            repository.setDailyWallpaperApplyLock(applyLock)
+                                        }
+                                    },
+                                    shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    TranslatableText(R.string.wallpaper_lock_screen)
+                                }
+                            }
+                        }
+                    } else if (isDailyLive) {
+                        LiveSettingExpandableSection(
+                            titleRes = R.string.live_wallpaper_progressive_blur,
+                            checked = progressiveBlurEnabled,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performUIHaptic(view)
+                                progressiveBlurEnabled = checked
+                                repository.setLiveWallpaperProgressiveBlurEnabled(checked)
+                                expandedLiveSection = if (checked) LIVE_SECTION_BLUR else expandedLiveSection.takeUnless { it == LIVE_SECTION_BLUR }
+                            },
+                            expanded = expandedLiveSection == LIVE_SECTION_BLUR,
+                            onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_BLUR else null },
+                            shape = wallpaperSectionShape(0, lastLiveIndex),
+                        ) {
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_blur_height,
+                                value = progressiveBlurHeight,
+                                valueRange = 0.05f..0.4f,
+                                onValueChange = {
+                                    progressiveBlurHeight = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperProgressiveBlurHeight(progressiveBlurHeight)
+                                },
+                            )
+                        }
+                        WallpaperSettingsSection(shape = wallpaperSectionShape(1, lastLiveIndex)) {
+                            WallpaperSwitchRow(
+                                titleRes = R.string.live_wallpaper_zoom_effect,
+                                checked = zoomEffectEnabled,
+                                onCheckedChange = { checked ->
+                                    HapticUtil.performUIHaptic(view)
+                                    zoomEffectEnabled = checked
+                                    repository.setLiveWallpaperZoomEffectEnabled(checked)
+                                },
+                            )
+                        }
+                        LiveSettingExpandableSection(
+                            titleRes = R.string.live_wallpaper_dock,
+                            checked = dockEnabled && isAccessibilityGranted,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performUIHaptic(view)
+                                if (checked && !isAccessibilityGranted) {
+                                    showDockPermissionSheet = true
+                                } else {
+                                    dockEnabled = checked
+                                    repository.setLiveWallpaperDockEnabled(checked)
+                                    expandedLiveSection = if (checked) LIVE_SECTION_DOCK else expandedLiveSection.takeUnless { it == LIVE_SECTION_DOCK }
+                                }
+                            },
+                            expanded = expandedLiveSection == LIVE_SECTION_DOCK,
+                            onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_DOCK else null },
+                            shape = wallpaperSectionShape(2, lastLiveIndex),
+                        ) {
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_dock_padding,
+                                value = dockPadding,
+                                valueRange = 0f..32f,
+                                onValueChange = {
+                                    dockPadding = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperDockPadding(dockPadding)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_dock_corner_radius,
+                                value = dockCornerRadius,
+                                valueRange = 0f..48f,
+                                onValueChange = {
+                                    dockCornerRadius = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperDockCornerRadius(dockCornerRadius)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_glass_opacity,
+                                value = dockOpacity,
+                                valueRange = 0f..1f,
+                                onValueChange = {
+                                    dockOpacity = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperDockOpacity(dockOpacity)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_glass_blur,
+                                value = glassBlur,
+                                valueRange = 0f..64f,
+                                onValueChange = {
+                                    glassBlur = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperGlassBlur(glassBlur)
+                                },
+                            )
+                        }
+                        LiveSettingExpandableSection(
+                            titleRes = R.string.live_wallpaper_clock,
+                            checked = clockEnabled,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performUIHaptic(view)
+                                clockEnabled = checked
+                                repository.setLiveWallpaperClockEnabled(checked)
+                                expandedLiveSection = if (checked) LIVE_SECTION_CLOCK else expandedLiveSection.takeUnless { it == LIVE_SECTION_CLOCK }
+                            },
+                            expanded = expandedLiveSection == LIVE_SECTION_CLOCK,
+                            onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_CLOCK else null },
+                            shape = wallpaperSectionShape(3, lastLiveIndex),
+                        ) {
+                            val formats =
+                                listOf(
+                                    false to stringResource(R.string.live_wallpaper_clock_12h),
+                                    true to stringResource(R.string.live_wallpaper_clock_24h),
+                                )
+                            SegmentedPicker(
+                                items = formats,
+                                selectedItem = formats.first { it.first == clock24h },
+                                onItemSelected = { option ->
+                                    HapticUtil.performUIHaptic(view)
+                                    clock24h = option.first
+                                    repository.setLiveWallpaperClock24h(option.first)
+                                },
+                                labelProvider = { it.second },
+                                containerColor = Color.Transparent,
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_size,
+                                value = clockSize,
+                                valueRange = 24f..400f,
+                                onValueChange = {
+                                    clockSize = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockSize(clockSize)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_position,
+                                value = clockPosition,
+                                valueRange = 0.05f..0.95f,
+                                onValueChange = {
+                                    clockPosition = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockPosition(clockPosition)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_horizontal_position,
+                                value = clockHorizontalPosition,
+                                valueRange = 0.05f..0.95f,
+                                onValueChange = {
+                                    clockHorizontalPosition = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockHorizontalPosition(clockHorizontalPosition)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_weight,
+                                value = clockWeight,
+                                valueRange = 1f..1000f,
+                                onValueChange = {
+                                    clockWeight = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockWeight(clockWeight)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_width,
+                                value = clockWidth,
+                                valueRange = 25f..151f,
+                                onValueChange = {
+                                    clockWidth = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockWidth(clockWidth)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_stretch,
+                                value = clockStretch,
+                                valueRange = 0.5f..2f,
+                                onValueChange = {
+                                    clockStretch = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockStretch(clockStretch)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_letter_spacing,
+                                value = clockLetterSpacing,
+                                valueRange = -0.2f..0.5f,
+                                onValueChange = {
+                                    clockLetterSpacing = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockLetterSpacing(clockLetterSpacing)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_round,
+                                value = clockRound,
+                                valueRange = 0f..100f,
+                                onValueChange = {
+                                    clockRound = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockRound(clockRound)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_slant,
+                                value = clockSlant,
+                                valueRange = -10f..0f,
+                                onValueChange = {
+                                    clockSlant = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockSlant(clockSlant)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_clock_grade,
+                                value = clockGrade,
+                                valueRange = 0f..100f,
+                                onValueChange = {
+                                    clockGrade = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperClockGrade(clockGrade)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_glass_opacity,
+                                value = dockOpacity,
+                                valueRange = 0f..1f,
+                                onValueChange = {
+                                    dockOpacity = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperDockOpacity(dockOpacity)
+                                },
+                            )
+                            WallpaperSliderRow(
+                                titleRes = R.string.live_wallpaper_glass_blur,
+                                value = glassBlur,
+                                valueRange = 0f..64f,
+                                onValueChange = {
+                                    glassBlur = it
+                                    HapticUtil.performSliderHaptic(view)
+                                },
+                                onValueChangeFinished = {
+                                    repository.setLiveWallpaperGlassBlur(glassBlur)
+                                },
+                            )
+                        }
+                    } else {
+                        WallpaperSettingsSection(shape = wallpaperSectionShape(0, lastLiveIndex)) {
+                            TranslatableText(
+                                stringResId = R.string.live_wallpaper_playback_trigger_title,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+
+                            val options =
+                                listOf(
+                                    SettingsRepository.LIVE_WALLPAPER_TRIGGER_UNLOCK to
+                                        stringResource(
+                                            R.string.live_wallpaper_trigger_unlock,
+                                        ),
+                                    SettingsRepository.LIVE_WALLPAPER_TRIGGER_SCREEN_ON to
+                                        stringResource(
+                                            R.string.live_wallpaper_trigger_screen_on,
+                                        ),
+                                )
+
+                            SegmentedPicker(
+                                items = options,
+                                selectedItem =
+                                    options.find { it.first == playbackTrigger }
+                                        ?: options.first(),
+                                onItemSelected = { option ->
+                                    HapticUtil.performUIHaptic(view)
+                                    playbackTrigger = option.first
+                                    repository.saveLiveWallpaperPlaybackTrigger(option.first)
+                                },
+                                labelProvider = { it.second },
+                                containerColor = Color.Transparent,
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+
+                    if (pagerState.currentPage != 0 && hasCustomVideos) {
+                        Button(
+                            onClick = {
+                                HapticUtil.performHeavyHaptic(view)
+                                repository.saveLiveWallpaperCustomVideos(emptyList())
+                                availableVideos =
+                                    repository.getLiveWallpaperAvailableVideos()
+                                selectedVideo =
+                                    repository.getLiveWallpaperSelectedVideo()
+                            },
+                            colors =
+                                ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.errorContainer,
+                                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                                ),
+                            shape = wallpaperSectionShape(lastLiveIndex, lastLiveIndex),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .height(56.dp),
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_delete_24),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            TranslatableText(stringResId = R.string.label_clear_custom_videos)
+                        }
+                    }
+                }
+            }
+        }
 
         if (showHelpSheet) {
             WallpaperHelpBottomSheet(
@@ -1544,12 +1745,14 @@ fun DailyWallpaperLiveItem(
 
 @Composable
 private fun PreviewDock(
-    imageUrl: String?,
+    painter: Painter,
     dockBounds: AndroidRect?,
+    anchorBottomPx: () -> Float?,
     paddingDp: Float,
     opacity: Float,
     cornerRadiusDp: Float,
-    topPx: Float,
+    blurDp: Float,
+    bottomInsetPx: Float,
     containerWidthPx: Int,
     containerHeightPx: Int,
 ) {
@@ -1557,27 +1760,27 @@ private fun PreviewDock(
     var originInWindow by remember { mutableStateOf(Offset.Zero) }
 
     val paddingPx = with(density) { paddingDp.dp.toPx() }
-    // real dock width and icon size when known, but placed near the top so the floating controls never cover it
-    val iconsRect =
+    val realIconsRect =
         dockBounds?.let {
-            val top = topPx + paddingPx
             Rect(
                 it.left - originInWindow.x,
-                top,
+                it.top - originInWindow.y,
                 it.right - originInWindow.x,
-                top + it.height(),
+                it.bottom - originInWindow.y,
             )
         } ?: with(density) {
             val iconSize = 56.dp.toPx()
             val width = iconSize * 4 + 28.dp.toPx() * 3
-            val top = topPx + paddingPx
+            val bottom = containerHeightPx - bottomInsetPx - 24.dp.toPx()
             Rect(
                 (containerWidthPx - width) / 2f,
-                top,
+                bottom - iconSize,
                 (containerWidthPx + width) / 2f,
-                top + iconSize,
+                bottom,
             )
         }
+    val iconsRect = realIconsRect
+    val shiftY: () -> Int = { anchorBottomPx()?.let { (it - paddingPx - iconsRect.bottom).roundToInt() } ?: 0 }
     val iconCount = (iconsRect.width / (iconsRect.height * 1.25f)).roundToInt().coerceIn(1, 7)
     val container =
         Rect(
@@ -1613,12 +1816,12 @@ private fun PreviewDock(
         Box(
             modifier =
                 Modifier
-                    .offset { IntOffset(container.left.roundToInt(), container.top.roundToInt()) }
+                    .offset { IntOffset(container.left.roundToInt(), container.top.roundToInt() + shiftY()) }
                     .size(with(density) { container.width.toDp() }, with(density) { container.height.toDp() })
                     .clip(shape),
         ) {
-            SubcomposeAsyncImage(
-                model = imageUrl,
+            Image(
+                painter = painter,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier =
@@ -1626,16 +1829,15 @@ private fun PreviewDock(
                         .layout { measurable, constraints ->
                             val placeable = measurable.measure(Constraints.fixed(containerWidthPx, containerHeightPx))
                             layout(constraints.maxWidth, constraints.maxHeight) {
-                                placeable.place(-container.left.roundToInt(), -container.top.roundToInt())
+                                placeable.place(-container.left.roundToInt(), -container.top.roundToInt() - shiftY())
                             }
-                        }.blur(28.dp),
+                        }.blur(blurDp.dp),
             )
             Box(
                 modifier =
                     Modifier
                         .matchParentSize()
-                        .background(tintColor.copy(alpha = opacity))
-                        .border(1.dp, Color.White.copy(alpha = opacity * if (isNight) 0.25f else 0.7f), shape),
+                        .background(tintColor.copy(alpha = opacity)),
             )
             Row(
                 modifier =
@@ -1682,9 +1884,9 @@ private fun WallpaperSettingsSection(
             Modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+                .background(MaterialTheme.colorScheme.surfaceBright)
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         content = content,
     )
 }
@@ -1712,7 +1914,6 @@ private fun WallpaperSwitchRow(
 @Composable
 private fun WallpaperSliderRow(
     titleRes: Int,
-    iconRes: Int,
     value: Float,
     valueRange: ClosedFloatingPointRange<Float>,
     onValueChange: (Float) -> Unit,
@@ -1723,11 +1924,12 @@ private fun WallpaperSliderRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(
-            painter = painterResource(id = iconRes),
-            contentDescription = stringResource(titleRes),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(24.dp),
+        TranslatableText(
+            stringResId = titleRes,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+            modifier = Modifier.width(112.dp),
         )
         Slider(
             value = value,
@@ -1889,3 +2091,284 @@ private fun WallpaperMusicPage(
     }
 }
 
+private const val LIVE_SECTION_BLUR = "blur"
+private const val LIVE_SECTION_DOCK = "dock"
+private const val LIVE_SECTION_CLOCK = "clock"
+
+@Composable
+private fun LiveSettingExpandableSection(
+    titleRes: Int,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    shape: RoundedCornerShape,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val view = LocalView.current
+    val open = expanded
+    val chevronRotation by animateFloatAsState(if (open) 180f else 0f, label = "section_chevron")
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(MaterialTheme.colorScheme.surfaceBright),
+    ) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        HapticUtil.performUIHaptic(view)
+                        onExpandedChange(!expanded)
+                    }.padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            TranslatableText(
+                stringResId = titleRes,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                painter = painterResource(id = R.drawable.rounded_keyboard_arrow_down_24),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.rotate(chevronRotation),
+            )
+            Switch(checked = checked, onCheckedChange = onCheckedChange)
+        }
+        AnimatedVisibility(
+            visible = open,
+            enter = expandVertically(animationSpec = tween(300)) + fadeIn(animationSpec = tween(300)),
+            exit = shrinkVertically(animationSpec = tween(300)) + fadeOut(animationSpec = tween(300)),
+        ) {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+                content = content,
+            )
+        }
+    }
+}
+
+@Composable
+private fun LiveWallpaperHomePreview(
+    imageUrl: String?,
+    progressiveBlurEnabled: Boolean,
+    progressiveBlurHeight: Float,
+    showDock: Boolean,
+    dockBounds: AndroidRect?,
+    dockAnchorBottomPx: () -> Float?,
+    dockPadding: Float,
+    dockCornerRadius: Float,
+    showClock: Boolean,
+    clockText: String,
+    clockStyle: LiveWallpaperClock.Style,
+    glassOpacity: Float,
+    glassBlur: Float,
+    onTap: () -> Unit,
+) {
+    val density = LocalDensity.current
+    val painter = rememberAsyncImagePainter(imageUrl)
+    val bottomInsetPx = with(density) { WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding().toPx() }
+    BoxWithConstraints(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(Color.Black)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onTap,
+                ),
+    ) {
+        val widthPx = constraints.maxWidth
+        val heightPx = constraints.maxHeight
+        Image(
+            painter = painter,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+        if (progressiveBlurEnabled) {
+            val edgePx = heightPx * progressiveBlurHeight.coerceIn(0.02f, 0.5f)
+            PreviewProgressiveEdge(painter, widthPx, heightPx, edgePx, top = true)
+            PreviewProgressiveEdge(painter, widthPx, heightPx, edgePx, top = false)
+        }
+        if (showDock) {
+            PreviewDock(
+                painter = painter,
+                dockBounds = dockBounds,
+                anchorBottomPx = dockAnchorBottomPx,
+                paddingDp = dockPadding,
+                opacity = glassOpacity,
+                cornerRadiusDp = dockCornerRadius,
+                blurDp = glassBlur,
+                bottomInsetPx = bottomInsetPx,
+                containerWidthPx = widthPx,
+                containerHeightPx = heightPx,
+            )
+        }
+        if (showClock) {
+            PreviewGlassClock(
+                painter = painter,
+                text = clockText,
+                style = clockStyle,
+                opacity = glassOpacity,
+                blurDp = glassBlur,
+                widthPx = widthPx,
+                heightPx = heightPx,
+            )
+        }
+        if (painter.state is AsyncImagePainter.State.Loading) {
+            LoadingIndicator(modifier = Modifier.align(Alignment.Center))
+        }
+    }
+}
+
+@Composable
+private fun BoxScope.PreviewProgressiveEdge(
+    painter: Painter,
+    widthPx: Int,
+    heightPx: Int,
+    edgePx: Float,
+    top: Boolean,
+) {
+    val density = LocalDensity.current
+    val edge = edgePx.toInt().coerceIn(1, heightPx)
+    val offsetY = if (top) 0 else heightPx - edge
+    val edgeDp = with(density) { edge.toDp() }
+    val alignment = if (top) Alignment.TopStart else Alignment.BottomStart
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val maxRadius = density.density * PREVIEW_EDGE_BLUR_DP
+        for (step in 0 until PREVIEW_EDGE_BLUR_STEPS) {
+            val effect =
+                remember(step, edge, top, maxRadius) {
+                    val radius = maxRadius * (step + 1) / PREVIEW_EDGE_BLUR_STEPS
+                    val fullUntil = edge * (1f - (step + 1f) / PREVIEW_EDGE_BLUR_STEPS)
+                    val goneAt = edge * (1f - step.toFloat() / PREVIEW_EDGE_BLUR_STEPS)
+                    val mask =
+                        if (top) {
+                            android.graphics.LinearGradient(
+                                0f, fullUntil, 0f, goneAt,
+                                android.graphics.Color.BLACK, android.graphics.Color.TRANSPARENT,
+                                android.graphics.Shader.TileMode.CLAMP,
+                            )
+                        } else {
+                            android.graphics.LinearGradient(
+                                0f, edge - fullUntil, 0f, edge - goneAt,
+                                android.graphics.Color.BLACK, android.graphics.Color.TRANSPARENT,
+                                android.graphics.Shader.TileMode.CLAMP,
+                            )
+                        }
+                    android.graphics.RenderEffect
+                        .createBlendModeEffect(
+                            android.graphics.RenderEffect.createBlurEffect(radius, radius, android.graphics.Shader.TileMode.CLAMP),
+                            android.graphics.RenderEffect.createShaderEffect(mask),
+                            android.graphics.BlendMode.DST_IN,
+                        ).asComposeRenderEffect()
+                }
+            Box(
+                modifier =
+                    Modifier
+                        .align(alignment)
+                        .fillMaxWidth()
+                        .height(edgeDp)
+                        .graphicsLayer {
+                            renderEffect = effect
+                            clip = true
+                        },
+            ) {
+                Image(
+                    painter = painter,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier =
+                        Modifier.layout { measurable, constraints ->
+                            val placeable = measurable.measure(Constraints.fixed(widthPx, heightPx))
+                            layout(constraints.maxWidth, constraints.maxHeight) {
+                                placeable.place(0, -offsetY)
+                            }
+                        },
+                )
+            }
+        }
+    }
+    val scrim = Color.Black.copy(alpha = PREVIEW_SCRIM_ALPHA)
+    Box(
+        modifier =
+            Modifier
+                .align(alignment)
+                .fillMaxWidth()
+                .height(edgeDp)
+                .background(Brush.verticalGradient(if (top) listOf(scrim, Color.Transparent) else listOf(Color.Transparent, scrim))),
+    )
+}
+
+@Composable
+private fun PreviewGlassClock(
+    painter: Painter,
+    text: String,
+    style: LiveWallpaperClock.Style,
+    opacity: Float,
+    blurDp: Float,
+    widthPx: Int,
+    heightPx: Int,
+) {
+    val context = LocalContext.current
+    val isNight = isSystemInDarkTheme()
+    val tintColor =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            colorResource(if (isNight) AndroidR.color.system_accent1_900 else AndroidR.color.system_accent1_50)
+        } else if (isNight) {
+            Color.Black
+        } else {
+            Color.White
+        }
+    val textPaint =
+        remember {
+            android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                typeface = ResourcesCompat.getFont(context, R.font.google_sans_flex)
+            }
+        }
+    val glyphs =
+        remember(text, style, widthPx, heightPx) {
+            android.graphics.Path().also {
+                LiveWallpaperClock.buildPath(textPaint, text, style, widthPx, heightPx, it)
+            }
+        }
+    val clip = remember(glyphs) { glyphs.asComposePath() }
+    Box(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .drawWithContent {
+                    clipPath(clip) { this@drawWithContent.drawContent() }
+                },
+    ) {
+        Image(
+            painter = painter,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .blur(blurDp.dp),
+        )
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(tintColor.copy(alpha = opacity)),
+        )
+    }
+}
+
+private const val PREVIEW_EDGE_BLUR_DP = 28f
+private const val PREVIEW_EDGE_BLUR_STEPS = 4
+private const val PREVIEW_SCRIM_ALPHA = 0.18f

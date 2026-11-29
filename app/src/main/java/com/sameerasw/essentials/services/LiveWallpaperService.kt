@@ -47,6 +47,7 @@ import android.view.SurfaceHolder
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
 import androidx.annotation.OptIn
+import androidx.core.content.res.ResourcesCompat
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
@@ -54,6 +55,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.palette.graphics.Palette
+import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.data.repository.WallpaperRepository
 import com.sameerasw.essentials.services.handlers.WallpaperDockBridge
@@ -128,7 +130,14 @@ class LiveWallpaperService : WallpaperService() {
         private val dockClipPath = Path()
         private var dockBlurNode: RenderNode? = null
         private val dockTintPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val dockStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+        private val clockPaint by lazy {
+            Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                typeface = ResourcesCompat.getFont(applicationContext, R.font.google_sans_flex)
+                textAlign = Paint.Align.LEFT
+            }
+        }
+        private val clockPath = Path()
+        private var clockPathKey: String? = null
 
         private val livePrefsListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -153,6 +162,19 @@ class LiveWallpaperService : WallpaperService() {
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_PADDING,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_OPACITY,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_GLASS_BLUR,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_SIZE,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_WEIGHT,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_WIDTH,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_ROUND,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_24H,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_POSITION,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_GRADE,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_SLANT,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_STRETCH,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_LETTER_SPACING,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION,
                     -> {
                         revealProgress = revealTarget()
                         requestDraw()
@@ -197,6 +219,11 @@ class LiveWallpaperService : WallpaperService() {
 
                         Intent.ACTION_CONFIGURATION_CHANGED -> requestDraw()
 
+                        Intent.ACTION_TIME_TICK,
+                        Intent.ACTION_TIME_CHANGED,
+                        Intent.ACTION_TIMEZONE_CHANGED,
+                        -> if (repository.isLiveWallpaperClockEnabled()) requestDraw()
+
                         Intent.ACTION_SCREEN_ON -> {
                             setArtImmediately(artTarget())
                             if (keyguardManager.isKeyguardLocked) {
@@ -237,6 +264,9 @@ class LiveWallpaperService : WallpaperService() {
                     addAction(Intent.ACTION_SCREEN_OFF)
                     addAction(Intent.ACTION_SCREEN_ON)
                     addAction(Intent.ACTION_CONFIGURATION_CHANGED)
+                    addAction(Intent.ACTION_TIME_TICK)
+                    addAction(Intent.ACTION_TIME_CHANGED)
+                    addAction(Intent.ACTION_TIMEZONE_CHANGED)
                 }
             registerReceiver(receiver, filter)
 
@@ -515,7 +545,11 @@ class LiveWallpaperService : WallpaperService() {
 
         // drives everything that only shows once unlocked: edge blur and the dock container
         private fun revealAllowed(): Boolean =
-            (repository.isLiveWallpaperProgressiveBlurEnabled() || repository.isLiveWallpaperDockEnabled()) &&
+            (
+                repository.isLiveWallpaperProgressiveBlurEnabled() ||
+                    repository.isLiveWallpaperDockEnabled() ||
+                    repository.isLiveWallpaperClockEnabled()
+            ) &&
                 !isLockScreenOnlyEngine()
 
         private fun revealTarget(): Float =
@@ -946,8 +980,9 @@ class LiveWallpaperService : WallpaperService() {
                 val showDock =
                     revealProgress > 0f && dockAlpha > 0f && dock != null && !isPreview &&
                         repository.isLiveWallpaperDockEnabled()
+                val showClock = revealProgress > 0f && repository.isLiveWallpaperClockEnabled()
                 val legacyBlur = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
-                if (legacyBlur && (showEdges || showDock)) ensureBlurLayer(bitmap, matrix, width, height)
+                if (legacyBlur && (showEdges || showDock || showClock)) ensureBlurLayer(bitmap, matrix, width, height)
                 if (showEdges) {
                     val edge = height * repository.getLiveWallpaperProgressiveBlurHeight().coerceIn(0.02f, 0.5f)
                     if (legacyBlur) {
@@ -958,15 +993,36 @@ class LiveWallpaperService : WallpaperService() {
                         drawProgressiveEdge(canvas, width, height, edge, top = false)
                     }
                 }
-                if (showDock && dock != null) drawDock(canvas, dock, width, height)
+                if (showDock || showClock) {
+                    val glass = recordGlassNode(width, height)
+                    if (showDock && dock != null) drawDock(canvas, dock, glass, width, height)
+                    if (showClock) drawClock(canvas, glass, width, height)
+                }
             } finally {
                 holder.unlockCanvasAndPost(canvas)
             }
         }
 
+        private fun recordGlassNode(
+            width: Int,
+            height: Int,
+        ): RenderNode? {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+            val radius = repository.getLiveWallpaperGlassBlur() * resources.displayMetrics.density * revealProgress
+            if (radius < 0.5f) return null
+            val node = dockBlurNode ?: RenderNode("glassBlur").also { dockBlurNode = it }
+            node.setPosition(0, 0, width, height)
+            node.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP))
+            val recording = node.beginRecording(width, height)
+            drawScene(recording, width, height)
+            node.endRecording()
+            return node
+        }
+
         private fun drawDock(
             canvas: Canvas,
             icons: RectF,
+            glass: RenderNode?,
             width: Int,
             height: Int,
         ) {
@@ -974,30 +1030,45 @@ class LiveWallpaperService : WallpaperService() {
             val padding = repository.getLiveWallpaperDockPadding() * density
             val container = RectF(icons.left - padding, icons.top - padding, icons.right + padding, icons.bottom + padding)
             val corner = minOf(container.height() / 2f, repository.getLiveWallpaperDockCornerRadius() * density)
-            val progress = (revealProgress * dockAlpha).coerceIn(0f, 1f)
-            val alpha = (progress * 255).toInt()
-
             dockClipPath.reset()
             dockClipPath.addRoundRect(container, corner, corner, Path.Direction.CW)
+            drawGlass(canvas, dockClipPath, glass, (revealProgress * dockAlpha).coerceIn(0f, 1f), width, height)
+        }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val radius = BLUR_RADIUS_DP * density * progress
-                if (radius >= 0.5f) {
-                    val node = dockBlurNode ?: RenderNode("dockBlur").also { dockBlurNode = it }
-                    node.setPosition(0, 0, width, height)
-                    node.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP))
-                    val recording = node.beginRecording(width, height)
-                    drawScene(recording, width, height)
-                    node.endRecording()
-                    val save = canvas.save()
-                    canvas.clipPath(dockClipPath)
-                    canvas.drawRenderNode(node)
-                    canvas.restoreToCount(save)
-                }
-            } else {
+        private fun drawClock(
+            canvas: Canvas,
+            glass: RenderNode?,
+            width: Int,
+            height: Int,
+        ) {
+            val text = LiveWallpaperClock.format(repository.isLiveWallpaperClock24h())
+            val style = LiveWallpaperClock.style(repository, resources.displayMetrics.density)
+            val key = "$text|$style|$width|$height"
+            if (key != clockPathKey) {
+                clockPathKey = key
+                LiveWallpaperClock.buildPath(clockPaint, text, style, width, height, clockPath)
+            }
+            drawGlass(canvas, clockPath, glass, revealProgress.coerceIn(0f, 1f), width, height)
+        }
+
+        private fun drawGlass(
+            canvas: Canvas,
+            shape: Path,
+            glass: RenderNode?,
+            progress: Float,
+            width: Int,
+            height: Int,
+        ) {
+            val alpha = (progress * 255).toInt()
+            if (glass != null) {
+                val save = canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), alpha)
+                canvas.clipPath(shape)
+                canvas.drawRenderNode(glass)
+                canvas.restoreToCount(save)
+            } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && repository.getLiveWallpaperGlassBlur() >= 0.5f) {
                 blurFallback?.let {
                     val save = canvas.save()
-                    canvas.clipPath(dockClipPath)
+                    canvas.clipPath(shape)
                     bitmapPaint.alpha = alpha
                     canvas.drawBitmap(it, null, zoomedRect(width, height), bitmapPaint)
                     bitmapPaint.alpha = 255
@@ -1008,10 +1079,7 @@ class LiveWallpaperService : WallpaperService() {
             val night = isNightMode()
             val opacity = repository.getLiveWallpaperDockOpacity().coerceIn(0f, 1f)
             dockTintPaint.color = withAlpha(dockTintColor(night), alpha * opacity)
-            canvas.drawPath(dockClipPath, dockTintPaint)
-            dockStrokePaint.strokeWidth = density
-            dockStrokePaint.color = withAlpha(Color.WHITE, alpha * opacity * if (night) DOCK_STROKE_RATIO_DARK else DOCK_STROKE_RATIO_LIGHT)
-            canvas.drawPath(dockClipPath, dockStrokePaint)
+            canvas.drawPath(shape, dockTintPaint)
         }
 
         private fun isNightMode(): Boolean =
@@ -1163,8 +1231,6 @@ class LiveWallpaperService : WallpaperService() {
         private const val BLUR_RADIUS_DP = 28f
         private const val ZOOM_AMOUNT = 0.06f
         private const val IMAGE_HEADROOM = 1.1f
-        private const val DOCK_STROKE_RATIO_LIGHT = 0.7f
-        private const val DOCK_STROKE_RATIO_DARK = 0.25f
         private const val DOCK_ANIM_DURATION = 320L
         private const val ZOOM_IN_DURATION = 1600L
         private const val ZOOM_OUT_DURATION = 650L
