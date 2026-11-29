@@ -926,6 +926,8 @@ class SettingsRepository(
         const val KEY_LIVE_WALLPAPER_DOCK_PADDING = "dock_padding"
         const val LIVE_WALLPAPER_DOCK_PADDING_DEFAULT = 12f
         const val KEY_LIVE_WALLPAPER_DOCK_OPACITY = "dock_opacity"
+        const val KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS = "dock_corner_radius"
+        const val LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT = 32f
         const val KEY_LIVE_WALLPAPER_ALBUM_ART = "album_art"
         const val LIVE_WALLPAPER_ALBUM_ART_NONE = "none"
         const val LIVE_WALLPAPER_ALBUM_ART_LOCK = "lock"
@@ -2976,6 +2978,12 @@ class SettingsRepository(
 
     fun setLiveWallpaperDockOpacity(opacity: Float) =
         liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_OPACITY, opacity).apply()
+
+    fun getLiveWallpaperDockCornerRadius(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS, LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT)
+
+    fun setLiveWallpaperDockCornerRadius(radius: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS, radius).apply()
 
     fun getLiveWallpaperAlbumArtMode(): String =
         liveWallpaperPrefs.getString(KEY_LIVE_WALLPAPER_ALBUM_ART, LIVE_WALLPAPER_ALBUM_ART_NONE) ?: LIVE_WALLPAPER_ALBUM_ART_NONE

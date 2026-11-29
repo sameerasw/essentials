@@ -152,6 +152,7 @@ class LiveWallpaperService : WallpaperService() {
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_PADDING,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_OPACITY,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS,
                     -> {
                         revealProgress = revealTarget()
                         requestDraw()
@@ -972,7 +973,7 @@ class LiveWallpaperService : WallpaperService() {
             val density = resources.displayMetrics.density
             val padding = repository.getLiveWallpaperDockPadding() * density
             val container = RectF(icons.left - padding, icons.top - padding, icons.right + padding, icons.bottom + padding)
-            val corner = minOf(container.height() / 2f, DOCK_CORNER_DP * density)
+            val corner = minOf(container.height() / 2f, repository.getLiveWallpaperDockCornerRadius() * density)
             val progress = (revealProgress * dockAlpha).coerceIn(0f, 1f)
             val alpha = (progress * 255).toInt()
 
@@ -1162,7 +1163,6 @@ class LiveWallpaperService : WallpaperService() {
         private const val BLUR_RADIUS_DP = 28f
         private const val ZOOM_AMOUNT = 0.06f
         private const val IMAGE_HEADROOM = 1.1f
-        private const val DOCK_CORNER_DP = 32f
         private const val DOCK_STROKE_RATIO_LIGHT = 0.7f
         private const val DOCK_STROKE_RATIO_DARK = 0.25f
         private const val DOCK_ANIM_DURATION = 320L

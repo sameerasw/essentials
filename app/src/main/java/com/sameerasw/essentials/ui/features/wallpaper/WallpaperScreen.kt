@@ -193,6 +193,7 @@ fun WallpaperScreen(
     var dockEnabled by remember { mutableStateOf(repository.isLiveWallpaperDockEnabled()) }
     var dockPadding by remember { mutableFloatStateOf(repository.getLiveWallpaperDockPadding()) }
     var dockOpacity by remember { mutableFloatStateOf(repository.getLiveWallpaperDockOpacity()) }
+    var dockCornerRadius by remember { mutableFloatStateOf(repository.getLiveWallpaperDockCornerRadius()) }
     val liveDockBounds by WallpaperDockBridge.bounds.collectAsState()
     var isAccessibilityGranted by remember { mutableStateOf(PermissionUtils.isAccessibilityServiceEnabled(context)) }
     var showDockPermissionSheet by remember { mutableStateOf(false) }
@@ -660,6 +661,7 @@ fun WallpaperScreen(
                                     dockBounds = liveDockBounds,
                                     paddingDp = dockPadding,
                                     opacity = dockOpacity,
+                                    cornerRadiusDp = dockCornerRadius,
                                     topPx = with(density) { (statusBarHeight + 96.dp).toPx() },
                                     containerWidthPx = constraints.maxWidth,
                                     containerHeightPx = constraints.maxHeight,
@@ -722,7 +724,7 @@ fun WallpaperScreen(
                 Modifier
                     .align(Alignment.BottomCenter)
                     .padding(horizontal = 24.dp)
-                    .padding(bottom = 96.dp + bottomPadding)
+                    .padding(top = statusBarHeight + 16.dp, bottom = 96.dp + bottomPadding)
                     .zIndex(2f),
         ) {
             Column(
@@ -731,6 +733,7 @@ fun WallpaperScreen(
             ) {
                 AnimatedVisibility(
                     visible = showSettingsCard,
+                    modifier = Modifier.weight(1f, fill = false),
                     enter =
                         expandVertically(animationSpec = tween(300)) +
                             fadeIn(
@@ -752,7 +755,9 @@ fun WallpaperScreen(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .padding(bottom = 12.dp),
+                                .padding(bottom = 12.dp)
+                                .clip(RoundedCornerShape(24.dp))
+                                .verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         val hasCustomVideos = repository.getLiveWallpaperCustomVideos().isNotEmpty()
@@ -950,6 +955,19 @@ fun WallpaperScreen(
                                             },
                                             onValueChangeFinished = {
                                                 repository.setLiveWallpaperDockOpacity(dockOpacity)
+                                            },
+                                        )
+                                        WallpaperSliderRow(
+                                            titleRes = R.string.live_wallpaper_dock_corner_radius,
+                                            iconRes = R.drawable.rounded_rounded_corner_24,
+                                            value = dockCornerRadius,
+                                            valueRange = 0f..48f,
+                                            onValueChange = {
+                                                dockCornerRadius = it
+                                                HapticUtil.performSliderHaptic(view)
+                                            },
+                                            onValueChangeFinished = {
+                                                repository.setLiveWallpaperDockCornerRadius(dockCornerRadius)
                                             },
                                         )
                                     }
@@ -1530,6 +1548,7 @@ private fun PreviewDock(
     dockBounds: AndroidRect?,
     paddingDp: Float,
     opacity: Float,
+    cornerRadiusDp: Float,
     topPx: Float,
     containerWidthPx: Int,
     containerHeightPx: Int,
@@ -1567,7 +1586,7 @@ private fun PreviewDock(
             iconsRect.right + paddingPx,
             iconsRect.bottom + paddingPx,
         )
-    val shape = RoundedCornerShape(with(density) { minOf(container.height / 2f, 32.dp.toPx()).toDp() })
+    val shape = RoundedCornerShape(with(density) { minOf(container.height / 2f, cornerRadiusDp.dp.toPx()).toDp() })
     val isNight = isSystemInDarkTheme()
     val tintColor =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
