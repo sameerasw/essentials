@@ -14,6 +14,7 @@ import android.util.Log
 import com.google.gson.Gson
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.prompt.Generation
+import com.google.mlkit.genai.prompt.GenerativeModel
 import com.google.mlkit.genai.prompt.TextPart
 import com.google.mlkit.genai.prompt.generateContentRequest
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -24,25 +25,34 @@ object GenAIAutomationService {
     private const val TAG = "GenAIAutomationService"
     private val gson = Gson()
 
-    suspend fun isSupported(): Boolean =
-        withContext(Dispatchers.IO) {
+    @Volatile
+    private var cachedSupport: Boolean? = null
+
+    suspend fun isSupported(): Boolean {
+        cachedSupport?.let { return it }
+        return withContext(Dispatchers.IO) {
+            var generativeModel: GenerativeModel? = null
             try {
-                val generativeModel = Generation.getClient()
+                generativeModel = Generation.getClient()
                 val status = generativeModel.checkStatus()
-                status == FeatureStatus.AVAILABLE || status == FeatureStatus.DOWNLOADABLE || status == FeatureStatus.DOWNLOADING
+                (status == FeatureStatus.AVAILABLE || status == FeatureStatus.DOWNLOADABLE || status == FeatureStatus.DOWNLOADING)
+                    .also { cachedSupport = it }
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to check GenAI status", e)
                 false
+            } finally {
+                generativeModel?.close()
             }
         }
+    }
 
     suspend fun suggestAutomation(
         userPrompt: String,
         context: Context? = null,
     ): Result<AutomationSuggestion> =
         withContext(Dispatchers.IO) {
+            val generativeModel = Generation.getClient()
             try {
-                val generativeModel = Generation.getClient()
                 when (generativeModel.checkStatus()) {
                     FeatureStatus.UNAVAILABLE -> {
                         return@withContext Result.failure(IllegalStateException("GenAI feature is UNAVAILABLE on this device"))
@@ -176,6 +186,8 @@ object GenAIAutomationService {
             } catch (e: Exception) {
                 Log.e(TAG, "Error generating automation suggestion", e)
                 Result.failure(e)
+            } finally {
+                generativeModel.close()
             }
         }
 }

@@ -41,8 +41,10 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.service.wallpaper.WallpaperService
+import android.util.DisplayMetrics
 import android.view.Choreographer
 import android.view.SurfaceHolder
+import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
 import androidx.annotation.OptIn
 import androidx.media3.common.C
@@ -629,23 +631,91 @@ class LiveWallpaperService : WallpaperService() {
             val key = id.ifBlank { url.hashCode().toString() }.replace(Regex("[^A-Za-z0-9_-]"), "_")
             val cacheFile = File(imageDir, "$key.jpg")
             if (cacheFile.exists()) {
-                BitmapFactory.decodeFile(cacheFile.absolutePath)?.let { return it }
+                decodeForScreen(cacheFile)?.let { return it }
             }
 
-            val downloaded = wallpaperRepository.downloadBitmap(url) ?: return loadAnyCachedImage()
-            try {
-                FileOutputStream(cacheFile).use { downloaded.compress(Bitmap.CompressFormat.JPEG, 95, it) }
-                imageDir.listFiles()?.filter { it != cacheFile }?.forEach { it.delete() }
-            } catch (_: Exception) {
-            }
-            return downloaded
+            val rawFile = File(imageDir, "$key.download")
+            if (!wallpaperRepository.downloadToFile(url, rawFile)) return loadAnyCachedImage()
+            val bitmap = decodeForScreen(rawFile, writeTo = cacheFile)
+            rawFile.delete()
+            if (bitmap == null) return loadAnyCachedImage()
+            imageDir.listFiles()?.filter { it != cacheFile }?.forEach { it.delete() }
+            return bitmap
         }
 
         private fun loadAnyCachedImage(): Bitmap? =
             File(filesDir, CACHE_DIR)
                 .listFiles()
+                ?.filter { it.extension == "jpg" }
                 ?.maxByOrNull { it.lastModified() }
-                ?.let { BitmapFactory.decodeFile(it.absolutePath) }
+                ?.let { decodeForScreen(it) }
+
+        private fun screenTargetSize(): Pair<Int, Int> {
+            val windowManager = getSystemService(WindowManager::class.java)
+            val (w, h) =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    windowManager.maximumWindowMetrics.bounds.let { it.width() to it.height() }
+                } else {
+                    DisplayMetrics().also {
+                        @Suppress("DEPRECATION")
+                        windowManager.defaultDisplay.getRealMetrics(it)
+                    }.let { it.widthPixels to it.heightPixels }
+                }
+            return (minOf(w, h) * IMAGE_HEADROOM).toInt() to (maxOf(w, h) * IMAGE_HEADROOM).toInt()
+        }
+
+        private fun decodeForScreen(
+            file: File,
+            writeTo: File = file,
+        ): Bitmap? {
+            val (reqWidth, reqHeight) = screenTargetSize()
+            val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(file.absolutePath, options)
+            val srcWidth = options.outWidth
+            val srcHeight = options.outHeight
+            if (srcWidth <= 0 || srcHeight <= 0) return null
+
+            val scale = maxOf(reqWidth.toFloat() / srcWidth, reqHeight.toFloat() / srcHeight)
+            if (scale >= 0.95f) {
+                val bitmap = BitmapFactory.decodeFile(file.absolutePath) ?: return null
+                if (writeTo != file) saveJpeg(bitmap, writeTo)
+                return bitmap
+            }
+
+            val targetWidth = (srcWidth * scale).toInt().coerceAtLeast(1)
+            val targetHeight = (srcHeight * scale).toInt().coerceAtLeast(1)
+            var sample = 1
+            while (srcWidth / (sample * 2) >= targetWidth && srcHeight / (sample * 2) >= targetHeight) {
+                sample *= 2
+            }
+            options.inJustDecodeBounds = false
+            options.inSampleSize = sample
+            val sampled = BitmapFactory.decodeFile(file.absolutePath, options) ?: return null
+
+            val bitmap =
+                if (sampled.width > targetWidth || sampled.height > targetHeight) {
+                    Bitmap.createScaledBitmap(sampled, targetWidth, targetHeight, true).also {
+                        if (it !== sampled) sampled.recycle()
+                    }
+                } else {
+                    sampled
+                }
+            saveJpeg(bitmap, writeTo)
+            return bitmap
+        }
+
+        private fun saveJpeg(
+            bitmap: Bitmap,
+            target: File,
+        ) {
+            val temp = File(target.parentFile, "${target.name}.tmp")
+            try {
+                FileOutputStream(temp).use { bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+                temp.renameTo(target)
+            } catch (_: Exception) {
+                temp.delete()
+            }
+        }
 
         private fun centerCropMatrix(
             bitmap: Bitmap,
@@ -1052,8 +1122,11 @@ class LiveWallpaperService : WallpaperService() {
             revealAnimator?.cancel()
             zoomAnimator?.cancel()
             dockAnimator?.cancel()
+            artAnimator?.cancel()
+            artSwapAnimator?.cancel()
             Choreographer.getInstance().removeFrameCallback(frameCallback)
             drawScheduled = false
+            discardBlurNode()
             super.onSurfaceDestroyed(holder)
         }
 
@@ -1088,6 +1161,7 @@ class LiveWallpaperService : WallpaperService() {
 
         private const val BLUR_RADIUS_DP = 28f
         private const val ZOOM_AMOUNT = 0.06f
+        private const val IMAGE_HEADROOM = 1.1f
         private const val DOCK_CORNER_DP = 32f
         private const val DOCK_STROKE_RATIO_LIGHT = 0.7f
         private const val DOCK_STROKE_RATIO_DARK = 0.25f
