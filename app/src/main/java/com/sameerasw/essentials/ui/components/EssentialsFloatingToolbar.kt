@@ -302,7 +302,7 @@ fun EssentialsFloatingToolbar(
         modifier =
             modifier
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(start = 16.dp, end = 16.dp, bottom = 0.dp)
+                .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
                 .height(56.dp),
         expanded = expanded,
         contentPadding = PaddingValues(4.dp),
