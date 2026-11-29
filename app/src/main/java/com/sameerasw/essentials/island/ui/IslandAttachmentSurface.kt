@@ -33,6 +33,7 @@ internal fun IslandAttachmentSurface(
     corner: Dp,
     spec: IslandLayoutSpec,
     active: Boolean,
+    lights: Boolean,
     beat: IslandBeat?,
     positionMs: (() -> Long)?,
     modifier: Modifier = Modifier,
@@ -41,6 +42,7 @@ internal fun IslandAttachmentSurface(
     val beatState = rememberUpdatedState(beat)
     val positionState = rememberUpdatedState(positionMs)
     val activeState = rememberUpdatedState(active)
+    val lightsState = rememberUpdatedState(lights)
     val phaseState = remember { mutableFloatStateOf(0f) }
     LaunchedEffect(active) {
         if (!active) return@LaunchedEffect
@@ -125,7 +127,7 @@ internal fun IslandAttachmentSurface(
                                 1f to color.copy(alpha = (0.18f * strength).coerceAtMost(1f)),
                             ),
                         )
-                        LIGHTS.forEachIndexed { i, light ->
+                        if (lightsState.value) LIGHTS.forEachIndexed { i, light ->
                             val t = drift * light.speed + light.offset
                             hsv[0] = (baseHue + light.hueShift + 360f) % 360f
                             val spot = if (onBeat && Math.floorMod(

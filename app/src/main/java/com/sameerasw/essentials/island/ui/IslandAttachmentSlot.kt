@@ -138,6 +138,7 @@ fun IslandAttachmentSlot(
                 corner = corner,
                 spec = spec,
                 active = active,
+                lights = current.movingLights,
                 beat = current.beat?.takeIf { positionMs != null },
                 positionMs = positionMs,
                 modifier = Modifier.matchParentSize(),

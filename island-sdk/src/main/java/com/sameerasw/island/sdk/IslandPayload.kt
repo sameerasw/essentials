@@ -21,6 +21,7 @@ data class IslandAttachmentPayload(
     val matchTitle: String? = null,
     val beatMs: Float? = null,
     val beatOffsetMs: Float? = null,
+    val movingLights: Boolean = true,
 )
 
 data class BriefCardPayload(

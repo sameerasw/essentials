@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.update
  * A shape drawn below an item's expanded view, bonded to it like the queue pill. Content draws its own
  * black background; the slot clips it and owns position, motion and the liquid neck.
  *
+ * @param movingLights False drops the moving lights, leaving the accent glow; it still pulses with [beat].
  * @param content Gets the slot width in px and whether the attachment is settled (not animating or being
  *  dragged), which is when a live surface may be shown.
  */
@@ -18,6 +19,7 @@ class IslandAttachment(
     val anchor: String,
     val matchTitle: String? = null,
     val beat: IslandBeat? = null,
+    val movingLights: Boolean = true,
     val content: @Composable (widthPx: Int, settled: Boolean) -> Unit,
 ) {
     fun matches(title: String?): Boolean {
