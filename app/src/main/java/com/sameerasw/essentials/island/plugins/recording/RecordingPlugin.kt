@@ -232,11 +232,11 @@ class RecordingPlugin : BaseIslandPlugin() {
                 priority = IslandPriority.RECORDING,
                 placement = CompactPlacement.Dynamic,
                 compact = listOfNotNull(
-                    CompactCell("recording.dot") { RecordingDot(10.dp, paused) },
+                    CompactCell("recording.dot") { RecordingDotSlot(paused) },
                     if (showTime) CompactCell("recording.time") { RollingText(time) } else null,
                 ),
                 line = LineContent(
-                    icon = { RecordingDot(10.dp, paused) },
+                    icon = { RecordingDotSlot(paused) },
                     start = label,
                     end = time,
                 ),
@@ -385,6 +385,12 @@ class RecordingPlugin : BaseIslandPlugin() {
 }
 
 private val RecordRed = Color(0xFFFF3B30)
+
+// Same footprint as an 18dp icon, so the dot gets the spacing icons have.
+@Composable
+private fun RecordingDotSlot(paused: Boolean) {
+    Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) { RecordingDot(10.dp, paused) }
+}
 
 @Composable
 private fun RecordingDot(size: Dp, paused: Boolean = false) {
