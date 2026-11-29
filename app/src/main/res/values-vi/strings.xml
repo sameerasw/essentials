@@ -2007,10 +2007,15 @@ Nút Tiếp tục sẽ bị vô hiệu hóa trong vài giây để bạn có th�
     <string name="diy_volume_channel_alarm">Báo thức</string>
     <string name="island_sound_mode_keep_icon_title">Tiếp tục hiển thị biểu tượng</string>
     <string name="island_alarm_window_title">Hiển thị báo thức trong vòng</string>
-    <string name="island_launcher_only_title">Chỉ hiển thị trên màn hình chính</string>
+    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_mode_default">Default</string>
+    <string name="island_launcher_mode_hide">Hide in launcher</string>
+    <string name="island_launcher_mode_only">Only in launcher</string>
+    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_portrait">Only when portrait</string>
+    <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
     <string name="island_provider_chip_title">Show as a chip</string>
-    <string name="island_launcher_only_desc">Ẩn khi ứng dụng đang mở</string>
     <string name="island_preview_ring_title">Hiển thị gợi ý căn chỉnh</string>
     <string name="island_preview_stage_title">Giai đoạn xem trước</string>
     <string name="app_colors_auto">Tự động</string>

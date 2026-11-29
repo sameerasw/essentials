@@ -2035,10 +2035,15 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="island_battery_status_icon_title">Show status icon</string>
     <string name="island_battery_idle_color_title">Leerlauffarbe</string>
     <string name="island_time_show_seconds_title">Sekunden anzeigen</string>
-    <string name="island_launcher_only_title">Nur im Launcher anzeigen</string>
+    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_mode_default">Default</string>
+    <string name="island_launcher_mode_hide">Hide in launcher</string>
+    <string name="island_launcher_mode_only">Only in launcher</string>
+    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_portrait">Only when portrait</string>
+    <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
     <string name="island_provider_chip_title">Show as a chip</string>
-    <string name="island_launcher_only_desc">Ausblenden, solange eine App geöffnet ist</string>
     <string name="island_notif_show_title">Benachrichtigungen anzeigen</string>
     <string name="island_notif_filter_apps_title">Apps filtern</string>
     <string name="island_notif_filter_apps_desc">Nur Benachrichtigungen von ausgewählten Apps anzeigen</string>

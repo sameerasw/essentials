@@ -3629,10 +3629,15 @@
     <string name="island_brief_options_title">Brief options</string>
     <string name="duo_tap_for_brief_title">Tap for Brief</string>
     <string name="island_hide_when_locked_title">Hide when locked</string>
-    <string name="island_launcher_only_title">Only show on launcher</string>
+    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_mode_default">Default</string>
+    <string name="island_launcher_mode_hide">Hide in launcher</string>
+    <string name="island_launcher_mode_only">Only in launcher</string>
+    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_portrait">Only when portrait</string>
+    <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
     <string name="island_provider_chip_title">Show as a chip</string>
-    <string name="island_launcher_only_desc">Hide while an app is open</string>
     <string name="island_alarm_window_title">Show alarms within</string>
     <string name="island_alarm_window_hours">%1$d hours</string>
     <string name="island_sound_mode_sound">Sound</string>

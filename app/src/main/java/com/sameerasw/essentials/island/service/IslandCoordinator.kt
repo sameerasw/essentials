@@ -139,6 +139,7 @@ class IslandCoordinator(
 
     private fun reloadPriorities() {
         userPriorities = resolvePriorities()
+        applyVisibilityRules()
         latestItems.toMap().forEach { (id, items) -> publishItems(id, items) }
     }
 
@@ -391,7 +392,7 @@ class IslandCoordinator(
         foregroundPackage = packageName
         applyOwnerAppHiding()
         onLauncher = packageName in launcherPackages
-        applyLauncherOnly()
+        applyVisibilityRules()
     }
 
     fun onForegroundPackage(packageName: String) {
@@ -420,9 +421,23 @@ class IslandCoordinator(
             packageName == service.packageName ||
             packageName == Settings.Secure.getString(service.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
 
-    private fun applyLauncherOnly() {
-        val sources = LAUNCHER_ONLY_KEYS.filterValues { settings.getBoolean(it, false) }.keys
-        controller.setLauncherState(onLauncher, sources, ProviderTrustStore(settings).launcherOnly())
+    private fun applyVisibilityRules() {
+        val entries = IslandPriorityEntries.entries(ProviderPriorities.entries(service, settings)).map { it.id to it.pluginIds } +
+            (CALLS_ENTRY to setOf("call"))
+        val launcherModes = HashMap<String, String>()
+        val rotationModes = HashMap<String, String>()
+        val chipOverrides = HashMap<String, Boolean>()
+        entries.forEach { (entryId, groups) ->
+            val launcher = settings.getIslandLauncherMode(entryId)
+            val rotation = settings.getIslandRotationMode(entryId)
+            val chip = settings.getIslandChipOverride(entryId)
+            groups.forEach { group ->
+                if (launcher != SettingsRepository.ISLAND_LAUNCHER_DEFAULT) launcherModes[group] = launcher
+                if (rotation != SettingsRepository.ISLAND_ROTATION_DEFAULT) rotationModes[group] = rotation
+                if (chip != null) chipOverrides[group] = chip
+            }
+        }
+        controller.setVisibilityRules(onLauncher, isLandscape, launcherModes, rotationModes, chipOverrides)
     }
 
     private fun applyUpdateOnly() {
@@ -486,6 +501,7 @@ class IslandCoordinator(
         val landscape = service.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         if (landscape != isLandscape) {
             isLandscape = landscape
+            applyVisibilityRules()
             updateState()
         } else if (running) {
             applyConfig()
@@ -542,7 +558,7 @@ class IslandCoordinator(
         running = true
         revealing = true
         controller.setSuppressed(true)
-        applyLauncherOnly()
+        applyVisibilityRules()
         applyUpdateOnly()
         val newScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         scope = newScope
@@ -1067,6 +1083,7 @@ class IslandCoordinator(
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         key ?: return
         val baseKey = key.substringBefore('@')
+        if (VISIBILITY_PREFIXES.any { baseKey.startsWith(it) }) applyVisibilityRules()
         when (baseKey) {
             SettingsRepository.KEY_ISLAND_ENABLED, SettingsRepository.KEY_ISLAND_KEEP_ON_LANDSCAPE,
             SettingsRepository.KEY_ISLAND_KEEP_IN_FULLSCREEN, SettingsRepository.KEY_ISLAND_DISABLE_INTERACTIONS_IN_FULLSCREEN -> updateState()
@@ -1079,7 +1096,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_HIDE_ICONS_ENABLED, SettingsRepository.KEY_ISLAND_HIDE_ICONS -> syncStatusBar()
             SettingsRepository.KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, SettingsRepository.KEY_ISLAND_SHOW_WHEN -> applySuppression()
             SettingsRepository.KEY_ISLAND_HIDE_IN_OWNER_APP, SettingsRepository.KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP -> applyOwnerAppHiding()
-            in LAUNCHER_ONLY_KEYS.values, SettingsRepository.KEY_ISLAND_PROVIDERS_LAUNCHER_ONLY -> applyLauncherOnly()
+            in LAUNCHER_ONLY_KEYS, SettingsRepository.KEY_ISLAND_PROVIDERS_LAUNCHER_ONLY -> applyVisibilityRules()
             SettingsRepository.KEY_ISLAND_PROVIDERS_ON_UPDATE, SettingsRepository.KEY_ISLAND_PEEK_DURATION_MS -> applyUpdateOnly()
             SettingsRepository.KEY_ISLAND_HIDE_ON_SHADE -> applySuppression()
             SettingsRepository.KEY_ISLAND_PREVIEW_RING -> if (running) applyPreviewRing()
@@ -1104,10 +1121,16 @@ class IslandCoordinator(
         const val QUEUE_PREVIEW_SOURCE = "preview.queue"
         const val QUEUE_PREVIEW_KEY = "preview.queue.sample"
         const val QUEUE_PREVIEW_HOLD_MS = 5000L
-        val LAUNCHER_ONLY_KEYS = mapOf(
-            "time_battery" to SettingsRepository.KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY,
-            "calendar" to SettingsRepository.KEY_ISLAND_CALENDAR_LAUNCHER_ONLY,
-            "alarm" to SettingsRepository.KEY_ISLAND_ALARM_LAUNCHER_ONLY,
+        const val CALLS_ENTRY = "calls"
+        val LAUNCHER_ONLY_KEYS = setOf(
+            SettingsRepository.KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY,
+            SettingsRepository.KEY_ISLAND_CALENDAR_LAUNCHER_ONLY,
+            SettingsRepository.KEY_ISLAND_ALARM_LAUNCHER_ONLY,
+        )
+        val VISIBILITY_PREFIXES = listOf(
+            SettingsRepository.KEY_ISLAND_LAUNCHER_MODE_PREFIX,
+            SettingsRepository.KEY_ISLAND_ROTATION_MODE_PREFIX,
+            SettingsRepository.KEY_ISLAND_CHIP_PREFIX,
         )
         val CONFIG_KEYS = setOf(
             SettingsRepository.KEY_ISLAND_NOTIF_THEMED_BUBBLE,

@@ -75,6 +75,7 @@ fun IslandBatteryOptionsBottomSheet(
                 onOnlyLowChange = viewModel::setIslandBatteryOnlyLow,
                 showIconConditional = true,
             )
+            IslandVisibilityOptions("battery")
         }
     }
 }

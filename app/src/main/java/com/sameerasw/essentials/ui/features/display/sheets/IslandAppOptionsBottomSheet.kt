@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.island.remote.RemoteProviderOptions
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
@@ -38,7 +39,6 @@ fun IslandAppOptionsBottomSheet(
     val context = LocalContext.current
     val view = LocalView.current
     val store = remember { ProviderTrustStore(SettingsRepository(context)) }
-    var launcherOnly by remember { mutableStateOf(packageName in store.launcherOnly()) }
     var hideWhenLocked by remember { mutableStateOf(packageName in store.hideWhenLocked()) }
     var showOnUpdate by remember { mutableStateOf(packageName in store.showOnUpdate()) }
     var chip by remember { mutableStateOf(packageName in store.chipped()) }
@@ -61,17 +61,9 @@ fun IslandAppOptionsBottomSheet(
                 modifier = Modifier.padding(start = 8.dp, bottom = 4.dp),
             )
 
+            IslandVisibilityOptions(IslandPriorityEntries.providerId(packageName), showChip = false)
+
             RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_home_24,
-                    title = stringResource(R.string.island_launcher_only_title),
-                    isChecked = launcherOnly,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        launcherOnly = it
-                        store.setLauncherOnly(packageName, it)
-                    },
-                )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_lock_24,
                     title = stringResource(R.string.island_hide_when_locked_title),

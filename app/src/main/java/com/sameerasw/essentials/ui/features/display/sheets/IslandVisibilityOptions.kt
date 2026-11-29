@@ -1,0 +1,189 @@
+package com.sameerasw.essentials.ui.features.display.sheets
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.sameerasw.essentials.R
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandChips
+import com.sameerasw.essentials.island.model.IslandPriorityEntries
+import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
+import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
+import com.sameerasw.essentials.ui.core.cards.IconToggleItem
+import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.utils.HapticUtil
+
+@Composable
+fun IslandVisibilityOptions(
+    entryId: String,
+    modifier: Modifier = Modifier,
+    showChip: Boolean = true,
+) {
+    val context = LocalContext.current
+    val view = LocalView.current
+    val settings = remember { SettingsRepository(context) }
+    var launcherMode by remember(entryId) { mutableStateOf(settings.getIslandLauncherMode(entryId)) }
+    var rotationMode by remember(entryId) { mutableStateOf(settings.getIslandRotationMode(entryId)) }
+    val chipsAvailable = remember { settings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false) }
+    var chip by remember(entryId) {
+        mutableStateOf(settings.getIslandChipOverride(entryId) ?: (entryChipGroup(entryId) in IslandChips.items))
+    }
+
+    RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp, modifier = modifier) {
+        IslandModeDropdownItem(
+            iconRes = R.drawable.rounded_home_24,
+            title = stringResource(R.string.island_launcher_mode_title),
+            selected = launcherMode,
+            options =
+                listOf(
+                    SettingsRepository.ISLAND_LAUNCHER_DEFAULT to stringResource(R.string.island_mode_default),
+                    SettingsRepository.ISLAND_LAUNCHER_HIDE to stringResource(R.string.island_launcher_mode_hide),
+                    SettingsRepository.ISLAND_LAUNCHER_ONLY to stringResource(R.string.island_launcher_mode_only),
+                ),
+            onSelected = {
+                launcherMode = it
+                settings.setIslandLauncherMode(entryId, it)
+            },
+        )
+        IslandModeDropdownItem(
+            iconRes = R.drawable.rounded_mobile_rotate_24,
+            title = stringResource(R.string.island_rotation_mode_title),
+            selected = rotationMode,
+            options =
+                listOf(
+                    SettingsRepository.ISLAND_ROTATION_DEFAULT to stringResource(R.string.island_mode_default),
+                    SettingsRepository.ISLAND_ROTATION_PORTRAIT to stringResource(R.string.island_rotation_mode_portrait),
+                    SettingsRepository.ISLAND_ROTATION_LANDSCAPE to stringResource(R.string.island_rotation_mode_landscape),
+                ),
+            onSelected = {
+                rotationMode = it
+                settings.setIslandRotationMode(entryId, it)
+            },
+        )
+        if (showChip && chipsAvailable) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_palette_24,
+                title = stringResource(R.string.island_time_chip_title),
+                isChecked = chip,
+                onCheckedChange = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    chip = it
+                    settings.setIslandChip(entryId, it)
+                },
+            )
+        }
+    }
+}
+
+@Composable
+fun IslandEntryOptionsBottomSheet(
+    entryId: String,
+    onDismissRequest: () -> Unit,
+    moreSettingsTitle: String? = null,
+    onMoreSettings: (() -> Unit)? = null,
+) {
+    val view = LocalView.current
+    EssentialsBottomSheet(onDismissRequest = onDismissRequest) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            IslandVisibilityOptions(entryId = entryId)
+            if (moreSettingsTitle != null && onMoreSettings != null) {
+                RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_settings_24,
+                        title = moreSettingsTitle,
+                        showToggle = false,
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            onMoreSettings()
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun IslandModeDropdownItem(
+    iconRes: Int,
+    title: String,
+    selected: String,
+    options: List<Pair<String, String>>,
+    onSelected: (String) -> Unit,
+) {
+    val view = LocalView.current
+    var expanded by remember { mutableStateOf(false) }
+    IconToggleItem(
+        iconRes = iconRes,
+        title = title,
+        showToggle = false,
+        onClick = {
+            HapticUtil.performVirtualKeyHaptic(view)
+            expanded = true
+        },
+        trailingContent = {
+            Box {
+                Surface(
+                    onClick = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        expanded = true
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ) {
+                    Text(
+                        text = options.firstOrNull { it.first == selected }?.second ?: options.first().second,
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                    )
+                }
+                SegmentedDropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false },
+                ) {
+                    options.forEach { (value, label) ->
+                        SegmentedDropdownMenuItem(
+                            text = { Text(text = label) },
+                            onClick = {
+                                expanded = false
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                onSelected(value)
+                            },
+                        )
+                    }
+                }
+            }
+        },
+    )
+}
+
+private fun entryChipGroup(entryId: String): String =
+    when {
+        entryId == "calls" -> "call"
+        IslandPriorityEntries.isProvider(entryId) -> entryId
+        else -> IslandPriorityEntries.all.firstOrNull { it.id == entryId }?.pluginIds?.firstOrNull() ?: entryId
+    }

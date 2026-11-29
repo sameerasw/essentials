@@ -232,6 +232,44 @@ class IslandItem(
         expandedParticles = expandedParticles,
     ).also { it.userPriority = userPriority }
 
+    fun withChip(value: Boolean) = IslandItem(
+        key = key,
+        priority = priority,
+        placement = placement,
+        compact = compact,
+        line = line,
+        expanded = expanded,
+        accent = accent,
+        outlineAccent = outlineAccent,
+        outlineEffect = outlineEffect,
+        shake = shake,
+        dismissible = dismissible,
+        onDismiss = onDismiss,
+        onClearAll = onClearAll,
+        onSnoozeAll = onSnoozeAll,
+        onOpen = onOpen,
+        interactions = interactions,
+        queue = queue,
+        sourcePackage = sourcePackage,
+        priorityOverride = priorityOverride,
+        contentId = contentId,
+        updateKey = updateKey,
+        compactVisible = compactVisible,
+        needsCompanyAtCenter = needsCompanyAtCenter,
+        sideBubble = sideBubble,
+        companionOnly = companionOnly,
+        bypassLauncherOnly = bypassLauncherOnly,
+        hideExpandedQueue = hideExpandedQueue,
+        expandedQueueOnly = expandedQueueOnly,
+        queueAccent = queueAccent,
+        stack = stack,
+        queued = queued,
+        priorityGroup = priorityGroup,
+        chip = value,
+        expandedSurfaceStyle = expandedSurfaceStyle,
+        expandedParticles = expandedParticles,
+    ).also { it.userPriority = userPriority }
+
     val effectivePriority: Int get() = priorityOverride ?: userPriority ?: priority
 
     init {

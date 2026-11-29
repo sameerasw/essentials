@@ -75,6 +75,7 @@ fun IslandSoundModeOptionsBottomSheet(
                     defaultValue = false,
                 )
             }
+            IslandVisibilityOptions("sound_mode")
         }
     }
 }

@@ -123,6 +123,7 @@ fun IslandSettingsUI(
     var reorderMode by remember { mutableStateOf(false) }
     var providerVersion by remember { mutableIntStateOf(0) }
     var providerOptionsFor by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var entryOptionsFor by remember { mutableStateOf<String?>(null) }
     val providerEntries = remember(providerVersion) { ProviderPriorities.entries(context, prioritySettings) }
     var savedRaw by remember { mutableStateOf(prioritySettings.getIslandPriorityOrder().orEmpty()) }
     val savedOrder = remember(savedRaw, providerEntries) { IslandPriorityEntries.normalize(savedRaw, providerEntries) }
@@ -379,6 +380,7 @@ fun IslandSettingsUI(
                             HapticUtil.performVirtualKeyHaptic(view)
                             viewModel.setIslandShowFlashlight(checked)
                         },
+                        onSettingsClick = { entryOptionsFor = "flashlight" },
                         modifier = Modifier.highlight("island_show_flashlight", highlightSetting),
                     )
                     "timer" -> IconToggleItem(
@@ -414,12 +416,7 @@ fun IslandSettingsUI(
                             HapticUtil.performVirtualKeyHaptic(view)
                             viewModel.setIslandShowConsciousGate(checked)
                         },
-                        onSettingsClick = {
-                            val intent = Intent(context, FeatureSettingsActivity::class.java).apply {
-                                putExtra("feature", CONSCIOUS_GATE_FEATURE_ID)
-                            }
-                            context.startActivity(intent)
-                        },
+                        onSettingsClick = { entryOptionsFor = "conscious_gate" },
                         modifier = Modifier.highlight("island_show_conscious_gate", highlightSetting),
                     )
                     "caffeinate" -> IconToggleItem(
@@ -443,6 +440,7 @@ fun IslandSettingsUI(
                             HapticUtil.performVirtualKeyHaptic(view)
                             viewModel.setIslandShowTravel(checked)
                         },
+                        onSettingsClick = { entryOptionsFor = "travel" },
                         modifier = Modifier.highlight("island_show_travel", highlightSetting),
                     )
                     "calendar" -> IconToggleItem(
@@ -524,6 +522,7 @@ fun IslandSettingsUI(
                                 if (missing.isNotEmpty()) requestingPermissionsFor = Pair(R.string.island_title, missing)
                             }
                         },
+                        onSettingsClick = { entryOptionsFor = "hotspot" },
                         modifier = Modifier.highlight("island_show_hotspot", highlightSetting),
                     )
                     "starlink" -> IconToggleItem(
@@ -702,6 +701,7 @@ fun IslandSettingsUI(
             context = context,
             headerContent = {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions("media")
                     Column(
                         modifier = Modifier.highlight("island_media_player_style", highlightSetting),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -873,6 +873,26 @@ fun IslandSettingsUI(
 
     providerOptionsFor?.let { (pkg, label) ->
         IslandAppOptionsBottomSheet(packageName = pkg, label = label, onDismissRequest = { providerOptionsFor = null })
+    }
+    entryOptionsFor?.let { entryId ->
+        com.sameerasw.essentials.ui.features.display.sheets.IslandEntryOptionsBottomSheet(
+            entryId = entryId,
+            onDismissRequest = { entryOptionsFor = null },
+            moreSettingsTitle = if (entryId == "conscious_gate") stringResource(R.string.feat_conscious_gate_title) else null,
+            onMoreSettings =
+                if (entryId == "conscious_gate") {
+                    {
+                        entryOptionsFor = null
+                        context.startActivity(
+                            Intent(context, FeatureSettingsActivity::class.java).apply {
+                                putExtra("feature", CONSCIOUS_GATE_FEATURE_ID)
+                            },
+                        )
+                    }
+                } else {
+                    null
+                },
+        )
     }
 
     if (showCallOptionsSheet) {

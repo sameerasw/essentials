@@ -1743,7 +1743,13 @@
     <string name="island_battery_percentage_title">Mostrar porcentagem </string>
     <string name="island_battery_percentage_conditional_title">Apenas para as condições abaixo</string>
     <string name="island_battery_status_icon_title">Show status icon</string>
-    <string name="island_launcher_only_title">Só aparece no iniciador</string>
+    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_mode_default">Default</string>
+    <string name="island_launcher_mode_hide">Hide in launcher</string>
+    <string name="island_launcher_mode_only">Only in launcher</string>
+    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_portrait">Only when portrait</string>
+    <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
     <string name="island_provider_chip_title">Show as a chip</string>
     <string name="island_media_peek_song_change_title">Prévia ao mudar de música</string>
@@ -1829,7 +1835,6 @@
     <string name="status_glance_calendar_show_all_day_title">Mostrar todos os eventos do dia</string>
     <string name="island_calendar_priority_title">Prioridade ao fechar</string>
     <string name="status_glance_calendar_timeframe_title">Mostrar os próximos eventos em</string>
-    <string name="island_launcher_only_desc">Ocultar enquanto o aplicativo estiver aberto</string>
     <string name="watch_watchface_title">Mostrador de relógio</string>
     <string name="watch_watchface_desc">customize seu mostrador de relógio (estranho)</string>
     <string name="watch_complications_desc">Personalizar widgets de complicações</string>

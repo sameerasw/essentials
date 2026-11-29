@@ -90,7 +90,7 @@ fun IslandAlarmOptionsBottomSheet(
                 )
             }
 
-            IslandLauncherOnlyToggle(SettingsRepository.KEY_ISLAND_ALARM_LAUNCHER_ONLY)
+            IslandVisibilityOptions("alarm")
         }
     }
 }

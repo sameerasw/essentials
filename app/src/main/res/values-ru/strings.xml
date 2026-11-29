@@ -1901,7 +1901,13 @@
     <string name="conscious_gate_enable_title">Включить осознанную паузу</string>
     <string name="conscious_gate_select_apps_title">Выбрать приложения</string>
     <string name="status_glance_calendar_timeframe_title">Показывать предстоящие события в</string>
-    <string name="island_launcher_only_title">Показывать только в лаунчере </string>
+    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_mode_default">Default</string>
+    <string name="island_launcher_mode_hide">Hide in launcher</string>
+    <string name="island_launcher_mode_only">Only in launcher</string>
+    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_portrait">Only when portrait</string>
+    <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
     <string name="island_provider_chip_title">Show as a chip</string>
     <string name="status_glance_calendar_show_all_day_title">Показывать события на весь день </string>
@@ -2183,7 +2189,6 @@
     <string name="island_time_format_title">Формат времени </string>
     <string name="island_time_leading_zero_title">Показывать 0 перед числом</string>
     <string name="island_time_show_seconds_title">Показать секунды </string>
-    <string name="island_launcher_only_desc">Скрывать пока приложение открыто </string>
     <string name="island_network_activity_title">Показывать сетевую активность </string>
     <string name="island_show_signal_title">Показать мобильный сигнал </string>
     <string name="island_signal_wifi_title">Показать сигнал Wi-Fi </string>

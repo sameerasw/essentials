@@ -163,7 +163,7 @@ fun IslandTimeOptionsBottomSheet(
                     defaultValue = false,
                 )
             }
-            IslandLauncherOnlyToggle(SettingsRepository.KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY)
+            IslandVisibilityOptions("time", showChip = false)
             if (rememberIslandShowsWhileLocked()) {
                 RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
                     IslandPrefToggle(

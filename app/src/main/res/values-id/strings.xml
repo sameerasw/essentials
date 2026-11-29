@@ -414,8 +414,13 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="feat_calendar_sync_desc">sinkronisasikan jadwalmu</string>
     <string name="island_alarm_window_title">Tampilkan alarm di dalam</string>
     <string name="island_alarm_show_remaining_title">Tampilkan waktu tersisa</string>
-    <string name="island_launcher_only_title">Hanya tampilkan pada peluncur</string>
-    <string name="island_launcher_only_desc">Sembunyikan saat aplikasi buka</string>
+    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_mode_default">Default</string>
+    <string name="island_launcher_mode_hide">Hide in launcher</string>
+    <string name="island_launcher_mode_only">Only in launcher</string>
+    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_portrait">Only when portrait</string>
+    <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_alarm_hide_time_title">Sembunyikan waktu</string>
     <string name="island_call_options_title">Panggilan</string>
     <string name="duo_show_time_title">Waktu</string>

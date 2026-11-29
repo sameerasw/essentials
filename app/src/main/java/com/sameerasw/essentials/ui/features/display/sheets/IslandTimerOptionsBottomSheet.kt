@@ -94,6 +94,7 @@ fun IslandTimerOptionsBottomSheet(
                     },
                 )
             }
+            IslandVisibilityOptions("timer")
         }
     }
 

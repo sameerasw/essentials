@@ -110,6 +110,7 @@ fun IslandCallOptionsBottomSheet(onDismissRequest: () -> Unit) {
                     defaultValue = false,
                 )
             }
+            IslandVisibilityOptions("calls")
         }
     }
 }

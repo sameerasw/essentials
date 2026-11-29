@@ -205,6 +205,7 @@ fun IslandStarlinkOptionsBottomSheet(
                     }
                 }
             }
+            IslandVisibilityOptions("starlink", showChip = false)
         }
     }
 }

@@ -59,6 +59,7 @@ fun IslandCaffeinateOptionsBottomSheet(onDismissRequest: () -> Unit) {
                     },
                 )
             }
+            IslandVisibilityOptions("caffeinate")
         }
     }
 }

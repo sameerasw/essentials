@@ -9,26 +9,23 @@
 
 package com.sameerasw.essentials.data.repository
 
-import com.sameerasw.essentials.domain.DIYTabs
-import com.sameerasw.essentials.ui.core.pickers.NetworkType
 import android.content.Context
 import android.content.SharedPreferences
 import android.provider.Settings
 import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.controller.BackGestureController
 import com.sameerasw.essentials.domain.controller.BackGestureStore
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.diy.ActionGsonAdapter
-import com.sameerasw.essentials.domain.modes.ModesRepository
 import com.sameerasw.essentials.domain.model.AppIcon
 import com.sameerasw.essentials.domain.model.AppSelection
-import com.sameerasw.essentials.domain.model.BackGestureAppConfig
 import com.sameerasw.essentials.domain.model.AppTag
+import com.sameerasw.essentials.domain.model.BackGestureAppConfig
 import com.sameerasw.essentials.domain.model.DnsPreset
-import com.sameerasw.essentials.utils.DuoBatteryLevels
 import com.sameerasw.essentials.domain.model.HilightEffect
 import com.sameerasw.essentials.domain.model.HilightProgressColorMode
 import com.sameerasw.essentials.domain.model.NotificationLightingColorMode
@@ -42,13 +39,18 @@ import com.sameerasw.essentials.domain.model.Snippet
 import com.sameerasw.essentials.domain.model.SystemShortcutsState
 import com.sameerasw.essentials.domain.model.TrackedRepo
 import com.sameerasw.essentials.domain.model.github.GitHubUser
+import com.sameerasw.essentials.domain.modes.ModesRepository
+import com.sameerasw.essentials.island.model.IslandPriorityEntries
+import com.sameerasw.essentials.island.remote.ProviderTrustStore
+import com.sameerasw.essentials.ui.core.pickers.NetworkType
+import com.sameerasw.essentials.utils.DuoBatteryLevels
 import com.sameerasw.essentials.utils.RootUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.ShizukuUtils
+import kotlin.math.abs
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlin.math.abs
 
 class SettingsRepository(
     private val context: Context,
@@ -785,6 +787,15 @@ class SettingsRepository(
         const val KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY = "island_time_battery_launcher_only"
         const val KEY_ISLAND_CALENDAR_LAUNCHER_ONLY = "island_calendar_launcher_only"
         const val KEY_ISLAND_ALARM_LAUNCHER_ONLY = "island_alarm_launcher_only"
+        const val KEY_ISLAND_LAUNCHER_MODE_PREFIX = "island_launcher_mode_"
+        const val KEY_ISLAND_ROTATION_MODE_PREFIX = "island_rotation_mode_"
+        const val KEY_ISLAND_CHIP_PREFIX = "island_chip_"
+        const val ISLAND_LAUNCHER_DEFAULT = "default"
+        const val ISLAND_LAUNCHER_HIDE = "hide"
+        const val ISLAND_LAUNCHER_ONLY = "only"
+        const val ISLAND_ROTATION_DEFAULT = "default"
+        const val ISLAND_ROTATION_PORTRAIT = "portrait"
+        const val ISLAND_ROTATION_LANDSCAPE = "landscape"
         const val KEY_ISLAND_ALARM_WINDOW_HOURS = "island_alarm_window_hours"
         const val KEY_ISLAND_ALARM_HIDE_TIME = "island_alarm_hide_time"
         const val KEY_ISLAND_ALARM_SHOW_REMAINING = "island_alarm_show_remaining"
@@ -4461,6 +4472,46 @@ class SettingsRepository(
 
     fun isIslandHideWhenScreenOffEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, true)
     fun setIslandHideWhenScreenOffEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, enabled)
+
+    fun getIslandLauncherMode(entryId: String): String {
+        getString(KEY_ISLAND_LAUNCHER_MODE_PREFIX + entryId)?.let { return it }
+        val legacyKey =
+            when (entryId) {
+                "time", "battery" -> KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY
+                "calendar" -> KEY_ISLAND_CALENDAR_LAUNCHER_ONLY
+                "alarm" -> KEY_ISLAND_ALARM_LAUNCHER_ONLY
+                else -> null
+            }
+        val legacyOnly =
+            if (legacyKey != null) {
+                getBoolean(legacyKey, false)
+            } else {
+                IslandPriorityEntries.isProvider(entryId) &&
+                    IslandPriorityEntries.providerPackage(entryId) in ProviderTrustStore(this).launcherOnly()
+            }
+        return if (legacyOnly) ISLAND_LAUNCHER_ONLY else ISLAND_LAUNCHER_DEFAULT
+    }
+
+    fun setIslandLauncherMode(
+        entryId: String,
+        mode: String,
+    ) = putString(KEY_ISLAND_LAUNCHER_MODE_PREFIX + entryId, mode)
+
+    fun getIslandRotationMode(entryId: String): String =
+        getString(KEY_ISLAND_ROTATION_MODE_PREFIX + entryId) ?: ISLAND_ROTATION_DEFAULT
+
+    fun setIslandRotationMode(
+        entryId: String,
+        mode: String,
+    ) = putString(KEY_ISLAND_ROTATION_MODE_PREFIX + entryId, mode)
+
+    fun getIslandChipOverride(entryId: String): Boolean? =
+        if (contains(KEY_ISLAND_CHIP_PREFIX + entryId)) getBoolean(KEY_ISLAND_CHIP_PREFIX + entryId, false) else null
+
+    fun setIslandChip(
+        entryId: String,
+        chip: Boolean,
+    ) = putBoolean(KEY_ISLAND_CHIP_PREFIX + entryId, chip)
 
     fun getIslandShowWhen(): String =
         getString(KEY_ISLAND_SHOW_WHEN, null)

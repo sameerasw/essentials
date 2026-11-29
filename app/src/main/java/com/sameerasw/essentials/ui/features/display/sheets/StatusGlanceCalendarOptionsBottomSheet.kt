@@ -129,7 +129,7 @@ fun StatusGlanceCalendarOptionsBottomSheet(
                         enabled = !iconOnly,
                     )
                 }
-                IslandLauncherOnlyToggle(SettingsRepository.KEY_ISLAND_CALENDAR_LAUNCHER_ONLY)
+                IslandVisibilityOptions("calendar")
                 if (rememberIslandShowsWhileLocked()) {
                     RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
                         IslandPrefToggle(

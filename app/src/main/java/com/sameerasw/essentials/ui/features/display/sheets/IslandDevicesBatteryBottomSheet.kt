@@ -101,6 +101,7 @@ fun IslandDevicesBatteryBottomSheet(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            IslandVisibilityOptions("devices")
         }
     }
 }

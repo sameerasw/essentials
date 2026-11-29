@@ -3902,8 +3902,13 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_brief_options_title">Қысқаша нұсқалар</string>
     <string name="duo_tap_for_brief_title">Қысқаша ақпарат алу үшін түртіңіз</string>
     <string name="island_hide_when_locked_title">Құлыпталған кезде жасыру</string>
-    <string name="island_launcher_only_title">Тек іске қосқышта көрсету</string>
-    <string name="island_launcher_only_desc">Қолданба ашық кезде жасыру</string>
+    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_mode_default">Default</string>
+    <string name="island_launcher_mode_hide">Hide in launcher</string>
+    <string name="island_launcher_mode_only">Only in launcher</string>
+    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_portrait">Only when portrait</string>
+    <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_alarm_window_title">ішінде дабылдарды көрсету</string>
     <string name="island_alarm_window_hours">%1$d сағат</string>
     <string name="island_sound_mode_sound">Дыбыс</string>
