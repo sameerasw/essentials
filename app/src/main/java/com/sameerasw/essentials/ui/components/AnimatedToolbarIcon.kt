@@ -63,6 +63,9 @@ fun AnimatedToolbarIcon(
             if (effect == null) return@LaunchedEffect
             val easing = if (effect == ToolbarIconEffect.REVEAL || effect == ToolbarIconEffect.SPIN) FastOutSlowInEasing else LinearEasing
             progress.animateTo(1f, tween(effect.durationMs, easing = easing))
+        } else if (progress.value < 1f) {
+            val remainingMs = ((1f - progress.value) * (effect?.durationMs ?: 250)).toInt()
+            progress.animateTo(1f, tween(remainingMs, easing = LinearEasing))
         }
     }
 

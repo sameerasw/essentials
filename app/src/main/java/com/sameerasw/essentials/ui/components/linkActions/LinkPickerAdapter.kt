@@ -49,7 +49,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ButtonGroupDefaults
@@ -447,6 +446,7 @@ fun LinkPickerScreen(
             sheetState = sheetState,
             scrimColor = dynamicScrimColor,
             modifier = Modifier.fillMaxSize(),
+            scrollState = sheetScrollState,
         ) {
             Column(
                 modifier =
@@ -455,7 +455,6 @@ fun LinkPickerScreen(
                         .imePadding()
                         .clip(RoundedCornerShape(24.dp))
                         .scrollMotionBlur(sheetScrollState, enabled = isMotionBlurEnabled)
-                        .verticalScroll(sheetScrollState)
                         .padding(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {

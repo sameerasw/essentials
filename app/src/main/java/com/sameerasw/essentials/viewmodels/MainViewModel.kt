@@ -82,6 +82,8 @@ import com.sameerasw.essentials.domain.model.UpdateInfo
 import com.sameerasw.essentials.domain.registry.SearchRegistry
 import com.sameerasw.essentials.services.AppUpdateWorker
 import com.sameerasw.essentials.services.CaffeinateWakeLockService
+import com.sameerasw.essentials.services.DailyWallpaperWorker
+import com.sameerasw.essentials.services.LiveWallpaperService
 import com.sameerasw.essentials.services.NotificationLightingService
 import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
 import com.sameerasw.essentials.services.receivers.SecurityDeviceAdminReceiver
@@ -464,6 +466,7 @@ class MainViewModel : ViewModel() {
     val isAodWallpaperDisableOnDnd = mutableStateOf(false)
     val isAodWallpaperKeepOnMedia = mutableStateOf(false)
     val isAodWallpaperShareLock = mutableStateOf(false)
+    val isAodWallpaperUseDailyLive = mutableStateOf(false)
     val isAodWallpaperExtendedMedia = mutableStateOf(false)
     val isAodWallpaperExtendedAppIcon = mutableStateOf(false)
     val aodWallpaperExtendedTextScale = mutableFloatStateOf(1f)
@@ -1522,6 +1525,10 @@ class MainViewModel : ViewModel() {
                         isAodWallpaperShareLock.value =
                             settingsRepository.getBoolean(key)
 
+                    SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE ->
+                        isAodWallpaperUseDailyLive.value =
+                            settingsRepository.getBoolean(key)
+
                     SettingsRepository.KEY_AOD_WALLPAPER_KEEP_ON_MEDIA ->
                         isAodWallpaperKeepOnMedia.value =
                             settingsRepository.getBoolean(key)
@@ -2101,6 +2108,8 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_DAILY_WALLPAPER_AUTO_UPDATE, false)
         if (isDailyWallpaperAutoUpdateEnabled.value) {
             schedulePeriodicWallpaperCheck(context)
+        } else if (DailyWallpaperWorker.isDailyLiveWallpaperActive(context, settingsRepository)) {
+            DailyWallpaperWorker.ensurePeriodic(context)
         }
         schedulePeriodicAppUpdateCheck(context)
         dailyWallpaperAutoUpdateTime.value =
@@ -3064,6 +3073,8 @@ class MainViewModel : ViewModel() {
             settingsRepository.isAodWallpaperKeepOnMediaEnabled()
         isAodWallpaperShareLock.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK, false)
+        isAodWallpaperUseDailyLive.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE, false)
         isAodWallpaperExtendedMedia.value =
             settingsRepository.isAodWallpaperExtendedMediaEnabled()
         isAodWallpaperExtendedAppIcon.value =
@@ -10128,6 +10139,11 @@ class MainViewModel : ViewModel() {
         isAodWallpaperUseAlbumArt.value = enabled
     }
 
+    fun setAodWallpaperUseDailyLive(enabled: Boolean) {
+        settingsRepository.putBoolean(SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE, enabled)
+        isAodWallpaperUseDailyLive.value = enabled
+    }
+
     fun setAodWallpaperShareLock(enabled: Boolean) {
         settingsRepository.putBoolean(SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK, enabled)
         isAodWallpaperShareLock.value = enabled
@@ -10213,6 +10229,21 @@ class MainViewModel : ViewModel() {
     fun loadCurrentWallpaperBitmap(context: Context) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
+                if (settingsRepository.getBoolean(SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE, false) &&
+                    DailyWallpaperWorker.isDailyLiveWallpaperActive(context, settingsRepository)
+                ) {
+                    val bitmap =
+                        LiveWallpaperService.latestDailyImageFile(context)?.let {
+                            AppUtil.decodeSampledBitmapFromFile(it.absolutePath, reqWidth = 1440, reqHeight = 3200)
+                        }
+                    if (bitmap != null) {
+                        withContext(Dispatchers.Main) {
+                            currentWallpaperBitmap.value = bitmap
+                        }
+                        return@launch
+                    }
+                }
+
                 if (settingsRepository.hasAodWallpaperCustomImage()) {
                     val file = File(context.filesDir, "custom_aod_wallpaper.png")
                     if (file.exists()) {
@@ -10738,20 +10769,7 @@ class MainViewModel : ViewModel() {
             .enqueue(workRequest)
     }
 
-    private fun schedulePeriodicWallpaperCheck(context: Context) {
-        val workRequest =
-            androidx.work
-                .PeriodicWorkRequestBuilder<com.sameerasw.essentials.services.DailyWallpaperWorker>(
-                    24,
-                    java.util.concurrent.TimeUnit.HOURS,
-                ).build()
-
-        androidx.work.WorkManager.getInstance(context).enqueueUniquePeriodicWork(
-            "daily_wallpaper_check_work",
-            androidx.work.ExistingPeriodicWorkPolicy.UPDATE,
-            workRequest,
-        )
-    }
+    private fun schedulePeriodicWallpaperCheck(context: Context) = DailyWallpaperWorker.schedulePeriodic(context)
 
     private fun schedulePeriodicAppUpdateCheck(context: Context) {
         val constraints =
@@ -10776,12 +10794,16 @@ class MainViewModel : ViewModel() {
     }
 
     private fun cancelPeriodicWallpaperCheck(context: Context) {
-        androidx.work.WorkManager
-            .getInstance(context)
-            .cancelUniqueWork("daily_wallpaper_check_work")
-        androidx.work.WorkManager
-            .getInstance(context)
-            .cancelUniqueWork("daily_wallpaper_retry_work")
+        if (DailyWallpaperWorker.isDailyLiveWallpaperActive(context, settingsRepository)) return
+        DailyWallpaperWorker.cancel(context)
+    }
+
+    fun reloadDailyWallpaperAutoUpdateState() {
+        if (!::settingsRepository.isInitialized) return
+        isDailyWallpaperAutoUpdateEnabled.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_DAILY_WALLPAPER_AUTO_UPDATE, false)
+        dailyWallpaperAutoUpdateTime.value =
+            settingsRepository.getString(SettingsRepository.KEY_DAILY_WALLPAPER_AUTO_UPDATE_TIME)
     }
 
     private fun updateDailyWallpaperAutoUpdateTime(enabled: Boolean) {

@@ -1,17 +1,18 @@
 package com.sameerasw.essentials.island.state
 
-import com.sameerasw.essentials.island.model.SideBubble
-import com.sameerasw.essentials.island.model.SideBubblePriority
-import com.sameerasw.essentials.island.model.QueueOverflow
-import com.sameerasw.essentials.island.ui.OVERLAP_MAX
-import com.sameerasw.essentials.island.ui.overlapMinFactor
-import com.sameerasw.essentials.island.ui.overlapSlots
-import kotlin.math.ceil
-import com.sameerasw.essentials.island.ui.inlineBubbleCell
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.model.PluginRequest
+import com.sameerasw.essentials.island.model.QueueOverflow
+import com.sameerasw.essentials.island.model.SideBubble
+import com.sameerasw.essentials.island.model.SideBubblePriority
+import com.sameerasw.essentials.island.ui.OVERLAP_MAX
+import com.sameerasw.essentials.island.ui.inlineBubbleCell
+import com.sameerasw.essentials.island.ui.overlapMinFactor
+import com.sameerasw.essentials.island.ui.overlapSlots
+import kotlin.math.ceil
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -80,9 +81,11 @@ class IslandController(
 
     private var hiddenPackage: String? = null
     private var hiddenSources: Set<String>? = null
-    private var launcherOnlySources: Set<String> = emptySet()
-    private var launcherOnlyProviders: Set<String> = emptySet()
     private var onLauncher = true
+    private var landscape = false
+    private var launcherModes: Map<String, String> = emptyMap()
+    private var rotationModes: Map<String, String> = emptyMap()
+    private var chipOverrides: Map<String, Boolean> = emptyMap()
     private var updateOnlySources: Set<String> = emptySet()
     private var updateOnlyProviders: Set<String> = emptySet()
     private var updateRevealMs: Long = 0L
@@ -134,16 +137,41 @@ class IslandController(
         recompute()
     }
 
-    fun setLauncherState(onLauncher: Boolean, launcherOnlySources: Set<String>, launcherOnlyProviders: Set<String> = emptySet()) {
-        if (this.onLauncher == onLauncher && this.launcherOnlySources == launcherOnlySources &&
-            this.launcherOnlyProviders == launcherOnlyProviders
+    fun setVisibilityRules(
+        onLauncher: Boolean,
+        landscape: Boolean,
+        launcherModes: Map<String, String>,
+        rotationModes: Map<String, String>,
+        chipOverrides: Map<String, Boolean>,
+    ) {
+        if (this.onLauncher == onLauncher && this.landscape == landscape && this.launcherModes == launcherModes &&
+            this.rotationModes == rotationModes && this.chipOverrides == chipOverrides
         ) {
             return
         }
         this.onLauncher = onLauncher
-        this.launcherOnlySources = launcherOnlySources
-        this.launcherOnlyProviders = launcherOnlyProviders
+        this.landscape = landscape
+        this.launcherModes = launcherModes
+        this.rotationModes = rotationModes
+        this.chipOverrides = chipOverrides
         recompute()
+    }
+
+    private fun allowedByVisibilityRules(group: String, item: IslandItem): Boolean {
+        val launcherOk =
+            item.bypassLauncherOnly ||
+                when (launcherModes[group]) {
+                    SettingsRepository.ISLAND_LAUNCHER_HIDE -> !onLauncher
+                    SettingsRepository.ISLAND_LAUNCHER_ONLY -> onLauncher
+                    else -> true
+                }
+        val rotationOk =
+            when (rotationModes[group]) {
+                SettingsRepository.ISLAND_ROTATION_PORTRAIT -> !landscape
+                SettingsRepository.ISLAND_ROTATION_LANDSCAPE -> landscape
+                else -> true
+            }
+        return launcherOk && rotationOk
     }
 
     fun relayout() = recompute()
@@ -327,11 +355,10 @@ class IslandController(
     private fun allItems(): Map<String, IslandItem> =
         itemsBySource
             .flatMap { (source, items) ->
-                val visible = when {
-                    onLauncher -> items
-                    source in launcherOnlySources -> items.filter { it.bypassLauncherOnly }
-                    else -> items.filter { it.bypassLauncherOnly || it.key.substringBefore(':') !in launcherOnlyProviders }
-                }.filter { !isUpdateOnly(source, it) || it.key in revealTimers }
+                val visible = items
+                    .filter { allowedByVisibilityRules(it.priorityGroup ?: source, it) }
+                    .map { item -> chipOverrides[item.priorityGroup ?: source]?.takeIf { it != item.chip }?.let(item::withChip) ?: item }
+                    .filter { !isUpdateOnly(source, it) || it.key in revealTimers }
                 val hideHere = hiddenPackage != null && hiddenSources?.contains(source) != false
                 if (hideHere) visible.filter { it.sourcePackage != hiddenPackage } else visible
             }

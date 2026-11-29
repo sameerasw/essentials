@@ -84,6 +84,25 @@ class WallpaperRepository {
             }
         }
 
+    suspend fun downloadToFile(
+        urlString: String,
+        target: File,
+    ): Boolean =
+        withContext(Dispatchers.IO) {
+            try {
+                val connection = URL(urlString).openConnection() as HttpURLConnection
+                connection.connectTimeout = 15000
+                connection.readTimeout = 15000
+                if (connection.responseCode != 200) return@withContext false
+                connection.inputStream.use { input -> FileOutputStream(target).use { input.copyTo(it) } }
+                true
+            } catch (e: Exception) {
+                e.printStackTrace()
+                target.delete()
+                false
+            }
+        }
+
     suspend fun applyWallpaper(
         context: Context,
         urlString: String,

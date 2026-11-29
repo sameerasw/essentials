@@ -28,6 +28,7 @@ data class BottomBarSpec(
     val onHelpClick: (() -> Unit)? = null,
     val search: BottomBarSearch? = null,
     val bottomBlurHeight: Dp? = null,
+    val hidden: Boolean = false,
 )
 
 @Stable

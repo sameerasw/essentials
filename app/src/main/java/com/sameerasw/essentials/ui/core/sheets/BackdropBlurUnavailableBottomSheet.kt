@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
@@ -21,6 +19,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.island.ui.IslandBackdropBlurSupport
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.utils.HapticUtil
+import androidx.compose.foundation.rememberScrollState
 
 @Composable
 internal fun BackdropBlurUnavailableBottomSheet(
@@ -35,12 +34,11 @@ internal fun BackdropBlurUnavailableBottomSheet(
             IslandBackdropBlurSupport.Status.WindowBlurDisabled -> R.string.island_backdrop_blur_unavailable_disabled
             else -> R.string.island_backdrop_blur_unavailable_api
         }
-    EssentialsBottomSheet(onDismissRequest = onDismissRequest) {
+    EssentialsBottomSheet(onDismissRequest = onDismissRequest, scrollState = rememberScrollState()) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp)
                     .padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),

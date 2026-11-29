@@ -1477,6 +1477,7 @@ fun IslandNotificationSettingsUI(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
+        com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions("notifications")
         RoundedCardContainer(
             spacing = 2.dp,
             cornerRadius = 24.dp,

@@ -138,6 +138,7 @@ fun IslandNavigationOptionsBottomSheet(
                     },
                 )
             }
+            IslandVisibilityOptions("navigation")
         }
     }
 }

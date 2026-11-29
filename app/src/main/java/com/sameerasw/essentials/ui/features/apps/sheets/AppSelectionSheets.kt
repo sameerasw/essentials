@@ -155,12 +155,14 @@ fun AppSelectionSheet(
     EssentialsBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
+        insetContent = false,
     ) {
         LazyColumn(
             modifier =
                 Modifier
                     .fillMaxSize()
                     .padding(horizontal = 16.dp),
+            contentPadding = com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheetDefaults.contentPadding(),
         ) {
             item(key = "title") {
                 Text(

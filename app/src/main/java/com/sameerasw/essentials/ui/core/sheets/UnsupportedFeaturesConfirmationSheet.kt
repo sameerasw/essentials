@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -35,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import androidx.compose.foundation.rememberScrollState
 
 @Composable
 fun UnsupportedFeaturesConfirmationSheet(
@@ -53,12 +52,12 @@ fun UnsupportedFeaturesConfirmationSheet(
     EssentialsBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
+        scrollState = rememberScrollState(),
     ) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp)
                     .padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),

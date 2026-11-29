@@ -9,26 +9,23 @@
 
 package com.sameerasw.essentials.data.repository
 
-import com.sameerasw.essentials.domain.DIYTabs
-import com.sameerasw.essentials.ui.core.pickers.NetworkType
 import android.content.Context
 import android.content.SharedPreferences
 import android.provider.Settings
 import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.controller.BackGestureController
 import com.sameerasw.essentials.domain.controller.BackGestureStore
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.diy.ActionGsonAdapter
-import com.sameerasw.essentials.domain.modes.ModesRepository
 import com.sameerasw.essentials.domain.model.AppIcon
 import com.sameerasw.essentials.domain.model.AppSelection
-import com.sameerasw.essentials.domain.model.BackGestureAppConfig
 import com.sameerasw.essentials.domain.model.AppTag
+import com.sameerasw.essentials.domain.model.BackGestureAppConfig
 import com.sameerasw.essentials.domain.model.DnsPreset
-import com.sameerasw.essentials.utils.DuoBatteryLevels
 import com.sameerasw.essentials.domain.model.HilightEffect
 import com.sameerasw.essentials.domain.model.HilightProgressColorMode
 import com.sameerasw.essentials.domain.model.NotificationLightingColorMode
@@ -42,13 +39,18 @@ import com.sameerasw.essentials.domain.model.Snippet
 import com.sameerasw.essentials.domain.model.SystemShortcutsState
 import com.sameerasw.essentials.domain.model.TrackedRepo
 import com.sameerasw.essentials.domain.model.github.GitHubUser
+import com.sameerasw.essentials.domain.modes.ModesRepository
+import com.sameerasw.essentials.island.model.IslandPriorityEntries
+import com.sameerasw.essentials.island.remote.ProviderTrustStore
+import com.sameerasw.essentials.ui.core.pickers.NetworkType
+import com.sameerasw.essentials.utils.DuoBatteryLevels
 import com.sameerasw.essentials.utils.RootUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.ShizukuUtils
+import kotlin.math.abs
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlin.math.abs
 
 class SettingsRepository(
     private val context: Context,
@@ -503,6 +505,7 @@ class SettingsRepository(
         const val KEY_AOD_WALLPAPER_DISABLE_ON_DND = "aod_wallpaper_disable_on_dnd"
         const val KEY_AOD_WALLPAPER_KEEP_ON_MEDIA = "aod_wallpaper_keep_on_media"
         const val KEY_AOD_WALLPAPER_SHARE_LOCK = "aod_wallpaper_share_lock"
+        const val KEY_AOD_WALLPAPER_USE_DAILY_LIVE = "aod_wallpaper_use_daily_live"
         const val KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS = "aod_wallpaper_media_excluded_apps"
         const val KEY_AOD_WALLPAPER_EXTENDED_MEDIA = "aod_wallpaper_extended_media"
         const val KEY_AOD_WALLPAPER_EXTENDED_APP_ICON = "aod_wallpaper_extended_app_icon"
@@ -784,6 +787,15 @@ class SettingsRepository(
         const val KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY = "island_time_battery_launcher_only"
         const val KEY_ISLAND_CALENDAR_LAUNCHER_ONLY = "island_calendar_launcher_only"
         const val KEY_ISLAND_ALARM_LAUNCHER_ONLY = "island_alarm_launcher_only"
+        const val KEY_ISLAND_LAUNCHER_MODE_PREFIX = "island_launcher_mode_"
+        const val KEY_ISLAND_ROTATION_MODE_PREFIX = "island_rotation_mode_"
+        const val KEY_ISLAND_CHIP_PREFIX = "island_chip_"
+        const val ISLAND_LAUNCHER_DEFAULT = "default"
+        const val ISLAND_LAUNCHER_HIDE = "hide"
+        const val ISLAND_LAUNCHER_ONLY = "only"
+        const val ISLAND_ROTATION_DEFAULT = "default"
+        const val ISLAND_ROTATION_PORTRAIT = "portrait"
+        const val ISLAND_ROTATION_LANDSCAPE = "landscape"
         const val KEY_ISLAND_ALARM_WINDOW_HOURS = "island_alarm_window_hours"
         const val KEY_ISLAND_ALARM_HIDE_TIME = "island_alarm_hide_time"
         const val KEY_ISLAND_ALARM_SHOW_REMAINING = "island_alarm_show_remaining"
@@ -917,6 +929,49 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_DEFAULT_VIDEO = "my_video"
         const val LIVE_WALLPAPER_TRIGGER_UNLOCK = "unlock"
         const val LIVE_WALLPAPER_TRIGGER_SCREEN_ON = "screen_on"
+        const val LIVE_WALLPAPER_DAILY_IMAGE = "daily_wallpaper"
+        const val KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR = "progressive_blur"
+        const val KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT = "progressive_blur_height"
+        const val KEY_LIVE_WALLPAPER_ZOOM_EFFECT = "zoom_effect"
+        const val KEY_LIVE_WALLPAPER_DOCK = "dock"
+        const val KEY_LIVE_WALLPAPER_DOCK_PADDING = "dock_padding"
+        const val LIVE_WALLPAPER_DOCK_PADDING_DEFAULT = 12f
+        const val KEY_LIVE_WALLPAPER_DOCK_PADDING_X = "dock_padding_x"
+        const val KEY_LIVE_WALLPAPER_DOCK_PADDING_Y = "dock_padding_y"
+        const val KEY_LIVE_WALLPAPER_DOCK_OPACITY = "dock_opacity"
+        const val KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS = "dock_corner_radius"
+        const val LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT = 32f
+        const val KEY_LIVE_WALLPAPER_GLASS_BLUR = "glass_blur"
+        const val LIVE_WALLPAPER_GLASS_BLUR_DEFAULT = 28f
+        const val KEY_LIVE_WALLPAPER_CLOCK = "clock"
+        const val KEY_LIVE_WALLPAPER_CLOCK_SIZE = "clock_size"
+        const val LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT = 96f
+        const val KEY_LIVE_WALLPAPER_CLOCK_WEIGHT = "clock_weight"
+        const val LIVE_WALLPAPER_CLOCK_WEIGHT_DEFAULT = 700f
+        const val KEY_LIVE_WALLPAPER_CLOCK_WIDTH = "clock_width"
+        const val LIVE_WALLPAPER_CLOCK_WIDTH_DEFAULT = 100f
+        const val KEY_LIVE_WALLPAPER_CLOCK_ROUND = "clock_round"
+        const val LIVE_WALLPAPER_CLOCK_ROUND_DEFAULT = 100f
+        const val KEY_LIVE_WALLPAPER_CLOCK_24H = "clock_24h"
+        const val KEY_LIVE_WALLPAPER_CLOCK_POSITION = "clock_position"
+        const val LIVE_WALLPAPER_CLOCK_POSITION_DEFAULT = 0.22f
+        const val KEY_LIVE_WALLPAPER_CLOCK_GRADE = "clock_grade"
+        const val LIVE_WALLPAPER_CLOCK_GRADE_DEFAULT = 0f
+        const val KEY_LIVE_WALLPAPER_CLOCK_SLANT = "clock_slant"
+        const val LIVE_WALLPAPER_CLOCK_SLANT_DEFAULT = 0f
+        const val KEY_LIVE_WALLPAPER_CLOCK_STRETCH = "clock_stretch"
+        const val LIVE_WALLPAPER_CLOCK_STRETCH_DEFAULT = 1f
+        const val KEY_LIVE_WALLPAPER_CLOCK_LETTER_SPACING = "clock_letter_spacing"
+        const val LIVE_WALLPAPER_CLOCK_LETTER_SPACING_DEFAULT = 0f
+        const val KEY_LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION = "clock_horizontal_position"
+        const val LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION_DEFAULT = 0.5f
+        const val KEY_LIVE_WALLPAPER_ALBUM_ART = "album_art"
+        const val LIVE_WALLPAPER_ALBUM_ART_NONE = "none"
+        const val LIVE_WALLPAPER_ALBUM_ART_LOCK = "lock"
+        const val LIVE_WALLPAPER_ALBUM_ART_HOME = "home"
+        const val LIVE_WALLPAPER_ALBUM_ART_BOTH = "both"
+        const val LIVE_WALLPAPER_DOCK_OPACITY_DEFAULT = 0.4f
+        const val LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT_DEFAULT = 0.18f
 
         const val KEY_SHUT_UP_SELECTED_APPS = "shut_up_selected_apps"
         const val KEY_SHUT_UP_ORIGINAL_SETTINGS = "shut_up_original_settings"
@@ -2930,6 +2985,152 @@ class SettingsRepository(
      * Executes the get live wallpaper playback trigger operation.
      * @return The resulting String data.
      */
+    fun registerLiveWallpaperPrefsListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) =
+        liveWallpaperPrefs.registerOnSharedPreferenceChangeListener(listener)
+
+    fun unregisterLiveWallpaperPrefsListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) =
+        liveWallpaperPrefs.unregisterOnSharedPreferenceChangeListener(listener)
+
+    fun isLiveWallpaperDailyImageSelected(): Boolean = getLiveWallpaperSelectedVideo() == LIVE_WALLPAPER_DAILY_IMAGE
+
+    fun isLiveWallpaperProgressiveBlurEnabled(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR, false)
+
+    fun setLiveWallpaperProgressiveBlurEnabled(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR, enabled).apply()
+
+    fun isLiveWallpaperDockEnabled(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_DOCK, false)
+
+    fun setLiveWallpaperDockEnabled(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_DOCK, enabled).apply()
+
+    fun getLiveWallpaperDockPadding(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING, LIVE_WALLPAPER_DOCK_PADDING_DEFAULT)
+
+    fun setLiveWallpaperDockPadding(padding: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING, padding).apply()
+
+    fun getLiveWallpaperDockPaddingX(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING_X, getLiveWallpaperDockPadding())
+
+    fun setLiveWallpaperDockPaddingX(padding: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING_X, padding).apply()
+
+    fun getLiveWallpaperDockPaddingY(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING_Y, getLiveWallpaperDockPadding())
+
+    fun setLiveWallpaperDockPaddingY(padding: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_PADDING_Y, padding).apply()
+
+    fun getLiveWallpaperDockOpacity(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_OPACITY, LIVE_WALLPAPER_DOCK_OPACITY_DEFAULT)
+
+    fun setLiveWallpaperDockOpacity(opacity: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_OPACITY, opacity).apply()
+
+    fun getLiveWallpaperDockCornerRadius(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS, LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT)
+
+    fun setLiveWallpaperDockCornerRadius(radius: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS, radius).apply()
+
+    fun getLiveWallpaperGlassBlur(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_GLASS_BLUR, LIVE_WALLPAPER_GLASS_BLUR_DEFAULT)
+
+    fun setLiveWallpaperGlassBlur(radius: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_GLASS_BLUR, radius).apply()
+
+    fun isLiveWallpaperClockEnabled(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK, false)
+
+    fun setLiveWallpaperClockEnabled(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK, enabled).apply()
+
+    fun getLiveWallpaperClockSize(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_SIZE, LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT)
+
+    fun setLiveWallpaperClockSize(size: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_SIZE, size).apply()
+
+    fun getLiveWallpaperClockWeight(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_WEIGHT, LIVE_WALLPAPER_CLOCK_WEIGHT_DEFAULT)
+
+    fun setLiveWallpaperClockWeight(weight: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_WEIGHT, weight).apply()
+
+    fun getLiveWallpaperClockWidth(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_WIDTH, LIVE_WALLPAPER_CLOCK_WIDTH_DEFAULT)
+
+    fun setLiveWallpaperClockWidth(width: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_WIDTH, width).apply()
+
+    fun getLiveWallpaperClockRound(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_ROUND, LIVE_WALLPAPER_CLOCK_ROUND_DEFAULT)
+
+    fun setLiveWallpaperClockRound(round: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_ROUND, round).apply()
+
+    fun isLiveWallpaperClock24h(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK_24H, true)
+
+    fun setLiveWallpaperClock24h(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK_24H, enabled).apply()
+
+    fun getLiveWallpaperClockPosition(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_POSITION, LIVE_WALLPAPER_CLOCK_POSITION_DEFAULT)
+
+    fun setLiveWallpaperClockPosition(position: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_POSITION, position).apply()
+
+    fun getLiveWallpaperClockGrade(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_GRADE, LIVE_WALLPAPER_CLOCK_GRADE_DEFAULT)
+
+    fun setLiveWallpaperClockGrade(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_GRADE, value).apply()
+
+    fun getLiveWallpaperClockSlant(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_SLANT, LIVE_WALLPAPER_CLOCK_SLANT_DEFAULT)
+
+    fun setLiveWallpaperClockSlant(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_SLANT, value).apply()
+
+    fun getLiveWallpaperClockStretch(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_STRETCH, LIVE_WALLPAPER_CLOCK_STRETCH_DEFAULT)
+
+    fun setLiveWallpaperClockStretch(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_STRETCH, value).apply()
+
+    fun getLiveWallpaperClockLetterSpacing(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_LETTER_SPACING, LIVE_WALLPAPER_CLOCK_LETTER_SPACING_DEFAULT)
+
+    fun setLiveWallpaperClockLetterSpacing(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_LETTER_SPACING, value).apply()
+
+    fun getLiveWallpaperClockHorizontalPosition(): Float =
+        liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION, LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION_DEFAULT)
+
+    fun setLiveWallpaperClockHorizontalPosition(value: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_CLOCK_HORIZONTAL_POSITION, value).apply()
+
+    fun getLiveWallpaperAlbumArtMode(): String =
+        liveWallpaperPrefs.getString(KEY_LIVE_WALLPAPER_ALBUM_ART, LIVE_WALLPAPER_ALBUM_ART_NONE) ?: LIVE_WALLPAPER_ALBUM_ART_NONE
+
+    fun setLiveWallpaperAlbumArtMode(mode: String) =
+        liveWallpaperPrefs.edit().putString(KEY_LIVE_WALLPAPER_ALBUM_ART, mode).apply()
+
+    fun isLiveWallpaperZoomEffectEnabled(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_ZOOM_EFFECT, false)
+
+    fun setLiveWallpaperZoomEffectEnabled(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_ZOOM_EFFECT, enabled).apply()
+
+    fun getLiveWallpaperProgressiveBlurHeight(): Float =
+        liveWallpaperPrefs.getFloat(
+            KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT,
+            LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT_DEFAULT,
+        )
+
+    fun setLiveWallpaperProgressiveBlurHeight(height: Float) =
+        liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT, height).apply()
+
     fun getLiveWallpaperPlaybackTrigger(): String =
         liveWallpaperPrefs.getString(
             KEY_LIVE_WALLPAPER_PLAYBACK_TRIGGER,
@@ -4271,6 +4472,46 @@ class SettingsRepository(
 
     fun isIslandHideWhenScreenOffEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, true)
     fun setIslandHideWhenScreenOffEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, enabled)
+
+    fun getIslandLauncherMode(entryId: String): String {
+        getString(KEY_ISLAND_LAUNCHER_MODE_PREFIX + entryId)?.let { return it }
+        val legacyKey =
+            when (entryId) {
+                "time", "battery" -> KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY
+                "calendar" -> KEY_ISLAND_CALENDAR_LAUNCHER_ONLY
+                "alarm" -> KEY_ISLAND_ALARM_LAUNCHER_ONLY
+                else -> null
+            }
+        val legacyOnly =
+            if (legacyKey != null) {
+                getBoolean(legacyKey, false)
+            } else {
+                IslandPriorityEntries.isProvider(entryId) &&
+                    IslandPriorityEntries.providerPackage(entryId) in ProviderTrustStore(this).launcherOnly()
+            }
+        return if (legacyOnly) ISLAND_LAUNCHER_ONLY else ISLAND_LAUNCHER_DEFAULT
+    }
+
+    fun setIslandLauncherMode(
+        entryId: String,
+        mode: String,
+    ) = putString(KEY_ISLAND_LAUNCHER_MODE_PREFIX + entryId, mode)
+
+    fun getIslandRotationMode(entryId: String): String =
+        getString(KEY_ISLAND_ROTATION_MODE_PREFIX + entryId) ?: ISLAND_ROTATION_DEFAULT
+
+    fun setIslandRotationMode(
+        entryId: String,
+        mode: String,
+    ) = putString(KEY_ISLAND_ROTATION_MODE_PREFIX + entryId, mode)
+
+    fun getIslandChipOverride(entryId: String): Boolean? =
+        if (contains(KEY_ISLAND_CHIP_PREFIX + entryId)) getBoolean(KEY_ISLAND_CHIP_PREFIX + entryId, false) else null
+
+    fun setIslandChip(
+        entryId: String,
+        chip: Boolean,
+    ) = putBoolean(KEY_ISLAND_CHIP_PREFIX + entryId, chip)
 
     fun getIslandShowWhen(): String =
         getString(KEY_ISLAND_SHOW_WHEN, null)

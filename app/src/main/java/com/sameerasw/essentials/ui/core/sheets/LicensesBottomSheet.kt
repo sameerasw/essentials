@@ -149,12 +149,14 @@ fun LicensesBottomSheet(onDismissRequest: () -> Unit) {
     EssentialsBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
+        insetContent = false,
     ) {
         LazyColumn(
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
+            contentPadding = EssentialsBottomSheetDefaults.contentPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
