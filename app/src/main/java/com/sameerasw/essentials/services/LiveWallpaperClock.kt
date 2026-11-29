@@ -2,6 +2,7 @@ package com.sameerasw.essentials.services
 
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PointF
 import android.graphics.Rect
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import java.text.SimpleDateFormat
@@ -55,15 +56,41 @@ object LiveWallpaperClock {
         height: Int,
         out: Path,
     ) {
+        val origin = origin(paint, text, style, width, height)
+        out.reset()
+        paint.getTextPath(text, 0, text.length, origin.x, origin.y, out)
+    }
+
+    fun buildCharPath(
+        paint: Paint,
+        text: String,
+        index: Int,
+        style: Style,
+        width: Int,
+        height: Int,
+        offsetY: Float,
+        out: Path,
+    ) {
+        val origin = origin(paint, text, style, width, height)
+        val x = origin.x + paint.measureText(text, 0, index)
+        out.reset()
+        paint.getTextPath(text, index, index + 1, x, origin.y + offsetY, out)
+    }
+
+    private fun origin(
+        paint: Paint,
+        text: String,
+        style: Style,
+        width: Int,
+        height: Int,
+    ): PointF {
         paint.textSize = style.sizePx
         paint.fontVariationSettings = style.variation
+        paint.fontFeatureSettings = "'tnum'"
         paint.textScaleX = style.stretch
         paint.letterSpacing = style.letterSpacing
         val bounds = Rect()
         paint.getTextBounds(text, 0, text.length, bounds)
-        val x = width * style.xFraction - bounds.exactCenterX()
-        val baseline = height * style.yFraction - bounds.exactCenterY()
-        out.reset()
-        paint.getTextPath(text, 0, text.length, x, baseline, out)
+        return PointF(width * style.xFraction - bounds.exactCenterX(), height * style.yFraction - bounds.exactCenterY())
     }
 }

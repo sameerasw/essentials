@@ -40,12 +40,14 @@ import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.service.wallpaper.WallpaperService
 import android.util.DisplayMetrics
 import android.view.Choreographer
 import android.view.SurfaceHolder
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.PathInterpolator
 import androidx.annotation.OptIn
 import androidx.core.content.res.ResourcesCompat
 import androidx.media3.common.C
@@ -138,6 +140,11 @@ class LiveWallpaperService : WallpaperService() {
         }
         private val clockPath = Path()
         private var clockPathKey: String? = null
+        private val clockCharPath = Path()
+        private var clockShownText: String? = null
+        private var clockPreviousText: String? = null
+        private var clockChangeStart = 0L
+        private val clockEasing = PathInterpolator(0.2f, 0f, 0f, 1f)
 
         private val livePrefsListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -1046,12 +1053,46 @@ class LiveWallpaperService : WallpaperService() {
         ) {
             val text = LiveWallpaperClock.format(repository.isLiveWallpaperClock24h())
             val style = LiveWallpaperClock.style(repository, resources.displayMetrics.density)
-            val key = "$text|$style|$width|$height"
-            if (key != clockPathKey) {
-                clockPathKey = key
-                LiveWallpaperClock.buildPath(clockPaint, text, style, width, height, clockPath)
+            val reveal = revealProgress.coerceIn(0f, 1f)
+            val shown = clockShownText
+            if (shown != null && shown != text) {
+                clockPreviousText = shown
+                clockChangeStart = SystemClock.uptimeMillis()
             }
-            drawGlass(canvas, clockPath, glass, revealProgress.coerceIn(0f, 1f), width, height)
+            clockShownText = text
+
+            val previous = clockPreviousText
+            val raw =
+                if (previous == null) 1f else ((SystemClock.uptimeMillis() - clockChangeStart) / CLOCK_CHANGE_DURATION.toFloat()).coerceIn(0f, 1f)
+            if (previous == null || raw >= 1f) {
+                clockPreviousText = null
+                val key = "$text|$style|$width|$height"
+                if (key != clockPathKey) {
+                    clockPathKey = key
+                    LiveWallpaperClock.buildPath(clockPaint, text, style, width, height, clockPath)
+                }
+                drawGlass(canvas, clockPath, glass, reveal, width, height)
+                return
+            }
+
+            val t = clockEasing.getInterpolation(raw)
+            val rise = style.sizePx * CLOCK_CHANGE_RISE
+            for (index in text.indices) {
+                val unchanged = previous.length == text.length && previous[index] == text[index]
+                if (unchanged) {
+                    LiveWallpaperClock.buildCharPath(clockPaint, text, index, style, width, height, 0f, clockCharPath)
+                    drawGlass(canvas, clockCharPath, glass, reveal, width, height)
+                    continue
+                }
+                if (index < previous.length) {
+                    LiveWallpaperClock.buildCharPath(clockPaint, previous, index, style, width, height, -rise * t, clockCharPath)
+                    drawGlass(canvas, clockCharPath, glass, reveal * (1f - t), width, height)
+                }
+                LiveWallpaperClock.buildCharPath(clockPaint, text, index, style, width, height, rise * (1f - t), clockCharPath)
+                drawGlass(canvas, clockCharPath, glass, reveal * t, width, height)
+            }
+            clockPathKey = null
+            requestDraw()
         }
 
         private fun drawGlass(
@@ -1232,6 +1273,8 @@ class LiveWallpaperService : WallpaperService() {
             File(context.filesDir, CACHE_DIR).listFiles()?.maxByOrNull { it.lastModified() }
 
         private const val BLUR_RADIUS_DP = 28f
+        private const val CLOCK_CHANGE_DURATION = 650L
+        private const val CLOCK_CHANGE_RISE = 0.45f
         private const val ZOOM_AMOUNT = 0.06f
         private const val IMAGE_HEADROOM = 1.1f
         private const val DOCK_ANIM_DURATION = 320L
