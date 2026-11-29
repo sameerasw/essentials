@@ -1,13 +1,5 @@
 package com.sameerasw.essentials.island.service
 
-import android.os.PowerManager
-import com.sameerasw.essentials.island.state.IslandStillness
-import android.provider.Settings
-import android.os.SystemClock
-import com.sameerasw.essentials.island.plugins.alarm.AlarmPlugin
-import com.sameerasw.essentials.island.plugins.timer.TimerPlugin
-import com.sameerasw.essentials.island.remote.ProviderTrustStore
-import com.sameerasw.essentials.island.plugins.call.CallPlugin
 import android.accessibilityservice.AccessibilityService
 import android.app.KeyguardManager
 import android.content.BroadcastReceiver
@@ -16,10 +8,16 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.res.Configuration
+import android.graphics.Color as AndroidColor
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
+import android.os.SystemClock
+import android.provider.Settings
 import android.view.WindowManager
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -30,81 +28,84 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
-import android.graphics.Color as AndroidColor
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.gestures.CompactGestureController
-import com.sameerasw.essentials.island.gestures.HiddenGestureDetector
 import com.sameerasw.essentials.island.gestures.CompactGestures
-import com.sameerasw.essentials.island.state.IslandUiState
+import com.sameerasw.essentials.island.gestures.HiddenGestureDetector
+import com.sameerasw.essentials.island.model.CompactCell
+import com.sameerasw.essentials.island.model.CompactPlacement
+import com.sameerasw.essentials.island.model.ExpandedContent
+import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandPlugin
-import com.sameerasw.essentials.island.model.IslandPriorityEntries
-import com.sameerasw.essentials.translation.TranslatableText
-import com.sameerasw.essentials.utils.StatusBarManager
 import com.sameerasw.essentials.island.model.IslandPluginContext
+import com.sameerasw.essentials.island.model.IslandPriority
+import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.model.IslandStage
-import com.sameerasw.essentials.island.plugins.calendar.CalendarPlugin
-import com.sameerasw.essentials.island.plugins.consciousgate.ConsciousGatePlugin
-import com.sameerasw.essentials.island.plugins.flashlight.FlashlightPlugin
-import com.sameerasw.essentials.island.plugins.navigation.NavigationPlugin
-import com.sameerasw.essentials.island.plugins.hotspot.HotspotPlugin
-import com.sameerasw.essentials.island.plugins.starlink.StarlinkPlugin
-import com.sameerasw.essentials.island.plugins.network.NetworkPlugin
-import com.sameerasw.essentials.island.plugins.signal.SignalPlugin
-import com.sameerasw.essentials.island.plugins.devices.DevicesPlugin
+import com.sameerasw.essentials.island.model.LineContent
+import com.sameerasw.essentials.island.model.SideBubble
+import com.sameerasw.essentials.island.model.SideBubblePriority
+import com.sameerasw.essentials.island.model.StackIcon
+import com.sameerasw.essentials.island.plugins.alarm.AlarmPlugin
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
-import com.sameerasw.essentials.island.plugins.progress.ProgressPlugin
-import com.sameerasw.essentials.island.plugins.soundmode.SoundModePlugin
-import com.sameerasw.essentials.island.remote.ProviderPriorities
-import com.sameerasw.essentials.island.remote.RemoteProvidersPlugin
-import com.sameerasw.essentials.island.plugins.travel.TravelPlugin
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinatePlugin
+import com.sameerasw.essentials.island.plugins.calendar.CalendarPlugin
+import com.sameerasw.essentials.island.plugins.call.CallPlugin
+import com.sameerasw.essentials.island.plugins.consciousgate.ConsciousGatePlugin
+import com.sameerasw.essentials.island.plugins.devices.DevicesPlugin
+import com.sameerasw.essentials.island.plugins.flashlight.FlashlightPlugin
+import com.sameerasw.essentials.island.plugins.hotspot.HotspotPlugin
 import com.sameerasw.essentials.island.plugins.media.MediaPlugin
+import com.sameerasw.essentials.island.plugins.navigation.NavigationPlugin
+import com.sameerasw.essentials.island.plugins.network.NetworkPlugin
 import com.sameerasw.essentials.island.plugins.notifications.NotificationsPlugin
+import com.sameerasw.essentials.island.plugins.progress.ProgressPlugin
+import com.sameerasw.essentials.island.plugins.signal.SignalPlugin
+import com.sameerasw.essentials.island.plugins.soundmode.SoundModePlugin
+import com.sameerasw.essentials.island.plugins.starlink.StarlinkPlugin
 import com.sameerasw.essentials.island.plugins.timebattery.TimeBatteryPlugin
+import com.sameerasw.essentials.island.plugins.timer.TimerPlugin
+import com.sameerasw.essentials.island.plugins.travel.TravelPlugin
+import com.sameerasw.essentials.island.remote.ProviderPriorities
+import com.sameerasw.essentials.island.remote.ProviderTrustStore
+import com.sameerasw.essentials.island.remote.RemoteProvidersPlugin
 import com.sameerasw.essentials.island.state.CameraAnchor
-import com.sameerasw.essentials.island.state.CompactCellWidths
-import com.sameerasw.essentials.island.state.CompactSideLimits
-import com.sameerasw.essentials.utils.StatusBarLayoutUtil
 import com.sameerasw.essentials.island.state.CameraGeometry
 import com.sameerasw.essentials.island.state.Cancellable
+import com.sameerasw.essentials.island.state.CompactCellWidths
+import com.sameerasw.essentials.island.state.CompactSideLimits
 import com.sameerasw.essentials.island.state.DelayScheduler
 import com.sameerasw.essentials.island.state.IslandController
+import com.sameerasw.essentials.island.state.IslandStillness
+import com.sameerasw.essentials.island.state.IslandUiState
 import com.sameerasw.essentials.island.ui.IslandActions
 import com.sameerasw.essentials.island.ui.IslandFontFamily
 import com.sameerasw.essentials.island.ui.IslandLayoutSpec
 import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.island.ui.IslandRoot
 import com.sameerasw.essentials.island.ui.IslandStackOverlap
-import com.sameerasw.essentials.island.model.SideBubble
-import com.sameerasw.essentials.island.model.SideBubblePriority
-import com.sameerasw.essentials.island.model.StackIcon
+import com.sameerasw.essentials.island.ui.components.IslandIcon
+import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.utils.OwnAppForeground
 import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.StatusBarLayoutUtil
+import com.sameerasw.essentials.utils.StatusBarManager
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Modifier
-import com.sameerasw.essentials.R
-import com.sameerasw.essentials.island.model.CompactCell
-import com.sameerasw.essentials.island.model.CompactPlacement
-import com.sameerasw.essentials.island.model.ExpandedContent
-import com.sameerasw.essentials.island.model.IslandItem
-import com.sameerasw.essentials.island.model.IslandPriority
-import com.sameerasw.essentials.island.model.LineContent
-import com.sameerasw.essentials.island.ui.components.IslandIcon
-import kotlin.math.abs
-import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 class IslandCoordinator(
     private val service: AccessibilityService,
@@ -409,6 +410,7 @@ class IslandCoordinator(
             service.packageManager
                 .queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
                 .map { it.activityInfo.packageName }
+                .filter { it != service.packageName }
                 .toSet()
         } catch (_: Exception) {
             emptySet()
@@ -418,7 +420,7 @@ class IslandCoordinator(
     private fun isTransientPackage(packageName: String): Boolean =
         packageName == "android" ||
             packageName == "com.android.systemui" ||
-            packageName == service.packageName ||
+            (packageName == service.packageName && !OwnAppForeground.isVisible) ||
             packageName == Settings.Secure.getString(service.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
 
     private fun applyVisibilityRules() {

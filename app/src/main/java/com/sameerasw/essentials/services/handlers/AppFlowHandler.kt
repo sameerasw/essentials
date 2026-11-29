@@ -9,8 +9,6 @@
 
 package com.sameerasw.essentials.services.handlers
 
-import androidx.core.content.ContextCompat
-import com.sameerasw.essentials.R
 import android.accessibilityservice.AccessibilityService
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -26,26 +24,29 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.google.gson.Gson
+import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.diy.Automation
 import com.sameerasw.essentials.domain.diy.DIYRepository
 import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.domain.model.BackGestureAppConfig
-import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
+import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.utils.FreezeManager
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.OwnAppForeground
 import com.sameerasw.essentials.utils.ShizukuUtils.toggleShizuku
 import com.sameerasw.essentials.utils.StatusBarManager
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.time.Duration.Companion.milliseconds
 
 class AppFlowHandler(
     private val context: Context,
@@ -160,6 +161,7 @@ class AppFlowHandler(
 
     private fun isIgnoredPackage(packageName: String): Boolean {
         if (packageName == "com.android.systemui" || packageName == "android") return true
+        if (packageName == context.packageName && !OwnAppForeground.isVisible) return true
         if (packageName.startsWith("com.android.inputmethod") ||
             packageName.startsWith("com.google.android.inputmethod") ||
             packageName.contains("inputmethod", ignoreCase = true) ||
@@ -614,6 +616,7 @@ class AppFlowHandler(
     }
 
     private fun isLauncher(packageName: String): Boolean {
+        if (packageName == context.packageName) return false
         if (packageName == "com.android.systemui") return true
 
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
