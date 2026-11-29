@@ -64,7 +64,7 @@ Modlar, bir programdan, takvim etkinliklerinden veya çalışma konumunuzdan, Wi
     <string name="how_to_use_tab_modes">Tap + to create a mode or link a system mode. Open a mode to choose what turns it on and what it changes. Use the switch to turn it on or off yourself.</string>
     <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
-    <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
+    <string name="about_desc_tab_your_android">Cihazınızın özelliklerini bir bakışta görün ve GitHub\'ta takip ettiğiniz uygulamaların güncellemelerini izleyin.</string>
     <string name="diy_calendar_match">Match</string>
     <string name="diy_calendar_title_contains">Event title contains</string>
     <string name="diy_calendar_working_location">Working location only</string>
