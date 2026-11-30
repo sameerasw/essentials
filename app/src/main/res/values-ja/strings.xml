@@ -92,8 +92,8 @@
     <string name="flashlight_options_title">フラッシュライトの設定</string>
     <string name="flashlight_options_desc">フェードアウトなどの設定を調整</string>
     <string name="setting_pitch_black_theme_title">ブラックテーマにする</string>
-    <string name="setting_app_color_title">テーマカラー</string>
-    <string name="setting_use_system_font_title">システムフォントを使用する</string>
+    <string name="setting_app_color_title">App color</string>
+    <string name="setting_use_system_font_title">Use system font</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
@@ -1920,7 +1920,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="diy_action_hotspot_off">テザリングをオフにする</string>
     <string name="diy_action_hotspot_toggle">テザリングを切り替える</string>
     <string name="haptic_mode_stronger">強め</string>
-    <string name="label_ui_design">UIデザイン</string>
+    <string name="label_ui_design">UI design</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -2950,4 +2950,5 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="app_volume_level_title">音量</string>
     <string name="automation_channel_name">オートメーション</string>
     <string name="action_assign_tags">タグをつける</string>
+    <string name="label_usage_data">使用情報</string>
 </resources>
