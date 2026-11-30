@@ -26,8 +26,8 @@
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
-    <string name="modes_active_count">%1$d active</string>
+    <string name="tab_modes">Modalità</string>
+    <string name="modes_active_count">%1$d attive</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
     <string name="action_new_mode">New mode</string>
@@ -674,7 +674,7 @@
     <string name="tab_freeze_subtitle">App disabilitate</string>
     <string name="tab_diy_subtitle">Fai da te</string>
     <string name="diy_header_caption">Automate essentials</string>
-    <string name="freeze_header_caption">%1$d/%2$d apps</string>
+    <string name="freeze_header_caption">%1$d/%2$d app</string>
     <string name="tab_apps_subtitle">Trova e gestisci le app</string>
     <string name="feat_app_updates_title">Aggiornamenti dell\'app</string>
     <string name="tab_app_updates_title">Aggiornamenti dell\'app</string>
@@ -1239,7 +1239,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="auth_sign_in_rationale">Accedi per estendere i limiti delle chiamate API</string>
     <string name="auth_waiting_for_authorization">In attesa di autorizzazione...</string>
     <string name="action_sign_in_github">Accedi con GitHub</string>
-    <string name="action_sign_out">disconnessione</string>
+    <string name="action_sign_out">Disconnettiti</string>
     <string name="action_profile">Profilo</string>
     <!-- App Updates / Repos -->
     <string name="label_release_notes">Note sulla versione</string>
@@ -1873,7 +1873,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="btn_grant_all_permissions">Consenti tutte le autorizzazioni</string>
     <string name="btn_clear_search_history">Elimina cronologia di ricerca</string>
     <string name="label_developer_options">Opzioni Sviluppatore</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="setting_show_whats_new_title">Indica cosa c\'è di nuovo per la giornata</string>
     <string name="action_licenses_and_credits">Licenze</string>
     <string name="external_control_token_title">Token controllo esterno</string>
     <string name="shizuku_auth_token_label">Token autorizz. Shizuku</string>
@@ -2072,4 +2072,5 @@ con il ❤️ da 🇱🇰</string>
     <string name="instruction_section_diy_title">Automazioni Fai-da-te</string>
     <string name="instruction_section_freezetags_title">Congela App e Congelamento Smart</string>
     <string name="bug_report_view_existing_pr">Vedi la richiesta di traduzioni esistente/ Pull Request</string>
+    <string name="automation_channel_name">Automazioni</string>
 </resources>
