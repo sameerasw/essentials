@@ -32,3 +32,5 @@ This document outlines background services, Quick Settings tiles, and system per
 
 For instructions on adding and registering new Quick Settings tiles, refer to [ADD_QS_TILE.md](ADD_QS_TILE.md).
 
+For the external control receivers, content provider and their permission and token model, refer to [EXTERNAL_CONTROL.md](EXTERNAL_CONTROL.md).
+

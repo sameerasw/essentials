@@ -92,15 +92,18 @@ Leverage the rich design system components in `app/src/main/java/com/sameerasw/e
 - Follow the step-by-step developer guide in [ADD_QS_TILE.md](ADD_QS_TILE.md) when adding new tiles.
 - Declare the service in `AndroidManifest.xml`, register in `QsTileRegistry.kt`, support headless execution in `QsTileActionRouter.kt`, list in `QuickSettingsTilesSettingsUI.kt`, and test on the **Favorite QS Tiles Glance Widget**.
 
+### 9. External Control
+- To let automation apps and ADB control a feature, add a handler as described in [EXTERNAL_CONTROL.md](EXTERNAL_CONTROL.md).
+
 ---
 
-### 9. Universal Search Integration (`FeatureRegistry.kt`)
+### 10. Universal Search Integration (`FeatureRegistry.kt`)
 - Register configurable settings in `FeatureRegistry.kt` using `SearchSetting(...)` entries.
 - Attach `Modifier.highlight(highlightSetting == "key")` to composables so universal search can smoothly navigate to and highlight target items.
 
 ---
 
-### 10. Code Style & Technical Documentation
+### 11. Code Style & Technical Documentation
 - Write clean, concise, and idiomatic Kotlin.
 - Use clear, technical comments where complex architecture, system settings, or low-level hardware interactions benefit from explanation.
 
