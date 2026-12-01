@@ -2950,6 +2950,4 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="app_volume_level_title">音量</string>
     <string name="automation_channel_name">オートメーション</string>
     <string name="action_assign_tags">タグをつける</string>
-    <string name="island_launcher_only_title">ランチャーにいるときのみ表示</string>
-    <string name="island_launcher_only_desc">アプリを開いたときに非表示になります</string>
 </resources>
