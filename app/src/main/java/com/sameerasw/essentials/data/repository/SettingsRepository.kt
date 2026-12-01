@@ -953,6 +953,10 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_TRIGGER_SCREEN_ON = "screen_on"
         const val LIVE_WALLPAPER_DAILY_IMAGE = "daily_wallpaper"
         const val KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR = "progressive_blur"
+        const val KEY_LIVE_WALLPAPER_IMAGE_SOURCE = "image_source"
+        const val KEY_LIVE_WALLPAPER_CUSTOM_IMAGE_VERSION = "custom_image_version"
+        const val LIVE_WALLPAPER_SOURCE_DAILY = "daily"
+        const val LIVE_WALLPAPER_SOURCE_CUSTOM = "custom"
         const val KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT = "progressive_blur_height"
         const val KEY_LIVE_WALLPAPER_ZOOM_EFFECT = "zoom_effect"
         const val KEY_LIVE_WALLPAPER_DOCK = "dock"
@@ -3023,6 +3027,17 @@ class SettingsRepository(
         liveWallpaperPrefs.unregisterOnSharedPreferenceChangeListener(listener)
 
     fun isLiveWallpaperDailyImageSelected(): Boolean = getLiveWallpaperSelectedVideo() == LIVE_WALLPAPER_DAILY_IMAGE
+
+    fun getLiveWallpaperImageSource(): String =
+        liveWallpaperPrefs.getString(KEY_LIVE_WALLPAPER_IMAGE_SOURCE, LIVE_WALLPAPER_SOURCE_DAILY) ?: LIVE_WALLPAPER_SOURCE_DAILY
+
+    fun setLiveWallpaperImageSource(source: String) =
+        liveWallpaperPrefs.edit().putString(KEY_LIVE_WALLPAPER_IMAGE_SOURCE, source).apply()
+
+    fun isLiveWallpaperCustomImageSource(): Boolean = getLiveWallpaperImageSource() == LIVE_WALLPAPER_SOURCE_CUSTOM
+
+    fun bumpLiveWallpaperCustomImageVersion() =
+        liveWallpaperPrefs.edit().putLong(KEY_LIVE_WALLPAPER_CUSTOM_IMAGE_VERSION, System.currentTimeMillis()).apply()
 
     fun isLiveWallpaperProgressiveBlurEnabled(): Boolean =
         liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR, false)

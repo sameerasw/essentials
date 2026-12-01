@@ -209,6 +209,8 @@ fun WallpaperScreen(
     var selectedVideo by remember { mutableStateOf(repository.getLiveWallpaperSelectedVideo()) }
     var playbackTrigger by remember { mutableStateOf(repository.getLiveWallpaperPlaybackTrigger()) }
     var progressiveBlurEnabled by remember { mutableStateOf(repository.isLiveWallpaperProgressiveBlurEnabled()) }
+    var liveImageSource by remember { mutableStateOf(repository.getLiveWallpaperImageSource()) }
+    var liveCustomImage by remember { mutableStateOf(LiveWallpaperService.customImageFile(context)) }
     var zoomEffectEnabled by remember { mutableStateOf(repository.isLiveWallpaperZoomEffectEnabled()) }
     var dockEnabled by remember { mutableStateOf(repository.isLiveWallpaperDockEnabled()) }
     var dockPaddingX by remember { mutableFloatStateOf(repository.getLiveWallpaperDockPaddingX()) }
@@ -263,7 +265,32 @@ fun WallpaperScreen(
         isDailyLivePreviewExpanded &&
             pagerState.currentPage == 1 &&
             selectedVideo == SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE &&
-            wallpaperInfo != null
+            (wallpaperInfo != null || liveImageSource == SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM)
+    val liveImageModel: Any? =
+        if (liveImageSource == SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM && liveCustomImage != null) {
+            liveCustomImage
+        } else {
+            wallpaperInfo?.urlMobile
+        }
+
+    val customImagePicker =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.PickVisualMedia(),
+            onResult = { uri ->
+                if (uri == null) return@rememberLauncherForActivityResult
+                coroutineScope.launch {
+                    val saved = withContext(Dispatchers.IO) { LiveWallpaperService.saveCustomImage(context, uri) }
+                    if (saved == null) {
+                        Toast.makeText(context, R.string.live_wallpaper_custom_image_failed, Toast.LENGTH_SHORT).show()
+                        return@launch
+                    }
+                    liveCustomImage = saved
+                    liveImageSource = SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM
+                    repository.setLiveWallpaperImageSource(SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM)
+                    repository.bumpLiveWallpaperCustomImageVersion()
+                }
+            },
+        )
 
     val pickerLauncher =
         rememberLauncherForActivityResult(
@@ -604,7 +631,7 @@ fun WallpaperScreen(
                     ) {
                         item {
                             DailyWallpaperLiveItem(
-                                imageUrl = wallpaperInfo?.urlMobile,
+                                imageUrl = liveImageModel,
                                 isSelected = selectedVideo == SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE,
                                 onClick = {
                                     HapticUtil.performCustomHaptic(view, 0.5f)
@@ -698,7 +725,7 @@ fun WallpaperScreen(
             modifier = Modifier.zIndex(4f),
         ) {
             LiveWallpaperHomePreview(
-                imageUrl = wallpaperInfo?.urlMobile,
+                imageUrl = liveImageModel,
                 progressiveBlurEnabled = progressiveBlurEnabled,
                 progressiveBlurHeight = progressiveBlurHeight,
                 showDock = dockEnabled && isAccessibilityGranted && (!showSettingsSheet || expandedLiveSection == LIVE_SECTION_DOCK),
@@ -862,7 +889,7 @@ fun WallpaperScreen(
                 ) {
                     val hasCustomVideos = repository.getLiveWallpaperCustomVideos().isNotEmpty()
                     val isDailyLive = selectedVideo == SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE
-                    val lastLiveIndex = (if (isDailyLive) 3 else 0) + if (hasCustomVideos) 1 else 0
+                    val lastLiveIndex = (if (isDailyLive) 4 else 0) + if (hasCustomVideos) 1 else 0
                     if (pagerState.currentPage == 0) {
                         WallpaperSettingsSection(shape = wallpaperSectionShape(0, 1)) {
                             Row(
@@ -970,6 +997,44 @@ fun WallpaperScreen(
                             }
                         }
                     } else if (isDailyLive) {
+                        WallpaperSettingsSection(shape = wallpaperSectionShape(0, lastLiveIndex)) {
+                            TranslatableText(
+                                stringResId = R.string.live_wallpaper_source_title,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                ToggleButton(
+                                    checked = liveImageSource == SettingsRepository.LIVE_WALLPAPER_SOURCE_DAILY,
+                                    onCheckedChange = {
+                                        HapticUtil.performUIHaptic(view)
+                                        liveImageSource = SettingsRepository.LIVE_WALLPAPER_SOURCE_DAILY
+                                        repository.setLiveWallpaperImageSource(SettingsRepository.LIVE_WALLPAPER_SOURCE_DAILY)
+                                    },
+                                    shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    TranslatableText(R.string.live_wallpaper_source_daily)
+                                }
+                                ToggleButton(
+                                    checked = liveImageSource == SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM,
+                                    onCheckedChange = {
+                                        HapticUtil.performUIHaptic(view)
+                                        customImagePicker.launch(
+                                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                                        )
+                                    },
+                                    shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    TranslatableText(R.string.live_wallpaper_source_custom)
+                                }
+                            }
+                        }
                         LiveSettingExpandableSection(
                             titleRes = R.string.live_wallpaper_progressive_blur,
                             checked = progressiveBlurEnabled,
@@ -981,7 +1046,7 @@ fun WallpaperScreen(
                             },
                             expanded = expandedLiveSection == LIVE_SECTION_BLUR,
                             onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_BLUR else null },
-                            shape = wallpaperSectionShape(0, lastLiveIndex),
+                            shape = wallpaperSectionShape(1, lastLiveIndex),
                         ) {
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_blur_height,
@@ -997,7 +1062,7 @@ fun WallpaperScreen(
                                 },
                             )
                         }
-                        WallpaperSettingsSection(shape = wallpaperSectionShape(1, lastLiveIndex)) {
+                        WallpaperSettingsSection(shape = wallpaperSectionShape(2, lastLiveIndex)) {
                             WallpaperSwitchRow(
                                 titleRes = R.string.live_wallpaper_zoom_effect,
                                 checked = zoomEffectEnabled,
@@ -1023,7 +1088,7 @@ fun WallpaperScreen(
                             },
                             expanded = expandedLiveSection == LIVE_SECTION_DOCK,
                             onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_DOCK else null },
-                            shape = wallpaperSectionShape(2, lastLiveIndex),
+                            shape = wallpaperSectionShape(3, lastLiveIndex),
                         ) {
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_dock_padding_x,
@@ -1102,7 +1167,7 @@ fun WallpaperScreen(
                             },
                             expanded = expandedLiveSection == LIVE_SECTION_CLOCK,
                             onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_CLOCK else null },
-                            shape = wallpaperSectionShape(3, lastLiveIndex),
+                            shape = wallpaperSectionShape(4, lastLiveIndex),
                         ) {
                             val formats =
                                 listOf(
@@ -1716,7 +1781,7 @@ fun AddVideoItem(onClick: () -> Unit) {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DailyWallpaperLiveItem(
-    imageUrl: String?,
+    imageUrl: Any?,
     isSelected: Boolean,
     onClick: () -> Unit,
 ) {
@@ -1732,7 +1797,7 @@ fun DailyWallpaperLiveItem(
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
         ) {
-            if (imageUrl.isNullOrBlank()) {
+            if (imageUrl == null || (imageUrl is String && imageUrl.isBlank())) {
                 Icon(
                     painter = painterResource(id = R.drawable.rounded_wallpaper_24),
                     contentDescription = null,
@@ -2211,7 +2276,7 @@ private fun LiveSettingExpandableSection(
 
 @Composable
 private fun LiveWallpaperHomePreview(
-    imageUrl: String?,
+    imageUrl: Any?,
     progressiveBlurEnabled: Boolean,
     progressiveBlurHeight: Float,
     showDock: Boolean,

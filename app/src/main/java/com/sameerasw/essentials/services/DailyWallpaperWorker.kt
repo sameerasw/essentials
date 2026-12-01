@@ -39,7 +39,7 @@ class DailyWallpaperWorker(
                     SettingsRepository.KEY_DAILY_WALLPAPER_AUTO_UPDATE,
                     false,
                 )
-            val liveDailyActive = isDailyLiveWallpaperActive(context, settingsRepository)
+            val liveDailyActive = isDailyLiveSourceActive(context, settingsRepository)
             if (!isEnabled && !liveDailyActive) {
                 return Result.success()
             }
@@ -168,6 +168,11 @@ class DailyWallpaperWorker(
             val active = WallpaperManager.getInstance(context).wallpaperInfo?.component ?: return false
             return active == ComponentName(context, LiveWallpaperService::class.java)
         }
+
+        fun isDailyLiveSourceActive(
+            context: Context,
+            settingsRepository: SettingsRepository,
+        ): Boolean = !LiveWallpaperService.isUsingCustomImage(context, settingsRepository) && isDailyLiveWallpaperActive(context, settingsRepository)
 
         fun schedulePeriodic(context: Context) {
             val workRequest =
