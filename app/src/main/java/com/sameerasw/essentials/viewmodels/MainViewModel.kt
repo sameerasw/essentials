@@ -9924,12 +9924,6 @@ class MainViewModel : ViewModel() {
         return success
     }
 
-    data class FreezeBackupData(
-        val apps: List<AppSelection>? = null,
-        val tags: List<com.sameerasw.essentials.domain.model.AppTag>? = null,
-        val appTagMap: Map<String, List<String>>? = null,
-    )
-
     /**
      * Executes the export freeze apps operation.
      *
@@ -9940,7 +9934,8 @@ class MainViewModel : ViewModel() {
             val apps = settingsRepository.loadFreezeSelectedApps()
             val tags = settingsRepository.getFreezeTags()
             val appTagMap = settingsRepository.getFreezeAppTagMap()
-            val backupData = FreezeBackupData(apps = apps, tags = tags, appTagMap = appTagMap)
+            val backupData =
+                com.sameerasw.essentials.domain.model.FreezeBackupData(apps = apps, tags = tags, appTagMap = appTagMap)
             val gson = com.google.gson.Gson()
             val json = gson.toJson(backupData)
             outputStream.write(json.toByteArray())
@@ -9974,17 +9969,19 @@ class MainViewModel : ViewModel() {
             var importedTags: List<com.sameerasw.essentials.domain.model.AppTag> = emptyList()
             var importedMap: Map<String, List<String>> = emptyMap()
 
-            // Gracefully handle legacy backup (JSON Array of AppSelection) vs new backup (FreezeBackupData object)
             if (json.trim().startsWith("[")) {
                 importedApps = gson.fromJson(json, Array<AppSelection>::class.java).toList()
             } else {
-                val backupData = gson.fromJson(json, FreezeBackupData::class.java)
+                val backupData = gson.fromJson(json, com.sameerasw.essentials.domain.model.FreezeBackupData::class.java)
                 if (backupData != null) {
                     importedApps = backupData.apps ?: emptyList()
                     importedTags = backupData.tags ?: emptyList()
                     importedMap = backupData.appTagMap ?: emptyMap()
                 }
             }
+            importedApps = importedApps.filter { !it.packageName.isNullOrBlank() }
+            importedTags = importedTags.filter { !it.id.isNullOrBlank() }
+            if (importedApps.isEmpty() && importedTags.isEmpty()) return false
 
             // Filter out non-installed apps
             val pm = context.packageManager

@@ -123,13 +123,21 @@ fun FreezeSettingsUI(
             contract = ActivityResultContracts.OpenDocument(),
         ) { uri ->
             uri?.let {
-                try {
-                    context.contentResolver.openInputStream(it)?.use { stream ->
-                        viewModel.importFreezeApps(context, stream)
+                val imported =
+                    try {
+                        context.contentResolver.openInputStream(it)?.use { stream ->
+                            viewModel.importFreezeApps(context, stream)
+                        } == true
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        false
                     }
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
+                android.widget.Toast
+                    .makeText(
+                        context,
+                        if (imported) R.string.settings_config_imported else R.string.settings_config_import_failed,
+                        android.widget.Toast.LENGTH_SHORT,
+                    ).show()
             }
         }
 
@@ -291,7 +299,7 @@ fun FreezeSettingsUI(
                                 text = { TranslatableText(R.string.action_import_freeze) },
                                 onClick = {
                                     HapticUtil.performVirtualKeyHaptic(view)
-                                    importLauncher.launch(arrayOf("application/json"))
+                                    importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                                     isMenuExpanded = false
                                 },
                                 leadingIcon = {
@@ -848,7 +856,7 @@ fun FreezeSettingsUI(
                 Button(
                     onClick = {
                         HapticUtil.performVirtualKeyHaptic(view)
-                        importLauncher.launch(arrayOf("application/json"))
+                        importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                     },
                     modifier = Modifier.weight(1f),
                 ) {
