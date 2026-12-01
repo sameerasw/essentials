@@ -98,7 +98,7 @@ object StatusBarManager {
 
         val command = commandFor(allFlags)
 
-        if (!force && allFlags.isEmpty() && (lastAppliedCommand == null || lastAppliedCommand == commandFor(emptySet()))) {
+        if (allFlags.isEmpty() && (lastAppliedCommand == null || lastAppliedCommand == command)) {
             return
         }
 
