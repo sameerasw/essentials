@@ -1467,6 +1467,10 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="live_wallpaper_trigger_unlock">ロック解除時</string>
     <string name="live_wallpaper_trigger_screen_on">画面オン時</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
+    <string name="live_wallpaper_source_title">Wallpaper</string>
+    <string name="live_wallpaper_source_daily">Daily</string>
+    <string name="live_wallpaper_source_custom">Custom</string>
+    <string name="live_wallpaper_custom_image_failed">Couldn\'t load that image</string>
     <string name="live_wallpaper_blur_height">Blur height</string>
     <string name="live_wallpaper_zoom_effect">Zoom effect</string>
     <string name="live_wallpaper_dock">Dock</string>
@@ -2926,4 +2930,25 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
+    <string name="diy_state_calendar_event">カレンダーイベントの実施中</string>
+    <string name="diy_trigger_wifi_connected">Wi-Fiネットワークに接続されたとき</string>
+    <string name="diy_trigger_bluetooth_connected">Bluetoothデバイスに接続されたとき</string>
+    <string name="diy_trigger_android_auto_connected">Android Autoが接続されたとき</string>
+    <string name="button_remap_power_actions">カスタムアクション</string>
+    <string name="island_call_ring_shake_title">着信中にバイブレーション</string>
+    <string name="island_time_leading_zero_title">先頭の0を表示</string>
+    <string name="island_time_show_seconds_title">秒を表示</string>
+    <string name="island_time_format_12h">12時間表示</string>
+    <string name="island_time_format_24h">24時間表示</string>
+    <string name="island_battery_charging_anim_title">充電時にアウトラインをアニメーション表示</string>
+    <string name="island_battery_critical_anim_title">バッテリー残量が低下したらアウトラインを点滅</string>
+    <string name="island_sound_mode_vibrate_shake_title">バイブレーションに切り替えたときバイブレーション</string>
+    <string name="island_alarm_options_title">アラームのオプション</string>
+    <string name="island_alarm_show_remaining_title">残り時間を表示</string>
+    <string name="island_alarm_hide_time_title">時計を非表示</string>
+    <string name="diy_custom_settings_key_label">設定キー</string>
+    <string name="app_volume_level_title">音量</string>
+    <string name="automation_channel_name">オートメーション</string>
+    <string name="action_assign_tags">タグをつける</string>
+    <string name="label_usage_data">使用情報</string>
 </resources>

@@ -65,6 +65,25 @@ class SettingsRepository(
         migratePixelSearchbarType()
         migrateDebugUiMarginOverlayReset()
         removeLegacyStatusBarAwareWidth()
+        migrateWallpaperAlbumArtFromAod()
+    }
+
+    private fun migrateWallpaperAlbumArtFromAod() {
+        if (prefs.getBoolean(KEY_WALLPAPER_ALBUM_ART_MIGRATED_V1, false)) return
+        val editor = prefs.edit().putBoolean(KEY_WALLPAPER_ALBUM_ART_MIGRATED_V1, true)
+        if (!prefs.contains(KEY_WALLPAPER_ALBUM_ART_LOCK)) {
+            val wasActive =
+                prefs.getBoolean(KEY_AOD_WALLPAPER_SHARE_LOCK, false) &&
+                    prefs.getBoolean(KEY_AOD_WALLPAPER_ENABLED, false) &&
+                    prefs.getBoolean(KEY_AOD_WALLPAPER_USE_ALBUM_ART, false)
+            editor.putBoolean(KEY_WALLPAPER_ALBUM_ART_LOCK, wasActive)
+        }
+        if (!prefs.contains(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS)) {
+            prefs.getString(KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS, null)?.let {
+                editor.putString(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS, it)
+            }
+        }
+        editor.remove(KEY_AOD_WALLPAPER_SHARE_LOCK).apply()
     }
 
     private fun migrateUsageAccessKey() {
@@ -504,7 +523,10 @@ class SettingsRepository(
         const val KEY_AOD_WALLPAPER_USE_ALBUM_ART = "aod_wallpaper_use_album_art"
         const val KEY_AOD_WALLPAPER_DISABLE_ON_DND = "aod_wallpaper_disable_on_dnd"
         const val KEY_AOD_WALLPAPER_KEEP_ON_MEDIA = "aod_wallpaper_keep_on_media"
-        const val KEY_AOD_WALLPAPER_SHARE_LOCK = "aod_wallpaper_share_lock"
+        private const val KEY_AOD_WALLPAPER_SHARE_LOCK = "aod_wallpaper_share_lock"
+        const val KEY_WALLPAPER_ALBUM_ART_LOCK = "wallpaper_album_art_lock"
+        const val KEY_WALLPAPER_MEDIA_EXCLUDED_APPS = "wallpaper_media_excluded_apps"
+        private const val KEY_WALLPAPER_ALBUM_ART_MIGRATED_V1 = "wallpaper_album_art_migrated_v1"
         const val KEY_AOD_WALLPAPER_USE_DAILY_LIVE = "aod_wallpaper_use_daily_live"
         const val KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS = "aod_wallpaper_media_excluded_apps"
         const val KEY_AOD_WALLPAPER_EXTENDED_MEDIA = "aod_wallpaper_extended_media"
@@ -862,6 +884,7 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_HUB_OVERFLOW = "island_notif_hub_overflow"
         const val KEY_ISLAND_NOTIF_HUB_SILENT = "island_notif_hub_silent"
         const val KEY_ISLAND_NOTIF_HUB_GROUP = "island_notif_hub_group"
+        const val KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN = "island_notif_force_dismiss_on_open"
         const val ISLAND_NOTIF_HUB_ORDER_DYNAMIC = "dynamic"
         const val ISLAND_NOTIF_HUB_ORDER_PRIORITY = "priority"
         const val ISLAND_NOTIF_HUB_ORDER_RECENT = "recent"
@@ -931,6 +954,10 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_TRIGGER_SCREEN_ON = "screen_on"
         const val LIVE_WALLPAPER_DAILY_IMAGE = "daily_wallpaper"
         const val KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR = "progressive_blur"
+        const val KEY_LIVE_WALLPAPER_IMAGE_SOURCE = "image_source"
+        const val KEY_LIVE_WALLPAPER_CUSTOM_IMAGE_VERSION = "custom_image_version"
+        const val LIVE_WALLPAPER_SOURCE_DAILY = "daily"
+        const val LIVE_WALLPAPER_SOURCE_CUSTOM = "custom"
         const val KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR_HEIGHT = "progressive_blur_height"
         const val KEY_LIVE_WALLPAPER_ZOOM_EFFECT = "zoom_effect"
         const val KEY_LIVE_WALLPAPER_DOCK = "dock"
@@ -1879,6 +1906,15 @@ class SettingsRepository(
         packageName: String,
         enabled: Boolean,
     ) = updateAppSelection(KEY_POCKET_MODE_EXCLUDED_APPS, packageName, enabled)
+
+    fun loadWallpaperMediaExcludedApps() = loadAppSelection(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS)
+
+    fun saveWallpaperMediaExcludedApps(apps: List<AppSelection>) = saveAppSelection(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS, apps)
+
+    fun updateWallpaperMediaExcludedAppSelection(
+        packageName: String,
+        enabled: Boolean,
+    ) = updateAppSelection(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS, packageName, enabled)
 
     fun loadAodWallpaperMediaExcludedApps() = loadAppSelection(KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS)
 
@@ -2992,6 +3028,17 @@ class SettingsRepository(
         liveWallpaperPrefs.unregisterOnSharedPreferenceChangeListener(listener)
 
     fun isLiveWallpaperDailyImageSelected(): Boolean = getLiveWallpaperSelectedVideo() == LIVE_WALLPAPER_DAILY_IMAGE
+
+    fun getLiveWallpaperImageSource(): String =
+        liveWallpaperPrefs.getString(KEY_LIVE_WALLPAPER_IMAGE_SOURCE, LIVE_WALLPAPER_SOURCE_DAILY) ?: LIVE_WALLPAPER_SOURCE_DAILY
+
+    fun setLiveWallpaperImageSource(source: String) =
+        liveWallpaperPrefs.edit().putString(KEY_LIVE_WALLPAPER_IMAGE_SOURCE, source).apply()
+
+    fun isLiveWallpaperCustomImageSource(): Boolean = getLiveWallpaperImageSource() == LIVE_WALLPAPER_SOURCE_CUSTOM
+
+    fun bumpLiveWallpaperCustomImageVersion() =
+        liveWallpaperPrefs.edit().putLong(KEY_LIVE_WALLPAPER_CUSTOM_IMAGE_VERSION, System.currentTimeMillis()).apply()
 
     fun isLiveWallpaperProgressiveBlurEnabled(): Boolean =
         liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR, false)
@@ -5008,6 +5055,9 @@ class SettingsRepository(
 
     fun isIslandNotifHubGroupByApps(): Boolean = getBoolean(KEY_ISLAND_NOTIF_HUB_GROUP, false)
     fun setIslandNotifHubGroupByApps(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_HUB_GROUP, enabled)
+
+    fun isIslandNotifForceDismissOnOpen(): Boolean = getBoolean(KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN, false)
+    fun setIslandNotifForceDismissOnOpen(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN, enabled)
 
     fun getIslandNotifHubOrder(): String =
         getString(KEY_ISLAND_NOTIF_HUB_ORDER, null)

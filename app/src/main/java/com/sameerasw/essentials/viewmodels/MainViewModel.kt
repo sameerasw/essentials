@@ -336,6 +336,7 @@ class MainViewModel : ViewModel() {
     val islandNotifHubIcons = mutableIntStateOf(0)
     val isIslandNotifHubIncludeSilent = mutableStateOf(false)
     val isIslandNotifHubGroupByApps = mutableStateOf(false)
+    val isIslandNotifForceDismissOnOpen = mutableStateOf(false)
     val isIslandNotifHubPreferChatPictures = mutableStateOf(true)
     val islandNotifHubOrder = mutableStateOf(SettingsRepository.ISLAND_NOTIF_HUB_ORDER_DYNAMIC)
     val islandNotifHubOverflow = mutableStateOf(com.sameerasw.essentials.island.model.QueueOverflow.Number)
@@ -465,7 +466,7 @@ class MainViewModel : ViewModel() {
     val isAodWallpaperUseAlbumArt = mutableStateOf(false)
     val isAodWallpaperDisableOnDnd = mutableStateOf(false)
     val isAodWallpaperKeepOnMedia = mutableStateOf(false)
-    val isAodWallpaperShareLock = mutableStateOf(false)
+    val isWallpaperAlbumArtLock = mutableStateOf(false)
     val isAodWallpaperUseDailyLive = mutableStateOf(false)
     val isAodWallpaperExtendedMedia = mutableStateOf(false)
     val isAodWallpaperExtendedAppIcon = mutableStateOf(false)
@@ -1070,6 +1071,9 @@ class MainViewModel : ViewModel() {
                     SettingsRepository.KEY_ISLAND_NOTIF_HUB_GROUP ->
                         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
 
+                    SettingsRepository.KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN ->
+                        isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
+
                     SettingsRepository.KEY_ISLAND_NOTIF_HUB_CHAT_PICTURES ->
                         isIslandNotifHubPreferChatPictures.value = settingsRepository.isIslandNotifHubPreferChatPictures()
 
@@ -1521,8 +1525,8 @@ class MainViewModel : ViewModel() {
                         isAodWallpaperUseAlbumArt.value =
                             settingsRepository.getBoolean(key)
 
-                    SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK ->
-                        isAodWallpaperShareLock.value =
+                    SettingsRepository.KEY_WALLPAPER_ALBUM_ART_LOCK ->
+                        isWallpaperAlbumArtLock.value =
                             settingsRepository.getBoolean(key)
 
                     SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE ->
@@ -2108,7 +2112,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_DAILY_WALLPAPER_AUTO_UPDATE, false)
         if (isDailyWallpaperAutoUpdateEnabled.value) {
             schedulePeriodicWallpaperCheck(context)
-        } else if (DailyWallpaperWorker.isDailyLiveWallpaperActive(context, settingsRepository)) {
+        } else if (DailyWallpaperWorker.isDailyLiveSourceActive(context, settingsRepository)) {
             DailyWallpaperWorker.ensurePeriodic(context)
         }
         schedulePeriodicAppUpdateCheck(context)
@@ -2721,6 +2725,7 @@ class MainViewModel : ViewModel() {
         islandNotifHubOrder.value = settingsRepository.getIslandNotifHubOrder()
         isIslandNotifHubIncludeSilent.value = settingsRepository.isIslandNotifHubIncludeSilent()
         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+        isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
         isIslandNotifHubPreferChatPictures.value = settingsRepository.isIslandNotifHubPreferChatPictures()
         islandNotifHubOverflow.value = settingsRepository.getIslandNotifHubOverflow()
         isIslandTapToOpenExpanded.value = settingsRepository.isIslandTapToOpenExpandedEnabled()
@@ -3071,8 +3076,8 @@ class MainViewModel : ViewModel() {
             )
         isAodWallpaperKeepOnMedia.value =
             settingsRepository.isAodWallpaperKeepOnMediaEnabled()
-        isAodWallpaperShareLock.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK, false)
+        isWallpaperAlbumArtLock.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_WALLPAPER_ALBUM_ART_LOCK, false)
         isAodWallpaperUseDailyLive.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE, false)
         isAodWallpaperExtendedMedia.value =
@@ -6478,6 +6483,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifHubGroupByApps(enabled: Boolean) {
         isIslandNotifHubGroupByApps.value = enabled
         settingsRepository.setIslandNotifHubGroupByApps(enabled)
+    }
+
+    fun setIslandNotifForceDismissOnOpen(enabled: Boolean) {
+        isIslandNotifForceDismissOnOpen.value = enabled
+        settingsRepository.setIslandNotifForceDismissOnOpen(enabled)
     }
 
     fun setIslandNotifHubOrder(value: String) {
@@ -9924,12 +9934,6 @@ class MainViewModel : ViewModel() {
         return success
     }
 
-    data class FreezeBackupData(
-        val apps: List<AppSelection>? = null,
-        val tags: List<com.sameerasw.essentials.domain.model.AppTag>? = null,
-        val appTagMap: Map<String, List<String>>? = null,
-    )
-
     /**
      * Executes the export freeze apps operation.
      *
@@ -9940,7 +9944,8 @@ class MainViewModel : ViewModel() {
             val apps = settingsRepository.loadFreezeSelectedApps()
             val tags = settingsRepository.getFreezeTags()
             val appTagMap = settingsRepository.getFreezeAppTagMap()
-            val backupData = FreezeBackupData(apps = apps, tags = tags, appTagMap = appTagMap)
+            val backupData =
+                com.sameerasw.essentials.domain.model.FreezeBackupData(apps = apps, tags = tags, appTagMap = appTagMap)
             val gson = com.google.gson.Gson()
             val json = gson.toJson(backupData)
             outputStream.write(json.toByteArray())
@@ -9974,17 +9979,19 @@ class MainViewModel : ViewModel() {
             var importedTags: List<com.sameerasw.essentials.domain.model.AppTag> = emptyList()
             var importedMap: Map<String, List<String>> = emptyMap()
 
-            // Gracefully handle legacy backup (JSON Array of AppSelection) vs new backup (FreezeBackupData object)
             if (json.trim().startsWith("[")) {
                 importedApps = gson.fromJson(json, Array<AppSelection>::class.java).toList()
             } else {
-                val backupData = gson.fromJson(json, FreezeBackupData::class.java)
+                val backupData = gson.fromJson(json, com.sameerasw.essentials.domain.model.FreezeBackupData::class.java)
                 if (backupData != null) {
                     importedApps = backupData.apps ?: emptyList()
                     importedTags = backupData.tags ?: emptyList()
                     importedMap = backupData.appTagMap ?: emptyMap()
                 }
             }
+            importedApps = importedApps.filter { !it.packageName.isNullOrBlank() }
+            importedTags = importedTags.filter { !it.id.isNullOrBlank() }
+            if (importedApps.isEmpty() && importedTags.isEmpty()) return false
 
             // Filter out non-installed apps
             val pm = context.packageManager
@@ -10144,9 +10151,9 @@ class MainViewModel : ViewModel() {
         isAodWallpaperUseDailyLive.value = enabled
     }
 
-    fun setAodWallpaperShareLock(enabled: Boolean) {
-        settingsRepository.putBoolean(SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK, enabled)
-        isAodWallpaperShareLock.value = enabled
+    fun setWallpaperAlbumArtLock(enabled: Boolean) {
+        settingsRepository.putBoolean(SettingsRepository.KEY_WALLPAPER_ALBUM_ART_LOCK, enabled)
+        isWallpaperAlbumArtLock.value = enabled
     }
 
     fun setAodWallpaperKeepOnMedia(enabled: Boolean) {
@@ -10167,6 +10174,23 @@ class MainViewModel : ViewModel() {
     fun setAodWallpaperExtendedAppIcon(enabled: Boolean) {
         settingsRepository.setAodWallpaperExtendedAppIcon(enabled)
         isAodWallpaperExtendedAppIcon.value = enabled
+    }
+
+    fun loadWallpaperMediaApps(context: Context): List<AppSelection> = settingsRepository.loadWallpaperMediaExcludedApps()
+
+    fun saveWallpaperMediaApps(
+        context: Context,
+        apps: List<AppSelection>,
+    ) {
+        settingsRepository.saveWallpaperMediaExcludedApps(apps)
+    }
+
+    fun updateWallpaperMediaAppEnabled(
+        context: Context,
+        packageName: String,
+        enabled: Boolean,
+    ) {
+        settingsRepository.updateWallpaperMediaExcludedAppSelection(packageName, enabled)
     }
 
     fun loadAodWallpaperMediaApps(context: Context): List<AppSelection> = settingsRepository.loadAodWallpaperMediaExcludedApps()
@@ -10794,7 +10818,7 @@ class MainViewModel : ViewModel() {
     }
 
     private fun cancelPeriodicWallpaperCheck(context: Context) {
-        if (DailyWallpaperWorker.isDailyLiveWallpaperActive(context, settingsRepository)) return
+        if (DailyWallpaperWorker.isDailyLiveSourceActive(context, settingsRepository)) return
         DailyWallpaperWorker.cancel(context)
     }
 

@@ -66,7 +66,7 @@
     <string name="diy_calendar_working_location">Working location only</string>
     <string name="diy_calendar_working_location_name">Location, like Office</string>
     <string name="toolbar_tab_your_android_desc">Specs and track app updates</string>
-    <string name="toolbar_tab_freeze_no_apps">No apps</string>
+    <string name="toolbar_tab_freeze_no_apps">Pas d\'appli à geler</string>
     <!-- App Lock -->
     <string name="settings_section_security">Sécurité</string>
     <string name="app_lock_enable_title">Activer le verrouillage d\'applis</string>
@@ -1442,6 +1442,10 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="live_wallpaper_trigger_unlock">Unlock</string>
     <string name="live_wallpaper_trigger_screen_on">Screen on</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
+    <string name="live_wallpaper_source_title">Wallpaper</string>
+    <string name="live_wallpaper_source_daily">Daily</string>
+    <string name="live_wallpaper_source_custom">Custom</string>
+    <string name="live_wallpaper_custom_image_failed">Couldn\'t load that image</string>
     <string name="live_wallpaper_blur_height">Blur height</string>
     <string name="live_wallpaper_zoom_effect">Zoom effect</string>
     <string name="live_wallpaper_dock">Dock</string>

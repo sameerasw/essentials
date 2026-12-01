@@ -2656,6 +2656,10 @@
     <string name="live_wallpaper_trigger_unlock">Unlock</string>
     <string name="live_wallpaper_trigger_screen_on">Screen on</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
+    <string name="live_wallpaper_source_title">Wallpaper</string>
+    <string name="live_wallpaper_source_daily">Daily</string>
+    <string name="live_wallpaper_source_custom">Custom</string>
+    <string name="live_wallpaper_custom_image_failed">Couldn\'t load that image</string>
     <string name="live_wallpaper_blur_height">Blur height</string>
     <string name="live_wallpaper_zoom_effect">Zoom effect</string>
     <string name="live_wallpaper_dock">Dock</string>
@@ -3731,6 +3735,7 @@
     <string name="island_notif_hub_order_title">Ordering</string>
     <string name="island_notif_hub_include_silent">Include silent notifications</string>
     <string name="island_notif_hub_group_apps">Group by apps</string>
+    <string name="island_notif_force_dismiss_on_open">Force notification dismissal once opened</string>
     <string name="island_notif_hub_order_dynamic">Dynamic</string>
     <string name="island_notif_hub_order_priority">Priority</string>
     <string name="island_notif_hub_order_recent">Recent</string>
@@ -4249,4 +4254,5 @@
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
+    <string name="app_volume_percent">%1$d%%</string>
 </resources>

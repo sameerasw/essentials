@@ -150,6 +150,14 @@ class LiveWallpaperService : WallpaperService() {
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
                 when (key) {
                     SettingsRepository.KEY_LIVE_WALLPAPER_SELECTED_VIDEO -> applyMode()
+                    SettingsRepository.KEY_LIVE_WALLPAPER_IMAGE_SOURCE,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CUSTOM_IMAGE_VERSION,
+                    -> {
+                        if (imageMode) {
+                            onDailyLiveActivated()
+                            if (surfaceReady) loadDailyImage()
+                        }
+                    }
                     SettingsRepository.KEY_LIVE_WALLPAPER_ALBUM_ART -> {
                         updateMediaTracking()
                         animateArtTo(artTarget())
@@ -193,10 +201,10 @@ class LiveWallpaperService : WallpaperService() {
 
         private val prefsListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                if (key == SettingsRepository.KEY_DAILY_WALLPAPER_LAST_URL_MOBILE && imageMode) {
+                if (key == SettingsRepository.KEY_DAILY_WALLPAPER_LAST_URL_MOBILE && imageMode && !isUsingCustomImage(this@LiveWallpaperService, repository)) {
                     loadDailyImage()
                 }
-                if (key == SettingsRepository.KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS) mediaTracker?.refresh()
+                if (key == SettingsRepository.KEY_WALLPAPER_MEDIA_EXCLUDED_APPS) mediaTracker?.refresh()
             }
 
         private val receiver =
@@ -434,7 +442,7 @@ class LiveWallpaperService : WallpaperService() {
                 repository.remove(SettingsRepository.KEY_DAILY_WALLPAPER_AUTO_UPDATE_TIME)
                 repository.remove(SettingsRepository.KEY_DAILY_WALLPAPER_RETRY_COUNT)
             }
-            DailyWallpaperWorker.ensurePeriodic(applicationContext)
+            if (!isUsingCustomImage(applicationContext, repository)) DailyWallpaperWorker.ensurePeriodic(applicationContext)
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
@@ -630,7 +638,7 @@ class LiveWallpaperService : WallpaperService() {
             imageLoadJob?.cancel()
             imageLoadJob =
                 scope.launch {
-                    val bitmap = withContext(Dispatchers.IO) { resolveDailyBitmap() } ?: return@launch
+                    val bitmap = withContext(Dispatchers.IO) { resolveCustomBitmap() ?: resolveDailyBitmap() } ?: return@launch
                     if (!imageMode) return@launch
                     val previous = dailyBitmap
                     dailyBitmap = bitmap
@@ -660,6 +668,11 @@ class LiveWallpaperService : WallpaperService() {
         }
 
         override fun onComputeColors(): WallpaperColors? = if (imageMode) dailyColors else null
+
+        private fun resolveCustomBitmap(): Bitmap? {
+            if (!repository.isLiveWallpaperCustomImageSource()) return null
+            return customImageFile(this@LiveWallpaperService)?.let { decodeForScreen(it) }
+        }
 
         private suspend fun resolveDailyBitmap(): Bitmap? {
             val wallpaperRepository = WallpaperRepository()
@@ -1269,8 +1282,66 @@ class LiveWallpaperService : WallpaperService() {
     companion object {
         private const val CACHE_DIR = "live_daily_wallpaper"
 
-        fun latestDailyImageFile(context: Context): File? =
-            File(context.filesDir, CACHE_DIR).listFiles()?.maxByOrNull { it.lastModified() }
+        private const val CUSTOM_DIR = "live_custom_wallpaper"
+
+        fun latestDailyImageFile(context: Context): File? {
+            if (SettingsRepository(context).isLiveWallpaperCustomImageSource()) customImageFile(context)?.let { return it }
+            return File(context.filesDir, CACHE_DIR).listFiles()?.maxByOrNull { it.lastModified() }
+        }
+
+        fun isUsingCustomImage(
+            context: Context,
+            repository: SettingsRepository,
+        ): Boolean = repository.isLiveWallpaperCustomImageSource() && customImageFile(context) != null
+
+        fun customImageFile(context: Context): File? =
+            File(context.filesDir, CUSTOM_DIR)
+                .listFiles()
+                ?.filter { it.extension == "jpg" }
+                ?.maxByOrNull { it.lastModified() }
+
+        fun saveCustomImage(
+            context: Context,
+            uri: Uri,
+        ): File? {
+            val windowManager = context.getSystemService(WindowManager::class.java)
+            val (w, h) =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    windowManager.maximumWindowMetrics.bounds.let { it.width() to it.height() }
+                } else {
+                    DisplayMetrics().also {
+                        @Suppress("DEPRECATION")
+                        windowManager.defaultDisplay.getRealMetrics(it)
+                    }.let { it.widthPixels to it.heightPixels }
+                }
+            val reqWidth = (minOf(w, h) * IMAGE_HEADROOM).toInt()
+            val reqHeight = (maxOf(w, h) * IMAGE_HEADROOM).toInt()
+            return try {
+                val bitmap =
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        val source = android.graphics.ImageDecoder.createSource(context.contentResolver, uri)
+                        android.graphics.ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                            val scale = maxOf(reqWidth.toFloat() / info.size.width, reqHeight.toFloat() / info.size.height)
+                            if (scale < 1f) {
+                                decoder.setTargetSize(
+                                    (info.size.width * scale).toInt().coerceAtLeast(1),
+                                    (info.size.height * scale).toInt().coerceAtLeast(1),
+                                )
+                            }
+                            decoder.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+                        }
+                    } else {
+                        context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
+                    } ?: return null
+                val dir = File(context.filesDir, CUSTOM_DIR).apply { mkdirs() }
+                val target = File(dir, "custom_${System.currentTimeMillis()}.jpg")
+                FileOutputStream(target).use { bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+                dir.listFiles()?.filter { it != target }?.forEach { it.delete() }
+                target
+            } catch (_: Exception) {
+                null
+            }
+        }
 
         private const val BLUR_RADIUS_DP = 28f
         private const val CLOCK_CHANGE_DURATION = 650L

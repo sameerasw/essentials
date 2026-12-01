@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Проверять наличие пред-релизов</string>
     <string name="check_pre_releases_desc">Могут быть нестабильны</string>
     <string name="label_default_tab">Вкладка по умолчанию</string>
-    <string name="label_toolbar">Customize toolbar</string>
+    <string name="label_toolbar">Настройка панели инструментов </string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -64,7 +64,7 @@
     <string name="how_to_use_tab_modes">Нажмите +, чтобы создать режим или связать системный режим. Откройте режим, чтобы выбрать, что включает его и что он меняет. Используйте переключатель, чтобы включить его или выключить самостоятельно. </string>
     <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
-    <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
+    <string name="about_desc_tab_your_android">С первого взгляда смотрите характеристики своего устройства и отслеживайте обновления приложений, за которыми вы следите на GitHub. </string>
     <string name="diy_calendar_match">Match</string>
     <string name="diy_calendar_title_contains">Event title contains</string>
     <string name="diy_calendar_working_location">Working location only</string>
@@ -96,7 +96,7 @@
     <string name="flashlight_options_title">Настройки фонарика</string>
     <string name="flashlight_options_desc">Отрегулируйте затухание и другие настройки</string>
     <string name="setting_pitch_black_theme_title">Темная тема</string>
-    <string name="setting_app_color_title">App color</string>
+    <string name="setting_app_color_title">Цвет приложения</string>
     <string name="setting_use_system_font_title">Использовать системный шрифт </string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
@@ -1457,6 +1457,10 @@
     <string name="live_wallpaper_trigger_unlock">Разблокирован</string>
     <string name="live_wallpaper_trigger_screen_on">Screen on</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
+    <string name="live_wallpaper_source_title">Wallpaper</string>
+    <string name="live_wallpaper_source_daily">Daily</string>
+    <string name="live_wallpaper_source_custom">Custom</string>
+    <string name="live_wallpaper_custom_image_failed">Couldn\'t load that image</string>
     <string name="live_wallpaper_blur_height">Blur height</string>
     <string name="live_wallpaper_zoom_effect">Zoom effect</string>
     <string name="live_wallpaper_dock">Dock</string>
@@ -1872,7 +1876,7 @@
     <string name="island_expanded_timeout_desc">Длительность после второго всё сворачиваться в капсулу (от 0 до бесконечности)</string>
     <string name="feat_conscious_gate_desc">Пауза перед открыванием выбранных приложений</string>
     <string name="haptic_mode_stronger">Повышенный</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Дизайн UI</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -2173,7 +2177,7 @@
     <string name="label_adjust_brightness_factor">Фактор корректировки яркости </string>
     <string name="about_desc_haptics">Переключите вибрацию системы и сенсорную обратную связь вместе. Требуется разрешение на изменение настроек системы. </string>
     <string name="tile_haptics">Вибрация</string>
-    <string name="app_overcast">Погода</string>
+    <string name="app_overcast">Overcast</string>
     <string name="island_media_use_art_color_title">Advertise album art color</string>
     <string name="island_media_player_style_title">Player style</string>
     <string name="debug_ui_margin_overlay_title">Отладочное наложение полей пользовательского интерфейса</string>
@@ -2252,7 +2256,7 @@
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
     <string name="what_is_this">Что это?</string>
     <string name="label_feature_designed_by">Designed by</string>
-    <string name="label_how_to_use">How to use</string>
+    <string name="label_how_to_use">Как использовать </string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
     <string name="island_pulse_shadow_offset_y_title">Вертикальное смещение </string>
     <string name="island_animation_speed_title">Скорость анимации </string>
@@ -2299,9 +2303,7 @@
     <string name="privileged_mode_root">Рут</string>
     <string name="privileged_mode_porter">Портер </string>
     <string name="shizuku_auth_token_label">Токен авторизации Shizuku</string>
-    <string name="shizuku_auth_token_help">В сидзуку, в разделе «Контролирование Сидзуку с приложениями автоматизации», откройте «Просмотр интенсивно», скопируйте и вставьте токен авторства из раздела «Дополнительные услуги».
-
-Это позволяет Essentials автоматизировать и перезапускать Сидзуку по требованию в таких функциях, как Shut-Up </string>
+    <string name="shizuku_auth_token_help">В сидзуку, в разделе «Контролирование Shizuku с приложениями автоматизации», откройте «Просмотр интенсивно», скопируйте и вставьте токен авторства из раздела «Дополнительные услуги». Это позволяет Essentials автоматизировать и перезапускать Сидзуку по требованию в таких функциях, как Shut-Up</string>
     <string name="shizuku_auth_token_title">Токен Shizuku</string>
     <string name="external_control_token_title">Токен внешнего управления</string>
     <string name="btn_import_config">Импортировать Конфиг </string>
@@ -2610,4 +2612,7 @@
     <string name="diy_trigger_bluetooth_connected">Устройство Bluetooth подключено</string>
     <string name="diy_trigger_android_auto_connected">Android Auto подключён </string>
     <string name="watch_update_action">Обновить приложение на часах</string>
+    <string name="section_graphics">Графика </string>
+    <string name="feat_hilight_title">Хайлайт</string>
+    <string name="hilight_hint">Эффекты прекращаются сами по себе после выбранной продолжительности, до 30 секунд. Пока играет эффект, собственные эффекты Pixel Hilight, такие как звонки и Gemini приостановлены. </string>
 </resources>
