@@ -2441,8 +2441,6 @@ Esto le permite a Essentials automatizarse y reiniciar Shizuku en demanda cuando
     <string name="freeze_tag_icon_picker_label">Selecciona un icono</string>
     <string name="action_create">Crear</string>
     <string name="action_backup_app_list">Exportar la lista de apps</string>
-    <string name="island_launcher_only_title">Solo mostrar en el launcher</string>
-    <string name="island_launcher_only_desc">Ocultar si una aplicación esta abierta</string>
     <string name="island_call_ring_shake_title">Agitar si esta sonando</string>
     <string name="island_time_leading_zero_title">Mostrar con 0</string>
     <string name="island_otp_bypass_filter_title">Mostrar codigo de cualquier app</string>
