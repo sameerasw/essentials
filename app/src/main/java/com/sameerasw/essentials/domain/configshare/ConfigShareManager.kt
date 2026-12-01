@@ -19,12 +19,13 @@ object ConfigShareManager {
     const val SCHEMA = 1
     const val MAX_BYTES = 256 * 1024
     private const val MAX_KEYS = 600
-    private const val MAX_STRING = 2000
+    private const val MAX_STRING = 16_000
     private const val MAX_SET_SIZE = 200
     private const val MAX_NUMBER = 1_000_000.0
 
     private val keyRegex = Regex("^[a-z0-9_@x]{1,120}$")
     private val colorRegex = Regex("^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
+    private val colorTokenRegex = Regex("^[a-z_]{1,32}$")
     private val gson = Gson()
 
     fun fileName(descriptor: ConfigShareDescriptor): String {
@@ -216,7 +217,7 @@ object ConfigShareManager {
                 if (!value.isJsonPrimitive || !value.asJsonPrimitive.isString) return null
                 val s = value.asString
                 if (!cleanString(s)) return null
-                if (key.contains("color") && s.isNotEmpty() && !colorRegex.matches(s)) return null
+                if (key.contains("color") && s.isNotEmpty() && !colorRegex.matches(s) && !colorTokenRegex.matches(s)) return null
                 s
             }
             "StringSet" -> {
