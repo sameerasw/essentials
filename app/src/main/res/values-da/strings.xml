@@ -657,6 +657,8 @@
     <string name="perm_write_settings_desc">Nødvendig for at skifte Adaptive Brightness og andre systemindstillinger</string>
     <string name="perm_overlay_title">Overlejringstilladelse</string>
     <string name="perm_overlay_desc">Påkrævet for at vise meddelelsesbelysningsoverlejringen på skærmen</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Enhedsadministrator</string>
     <string name="perm_device_admin_desc">Påkrævet for at låse enheden hårdt (deaktivere biometri) ved uautoriserede adgangsforsøg</string>
     <string name="perm_action_grant">Giv tilladelse</string>

@@ -786,6 +786,8 @@
     <string name="perm_write_settings_desc">切换自适应亮度和更改其他系统设置所需</string>
     <string name="perm_overlay_title">悬浮窗权限</string>
     <string name="perm_overlay_desc">在屏幕上显示通知灯光浮层所需</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">设备管理员</string>
     <string name="perm_device_admin_desc">在未经授权的访问尝试时硬锁定设备（禁用生物识别）所需</string>
     <string name="perm_action_grant">授予权限</string>

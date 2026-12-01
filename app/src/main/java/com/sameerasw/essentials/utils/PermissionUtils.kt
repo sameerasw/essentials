@@ -123,6 +123,45 @@ object PermissionUtils {
      * @param context [Context] Target context.
      * @return The resulting Boolean data.
      */
+    val isXiaomi: Boolean
+        get() = Build.MANUFACTURER.equals("Xiaomi", ignoreCase = true)
+
+    fun canStartFromBackgroundOnXiaomi(context: Context): Boolean {
+        if (!isXiaomi) return true
+        return try {
+            val appOps = context.getSystemService(android.app.AppOpsManager::class.java)
+            val method =
+                android.app.AppOpsManager::class.java.getMethod(
+                    "checkOpNoThrow",
+                    Int::class.javaPrimitiveType,
+                    Int::class.javaPrimitiveType,
+                    String::class.java,
+                )
+            method.invoke(appOps, XIAOMI_OP_BACKGROUND_START_ACTIVITY, android.os.Process.myUid(), context.packageName) ==
+                android.app.AppOpsManager.MODE_ALLOWED
+        } catch (_: Exception) {
+            true
+        }
+    }
+
+    fun openXiaomiPermissionEditor(context: Context) {
+        val editor =
+            Intent("miui.intent.action.APP_PERM_EDITOR")
+                .setClassName("com.miui.securitycenter", "com.miui.permcenter.permissions.PermissionsEditorActivity")
+                .putExtra("extra_pkgname", context.packageName)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            context.startActivity(editor)
+        } catch (_: Exception) {
+            context.startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }
+    }
+
+    private const val XIAOMI_OP_BACKGROUND_START_ACTIVITY = 10021
+
     fun canDrawOverlays(context: Context): Boolean =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             Settings.canDrawOverlays(context)

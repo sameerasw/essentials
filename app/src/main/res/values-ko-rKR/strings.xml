@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">적응형 밝기 및 기타 시스템 설정을 전환하는 데 필요합니다.</string>
     <string name="perm_overlay_title">오버레이 권한</string>
     <string name="perm_overlay_desc">화면에 알림 조명 오버레이를 표시하는 데 필요합니다.</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">장치 관리자</string>
     <string name="perm_device_admin_desc">무단 액세스 시도 시 장치를 강제 잠금(생체 인식 비활성화)하는 데 필요합니다.</string>
     <string name="perm_action_grant">권한 부여</string>

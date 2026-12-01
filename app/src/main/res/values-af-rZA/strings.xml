@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">Vereis om Adaptive Brightness en ander stelselinstellings te wissel</string>
     <string name="perm_overlay_title">Oorlegtoestemming</string>
     <string name="perm_overlay_desc">Vereis om die kennisgewingbeligting-oorleg op die skerm te vertoon</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Toestel administrateur</string>
     <string name="perm_device_admin_desc">Vereis om die toestel hard te sluit (deaktiveer biometrie) op ongemagtigde toegangspogings</string>
     <string name="perm_action_grant">Gee toestemming</string>

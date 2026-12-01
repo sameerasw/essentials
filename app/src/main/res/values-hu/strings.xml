@@ -657,6 +657,8 @@
     <string name="perm_write_settings_desc">Az adaptív fényerő és egyéb rendszerbeállítások váltásához szükséges</string>
     <string name="perm_overlay_title">Overlay Engedély</string>
     <string name="perm_overlay_desc">Szükséges az értesítési világítás fedvényének megjelenítéséhez a képernyőn</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Eszközadminisztrátor</string>
     <string name="perm_device_admin_desc">Szükséges az eszköz kemény zárolásához (a biometrikus adatok letiltása) illetéktelen hozzáférési kísérletek esetén</string>
     <string name="perm_action_grant">Engedély megadása</string>

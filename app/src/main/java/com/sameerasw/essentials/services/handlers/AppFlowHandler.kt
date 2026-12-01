@@ -139,6 +139,8 @@ class AppFlowHandler(
 
     private var gatingPackage: String? = null
     private var lastGateRequestTime: Long = 0
+    private var gateShownFor: String? = null
+    private var gateShownAt: Long = 0
     private val confirmedGatePackages = mutableSetOf<String>()
     private val pendingReappearRunnables = mutableMapOf<String, Runnable>()
     private val pendingGateLeaveRunnables = mutableMapOf<String, Runnable>()
@@ -253,6 +255,7 @@ class AppFlowHandler(
         pendingReappearRunnables.clear()
         currentConsciousGateSession = null
         gatingPackage = null
+        gateShownFor = null
     }
 
     fun getActiveConsciousGateSession(): ConsciousGateSession? {
@@ -382,10 +385,16 @@ class AppFlowHandler(
             return
         }
 
+        val delaySeconds = prefs.getInt("conscious_gate_delay_seconds", 5)
+        if (packageName == gateShownFor && now - gateShownAt < delaySeconds * 1000L + GATE_SHOWING_GRACE_MS) {
+            return
+        }
+
         gatingPackage = packageName
         lastGateRequestTime = now
+        gateShownFor = packageName
+        gateShownAt = now
 
-        val delaySeconds = prefs.getInt("conscious_gate_delay_seconds", 5)
         val title = prefs.getString("conscious_gate_title", null)
         val message = prefs.getString("conscious_gate_message", null)
 
@@ -403,6 +412,7 @@ class AppFlowHandler(
     }
 
     fun onConsciousGateClosed(packageName: String) {
+        if (gateShownFor == packageName) gateShownFor = null
         lastGateRequestTime = System.currentTimeMillis()
         gatingPackage = packageName
         lastLeaveTimes[packageName] = System.currentTimeMillis()
@@ -413,6 +423,7 @@ class AppFlowHandler(
     }
 
     fun onConsciousGateConfirmed(packageName: String) {
+        if (gateShownFor == packageName) gateShownFor = null
         currentPackage = packageName
         confirmedGatePackages.add(packageName)
         if (packageName == gatingPackage) {
@@ -1124,5 +1135,6 @@ class AppFlowHandler(
         const val EXTRA_PACKAGE_NAME = "package_name"
         const val EXTRA_AUTO_ARCHIVE_PACKAGE = "auto_archive_package"
         const val NOTIFICATION_ID_SHUTUP_RESTORE = 9999
+        private const val GATE_SHOWING_GRACE_MS = 30_000L
     }
 }

@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">Richiesto per attivare o disattivare la Luminosità adattiva e altre impostazioni di sistema</string>
     <string name="perm_overlay_title">Mostra su altre app</string>
     <string name="perm_overlay_desc">Richiesto per mostrare l\'effetto di illuminazione notifiche sopra le altre app</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Amministratore dispositivo</string>
     <string name="perm_device_admin_desc">Richiesto per bloccare il dispositivo (disabilitando la biometria) in caso di tentativi di accesso non autorizzati</string>
     <string name="perm_action_grant">Concedi autorizzazione</string>

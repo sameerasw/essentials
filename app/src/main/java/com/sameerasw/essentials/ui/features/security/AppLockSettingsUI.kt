@@ -41,6 +41,7 @@ import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.BiometricHelper
 import com.sameerasw.essentials.utils.PermissionUtils
+import com.sameerasw.essentials.utils.ui.PermissionUIHelper
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import com.sameerasw.essentials.viewmodels.PermissionViewModel
 
@@ -110,10 +111,14 @@ fun AppLockSettingsUI(
                                         R.string.app_lock_disable_auth_subtitle,
                                     )
                                 },
-                            onSuccess = { viewModel.setAppLockEnabled(enabled, context) },
+                            onSuccess = {
+                                viewModel.setAppLockEnabled(enabled, context)
+                                if (enabled && !PermissionUtils.canStartFromBackgroundOnXiaomi(context)) showPermissionSheet = true
+                            },
                         )
                     } else {
                         viewModel.setAppLockEnabled(enabled, context)
+                        if (enabled && !PermissionUtils.canStartFromBackgroundOnXiaomi(context)) showPermissionSheet = true
                     }
                 },
                 enabled = canEnableAppLock,
@@ -201,7 +206,7 @@ fun AppLockSettingsUI(
                 )
 
             val permissionsList =
-                if (isUseUsageAccess) {
+                (if (isUseUsageAccess) {
                     val usageStatsItem =
                         PermissionItem(
                             iconRes = R.drawable.rounded_data_usage_24,
@@ -215,7 +220,7 @@ fun AppLockSettingsUI(
                     listOf(accessibilityItem, usageStatsItem)
                 } else {
                     listOf(accessibilityItem)
-                }
+                }) + listOfNotNull(PermissionUIHelper.getPermissionItem("XIAOMI_BACKGROUND_POPUP", context, viewModel))
 
             PermissionsBottomSheet(
                 onDismissRequest = {

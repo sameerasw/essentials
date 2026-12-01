@@ -657,6 +657,8 @@
     <string name="perm_write_settings_desc">Necessario per attivare/disattivare la luminosità adattiva e altre impostazioni di sistema</string>
     <string name="perm_overlay_title">Autorizzazione di sovrapposizione</string>
     <string name="perm_overlay_desc">Necessario per visualizzare la sovrapposizione dell\'illuminazione delle notifiche sullo schermo</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Amministratore del dispositivo</string>
     <string name="perm_device_admin_desc">Necessario per bloccare il dispositivo (disabilitando la biometria) in caso di tentativi di accesso non autorizzati</string>
     <string name="perm_action_grant">Concedere l\'autorizzazione</string>

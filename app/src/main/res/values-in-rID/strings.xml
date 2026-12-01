@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">Dibutuhkan untuk mengatur kecerahan adaptif dan pengaturan sistem lainnya</string>
     <string name="perm_overlay_title">Izin overlay</string>
     <string name="perm_overlay_desc">Dibutuhkan untuk menampilkan overlay cahaya notifikasi di layar</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Admin perangkat</string>
     <string name="perm_device_admin_desc">Dibutuhkan untuk mengunci total perangkat (menonaktifkan biometrik) untuk pencobaan akses tidak sah</string>
     <string name="perm_action_grant">Grant Permission</string>

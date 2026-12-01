@@ -657,6 +657,8 @@
     <string name="perm_write_settings_desc">Απαιτείται για την εναλλαγή της προσαρμοστικής φωτεινότητας και άλλων ρυθμίσεων συστήματος</string>
     <string name="perm_overlay_title">Άδεια επικάλυψης</string>
     <string name="perm_overlay_desc">Απαιτείται για την εμφάνιση της επικάλυψης φωτισμού ειδοποιήσεων στην οθόνη</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Διαχειριστής συσκευής</string>
     <string name="perm_device_admin_desc">Απαιτείται για σκληρό κλείδωμα της συσκευής (απενεργοποίηση βιομετρικών στοιχείων) σε προσπάθειες μη εξουσιοδοτημένης πρόσβασης</string>
     <string name="perm_action_grant">Χορήγηση άδειας</string>

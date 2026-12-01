@@ -657,6 +657,8 @@
     <string name="perm_write_settings_desc">Cần thiết để chuyển đổi Độ sáng thích ứng và các cài đặt hệ thống khác</string>
     <string name="perm_overlay_title">Quyền lớp phủ</string>
     <string name="perm_overlay_desc">Bắt buộc phải hiển thị lớp phủ ánh sáng thông báo trên màn hình</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Quản trị viên thiết bị</string>
     <string name="perm_device_admin_desc">Cần phải khóa cứng thiết bị (vô hiệu hóa sinh trắc học) khi cố gắng truy cập trái phép</string>
     <string name="perm_action_grant">Cấp quyền</string>

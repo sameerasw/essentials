@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">Необхідно для перемикання адаптивної яскравості та інших налаштувань системи</string>
     <string name="perm_overlay_title">Дозвіл на накладання</string>
     <string name="perm_overlay_desc">Потрібен для відображення накладеного освітлення сповіщень на екрані</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Адміністратор пристрою</string>
     <string name="perm_device_admin_desc">Потрібно жорстке блокування пристрою (відключення біометрії) при спробах несанкціонованого доступу</string>
     <string name="perm_action_grant">Надати дозвіл</string>

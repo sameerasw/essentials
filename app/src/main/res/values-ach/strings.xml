@@ -657,6 +657,8 @@
     <string name="perm_write_settings_desc">Mitte me loko ler ma ki lwongo ni Adaptive Brightness ki jami mukene ma ki keto i yub ni</string>
     <string name="perm_overlay_title">twero me keto gin mo i kom gin moni</string>
     <string name="perm_overlay_desc">Mitte me nyutu mac ma ki keto i cim</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Latela jami ma ki tiyo kwede</string>
     <string name="perm_device_admin_desc">Mitte me juku jami ni matek (juko jami ma ki lwongo ni biometrics) i kom temo donyo ma pe ki miiyo twero bot gi</string>
     <string name="perm_action_grant">Mii twero</string>

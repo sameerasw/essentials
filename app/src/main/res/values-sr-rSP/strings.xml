@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">Неопходно да бисте укључили прилагодљиву осветљеност и друга подешавања система</string>
     <string name="perm_overlay_title">Дозвола за прекривање</string>
     <string name="perm_overlay_desc">Потребно за приказ преклапања осветљења обавештења на екрану</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Администратор уређаја</string>
     <string name="perm_device_admin_desc">Неопходно је за чврсто закључавање уређаја (онемогућавање биометрије) при покушајима неовлашћеног приступа</string>
     <string name="perm_action_grant">Дајте дозволу</string>

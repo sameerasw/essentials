@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">අනුවර්තන දීප්තිය සහ අනෙකුත් පද්ධති සැකසීම් ටොගල් කිරීමට අවශ්‍ය වේ</string>
     <string name="perm_overlay_title">උඩැතිරි අවසරය</string>
     <string name="perm_overlay_desc">තිරය ​​මත දැනුම්දීම් ආලෝක ආවරණයක් සංදර්ශන කිරීමට අවශ්‍ය වේ</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">උපාංග පරිපාලක</string>
     <string name="perm_device_admin_desc">අනවසර ප්‍රවේශ උත්සාහයන්හිදී උපාංගය තදින් අගුලු දැමීම (ජීවමිතික අක්‍රීය කිරීම) අවශ්‍ය වේ</string>
     <string name="perm_action_grant">අවසර දෙන්න</string>

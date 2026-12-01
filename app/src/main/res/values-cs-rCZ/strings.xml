@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">Vyžaduje se pro přepínání adaptivního jasu a dalších systémových nastavení</string>
     <string name="perm_overlay_title">Oprávnění k překrytí</string>
     <string name="perm_overlay_desc">Vyžaduje se pro zobrazení překryvného podsvícení oznámení na obrazovce</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Správce zařízení</string>
     <string name="perm_device_admin_desc">Vyžadováno k pevnému uzamčení zařízení (deaktivace biometrických údajů) při pokusech o neoprávněný přístup</string>
     <string name="perm_action_grant">Udělení povolení</string>

@@ -710,6 +710,8 @@
     <string name="perm_write_settings_desc">Necessari per canviar la brillantor adaptativa i altres paràmetres del sistema</string>
     <string name="perm_overlay_title">Permís de superposició</string>
     <string name="perm_overlay_desc">Necessari per mostrar la superposició d\'il·luminació de notificació a la pantalla</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Administrador de dispositius</string>
     <string name="perm_device_admin_desc">Necessari per bloquejar el dispositiu (desactivant la biometria) en intents d\'accés no autoritzats</string>
     <string name="perm_action_grant">Concedir el permís</string>

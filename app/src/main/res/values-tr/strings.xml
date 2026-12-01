@@ -657,6 +657,8 @@
     <string name="perm_write_settings_desc">Uyarlanabilir Parlaklık ve diğer sistem ayarlarını değiştirmek için gereklidir</string>
     <string name="perm_overlay_title">Yer Paylaşımı İzni</string>
     <string name="perm_overlay_desc">Ekranda bildirim aydınlatması kaplamasını görüntülemek için gereklidir</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Cihaz Yöneticisi</string>
     <string name="perm_device_admin_desc">Yetkisiz erişim girişimlerinde cihazı donanımsal olarak kilitlemek (biyometriyi devre dışı bırakarak) gereklidir</string>
     <string name="perm_action_grant">İzin Ver</string>

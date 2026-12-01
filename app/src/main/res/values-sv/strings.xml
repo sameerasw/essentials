@@ -657,6 +657,8 @@
     <string name="perm_write_settings_desc">Krävs för att växla adaptiv ljusstyrka och andra systeminställningar</string>
     <string name="perm_overlay_title">Överlagringsbehörighet</string>
     <string name="perm_overlay_desc">Krävs för att visa aviseringsbelysningen på skärmen</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Enhetsadministratör</string>
     <string name="perm_device_admin_desc">Krävs för att hårdlåsa enheten (inaktivera biometri) vid obehöriga åtkomstförsök</string>
     <string name="perm_action_grant">Ge tillstånd</string>

@@ -600,6 +600,23 @@ object PermissionUIHelper {
                     },
                     instructions = R.string.perm_bubbles_instructions,
                 )
+
+            AppPermission.XIAOMI_BACKGROUND_POPUP -> {
+                if (!PermissionUtils.isXiaomi) {
+                    null
+                } else {
+                    val granted = PermissionUtils.canStartFromBackgroundOnXiaomi(context)
+                    PermissionItem(
+                        iconRes = permission.iconRes,
+                        title = permission.titleRes,
+                        description = R.string.perm_xiaomi_background_popup_desc,
+                        dependentFeatures = PermissionRegistry.getFeatures(permission),
+                        actionLabel = if (granted) R.string.perm_action_granted else R.string.perm_action_grant,
+                        action = { PermissionUtils.openXiaomiPermissionEditor(context) },
+                        isGranted = granted,
+                    )
+                }
+            }
         }
 
     fun getPermissionItem(

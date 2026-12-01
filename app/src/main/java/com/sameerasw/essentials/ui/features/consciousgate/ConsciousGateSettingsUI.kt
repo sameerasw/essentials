@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
@@ -164,6 +165,7 @@ fun ConsciousGateSettingsUI(
                 onCheckedChange = { enabled ->
                     if (canEnableConsciousGate) {
                         viewModel.setConsciousGateEnabled(enabled, context)
+                        if (enabled && !PermissionUtils.canStartFromBackgroundOnXiaomi(context)) showPermissionSheet = true
                     } else {
                         showPermissionSheet = true
                     }
@@ -364,9 +366,9 @@ fun ConsciousGateSettingsUI(
         if (showPermissionSheet) {
             val permissionKeys =
                 if (isUseUsageAccess) {
-                    listOf("USAGE_STATS", "ACCESSIBILITY")
+                    listOf("USAGE_STATS", "ACCESSIBILITY", "XIAOMI_BACKGROUND_POPUP")
                 } else {
-                    listOf("ACCESSIBILITY")
+                    listOf("ACCESSIBILITY", "XIAOMI_BACKGROUND_POPUP")
                 }
             PermissionsBottomSheet(
                 onDismissRequest = {
