@@ -27,6 +27,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.diy.Automation
@@ -1084,7 +1085,7 @@ class AppFlowHandler(
                     when (table) {
                         "global" -> {
                             if (canWriteSecure) {
-                                Settings.Global.putString(context.contentResolver, key, value)
+                                ShellUtils.putGlobalSetting(context, key, value)
                             }
                         }
 

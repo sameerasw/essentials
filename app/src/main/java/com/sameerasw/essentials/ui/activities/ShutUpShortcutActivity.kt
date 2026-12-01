@@ -10,6 +10,7 @@
 package com.sameerasw.essentials
 
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.utils.ShellUtils
 import android.content.ContentResolver
 import android.content.Intent
 import android.os.Bundle
@@ -176,11 +177,7 @@ class ShutUpShortcutActivity : ComponentActivity() {
                 }
 
                 // Disable dev options
-                Settings.Global.putString(
-                    contentResolver,
-                    Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
-                    "0",
-                )
+                ShellUtils.putGlobalSetting(this@ShutUpShortcutActivity, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, "0")
             }
 
             if (config.disableUsbDebugging || config.disableWirelessDebugging) {
@@ -201,7 +198,7 @@ class ShutUpShortcutActivity : ComponentActivity() {
                     if (!originalSettings.containsKey("global:${Settings.Global.ADB_ENABLED}")) {
                         originalSettings["global:${Settings.Global.ADB_ENABLED}"] = "1"
                     }
-                    Settings.Global.putString(contentResolver, Settings.Global.ADB_ENABLED, "0")
+                    ShellUtils.putGlobalSetting(this@ShutUpShortcutActivity, Settings.Global.ADB_ENABLED, "0")
                 }
             }
 
@@ -213,7 +210,7 @@ class ShutUpShortcutActivity : ComponentActivity() {
                     if (!originalSettings.containsKey("global:adb_wifi_enabled")) {
                         originalSettings["global:adb_wifi_enabled"] = "1"
                     }
-                    Settings.Global.putString(contentResolver, "adb_wifi_enabled", "0")
+                    ShellUtils.putGlobalSetting(this@ShutUpShortcutActivity, "adb_wifi_enabled", "0")
                 }
             }
 

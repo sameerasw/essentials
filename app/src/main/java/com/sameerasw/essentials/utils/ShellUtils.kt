@@ -149,6 +149,21 @@ object ShellUtils {
         return sb.toString()
     }
 
+    fun putGlobalSetting(
+        context: Context,
+        key: String,
+        value: String,
+    ): Boolean {
+        try {
+            android.provider.Settings.Global.putString(context.contentResolver, key, value)
+            return true
+        } catch (e: SecurityException) {
+            if (!hasPermission(context)) return false
+        }
+        val quoted = "'" + value.replace("'", "'\\''") + "'"
+        return runCommandWithOutput(context, "settings put global $key $quoted", notifyOnError = false) != null
+    }
+
     fun runCommandWithOutput(
         context: Context,
         command: String,
