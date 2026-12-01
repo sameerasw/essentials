@@ -196,7 +196,7 @@ class LiveWallpaperService : WallpaperService() {
                 if (key == SettingsRepository.KEY_DAILY_WALLPAPER_LAST_URL_MOBILE && imageMode) {
                     loadDailyImage()
                 }
-                if (key == SettingsRepository.KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS) mediaTracker?.refresh()
+                if (key == SettingsRepository.KEY_WALLPAPER_MEDIA_EXCLUDED_APPS) mediaTracker?.refresh()
             }
 
         private val receiver =

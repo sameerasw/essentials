@@ -465,7 +465,7 @@ class MainViewModel : ViewModel() {
     val isAodWallpaperUseAlbumArt = mutableStateOf(false)
     val isAodWallpaperDisableOnDnd = mutableStateOf(false)
     val isAodWallpaperKeepOnMedia = mutableStateOf(false)
-    val isAodWallpaperShareLock = mutableStateOf(false)
+    val isWallpaperAlbumArtLock = mutableStateOf(false)
     val isAodWallpaperUseDailyLive = mutableStateOf(false)
     val isAodWallpaperExtendedMedia = mutableStateOf(false)
     val isAodWallpaperExtendedAppIcon = mutableStateOf(false)
@@ -1521,8 +1521,8 @@ class MainViewModel : ViewModel() {
                         isAodWallpaperUseAlbumArt.value =
                             settingsRepository.getBoolean(key)
 
-                    SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK ->
-                        isAodWallpaperShareLock.value =
+                    SettingsRepository.KEY_WALLPAPER_ALBUM_ART_LOCK ->
+                        isWallpaperAlbumArtLock.value =
                             settingsRepository.getBoolean(key)
 
                     SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE ->
@@ -3071,8 +3071,8 @@ class MainViewModel : ViewModel() {
             )
         isAodWallpaperKeepOnMedia.value =
             settingsRepository.isAodWallpaperKeepOnMediaEnabled()
-        isAodWallpaperShareLock.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK, false)
+        isWallpaperAlbumArtLock.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_WALLPAPER_ALBUM_ART_LOCK, false)
         isAodWallpaperUseDailyLive.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE, false)
         isAodWallpaperExtendedMedia.value =
@@ -10144,9 +10144,9 @@ class MainViewModel : ViewModel() {
         isAodWallpaperUseDailyLive.value = enabled
     }
 
-    fun setAodWallpaperShareLock(enabled: Boolean) {
-        settingsRepository.putBoolean(SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK, enabled)
-        isAodWallpaperShareLock.value = enabled
+    fun setWallpaperAlbumArtLock(enabled: Boolean) {
+        settingsRepository.putBoolean(SettingsRepository.KEY_WALLPAPER_ALBUM_ART_LOCK, enabled)
+        isWallpaperAlbumArtLock.value = enabled
     }
 
     fun setAodWallpaperKeepOnMedia(enabled: Boolean) {
@@ -10167,6 +10167,23 @@ class MainViewModel : ViewModel() {
     fun setAodWallpaperExtendedAppIcon(enabled: Boolean) {
         settingsRepository.setAodWallpaperExtendedAppIcon(enabled)
         isAodWallpaperExtendedAppIcon.value = enabled
+    }
+
+    fun loadWallpaperMediaApps(context: Context): List<AppSelection> = settingsRepository.loadWallpaperMediaExcludedApps()
+
+    fun saveWallpaperMediaApps(
+        context: Context,
+        apps: List<AppSelection>,
+    ) {
+        settingsRepository.saveWallpaperMediaExcludedApps(apps)
+    }
+
+    fun updateWallpaperMediaAppEnabled(
+        context: Context,
+        packageName: String,
+        enabled: Boolean,
+    ) {
+        settingsRepository.updateWallpaperMediaExcludedAppSelection(packageName, enabled)
     }
 
     fun loadAodWallpaperMediaApps(context: Context): List<AppSelection> = settingsRepository.loadAodWallpaperMediaExcludedApps()

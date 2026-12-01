@@ -102,7 +102,7 @@ class LiveWallpaperMediaTracker(
     private fun evaluate() {
         val excluded =
             repository
-                .loadAodWallpaperMediaExcludedApps()
+                .loadWallpaperMediaExcludedApps()
                 .filter { it.isEnabled }
                 .map { it.packageName }
                 .toSet()

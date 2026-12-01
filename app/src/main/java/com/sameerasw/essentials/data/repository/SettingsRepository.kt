@@ -65,6 +65,25 @@ class SettingsRepository(
         migratePixelSearchbarType()
         migrateDebugUiMarginOverlayReset()
         removeLegacyStatusBarAwareWidth()
+        migrateWallpaperAlbumArtFromAod()
+    }
+
+    private fun migrateWallpaperAlbumArtFromAod() {
+        if (prefs.getBoolean(KEY_WALLPAPER_ALBUM_ART_MIGRATED_V1, false)) return
+        val editor = prefs.edit().putBoolean(KEY_WALLPAPER_ALBUM_ART_MIGRATED_V1, true)
+        if (!prefs.contains(KEY_WALLPAPER_ALBUM_ART_LOCK)) {
+            val wasActive =
+                prefs.getBoolean(KEY_AOD_WALLPAPER_SHARE_LOCK, false) &&
+                    prefs.getBoolean(KEY_AOD_WALLPAPER_ENABLED, false) &&
+                    prefs.getBoolean(KEY_AOD_WALLPAPER_USE_ALBUM_ART, false)
+            editor.putBoolean(KEY_WALLPAPER_ALBUM_ART_LOCK, wasActive)
+        }
+        if (!prefs.contains(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS)) {
+            prefs.getString(KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS, null)?.let {
+                editor.putString(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS, it)
+            }
+        }
+        editor.remove(KEY_AOD_WALLPAPER_SHARE_LOCK).apply()
     }
 
     private fun migrateUsageAccessKey() {
@@ -504,7 +523,10 @@ class SettingsRepository(
         const val KEY_AOD_WALLPAPER_USE_ALBUM_ART = "aod_wallpaper_use_album_art"
         const val KEY_AOD_WALLPAPER_DISABLE_ON_DND = "aod_wallpaper_disable_on_dnd"
         const val KEY_AOD_WALLPAPER_KEEP_ON_MEDIA = "aod_wallpaper_keep_on_media"
-        const val KEY_AOD_WALLPAPER_SHARE_LOCK = "aod_wallpaper_share_lock"
+        private const val KEY_AOD_WALLPAPER_SHARE_LOCK = "aod_wallpaper_share_lock"
+        const val KEY_WALLPAPER_ALBUM_ART_LOCK = "wallpaper_album_art_lock"
+        const val KEY_WALLPAPER_MEDIA_EXCLUDED_APPS = "wallpaper_media_excluded_apps"
+        private const val KEY_WALLPAPER_ALBUM_ART_MIGRATED_V1 = "wallpaper_album_art_migrated_v1"
         const val KEY_AOD_WALLPAPER_USE_DAILY_LIVE = "aod_wallpaper_use_daily_live"
         const val KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS = "aod_wallpaper_media_excluded_apps"
         const val KEY_AOD_WALLPAPER_EXTENDED_MEDIA = "aod_wallpaper_extended_media"
@@ -1879,6 +1901,15 @@ class SettingsRepository(
         packageName: String,
         enabled: Boolean,
     ) = updateAppSelection(KEY_POCKET_MODE_EXCLUDED_APPS, packageName, enabled)
+
+    fun loadWallpaperMediaExcludedApps() = loadAppSelection(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS)
+
+    fun saveWallpaperMediaExcludedApps(apps: List<AppSelection>) = saveAppSelection(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS, apps)
+
+    fun updateWallpaperMediaExcludedAppSelection(
+        packageName: String,
+        enabled: Boolean,
+    ) = updateAppSelection(KEY_WALLPAPER_MEDIA_EXCLUDED_APPS, packageName, enabled)
 
     fun loadAodWallpaperMediaExcludedApps() = loadAppSelection(KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS)
 

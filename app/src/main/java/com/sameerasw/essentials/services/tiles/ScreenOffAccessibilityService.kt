@@ -42,6 +42,7 @@ import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.services.handlers.AmbientGlanceHandler
 import com.sameerasw.essentials.services.handlers.AodForceTurnOffHandler
 import com.sameerasw.essentials.services.handlers.AodWallpaperOverlayHandler
+import com.sameerasw.essentials.services.handlers.LockWallpaperAlbumArtHandler
 import com.sameerasw.essentials.services.handlers.AppFlowHandler
 import com.sameerasw.essentials.services.handlers.ButtonRemapHandler
 import com.sameerasw.essentials.services.handlers.DuoOverlayHandler
@@ -92,6 +93,7 @@ class ScreenOffAccessibilityService :
     private lateinit var ambientGlanceHandler: AmbientGlanceHandler
     private lateinit var aodForceTurnOffHandler: AodForceTurnOffHandler
     private lateinit var aodWallpaperOverlayHandler: AodWallpaperOverlayHandler
+    private lateinit var lockWallpaperAlbumArtHandler: LockWallpaperAlbumArtHandler
     private lateinit var omniGestureOverlayHandler: OmniGestureOverlayHandler
     private lateinit var statusBarIconHandler: StatusBarIconHandler
     private lateinit var pocketModeHandler: PocketModeHandler
@@ -351,7 +353,6 @@ class ScreenOffAccessibilityService :
                 key == SettingsRepository.KEY_AOD_WALLPAPER_COMPAT ||
                 key == SettingsRepository.KEY_AOD_WALLPAPER_USE_ALBUM_ART ||
                 key == SettingsRepository.KEY_AOD_WALLPAPER_KEEP_ON_MEDIA ||
-                key == SettingsRepository.KEY_AOD_WALLPAPER_SHARE_LOCK ||
                 key == SettingsRepository.KEY_AOD_WALLPAPER_USE_DAILY_LIVE ||
                 key == SettingsRepository.KEY_AOD_WALLPAPER_EXTENDED_MEDIA ||
                 key == SettingsRepository.KEY_AOD_WALLPAPER_EXTENDED_APP_ICON ||
@@ -369,6 +370,10 @@ class ScreenOffAccessibilityService :
                     duoOverlayHandler.updateState()
                     statusGlanceHandler.updateState()
                 }
+            } else if (key == SettingsRepository.KEY_WALLPAPER_ALBUM_ART_LOCK ||
+                key == SettingsRepository.KEY_WALLPAPER_MEDIA_EXCLUDED_APPS
+            ) {
+                lockWallpaperAlbumArtHandler.updateState()
             } else if (key?.startsWith("duo_") == true ||
                 key == SettingsRepository.KEY_DUO_ENABLED ||
                 key == SettingsRepository.KEY_ENABLE_UNSUPPORTED_FEATURES
@@ -435,6 +440,8 @@ class ScreenOffAccessibilityService :
         ambientGlanceHandler = AmbientGlanceHandler(this)
         aodForceTurnOffHandler = AodForceTurnOffHandler(this)
         aodWallpaperOverlayHandler = AodWallpaperOverlayHandler(this)
+        lockWallpaperAlbumArtHandler = LockWallpaperAlbumArtHandler(this)
+        lockWallpaperAlbumArtHandler.onLockWallpaperRestored = { aodWallpaperOverlayHandler.invalidateWallpaperCache() }
         omniGestureOverlayHandler = OmniGestureOverlayHandler(this)
         statusBarIconHandler = StatusBarIconHandler(this)
         pocketModeHandler = PocketModeHandler(this)
@@ -465,6 +472,7 @@ class ScreenOffAccessibilityService :
         smartPixelsHandler.init()
         duoOverlayHandler.init()
         statusGlanceHandler.init()
+        lockWallpaperAlbumArtHandler.init()
         AppVolumeController.updateState(this)
         setupReceivers()
     }
@@ -722,6 +730,7 @@ class ScreenOffAccessibilityService :
         ambientGlanceHandler.removeOverlay()
         aodForceTurnOffHandler.removeOverlay()
         aodWallpaperOverlayHandler.removeOverlay()
+        lockWallpaperAlbumArtHandler.destroy()
         pocketModeHandler.removeOverlay()
         faceUnlockBrightnessHandler.onDestroy()
         buttonRemapHandler.isVolumeDialogVisible = false

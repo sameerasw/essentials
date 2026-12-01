@@ -145,7 +145,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.rememberAsyncImagePainter
-import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.registry.PermissionRegistry
@@ -2023,6 +2022,7 @@ private fun WallpaperMusicPage(
     var wallpaperKind by remember { mutableStateOf(currentWallpaperKind(context)) }
     var albumArtMode by remember { mutableStateOf(repository.getLiveWallpaperAlbumArtMode()) }
     var pendingAlbumArtMode by remember { mutableStateOf<String?>(null) }
+    var pendingLockAlbumArt by remember { mutableStateOf(false) }
     var showMediaAppsSheet by remember { mutableStateOf(false) }
     val isNotificationListenerGranted = viewModel.isNotificationListenerEnabled.value
 
@@ -2034,6 +2034,10 @@ private fun WallpaperMusicPage(
                 albumArtMode = it
                 repository.setLiveWallpaperAlbumArtMode(it)
                 pendingAlbumArtMode = null
+            }
+            if (pendingLockAlbumArt && viewModel.isNotificationListenerEnabled.value) {
+                viewModel.setWallpaperAlbumArtLock(true)
+                pendingLockAlbumArt = false
             }
         }
         onPauseOrDispose { }
@@ -2078,27 +2082,20 @@ private fun WallpaperMusicPage(
                     }
                 }
             } else {
-                val canShareLock =
-                    wallpaperKind == CurrentWallpaperKind.STILL &&
-                        viewModel.isAodWallpaperEnabled.value &&
-                        viewModel.isAodWallpaperUseAlbumArt.value
+                val canShareLock = wallpaperKind == CurrentWallpaperKind.STILL
                 IconToggleItem(
                     iconRes = R.drawable.rounded_image_24,
                     title = stringResource(R.string.feat_aod_wallpaper_share_lock),
-                    isChecked = canShareLock && viewModel.isAodWallpaperShareLock.value,
+                    isChecked = canShareLock && isNotificationListenerGranted && viewModel.isWallpaperAlbumArtLock.value,
                     onCheckedChange = { checked ->
                         HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setAodWallpaperShareLock(checked)
-                    },
-                    enabled = canShareLock,
-                    onDisabledClick = {
-                        // still-image sharing rides on the AOD wallpaper album art, so send people there to turn it on
-                        if (wallpaperKind == CurrentWallpaperKind.STILL) {
-                            context.startActivity(
-                                Intent(context, FeatureSettingsActivity::class.java).putExtra("feature", "AOD wallpaper"),
-                            )
+                        if (checked && !isNotificationListenerGranted) {
+                            pendingLockAlbumArt = true
+                        } else {
+                            viewModel.setWallpaperAlbumArtLock(checked)
                         }
                     },
+                    enabled = canShareLock,
                 )
             }
 
@@ -2114,9 +2111,12 @@ private fun WallpaperMusicPage(
         }
     }
 
-    if (pendingAlbumArtMode != null && !isNotificationListenerGranted) {
+    if ((pendingAlbumArtMode != null || pendingLockAlbumArt) && !isNotificationListenerGranted) {
         PermissionsBottomSheet(
-            onDismissRequest = { pendingAlbumArtMode = null },
+            onDismissRequest = {
+                pendingAlbumArtMode = null
+                pendingLockAlbumArt = false
+            },
             featureTitle = R.string.essentials_on_display_album_art_title,
             permissions =
                 listOf(
@@ -2136,9 +2136,9 @@ private fun WallpaperMusicPage(
     if (showMediaAppsSheet) {
         AppSelectionSheet(
             onDismissRequest = { showMediaAppsSheet = false },
-            onLoadApps = { viewModel.loadAodWallpaperMediaApps(it) },
-            onSaveApps = { ctx, apps -> viewModel.saveAodWallpaperMediaApps(ctx, apps) },
-            onAppToggle = { ctx, pkg, enabled -> viewModel.updateAodWallpaperMediaAppEnabled(ctx, pkg, enabled) },
+            onLoadApps = { viewModel.loadWallpaperMediaApps(it) },
+            onSaveApps = { ctx, apps -> viewModel.saveWallpaperMediaApps(ctx, apps) },
+            onAppToggle = { ctx, pkg, enabled -> viewModel.updateWallpaperMediaAppEnabled(ctx, pkg, enabled) },
             context = context,
         )
     }
