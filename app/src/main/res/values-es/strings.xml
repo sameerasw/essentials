@@ -2469,8 +2469,6 @@ Esto le permite a Essentials automatizarse y reiniciar Shizuku en demanda cuando
     <string name="duo_section_actions">Acciones</string>
     <string name="island_section_hiding">Ocultar</string>
     <string name="island_section_statusbar">Barra de estado</string>
-    <string name="island_launcher_only_title">Solo mostrar en el launcher</string>
-    <string name="island_launcher_only_desc">Ocultar si una aplicación esta abierta</string>
     <string name="action_view_all">Ver todo</string>
     <string name="diy_action_open_app">Abrir App</string>
     <string name="diy_action_open_activity">Abrir actividad</string>
