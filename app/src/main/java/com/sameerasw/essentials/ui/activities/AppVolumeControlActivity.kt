@@ -40,11 +40,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -65,6 +67,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -104,6 +108,9 @@ private const val ROW_ANIMATION_MS = 250L
 private const val ENTER_MS = 350
 private const val EXIT_MS = 180
 private const val MIN_RESTORE_LEVEL = 0.05f
+
+// 5% steps between 0 and 1
+private const val LEVEL_STEPS = 19
 private val OUTER_CORNER = 24.dp
 private val INNER_CORNER = 4.dp
 
@@ -270,7 +277,14 @@ private fun PlayerVolumeRow(
                 },
                 onValueChangeFinished = onLevelChangeFinished,
                 valueRange = 0f..1f,
+                steps = LEVEL_STEPS,
                 modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = stringResource(R.string.app_volume_percent, (sliderValue * 100).roundToInt()),
+                style = MaterialTheme.typography.labelLarge,
+                textAlign = TextAlign.End,
+                modifier = Modifier.width(40.dp),
             )
         }
     }
