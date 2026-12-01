@@ -2241,7 +2241,6 @@
     <string name="island_alarm_hide_time_title">隱藏時間</string>
     <string name="island_alarm_show_remaining_title">顯示剩餘時間</string>
     <string name="island_alarm_window_title">剩餘多久時間發出警告</string>
-    <string name="island_launcher_only_title">只在桌面顯示</string>
     <string name="island_sound_mode_keep_icon_title">持續顯示圖示</string>
     <string name="island_sound_mode_vibrate_shake_title">切換到振動模式時振動</string>
 </resources>
