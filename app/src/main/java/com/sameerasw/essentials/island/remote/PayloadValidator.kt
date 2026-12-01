@@ -48,7 +48,7 @@ object PayloadValidator {
             .distinctBy { it.key.take(MAX_KEY) }
             .take(MAX_OPTIONS)
             .map { it.copy(key = it.key.take(MAX_KEY), title = it.title.take(MAX_OPTION_TITLE)) }
-        val attachments = decoded.payload.attachments.orEmpty()
+        val attachments = decoded.payload.attachments
             .filter { it.key.isNotBlank() && it.anchor in ANCHORS }
             .distinctBy { it.anchor }
             .map(::attachment)

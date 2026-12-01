@@ -1,10 +1,18 @@
 package com.sameerasw.essentials.island.ui
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.BlurMaskFilter
 import android.graphics.Paint
+import android.os.PowerManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.withFrameNanos
@@ -18,6 +26,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
@@ -41,11 +51,13 @@ internal fun IslandAttachmentSurface(
     val accentState = rememberUpdatedState(accent)
     val beatState = rememberUpdatedState(beat)
     val positionState = rememberUpdatedState(positionMs)
-    val activeState = rememberUpdatedState(active)
     val lightsState = rememberUpdatedState(lights)
     val phaseState = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(active) {
-        if (!active) return@LaunchedEffect
+    val powerSave = rememberPowerSaveMode()
+    val animate = active && !powerSave && spec.glowIntensity > 0f && (lights || beat != null)
+    val animateState = rememberUpdatedState(animate)
+    LaunchedEffect(animate) {
+        if (!animate) return@LaunchedEffect
         var last = 0L
         while (true) {
             withFrameNanos { now ->
@@ -108,7 +120,7 @@ internal fun IslandAttachmentSurface(
                                 ) == 0L
                             ) 1f else OFF_BEAT_ACCENT
                             pulse =
-                                if (activeState.value) exp(-(beats - whole) * KICK_DECAY) * accent else 0f
+                                if (animateState.value) exp(-(beats - whole) * KICK_DECAY) * accent else 0f
                             drift = (beats / DRIFT_BEATS % 1f) * TWO_PI
                         }
                         android.graphics.Color.colorToHSV(color.toArgb(), hsv)
@@ -198,6 +210,26 @@ internal fun IslandAttachmentSurface(
                 }
             },
     )
+}
+
+@Composable
+private fun rememberPowerSaveMode(): Boolean {
+    val context = LocalContext.current
+    val power = remember(context) { context.getSystemService(PowerManager::class.java) }
+    var powerSave by remember(power) { mutableStateOf(power?.isPowerSaveMode == true) }
+    DisposableEffect(context) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                powerSave = power?.isPowerSaveMode == true
+            }
+        }
+        ContextCompat.registerReceiver(
+            context, receiver,
+            IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        onDispose { context.unregisterReceiver(receiver) }
+    }
+    return powerSave
 }
 
 private class Light(

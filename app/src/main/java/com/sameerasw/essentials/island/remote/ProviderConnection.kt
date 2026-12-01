@@ -225,7 +225,12 @@ class ProviderConnection(
         val siblings = decoded.payload.items.map { it.key }.toSet()
         _items.value = decoded.payload.items.mapNotNull { RemoteItemMapper.map(it, decoded.assets, siblings, this) }
         RemoteBriefCards.set(info.packageName, decoded.payload.briefCards.map { RemoteBriefCard(info.packageName, it, decoded.assets, this) })
-        IslandAttachments.set(info.packageName, decoded.payload.attachments.map { RemoteAttachments.map(info.packageName, it, this) })
+        val attachmentsAllowed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            info.packageName !in ProviderTrustStore(settings).attachmentsBlocked()
+        IslandAttachments.set(
+            info.packageName,
+            if (attachmentsAllowed) decoded.payload.attachments.map { RemoteAttachments.map(info.packageName, it, this) } else emptyList(),
+        )
         RemoteProviderOptions.set(info.packageName, decoded.payload.options, ::setOption)
         onItemsChanged()
     }

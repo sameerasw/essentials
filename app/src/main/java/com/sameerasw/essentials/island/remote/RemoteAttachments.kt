@@ -26,7 +26,7 @@ object RemoteAttachments {
         return IslandAttachment(
             key = "$packageName:${payload.key}",
             anchor = payload.anchor,
-            matchTitle = payload.matchTitle,
+            matchTitle = payload.matchTitle?.takeIf { it.isNotBlank() },
             beat = payload.beatMs?.let { IslandBeat(it, payload.beatOffsetMs ?: 0f) },
             movingLights = payload.movingLights,
         ) { widthPx, settled ->
@@ -37,11 +37,8 @@ object RemoteAttachments {
             val size = with(density) { Modifier
                 .width(widthPx.toDp())
                 .height(heightPx.toDp()) }
-            val session =
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) handler.surfaceSession(
-                    surfaceKey
-                ) else null
-            if (session == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            val session = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) handler.surfaceSession(surfaceKey) else null
+            if (session == null) {
                 Spacer(size)
             } else {
                 val interactive by rememberUpdatedState(settled)

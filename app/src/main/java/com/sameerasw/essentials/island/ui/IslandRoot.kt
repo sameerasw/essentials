@@ -1139,26 +1139,24 @@ private fun IslandRootContent(
             spec.glowColor ?: focusedItem?.let { reportedAccents[it.key] ?: it.accent } ?: islandAccent(),
             label = "attachmentGlow",
         )
-        SeparateComposition {
-            IslandAttachmentSlot(
-                attachment = attachment,
-                shown = attachmentShown,
-                widthPx = with(density) { (spec.expandedWidth + spec.expandedOutset * 2).roundToPx() },
-                centerX = { val w = visibleWidth(); surfaceLeft(w) + w / 2f },
-                top = {
-                    val pill = if (queueShown && currentState.stage == IslandStage.Expanded && pillSize.height > 0) pillSize.height + pillGapPx else 0
-                    (surfaceTopPx + liveSurfaceHeight.intValue + attachmentGapPx + pill).toFloat()
-                },
-                collapse = { collapse.value },
-                outlineColor = outlineFor(1f),
-                outlineThickness = spec.outlineThickness,
-                onSizeChanged = { attachmentSize = it },
-                glow = attachmentGlow,
-                spec = spec,
-                active = focusedItem?.attachmentActive ?: false,
-                positionMs = focusedItem?.attachmentPositionMs,
-            )
-        }
+        IslandAttachmentSlot(
+            attachment = attachment,
+            shown = attachmentShown,
+            widthPx = with(density) { (spec.expandedWidth + spec.expandedOutset * 2).roundToPx() },
+            centerX = { val w = visibleWidth(); surfaceLeft(w) + w / 2f },
+            top = {
+                val pill = if (queueShown && currentState.stage == IslandStage.Expanded && pillSize.height > 0) pillSize.height + pillGapPx else 0
+                (surfaceTopPx + liveSurfaceHeight.intValue + attachmentGapPx + pill).toFloat()
+            },
+            collapse = { collapse.value },
+            outlineColor = outlineFor(1f),
+            outlineThickness = spec.outlineThickness,
+            onSizeChanged = { attachmentSize = it },
+            glow = attachmentGlow,
+            spec = spec,
+            active = focusedItem?.attachmentActive ?: false,
+            positionMs = focusedItem?.attachmentPositionMs,
+        )
         if (bond > 0.001f && lastCatchUp != null && catchUpAnim.value > 0.5f && !bubbleOnlyLayout) {
             Box(
                 Modifier
@@ -2053,9 +2051,6 @@ private fun IslandRootContent(
     }
     }
 }
-
-@Composable
-private fun SeparateComposition(content: @Composable () -> Unit) = content()
 
 private const val BOND_DELAY_MS = 3000L
 
