@@ -2179,8 +2179,6 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_call_sticky_title">Jangan ciutkan otomatis</string>
     <string name="island_time_leading_zero_title">Tampilkan awalan 0</string>
     <string name="island_time_show_seconds_title">Tampilkan detik</string>
-    <string name="island_launcher_only_title">Hanya tampilkan di launcher</string>
-    <string name="island_launcher_only_desc">Sembunyikan ketika aplikasi dibuka </string>
     <string name="island_media_peek_song_change_title">Intip perubahan lagu</string>
     <string name="island_media_keep_when_paused_title">Tetap tampilkan saat dijeda</string>
     <string name="island_media_show_previous_title">Tampilkan tombol mundur</string>
