@@ -410,7 +410,7 @@ fun SettingsContent(
             },
             onPickCustom = {
                 showImportBackupPicker = false
-                importLauncher.launch(arrayOf("application/json"))
+                importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
             },
         )
     }
@@ -1156,7 +1156,7 @@ fun SettingsContent(
                         if (com.sameerasw.essentials.utils.AutoBackupManager.canListBackups(context)) {
                             showImportBackupPicker = true
                         } else {
-                            importLauncher.launch(arrayOf("application/json"))
+                            importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                         }
                     },
                     modifier =

@@ -131,7 +131,7 @@ fun ImportExportButtons(
         Button(
             onClick = {
                 HapticUtil.performUIHaptic(view)
-                importLauncher.launch(arrayOf("application/json"))
+                importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
             },
             modifier = Modifier.weight(1f),
             colors =
