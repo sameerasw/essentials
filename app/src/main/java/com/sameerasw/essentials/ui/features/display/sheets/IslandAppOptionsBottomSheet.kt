@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.ui.features.display.sheets
 
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,6 +43,7 @@ fun IslandAppOptionsBottomSheet(
     var hideWhenLocked by remember { mutableStateOf(packageName in store.hideWhenLocked()) }
     var showOnUpdate by remember { mutableStateOf(packageName in store.showOnUpdate()) }
     var chip by remember { mutableStateOf(packageName in store.chipped()) }
+    var attachments by remember { mutableStateOf(packageName !in store.attachmentsBlocked()) }
     val chipsAvailable = remember { SettingsRepository(context).getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false) }
     val providerOptions by RemoteProviderOptions.options.collectAsState()
     val ownOptions = providerOptions[packageName].orEmpty()
@@ -84,6 +86,18 @@ fun IslandAppOptionsBottomSheet(
                         store.setShowOnUpdate(packageName, it)
                     },
                 )
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_link_24,
+                        title = stringResource(R.string.island_provider_attachments_title),
+                        isChecked = attachments,
+                        onCheckedChange = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            attachments = it
+                            store.setAttachmentsBlocked(packageName, !it)
+                        },
+                    )
+                }
                 if (chipsAvailable) {
                     IconToggleItem(
                         iconRes = R.drawable.rounded_palette_24,

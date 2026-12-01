@@ -170,6 +170,33 @@ Requests over the limits are silently dropped.
 
 Provide `briefCards = listOf(BriefCardPayload(...))` in the payload to appear in the Brief overview. A card has a title, subtitle, icon, optional trailing icon and text, and an optional `pageHeightDp`. With a page height, tapping the card opens a page whose surface key is `IslandSurfaceKey.brief(card.key)`; return content for it from `ExpandedContent` the same way as for items.
 
+### 7. Attachments
+
+An attachment is a small shape that the host draws below another expanded view, joined to it like the queue pill. Only the `IslandAnchor.MEDIA` anchor exists today: the attachment shows under the media player while the user has it expanded.
+
+```kotlin
+attachments = listOf(
+    IslandAttachmentPayload(
+        key = "lyrics",
+        anchor = IslandAnchor.MEDIA,
+        matchTitle = currentTrackTitle,
+        heightDp = 72,
+        beatMs = 500f,
+        beatOffsetMs = 0f,
+        movingLights = true,
+    ),
+)
+```
+
+- `matchTitle` ties the attachment to a track: it only shows when it equals the playing track's title (case and surrounding spaces ignored). Leave it out only for content that is not about the track, such as a prompt to grant access; a title-less attachment shows only when no app has one matching the track.
+- `heightDp` is clamped to 40 to 240. Report the real height with `host.resize` like any surface.
+- `beatMs` (250 to 2000) and `beatOffsetMs` sync the glow to the track's playback position. Leave them out for a slow free-running glow.
+- `movingLights = false` keeps a still accent glow. The lights also stop when the track is paused or power saving is on.
+- The content is a surface with the key `IslandSurfaceKey.attachment(key)`, which is `"attach." + key`. Return it from `ExpandedContent` like an item or Brief page. Check `IslandSurfaceKey.isAttachment(surfaceKey)` and `IslandSurfaceKey.attachmentKey(surfaceKey)` to tell it apart.
+- Only one attachment per anchor is kept from your payload. If several apps match, the one that attached first wins.
+
+The user can turn off **Allow media attachments** in your app's options in Island settings, or **Allow app attachments** in the media settings to hide them all. Send attachments only when `hostInfo.supportsAttachments` is true; the host ignores them on Android 10 and earlier.
+
 ---
 
 ## Expanded view
@@ -224,7 +251,7 @@ Installing a provider is not enough. Nothing flows until the user approves it, a
 3. **Pinning.** Essentials stores the provider's signing certificate. Every connect re-checks both: the provider only serves a caller whose package and certificate match its stored grant, and Essentials only binds a provider whose certificate still matches.
 4. **No grant, no data.** Every binder call is checked against the grant, including `attach`, actions and surface requests. If the provider reports it is not authorised, Essentials turns the provider off and stops retrying.
 5. **Revocation.** Turning the provider off in Essentials calls `revokeHost()`. A provider can also revoke from its own settings with `HostGrantStore.revoke(hostPackage)`; Overcast lists approved hosts with a switch for this.
-6. **Sanitising.** Everything a provider sends passes `PayloadValidator`: at most 6 items and 4 Brief cards, keys up to 64 characters, cell text up to 32, line text up to 120, expanded height 80 to 640 dp, icons up to 256 px and 48 of them within 4 MB, unknown tones fall back to `none`. Providers can only open their own app.
+6. **Sanitising.** Everything a provider sends passes `PayloadValidator`: at most 6 items and 4 Brief cards, one attachment per anchor, keys up to 64 characters, cell text up to 32, line text up to 120, expanded height 80 to 640 dp, icons up to 256 px and 48 of them within 4 MB, unknown tones fall back to `none`. Providers can only open their own app.
 7. **No user data leaves.** The host sends only layout and theme values (`HostInfo`): accent, density, island size, whether power saving is on.
 
 The host never executes provider code. The only provider code that runs in Essentials' window is a surface the provider draws in its own process.

@@ -774,6 +774,16 @@ fun IslandSettingsUI(
                             },
                             modifier = Modifier.highlight("island_media_use_art_color", highlightSetting),
                         )
+                        IconToggleItem(
+                            iconRes = R.drawable.rounded_link_24,
+                            title = stringResource(R.string.island_media_attachments_title),
+                            isChecked = viewModel.isIslandMediaAttachments.value,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.setIslandMediaAttachments(checked)
+                            },
+                            modifier = Modifier.highlight("island_media_attachments", highlightSetting),
+                        )
                     }
                     if (viewModel.isIslandSecondaryBubble.value) {
                         RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {

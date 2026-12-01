@@ -190,7 +190,7 @@ class IslandItem(
     val attachmentTitle: String? = null,
     val attachmentActive: Boolean = true,
     val attachmentPositionMs: (() -> Long)? = null,
-    
+
     val stack: List<StackIcon> = emptyList(),
     val queued: List<StackIcon>? = null,
     val priorityGroup: String? = null,

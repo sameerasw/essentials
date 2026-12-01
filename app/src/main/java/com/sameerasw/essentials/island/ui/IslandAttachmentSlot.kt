@@ -26,18 +26,6 @@ import androidx.compose.ui.unit.IntSize
 import com.sameerasw.essentials.island.model.IslandAttachment
 import kotlin.math.roundToInt
 
-/**
- * Draws [attachment] centred below the expanded surface as a second droplet, bonded to the card through the
- * liquid field. Keeps the last attachment while it fades out so the shape can leave with its content.
- *
- * @param centerX Window x of the card's centre, read during layout so it follows the card live.
- * @param top Window y the attachment starts at (card bottom plus gap), read during layout.
- * @param collapse Collapse progress of the expanded stage; the attachment leaves first and the live surface pauses.
- * @param glow Accent of the card above, so the attachment's inner glow matches it.
- * @param spec Island style; the attachment reuses the card's transparency and glow settings.
- * @param active Whether the anchor is live (media playing); the backdrop's lights hold still while false.
- * @param positionMs Anchor's playback position, which the lights lock to when the attachment carries a beat.
- */
 @Composable
 fun IslandAttachmentSlot(
     attachment: IslandAttachment?,
