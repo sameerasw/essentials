@@ -41,6 +41,7 @@
     <string name="mode_link_title">Связать системный режим </string>
     <string name="mode_link_none">Нет системных режимов для подключения </string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Включать автоматически </string>
     <string name="mode_condition_add">Добавить условие </string>
     <string name="mode_condition_place">В установленной локации</string>
