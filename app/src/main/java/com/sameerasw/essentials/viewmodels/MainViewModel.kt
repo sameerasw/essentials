@@ -2108,7 +2108,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_DAILY_WALLPAPER_AUTO_UPDATE, false)
         if (isDailyWallpaperAutoUpdateEnabled.value) {
             schedulePeriodicWallpaperCheck(context)
-        } else if (DailyWallpaperWorker.isDailyLiveWallpaperActive(context, settingsRepository)) {
+        } else if (DailyWallpaperWorker.isDailyLiveSourceActive(context, settingsRepository)) {
             DailyWallpaperWorker.ensurePeriodic(context)
         }
         schedulePeriodicAppUpdateCheck(context)
@@ -10808,7 +10808,7 @@ class MainViewModel : ViewModel() {
     }
 
     private fun cancelPeriodicWallpaperCheck(context: Context) {
-        if (DailyWallpaperWorker.isDailyLiveWallpaperActive(context, settingsRepository)) return
+        if (DailyWallpaperWorker.isDailyLiveSourceActive(context, settingsRepository)) return
         DailyWallpaperWorker.cancel(context)
     }
 

@@ -1609,6 +1609,10 @@
     <string name="live_wallpaper_trigger_unlock">Unlock</string>
     <string name="live_wallpaper_trigger_screen_on">Scherm aan</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
+    <string name="live_wallpaper_source_title">Wallpaper</string>
+    <string name="live_wallpaper_source_daily">Daily</string>
+    <string name="live_wallpaper_source_custom">Custom</string>
+    <string name="live_wallpaper_custom_image_failed">Couldn\'t load that image</string>
     <string name="live_wallpaper_blur_height">Blur height</string>
     <string name="live_wallpaper_zoom_effect">Zoom effect</string>
     <string name="live_wallpaper_dock">Dock</string>
