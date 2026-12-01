@@ -51,6 +51,22 @@ class QSPreferencesActivity : ComponentActivity() {
                 return
             }
 
+            if (componentName.className == "com.sameerasw.essentials.services.tiles.NfcTileService") {
+                val nfcIntent =
+                    Intent(android.provider.Settings.ACTION_NFC_SETTINGS).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    }
+                try {
+                    startActivity(nfcIntent)
+                } catch (_: Exception) {
+                    startActivity(
+                        Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }
+                finish()
+                return
+            }
+
             if (componentName.className == "com.sameerasw.essentials.services.tiles.FlashlightTileService") {
                 val intent =
                     Intent(this, FlashlightIntensityActivity::class.java).apply {
@@ -166,7 +182,6 @@ class QSPreferencesActivity : ComponentActivity() {
                     "com.sameerasw.essentials.services.tiles.AppFreezingTileService" -> "Freeze"
                     "com.sameerasw.essentials.services.tiles.FlashlightPulseTileService" -> "Notification lighting"
                     "com.sameerasw.essentials.services.tiles.StayAwakeTileService" -> "Quick settings tiles"
-                    "com.sameerasw.essentials.services.tiles.NfcTileService" -> "NFC"
                     "com.sameerasw.essentials.services.tiles.AdaptiveBrightnessTileService" -> "Quick settings tiles"
                     "com.sameerasw.essentials.services.tiles.RefreshRateTileService" -> "Screen refresh rate"
                     "com.sameerasw.essentials.services.tiles.MapsPowerSavingTileService" -> "Maps power saving mode"
