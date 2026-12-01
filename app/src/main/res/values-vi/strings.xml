@@ -41,6 +41,7 @@
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
     <string name="mode_condition_add">Add condition</string>
     <string name="mode_condition_place">At a location</string>
@@ -656,6 +657,8 @@
     <string name="perm_write_settings_desc">Cần thiết để chuyển đổi Độ sáng thích ứng và các cài đặt hệ thống khác</string>
     <string name="perm_overlay_title">Quyền lớp phủ</string>
     <string name="perm_overlay_desc">Bắt buộc phải hiển thị lớp phủ ánh sáng thông báo trên màn hình</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Quản trị viên thiết bị</string>
     <string name="perm_device_admin_desc">Cần phải khóa cứng thiết bị (vô hiệu hóa sinh trắc học) khi cố gắng truy cập trái phép</string>
     <string name="perm_action_grant">Cấp quyền</string>
@@ -1668,6 +1671,7 @@ Ngoài ra, có thể cần áp đặt cài đặt này nhiều lần để thay 
     <string name="feat_prefer_gpu_composing_desc">Tắt các lớp phủ phần cứng để buộc sử dụng GPU để kết hợp hình ảnh màn hình. Thiết lập lại khi khởi động lại thiết bị.</string>
     <string name="feat_pixel_searchbar_title">Thay thế thanh tìm kiếm</string>
     <string name="feat_pixel_searchbar_desc">Thay thế thanh tìm kiếm mặc định của Trình khởi chạy Pixel.</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_power_saving_title">Tiết kiệm pin</string>
     <string name="feat_power_saving_desc">Cấu hình các chính sách tiết kiệm pin</string>
     <string name="label_advertise_is_enabled">Đã bật quảng cáo</string>

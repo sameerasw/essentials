@@ -41,6 +41,7 @@
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
     <string name="mode_condition_add">Add condition</string>
     <string name="mode_condition_place">At a location</string>
@@ -656,6 +657,8 @@
     <string name="perm_write_settings_desc">Tarvitaan mukautuvan kirkkauden ja muiden järjestelmäasetusten vaihtamiseen</string>
     <string name="perm_overlay_title">Peittokuvan lupa</string>
     <string name="perm_overlay_desc">Vaaditaan ilmoitusvalon peittokuvan näyttämiseksi näytöllä</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Laitteen järjestelmänvalvoja</string>
     <string name="perm_device_admin_desc">Vaaditaan laitteen lukitsemiseen (biometristen tietojen poistaminen käytöstä) luvattomissa käyttöyrityksissä</string>
     <string name="perm_action_grant">Myönnä lupa</string>
@@ -1779,4 +1782,5 @@
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
     <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
 </resources>

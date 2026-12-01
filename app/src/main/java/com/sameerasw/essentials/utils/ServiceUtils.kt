@@ -53,13 +53,12 @@ object ServiceUtils {
         context: Context,
         settingsRepository: SettingsRepository,
     ) {
+        CoroutineScope(Dispatchers.IO).launch { StatusBarManager.update(context) }
         if (!ShizukuUtils.isShizukuAvailable() || !ShizukuUtils.hasPermission()) {
             return
         }
 
         CoroutineScope(Dispatchers.IO).launch {
-            StatusBarManager.update(context)
-
             if (settingsRepository.isSimNamesApplyOnBootEnabled()) {
                 SimCarrierUtil.applySavedCarrierNames(context)
             }

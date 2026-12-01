@@ -41,6 +41,7 @@
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
     <string name="mode_condition_add">Add condition</string>
     <string name="mode_condition_place">At a location</string>
@@ -656,6 +657,8 @@
     <string name="perm_write_settings_desc">Requise pour activer/désactiver la luminosité adaptative et d\'autres paramètres système</string>
     <string name="perm_overlay_title">Permission de superposition</string>
     <string name="perm_overlay_desc">Requise pour afficher la superposition de l\'illumination des notifications lumineuses sur l\'écran</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Administrateur.rice de l\'appareil</string>
     <string name="perm_device_admin_desc">Requise pour faire un verrouillage forcé de l\'appareil (désactiver la biométrie) lors d\'accès non autorisés</string>
     <string name="perm_action_grant">Accorder la permission</string>
@@ -1555,6 +1558,7 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="feat_notification_snoozing_desc">Reprogrammer les notifications</string>
     <string name="feat_pixel_searchbar_title">Remplacer la barre de recherche</string>
     <string name="feat_pixel_searchbar_desc">Remplacer la barre de recherche par défaut de Pixel Launcher.</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_pocket_mode_title">Mode poche</string>
     <string name="feat_smart_pixels_desc">Éteignez des pixels pour économiser de l\'énergie</string>
     <string name="feat_power_saving_title">Économiseur d\'énergie </string>

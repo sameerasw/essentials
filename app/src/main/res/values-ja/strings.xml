@@ -41,6 +41,7 @@
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
     <string name="mode_condition_add">Add condition</string>
     <string name="mode_condition_place">At a location</string>
@@ -656,6 +657,8 @@
     <string name="perm_write_settings_desc">明るさの自動調整やその他のシステム設定を切り替えるのに必要</string>
     <string name="perm_overlay_title">他のアプリの上に重ねて表示</string>
     <string name="perm_overlay_desc">画面に通知ライトオーバーレイを表示するために必要</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">デバイス管理アプリ</string>
     <string name="perm_device_admin_desc">不正アクセスに対してデバイスをハードロック(生体認証の無効化)するのに必要</string>
     <string name="perm_action_grant">権限を付与</string>
@@ -1639,6 +1642,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="flashlight_overheat_desc">長時間使用すると明るさが低下します</string>
     <string name="feat_pixel_searchbar_title">検索バーの置き換え</string>
     <string name="feat_pixel_searchbar_desc">Pixelランチャーの検索バーを任意のものに置き換えます。</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="pixel_searchbar_background_pill_title">背景ピル</string>
     <string name="pixel_searchbar_background_pill_desc">日付をコンテナの中に表示する</string>
     <string name="about_desc_pixel_searchbar">ホーム画面のデフォルトのPixel Launcher検索バーを置き換えます。表示する内容をカスタマイズして、何も表示しない（空）か、現在の日付を表示できます。

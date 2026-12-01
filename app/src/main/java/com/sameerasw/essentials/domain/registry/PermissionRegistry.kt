@@ -105,6 +105,8 @@ fun initPermissionRegistry() {
     PermissionRegistry.register("USAGE_STATS", R.string.feat_app_lock_title)
     PermissionRegistry.register("USAGE_STATS", R.string.feat_dynamic_night_light_title)
     PermissionRegistry.register("USAGE_STATS", R.string.feat_conscious_gate_title)
+    PermissionRegistry.register("XIAOMI_BACKGROUND_POPUP", R.string.feat_conscious_gate_title)
+    PermissionRegistry.register("XIAOMI_BACKGROUND_POPUP", R.string.feat_app_lock_title)
     PermissionRegistry.register("USAGE_STATS", R.string.island_show_hotspot_title)
     PermissionRegistry.register("NOTIFICATION_LISTENER", R.string.feat_freeze_title)
 

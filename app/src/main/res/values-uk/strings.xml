@@ -41,6 +41,7 @@
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
     <string name="mode_condition_add">Add condition</string>
     <string name="mode_condition_place">At a location</string>
@@ -656,6 +657,8 @@
     <string name="perm_write_settings_desc">Необхідно для перемикання адаптивної яскравості та інших налаштувань системи</string>
     <string name="perm_overlay_title">Дозвіл на накладання</string>
     <string name="perm_overlay_desc">Потрібен для відображення накладеного освітлення сповіщень на екрані</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Адміністратор пристрою</string>
     <string name="perm_device_admin_desc">Потрібно жорстке блокування пристрою (відключення біометрії) при спробах несанкціонованого доступу</string>
     <string name="perm_action_grant">Надати дозвіл</string>
@@ -1554,6 +1557,7 @@
     <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
     <string name="feat_pixel_searchbar_title">Пошук Pixel</string>
     <string name="feat_pixel_searchbar_desc">Встанови Essentials як пошук за замовчуванням для домашнього екрану Pixel Launcher </string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_watch_controls_title">Кастомізація</string>
     <string name="feat_watch_wireless_debugging_title">Бездротове відлагодження </string>
     <string name="feat_watch_wireless_debugging_desc">Вмикає віддалено </string>

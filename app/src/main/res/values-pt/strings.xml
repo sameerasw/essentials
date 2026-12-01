@@ -41,6 +41,7 @@
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
     <string name="mode_condition_add">Add condition</string>
     <string name="mode_condition_place">At a location</string>
@@ -656,6 +657,8 @@
     <string name="perm_write_settings_desc">Necessário para alternar o brilho adaptável e outras configurações do sistema</string>
     <string name="perm_overlay_title">Permissão de sobreposição</string>
     <string name="perm_overlay_desc">Necessário para exibir a sobreposição de iluminação de notificação na tela</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Administrador do dispositivo</string>
     <string name="perm_device_admin_desc">Necessário para bloquear o dispositivo (desativando a biometria) em tentativas de acesso não autorizado</string>
     <string name="perm_action_grant">Conceder permissão</string>
@@ -1556,6 +1559,7 @@
     <string name="feat_pocket_mode_desc">Evite toques acidentais enquanto estiver no bolso</string>
     <string name="feat_pixel_searchbar_title">Barra de pesquisa do Pixel</string>
     <string name="feat_pixel_searchbar_desc">Defina o Essentials como o provedor de pesquisa padrão para a barra de pesquisa da tela inicial no Pixel Launcher.</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_power_battery_title">Energia e bateria</string>
     <string name="feat_power_battery_desc">Configure as políticas de economia de energia</string>
     <string name="feat_flashlight_title">Lanterna</string>

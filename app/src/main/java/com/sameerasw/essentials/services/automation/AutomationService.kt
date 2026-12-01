@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.services.automation
 
 import android.app.Notification
+import androidx.core.app.ServiceCompat
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
@@ -37,7 +38,8 @@ class AutomationService : Service() {
         val isForegroundStart = intent?.getBooleanExtra("is_foreground_start", false) ?: false
         if (isForegroundStart) {
             try {
-                startForeground(
+                ServiceCompat.startForeground(
+                    this,
                     NOTIFICATION_ID,
                     createNotification(),
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0,

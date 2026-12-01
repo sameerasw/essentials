@@ -41,6 +41,7 @@
     <string name="mode_link_title">Связать системный режим </string>
     <string name="mode_link_none">Нет системных режимов для подключения </string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Включать автоматически </string>
     <string name="mode_condition_add">Добавить условие </string>
     <string name="mode_condition_place">В установленной локации</string>
@@ -660,6 +661,8 @@
     <string name="perm_write_settings_desc">Требуется для переключения адаптивной яркости и других системных настроек</string>
     <string name="perm_overlay_title">Разрешение наложения</string>
     <string name="perm_overlay_desc">Требуется для отображения наложения подсветки уведомлений на экране</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Администратор устройства</string>
     <string name="perm_device_admin_desc">Требуется жесткая блокировка устройства (отключение биометрии) при попытках несанкционированного доступа</string>
     <string name="perm_action_grant">Предоставить разрешение</string>
@@ -1648,6 +1651,7 @@
     <string name="feat_network_download_rate_limit_desc">Системно ограничивает скорость загрузки данных</string>
     <string name="feat_pixel_searchbar_title">Замена строки поиска</string>
     <string name="feat_pixel_searchbar_desc">Заменяет стандартный виджет поиска в Pixel Launcher</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="label_battery_health">Здоровье </string>
     <string name="label_battery_temperature">Температура </string>
     <string name="label_battery_cycle_count">Количество циклов </string>

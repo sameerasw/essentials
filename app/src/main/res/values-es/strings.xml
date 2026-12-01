@@ -41,6 +41,7 @@
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
+    <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
     <string name="mode_condition_add">Add condition</string>
     <string name="mode_condition_place">At a location</string>
@@ -657,6 +658,8 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="perm_write_settings_desc">Requerido para activar o desactivar el Brillo adaptativo y otros ajustes del sistema</string>
     <string name="perm_overlay_title">Permiso de superposición</string>
     <string name="perm_overlay_desc">Requerido para mostrar la superposición de iluminación de notificaciones en la pantalla</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Administrador de dispositivos</string>
     <string name="perm_device_admin_desc">Requerido para bloquear el dispositivo de forma estricta (desactivando la biometría) ante intentos de acceso no autorizados</string>
     <string name="perm_action_grant">Conceder permiso</string>
@@ -1568,6 +1571,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="feat_power_battery_desc">Configura las politicas del ahorro de batería</string>
     <string name="feat_pixel_searchbar_title">Reemplazar barra de búsqueda</string>
     <string name="feat_pixel_searchbar_desc">Remplace la barra de búsqueda predeterminada de Pixel Launcher</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_pocket_mode_title">Modo bolsillo</string>
     <string name="feat_pocket_mode_desc">Evita toques accidentales mientras está en el bolsillo</string>
     <string name="feat_watch_wireless_debugging_title">Depuración inalámbrica</string>

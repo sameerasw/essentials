@@ -147,6 +147,11 @@ enum class AppPermission(
         key = "NOTIFICATION_BUBBLES",
         titleRes = R.string.perm_bubbles_title,
         iconRes = R.drawable.rounded_bubble_24,
+    ),
+    XIAOMI_BACKGROUND_POPUP(
+        key = "XIAOMI_BACKGROUND_POPUP",
+        titleRes = R.string.perm_xiaomi_background_popup_title,
+        iconRes = R.drawable.rounded_magnify_fullscreen_24,
     );
 
     fun isGranted(context: Context): Boolean =
@@ -160,6 +165,7 @@ enum class AppPermission(
             SENSITIVE_NOTIFICATIONS -> PermissionGrantUtil.hasSensitiveNotifications(context)
             LOCAL_NETWORK -> PermissionUtils.hasLocalNetworkPermission(context)
             ROOT, SHIZUKU -> ShellUtils.isAvailable(context) && ShellUtils.hasPermission(context)
+            XIAOMI_BACKGROUND_POPUP -> PermissionUtils.canStartFromBackgroundOnXiaomi(context)
             else -> true
         }
 

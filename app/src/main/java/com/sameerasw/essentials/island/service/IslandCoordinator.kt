@@ -93,7 +93,6 @@ import com.sameerasw.essentials.island.ui.IslandStackOverlap
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.utils.OwnAppForeground
-import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.StatusBarLayoutUtil
 import com.sameerasw.essentials.utils.StatusBarManager
 import kotlin.math.abs
@@ -1057,7 +1056,7 @@ class IslandCoordinator(
         val dynamic = settings.getBoolean(SettingsRepository.KEY_ISLAND_DYNAMIC_HIDE_STATUS_BAR, false)
         val compact = settings.getBoolean(SettingsRepository.KEY_ISLAND_COMPACT_HIDE_STATUS_BAR, false)
         val selective = settings.getBoolean(SettingsRepository.KEY_ISLAND_HIDE_ICONS_ENABLED, false)
-        if ((!dynamic && !compact && !selective) || !ShellUtils.hasPermission(service)) {
+        if (!dynamic && !compact && !selective) {
             IslandStatusBarHider.restore(service)
             return
         }

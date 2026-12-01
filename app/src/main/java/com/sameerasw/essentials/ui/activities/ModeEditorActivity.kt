@@ -251,6 +251,16 @@ fun ModeEditorScreen(
                             )
                         }
                         IconToggleItem(
+                            iconRes = R.drawable.rounded_content_copy_24,
+                            title = stringResource(R.string.mode_copy_id),
+                            showToggle = false,
+                            onClick = {
+                                context
+                                    .getSystemService(android.content.ClipboardManager::class.java)
+                                    ?.setPrimaryClip(android.content.ClipData.newPlainText(existing.name, existing.id))
+                            },
+                        )
+                        IconToggleItem(
                             iconRes = if (existing.isLinked) R.drawable.rounded_link_off_24 else R.drawable.rounded_delete_24,
                             title = stringResource(if (existing.isLinked) R.string.mode_unlink else R.string.action_delete),
                             showToggle = false,

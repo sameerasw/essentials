@@ -14,10 +14,13 @@ abstract class BaseIslandPlugin : IslandPlugin {
     protected var ctx: IslandPluginContext? = null
         private set
 
-    protected val context get() = ctx!!.service
-    protected val settings get() = ctx!!.settings
+    private lateinit var lastCtx: IslandPluginContext
+
+    protected val context get() = (ctx ?: lastCtx).service
+    protected val settings get() = (ctx ?: lastCtx).settings
 
     final override fun start(context: IslandPluginContext) {
+        lastCtx = context
         ctx = context
         onStart()
         refresh()
@@ -25,14 +28,15 @@ abstract class BaseIslandPlugin : IslandPlugin {
 
     final override fun stop() {
         onStop()
-        publish(emptyList())
         ctx = null
+        _items.value = emptyList()
     }
 
     protected open fun onStart() {}
     protected open fun onStop() {}
 
     protected fun publish(items: List<IslandItem>) {
+        if (ctx == null) return
         _items.value = items
     }
 
