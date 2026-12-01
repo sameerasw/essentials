@@ -1558,6 +1558,7 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="feat_notification_snoozing_desc">Reprogrammer les notifications</string>
     <string name="feat_pixel_searchbar_title">Remplacer la barre de recherche</string>
     <string name="feat_pixel_searchbar_desc">Remplacer la barre de recherche par défaut de Pixel Launcher.</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_pocket_mode_title">Mode poche</string>
     <string name="feat_smart_pixels_desc">Éteignez des pixels pour économiser de l\'énergie</string>
     <string name="feat_power_saving_title">Économiseur d\'énergie </string>

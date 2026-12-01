@@ -1571,6 +1571,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="feat_power_battery_desc">Configura las politicas del ahorro de batería</string>
     <string name="feat_pixel_searchbar_title">Reemplazar barra de búsqueda</string>
     <string name="feat_pixel_searchbar_desc">Remplace la barra de búsqueda predeterminada de Pixel Launcher</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_pocket_mode_title">Modo bolsillo</string>
     <string name="feat_pocket_mode_desc">Evita toques accidentales mientras está en el bolsillo</string>
     <string name="feat_watch_wireless_debugging_title">Depuración inalámbrica</string>

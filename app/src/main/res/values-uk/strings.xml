@@ -1557,6 +1557,7 @@
     <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
     <string name="feat_pixel_searchbar_title">Пошук Pixel</string>
     <string name="feat_pixel_searchbar_desc">Встанови Essentials як пошук за замовчуванням для домашнього екрану Pixel Launcher </string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_watch_controls_title">Кастомізація</string>
     <string name="feat_watch_wireless_debugging_title">Бездротове відлагодження </string>
     <string name="feat_watch_wireless_debugging_desc">Вмикає віддалено </string>

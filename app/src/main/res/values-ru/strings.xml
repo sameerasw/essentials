@@ -1651,6 +1651,7 @@
     <string name="feat_network_download_rate_limit_desc">Системно ограничивает скорость загрузки данных</string>
     <string name="feat_pixel_searchbar_title">Замена строки поиска</string>
     <string name="feat_pixel_searchbar_desc">Заменяет стандартный виджет поиска в Pixel Launcher</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="label_battery_health">Здоровье </string>
     <string name="label_battery_temperature">Температура </string>
     <string name="label_battery_cycle_count">Количество циклов </string>

@@ -1671,6 +1671,7 @@ Ngoài ra, có thể cần áp đặt cài đặt này nhiều lần để thay 
     <string name="feat_prefer_gpu_composing_desc">Tắt các lớp phủ phần cứng để buộc sử dụng GPU để kết hợp hình ảnh màn hình. Thiết lập lại khi khởi động lại thiết bị.</string>
     <string name="feat_pixel_searchbar_title">Thay thế thanh tìm kiếm</string>
     <string name="feat_pixel_searchbar_desc">Thay thế thanh tìm kiếm mặc định của Trình khởi chạy Pixel.</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_power_saving_title">Tiết kiệm pin</string>
     <string name="feat_power_saving_desc">Cấu hình các chính sách tiết kiệm pin</string>
     <string name="label_advertise_is_enabled">Đã bật quảng cáo</string>

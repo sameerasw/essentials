@@ -2014,6 +2014,7 @@
     <string name="feat_prefer_gpu_composing_desc">禁用硬件叠加层以强制 GPU 屏幕合成。设备重启后重置。</string>
     <string name="feat_pixel_searchbar_title">替换搜索栏</string>
     <string name="feat_pixel_searchbar_desc">替换 Pixel 启动器默认搜索栏。</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="shut_up_toast_active">应用已被 Shut-Up</string>
     <string name="shut_up_toast_restored">Shut-Up 功能已恢复</string>
     <string name="shut_up_custom_settings">Custom settings</string>

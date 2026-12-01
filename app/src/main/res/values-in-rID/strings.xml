@@ -1708,6 +1708,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="feat_disable_rotation_suggestion_desc">Jangan perlihatkan tombol rotasi ketika rotasi otomatis mati</string>
     <string name="feat_pixel_searchbar_title">Pixel searchbar</string>
     <string name="feat_pixel_searchbar_desc">Set Essentials as the default search provider for the home screen search bar in Pixel Launcher.</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="shut_up_toast_active">App got shut up</string>
     <string name="shut_up_toast_restored">Fitur Shut-Up! Dikembalikan</string>
     <string name="shut_up_custom_settings">Custom settings</string>

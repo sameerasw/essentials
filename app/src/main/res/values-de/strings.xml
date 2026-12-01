@@ -1609,6 +1609,7 @@ Es zeigt den Akkustand all Ihrer verbundenen Geräte in einer einzigen, permanen
     <string name="feat_safe_volume_title">Warnung vor sicherer Lautstärke deaktivieren</string>
     <string name="feat_safe_volume_desc">Dialog für laute Lautstärke unterdrücken</string>
     <string name="feat_pixel_searchbar_desc">Ersetzt die Standard-Suchleiste vom Pixel Launcher.</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_pixel_searchbar_title">Suchtleiste ersetzen</string>
     <string name="settings_translated_texts">Übersetzt </string>
     <string name="settings_translated_texts_desc">%d Änderung(en) ausstehend - Berühren, um einzureichen oder zu verwerfen</string>

@@ -1642,6 +1642,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="flashlight_overheat_desc">長時間使用すると明るさが低下します</string>
     <string name="feat_pixel_searchbar_title">検索バーの置き換え</string>
     <string name="feat_pixel_searchbar_desc">Pixelランチャーの検索バーを任意のものに置き換えます。</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="pixel_searchbar_background_pill_title">背景ピル</string>
     <string name="pixel_searchbar_background_pill_desc">日付をコンテナの中に表示する</string>
     <string name="about_desc_pixel_searchbar">ホーム画面のデフォルトのPixel Launcher検索バーを置き換えます。表示する内容をカスタマイズして、何も表示しない（空）か、現在の日付を表示できます。

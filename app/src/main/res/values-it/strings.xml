@@ -1571,6 +1571,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="feat_smart_pixels_desc">Spegne dei pixel per risparmiare batteria</string>
     <string name="feat_pixel_searchbar_title">Sostituisci Barra di Ricerca </string>
     <string name="feat_pixel_searchbar_desc">Sostituisci Barra di Ricerca default di Pixel Launcher</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_network_download_rate_limit_title">Limita velocità di download </string>
     <string name="feat_network_download_rate_limit_desc">Limita la velocità di download a livello di sistema</string>
     <string name="feat_sim_names_title">Nomi delle SIM</string>

@@ -1613,6 +1613,7 @@ Lütfen bu özelliği etkinleştirmenin Pixel Launcher\'ın Bir Bakışta widget
 Ve ayarın etkili olması için birden fazla kez uygulanması gerekebilir.</string>
     <string name="feat_pixel_searchbar_title">Arama çubuğunu değiştir</string>
     <string name="feat_pixel_searchbar_desc">Pixel Launcher\'ın varsayılan arama çubuğunu değiştirin.</string>
+    <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="tile_lock">Kilit</string>
     <string name="tile_restart_systemui">SystemUI\'ı Yeniden Başlat</string>
     <string name="about_desc_restart_systemui_tile">SystemUI\'ı Hızlı Ayarlar panelinizden kolayca yeniden başlatın. Durum çubuğu sorunlarını hızlıca çözmek veya sistem arayüzü değişikliklerini anında uygulamak için kullanışlıdır. Root veya Shizuku shell erişimi gerektirir.</string>
