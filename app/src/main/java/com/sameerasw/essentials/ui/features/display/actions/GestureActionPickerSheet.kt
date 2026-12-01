@@ -90,7 +90,7 @@ fun GestureActionPickerSheet(
     val anyOpen = showPicker || showFlashlightOptions || showLikeSongOptions.value || showDimSettings ||
         showScreenOffSettings || showDeviceEffectsSettings || showSoundModeSettings || showSetModeSettings ||
         showSometimesEssentialsSettings || showFreezeTagSettings || showOpenAppSettings ||
-        showFreezeAppsSettings || showSetKeyboardSheet || showCustomSettingsSettings ||
+        showOpenActivitySettings || showHilightSettings || showFreezeAppsSettings || showSetKeyboardSheet || showCustomSettingsSettings ||
         showSetVolumeSettings || showPermissionSheet
     LaunchedEffect(anyOpen) {
         if (!anyOpen) onPickerClosed()
@@ -179,6 +179,9 @@ fun GestureActionPickerSheet(
                             val isSelected =
                                 currentAction != null && currentAction::class == resolvedAction::class
                             val missing = getMissingPermissionsHelper(resolvedAction)
+                            val needsTarget =
+                                (resolvedAction is Action.OpenActivity && resolvedAction.className.isBlank()) ||
+                                    (resolvedAction is Action.OpenApp && resolvedAction.packageName.isBlank())
 
                             fun showMissingPermissionSheet() {
                                 permissionKeysToShow = missing
@@ -194,8 +197,13 @@ fun GestureActionPickerSheet(
                                     resolvedAction is Action.ToggleFlashlight ||
                                     resolvedAction is Action.LikeCurrentSong,
                                 onClick = {
-                                    onActionSelected(resolvedAction)
                                     showPicker = false
+                                    if (needsTarget && missing.isEmpty()) {
+                                        configAction = resolvedAction
+                                        if (resolvedAction is Action.OpenActivity) showOpenActivitySettings = true else showOpenAppSettings = true
+                                        return@RemapActionItem
+                                    }
+                                    onActionSelected(resolvedAction)
                                     if (missing.isNotEmpty()) {
                                         showMissingPermissionSheet()
                                     }

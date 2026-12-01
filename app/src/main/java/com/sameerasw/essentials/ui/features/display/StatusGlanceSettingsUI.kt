@@ -646,6 +646,9 @@ fun StatusGlanceSettingsUI(
                             val isSelected =
                                 currentAction != null && currentAction::class == resolvedAction::class
                             val missing = getMissingPermissionsHelper(resolvedAction)
+                            val needsTarget =
+                                (resolvedAction is Action.OpenActivity && resolvedAction.className.isBlank()) ||
+                                    (resolvedAction is Action.OpenApp && resolvedAction.packageName.isBlank())
 
                             fun showMissingPermissionSheet() {
                                 permissionKeysToShow = missing
@@ -661,6 +664,13 @@ fun StatusGlanceSettingsUI(
                                     resolvedAction is Action.ToggleFlashlight ||
                                     resolvedAction is Action.LikeCurrentSong,
                                 onClick = {
+                                    if (needsTarget && missing.isEmpty()) {
+                                        activeConfigGesture = currentGesture
+                                        configAction = resolvedAction
+                                        pickingActionForGesture = null
+                                        if (resolvedAction is Action.OpenActivity) showOpenActivitySettings = true else showOpenAppSettings = true
+                                        return@RemapActionItem
+                                    }
                                     applyActionForGesture(currentGesture, resolvedAction)
                                     pickingActionForGesture = null
                                     if (missing.isNotEmpty()) {
