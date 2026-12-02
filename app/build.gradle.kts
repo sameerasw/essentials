@@ -115,12 +115,12 @@ android {
         applicationId = "com.sameerasw.essentials"
         minSdk = 26
         targetSdk = 37
-        versionCode = 75
-        versionName = "22.0-beta.4"
+        versionCode = 76
+        versionName = "22.0"
 
         val whatsNewCounter = 9
         buildConfigField("int", "WHATS_NEW_COUNTER", whatsNewCounter.toString())
-        buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "8")
+        buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "9")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
