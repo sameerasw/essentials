@@ -39,7 +39,6 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,7 +53,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -73,6 +71,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.CategoryExpandableSection
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
+import com.sameerasw.essentials.ui.core.containers.FilledSidesCarousel
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.SingleAppSelectionSheet
 import com.sameerasw.essentials.utils.HapticUtil
@@ -179,102 +178,91 @@ fun AppOpsSettingsUI(
     }
 
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val screenWidth = LocalConfiguration.current.screenWidthDp.dp
 
-    HorizontalMultiBrowseCarousel(
+    FilledSidesCarousel(
         state = carouselState,
-        preferredItemWidth = screenWidth,
-        itemSpacing = 4.dp,
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 18.dp),
     ) { page ->
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .clip(MaterialTheme.shapes.extraLarge)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = statusBarHeight + 20.dp, bottom = 150.dp),
+            verticalArrangement = Arrangement.spacedBy(if (page == 1) 8.dp else 2.dp),
         ) {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = statusBarHeight + 20.dp, bottom = 150.dp),
-                verticalArrangement = Arrangement.spacedBy(if (page == 1) 8.dp else 2.dp),
-            ) {
-                item(key = "title") {
-                    TranslatableText(
-                        stringResId = if (page == 0) R.string.app_ops_apps_page else R.string.app_ops_ops_page,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                    )
-                }
+            item(key = "title") {
+                TranslatableText(
+                    stringResId = if (page == 0) R.string.app_ops_apps_page else R.string.app_ops_ops_page,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                )
+            }
 
-                item(key = "filters") {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        FilterChip(
-                            selected = showSystemApps,
-                            onClick = {
-                                HapticUtil.performVirtualKeyHaptic(view)
-                                viewModel.showSystemApps.value = !showSystemApps
-                            },
-                            label = { TranslatableText(R.string.app_ops_system_apps) },
+            item(key = "filters") {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChip(
+                        selected = showSystemApps,
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            viewModel.showSystemApps.value = !showSystemApps
+                        },
+                        label = { TranslatableText(R.string.app_ops_system_apps) },
+                    )
+                    if (isScanning) {
+                        LoadingIndicator(modifier = Modifier.size(32.dp))
+                        TranslatableText(
+                            stringResId = R.string.app_ops_scanning,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        if (isScanning) {
-                            LoadingIndicator(modifier = Modifier.size(32.dp))
-                            TranslatableText(
-                                stringResId = R.string.app_ops_scanning,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
                     }
-                }
-
-                if (!hasShell) {
-                    item(key = "shell") {
-                        ShellRequiredCard(onGrant = { showPermissionSheet = true })
-                    }
-                }
-
-                if (page == 0) {
-                    appsPage(
-                        apps = apps,
-                        filteredApps = filteredApps,
-                        query = appsQuery,
-                        entries = entries,
-                        defaultModes = defaultModes,
-                        showCounts = viewModel.hasScanned.value,
-                        onClick = { app ->
-                            HapticUtil.performVirtualKeyHaptic(view)
-                            pinnedOp = null
-                            selectedPackage = app.packageName
-                        },
-                    )
-                } else {
-                    opsPage(
-                        ops = filteredOps,
-                        appsForOp = appsForOp,
-                        expandedOp = expandedOp,
-                        query = opsQuery,
-                        onToggleExpand = { op -> expandedOp = if (expandedOp == op.name) null else op.name },
-                        onModeChange = { pkg, op, mode -> changeMode(pkg, op, mode) },
-                        onOpenApp = { pkg, op ->
-                            pinnedOp = op.name
-                            selectedPackage = pkg
-                        },
-                        onAddApp = { op ->
-                            HapticUtil.performVirtualKeyHaptic(view)
-                            requireShell { addAppForOp = op.name }
-                        },
-                    )
                 }
             }
+
+            if (!hasShell) {
+                item(key = "shell") {
+                    ShellRequiredCard(onGrant = { showPermissionSheet = true })
+                }
+            }
+
+            if (page == 0) {
+                appsPage(
+                    apps = apps,
+                    filteredApps = filteredApps,
+                    query = appsQuery,
+                    entries = entries,
+                    defaultModes = defaultModes,
+                    showCounts = viewModel.hasScanned.value,
+                    onClick = { app ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        pinnedOp = null
+                        selectedPackage = app.packageName
+                    },
+                )
+            } else {
+                opsPage(
+                    ops = filteredOps,
+                    appsForOp = appsForOp,
+                    expandedOp = expandedOp,
+                    query = opsQuery,
+                    onToggleExpand = { op -> expandedOp = if (expandedOp == op.name) null else op.name },
+                    onModeChange = { pkg, op, mode -> changeMode(pkg, op, mode) },
+                    onOpenApp = { pkg, op ->
+                        pinnedOp = op.name
+                        selectedPackage = pkg
+                    },
+                    onAddApp = { op ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        requireShell { addAppForOp = op.name }
+                    },
+                )
+            }
         }
+
     }
 
     selectedPackage?.let { packageName ->

@@ -44,6 +44,7 @@ import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.features.network.sheets.SimNamesBottomSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.whatsNewFeature
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlin.math.roundToInt
@@ -354,10 +355,11 @@ fun NetworksSettingsUI(
                 },
                 iconRes = R.drawable.rounded_wifi_24,
                 modifier =
-                    Modifier.highlight(
-                        highlightSetting == "stay_on_weak_wifi_toggle" ||
-                            highlightSetting == "Stay on weak Wi-Fi",
-                    ),
+                    Modifier
+                        .highlight(
+                            highlightSetting == "stay_on_weak_wifi_toggle" ||
+                                highlightSetting == "Stay on weak Wi-Fi",
+                        ).whatsNewFeature("Stay on weak Wi-Fi"),
             )
 
             IconToggleItem(

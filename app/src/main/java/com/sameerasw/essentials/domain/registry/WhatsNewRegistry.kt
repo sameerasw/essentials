@@ -64,6 +64,7 @@ object WhatsNewRegistry {
                     WhatsNewItem("Island", SettingsRepository.KEY_ISLAND_NETWORK_VPN),
                     WhatsNewItem("Island", SettingsRepository.KEY_ISLAND_STARLINK_STATUS_COLOR),
                     WhatsNewItem("App Ops"),
+                    WhatsNewItem("Stay on weak Wi-Fi"),
                     WhatsNewItem("App volume", "app_volume_ignore_focus"),
                     WhatsNewItem("Shut-Up!"),
                     WhatsNewItem("Widget stack"),
