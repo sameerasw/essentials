@@ -33,7 +33,7 @@ object WhatsNewState {
     fun init(context: Context) {
         if (listener != null) return
         val prefs = prefs(context)
-        val release = WhatsNewRegistry.currentRelease
+        val release = "${WhatsNewRegistry.currentRelease}#${com.sameerasw.essentials.BuildConfig.WHATS_NEW_COUNTER}"
         if (prefs.getString(SettingsRepository.KEY_WHATS_NEW_DEFAULTED_RELEASE, null) != release) {
             prefs
                 .edit()
