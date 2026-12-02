@@ -152,7 +152,6 @@ import com.sameerasw.essentials.ui.features.watch.WatchControlsSettingsUI
 import com.sameerasw.essentials.ui.features.watch.WatchEsimInstallSheet
 import com.sameerasw.essentials.ui.features.watch.WatchNotificationSettingsUI
 import com.sameerasw.essentials.ui.features.watch.WatchSettingsUI
-import com.sameerasw.essentials.ui.features.watch.WatchWirelessDebuggingSettingsUI
 import com.sameerasw.essentials.ui.features.watch.WatchfaceSettingsUI
 import com.sameerasw.essentials.ui.features.widgets.WidgetStackSettingsUI
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
@@ -303,9 +302,6 @@ private fun FeatureSettingsContent(
             val isReadPhoneStateEnabled by viewModel.isReadPhoneStateEnabled
             val isShizukuPermissionGranted by viewModel.isShizukuPermissionGranted
 
-            var watchAdbWifiEnabled by remember {
-                mutableStateOf(prefs.getBoolean("watch_adb_wifi_enabled", false))
-            }
             var watchSyncSoundModeEnabled by remember {
                 mutableStateOf(prefs.getBoolean("watch_sync_sound_mode_enabled", false))
             }
@@ -320,9 +316,7 @@ private fun FeatureSettingsContent(
             androidx.compose.runtime.DisposableEffect(prefs) {
                 val listener =
                     android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, key ->
-                        if (key == "watch_adb_wifi_enabled") {
-                            watchAdbWifiEnabled = p.getBoolean(key, false)
-                        } else if (key == "watch_sync_sound_mode_enabled") {
+                        if (key == "watch_sync_sound_mode_enabled") {
                             watchSyncSoundModeEnabled = p.getBoolean(key, false)
                         } else if (key == "watch_sync_location_reached_enabled") {
                             watchSyncLocationReachedEnabled = p.getBoolean(key, false)
@@ -398,7 +392,6 @@ private fun FeatureSettingsContent(
                         "Button remap" -> !isAccessibilityEnabled
                         "Face unlock brightness" -> !isAccessibilityEnabled
                         "Screenshots" -> !isAccessibilityEnabled || !viewModel.isStoragePermissionGranted.value
-                        "Watch Wireless Debugging" -> android.os.Build.VERSION.SDK_INT >= 37 && !viewModel.isLocalNetworkGranted.value
                         "Lock screen shortcuts" -> !isAccessibilityEnabled
                         "Volume steps" -> !isAccessibilityEnabled
                         "App volume" -> !isAccessibilityEnabled || !isShizukuPermissionGranted
@@ -790,7 +783,6 @@ private fun FeatureSettingsContent(
                                                     "Sync location reached status",
                                                 ),
                                                 listOf(
-                                                    "Watch Wireless Debugging",
                                                     "Watch eSIM Installer",
                                                 ),
                                             )
@@ -862,7 +854,6 @@ private fun FeatureSettingsContent(
                                                     "Button remap" -> !isAccessibilityEnabled
                                                     "Face unlock brightness" -> !isAccessibilityEnabled
                                                     "Screenshots" -> !isAccessibilityEnabled || !viewModel.isStoragePermissionGranted.value
-                                                    "Watch Wireless Debugging" -> android.os.Build.VERSION.SDK_INT >= 37 && !viewModel.isLocalNetworkGranted.value
                                                     "Lock screen shortcuts" -> !isAccessibilityEnabled
                                                     "Volume steps" -> !isAccessibilityEnabled
                                                     "Text Snippets" -> !isAccessibilityEnabled
@@ -979,7 +970,6 @@ private fun FeatureSettingsContent(
                                         iconRes = child.iconRes,
                                         isEnabled =
                                             when (child.id) {
-                                                "Watch Wireless Debugging" -> watchAdbWifiEnabled
                                                 "Sync sound mode" -> watchSyncSoundModeEnabled
                                                 "Sync location reached status" -> watchSyncLocationReachedEnabled
                                                 else -> child.isEnabled(viewModel)
@@ -1351,13 +1341,6 @@ private fun FeatureSettingsContent(
                                     watchViewModel = watchViewModel,
                                     modifier = Modifier.padding(top = 16.dp),
                                     highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            "Watch Wireless Debugging" -> {
-                                WatchWirelessDebuggingSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
                                 )
                             }
 

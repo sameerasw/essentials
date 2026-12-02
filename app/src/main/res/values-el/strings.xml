@@ -1565,8 +1565,6 @@
     <string name="setting_app_icon_title">Εικονίδιο εφαρμογής</string>
     <string name="watch_call_sync_title">Κλήσεις</string>
     <string name="watch_notif_sync_title">Ειδοποιήσεις</string>
-    <string name="feat_watch_wireless_debugging_title">Ασύρματος εντοπισμός σφαλμάτων</string>
-    <string name="feat_watch_wireless_debugging_desc">Ενεργοποιήστε εξ αποστάσεως</string>
     <string name="label_device_battery">Μπαταρία</string>
     <string name="feat_power_saving_title">Εξοικονόμηση ενέργειας</string>
     <string name="label_motion_blur">Θόλωση κίνησης</string>
@@ -1599,7 +1597,6 @@
     <string name="about_desc_mobile_data_always_on">Keeps mobile data active even while connected to Wi-Fi.\n\nThis lets your phone switch to mobile data instantly when the Wi-Fi connection gets weak or drops, at the cost of some extra battery use.</string>
     <string name="about_desc_wireless_display_certification">Shows the hidden wireless display certification options in Android\'s developer settings.\n\nThese options expose extra Wi-Fi display (Miracast) settings for testing and troubleshooting casting.</string>
     <string name="about_desc_sim_names">Rename the carrier display name shown for your active SIM cards.\n\nUseful to tell SIMs apart or to replace a carrier name you do not like. Requires advanced permissions such as Shizuku or root.</string>
-    <string name="about_desc_watch_wireless_debugging">Turn on wireless debugging on your watch remotely from your phone.\n\nThis saves you from digging through the watch\'s developer options when you want to connect over ADB.</string>
     <string name="about_desc_watch_esim_install">Install an eSIM on your Pixel Watch even in regions where it is not officially supported.\n\nExperimental. It relies on a hidden screen in the Pixel Watch app that may change, and installation success cannot be confirmed here.</string>
     <string name="about_desc_sync_sound_mode">Automatically keeps your watch sound mode in sync with your phone.\n\nWhen you switch your phone between sound, vibrate and silent, your watch follows.</string>
     <string name="about_desc_sync_location_reached">Sends your Are we there yet status to your watch.\n\nThe status is shown in the device tile so you can see how close you are to your destination right from your wrist.</string>
