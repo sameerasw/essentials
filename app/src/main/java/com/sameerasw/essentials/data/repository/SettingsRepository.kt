@@ -1014,6 +1014,7 @@ class SettingsRepository(
         const val KEY_NETWORK_DOWNLOAD_RATE_LIMIT = "network_download_rate_limit"
         const val KEY_MOBILE_DATA_ALWAYS_ON = "mobile_data_always_on"
         const val KEY_WIRELESS_DISPLAY_CERTIFICATION = "wireless_display_certification"
+        const val KEY_STAY_ON_WEAK_WIFI = "stay_on_weak_wifi"
         const val KEY_PREFER_GPU_COMPOSING = "prefer_gpu_composing"
         const val KEY_TRANSPARENT_NAVIGATION_BAR = "transparent_navigation_bar"
         const val KEY_SPLIT_SCREEN_GESTURE = "split_screen_gesture"

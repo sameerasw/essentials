@@ -73,6 +73,8 @@ class EssentialsApp : Application() {
             .initialize(this)
         com.sameerasw.essentials.utils.LogManager
             .init(this)
+        com.sameerasw.essentials.utils.network.WeakWifiKeeper
+            .init(this)
 
         // Init Automation
         com.sameerasw.essentials.domain.diy.DIYRepository

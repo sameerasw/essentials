@@ -96,6 +96,7 @@ fun initPermissionRegistry() {
     PermissionRegistry.register("SHIZUKU", R.string.feat_prefer_gpu_composing_title)
     PermissionRegistry.register("SHIZUKU", R.string.feat_networks_title)
     PermissionRegistry.register("SHIZUKU", R.string.feat_sim_names_title)
+    PermissionRegistry.register("SHIZUKU", R.string.feat_stay_on_weak_wifi_title)
     PermissionRegistry.register("SHIZUKU", R.string.feat_transparent_navigation_bar_title)
     PermissionRegistry.register("SHIZUKU", R.string.feat_standby_apps_title)
     PermissionRegistry.register("SHIZUKU", R.string.island_dynamic_hide_status_bar_title)

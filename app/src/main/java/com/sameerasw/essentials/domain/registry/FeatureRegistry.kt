@@ -587,6 +587,25 @@ object FeatureRegistry {
                 ) = viewModel.setWirelessDisplayCertificationEnabled(enabled, context)
             },
             object : Feature(
+                id = "Stay on weak Wi-Fi",
+                title = R.string.feat_stay_on_weak_wifi_title,
+                iconRes = R.drawable.rounded_wifi_24,
+                category = R.string.cat_connectivity,
+                description = R.string.feat_stay_on_weak_wifi_desc,
+                aboutDescription = R.string.about_desc_stay_on_weak_wifi,
+                permissionKeys = listOf("SHIZUKU"),
+                parentFeatureId = "Networks",
+                hasMoreSettings = false,
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = viewModel.isStayOnWeakWifiEnabled.value
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) = viewModel.setStayOnWeakWifiEnabled(enabled)
+            },
+            object : Feature(
                 id = "SIM names",
                 title = R.string.feat_sim_names_title,
                 iconRes = R.drawable.rounded_android_cell_dual_4_bar_24,

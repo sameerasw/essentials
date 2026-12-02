@@ -4357,4 +4357,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_sound_mode_vibrate_shake_title">Діріл режиміне ауысқанда шайқау</string>
     <string name="island_battery_charging_anim_title">Қуаттау кезінде жиекті жандандыру</string>
     <string name="island_battery_critical_anim_title">Батарея заряды тым төмендегенде жиекті жыпылықтату</string>
+    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
+    <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
 </resources>
