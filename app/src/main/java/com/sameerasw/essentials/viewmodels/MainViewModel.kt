@@ -10562,6 +10562,7 @@ class MainViewModel : ViewModel() {
         setOnboardingCompleted(false, context)
         // Reset tab to ESSENTIALS
         setDefaultTab(com.sameerasw.essentials.domain.DIYTabs.ESSENTIALS, context)
+        com.sameerasw.essentials.ui.state.WhatsNewState.setEnabled(context, true)
     }
 
     /**
@@ -10571,6 +10572,7 @@ class MainViewModel : ViewModel() {
      */
     fun resetUpdateNote(context: Context) {
         settingsRepository.putInt(SettingsRepository.KEY_WHATS_NEW_LAST_SHOWN_COUNTER, 0)
+        com.sameerasw.essentials.ui.state.WhatsNewState.setEnabled(context, true)
     }
 
     /**
