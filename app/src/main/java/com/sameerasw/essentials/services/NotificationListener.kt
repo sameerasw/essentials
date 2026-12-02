@@ -359,10 +359,10 @@ class NotificationListener : NotificationListenerService() {
             .joinToString("\n")
     }
 
-    private fun populateActiveUnreadNotifications() {
+    private fun populateActiveUnreadNotifications(active: Array<StatusBarNotification>? = safeActiveNotifications()) {
         unreadNotifications.clear()
         try {
-            safeActiveNotifications()?.forEach { sbn ->
+            active?.forEach { sbn ->
                 if (!sbn.isOngoing &&
                     sbn.packageName != packageName &&
                     !isMediaNotification(sbn) &&
@@ -381,7 +381,8 @@ class NotificationListener : NotificationListenerService() {
     override fun onListenerConnected() {
         super.onListenerConnected()
         instance = this
-        populateActiveUnreadNotifications()
+        val initialNotifications = safeActiveNotifications()
+        populateActiveUnreadNotifications(initialNotifications)
         try {
             val pm = getSystemService(POWER_SERVICE) as PowerManager
             isScreenLocked = !pm.isInteractive
@@ -401,14 +402,14 @@ class NotificationListener : NotificationListenerService() {
 
             // Calls already in progress when the listener (re)connects.
             CallStateRepository.clearNotificationCalls()
-            safeActiveNotifications()?.filter { CallNotificationParser.isCall(it) && it.packageName != packageName }
+            initialNotifications?.filter { CallNotificationParser.isCall(it) && it.packageName != packageName }
                 ?.forEach { CallStateRepository.onCallNotificationPosted(applicationContext, it) }
             ChronometerRepository.clear()
-            safeActiveNotifications()?.filter { it.packageName != packageName && ChronometerRepository.isCandidate(it) }
+            initialNotifications?.filter { it.packageName != packageName && ChronometerRepository.isCandidate(it) }
                 ?.forEach { ChronometerRepository.onPosted(applicationContext, it) }
 
             // Initial discovery from active notifications
-            safeActiveNotifications()?.forEach { sbn ->
+            initialNotifications?.forEach { sbn ->
                 val pkg = sbn.packageName
                 val isSystem = pkg == "android" || pkg == "com.android.systemui"
                 val isMaps = pkg == "com.google.android.apps.maps"
