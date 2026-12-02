@@ -1545,8 +1545,6 @@
     <string name="feat_watch_controls_desc">تخصيص عناصر تحكم تطبيق WearOS</string>
     <string name="watch_controls_long_press_hint">اضغط مطولاً لتفعيل أو تعطيل الأزرار</string>
     <string name="watch_controls_reorder_title">إعادة ترتيب عناصر تحكم الساعة</string>
-    <string name="feat_watch_wireless_debugging_title">تصحيح الأخطاء اللاسلكي</string>
-    <string name="feat_watch_wireless_debugging_desc">التفعيل عن بُعد</string>
     <string name="feat_sync_sound_mode_title">مزامنة وضع الصوت</string>
     <string name="feat_sync_sound_mode_desc">المزامنة تلقائياً مع الساعة</string>
     <string name="feat_sync_location_reached_title">مزامنة حالة "هل وصلنا بعد"</string>
@@ -2296,7 +2294,6 @@
     <string name="about_desc_mobile_data_always_on">يبقي بيانات الجوال نشطة حتى أثناء الاتصال بـ Wi-Fi.\n\nيتيح هذا لهاتفك الانتقال إلى بيانات الجوال فورًا عندما تضعف شبكة Wi-Fi أو تنقطع، مقابل استهلاك إضافي للبطارية.</string>
     <string name="about_desc_wireless_display_certification">يعرض خيارات شهادة العرض اللاسلكي المخفية في إعدادات المطوّر في أندرويد.\n\nتتيح هذه الخيارات إعدادات إضافية لعرض Wi-Fi (Miracast) للاختبار واستكشاف مشكلات البث.</string>
     <string name="about_desc_sim_names">أعد تسمية اسم مشغّل الشبكة المعروض لشرائح SIM النشطة.\n\nمفيد للتمييز بين الشرائح أو لاستبدال اسم مشغّل لا يعجبك. يتطلب صلاحيات متقدمة مثل Shizuku أو روت.</string>
-    <string name="about_desc_watch_wireless_debugging">شغّل تصحيح الأخطاء اللاسلكي على ساعتك عن بُعد من هاتفك.\n\nيوفر عليك التنقيب في خيارات المطوّر على الساعة عندما تريد الاتصال عبر ADB.</string>
     <string name="about_desc_watch_esim_install">ثبّت eSIM على Pixel Watch حتى في المناطق غير المدعومة رسميًا.\n\nتجريبي. يعتمد على شاشة مخفية في تطبيق Pixel Watch قد تتغير، ولا يمكن تأكيد نجاح التثبيت من هنا.</string>
     <string name="about_desc_sync_sound_mode">يحافظ تلقائيًا على تزامن وضع الصوت في ساعتك مع هاتفك.\n\nعندما تبدّل هاتفك بين الصوت والاهتزاز والصامت، تتبعه ساعتك.</string>
     <string name="about_desc_sync_location_reached">يرسل حالة «هل وصلنا بعد؟» إلى ساعتك.\n\nتُعرض الحالة في بلاطة الجهاز لترى مدى قربك من وجهتك من معصمك.</string>
@@ -3276,15 +3273,6 @@
     <string name="action_license">الترخيص</string>
     <string name="action_source_code">الشفرة المصدرية</string>
     <string name="glance_complication_label">لمحة سريعة</string>
-    <string name="watch_wireless_debugging_info_title">معلومات اتصال الساعة</string>
-    <string name="watch_wireless_debugging_info_desc">عنوان IP ومنفذ ADB المتاح لتصحيح الأخطاء اللاسلكي</string>
-    <string name="watch_wireless_debugging_wifi_title">شبكة Wi-Fi</string>
-    <string name="watch_wireless_debugging_ip_title">عنوان IP</string>
-    <string name="watch_wireless_debugging_port_title">منفذ ADB</string>
-    <string name="watch_wireless_debugging_command_title">أمر الاتصال</string>
-    <string name="watch_wireless_debugging_unavailable">غير متاح</string>
-    <string name="watch_wireless_debugging_copied">تم النسخ إلى الحافظة</string>
-    <string name="watch_wireless_debugging_refresh">تحديث المعلومات</string>
     <string name="feat_aod_wallpaper_section_title">خلفية الشاشة</string>
     <string name="feat_aod_wallpaper_desc">باستخدام تراكب</string>
     <string name="feat_aod_wallpaper_opacity">العتامة</string>
@@ -4138,4 +4126,7 @@
     <string name="label_feature_settings">إعدادات الميزة</string>
     <string name="label_open_link">فتح الرابط</string>
     <string name="dream_ambience_label">الأجواء</string>
+    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
+    <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
 </resources>

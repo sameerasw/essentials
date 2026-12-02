@@ -44,6 +44,7 @@ import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.features.network.sheets.SimNamesBottomSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.whatsNewFeature
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlin.math.roundToInt
@@ -52,6 +53,7 @@ private enum class NetworkPermissionModule {
     RATE_LIMIT,
     MOBILE_DATA_ALWAYS_ON,
     WIRELESS_DISPLAY_CERTIFICATION,
+    STAY_ON_WEAK_WIFI,
     SIM_NAMES,
     NONE,
 }
@@ -162,6 +164,7 @@ fun NetworksSettingsUI(
                         R.string.feat_network_download_rate_limit_title,
                         R.string.feat_mobile_data_always_on_title,
                         R.string.feat_wireless_display_certification_title,
+                        R.string.feat_stay_on_weak_wifi_title,
                         R.string.feat_sim_names_title,
                     ),
                 actionLabel =
@@ -332,6 +335,31 @@ fun NetworksSettingsUI(
                         highlightSetting == "wireless_display_certification_toggle" ||
                             highlightSetting == "Wireless display certification",
                     ),
+            )
+
+            IconToggleItem(
+                title = stringResource(R.string.feat_stay_on_weak_wifi_title),
+                isChecked = viewModel.isStayOnWeakWifiEnabled.value,
+                onCheckedChange = { enabled ->
+                    if (isShellGranted) {
+                        viewModel.setStayOnWeakWifiEnabled(enabled)
+                    } else {
+                        requestingPermissionFor = NetworkPermissionModule.STAY_ON_WEAK_WIFI
+                    }
+                },
+                enabled = true,
+                onDisabledClick = {
+                    if (!isShellGranted) {
+                        requestingPermissionFor = NetworkPermissionModule.STAY_ON_WEAK_WIFI
+                    }
+                },
+                iconRes = R.drawable.rounded_wifi_24,
+                modifier =
+                    Modifier
+                        .highlight(
+                            highlightSetting == "stay_on_weak_wifi_toggle" ||
+                                highlightSetting == "Stay on weak Wi-Fi",
+                        ).whatsNewFeature("Stay on weak Wi-Fi"),
             )
 
             IconToggleItem(

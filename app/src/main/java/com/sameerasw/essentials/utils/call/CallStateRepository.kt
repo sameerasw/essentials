@@ -43,8 +43,16 @@ object CallStateRepository {
     private val notificationCalls = LinkedHashMap<String, NotificationCall>()
     private val activeSince = HashMap<String, Long>()
 
+    private val worker = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "call-state") }
+
+    private fun offMain(block: () -> Unit) {
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) worker.execute(block) else block()
+    }
+
+    fun onCallStateChanged(context: Context, state: Int, number: String?) = offMain { handleCallStateChanged(context, state, number) }
+
     @Synchronized
-    fun onCallStateChanged(context: Context, state: Int, number: String?) {
+    private fun handleCallStateChanged(context: Context, state: Int, number: String?) {
         val previous = telephony
         telephony = try {
             telephonySnapshot(context, state, number, previous)
@@ -92,8 +100,10 @@ object CallStateRepository {
         }
     }
 
+    fun reconcile(context: Context, notificationKeys: Set<String>?) = offMain { handleReconcile(context, notificationKeys) }
+
     @Synchronized
-    fun reconcile(context: Context, notificationKeys: Set<String>?) {
+    private fun handleReconcile(context: Context, notificationKeys: Set<String>?) {
         var changed = false
         if (notificationKeys != null) {
             val gone = notificationCalls.keys.filter { it !in notificationKeys }

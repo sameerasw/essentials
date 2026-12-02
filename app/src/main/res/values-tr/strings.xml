@@ -1593,8 +1593,6 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <string name="feat_watch_controls_title">Özelleştir</string>
     <string name="feat_sync_location_reached_title">Henüz orada mıyız durumunu senkronize et</string>
     <string name="feat_sync_location_reached_desc">Cihaz kutucuğunda gösterilecek</string>
-    <string name="feat_watch_wireless_debugging_title">Kablosuz Hata Ayıklama</string>
-    <string name="feat_watch_wireless_debugging_desc">Uzaktan etkinleştirin</string>
     <string name="feat_sync_sound_mode_title">Ses modu</string>
     <string name="feat_sync_sound_mode_desc">Saatle otomatik olarak senkronize et</string>
     <string name="about_desc_safe_volume">Avrupa yönetmelikleri, akıllı telefonlarının belirli ses seviyesinin (85 dB) üzerine çıktığında uyarı vermesini zorunlu kılıyor. Bu uyarı, her yeniden başlatmanın ardından veya 20 saatlik kesintisiz müzik çalmanın ardından bir kez gösterilmelidir. Bu düğmeyi kullanarak bu özelliği kalıcı olarak devre dışı bırakabilirsiniz.</string>
@@ -2025,9 +2023,6 @@ Bildirimleri ve aramaları senkronize etmek, telefonunuzu saatten kilitlemek, sa
     <string name="about_desc_mobile_data_always_on">Keeps mobile data active even while connected to Wi-Fi.\n\nThis lets your phone switch to mobile data instantly when the Wi-Fi connection gets weak or drops, at the cost of some extra battery use.</string>
     <string name="about_desc_wireless_display_certification">Shows the hidden wireless display certification options in Android\'s developer settings.\n\nThese options expose extra Wi-Fi display (Miracast) settings for testing and troubleshooting casting.</string>
     <string name="about_desc_sim_names">Rename the carrier display name shown for your active SIM cards.\n\nUseful to tell SIMs apart or to replace a carrier name you do not like. Requires advanced permissions such as Shizuku or root.</string>
-    <string name="about_desc_watch_wireless_debugging">Telefonunuzdan uzaktan saatinizde kablosuz hata ayıklamayı etkinleştirin.
-
-Bu, ADB üzerinden bağlanmak istediğinizde saatin geliştirici seçeneklerinde gezinmenize gerek kalmamasını sağlar.</string>
     <string name="about_desc_watch_esim_install">Resmi olarak desteklenmediği bölgelerde bile Pixel Saatinize eSIM yükleyin.
 
 Deneyseldir. Pixel Watch uygulamasındaki gizli bir ekrana bağlıdır ve bu ekran değişebilir; bu nedenle yükleme başarısı burada doğrulanamaz.</string>
@@ -2333,8 +2328,6 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="watch_esim_sheet_title">Pixel Watch\'a eSIM yükleyin</string>
     <string name="watch_esim_error_companion_missing">Pixel Watch uygulaması yüklü değil veya açılamıyor</string>
     <string name="watch_esim_continue">Pixel Watch\'ta devam et</string>
-    <string name="watch_wireless_debugging_info_title">Saat Bağlantı Bilgileri</string>
-    <string name="watch_wireless_debugging_refresh">Bilgileri Yenile</string>
     <string name="island_reorder_hide_line">Drag below to hide</string>
     <string name="island_show_starlink_title">Starlink</string>
     <string name="island_starlink_desc">Shows dish status while connected to a Starlink network</string>
@@ -2612,4 +2605,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_alarm_window_title">Yakın alarmları şuna göre göster</string>
     <string name="island_alarm_hide_time_title">Süreyi gizle</string>
     <string name="island_alarm_show_remaining_title">Kalan süreyi göster</string>
+    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
+    <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
 </resources>

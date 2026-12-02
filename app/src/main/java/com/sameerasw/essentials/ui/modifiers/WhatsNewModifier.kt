@@ -16,7 +16,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -29,7 +28,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalContext
 import com.sameerasw.essentials.ui.state.WhatsNewState
+import com.sameerasw.essentials.utils.DeviceUtils
 
 val LocalWhatsNewScope = staticCompositionLocalOf<String?> { null }
 
@@ -46,12 +47,19 @@ fun Modifier.whatsNewGlow(active: Boolean): Modifier =
             val isLight = MaterialTheme.colorScheme.surface.luminance() > 0.5f
             val baseAlpha = if (isLight) 0.24f else 0.16f
             val waveAlpha = if (isLight) 0.32f else 0.24f
-            val time by rememberInfiniteTransition(label = "whatsNewFlow").animateFloat(
-                initialValue = 0f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(tween(FLOW_PERIOD_MS, easing = LinearEasing)),
-                label = "whatsNewFlowTime",
-            )
+            val context = LocalContext.current
+            val powerSave = remember { DeviceUtils.isPowerSaveMode(context) }
+            val time =
+                if (powerSave) {
+                    null
+                } else {
+                    rememberInfiniteTransition(label = "whatsNewFlow").animateFloat(
+                        initialValue = 0f,
+                        targetValue = 1f,
+                        animationSpec = infiniteRepeatable(tween(FLOW_PERIOD_MS, easing = LinearEasing)),
+                        label = "whatsNewFlowTime",
+                    )
+                }
             val offsetY = remember { floatArrayOf(0f) }
             onGloballyPositioned { offsetY[0] = it.positionInRoot().y }
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
@@ -67,9 +75,9 @@ fun Modifier.whatsNewGlow(active: Boolean): Modifier =
                             ),
                         blendMode = BlendMode.SrcAtop,
                     )
-                    val phase = ((time - offsetY[0] / STAGGER_PX) % 1f + 1f) % 1f
+                    val phase = ((time?.value ?: 0f) - offsetY[0] / STAGGER_PX).let { (it % 1f + 1f) % 1f }
                     val wave = phase / FLOW_ACTIVE_FRACTION
-                    if (wave < 1f) {
+                    if (time != null && wave < 1f) {
                         val eased = FastOutSlowInEasing.transform(wave)
                         val half = size.width * 0.22f
                         val center = -half + eased * (size.width * 0.75f)

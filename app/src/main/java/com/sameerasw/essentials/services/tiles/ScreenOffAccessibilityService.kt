@@ -234,19 +234,33 @@ class ScreenOffAccessibilityService :
             }
         }
 
-    private fun hasActiveMediaSession(packageName: String): Boolean =
-        try {
-            val msm = getSystemService(MEDIA_SESSION_SERVICE) as MediaSessionManager
-            val componentName =
-                android.content.ComponentName(this, NotificationListener::class.java)
-            val sessions = msm.getActiveSessions(componentName)
-            sessions.any {
-                it.packageName == packageName &&
-                    it.playbackState?.state == android.media.session.PlaybackState.STATE_PLAYING
+    @Volatile private var playingMediaPackages: Set<String> = emptySet()
+
+    @Volatile private var mediaSessionRefreshAt = 0L
+    private val mediaSessionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
+
+    private fun hasActiveMediaSession(packageName: String): Boolean {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - mediaSessionRefreshAt > 2000L) {
+            mediaSessionRefreshAt = now
+            mediaSessionExecutor.execute {
+                playingMediaPackages =
+                    try {
+                        val msm = getSystemService(MEDIA_SESSION_SERVICE) as MediaSessionManager
+                        val componentName =
+                            android.content.ComponentName(this, NotificationListener::class.java)
+                        msm
+                            .getActiveSessions(componentName)
+                            .filter { it.playbackState?.state == android.media.session.PlaybackState.STATE_PLAYING }
+                            .map { it.packageName }
+                            .toSet()
+                    } catch (e: Exception) {
+                        emptySet()
+                    }
             }
-        } catch (e: Exception) {
-            false
         }
+        return packageName in playingMediaPackages
+    }
 
     private var screenReceiver: BroadcastReceiver? = null
 
@@ -714,6 +728,7 @@ class ScreenOffAccessibilityService :
 
     override fun onDestroy() {
         Shizuku.removeBinderReceivedListener(shizukuBinderListener)
+        mediaSessionExecutor.shutdown()
         try {
             unregisterReceiver(screenReceiver)
         } catch (_: Exception) {

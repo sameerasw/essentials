@@ -1574,8 +1574,6 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="feat_pocket_mode_title">Modo bolsillo</string>
     <string name="feat_pocket_mode_desc">Evita toques accidentales mientras está en el bolsillo</string>
-    <string name="feat_watch_wireless_debugging_title">Depuración inalámbrica</string>
-    <string name="feat_watch_wireless_debugging_desc">Habilitar remotamente</string>
     <string name="feat_sync_sound_mode_title">Sincronizar modo de sonido</string>
     <string name="feat_watch_controls_title">Personalizar</string>
     <string name="feat_watch_controls_desc">Personalizar los controles de la app de WearOS</string>
@@ -2014,7 +2012,6 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="about_desc_mobile_data_always_on">Keeps mobile data active even while connected to Wi-Fi.\n\nThis lets your phone switch to mobile data instantly when the Wi-Fi connection gets weak or drops, at the cost of some extra battery use.</string>
     <string name="about_desc_wireless_display_certification">Shows the hidden wireless display certification options in Android\'s developer settings.\n\nThese options expose extra Wi-Fi display (Miracast) settings for testing and troubleshooting casting.</string>
     <string name="about_desc_sim_names">Rename the carrier display name shown for your active SIM cards.\n\nUseful to tell SIMs apart or to replace a carrier name you do not like. Requires advanced permissions such as Shizuku or root.</string>
-    <string name="about_desc_watch_wireless_debugging">Turn on wireless debugging on your watch remotely from your phone.\n\nThis saves you from digging through the watch\'s developer options when you want to connect over ADB.</string>
     <string name="about_desc_watch_esim_install">Install an eSIM on your Pixel Watch even in regions where it is not officially supported.\n\nExperimental. It relies on a hidden screen in the Pixel Watch app that may change, and installation success cannot be confirmed here.</string>
     <string name="about_desc_sync_sound_mode">Automatically keeps your watch sound mode in sync with your phone.\n\nWhen you switch your phone between sound, vibrate and silent, your watch follows.</string>
     <string name="about_desc_sync_location_reached">Sends your Are we there yet status to your watch.\n\nThe status is shown in the device tile so you can see how close you are to your destination right from your wrist.</string>
@@ -2439,12 +2436,6 @@ Esto le permite a Essentials automatizarse y reiniciar Shizuku en demanda cuando
     <string name="watch_update_required_title">Actualiza Essentials Wear</string>
     <string name="watch_update_action">Actualizar app</string>
     <string name="watch_update_required_desc">Una nueva versión de Essentials Wear está disponible para tu reloj. Actualiza para una compatibilidad completa.</string>
-    <string name="watch_wireless_debugging_refresh">Actualizar info</string>
-    <string name="watch_wireless_debugging_command_title">Comando de conexión</string>
-    <string name="watch_wireless_debugging_port_title">Puerto ADB</string>
-    <string name="watch_wireless_debugging_ip_title">Dirección IP</string>
-    <string name="watch_wireless_debugging_wifi_title">Conexión Wi-Fi</string>
-    <string name="watch_wireless_debugging_info_title">Info de la conexión del reloj</string>
     <string name="watch_controls_long_press_hint">Mantén presionado para habilitar o deshabilitar botones</string>
     <string name="watch_controls_reorder_title">Reordenar control del reloj</string>
     <string name="freeze_tag_color_picker_label">Selecciona un color</string>
@@ -2496,4 +2487,7 @@ Algunas opciones necesitan permiso de Shizuku o de accesibilidad, y los resultad
     <string name="section_graphics">Gráficos </string>
     <string name="qs_tiles_widget_empty_state">Aún no hay mosaicos favoritos. Aún no hay mosaicos. Mantén presionado para fijar algunos!!</string>
     <string name="about_desc_networks">Configure los límites de velocidad de descarga de la red, mantenga los datos móviles continuamente activos incluso cuando se conectan a Wi-Fi y active la configuración de certificación de pantalla inalámbrica. </string>
+    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
+    <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
 </resources>

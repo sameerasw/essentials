@@ -1590,8 +1590,6 @@ Sử dụng các phím tắt tùy chỉnh để đảm bảo các cài đặt đ
     <string name="feat_watch_controls_desc">Tùy chỉnh các điều khiển ứng dụng WearOS</string>
     <string name="feat_sync_location_reached_title">Đồng bộ hóa trạng thái Chúng ta đã đến nơi chưa</string>
     <string name="feat_sync_location_reached_desc">Sẽ được hiển thị trong ô trên thiết bị</string>
-    <string name="feat_watch_wireless_debugging_title">Gỡ lỗi không dây</string>
-    <string name="feat_watch_wireless_debugging_desc">Kích hoạt từ xa</string>
     <string name="setting_enable_unsupported_features_title">Bật những tính năng không hỗ trợ</string>
     <string name="setting_enable_unsupported_features_desc">Hiển thị các tính năng dành riêng cho nhà sản xuất thiết bị gốc (OEM) hoặc các tính năng dư thừa bị ẩn theo mặc định</string>
     <string name="settings_translated_texts">Đã dịch</string>
@@ -2212,9 +2210,6 @@ Cài đặt ứng dụng đồng hành Essentials trên đồng hồ để đồ
     <string name="about_desc_mobile_data_always_on">Keeps mobile data active even while connected to Wi-Fi.\n\nThis lets your phone switch to mobile data instantly when the Wi-Fi connection gets weak or drops, at the cost of some extra battery use.</string>
     <string name="about_desc_wireless_display_certification">Shows the hidden wireless display certification options in Android\'s developer settings.\n\nThese options expose extra Wi-Fi display (Miracast) settings for testing and troubleshooting casting.</string>
     <string name="about_desc_sim_names">Rename the carrier display name shown for your active SIM cards.\n\nUseful to tell SIMs apart or to replace a carrier name you do not like. Requires advanced permissions such as Shizuku or root.</string>
-    <string name="about_desc_watch_wireless_debugging">Bật tính năng gỡ lỗi không dây trên đồng hồ từ xa bằng điện thoại.
-
-Nhờ vậy, bạn không cần phải tìm trong tùy chọn nhà phát triển của đồng hồ mỗi khi muốn kết nối qua ADB.</string>
     <string name="about_desc_watch_esim_install">Cài đặt eSIM trên Pixel Watch của bạn, ngay cả ở những khu vực thiết bị này chưa được hỗ trợ chính thức.
 
 Đây là tính năng thử nghiệm. Tính năng này dựa vào một màn hình ẩn trong ứng dụng Pixel Watch, màn hình này có thể thay đổi, và không thể xác nhận việc cài đặt có thành công hay không.</string>
@@ -2656,4 +2651,7 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
     <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
+    <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
 </resources>

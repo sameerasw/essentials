@@ -59,7 +59,6 @@ import androidx.compose.material3.Scaffold
 import com.sameerasw.essentials.ui.core.controls.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -74,11 +73,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -103,6 +97,7 @@ import com.sameerasw.essentials.domain.model.NotificationApp
 import com.sameerasw.essentials.ui.components.CategoryExpandableSection
 import com.sameerasw.essentials.ui.components.EssentialsFloatingToolbar
 import com.sameerasw.essentials.ui.core.cards.AppToggleItem
+import com.sameerasw.essentials.ui.core.containers.FilledSidesCarousel
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.BluetoothDeviceSelectionSheet
@@ -662,679 +657,571 @@ fun AutomationEditorScreen(
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.surfaceContainer),
             ) {
-                val configuration = LocalConfiguration.current
-                val screenWidth = configuration.screenWidthDp.dp
-
-                // Haptic Connection for Swipe Texture
-                val nestedScrollConnection =
-                    remember {
-                        object : NestedScrollConnection {
-                            var accumulatedScroll = 0f
-                            val threshold = 40f
-
-                            override fun onPreScroll(
-                                available: Offset,
-                                source: NestedScrollSource,
-                            ): Offset {
-                                if (source == NestedScrollSource.UserInput) {
-                                    accumulatedScroll += available.x
-
-                                    if (kotlin.math.abs(accumulatedScroll) >= threshold) {
-                                        HapticUtil.performSliderHaptic(view)
-                                        accumulatedScroll = 0f
-                                    }
-                                }
-                                return Offset.Zero
-                            }
-                        }
-                    }
-
                 Column(
                     modifier =
                         Modifier
                             .fillMaxSize(),
                 ) {
-                    HorizontalMultiBrowseCarousel(
+                    FilledSidesCarousel(
                         state = carouselState,
-                        preferredItemWidth = screenWidth,
-                        itemSpacing = 4.dp,
                         modifier =
                             Modifier
                                 .weight(1f)
-                                .fillMaxWidth()
-                                .nestedScroll(nestedScrollConnection),
-                        contentPadding = PaddingValues(horizontal = 18.dp),
+                                .fillMaxWidth(),
                     ) { index ->
-                        Box(
-                            modifier =
-                                Modifier
-                                    .fillMaxSize()
-                                    .clip(MaterialTheme.shapes.extraLarge)
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                        ) {
-                            val isCurrentSelected = carouselState.currentItem == index
+                        val isCurrentSelected = carouselState.currentItem == index
 
-                            if (index == 0) {
-                                // PAGE 0: Trigger or State Picker
-                                if (automationType == Automation.Type.APP) {
-                                    Column(
-                                        modifier =
-                                            Modifier
-                                                .fillMaxSize()
-                                                .padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                                    ) {
-                                        Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
-                                        TranslatableText(
-                                            stringResId = R.string.diy_create_app_title,
-                                            style = MaterialTheme.typography.titleLarge,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.padding(horizontal = 12.dp),
-                                        )
-
-                                        AutomationTypePicker(
-                                            selected = automationType,
-                                            available = availableTypes,
-                                            onSelected = ::selectAutomationType,
-                                        )
-
-                                        // Search Bar
-                                        OutlinedTextField(
-                                            value = searchQuery,
-                                            onValueChange = { searchQuery = it },
-                                            modifier = Modifier.fillMaxWidth(),
-                                            placeholder = { TranslatableText(R.string.label_search) },
-                                            leadingIcon = {
-                                                Icon(
-                                                    painter = painterResource(id = R.drawable.rounded_search_24),
-                                                    contentDescription = stringResource(R.string.action_search),
-                                                )
-                                            },
-                                            singleLine = true,
-                                            shape = RoundedCornerShape(12.dp),
-                                        )
-
-                                        // System Apps Toggle
-                                        Row(
-                                            modifier =
-                                                Modifier
-                                                    .fillMaxWidth()
-                                                    .clip(RoundedCornerShape(16.dp))
-                                                    .clickable {
-                                                        HapticUtil.performVirtualKeyHaptic(view)
-                                                        showSystemApps = !showSystemApps
-                                                    }.padding(8.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.rounded_settings_24),
-                                                contentDescription = null,
-                                                modifier = Modifier.size(24.dp),
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            )
-                                            TranslatableText(
-                                                stringResId = R.string.toggle_show_system_apps,
-                                                style = MaterialTheme.typography.bodyLarge,
-                                                modifier = Modifier.weight(1f),
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                            )
-                                            Switch(
-                                                checked = showSystemApps,
-                                                onCheckedChange = {
-                                                    HapticUtil.performVirtualKeyHaptic(view)
-                                                    showSystemApps = it
-                                                },
-                                            )
-                                        }
-
-                                        if (isLoadingApps) {
-                                            Box(
-                                                modifier = Modifier.fillMaxSize(),
-                                                contentAlignment = Alignment.Center,
-                                            ) {
-                                                LoadingIndicator()
-                                            }
-                                        } else {
-                                            val appsLazyListState = androidx.compose.foundation.lazy.rememberLazyListState()
-                                            LazyColumn(
-                                                state = appsLazyListState,
-                                                modifier =
-                                                    Modifier
-                                                        .weight(1f)
-                                                        .clip(RoundedCornerShape(24.dp))
-                                                        .scrollMotionBlur(appsLazyListState, enabled = isMotionBlurEnabled),
-                                                verticalArrangement = Arrangement.spacedBy(2.dp),
-                                                contentPadding =
-                                                    PaddingValues(
-                                                        bottom =
-                                                            WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
-                                                                80.dp,
-                                                     ),
-                                            ) {
-                                                items(
-                                                    filteredApps,
-                                                    key = { it.packageName },
-                                                ) { app ->
-                                                    val isSelected =
-                                                        selectedApps.contains(app.packageName)
-                                                    AppToggleItem(
-                                                        icon = app.icon,
-                                                        title = app.appName,
-                                                        isChecked = isSelected,
-                                                        onCheckedChange = { isChecked ->
-                                                            val current =
-                                                                selectedApps.toMutableList()
-                                                            if (isChecked) {
-                                                                current.add(app.packageName)
-                                                            } else {
-                                                                current.remove(
-                                                                    app.packageName,
-                                                                )
-                                                            }
-                                                            selectedApps = current
-                                                        },
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
-                                } else if (isAccessibilityShortcutType) {
-                                    val triggerScrollState = rememberScrollState()
-                                    Column(
-                                        modifier =
-                                            Modifier
-                                                .fillMaxSize()
-                                                .scrollMotionBlur(triggerScrollState, enabled = isMotionBlurEnabled)
-                                                .verticalScroll(triggerScrollState)
-                                                .padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                                    ) {
-                                        Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
-                                        TranslatableText(
-                                            stringResId = R.string.diy_select_trigger,
-                                            style = MaterialTheme.typography.titleLarge,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.padding(horizontal = 12.dp),
-                                        )
-
-                                        AutomationTypePicker(
-                                            selected = automationType,
-                                            available = availableTypes,
-                                            onSelected = ::selectAutomationType,
-                                        )
-
-                                        RoundedCardContainer(spacing = 2.dp) {
-                                            val slots = listOf(1, 2, 3)
-                                            slots.forEach { slot ->
-                                                val title = when (slot) {
-                                                    1 -> stringResource(R.string.diy_create_accessibility_shortcut_1_title)
-                                                    2 -> stringResource(R.string.diy_create_accessibility_shortcut_2_title)
-                                                    3 -> stringResource(R.string.diy_create_accessibility_shortcut_3_title)
-                                                    else -> ""
-                                                }
-                                                val slotIcon = when (slot) {
-                                                    1 -> R.drawable.rounded_circle_24
-                                                    2 -> R.drawable.rounded_pentagon_24
-                                                    3 -> R.drawable.rounded_square_24
-                                                    else -> R.drawable.rounded_circle_24
-                                                }
-                                                val isSelected = selectedAccessibilitySlot == slot
-                                                val isEnabled = slot !in usedAccessibilitySlots &&
-                                                    !PermissionUtils.isShortcutSlotTakenBySplitScreenGesture(context, slot)
-
-                                                EditorActionItem(
-                                                    title = title,
-                                                    iconRes = slotIcon,
-                                                    isSelected = isSelected,
-                                                    enabled = isEnabled,
-                                                    isConfigurable = false,
-                                                    onClick = {
-                                                        if (!PermissionUtils.isAccessibilityShortcutServiceEnabled(context, slot)) {
-                                                            val promptRes = when (slot) {
-                                                                1 -> R.string.diy_enable_accessibility_shortcut_1_prompt
-                                                                2 -> R.string.diy_enable_accessibility_shortcut_2_prompt
-                                                                3 -> R.string.diy_enable_accessibility_shortcut_3_prompt
-                                                                else -> R.string.diy_enable_accessibility_shortcut_1_prompt
-                                                            }
-                                                            Toast.makeText(context, context.getString(promptRes), Toast.LENGTH_LONG).show()
-                                                            val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
-                                                                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                                                            }
-                                                            context.startActivity(intent)
-                                                        }
-                                                        selectedAccessibilitySlot = slot
-                                                    },
-                                                )
-                                            }
-                                        }
-                                        Spacer(
-                                            modifier =
-                                                Modifier.height(
-                                                    WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 80.dp,
-                                                ),
-                                        )
-                                    }
-                                } else if (
-                                    automationType == Automation.Type.ACTION_SHORTCUT ||
-                                    automationType == Automation.Type.PIXEL_SEARCHBAR
-                                ) {
-                                    val triggerScrollState = rememberScrollState()
-                                    Column(
-                                        modifier =
-                                            Modifier
-                                                .fillMaxSize()
-                                                .scrollMotionBlur(triggerScrollState, enabled = isMotionBlurEnabled)
-                                                .verticalScroll(triggerScrollState)
-                                                .padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                                    ) {
-                                        Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
-                                        TranslatableText(
-                                            stringResId = R.string.diy_select_trigger,
-                                            style = MaterialTheme.typography.titleLarge,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.padding(horizontal = 12.dp),
-                                        )
-
-                                        AutomationTypePicker(
-                                            selected = automationType,
-                                            available = availableTypes,
-                                            onSelected = ::selectAutomationType,
-                                        )
-
-                                        RoundedCardContainer(spacing = 2.dp) {
-                                            val editorTitle =
-                                                when (automationType) {
-                                                    Automation.Type.PIXEL_SEARCHBAR -> stringResource(R.string.diy_create_pixel_searchbar_title)
-                                                    else -> stringResource(R.string.diy_create_action_shortcut_title)
-                                                }
-                                            val editorIcon =
-                                                when (automationType) {
-                                                    Automation.Type.PIXEL_SEARCHBAR -> R.drawable.rounded_search_24
-                                                    else -> R.drawable.rounded_rocket_launch_24
-                                                }
-                                            EditorActionItem(
-                                                title = editorTitle,
-                                                iconRes = editorIcon,
-                                                isSelected = true,
-                                                isConfigurable = false,
-                                                onClick = {},
-                                            )
-                                        }
-                                        Spacer(
-                                            modifier =
-                                                Modifier.height(
-                                                    WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 80.dp,
-                                                ),
-                                        )
-                                    }
-                                } else {
-                                    val triggerStateScrollState = rememberScrollState()
-                                    Column(
-                                        modifier =
-                                            Modifier
-                                                .fillMaxSize()
-                                                .scrollMotionBlur(triggerStateScrollState, enabled = isMotionBlurEnabled)
-                                                .verticalScroll(triggerStateScrollState)
-                                                .padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                                    ) {
-                                        Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
-                                        Text(
-                                            text =
-                                                stringResource(
-                                                    if (automationType ==
-                                                        Automation.Type.TRIGGER
-                                                    ) {
-                                                        R.string.diy_select_trigger
-                                                    } else {
-                                                        R.string.diy_select_state
-                                                    },
-                                                ),
-                                            style = MaterialTheme.typography.titleLarge,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.padding(horizontal = 12.dp),
-                                        )
-
-                                        AutomationTypePicker(
-                                            selected = automationType,
-                                            available = availableTypes,
-                                            onSelected = ::selectAutomationType,
-                                        )
-
-                                        if (automationType == Automation.Type.TRIGGER) {
-                                            val triggerCategories =
-                                                remember(selectedTrigger) {
-                                                    listOf(
-                                                        R.string.diy_category_system_screen to
-                                                            listOf(
-                                                                Trigger.ScreenOff,
-                                                                Trigger.ScreenOn,
-                                                                Trigger.DeviceUnlock,
-                                                            ),
-                                                        R.string.diy_category_battery_power to
-                                                            listOf(
-                                                                Trigger.ChargerConnected,
-                                                                Trigger.ChargerDisconnected,
-                                                                Trigger.PowerSavingOn,
-                                                                Trigger.PowerSavingOff,
-                                                                (selectedTrigger as? Trigger.SystemMetric)?.takeIf {
-                                                                    it.metric ==
-                                                                        Metric.BATTERY_LEVEL
-                                                                }
-                                                                    ?: Trigger.SystemMetric(metric = Metric.BATTERY_LEVEL),
-                                                            ),
-                                                        R.string.diy_category_connectivity to
-                                                            listOf(
-                                                                Trigger.BluetoothConnected(
-                                                                    deviceAddress =
-                                                                        (selectedTrigger as? Trigger.BluetoothConnected)?.deviceAddress
-                                                                            ?: "",
-                                                                    deviceName =
-                                                                        (selectedTrigger as? Trigger.BluetoothConnected)?.deviceName
-                                                                            ?: "",
-                                                                ),
-                                                                Trigger.BluetoothDisconnected(
-                                                                    deviceAddress =
-                                                                        (selectedTrigger as? Trigger.BluetoothDisconnected)?.deviceAddress
-                                                                            ?: "",
-                                                                    deviceName =
-                                                                        (selectedTrigger as? Trigger.BluetoothDisconnected)?.deviceName
-                                                                            ?: "",
-                                                                ),
-                                                                Trigger.WifiConnected(
-                                                                    ssid = (selectedTrigger as? Trigger.WifiConnected)?.ssid ?: "",
-                                                                ),
-                                                                Trigger.WifiDisconnected(
-                                                                    ssid =
-                                                                        (selectedTrigger as? Trigger.WifiDisconnected)?.ssid ?: "",
-                                                                ),
-                                                                Trigger.AndroidAutoConnected,
-                                                                Trigger.AndroidAutoDisconnected,
-                                                            ),
-                                                        R.string.diy_category_notifications to
-                                                            listOf(
-                                                                (selectedTrigger as? Trigger.NotificationReceived)
-                                                                    ?: Trigger.NotificationReceived(),
-                                                                Trigger.DndOn,
-                                                                Trigger.DndOff,
-                                                            ),
-                                                        R.string.diy_category_location to
-                                                            listOf(
-                                                                (selectedTrigger as? Trigger.ArriveAtLocation) ?: Trigger.ArriveAtLocation(),
-                                                                (selectedTrigger as? Trigger.LeaveLocation) ?: Trigger.LeaveLocation(),
-                                                            ),
-                                                        R.string.diy_category_time_schedule to
-                                                            listOf(
-                                                                Trigger.Schedule(
-                                                                    hour = (selectedTrigger as? Trigger.Schedule)?.hour ?: 0,
-                                                                    minute = (selectedTrigger as? Trigger.Schedule)?.minute ?: 0,
-                                                                    days =
-                                                                        (selectedTrigger as? Trigger.Schedule)?.days ?: emptySet(),
-                                                                ),
-                                                            ),
-                                                    )
-                                                }
-
-                                            var expandedTriggerCategory by remember {
-                                                mutableStateOf<Int?>(
-                                                    triggerCategories
-                                                        .firstOrNull { (_, list) ->
-                                                            list.any {
-                                                                selectedTrigger != null &&
-                                                                    it::class == selectedTrigger!!::class &&
-                                                                    (
-                                                                        it !is Trigger.SystemMetric ||
-                                                                            (selectedTrigger as? Trigger.SystemMetric)?.metric ==
-                                                                            it.metric
-                                                                    )
-                                                            }
-                                                        }?.first ?: triggerCategories.firstOrNull()?.first,
-                                                )
-                                            }
-
-                                            triggerCategories.forEach { (categoryTitleRes, triggerList) ->
-                                                CategoryExpandableSection(
-                                                    title = stringResource(categoryTitleRes),
-                                                    itemCount = triggerList.size,
-                                                    isExpanded = expandedTriggerCategory == categoryTitleRes,
-                                                    onToggleExpand = {
-                                                        expandedTriggerCategory =
-                                                            if (expandedTriggerCategory ==
-                                                                categoryTitleRes
-                                                            ) {
-                                                                null
-                                                            } else {
-                                                                categoryTitleRes
-                                                            }
-                                                    },
-                                                ) {
-                                                    triggerList.forEach { trigger ->
-                                                        val isSelected =
-                                                            selectedTrigger != null &&
-                                                                selectedTrigger!!::class == trigger::class &&
-                                                                (
-                                                                    trigger !is Trigger.SystemMetric ||
-                                                                        (selectedTrigger as? Trigger.SystemMetric)?.metric ==
-                                                                        trigger.metric
-                                                                )
-                                                        EditorActionItem(
-                                                            title = stringResource(trigger.title),
-                                                            iconRes = trigger.icon,
-                                                            isSelected = isSelected,
-                                                            isConfigurable = trigger.isConfigurable,
-                                                            onClick = {
-                                                                if (trigger is Trigger.ArriveAtLocation || trigger is Trigger.LeaveLocation) {
-                                                                    editingLocationTrigger = trigger
-                                                                } else {
-                                                                    selectedTrigger = trigger
-                                                                }
-                                                            },
-                                                            onSettingsClick = {
-                                                                when (trigger) {
-                                                                    is Trigger.Schedule -> showTimeSettings = true
-                                                                    is Trigger.BluetoothConnected, is Trigger.BluetoothDisconnected ->
-                                                                        showBluetoothSettings =
-                                                                            true
-                                                                    is Trigger.WifiConnected, is Trigger.WifiDisconnected ->
-                                                                        showWifiSettings =
-                                                                            true
-                                                                    is Trigger.NotificationReceived -> showNotificationTriggerSettings = true
-                                                                    is Trigger.ArriveAtLocation, is Trigger.LeaveLocation -> editingLocationTrigger = trigger
-                                                                    is Trigger.SystemMetric -> {
-                                                                        selectedTrigger = trigger
-                                                                        showSystemMetricSettings = true
-                                                                    }
-                                                                    else -> {}
-                                                                }
-                                                            },
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            val stateCategories =
-                                                remember(selectedState) {
-                                                    listOf(
-                                                        R.string.diy_category_battery_power to
-                                                            listOf(
-                                                                DIYState.Charging,
-                                                                DIYState.PowerSaving,
-                                                                (selectedState as? DIYState.SystemMetric)?.takeIf {
-                                                                    it.metric ==
-                                                                        Metric.BATTERY_LEVEL
-                                                                }
-                                                                    ?: DIYState.SystemMetric(metric = Metric.BATTERY_LEVEL),
-                                                            ),
-                                                        R.string.diy_category_system_screen to
-                                                            listOf(
-                                                                DIYState.ScreenOn,
-                                                            ),
-                                                        R.string.diy_category_time_schedule to
-                                                            listOf(
-                                                                DIYState.TimePeriod(
-                                                                    startHour =
-                                                                        (selectedState as? DIYState.TimePeriod)?.startHour ?: 0,
-                                                                    startMinute =
-                                                                        (selectedState as? DIYState.TimePeriod)?.startMinute ?: 0,
-                                                                    endHour = (selectedState as? DIYState.TimePeriod)?.endHour ?: 0,
-                                                                    endMinute =
-                                                                        (selectedState as? DIYState.TimePeriod)?.endMinute ?: 0,
-                                                                    days =
-                                                                        (selectedState as? DIYState.TimePeriod)?.days ?: emptySet(),
-                                                                ),
-                                                            ),
-                                                        R.string.diy_category_calendar to
-                                                            listOf(
-                                                                (selectedState as? DIYState.CalendarEvent) ?: DIYState.CalendarEvent(),
-                                                            ),
-                                                    )
-                                                }
-
-                                            var expandedStateCategory by remember {
-                                                mutableStateOf<Int?>(
-                                                    stateCategories
-                                                        .firstOrNull { (_, list) ->
-                                                            list.any {
-                                                                selectedState != null &&
-                                                                    it::class == selectedState!!::class &&
-                                                                    (
-                                                                        it !is DIYState.SystemMetric ||
-                                                                            (selectedState as? DIYState.SystemMetric)?.metric ==
-                                                                            it.metric
-                                                                    )
-                                                            }
-                                                        }?.first ?: stateCategories.firstOrNull()?.first,
-                                                )
-                                            }
-
-                                            stateCategories.forEach { (categoryTitleRes, stateList) ->
-                                                CategoryExpandableSection(
-                                                    title = stringResource(categoryTitleRes),
-                                                    itemCount = stateList.size,
-                                                    isExpanded = expandedStateCategory == categoryTitleRes,
-                                                    onToggleExpand = {
-                                                        expandedStateCategory =
-                                                            if (expandedStateCategory ==
-                                                                categoryTitleRes
-                                                            ) {
-                                                                null
-                                                            } else {
-                                                                categoryTitleRes
-                                                            }
-                                                    },
-                                                ) {
-                                                    stateList.forEach { state ->
-                                                        val isSelected =
-                                                            selectedState != null &&
-                                                                selectedState!!::class == state::class &&
-                                                                (
-                                                                    state !is DIYState.SystemMetric ||
-                                                                        (selectedState as? DIYState.SystemMetric)?.metric ==
-                                                                        state.metric
-                                                                )
-                                                        EditorActionItem(
-                                                            title = stringResource(state.title),
-                                                            iconRes = state.icon,
-                                                            isSelected = isSelected,
-                                                            onClick = { selectedState = state },
-                                                            isConfigurable =
-                                                                state is DIYState.TimePeriod ||
-                                                                    state is DIYState.CalendarEvent ||
-                                                                    state is DIYState.SystemMetric,
-                                                            onSettingsClick = {
-                                                                if (state is DIYState.TimePeriod) {
-                                                                    showTimeSettings = true
-                                                                }
-                                                                if (state is DIYState.CalendarEvent) {
-                                                                    selectedState = state
-                                                                    showCalendarStateSettings = true
-                                                                }
-                                                                if (state is DIYState.SystemMetric) {
-                                                                    selectedState = state
-                                                                    showSystemMetricSettings = true
-                                                                }
-                                                            },
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        Spacer(
-                                            modifier =
-                                                Modifier.height(
-                                                    WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 80.dp,
-                                                ),
-                                        )
-                                    }
-                                }
-                            } else {
-                                // PAGE 1: Action Picker
-                                val actionScrollState = rememberScrollState()
+                        if (index == 0) {
+                            // PAGE 0: Trigger or State Picker
+                            if (automationType == Automation.Type.APP) {
                                 Column(
                                     modifier =
                                         Modifier
                                             .fillMaxSize()
-                                            .scrollMotionBlur(actionScrollState, enabled = isMotionBlurEnabled)
-                                            .verticalScroll(actionScrollState)
                                             .padding(16.dp),
                                     verticalArrangement = Arrangement.spacedBy(16.dp),
                                 ) {
                                     Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
                                     TranslatableText(
-                                        stringResId = R.string.diy_select_action,
+                                        stringResId = R.string.diy_create_app_title,
                                         style = MaterialTheme.typography.titleLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         modifier = Modifier.padding(horizontal = 12.dp),
                                     )
 
-                                    if (automationType == Automation.Type.STATE || automationType == Automation.Type.APP) {
-                                        // Tabs for In/Out
-                                        val options =
-                                            listOf(
-                                                stringResource(R.string.diy_in_action_label),
-                                                stringResource(R.string.diy_out_action_label),
+                                    AutomationTypePicker(
+                                        selected = automationType,
+                                        available = availableTypes,
+                                        onSelected = ::selectAutomationType,
+                                    )
+
+                                    // Search Bar
+                                    OutlinedTextField(
+                                        value = searchQuery,
+                                        onValueChange = { searchQuery = it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        placeholder = { TranslatableText(R.string.label_search) },
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(id = R.drawable.rounded_search_24),
+                                                contentDescription = stringResource(R.string.action_search),
                                             )
-                                        SegmentedPicker(
-                                            items = options,
-                                            selectedItem = options[selectedActionTab],
-                                            onItemSelected = {
-                                                HapticUtil.performUIHaptic(view)
-                                                selectedActionTab = options.indexOf(it)
+                                        },
+                                        singleLine = true,
+                                        shape = RoundedCornerShape(12.dp),
+                                    )
+
+                                    // System Apps Toggle
+                                    Row(
+                                        modifier =
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(16.dp))
+                                                .clickable {
+                                                    HapticUtil.performVirtualKeyHaptic(view)
+                                                    showSystemApps = !showSystemApps
+                                                }.padding(8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.rounded_settings_24),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(24.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                        TranslatableText(
+                                            stringResId = R.string.toggle_show_system_apps,
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            modifier = Modifier.weight(1f),
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
+                                        Switch(
+                                            checked = showSystemApps,
+                                            onCheckedChange = {
+                                                HapticUtil.performVirtualKeyHaptic(view)
+                                                showSystemApps = it
                                             },
-                                            labelProvider = { it },
-                                            modifier = Modifier.fillMaxWidth(),
-                                            cornerShape = MaterialTheme.shapes.extraExtraLarge.bottomEnd,
                                         )
                                     }
 
-                                    val isInOut = automationType == Automation.Type.STATE || automationType == Automation.Type.APP
-                                    ActionSequenceEditor(
-                                        viewModel = viewModel,
-                                        actions =
-                                            when {
-                                                !isInOut -> selectedActions
-                                                selectedActionTab == 0 -> selectedInActions
-                                                else -> selectedOutActions
-                                            },
-                                        onActionsChange = {
-                                            when {
-                                                !isInOut -> selectedActions = it
-                                                selectedActionTab == 0 -> selectedInActions = it
-                                                else -> selectedOutActions = it
+                                    if (isLoadingApps) {
+                                        Box(
+                                            modifier = Modifier.fillMaxSize(),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            LoadingIndicator()
+                                        }
+                                    } else {
+                                        val appsLazyListState = androidx.compose.foundation.lazy.rememberLazyListState()
+                                        LazyColumn(
+                                            state = appsLazyListState,
+                                            modifier =
+                                                Modifier
+                                                    .weight(1f)
+                                                    .clip(RoundedCornerShape(24.dp))
+                                                    .scrollMotionBlur(appsLazyListState, enabled = isMotionBlurEnabled),
+                                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                                            contentPadding =
+                                                PaddingValues(
+                                                    bottom =
+                                                        WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
+                                                            80.dp,
+                                                 ),
+                                        ) {
+                                            items(
+                                                filteredApps,
+                                                key = { it.packageName },
+                                            ) { app ->
+                                                val isSelected =
+                                                    selectedApps.contains(app.packageName)
+                                                AppToggleItem(
+                                                    icon = app.icon,
+                                                    title = app.appName,
+                                                    isChecked = isSelected,
+                                                    onCheckedChange = { isChecked ->
+                                                        val current =
+                                                            selectedApps.toMutableList()
+                                                        if (isChecked) {
+                                                            current.add(app.packageName)
+                                                        } else {
+                                                            current.remove(
+                                                                app.packageName,
+                                                            )
+                                                        }
+                                                        selectedApps = current
+                                                    },
+                                                )
                                             }
-                                        },
-                                        screenOnOnly = false,
-                                        listKey = if (isInOut) selectedActionTab else automationType,
-                                        emptyText = stringResource(R.string.diy_no_actions),
-                                        categories = remember { ActionRegistry.getCategories() },
+                                        }
+                                    }
+                                }
+                            } else if (isAccessibilityShortcutType) {
+                                val triggerScrollState = rememberScrollState()
+                                Column(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxSize()
+                                            .scrollMotionBlur(triggerScrollState, enabled = isMotionBlurEnabled)
+                                            .verticalScroll(triggerScrollState)
+                                            .padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                                ) {
+                                    Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
+                                    TranslatableText(
+                                        stringResId = R.string.diy_select_trigger,
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(horizontal = 12.dp),
                                     )
+
+                                    AutomationTypePicker(
+                                        selected = automationType,
+                                        available = availableTypes,
+                                        onSelected = ::selectAutomationType,
+                                    )
+
+                                    RoundedCardContainer(spacing = 2.dp) {
+                                        val slots = listOf(1, 2, 3)
+                                        slots.forEach { slot ->
+                                            val title = when (slot) {
+                                                1 -> stringResource(R.string.diy_create_accessibility_shortcut_1_title)
+                                                2 -> stringResource(R.string.diy_create_accessibility_shortcut_2_title)
+                                                3 -> stringResource(R.string.diy_create_accessibility_shortcut_3_title)
+                                                else -> ""
+                                            }
+                                            val slotIcon = when (slot) {
+                                                1 -> R.drawable.rounded_circle_24
+                                                2 -> R.drawable.rounded_pentagon_24
+                                                3 -> R.drawable.rounded_square_24
+                                                else -> R.drawable.rounded_circle_24
+                                            }
+                                            val isSelected = selectedAccessibilitySlot == slot
+                                            val isEnabled = slot !in usedAccessibilitySlots &&
+                                                !PermissionUtils.isShortcutSlotTakenBySplitScreenGesture(context, slot)
+
+                                            EditorActionItem(
+                                                title = title,
+                                                iconRes = slotIcon,
+                                                isSelected = isSelected,
+                                                enabled = isEnabled,
+                                                isConfigurable = false,
+                                                onClick = {
+                                                    if (!PermissionUtils.isAccessibilityShortcutServiceEnabled(context, slot)) {
+                                                        val promptRes = when (slot) {
+                                                            1 -> R.string.diy_enable_accessibility_shortcut_1_prompt
+                                                            2 -> R.string.diy_enable_accessibility_shortcut_2_prompt
+                                                            3 -> R.string.diy_enable_accessibility_shortcut_3_prompt
+                                                            else -> R.string.diy_enable_accessibility_shortcut_1_prompt
+                                                        }
+                                                        Toast.makeText(context, context.getString(promptRes), Toast.LENGTH_LONG).show()
+                                                        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                                                            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                                                        }
+                                                        context.startActivity(intent)
+                                                    }
+                                                    selectedAccessibilitySlot = slot
+                                                },
+                                            )
+                                        }
+                                    }
+                                    Spacer(
+                                        modifier =
+                                            Modifier.height(
+                                                WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 80.dp,
+                                            ),
+                                    )
+                                }
+                            } else if (
+                                automationType == Automation.Type.ACTION_SHORTCUT ||
+                                automationType == Automation.Type.PIXEL_SEARCHBAR
+                            ) {
+                                val triggerScrollState = rememberScrollState()
+                                Column(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxSize()
+                                            .scrollMotionBlur(triggerScrollState, enabled = isMotionBlurEnabled)
+                                            .verticalScroll(triggerScrollState)
+                                            .padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                                ) {
+                                    Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
+                                    TranslatableText(
+                                        stringResId = R.string.diy_select_trigger,
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(horizontal = 12.dp),
+                                    )
+
+                                    AutomationTypePicker(
+                                        selected = automationType,
+                                        available = availableTypes,
+                                        onSelected = ::selectAutomationType,
+                                    )
+
+                                    RoundedCardContainer(spacing = 2.dp) {
+                                        val editorTitle =
+                                            when (automationType) {
+                                                Automation.Type.PIXEL_SEARCHBAR -> stringResource(R.string.diy_create_pixel_searchbar_title)
+                                                else -> stringResource(R.string.diy_create_action_shortcut_title)
+                                            }
+                                        val editorIcon =
+                                            when (automationType) {
+                                                Automation.Type.PIXEL_SEARCHBAR -> R.drawable.rounded_search_24
+                                                else -> R.drawable.rounded_rocket_launch_24
+                                            }
+                                        EditorActionItem(
+                                            title = editorTitle,
+                                            iconRes = editorIcon,
+                                            isSelected = true,
+                                            isConfigurable = false,
+                                            onClick = {},
+                                        )
+                                    }
+                                    Spacer(
+                                        modifier =
+                                            Modifier.height(
+                                                WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 80.dp,
+                                            ),
+                                    )
+                                }
+                            } else {
+                                val triggerStateScrollState = rememberScrollState()
+                                Column(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxSize()
+                                            .scrollMotionBlur(triggerStateScrollState, enabled = isMotionBlurEnabled)
+                                            .verticalScroll(triggerStateScrollState)
+                                            .padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                                ) {
+                                    Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
+                                    Text(
+                                        text =
+                                            stringResource(
+                                                if (automationType ==
+                                                    Automation.Type.TRIGGER
+                                                ) {
+                                                    R.string.diy_select_trigger
+                                                } else {
+                                                    R.string.diy_select_state
+                                                },
+                                            ),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(horizontal = 12.dp),
+                                    )
+
+                                    AutomationTypePicker(
+                                        selected = automationType,
+                                        available = availableTypes,
+                                        onSelected = ::selectAutomationType,
+                                    )
+
+                                    if (automationType == Automation.Type.TRIGGER) {
+                                        val triggerCategories =
+                                            remember(selectedTrigger) {
+                                                listOf(
+                                                    R.string.diy_category_system_screen to
+                                                        listOf(
+                                                            Trigger.ScreenOff,
+                                                            Trigger.ScreenOn,
+                                                            Trigger.DeviceUnlock,
+                                                        ),
+                                                    R.string.diy_category_battery_power to
+                                                        listOf(
+                                                            Trigger.ChargerConnected,
+                                                            Trigger.ChargerDisconnected,
+                                                            Trigger.PowerSavingOn,
+                                                            Trigger.PowerSavingOff,
+                                                            (selectedTrigger as? Trigger.SystemMetric)?.takeIf {
+                                                                it.metric ==
+                                                                    Metric.BATTERY_LEVEL
+                                                            }
+                                                                ?: Trigger.SystemMetric(metric = Metric.BATTERY_LEVEL),
+                                                        ),
+                                                    R.string.diy_category_connectivity to
+                                                        listOf(
+                                                            Trigger.BluetoothConnected(
+                                                                deviceAddress =
+                                                                    (selectedTrigger as? Trigger.BluetoothConnected)?.deviceAddress
+                                                                        ?: "",
+                                                                deviceName =
+                                                                    (selectedTrigger as? Trigger.BluetoothConnected)?.deviceName
+                                                                        ?: "",
+                                                            ),
+                                                            Trigger.BluetoothDisconnected(
+                                                                deviceAddress =
+                                                                    (selectedTrigger as? Trigger.BluetoothDisconnected)?.deviceAddress
+                                                                        ?: "",
+                                                                deviceName =
+                                                                    (selectedTrigger as? Trigger.BluetoothDisconnected)?.deviceName
+                                                                        ?: "",
+                                                            ),
+                                                            Trigger.WifiConnected(
+                                                                ssid = (selectedTrigger as? Trigger.WifiConnected)?.ssid ?: "",
+                                                            ),
+                                                            Trigger.WifiDisconnected(
+                                                                ssid =
+                                                                    (selectedTrigger as? Trigger.WifiDisconnected)?.ssid ?: "",
+                                                            ),
+                                                            Trigger.AndroidAutoConnected,
+                                                            Trigger.AndroidAutoDisconnected,
+                                                        ),
+                                                    R.string.diy_category_notifications to
+                                                        listOf(
+                                                            (selectedTrigger as? Trigger.NotificationReceived)
+                                                                ?: Trigger.NotificationReceived(),
+                                                            Trigger.DndOn,
+                                                            Trigger.DndOff,
+                                                        ),
+                                                    R.string.diy_category_location to
+                                                        listOf(
+                                                            (selectedTrigger as? Trigger.ArriveAtLocation) ?: Trigger.ArriveAtLocation(),
+                                                            (selectedTrigger as? Trigger.LeaveLocation) ?: Trigger.LeaveLocation(),
+                                                        ),
+                                                    R.string.diy_category_time_schedule to
+                                                        listOf(
+                                                            Trigger.Schedule(
+                                                                hour = (selectedTrigger as? Trigger.Schedule)?.hour ?: 0,
+                                                                minute = (selectedTrigger as? Trigger.Schedule)?.minute ?: 0,
+                                                                days =
+                                                                    (selectedTrigger as? Trigger.Schedule)?.days ?: emptySet(),
+                                                            ),
+                                                        ),
+                                                )
+                                            }
+
+                                        var expandedTriggerCategory by remember {
+                                            mutableStateOf<Int?>(
+                                                triggerCategories
+                                                    .firstOrNull { (_, list) ->
+                                                        list.any {
+                                                            selectedTrigger != null &&
+                                                                it::class == selectedTrigger!!::class &&
+                                                                (
+                                                                    it !is Trigger.SystemMetric ||
+                                                                        (selectedTrigger as? Trigger.SystemMetric)?.metric ==
+                                                                        it.metric
+                                                                )
+                                                        }
+                                                    }?.first ?: triggerCategories.firstOrNull()?.first,
+                                            )
+                                        }
+
+                                        triggerCategories.forEach { (categoryTitleRes, triggerList) ->
+                                            CategoryExpandableSection(
+                                                title = stringResource(categoryTitleRes),
+                                                itemCount = triggerList.size,
+                                                isExpanded = expandedTriggerCategory == categoryTitleRes,
+                                                onToggleExpand = {
+                                                    expandedTriggerCategory =
+                                                        if (expandedTriggerCategory ==
+                                                            categoryTitleRes
+                                                        ) {
+                                                            null
+                                                        } else {
+                                                            categoryTitleRes
+                                                        }
+                                                },
+                                            ) {
+                                                triggerList.forEach { trigger ->
+                                                    val isSelected =
+                                                        selectedTrigger != null &&
+                                                            selectedTrigger!!::class == trigger::class &&
+                                                            (
+                                                                trigger !is Trigger.SystemMetric ||
+                                                                    (selectedTrigger as? Trigger.SystemMetric)?.metric ==
+                                                                    trigger.metric
+                                                            )
+                                                    EditorActionItem(
+                                                        title = stringResource(trigger.title),
+                                                        iconRes = trigger.icon,
+                                                        isSelected = isSelected,
+                                                        isConfigurable = trigger.isConfigurable,
+                                                        onClick = {
+                                                            if (trigger is Trigger.ArriveAtLocation || trigger is Trigger.LeaveLocation) {
+                                                                editingLocationTrigger = trigger
+                                                            } else {
+                                                                selectedTrigger = trigger
+                                                            }
+                                                        },
+                                                        onSettingsClick = {
+                                                            when (trigger) {
+                                                                is Trigger.Schedule -> showTimeSettings = true
+                                                                is Trigger.BluetoothConnected, is Trigger.BluetoothDisconnected ->
+                                                                    showBluetoothSettings =
+                                                                        true
+                                                                is Trigger.WifiConnected, is Trigger.WifiDisconnected ->
+                                                                    showWifiSettings =
+                                                                        true
+                                                                is Trigger.NotificationReceived -> showNotificationTriggerSettings = true
+                                                                is Trigger.ArriveAtLocation, is Trigger.LeaveLocation -> editingLocationTrigger = trigger
+                                                                is Trigger.SystemMetric -> {
+                                                                    selectedTrigger = trigger
+                                                                    showSystemMetricSettings = true
+                                                                }
+                                                                else -> {}
+                                                            }
+                                                        },
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        val stateCategories =
+                                            remember(selectedState) {
+                                                listOf(
+                                                    R.string.diy_category_battery_power to
+                                                        listOf(
+                                                            DIYState.Charging,
+                                                            DIYState.PowerSaving,
+                                                            (selectedState as? DIYState.SystemMetric)?.takeIf {
+                                                                it.metric ==
+                                                                    Metric.BATTERY_LEVEL
+                                                            }
+                                                                ?: DIYState.SystemMetric(metric = Metric.BATTERY_LEVEL),
+                                                        ),
+                                                    R.string.diy_category_system_screen to
+                                                        listOf(
+                                                            DIYState.ScreenOn,
+                                                        ),
+                                                    R.string.diy_category_time_schedule to
+                                                        listOf(
+                                                            DIYState.TimePeriod(
+                                                                startHour =
+                                                                    (selectedState as? DIYState.TimePeriod)?.startHour ?: 0,
+                                                                startMinute =
+                                                                    (selectedState as? DIYState.TimePeriod)?.startMinute ?: 0,
+                                                                endHour = (selectedState as? DIYState.TimePeriod)?.endHour ?: 0,
+                                                                endMinute =
+                                                                    (selectedState as? DIYState.TimePeriod)?.endMinute ?: 0,
+                                                                days =
+                                                                    (selectedState as? DIYState.TimePeriod)?.days ?: emptySet(),
+                                                            ),
+                                                        ),
+                                                    R.string.diy_category_calendar to
+                                                        listOf(
+                                                            (selectedState as? DIYState.CalendarEvent) ?: DIYState.CalendarEvent(),
+                                                        ),
+                                                )
+                                            }
+
+                                        var expandedStateCategory by remember {
+                                            mutableStateOf<Int?>(
+                                                stateCategories
+                                                    .firstOrNull { (_, list) ->
+                                                        list.any {
+                                                            selectedState != null &&
+                                                                it::class == selectedState!!::class &&
+                                                                (
+                                                                    it !is DIYState.SystemMetric ||
+                                                                        (selectedState as? DIYState.SystemMetric)?.metric ==
+                                                                        it.metric
+                                                                )
+                                                        }
+                                                    }?.first ?: stateCategories.firstOrNull()?.first,
+                                            )
+                                        }
+
+                                        stateCategories.forEach { (categoryTitleRes, stateList) ->
+                                            CategoryExpandableSection(
+                                                title = stringResource(categoryTitleRes),
+                                                itemCount = stateList.size,
+                                                isExpanded = expandedStateCategory == categoryTitleRes,
+                                                onToggleExpand = {
+                                                    expandedStateCategory =
+                                                        if (expandedStateCategory ==
+                                                            categoryTitleRes
+                                                        ) {
+                                                            null
+                                                        } else {
+                                                            categoryTitleRes
+                                                        }
+                                                },
+                                            ) {
+                                                stateList.forEach { state ->
+                                                    val isSelected =
+                                                        selectedState != null &&
+                                                            selectedState!!::class == state::class &&
+                                                            (
+                                                                state !is DIYState.SystemMetric ||
+                                                                    (selectedState as? DIYState.SystemMetric)?.metric ==
+                                                                    state.metric
+                                                            )
+                                                    EditorActionItem(
+                                                        title = stringResource(state.title),
+                                                        iconRes = state.icon,
+                                                        isSelected = isSelected,
+                                                        onClick = { selectedState = state },
+                                                        isConfigurable =
+                                                            state is DIYState.TimePeriod ||
+                                                                state is DIYState.CalendarEvent ||
+                                                                state is DIYState.SystemMetric,
+                                                        onSettingsClick = {
+                                                            if (state is DIYState.TimePeriod) {
+                                                                showTimeSettings = true
+                                                            }
+                                                            if (state is DIYState.CalendarEvent) {
+                                                                selectedState = state
+                                                                showCalendarStateSettings = true
+                                                            }
+                                                            if (state is DIYState.SystemMetric) {
+                                                                selectedState = state
+                                                                showSystemMetricSettings = true
+                                                            }
+                                                        },
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
                                     Spacer(
                                         modifier =
                                             Modifier.height(
@@ -1343,36 +1230,105 @@ fun AutomationEditorScreen(
                                     )
                                 }
                             }
+                        } else {
+                            // PAGE 1: Action Picker
+                            val actionScrollState = rememberScrollState()
+                            Column(
+                                modifier =
+                                    Modifier
+                                        .fillMaxSize()
+                                        .scrollMotionBlur(actionScrollState, enabled = isMotionBlurEnabled)
+                                        .verticalScroll(actionScrollState)
+                                        .padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(16.dp),
+                            ) {
+                                Spacer(modifier = Modifier.height(statusBarHeight + 4.dp))
+                                TranslatableText(
+                                    stringResId = R.string.diy_select_action,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(horizontal = 12.dp),
+                                )
 
-                            if (!isCurrentSelected) {
-                                Box(
-                                    modifier =
-                                        Modifier
-                                            .fillMaxSize()
-                                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.85f))
-                                            .clickable {
-                                                HapticUtil.performUIHaptic(view)
-                                                coroutineScope.launch {
-                                                    carouselState.animateScrollToItem(index)
-                                                }
-                                            },
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Icon(
-                                        painter =
-                                            painterResource(
-                                                id =
-                                                    if (index > carouselState.currentItem) {
-                                                        R.drawable.rounded_chevron_forward_24
-                                                    } else {
-                                                        R.drawable.rounded_chevron_backward_24
-                                                    },
-                                            ),
-                                        contentDescription = stringResource(R.string.action_expand),
-                                        tint = MaterialTheme.colorScheme.onPrimary,
-                                        modifier = Modifier.size(36.dp),
+                                if (automationType == Automation.Type.STATE || automationType == Automation.Type.APP) {
+                                    // Tabs for In/Out
+                                    val options =
+                                        listOf(
+                                            stringResource(R.string.diy_in_action_label),
+                                            stringResource(R.string.diy_out_action_label),
+                                        )
+                                    SegmentedPicker(
+                                        items = options,
+                                        selectedItem = options[selectedActionTab],
+                                        onItemSelected = {
+                                            HapticUtil.performUIHaptic(view)
+                                            selectedActionTab = options.indexOf(it)
+                                        },
+                                        labelProvider = { it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        cornerShape = MaterialTheme.shapes.extraExtraLarge.bottomEnd,
                                     )
                                 }
+
+                                val isInOut = automationType == Automation.Type.STATE || automationType == Automation.Type.APP
+                                ActionSequenceEditor(
+                                    viewModel = viewModel,
+                                    actions =
+                                        when {
+                                            !isInOut -> selectedActions
+                                            selectedActionTab == 0 -> selectedInActions
+                                            else -> selectedOutActions
+                                        },
+                                    onActionsChange = {
+                                        when {
+                                            !isInOut -> selectedActions = it
+                                            selectedActionTab == 0 -> selectedInActions = it
+                                            else -> selectedOutActions = it
+                                        }
+                                    },
+                                    screenOnOnly = false,
+                                    listKey = if (isInOut) selectedActionTab else automationType,
+                                    emptyText = stringResource(R.string.diy_no_actions),
+                                    categories = remember { ActionRegistry.getCategories() },
+                                )
+                                Spacer(
+                                    modifier =
+                                        Modifier.height(
+                                            WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 80.dp,
+                                        ),
+                                )
+                            }
+                        }
+
+                        if (!isCurrentSelected) {
+                            Box(
+                                modifier =
+                                    Modifier
+                                        .fillMaxSize()
+                                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.85f))
+                                        .clickable {
+                                            HapticUtil.performUIHaptic(view)
+                                            coroutineScope.launch {
+                                                carouselState.animateScrollToItem(index)
+                                            }
+                                        },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    painter =
+                                        painterResource(
+                                            id =
+                                                if (index > carouselState.currentItem) {
+                                                    R.drawable.rounded_chevron_forward_24
+                                                } else {
+                                                    R.drawable.rounded_chevron_backward_24
+                                                },
+                                        ),
+                                    contentDescription = stringResource(R.string.action_expand),
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.size(36.dp),
+                                )
                             }
                         }
                     }

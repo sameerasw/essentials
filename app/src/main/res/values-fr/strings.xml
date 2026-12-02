@@ -1575,8 +1575,6 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="feat_sim_names_desc">Modifiez le nom de l\'opérateur associé aux cartes SIM actives</string>
     <string name="feat_safe_volume_title">Désactiver l\'alerte de niveau sonore</string>
     <string name="feat_safe_volume_desc">Désactive l\'alerte de volume sonore</string>
-    <string name="feat_watch_wireless_debugging_title">Déboguage sans-fil</string>
-    <string name="feat_watch_wireless_debugging_desc">Activer à distance</string>
     <string name="feat_watch_controls_title">Personnaliser</string>
     <string name="feat_watch_controls_desc">Modifier les contrôles de l\'application WearOS</string>
     <string name="feat_sync_sound_mode_title">Synchroniser mode son</string>
@@ -1851,7 +1849,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="about_desc_mobile_data_always_on">Keeps mobile data active even while connected to Wi-Fi.\n\nThis lets your phone switch to mobile data instantly when the Wi-Fi connection gets weak or drops, at the cost of some extra battery use.</string>
     <string name="about_desc_wireless_display_certification">Shows the hidden wireless display certification options in Android\'s developer settings.\n\nThese options expose extra Wi-Fi display (Miracast) settings for testing and troubleshooting casting.</string>
     <string name="about_desc_sim_names">Rename the carrier display name shown for your active SIM cards.\n\nUseful to tell SIMs apart or to replace a carrier name you do not like. Requires advanced permissions such as Shizuku or root.</string>
-    <string name="about_desc_watch_wireless_debugging">Turn on wireless debugging on your watch remotely from your phone.\n\nThis saves you from digging through the watch\'s developer options when you want to connect over ADB.</string>
     <string name="about_desc_watch_esim_install">Install an eSIM on your Pixel Watch even in regions where it is not officially supported.\n\nExperimental. It relies on a hidden screen in the Pixel Watch app that may change, and installation success cannot be confirmed here.</string>
     <string name="about_desc_sync_sound_mode">Automatically keeps your watch sound mode in sync with your phone.\n\nWhen you switch your phone between sound, vibrate and silent, your watch follows.</string>
     <string name="about_desc_sync_location_reached">Sends your Are we there yet status to your watch.\n\nThe status is shown in the device tile so you can see how close you are to your destination right from your wrist.</string>
@@ -2093,4 +2090,7 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="settings_genai_automation_desc">Utilisé sur votre smartphone Gemini Nano pour vous aidez à créé des automatismes selon les descriptions.</string>
     <string name="subreddit_description">Un lieu d\'échange sur Essentials et mes autres applications. Rejoignez la communauté, contribuez aux projets, obtenez de l\'aide et apprenez plein de choses ! ( ´ ▽ ` )ﾉ</string>
     <string name="perm_local_network_desc">Android 17 empêche les applications de communiquer avec des appareils présents sur votre réseau Wi-Fi, sauf si vous les y autorisez. Essentials a besoin de cette autorisation pour interagir avec votre montre via le réseau local.</string>
+    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
+    <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
 </resources>

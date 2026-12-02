@@ -73,6 +73,8 @@ class EssentialsApp : Application() {
             .initialize(this)
         com.sameerasw.essentials.utils.LogManager
             .init(this)
+        com.sameerasw.essentials.utils.network.WeakWifiKeeper
+            .init(this)
 
         // Init Automation
         com.sameerasw.essentials.domain.diy.DIYRepository
@@ -94,7 +96,13 @@ class EssentialsApp : Application() {
         com.sameerasw.essentials.appfunctions.AppFunctionAvailabilityManager
             .updateAvailability(this)
 
-        initSentry()
+        Thread({ initSentry() }, "essentials-sentry-init").start()
+        CoroutineScope(Dispatchers.IO).launch {
+            if (com.sameerasw.essentials.utils.ShellUtils.isRootEnabled(this@EssentialsApp)) {
+                com.sameerasw.essentials.utils.RootUtils
+                    .isRootPermissionGranted()
+            }
+        }
 
         val intentFilter =
             IntentFilter().apply {
@@ -137,7 +145,19 @@ class EssentialsApp : Application() {
                 try {
                     val throwable = event.throwable
                     val threadName = event.threads?.firstOrNull()?.name ?: Thread.currentThread().name
-                    val message = event.message?.formatted ?: event.exceptions?.firstOrNull()?.value
+                    val anrStack =
+                        if (throwable == null) {
+                            event.exceptions
+                                ?.firstOrNull()
+                                ?.stacktrace
+                                ?.frames
+                                ?.joinToString("\n") { "    at ${it.module ?: ""}.${it.function ?: ""}(${it.filename ?: ""}:${it.lineno ?: 0})" }
+                        } else {
+                            null
+                        }
+                    val message =
+                        listOfNotNull(event.message?.formatted ?: event.exceptions?.firstOrNull()?.value, anrStack)
+                            .joinToString("\n")
                     com.sameerasw.essentials.utils.LogManager.saveCrashReport(
                         context = this@EssentialsApp,
                         threadName = threadName,

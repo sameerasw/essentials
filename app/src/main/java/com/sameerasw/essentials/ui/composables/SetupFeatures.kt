@@ -102,6 +102,7 @@ import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
@@ -383,9 +384,11 @@ fun SetupFeatures(
                                     description = R.string.perm_root_desc,
                                     dependentFeatures = listOf(R.string.feat_screen_locked_security_title),
                                     action = {
-                                        viewModel.isRootPermissionGranted.value =
-                                            com.sameerasw.essentials.utils.RootUtils
-                                                .isRootPermissionGranted()
+                                        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                                            viewModel.isRootPermissionGranted.value =
+                                                com.sameerasw.essentials.utils.RootUtils
+                                                    .requestRootPermission()
+                                        }
                                     },
                                     isGranted = isRootPermissionGranted,
                                 ),
@@ -704,9 +707,11 @@ fun SetupFeatures(
                                     description = R.string.perm_root_desc,
                                     dependentFeatures = listOf(R.string.feat_screen_locked_security_title),
                                     action = {
-                                        viewModel.isRootPermissionGranted.value =
-                                            com.sameerasw.essentials.utils.RootUtils
-                                                .isRootPermissionGranted()
+                                        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                                            viewModel.isRootPermissionGranted.value =
+                                                com.sameerasw.essentials.utils.RootUtils
+                                                    .requestRootPermission()
+                                        }
                                     },
                                     isGranted = isRootPermissionGranted,
                                 ),
