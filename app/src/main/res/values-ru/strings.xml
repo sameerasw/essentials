@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="label_customization">Customization</string>
+    <string name="label_customization">Настройка </string>
     <string name="label_beta">БЕТА</string>
     <string name="shut_up_attempt_shizuku_restart">Attempt Shizuku restart</string>
     <string name="shut_up_shizuku_restart_warning_title">Shizuku Restart Warning</string>
@@ -132,7 +132,7 @@
     <string name="essentials_on_display_respect_notifications_desc">Выключать для показа новых сообщений</string>
     <string name="essentials_on_display_random_shapes_title">Случайные фигуры</string>
     <string name="essentials_on_display_random_shapes_desc">Использовать различные фигуры Material 3 для обложки альбома</string>
-    <string name="essentials_on_display_album_art_title">Album art</string>
+    <string name="essentials_on_display_album_art_title">Альбомы </string>
     <string name="essentials_on_display_clock_title">Clock</string>
     <string name="essentials_on_display_force_fill_while_charging_title">Всегда использовать при зарядке</string>
     <string name="essentials_on_display_force_fill_while_charging_desc">Принудительное заполнение при зарядке независимо от выбранного режима</string>
@@ -670,7 +670,7 @@
     <string name="perm_action_check">Проверить</string>
     <string name="perm_action_enable">Включить в настройках</string>
     <string name="perm_action_how_to">Как предоставить</string>
-    <string name="perm_action_granted">Granted</string>
+    <string name="perm_action_granted">Выдан</string>
     <string name="perm_battery_optimization_title">Оптимизация батареи</string>
     <string name="perm_battery_optimization_desc">Убедитесь, что служба не отключена системой для экономии энергии.</string>
     <!-- Tabs -->
@@ -840,7 +840,11 @@
     <string name="about_desc_bubbles">Включите или отключите плавающие всплывающие уведомления.\n\nБыстро переключайте общесистемные настройки для всплывающих окон разговоров.</string>
     <string name="about_desc_sensitive_content">Скрыть конфиденциальное содержимое на экране блокировки.\n\nПереключите, будет ли отображаться или скрываться содержимое уведомлений, когда ваше устройство заблокировано.</string>
     <string name="about_desc_tap_to_wake">Переключите функцию пробуждения нажатием.\n\nВключите или отключите возможность пробуждения экрана нажатием.</string>
-    <string name="about_desc_aod">Control the Always On Display from one place. Turn it on or off, and quickly check the time, notifications and other info at a glance while the screen is off.\n\nYou can also force it to turn off when there are no notifications, and show your wallpaper behind the clock using an overlay.\n\nWriting secure settings permission is required to toggle it, and accessibility is needed for the force turn off option.</string>
+    <string name="about_desc_aod">Управляйте Always On Display из одного места. Включите или выключите его и быстро проверьте время, уведомления и другую информацию на первый взгляд, пока экран выключен.
+
+Вы также можете заставить его отключиться, когда нет уведомлений, и показать свои обои за часами с помощью наложения.
+
+Для его переключения требуется разрешение на написание безопасных настроек, а для опции принудительного отключения необходима доступность. </string>
     <string name="about_desc_notification_glance">Автоматически управляйте функцией Всегда на дисплее на основе ваших уведомлений. Когда сообщение или оповещение поступает из выбранного приложения, AOD будет оставаться включенным до тех пор, пока вы не закроете уведомление, гарантируя, что вы никогда не пропустите важную информацию, не тратя заряд батареи при отсутствии оповещений.</string>
     <string name="about_desc_mono_audio">Объедините аудио в моно.\n\nПолезно при использовании одного наушника или в целях доступности.</string>
     <string name="about_desc_flashlight_tile">Включите фонарик.\n\nДлительное нажатие открывает элементы управления для регулировки интенсивности, для чего может потребоваться аппаратная реализация, которой может не хватать на некоторых устройствах.</string>
@@ -1403,7 +1407,7 @@
     <string name="refresh_rate_peak_title">Пиковая частоты обновления </string>
     <string name="refresh_rate_peak_desc">Выберите наибольшую частоту обновления которую дисплей может использовать</string>
     <string name="refresh_rate_system_default">System</string>
-    <string name="refresh_rate_reset_desc">Remove the custom override and return to the system default refresh behavior</string>
+    <string name="refresh_rate_reset_desc">Удалите пользовательский обход и вернитесь к поведению обновления системы по умолчанию </string>
     <string name="msg_refresh_rate_permission_required">Shizuku permission required to adjust refresh rate</string>
     <string name="search_refresh_rate_mode_title">Refresh Rate Mode</string>
     <string name="search_refresh_rate_mode_desc">Switch between fixed and ranged refresh rate control</string>
@@ -1536,7 +1540,7 @@
     <string name="lock_screen_clock_metro">Metro</string>
     <string name="lock_screen_clock_numoverlap">Number Overlap</string>
     <string name="lock_screen_clock_weather">Погода</string>
-    <string name="lock_screen_clock_select_label">Select Clock Style</string>
+    <string name="lock_screen_clock_select_label">Выберите стиль часов</string>
     <string name="lock_screen_clock_current_label">Current</string>
     <string name="lock_screen_clock_apply_label">Apply</string>
     <string name="lock_screen_clock_applied_toast">Clock style applied</string>
@@ -1548,7 +1552,7 @@
     <string name="label_roundness">Скруглённость</string>
     <string name="label_color_tone">Яркость</string>
     <string name="label_variation">Variation</string>
-    <string name="label_color">Color</string>
+    <string name="label_color">Цвет</string>
     <string name="label_style_font">Style &amp; Font</string>
     <string name="about_title">Об этом</string>
     <string name="color_default">Default</string>
@@ -1894,7 +1898,7 @@
     <string name="island_section_interactions">Взаимодействия</string>
     <string name="island_section_gestures">Жесты</string>
     <string name="island_section_expanded">Расширенный остров</string>
-    <string name="island_section_landscape">Пейзаж</string>
+    <string name="island_section_landscape">Горизонтальный режим </string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1930,7 +1934,7 @@
     <string name="about_desc_conscious_gate">Добавляет короткий экран осознанного контроля перед открытием приложений, к которым вы решили подходить более осознанно, например, соц сетей
 
 Кнопка Продолжить остается неактивной в течение нескольких секунд, чтобы у вас было время принять решение, и при желании пауза может появиться снова, если вы продолжите использовать приложение после истечения установленного времени</string>
-    <string name="perm_contacts_title">Разрешение на контакты</string>
+    <string name="perm_contacts_title">Контакты</string>
     <string name="perm_contacts_desc">Чтобы показывать контакты в результатах Pixel Search, Essentials требуется доступ к вашим контактам.</string>
     <string name="perm_install_packages_title">Установка неизвестных приложений</string>
     <string name="perm_install_packages_desc">Требуется для автоматического скачивания и установки обновлений приложения</string>
@@ -2130,7 +2134,7 @@
     <string name="notification_lighting_ripple_wave_size_title">Размер волны</string>
     <string name="island_landscape_top_spacing_title">Расстояние от верха</string>
     <string name="island_bond_edge_title">Склеивание с выемкой в неактивном состоянии</string>
-    <string name="island_bond_scale_title">Bonded island scale</string>
+    <string name="island_bond_scale_title">Масштаб острова </string>
     <string name="island_always_bond_title">Always bond with notch</string>
     <string name="island_bond_keep_gap_title">Keep camera gap</string>
     <string name="island_hide_status_bar_title">Скрыть строку состояния</string>
@@ -2227,11 +2231,8 @@
     <string name="about_desc_widget_stack">Поместите несколько виджетов из любого приложения в одно место на главном экране.
 
 Стек переключается на следующий виджет на таймере, или вы можете переключиться со стрелками под ним. Виджеты, которые показывают список прокрутки, такие как календарная повестка дня, не могут быть показаны в стеке. </string>
-    <string name="about_desc_pixel_searchbar">Замените панель поиска Pixel Launcher по умолчанию на главном экране. Вы можете настроить контент, чтобы показывать либо ничего (пусто), либо текущую дату.
-
-Обратите внимание, что включение этого может сломать виджеты Pixel Launcher At a Glance (такие как спортивные и финансовые виджеты).
-
-И настройка, возможно, придётся применять несколько раз, чтобы она вступила в силу. </string>
+    <string name="about_desc_pixel_searchbar">Замените панель поиска Pixel Launcher по умолчанию на главном экране. Вы можете настроить контент, чтобы показывать либо ничего (пусто), либо текущую дату. Обратите внимание, что включение этого может сломать виджеты Pixel Launcher At a Glance (такие как спортивные и финансовые виджеты). И настройка, возможно, придётся применять несколько раз, чтобы она вступила в силу.
+Обязательно прочитайте предупреждение!</string>
     <string name="about_desc_power_battery">Тонкая настройка внутренней политики Android Battery Saver. Настройте поведение, такое как ограничение яркости, дроссирование местоположения, переключатель вибрации, отсрочки фоновой синхронизации и состояния датчика при включении экономии батареи. </string>
     <string name="about_desc_data_sim">Переключите мобильные данные на следующую активную SIM-карту. Требуется разрешение состояния телефона Red и либо Shizuku, либо корень; выбранная SIM-карта также включена для мобильных данных. </string>
     <string name="tile_data_sim">SIM-карта данных </string>
@@ -2254,7 +2255,7 @@
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Не сворачивать</string>
     <string name="island_transparency_title">Прозрачность острова </string>
-    <string name="island_transparency_intensity_title">Transparency intensity</string>
+    <string name="island_transparency_intensity_title">Интенсивность прозрачности </string>
     <string name="island_backdrop_blur_title">Фонарное размытие </string>
     <string name="island_backdrop_blur_incompatible_chip">Device is reporting incompatible</string>
     <string name="island_backdrop_blur_unavailable_os">Backdrop blur needs Android 12 or newer. This device runs an older version, so the system can\'t blur what is behind the island.</string>
@@ -2271,7 +2272,15 @@
     <string name="island_animation_speed_title">Скорость анимации </string>
     <string name="app_icon_gta">6</string>
     <string name="island_notif_lock_hidden_title">Hidden</string>
-    <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
+    <string name="text_snippets_how_to_use">1. Включите текстовые фрагменты и предоставьте разрешение на доступность, чтобы ярлыки могли расширяться в любом приложении.
+
+2. Выберите приставку триггера: ; : @@ или пробел.
+
+3. Нажмите на кнопку +, чтобы добавить фрагмент. Введите ключевое слово без пробелов и текст, в который оно должно расширяться.
+
+4. Введите префикс, за которым следует ключевое слово, например ;brb, чтобы расширить его. С префиксом пробела введите ключевое слово и нажмите пробел.
+
+Советы: ключевые слова расширяются только в начале слова, поэтому URL-адреса и время остаются в покое. Поля пароля всегда игнорируются. Некоторые приложения не позволяют заменять текст и не будут расширять фрагменты. </string>
     <string name="duo_section_what_to_show">Что показать</string>
     <string name="island_progressive_blur_title">Прогрессивная анимация размытия </string>
     <string name="instruction_section_freezetags_title">Замораживание приложений и умное замораживание </string>
@@ -2309,7 +2318,7 @@
 
 Если вы измените эти значения, ваша пользовательская политика экономии батареи вступит в силу в следующий раз, когда будет включён Battery Saver. Вы можете сбросить до дефолта в любое время, используя кнопку в нижней части экрана. Для написания этих конфигураций системы требуется разрешение WRITE_SECURE_SETTINGS. </string>
     <string name="privileged_mode_auto">Авто</string>
-    <string name="privileged_mode_root">Рут</string>
+    <string name="privileged_mode_root">Root</string>
     <string name="privileged_mode_porter">Портер </string>
     <string name="shizuku_auth_token_label">Токен авторизации Shizuku</string>
     <string name="shizuku_auth_token_help">В сидзуку, в разделе «Контролирование Shizuku с приложениями автоматизации», откройте «Просмотр интенсивно», скопируйте и вставьте токен авторства из раздела «Дополнительные услуги». Это позволяет Essentials автоматизировать и перезапускать Сидзуку по требованию в таких функциях, как Shut-Up</string>
@@ -2471,7 +2480,7 @@
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_gesture_hints_title">Показать жесты </string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
     <string name="action_got_it">Понял</string>
     <string name="island_reorder_hide_line">Drag below to hide</string>
@@ -2499,7 +2508,7 @@
     <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
     <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
     <string name="island_calendar_icon_only_title">Icon only</string>
-    <string name="config_share_row_title">Share my config</string>
+    <string name="config_share_row_title">Поделится своим конфигом </string>
     <string name="config_share_action_share">Share</string>
     <string name="config_share_action_import">Import</string>
     <string name="config_share_save_file">Save to file</string>
@@ -2553,7 +2562,7 @@
     <string name="diy_action_show_taps_on">Turn On Show Taps</string>
     <string name="diy_action_show_taps_off">Turn Off Show Taps</string>
     <string name="diy_action_show_taps_toggle">Toggle Show Taps</string>
-    <string name="island_camera_gap_toggle_title">Camera gap</string>
+    <string name="island_camera_gap_toggle_title">Зазор камеры </string>
     <string name="island_starlink_status_color_title">Status colors</string>
     <string name="island_starlink_offline">Offline</string>
     <string name="tour_toolbar">Long press the toolbar to customize it</string>
@@ -2583,12 +2592,12 @@
     <string name="auto_backup_title">Автоматическая резервная копия настроек</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
+    <string name="feat_app_ops_title">Разрешения приложений</string>
+    <string name="feat_app_ops_desc">Контролируйте, что разрешено делать каждому приложению </string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
-    <string name="app_ops_apps_page">Apps</string>
-    <string name="app_ops_ops_page">Operations</string>
-    <string name="app_ops_system_apps">System apps</string>
+    <string name="app_ops_apps_page">Приложения </string>
+    <string name="app_ops_ops_page">Операции</string>
+    <string name="app_ops_system_apps">Системные приложения</string>
     <string name="app_ops_scanning">Reading app ops…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
     <string name="app_ops_changed_count">%1$d changed</string>
@@ -2636,4 +2645,36 @@
     <string name="island_lock_mode_unlocked_keyguard">Разблокировано на экране блокировки</string>
     <string name="island_device_state_unlocked">Разблокировано</string>
     <string name="island_device_state_desc">Показывать состояние блокировки устройства</string>
+    <string name="feat_watch_wireless_debugging_title">Беспроводная отладка</string>
+    <string name="feat_watch_wireless_debugging_desc">Включить дистанционно</string>
+    <string name="about_desc_watch_wireless_debugging">Turn on wireless debugging on your watch remotely from your phone.\n\nThis saves you from digging through the watch\'s developer options when you want to connect over ADB.</string>
+    <string name="island_notif_themed_bubble_title">Цветные пузыри иконки приложения </string>
+    <string name="perm_local_network_title">Доступ к локальной сети </string>
+    <string name="perm_sensitive_notifications_title">Прочтитать чувствительные уведомления </string>
+    <string name="tile_url_shortener">Сокращение URL </string>
+    <string name="feat_text_snippets_desc">Расширить текст</string>
+    <string name="about_desc_text_snippets">Создавайте настраиваемые ярлыки, которые расширяются до полных фраз, ссылок или шаблонов, когда вы вводите префикс триггера (например;, : или @) или нажимаете пробел. </string>
+    <string name="pixel_searchbar_tap_action">Действие при нажатии</string>
+    <string name="pixel_search_results_title">Результаты поиска </string>
+    <string name="pixel_searchbar_style_empty">Ничего</string>
+    <string name="pixel_searchbar_style_date">Дата</string>
+    <string name="diy_volume_channel_music">Музыка</string>
+    <string name="pixel_search_results_media_title">Фотографии и видео </string>
+    <string name="pixel_search_results_media_desc">Поиск фотографий, видео и GIF </string>
+    <string name="pixel_search_results_apps_desc">Поиск и запуск установленных приложений </string>
+    <string name="pixel_search_results_files_title">Файлы и документы </string>
+    <string name="pixel_search_results_files_desc">Поиск документов, аудио и загруженных файлов </string>
+    <string name="pixel_search_results_contacts_desc">Найдите контакты с помощью быстрых звонков и сообщений </string>
+    <string name="pixel_search_results_settings_title">Настройки Essentials</string>
+    <string name="pixel_search_results_shortcuts_title">Ярлыки </string>
+    <string name="pixel_search_results_shortcuts_desc">Поиск быстрых действий и ярлыков запуска </string>
+    <string name="pixel_search_results_web_title">Веб-поиск </string>
+    <string name="pixel_search_results_web_desc">Показать варианты поиска в Google или браузере по умолчанию </string>
+    <string name="pixel_search_use_bubbles_title">Используйте пузыри для поиска в Интернете </string>
+    <string name="pixel_search_use_bubbles_desc">Откройте результаты поиска и ссылки в наложениях плавающего пузыря </string>
+    <string name="qs_tiles_long_press_add">Зажмите на плитке чтоб добавить</string>
+    <string name="qs_tiles_widget_name">Любимые плитки </string>
+    <string name="qs_tiles_long_press_info">Длинно нажмите на плитку, чтобы увидеть, что она делает (или перевести и помочь Essentials)</string>
+    <string name="qs_tiles_widget_empty_state">Любимые плитки ещё не закреплены. Обычные тоже. Зажми чтоб прикрепить несколько!!</string>
+    <string name="sim_names_carrier_label">Имя оператора</string>
 </resources>
