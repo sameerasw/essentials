@@ -93,7 +93,7 @@
     <string name="flashlight_options_title">Taschenlampenoptionen</string>
     <string name="flashlight_options_desc">Passe Überblendungen und andere Einstellungen an</string>
     <string name="setting_pitch_black_theme_title">Tiefschwarzes Design</string>
-    <string name="setting_app_color_title">App color</string>
+    <string name="setting_app_color_title">App Farbe</string>
     <string name="setting_use_system_font_title">Use system font</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
@@ -274,7 +274,7 @@
     <string name="tile_sensitive_content">Sensible Inhalte</string>
     <string name="tile_tap_to_wake">Tippen zum Aufwecken</string>
     <string name="tile_aod">Always-on-Display</string>
-    <string name="tile_caffeinate">Koffein</string>
+    <string name="tile_caffeinate">Kaffe </string>
     <string name="tile_sound_mode">Tonmodus</string>
     <string name="tile_notification_lighting">Benachrichtigungslicht</string>
     <string name="tile_dynamic_night_light">Dynamisches Nachtlicht</string>
@@ -933,8 +933,8 @@ ADB-Debugging-Zugriff direkt über die Schnelleinstellungen aktivieren oder deak
     <string name="diy_effect_dim_wallpaper">Hintergrund dimmen</string>
     <string name="diy_effect_night_mode">Nachtmodus</string>
     <string name="diy_device_effects_android_15_warning">Für diese Funktion ist Android 15 oder höher erforderlich.</string>
-    <string name="diy_device_effects_enabled">Aktiviert</string>
-    <string name="diy_device_effects_disabled">Deaktiviert</string>
+    <string name="diy_device_effects_enabled">An</string>
+    <string name="diy_device_effects_disabled">Aus</string>
     <string name="diy_action_sound_mode">Tonmodus</string>
     <string name="diy_sound_mode_desc">This action allows switching between Sound, Vibrate, and Silent modes based on triggers. It requires Do Not Disturb access.</string>
     <!-- About Section -->
@@ -2221,7 +2221,7 @@ Die Stufen können nur von der normalen Lautstärke abwärts, niemals darüber h
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
-    <string name="what_is_this">What is this?</string>
+    <string name="what_is_this">Was macht das? </string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
@@ -2330,7 +2330,7 @@ Die Stufen können nur von der normalen Lautstärke abwärts, niemals darüber h
     <string name="tour_reset_toast">Tour reset</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">App Ops</string>
+    <string name="feat_app_ops_title">App-Ops</string>
     <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
     <string name="app_ops_apps_page">Apps</string>
@@ -2359,7 +2359,7 @@ Die Stufen können nur von der normalen Lautstärke abwärts, niemals darüber h
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="setting_show_whats_new_title">Markiere, was heute neu ist.</string>
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
@@ -2372,4 +2372,15 @@ Die Stufen können nur von der normalen Lautstärke abwärts, niemals darüber h
     <string name="island_lock_mode_unlocked_keyguard">Entsperrt auf Sperrbildschirm</string>
     <string name="island_device_state_unlocked">Entsperrt</string>
     <string name="island_device_state_desc">Sperrstatus des Geräts anzeigen</string>
+    <string name="feat_watch_wireless_debugging_title">Drahtloses Debugging</string>
+    <string name="feat_watch_wireless_debugging_desc">Fernaktivierung</string>
+    <string name="watch_wireless_debugging_ip_title">IP-Addresse</string>
+    <string name="about_desc_watch_wireless_debugging">Turn on wireless debugging on your watch remotely from your phone.\n\nThis saves you from digging through the watch\'s developer options when you want to connect over ADB.</string>
+    <string name="tile_url_shortener">URL Verkürzen </string>
+    <string name="tile_default_launcher">Standart Launcher </string>
+    <string name="action_reset_snooze">Setze Snooz Einstellungen zurück </string>
+    <string name="settings_permissions_all">Alle Berechtigungsanforderungen </string>
+    <string name="label_notify_new_updates">Benachrichtigung bei Update </string>
+    <string name="diy_no_automations">Noch keine Automationen</string>
+    <string name="automation_channel_name">Automationen</string>
 </resources>
