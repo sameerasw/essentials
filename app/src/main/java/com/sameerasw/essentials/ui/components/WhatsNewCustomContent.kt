@@ -133,7 +133,7 @@ fun WhatsNewCustomContent(
     val context = LocalContext.current
     val view = LocalView.current
     val overcastInstalled = OvercastLink.isInstalled(context)
-    var expandedSection by rememberSaveable { mutableStateOf<Int?>(null) }
+    var expandedSection by rememberSaveable { mutableStateOf<Int?>(0) }
 
     LifecycleResumeEffect(Unit) {
         mainViewModel.check(context)
