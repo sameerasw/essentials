@@ -1307,6 +1307,12 @@ class ScreenOffAccessibilityService :
         }
     }
 
+    fun openIslandBrief() {
+        if (::islandOverlayHandler.isInitialized) {
+            islandOverlayHandler.openBrief()
+        }
+    }
+
     companion object {
         private val SHADE_WINDOW_TITLES = listOf("NotificationShade", "Notification shade", "Quick settings", "QuickSettings")
         private const val UNLOCK_SHADE_GRACE_MS = 1500L
