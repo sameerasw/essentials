@@ -93,8 +93,8 @@
     <string name="flashlight_options_title">Варіанти ліхтарика</string>
     <string name="flashlight_options_desc">Налаштуйте згасання та інші параметри</string>
     <string name="setting_pitch_black_theme_title">Безпросвітна темна тема</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="setting_app_color_title">Колір додатку</string>
+    <string name="setting_use_system_font_title">Використовувати системний шрифт</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
@@ -1865,4 +1865,7 @@
     <string name="island_show_network_title">Мережа</string>
     <string name="diy_volume_channel_alarm">Будильник</string>
     <string name="island_call_options_title">Дзвінки</string>
+    <string name="settings_permissions_all">Всі дозволи</string>
+    <string name="permission_required_for">Потрібне для:</string>
+    <string name="perm_calendar_title">Календар</string>
 </resources>
