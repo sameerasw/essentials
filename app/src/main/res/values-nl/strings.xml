@@ -26,8 +26,8 @@
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
-    <string name="modes_active_count">%1$d active</string>
+    <string name="tab_modes">Modi</string>
+    <string name="modes_active_count">%1$d actief</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
     <string name="action_new_mode">New mode</string>
@@ -67,7 +67,7 @@
     <string name="diy_calendar_working_location">Working location only</string>
     <string name="diy_calendar_working_location_name">Location, like Office</string>
     <string name="toolbar_tab_your_android_desc">Specs and track app updates</string>
-    <string name="toolbar_tab_freeze_no_apps">No apps</string>
+    <string name="toolbar_tab_freeze_no_apps">Geen apps</string>
     <!-- App Lock -->
     <string name="settings_section_security">Beveiliging</string>
     <string name="app_lock_enable_title">Appvergrendeling inschakelen</string>
@@ -1472,7 +1472,7 @@
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
     <string name="label_none">None</string>
-    <string name="wallpaper_album_art_link">Album art on wallpaper</string>
+    <string name="wallpaper_album_art_link">Album omslag op achtergrond</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
     <string name="live_wallpaper_video_title">Video</string>
     <string name="btn_apply">Apply</string>
@@ -1789,7 +1789,7 @@
     <string name="duo_action_horizontal_slide_track">Volgende/vorige nummer</string>
     <string name="duo_action_horizontal_slide_track_desc">Wanneer media afspeelt</string>
     <string name="island_section_behavior">Gedrag</string>
-    <string name="island_section_interactions">Interactions</string>
+    <string name="island_section_interactions">Interacties</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape</string>
@@ -1797,7 +1797,7 @@
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
     <string name="island_provider_attachments_title">Allow attachments</string>
-    <string name="island_section_experimental">Experimental</string>
+    <string name="island_section_experimental">Experimenteel</string>
     <string name="island_show_when_title">Toon wanneer</string>
     <string name="island_show_when_unlocked">Ontgrendeld</string>
     <string name="island_show_when_screen_on">Scherm aan</string>
@@ -1873,14 +1873,14 @@
     <string name="island_media_keep_expanded_title">Uitgevouwen houden</string>
     <string name="island_transparency_title">Island transparency</string>
     <string name="island_transparency_intensity_title">Transparency intensity</string>
-    <string name="island_backdrop_blur_title">Backdrop blur</string>
+    <string name="island_backdrop_blur_title">Achtergrond vervangen</string>
     <string name="island_backdrop_blur_incompatible_chip">Device is reporting incompatible</string>
     <string name="island_backdrop_blur_unavailable_os">Backdrop blur needs Android 12 or newer. This device runs an older version, so the system can\'t blur what is behind the island.</string>
     <string name="island_backdrop_blur_unavailable_disabled">Your system currently has window blur turned off. This usually happens when Battery Saver is on, when \"Disable window blurs\" is enabled in Developer options, or when the device doesn\'t support it. This option unlocks automatically once window blur is back on.</string>
     <string name="island_backdrop_blur_unavailable_api">This device\'s system doesn\'t expose the blur feature the island needs for backdrop blur, so it can\'t be enabled here.</string>
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
-    <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_backdrop_blur_radius_title">Vervagingshoeveelheid</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -1976,8 +1976,8 @@
     <string name="island_starlink_alert_mast">Mast not vertical</string>
     <string name="island_starlink_alert_ethernet">Slow ethernet</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
-    <string name="island_persistent_order_title">Persistent ordering</string>
-    <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
+    <string name="island_persistent_order_title">Vaste volgorde</string>
+    <string name="island_persistent_order_info">Deze modus verkiest de gekozen volgorde boven de visuele balans. Dit kan voor onverwachte ruimtes zorgen.</string>
     <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
     <string name="island_calendar_icon_only_title">Icon only</string>
     <string name="config_share_row_title">Share my config</string>
@@ -2093,4 +2093,11 @@
     <string name="island_lock_mode_unlocked_keyguard">Ontgrendeld op vergrendelscherm</string>
     <string name="island_device_state_unlocked">Ontgrendeld</string>
     <string name="island_device_state_desc">Toon de vergrendelstatus van je apparaat</string>
+    <string name="diy_no_automations">Nog geen automatiseringen</string>
+    <string name="island_auto_align_camera">Lijn automatisch uit met camera</string>
+    <string name="island_balance_compact_title">Visuele balans compact eiland</string>
+    <string name="island_animation_speed_title">Animatie snelheid</string>
+    <string name="island_section_icon_color">Icoon kleur</string>
+    <string name="island_max_items_title">Max getoonde items</string>
+    <string name="duo_section_what_to_show">Wat te tonen</string>
 </resources>
