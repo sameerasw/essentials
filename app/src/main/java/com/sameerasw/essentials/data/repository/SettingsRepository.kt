@@ -726,6 +726,9 @@ class SettingsRepository(
         const val ISLAND_BATTERY_STYLE_RING = "ring"
         const val ISLAND_BATTERY_STYLE_ICON = "icon"
         const val KEY_ISLAND_BATTERY_PERCENTAGE = "island_battery_percentage"
+        const val KEY_ISLAND_TAP_ACTION = "island_tap_action"
+        const val KEY_ISLAND_DOUBLE_TAP_ACTION = "island_double_tap_action"
+        const val KEY_ISLAND_TRIPLE_TAP_ACTION = "island_triple_tap_action"
         const val KEY_ISLAND_LONG_PRESS_ACTION = "island_long_press_action"
         const val KEY_ISLAND_SLIDE_MODE = "island_slide_mode"
         const val KEY_ISLAND_SLIDE_TRACK = "island_slide_track"
@@ -4830,6 +4833,15 @@ class SettingsRepository(
 
     fun isIslandBatteryPercentageEnabled(): Boolean = getBoolean(KEY_ISLAND_BATTERY_PERCENTAGE, false)
     fun setIslandBatteryPercentageEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_PERCENTAGE, enabled)
+
+    fun getIslandTapAction(): Action? = getRemapAction(KEY_ISLAND_TAP_ACTION)
+    fun setIslandTapAction(action: Action?) = setRemapAction(KEY_ISLAND_TAP_ACTION, action)
+
+    fun getIslandDoubleTapAction(): Action? = getRemapAction(KEY_ISLAND_DOUBLE_TAP_ACTION)
+    fun setIslandDoubleTapAction(action: Action?) = setRemapAction(KEY_ISLAND_DOUBLE_TAP_ACTION, action)
+
+    fun getIslandTripleTapAction(): Action? = getRemapAction(KEY_ISLAND_TRIPLE_TAP_ACTION)
+    fun setIslandTripleTapAction(action: Action?) = setRemapAction(KEY_ISLAND_TRIPLE_TAP_ACTION, action)
 
     fun getIslandLongPressAction(): Action? = getRemapAction(KEY_ISLAND_LONG_PRESS_ACTION)
     fun setIslandLongPressAction(action: Action?) = setRemapAction(KEY_ISLAND_LONG_PRESS_ACTION, action)
