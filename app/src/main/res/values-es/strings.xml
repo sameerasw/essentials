@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Buscar versiones preliminares</string>
     <string name="check_pre_releases_desc">Podría ser inestable</string>
     <string name="label_default_tab">Pestaña predeterminada</string>
-    <string name="label_toolbar">Customize toolbar</string>
+    <string name="label_toolbar">Customizar barra de herramientas</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -25,7 +25,7 @@
     <string name="action_customize">Customize</string>
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
-    <string name="modes_none_active">None active</string>
+    <string name="modes_none_active">Nada activado </string>
     <string name="tab_modes">Modos</string>
     <string name="modes_active_count">%1$d activo</string>
     <string name="modes_empty">No modes yet</string>
