@@ -2121,4 +2121,10 @@
     <string name="shut_up_restore_delay_desc">Wachttijd voordat instellingen worden teruggedraaid na het sluiten van een Shut-Up! app</string>
     <string name="label_restore_mode">Herstel modus</string>
     <string name="overlay_mode_skip">Sla over</string>
+    <string name="label_top_contributors">Top bijdragers, dank jullie!</string>
+    <string name="licenses_credits_title">Licenties &amp; Credits</string>
+    <string name="licenses_credits_subtitle">Open source projecten die Essentials mogelijk maken</string>
+    <string name="label_device_battery">Batterij</string>
+    <string name="subreddit_description">Een plek om apps gemaakt door mij zoals Essentials te kunnen bespreken. Wordt deel van de community, krijg hulp en leer nog iets leuks.
+( ´ ▽ ` )ﾉ</string>
 </resources>
