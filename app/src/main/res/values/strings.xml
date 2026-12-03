@@ -1665,6 +1665,7 @@
     <string name="diy_action_island_turnon">Turn On Island</string>
     <string name="diy_action_island_turnoff">Turn Off Island</string>
     <string name="diy_action_island_toggle">Toggle Island</string>
+    <string name="diy_action_island_brief">Show Island Brief</string>
     <string name="diy_action_overlay_control">Overlays</string>
     <string name="overlay_mode_skip">Skip</string>
     <string name="overlay_mode_off">Off</string>
