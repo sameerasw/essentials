@@ -505,7 +505,7 @@
     <string name="remote_lock_mode_screen_off">Scherm uit</string>
     <string name="remote_lock_mode_lock">Vergrendel</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
-    <string name="watch_connected_status">Connected</string>
+    <string name="watch_connected_status">Verbonden</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Kader</string>
@@ -2081,7 +2081,7 @@
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
     <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
-    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_title">Blijf op zwakke Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Blijven animeren tijdens opladen</string>
@@ -2127,4 +2127,8 @@
     <string name="label_device_battery">Batterij</string>
     <string name="subreddit_description">Een plek om apps gemaakt door mij zoals Essentials te kunnen bespreken. Wordt deel van de community, krijg hulp en leer nog iets leuks.
 ( ´ ▽ ` )ﾉ</string>
+    <string name="watch_update_required_desc">Er is een nieuwe versie van Essentials Wear voor jouw horloge. Update om volledige ondersteuning te garanderen.</string>
+    <string name="widget_stack_add_to_home">Voeg stapel toe aan startscherm</string>
+    <string name="widget_stack_add_to_home_desc">En kies vervolgens welke widgets er in moeten komen</string>
+    <string name="permission_required_for">Vereist voor:</string>
 </resources>
