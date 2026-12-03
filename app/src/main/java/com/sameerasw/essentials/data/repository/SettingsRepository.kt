@@ -5015,6 +5015,16 @@ class SettingsRepository(
     fun getLiveUpdatesCalendarLeadMinutes(): Int = getInt(KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES, 60)
     fun setLiveUpdatesCalendarLeadMinutes(minutes: Int) = putInt(KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES, minutes)
 
+    fun hasIslandBriefGestureAction(): Boolean =
+        getIslandTapAction() is Action.ShowIslandBrief ||
+            getIslandDoubleTapAction() is Action.ShowIslandBrief ||
+            getIslandTripleTapAction() is Action.ShowIslandBrief ||
+            getIslandLongPressAction() is Action.ShowIslandBrief
+
+    fun isIslandBriefActive(): Boolean = isIslandBriefEnabled() || hasIslandBriefGestureAction()
+
+    fun isIslandLegacyBriefGestureFallback(): Boolean = isIslandBriefEnabled() && !hasIslandBriefGestureAction()
+
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
 
