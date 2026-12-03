@@ -653,6 +653,7 @@ object CombinedActionExecutor {
                 is Action.TurnOnIsland -> SettingsRepository(context).setIslandEnabled(true)
                 is Action.TurnOffIsland -> SettingsRepository(context).setIslandEnabled(false)
                 is Action.ToggleIsland -> SettingsRepository(context).let { it.setIslandEnabled(!it.isIslandEnabled()) }
+                is Action.ShowIslandBrief -> ScreenOffAccessibilityService.instance?.openIslandBrief()
                 is Action.TurnOnStatusGlance -> SettingsRepository(context).setStatusGlanceEnabled(true)
                 is Action.TurnOffStatusGlance -> SettingsRepository(context).setStatusGlanceEnabled(false)
                 is Action.ToggleStatusGlance -> SettingsRepository(context).let { it.setStatusGlanceEnabled(!it.isStatusGlanceEnabled()) }
