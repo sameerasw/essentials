@@ -1483,8 +1483,8 @@
     <string name="feat_shut_up_title">Shut-Up!</string>
     <string name="feat_shut_up_desc">Ik weet waar ik mee bezig ben</string>
     <string name="shut_up_description">Shut-Up! bypasses app restrictions and checks for developer options, accessibility and debugging by dynamically hiding them when you launch sensitive apps. \n\nUse the custom shortcuts to ensure settings are hidden before the app launches.</string>
-    <string name="shut_up_select_apps_title">Select Apps</string>
-    <string name="shut_up_select_apps_desc">Choose apps to apply Shut-Up! logic</string>
+    <string name="shut_up_select_apps_title">Selecteer Apps</string>
+    <string name="shut_up_select_apps_desc">Kies op welke apps Shut-Up! logica op toe te passen</string>
     <string name="shut_up_settings_title">Shut-Up! Settings</string>
     <string name="shut_up_per_app_settings">Shut-Up! Features</string>
     <string name="shut_up_disable_dev_options">Disable Developer Options</string>
@@ -2107,4 +2107,18 @@
     <string name="setting_hidden_debugging_title">Verborgen debugging ondersteuning</string>
     <string name="feat_face_unlock_brightness_title">Gezichtsverlichting</string>
     <string name="feat_face_unlock_brightness_desc">Verhoog helderheid van scherm in het donker</string>
+    <string name="screenshots_section_after_sharing">Na delen</string>
+    <string name="feat_screenshot_share_cleanup_title">Verwijder gedeelde schermafbeeldingen</string>
+    <string name="feat_screenshot_share_cleanup_desc">Verwijder schermafbeeldingen na delen</string>
+    <string name="screenshot_auto_clean_title">Verwijder schermafbeeldingen automatisch</string>
+    <string name="screenshots_section_auto_clean">Automatisch verwijderen</string>
+    <string name="screenshot_auto_clean_note">Elke nieuwe schermafbeelding krijgt een stille melding om deze te behouden. Schermafbeeldingen met een ster worden altijd bewaard.</string>
+    <string name="screenshot_auto_clean_days_title">Verwijder nieuwe schermafbeeldingen na</string>
+    <string name="screenshot_delay_1_day">1 dag</string>
+    <string name="screenshots_cleaned_count_title">Verwijderde schermafbeeldingen</string>
+    <string name="screenshots_storage_saved_title">Bespaarde opslag</string>
+    <string name="shut_up_restore_delay_title">Herstel Vertraging</string>
+    <string name="shut_up_restore_delay_desc">Wachttijd voordat instellingen worden teruggedraaid na het sluiten van een Shut-Up! app</string>
+    <string name="label_restore_mode">Herstel modus</string>
+    <string name="overlay_mode_skip">Sla over</string>
 </resources>
