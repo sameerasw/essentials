@@ -152,6 +152,10 @@ class BriefPlugin : BaseIslandPlugin() {
 
     override val settingKeys = setOf(
         SettingsRepository.KEY_ISLAND_BRIEF_ENABLED,
+        SettingsRepository.KEY_ISLAND_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_DOUBLE_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_TRIPLE_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_LONG_PRESS_ACTION,
         SettingsRepository.KEY_ISLAND_BATTERY_STYLE,
         SettingsRepository.KEY_ISLAND_BATTERY_STATUS_ICON,
         SettingsRepository.KEY_ISLAND_DEVICES_BATTERY_STYLE,
@@ -163,7 +167,7 @@ class BriefPlugin : BaseIslandPlugin() {
     )
 
     override fun refresh() {
-        if (ctx == null || !settings.isIslandBriefEnabled()) {
+        if (ctx == null || !settings.isIslandBriefActive()) {
             publish(null)
             return
         }
