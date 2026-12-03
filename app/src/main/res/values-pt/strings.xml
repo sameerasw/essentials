@@ -2390,4 +2390,13 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="action_create">Criar</string>
     <string name="button_remap_power_actions">Ações customizadas</string>
     <string name="action_got_it">Entendi</string>
+    <string name="label_wallpaper_apply">Aplicar Papel de Parede</string>
+    <string name="label_wallpaper_auto_update">Automaticamente atualizar</string>
+    <string name="wallpaper_home_screen">Tela de Início</string>
+    <string name="wallpaper_lock_screen">Tela de Bloqueio</string>
+    <string name="wallpaper_current_photo_credits">Créditos da Foto Atual</string>
+    <string name="wallpaper_view_photo">Ver Foto</string>
+    <string name="wallpaper_view_collection">Ver a Coleção do Sameera</string>
+    <string name="feat_wallpaper_staging_title">Ver Próximo Papel de Parede</string>
+    <string name="feat_aod_wallpaper_media_apps">Pular aplicativos de mídia</string>
 </resources>
