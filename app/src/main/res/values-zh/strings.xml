@@ -1737,7 +1737,7 @@
     <string name="conscious_gate_preview_button">预览意识限制屏幕</string>
     <string name="watch_watchface_title">表盘</string>
     <string name="watch_watchface_desc">自定义表盘</string>
-    <string name="setting_location_reached_full_screen_alarm_title">全螢幕鬧鐘</string>
+    <string name="setting_location_reached_full_screen_alarm_title">全屏幕提示</string>
     <string name="setting_location_reached_full_screen_alarm_desc">抵達時播放鬧鐘鈴聲並顯示全螢幕提醒</string>
     <string name="screen_locked_disable_notification_interactions_title">禁用通知交互</string>
     <string name="screen_locked_disable_notification_interactions_desc">锁定屏幕时，阻止下拉通知栏和快速设置</string>
