@@ -1480,11 +1480,13 @@
     <string name="custom_video">Custom video</string>
     <string name="about_desc_live_wallpaper">Set your favorite video as your home screen wallpaper. Choose between triggering the animation upon unlocking or simply whenever the screen turns on for a dynamic experience.</string>
     <!-- Shut-Up! Feature -->
-    <string name="feat_shut_up_title">Calado!</string>
+    <string name="feat_shut_up_title">Fica Quieto!</string>
     <string name="feat_shut_up_desc">Eu sei o que estou fazendo</string>
-    <string name="shut_up_description">Shut-Up! bypasses app restrictions and checks for developer options, accessibility and debugging by dynamically hiding them when you launch sensitive apps. \n\nUse the custom shortcuts to ensure settings are hidden before the app launches.</string>
-    <string name="shut_up_select_apps_title">Selecione os aplicativos</string>
-    <string name="shut_up_select_apps_desc">Selecione apps para aplicar a lógica Shut-Up!</string>
+    <string name="shut_up_description">O Fica Quieto! ignora as restrições de aplicativos e verificações de opções de desenvolvedor, acessibilidade e depuração, ocultando-as de forma dinâmica quando você abre aplicativos sensíveis.
+
+Use os atalhos customizados para ter certeza de que as configurações serão ocultas antes do aplicativo abrir.</string>
+    <string name="shut_up_select_apps_title">Selecionar Aplicativos</string>
+    <string name="shut_up_select_apps_desc">Selecione quais aplicativos se submetem à lógica do Fica Quieto!</string>
     <string name="shut_up_settings_title">Shut-Up! Settings</string>
     <string name="shut_up_per_app_settings">Shut-Up! Features</string>
     <string name="shut_up_disable_dev_options">Disable Developer Options</string>
@@ -1591,8 +1593,8 @@
     <string name="label_adjust_brightness_factor">Fator de ajuste de brilho</string>
     <string name="qs_secure_sensitive_tiles_title">Proteger blocos sensíveis</string>
     <string name="qs_secure_sensitive_tiles_desc">Solicitar desbloqueio antes de acionar blocos sensíveis QS enquanto bloqueado</string>
-    <string name="shut_up_restore_delay_title">Delay de restauração</string>
-    <string name="shut_up_restore_delay_desc">Tempo de espera antes de restaurar as configurações após sair de um app Shut-Up!</string>
+    <string name="shut_up_restore_delay_title">Atraso de Restauração</string>
+    <string name="shut_up_restore_delay_desc">Tempo de espera antes de restaurar as configurações após sair de um app do Fica Quieto!</string>
     <string name="feat_status_glance_desc">Sobreposição de At a glance</string>
     <string name="duo_desc">Isso não dobra </string>
     <string name="island_title">Ilha</string>
@@ -1981,8 +1983,18 @@ adicionar algum app</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
-    <string name="label_how_to_use">How to use</string>
-    <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
+    <string name="label_how_to_use">Como usar</string>
+    <string name="shut_up_how_to_use">1. Permita que o Essentials altere configurações restritas e tenha acesso aos dados de uso. O Shizuku é necessário para Congelar aplicativos.
+
+2. Aperte \"Selecionar Aplicativos\" e selecione os aplicativos que se recusam a abrir enquanto as opções de desenvolvedor, depuração ou acessibilidade estão ativadas, como aplicativos de pagamento.
+
+3. Aperte em um aplicativo para escolher o que fica escondido para ele: Opções de Desenvolvedor, Depuração USB, Depuração sem fio e Serviços de Acessibilidade. Você também pode ativar o Auto-congelar para Congelar o app depois que sair e ativar o Restaurar teclado para mudar para seu teclado logo após.
+
+4. Toque em \"Criar atalho\" para cada aplicativo e adicione esse atalho na sua tela inicial. Sempre abra o aplicativo por esse atalho, nunca de seu ícone normal, para que as configurações sejam desativadas antes que o aplicativo inicie e possa as verificar.
+
+5. Quando sair do app, o Fica Quieto! espera pelo Atraso de Restauração e depois mostra uma notificação. Aperte nela para ligar tudo como estava antes. Defina o Modo de restauração como \"Automático\" se você quer que as configurações se restaurem sozinhas.
+
+Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funcionar, então ative o Tentar reiniciar o Shizuku. Use a opção do Teclado para escolher qual teclado restaurar, ou deixe ela no \"Pular\". Com o Auto-congelar, uma notificação faz uma contagem regressiva e deixa você congelar agora ou abortar o congelamento.</string>
     <string name="widget_stack_interval_seconds">Notifique-nos sobre novas atualizações. </string>
     <string name="island_notif_lock_hidden_title">Hidden</string>
     <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
@@ -2399,4 +2411,9 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="wallpaper_view_collection">Ver a Coleção do Sameera</string>
     <string name="feat_wallpaper_staging_title">Ver Próximo Papel de Parede</string>
     <string name="feat_aod_wallpaper_media_apps">Pular aplicativos de mídia</string>
+    <string name="feature_reset_info_title">Redefinir esse recurso</string>
+    <string name="feature_reset_info_desc">Redefine todos os ajustes do Essentials desse recurso para o padrão. Configurações do sistema e permissões não são alteradas.</string>
+    <string name="label_restore_mode">Modo de restauração</string>
+    <string name="overlay_mode_skip">Pular</string>
+    <string name="shut_up_keyboard_skip">Pular</string>
 </resources>
