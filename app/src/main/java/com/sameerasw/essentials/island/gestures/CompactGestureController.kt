@@ -40,9 +40,14 @@ class CompactGestureController(
     override val hasTripleTap get() = settings.getIslandTripleTapAction() != null
     override val tripleTapOpensBrief get() = settings.getIslandTripleTapAction() is Action.ShowIslandBrief
 
-    override val longPressOpensBrief get() = settings.isIslandBriefEnabled() && !likeWhilePlaying
+    override val longPressOpensBrief get() =
+        !likeWhilePlaying && (
+            settings.getIslandLongPressAction() is Action.ShowIslandBrief ||
+                (settings.getIslandLongPressAction() == null && settings.isIslandLegacyBriefGestureFallback())
+            )
 
-    override val hasLongPress get() = settings.isIslandBriefEnabled() || settings.getIslandLongPressAction() != null || likeWhilePlaying
+    override val hasLongPress get() =
+        likeWhilePlaying || settings.getIslandLongPressAction() != null || settings.isIslandLegacyBriefGestureFallback()
 
     override val slideMode: SlideMode
         get() {
@@ -67,25 +72,28 @@ class CompactGestureController(
         settings.getIslandTripleTapAction()?.let(::runConfiguredAction)
     }
 
-    private fun runConfiguredAction(action: Action) {
-        if (action is Action.ShowIslandBrief) {
-            openBrief()
-        } else {
-            execute(action)
-        }
-    }
-
     override fun longPress() {
         if (likeWhilePlaying) {
             scope()?.let(IslandMediaCue::flashLiked)
             execute(Action.LikeCurrentSong)
             return
         }
-        if (settings.isIslandBriefEnabled()) {
-            openBrief()
+        val configured = settings.getIslandLongPressAction()
+        if (configured != null) {
+            runConfiguredAction(configured)
             return
         }
-        settings.getIslandLongPressAction()?.let(::execute)
+        if (settings.isIslandLegacyBriefGestureFallback()) {
+            openBrief()
+        }
+    }
+
+    private fun runConfiguredAction(action: Action) {
+        if (action is Action.ShowIslandBrief) {
+            openBrief()
+        } else {
+            execute(action)
+        }
     }
 
     override fun slideStep(forward: Boolean) {
