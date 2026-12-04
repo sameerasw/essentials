@@ -70,15 +70,15 @@
     <string name="toolbar_tab_freeze_no_apps">No apps</string>
     <!-- App Lock -->
     <string name="settings_section_security">Segurança</string>
-    <string name="app_lock_enable_title">Ativar bloqueio de aplicativo</string>
+    <string name="app_lock_enable_title">Ativar bloqueio de apps</string>
     <string name="app_lock_auth_title">Segurança de bloqueio de aplicativos</string>
     <string name="app_lock_enable_auth_subtitle">Autenticar para ativar o bloqueio de aplicativos</string>
     <string name="app_lock_disable_auth_subtitle">Autenticar para desativar o bloqueio de aplicativos</string>
-    <string name="app_lock_select_apps_title">Selecione aplicativos bloqueados</string>
+    <string name="app_lock_select_apps_title">Selecionar quais apps trancar</string>
     <string name="app_lock_select_apps_desc">Escolha quais aplicativos exigem autenticação</string>
-    <string name="app_lock_description">Proteja seus aplicativos com autenticação biométrica. Os aplicativos bloqueados exigirão autenticação ao serem iniciados. Permanecem desbloqueados até que a tela seja desligada.</string>
+    <string name="app_lock_description">Proteja seus aplicativos com autenticação biométrica. Os aplicativos bloqueados exigirão autenticação ao serem iniciados e permanecerão desbloqueados até a tela ser desligada.</string>
     <string name="app_lock_warning">Esteja ciente de que esta não é uma solução robusta, pois é apenas um aplicativo de terceiros. Se você precisar de segurança forte, considere usar o Private Space ou outros recursos semelhantes.</string>
-    <string name="app_lock_biometric_note">Outra observação: o prompt de autenticação biométrica só permite usar métodos de classe seguros FORTES. Os métodos de segurança de desbloqueio facial na classe FRACA em dispositivos como o Pixel 7 só poderão utilizar os outros métodos de autenticação STRONG disponíveis, como impressão digital ou PIN.</string>
+    <string name="app_lock_biometric_note">Outra observação: o prompt de autenticação biométrica só permite usar métodos de classe seguros FORTES. Os métodos de segurança de desbloqueio facial na classe FRACA em dispositivos como o Pixel 7 só poderão utilizar os outros métodos de autenticação FORTES disponíveis, como impressão digital ou PIN.</string>
     <string name="setting_use_usage_access_title">Acesso ao uso</string>
     <string name="setting_use_usage_access_desc">Em vez de acessibilidade (Congelar, Bloqueio de Aplicativos, Luz Noturna Dinâmica)</string>
     <!-- Button Remap -->
@@ -233,7 +233,7 @@
     <string name="flashlight_pulse_title">Pulso de lanterna</string>
     <string name="flashlight_pulse_facedown_title">Somente enquanto estiver voltado para baixo</string>
     <string name="flashlight_pulse_same_as_lighting_title">Os mesmos aplicativos da iluminação de notificação</string>
-    <string name="flashlight_pulse_max_brightness">brilho máximo </string>
+    <string name="flashlight_pulse_max_brightness">Brilho máximo</string>
     <string name="flashlight_pulse_preview">Preview pulse</string>
     <string name="settings_section_style">Estilo</string>
     <string name="notification_lighting_stroke_adjustment_section">Ajuste de curso</string>
@@ -481,9 +481,9 @@
     <string name="feat_dynamic_night_light_title">Luz noturna dinâmica</string>
     <string name="feat_dynamic_night_light_desc">Alternar luz noturna com base no aplicativo</string>
     <string name="feat_screen_locked_security_title">Segurança bloqueada com tela</string>
-    <string name="feat_app_lock_title">Bloqueio de aplicativo</string>
-    <string name="feat_app_lock_desc">Aplicativos seguros com biometria</string>
-    <string name="app_lock_auto_lock_delay_title">Atraso no travamento automático</string>
+    <string name="feat_app_lock_title">Bloqueio de apps</string>
+    <string name="feat_app_lock_desc">Trancar aplicativos com biometria</string>
+    <string name="app_lock_auto_lock_delay_title">Atraso do bloqueio automático</string>
     <string name="app_lock_auto_lock_delay_desc">Após sair do aplicativo</string>
     <string name="app_lock_auto_lock_delay_none">Nada</string>
     <string name="app_lock_auto_lock_delay_1min">1 minute</string>
@@ -1589,7 +1589,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="feat_power_saving_desc">Configure as politicas de economia de energia</string>
     <string name="feat_smart_pixels_title">Pixeis inteligentes </string>
     <string name="feat_smart_pixels_desc">Desligue pixeis para economizar energia</string>
-    <string name="tile_lockdown_mode_desc">Desligue a tela com configuração rápida </string>
+    <string name="tile_lockdown_mode_desc">Seletor das configurações rápidas para desligar a tela</string>
     <string name="label_adjust_brightness_factor">Fator de ajuste de brilho</string>
     <string name="qs_secure_sensitive_tiles_title">Proteger blocos sensíveis</string>
     <string name="qs_secure_sensitive_tiles_desc">Solicitar desbloqueio antes de acionar blocos sensíveis QS enquanto bloqueado</string>
@@ -1811,12 +1811,12 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="feat_app_volume_title">Volume do aplicativo</string>
     <string name="feat_app_volume_desc">Defina um volume separado para cada aplicativo.</string>
     <string name="feat_face_unlock_brightness_title">Iluminação facial</string>
-    <string name="feat_face_unlock_brightness_desc">Aumente o brilho em ambientes com pouca luz.</string>
+    <string name="feat_face_unlock_brightness_desc">Aumente o brilho em ambientes com pouca luz</string>
     <string name="feat_screenshot_share_cleanup_title">Excluir capturas de tela compartilhadas</string>
     <string name="feat_screenshot_share_cleanup_desc">Capturas de tela da lixeira após o compartilhamento</string>
-    <string name="face_unlock_ambient_threshold_title">Limiar ambiental</string>
-    <string name="face_unlock_auto_illuminate_title">Iluminação automática ao despertar</string>
-    <string name="face_unlock_trigger_unlock_title">Desbloqueio por gatilho</string>
+    <string name="face_unlock_ambient_threshold_title">Limite ambiental</string>
+    <string name="face_unlock_auto_illuminate_title">Automaticamente iluminar ao despertar</string>
+    <string name="face_unlock_trigger_unlock_title">Acionar o desbloqueio</string>
     <string name="face_unlock_light_tint_title">Tonalidade clara</string>
     <string name="island_landscape_top_spacing_title">Espaçamento superior da paisagem</string>
     <string name="island_bond_edge_title">Conecte com o entalhe quando inativo</string>
@@ -1883,7 +1883,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="watchface_glance_comp_events_desc">Mostrar as próximas reuniões de hoje</string>
     <string name="watchface_glance_comp_alarm_title">próximo alarme </string>
     <string name="watchface_glance_comp_alarm_desc">Exibir o horário do alarme quando não houver eventos.</string>
-    <string name="feat_screenshots_title">Screenshot clean-up</string>
+    <string name="feat_screenshots_title">Limpeza de Capturas</string>
     <string name="feat_screenshots_desc">Limpar capturas de tela compartilhadas e antigas</string>
     <string name="duo_combine_with_island">combinar com o ilha</string>
     <string name="duo_hide_when_locked_title">esconder quando bloqueado</string>
@@ -1901,7 +1901,11 @@ adicionar algum app</string>
     <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
     <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
     <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>
-    <string name="about_desc_face_illumination">Helps face unlock recognize you in the dark.\n\nWhen the screen wakes up in low light, Essentials lights up the screen with a soft tinted glow so the front camera can see your face. You can set the ambient light threshold that decides when it kicks in, pick the light tint, and choose whether it illuminates automatically on wake-up or only when you trigger it.\n\nIt can also trigger the unlock for you. Accessibility permission is required.</string>
+    <string name="about_desc_face_illumination">Ajuda o desbloqueio facial te reconhecer no escuro.
+
+Quando a tela liga em ambientes com baixa iluminação, o Essentials acende a tela com um leve brilho para que a câmera possa te reconhecer. Você pode definir o limite de luz no ambiente que decide quando a Iluminação facial entra em ação, escolher uma cor para a iluminação, e se ela ativa automaticamente ao ligar a tela ou somente quando você acioná-la.
+
+Ela também pode acionar o desbloqueio para você. É necessário fornecer a permissão de Acessibilidade ao Essentials.</string>
     <string name="about_desc_link_actions">Choose how links open instead of being stuck with one app.\n\nWhen you open a link, Essentials lets you pick between multiple apps to handle it, with the option to open it in a bubble, copy it, share it or shorten it and create a QR code.</string>
     <string name="about_desc_daily_wallpaper">Keep your wallpaper fresh with a daily curated wallpaper, or set a live wallpaper.\n\nPick your wallpaper, review and queue the next wallpaper before it is applied, and manage your live wallpaper from one place.</string>
     <string name="about_desc_watch">Integrations between your phone and your Wear OS watch.\n\nInstall the Essentials companion on your watch to sync notifications and calls, lock your phone from the watch, customize the watchface and complications, sync sound mode and location status, install an eSIM and turn on wireless debugging remotely.</string>
@@ -2416,4 +2420,12 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="label_restore_mode">Modo de restauração</string>
     <string name="overlay_mode_skip">Pular</string>
     <string name="shut_up_keyboard_skip">Pular</string>
+    <string name="screenshots_section_auto_clean">Auto-limpar</string>
+    <string name="screenshot_auto_clean_title">Automaticamente limpar capturas de tela</string>
+    <string name="screenshot_auto_clean_note">Cada nova captura de tela recebe uma notificação silenciosa para mantê-la. Capturas favoritadas sempre são mantidas.</string>
+    <string name="screenshot_auto_clean_days_title">Enviar novas capturas para a lixeira após</string>
+    <string name="screenshots_section_stats">Limpo até agora</string>
+    <string name="screenshots_cleaned_count_title">Capturas limpas</string>
+    <string name="screenshots_storage_saved_title">Armazenamento economizado</string>
+    <string name="about_desc_screenshots">Deixa sua galeria livre de capturas de tela de uso único. Capturas compartilhadas podem ser enviadas à lixeira logo após o envio ou um pouquinho mais tarde, e cada captura nova pode ser enviada à lixeira automaticamente após alguns dias exceto se você optar por mantê-la a partir da notificação ou Favoritá-la no Fotos. Capturas na lixeira podem ser restauradas a partir do Files ou do Fotos por 30 dias.</string>
 </resources>
