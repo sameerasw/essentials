@@ -1484,7 +1484,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
     <string name="label_none">None</string>
-    <string name="wallpaper_album_art_link">Album art on wallpaper</string>
+    <string name="wallpaper_album_art_link">Portada de álbum sobre el fondo de pantalla</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
     <string name="live_wallpaper_video_title">Vídeo</string>
     <string name="btn_apply">Aplicar</string>
@@ -2148,7 +2148,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="flashlight_pulse_disable_on_dnd_title">No usar en No Molestar</string>
     <string name="hilight_only_screen_off_title">Solo si la pantalla esta apagada</string>
     <string name="diy_wait_duration">Duracion</string>
-    <string name="island_notif_lock_hidden_title">Hidden</string>
+    <string name="island_notif_lock_hidden_title">Oculto</string>
     <string name="text_snippets_how_to_use">1. Activa los fragmentos de texto y concede el permiso de Accesibilidad para que los atajos puedan expandirse en cualquier aplicación.
 
 2. Elige un prefijo activador : ; : @@  o un espacio.
@@ -2190,7 +2190,7 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_gesture_hints_title">Mostrar pistas de gestos</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
     <string name="diy_action_location_on">Turn On Location</string>
     <string name="diy_action_location_off">Turn Off Location</string>
@@ -2217,8 +2217,8 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="island_starlink_alert_ethernet">Slow ethernet</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
     <string name="island_persistent_order_title">Orden persistente</string>
-    <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
+    <string name="island_persistent_order_info">Este modo prioriza el orden de los objetos de la isla en lugar de moverlos para lograr el mejor equilibrio. Esto puede provocar un espaciamiento inesperado.</string>
+    <string name="island_timeout_after_marquee_title">Espera a que termine de desplazarse el texto </string>
     <string name="island_calendar_icon_only_title">Icon only</string>
     <string name="config_share_row_title">Share my config</string>
     <string name="config_share_action_share">Share</string>
@@ -2391,10 +2391,10 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
     <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
+    <string name="feat_app_ops_desc">Controla lo que cada aplicación puede hacer</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
     <string name="app_ops_apps_page">Apps</string>
-    <string name="app_ops_ops_page">Operations</string>
+    <string name="app_ops_ops_page">Operaciones</string>
     <string name="app_ops_system_apps">System apps</string>
     <string name="app_ops_scanning">Reading app ops…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
@@ -2513,4 +2513,12 @@ Algunas opciones necesitan permiso de Shizuku o de accesibilidad, y los resultad
     <string name="island_device_state_desc">Muestra el estado de bloqueo del dispositivo</string>
     <string name="setting_force_flashlight_controls_title">Forzar la activación de controles de la linterna</string>
     <string name="setting_force_flashlight_controls_desc">Esto puede estropear la aplicación de la cámara o causar anomalías</string>
+    <string name="island_gesture_visuals_hint">Activa la Hora y la batería para ver los cambios en volumen, brillo y modo de sonido en la isla.</string>
+    <string name="island_notif_queue_title">Cola de notificaciones</string>
+    <string name="island_notif_queue_desc">Previsualizaciones de notificaciones escalonadas</string>
+    <string name="about_desc_aod_wallpaper">Muestra tu fondo de pantalla detrás del reloj en la pantalla Siempre Activa usando una superposición, con opacidad, desenfoque, viñeta y umbral negro ajustables. También puedes elegir una imagen personalizada o mostrar la portada del álbum de la música que se está sonando. 
+
+Esto solo funciona con fondos de pantalla fijos. Los fondos de pantalla en vivo y de vídeo no están soportados. 
+
+Se requiere accesibilidad para dibujar la superposición y se requiere acceso al almacenamiento para leer tu fondo de pantalla actual. El acceso a notificaciones solo es necesario si activas la portada del álbum. </string>
 </resources>
