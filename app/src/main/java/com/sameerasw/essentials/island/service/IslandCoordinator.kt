@@ -210,6 +210,7 @@ class IslandCoordinator(
         context = service,
         gestures = { if (settings.isIslandAlwaysGesturesEnabled()) compactGestures else CompactGestures.None },
         onTap = { showDismissed() },
+        canLegacyTap = { true },
         onFeedback = { controller.setFeedbackActive(it) },
     )
 
@@ -294,7 +295,7 @@ class IslandCoordinator(
             },
         )
         service.registerReceiver(powerSaveReceiver, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED))
-        controller.fallbackTapKey = { BriefPlugin.ITEM_KEY.takeIf { settings.isIslandBriefEnabled() } }
+        controller.fallbackTapKey = { BriefPlugin.ITEM_KEY.takeIf { settings.isIslandLegacyBriefGestureFallback() } }
         controller.opensOnExpandedTap = { it.key != BriefPlugin.ITEM_KEY && settings.isIslandTapToOpenExpandedEnabled() }
         controller.onStageChanged = { stage ->
             if (stage != IslandStage.Expanded) windowHost.setTextInput(false)
