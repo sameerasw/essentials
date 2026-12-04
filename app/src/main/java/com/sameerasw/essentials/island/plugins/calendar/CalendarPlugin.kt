@@ -51,6 +51,10 @@ class CalendarPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_STATUS_GLANCE_CALENDAR_SHOW_ALL_DAY,
         SettingsRepository.KEY_ISLAND_CALENDAR_HIDDEN_EVENTS,
         SettingsRepository.KEY_ISLAND_BRIEF_ENABLED,
+        SettingsRepository.KEY_ISLAND_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_DOUBLE_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_TRIPLE_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_LONG_PRESS_ACTION,
     )
 
     private var events: List<UpcomingCalendarEvent> = emptyList()
@@ -110,7 +114,7 @@ class CalendarPlugin : BaseIslandPlugin() {
         val hiddenKeys = pruneHidden(now)
         val (hidden, visible) = events.partition { eventKey(it) in hiddenKeys }
         val shown = selection(visible, now)
-        val parked = if (settings.isIslandBriefEnabled()) hidden.take(MAX_EVENTS) else emptyList()
+        val parked = if (settings.isIslandBriefActive()) hidden.take(MAX_EVENTS) else emptyList()
         publish(shown.map { item(it, now, hidden = false) } + parked.map { item(it, now, hidden = true) })
     }
 
