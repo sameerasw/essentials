@@ -136,7 +136,7 @@
     <string name="feat_notification_glance_title">Sguardo di notifica</string>
     <string name="feat_notification_glance_desc">Mantieni AOD attivo se ci sono notifiche</string>
     <string name="notification_glance_same_as_lighting_title">Stesse app dell\'illuminazione delle notifiche</string>
-    <string name="notification_glance_desc">Questa funzione abiliterà dinamicamente Always on Display quando arriva una notifica da un\'app selezionata e la disabiliterà una volta che tutte le notifiche corrispondenti verranno ignorate. Scegli le app o utilizza la stessa selezione dell\'illuminazione delle notifiche.</string>
+    <string name="notification_glance_desc">Questa funzione abilita in modo dinamico l\'Always On Display quando arriva una notifica da un\'app selezionata e lo disabilita una volta che tutte le notifiche corrispondenti vengono ignorate. Scegli le app o utilizza la stessa selezione dell\'illuminazione delle notifiche.</string>
     <string name="grant_notification_access">Concedi l\'accesso alle notifiche</string>
     <string name="action_toggle_media_volume">Attiva/disattiva il volume dei contenuti multimediali</string>
     <string name="button_remap_screen_off_hint">Quando lo schermo è spento, premi a lungo il pulsante selezionato per attivare l\'azione assegnata. Sui dispositivi Pixel, questa azione viene attivata solo se l\'AOD è attivo a causa di limitazioni del sistema.</string>
@@ -163,7 +163,7 @@
     <string name="caffeinate_active">Attivo</string>
     <string name="caffeinate_notification_desc">Lo schermo viene mantenuto attivo</string>
     <string name="caffeinate_battery_optimization_title">Ignora l\'ottimizzazione della batteria</string>
-    <string name="caffeinate_abort_screen_off_title">Interrompere con lo schermo spento</string>
+    <string name="caffeinate_abort_screen_off_title">Interrompi a schermo spento</string>
     <string name="caffeinate_skip_countdown_title">Salta il conto alla rovescia</string>
     <string name="caffeinate_skip_countdown_desc">Avvia subito Caffeina</string>
     <string name="caffeinate_timeout_presets_title">Preimpostazioni di timeout</string>
@@ -363,7 +363,7 @@
     <string name="icon_call_status">Stato chiamata / Sincronizzazione</string>
     <string name="icon_tty">TTY</string>
     <string name="icon_volume">Volume</string>
-    <string name="icon_headset">Cuffia</string>
+    <string name="icon_headset">Cuffie</string>
     <string name="icon_speakerphone">Vivavoce</string>
     <string name="icon_dmb">DMB</string>
     <string name="icon_clock">Orologio</string>
@@ -389,7 +389,7 @@
     <string name="stb_battery_percentage_always">Sempre</string>
     <string name="stb_battery_percentage_charging">In carica</string>
     <string name="stb_battery_percentage_never">Mai</string>
-    <string name="stb_privacy_chip">La fotocamera e il microfono utilizzano chip</string>
+    <string name="stb_privacy_chip">Chip di utilizzo Fotocamera e Microfono</string>
     <string name="smart_data_title">Dati intelligenti</string>
     <string name="permission_read_phone_state_title">Leggi lo stato del telefono</string>
     <string name="permission_read_phone_state_desc">Necessario per rilevare il tipo di rete per la funzionalità Smart Data</string>
@@ -753,7 +753,7 @@
     <string name="welcome_back_title">Welcome back to Essentials</string>
     <string name="action_see_whats_new">See what\'s new</string>
     <string name="label_mode_default">Default</string>
-    <string name="label_mode_glove">Glove mode</string>
+    <string name="label_mode_glove">Modalità Guanti</string>
     <string name="tile_scale_animations">Glove Mode</string>
     <string name="about_desc_scale_animations_tile">Quickly toggle between Default and Glove mode UI profiles</string>
     <string name="label_increase_touch_sensitivity">Aumenta sensibilità al tocco</string>
@@ -874,7 +874,7 @@
     <string name="diy_out_action_label">Fuori azione</string>
     <string name="action_cancel">Annulla</string>
     <string name="action_save">Salva</string>
-    <string name="action_edit">Modificare</string>
+    <string name="action_edit">Modifica</string>
     <string name="action_delete">Elimina</string>
     <string name="action_enable">Abilitare</string>
     <string name="action_disable">Disabilita</string>
@@ -1102,7 +1102,7 @@
     <!-- Haptic Types -->
     <string name="haptic_none">Nessuno</string>
     <string name="haptic_subtle">Impercettibile</string>
-    <string name="haptic_double">Raddoppiare</string>
+    <string name="haptic_double">Doppio</string>
     <string name="haptic_click">Clic</string>
     <string name="haptic_tick">Tic tac</string>
     <!-- Flashlight Intensity Overlay -->
@@ -1273,7 +1273,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="action_refresh">Aggiorna</string>
     <!-- Added Missing Group Strings -->
     <string name="feat_sound_modes_title">Riquadro della modalità audio</string>
-    <string name="feat_sound_modes_desc">Riquadro QS per attivare/disattivare la modalità audio</string>
+    <string name="feat_sound_modes_desc">Pulsante del Pannello Rapido per cambiare la modalità audio</string>
     <string name="search_sound_mode_show_slider_title">Mostra dispositivo di scorrimento</string>
     <string name="search_sound_mode_show_slider_desc">Mostra il cursore del volume nel riquadro</string>
     <string name="search_sound_mode_behavior_title">Comportamento del ciclo</string>
@@ -1295,7 +1295,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="watch_no_companion_title">Nessun orologio rilevato</string>
     <string name="watch_no_companion_desc">Sembra che tu non abbia l\'app complementare Essentials Wear installata sul tuo orologio.</string>
     <string name="watch_install_companion_action">Installa Compagno</string>
-    <string name="action_download_from_github">Download from GitHub</string>
+    <string name="action_download_from_github">Scarica da GitHub</string>
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
@@ -1362,9 +1362,9 @@ con il ❤️ da 🇱🇰</string>
     <string name="feat_screen_refresh_rate_title">Frequenza di Aggiornamento dello Schermo</string>
     <string name="feat_screen_refresh_rate_desc">Imposta un valore variabile o fisso della frequenza di aggiornamento dello schermo</string>
     <string name="settings_section_text">Testo</string>
-    <string name="label_font_scale">Scala dei caratteri</string>
+    <string name="label_font_scale">Dimensione Caratteri</string>
     <string name="label_font_weight">Peso del carattere</string>
-    <string name="label_reset_default">Reset</string>
+    <string name="label_reset_default">Reimposta</string>
     <string name="settings_section_scale">Scala</string>
     <string name="label_smallest_width">Larghezza minima</string>
     <string name="msg_shizuku_permission_required">È necessaria l\'autorizzazione di Shizuku per regolare la scala</string>
@@ -1397,7 +1397,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="search_refresh_rate_reset_title">Reset Refresh Rate</string>
     <string name="search_refresh_rate_reset_desc">Clear the custom refresh rate override</string>
     <string name="feat_aod_force_turn_off_title">Forza la disattivazione dell\'AOD</string>
-    <string name="feat_aod_force_turn_off_desc">Forza lo spegnimento dell\'AOD in assenza di notifiche. Richiede il permesso di accessibilità.</string>
+    <string name="feat_aod_force_turn_off_desc">Forza lo spegnimento dell\'AOD in assenza di notifiche. Richiede l\'autorizzazione di accessibilità.</string>
     <string name="feat_auto_accessibility_title">Accessibilità automatica</string>
     <string name="feat_auto_accessibility_desc">Concede automaticamente l\'autorizzazione di accessibilità all\'avvio dell\'app se manca utilizzando WRITE_SECURE_SETTINGS.</string>
     <string name="label_help_guide">Aiuto e guide</string>
@@ -1495,7 +1495,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="shut_up_disable_accessibility">Disable Accessibility Services</string>
     <string name="shut_up_shortcut_created">Shortcut created for %s</string>
     <string name="feat_disable_rotation_suggestion_title">Disabilità suggerimento di rotazione</string>
-    <string name="feat_disable_rotation_suggestion_desc">Non mostrare il pulsante di rotazione quando ruota automaticamente è disattivato</string>
+    <string name="feat_disable_rotation_suggestion_desc">Non mostrare il pulsante di rotazione quando la rotazione automatica è disattivata</string>
     <string name="shut_up_toast_active">App got shut up</string>
     <string name="shut_up_toast_restored">Shut up features returned</string>
     <string name="shut_up_custom_settings">Custom settings</string>
@@ -1568,7 +1568,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="feat_power_battery_desc">Ottimizza il consumo energetico</string>
     <string name="feat_networks_title">Reti</string>
     <string name="feat_networks_desc">Controlla Radio e Reti</string>
-    <string name="feat_safe_volume_title">Disabilita l\' avviso del volume sicuro</string>
+    <string name="feat_safe_volume_title">Disabilita l\'avviso di volume sicuro</string>
     <string name="feat_smart_pixels_desc">Spegne dei pixel per risparmiare batteria</string>
     <string name="feat_pixel_searchbar_title">Sostituisci Barra di Ricerca </string>
     <string name="feat_pixel_searchbar_desc">Sostituisci Barra di Ricerca default di Pixel Launcher</string>
@@ -1637,7 +1637,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="duo_show_media_title">Riproduzione media</string>
     <string name="duo_rotate_album_art_title">Ruota copertina album</string>
     <string name="duo_show_flashlight_title">Torcia</string>
-    <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_match_island_colors_title">Stessi colori di Island</string>
     <string name="duo_material_you_title">Usa colori Material You</string>
     <string name="island_hide_on_shade_title">Nascondi quando la barra di stato é espansa</string>
     <string name="keep_in_full_screen_title">Mantieni in modalità schermo intero</string>
@@ -1654,8 +1654,8 @@ con il ❤️ da 🇱🇰</string>
     <string name="island_section_visuals">Aspetto</string>
     <string name="island_section_duration">Durata</string>
     <string name="island_section_behavior">Comportamento</string>
-    <string name="island_section_interactions">Interactions</string>
-    <string name="island_section_gestures">Gestures</string>
+    <string name="island_section_interactions">Interazioni</string>
+    <string name="island_section_gestures">Gesti</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Attachments</string>
@@ -1672,7 +1672,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="island_devices_battery_section">Dispositivi</string>
     <string name="diy_volume_channel_alarm">Sveglia</string>
     <string name="duo_action_horizontal_slide_track">Cambia traccia</string>
-    <string name="duo_action_horizontal_slide_track_desc">Disponibile solo quando il media é in riproduzione</string>
+    <string name="duo_action_horizontal_slide_track_desc">Disponibile solo quando c\'è qualcosa in riproduzione</string>
     <string name="island_always_gestures_title">Gesti sempre disponibili</string>
     <string name="island_always_gestures_desc">Mantieni l\'area dei gesti attiva anche quando l\'isola é nascosta</string>
     <string name="feat_flashlight_title">Torcia</string>
@@ -1734,7 +1734,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="island_calendar_compact_time_title">Compact time</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
     <string name="feat_aod_wallpaper_compat_title">Modalità di compatibilità</string>
-    <string name="feat_aod_wallpaper_compat_info_why">Alcuni dispositivi, soprattutto su One UI, mettono in pausa le animazioni delle app mentre il display always-on è attivo e saltano il disegno delle finestre delle app. Questo può lasciare lo sfondo AOD semitrasparente o invisibile, oppure bloccato.</string>
+    <string name="feat_aod_wallpaper_compat_info_why">Alcuni dispositivi, soprattutto su One UI, mettono in pausa le animazioni delle app mentre l\'Always-On Display è attivo e saltano gli overlay delle app. Questo può lasciare lo sfondo AOD semitrasparente o invisibile, oppure bloccato.</string>
     <string name="feat_aod_wallpaper_compat_info_what">La modalità di compatibilità disattiva le animazioni di dissolvenza dello sfondo. Lo sfondo appare subito a piena potenza, scompare all\'istante quando lo schermo si riattiva e le modifiche all\'immagine vengono applicate senza dissolvenza incrociata. Attivalo solo se lo sfondo appare sbiadito, non viene mai visualizzato o rimane visibile anche dopo il risveglio.</string>
     <string name="feat_circle_to_search_gesture_hide_on_shade">Disable on statusbar expansion</string>
     <string name="island_themed_app_icons_title">Use themed app icons</string>
@@ -1757,7 +1757,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="pocket_mode_trigger_delay_title">Ritardo attivazione</string>
     <string name="pocket_mode_lock_screen_only_title">Solo schermata di blocco</string>
     <string name="pocket_mode_lock_screen_only_desc">Attiva \"Modalità tasca\" solo quando il telefono è in tasca</string>
-    <string name="feat_allow_overlays_in_settings_title">Permetti gli overlay nelle impostazioni</string>
+    <string name="feat_allow_overlays_in_settings_title">Consenti gli overlay nelle impostazioni</string>
     <string name="feat_allow_overlays_in_settings_desc">Permetti alle app di comparire sopra le Impostazioni di sistema</string>
     <string name="island_camera_position_left">Sinistra</string>
     <string name="island_camera_position_center">Centro</string>
@@ -1826,11 +1826,11 @@ con il ❤️ da 🇱🇰</string>
     <string name="island_mode_default">Default</string>
     <string name="island_launcher_mode_hide">Hide in launcher</string>
     <string name="island_launcher_mode_only">Only in launcher</string>
-    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_title">Rotazione</string>
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_provider_chip_title">Show as a chip</string>
-    <string name="island_tap_to_open_expanded_title">Tap to open when expanded</string>
+    <string name="island_tap_to_open_expanded_title">Tocca per aprire quando espansa</string>
     <string name="island_statusbar_aware_width_title">Statusbar aware width</string>
     <string name="debug_ui_margin_overlay_title">Debug UI margin overlay</string>
     <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
@@ -1849,9 +1849,9 @@ con il ❤️ da 🇱🇰</string>
     <string name="island_pulse_shadow_title">Pulse for new notifications</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
-    <string name="island_dismiss_direction_title">Dismissals</string>
-    <string name="island_dismiss_direction_horizontal">Horizontal</string>
-    <string name="island_dismiss_direction_down">Down</string>
+    <string name="island_dismiss_direction_title">Chiusura</string>
+    <string name="island_dismiss_direction_horizontal">Orizzontale</string>
+    <string name="island_dismiss_direction_down">In basso</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
@@ -1893,7 +1893,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="action_backup_app_list">Backup lista app</string>
     <string name="search_smart_pixels_enable_title">Abilita pixel smart</string>
     <string name="pocket_mode_exclude_apps_title">Escludi app</string>
-    <string name="pocket_mode_warning">Tenere presente che attivare di Modalità Tasca su alcuni dispositivi con sensori mancanti potrebbe interrompere la sospensione e accelerare il consumo energetico.</string>
+    <string name="pocket_mode_warning">Tenere presente che attivare Modalità Tasca su alcuni dispositivi con sensori mancanti potrebbe interrompere la sospensione e accelerare il consumo energetico.</string>
     <string name="duo_section_what_to_show">Cosa mostrare</string>
     <string name="island_max_items_title">Numero massimo di elementi da mostrare</string>
     <string name="island_reorder_title">Riordina</string>
@@ -1918,7 +1918,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_gesture_hints_title">Mostra suggerimenti gesti</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
     <string name="settings_section_more">Altro</string>
     <string name="settings_translations_section">Traduzioni</string>
@@ -2104,4 +2104,31 @@ con il ❤️ da 🇱🇰</string>
     <string name="diy_category_location">Posizione</string>
     <string name="diy_category_time_schedule">Orario e Programma</string>
     <string name="watermark_border">Bordo</string>
+    <string name="island_dismiss_on_outside_title">Chiudi dopo attività esterna</string>
+    <string name="island_brief_title">Riepilogo</string>
+    <string name="island_brief_desc">Ottieni un riepilogo di cosa succede</string>
+    <string name="island_brief_options_title">Opzioni riepilogo</string>
+    <string name="island_brief_show_alarm_title">Mostra la sveglia in arrivo</string>
+    <string name="action_got_it">Capito</string>
+    <string name="icon_network_speed">Velocità Internet</string>
+    <string name="icon_glove_mode">Modalità Guanti</string>
+    <string name="icon_frame_rate">Freq. di Aggiornamento / Frame Rate</string>
+    <string name="stb_clock_position">Posizione Orologio</string>
+    <string name="duo_aod_burn_in_protection_desc">Le opzioni per Mod. Ambient/AOD sono bloccate per prevenire il burn-in dello schermo. Attiva l\'opzione \"Abilita funzioni non supportate\" nelle impostazioni per personalizzare.</string>
+    <string name="feat_prefer_gpu_composing_title">Preferisci GPU per composizione schermo</string>
+    <string name="feat_prefer_gpu_composing_desc">Disabilità overlay hardware per forzare la composizione schermo con la GPU. Si reimposta al riavvio.</string>
+    <string name="pocket_mode_exclude_apps_desc">Scegli le app nelle quali Modalità Tasca non si attiverà. Per impostazione predefinita, Modalità Tasca non funzionerà durante lo streaming o in sessioni di gioco</string>
+    <string name="feat_aod_wallpaper_media_apps">Salta app musicali</string>
+    <string name="feat_aod_wallpaper_share_lock">Condividi con sfondo schermata di blocco</string>
+    <string name="screen_off_method_title">Metodo di Spegnimento Schermo</string>
+    <string name="screen_off_method_accessibility">Accessibilità</string>
+    <string name="lockscreen_shortcuts_open_wallpaper_style">Apri Sfondo e Stile</string>
+    <string name="label_share_with">Condividi</string>
+    <string name="qr_code_title">Codice QR</string>
+    <string name="shorten_copy_link">Copia</string>
+    <string name="shorten_root_button">Riduci</string>
+    <string name="conscious_gate_enable_title">Abilita portale di consapevolezza</string>
+    <string name="tile_restart_systemui">Riavvio di UI Sistema</string>
+    <string name="tile_haptics">Aptici</string>
+    <string name="cat_sync">Sincronizzazione</string>
 </resources>
