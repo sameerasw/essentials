@@ -31,6 +31,15 @@ class CompactGestureController(
 
     private val likeWhilePlaying get() = settings.isIslandLikeWhilePlayingEnabled() && musicPlaying
 
+    override val hasTap get() = settings.getIslandTapAction() != null
+    override val tapOpensBrief get() = settings.getIslandTapAction() is Action.ShowIslandBrief
+
+    override val hasDoubleTap get() = settings.getIslandDoubleTapAction() != null
+    override val doubleTapOpensBrief get() = settings.getIslandDoubleTapAction() is Action.ShowIslandBrief
+
+    override val hasTripleTap get() = settings.getIslandTripleTapAction() != null
+    override val tripleTapOpensBrief get() = settings.getIslandTripleTapAction() is Action.ShowIslandBrief
+
     override val longPressOpensBrief get() = settings.isIslandBriefEnabled() && !likeWhilePlaying
 
     override val hasLongPress get() = settings.isIslandBriefEnabled() || settings.getIslandLongPressAction() != null || likeWhilePlaying
@@ -45,6 +54,26 @@ class CompactGestureController(
                 else -> SlideMode.None
             }
         }
+
+    override fun tap() {
+        settings.getIslandTapAction()?.let(::runConfiguredAction)
+    }
+
+    override fun doubleTap() {
+        settings.getIslandDoubleTapAction()?.let(::runConfiguredAction)
+    }
+
+    override fun tripleTap() {
+        settings.getIslandTripleTapAction()?.let(::runConfiguredAction)
+    }
+
+    private fun runConfiguredAction(action: Action) {
+        if (action is Action.ShowIslandBrief) {
+            openBrief()
+        } else {
+            execute(action)
+        }
+    }
 
     override fun longPress() {
         if (likeWhilePlaying) {
