@@ -325,7 +325,7 @@ class ProviderConnection(
             IslandActionType.EXPAND_ITEM -> {
                 val target = action.target ?: return false
                 val resolved = if (target in siblings) namespaced(target) else target
-                if (resolved == BriefPlugin.ITEM_KEY && !settings.isIslandBriefEnabled()) return false
+                if (resolved == BriefPlugin.ITEM_KEY && !settings.isIslandBriefActive()) return false
                 request(PluginRequest.Expand(resolved))
             }
             IslandActionType.COLLAPSE -> request(PluginRequest.Collapse(namespaced(itemKey)))
