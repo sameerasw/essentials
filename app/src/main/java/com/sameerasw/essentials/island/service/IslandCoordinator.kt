@@ -206,7 +206,8 @@ class IslandCoordinator(
     private val hiddenGestures = HiddenGestureDetector(
         context = service,
         gestures = { compactGestures },
-        onTap = { if (settings.isIslandBriefEnabled()) openBrief() },
+        onTap = { if (settings.isIslandLegacyBriefGestureFallback()) openBrief() },
+        canLegacyTap = { settings.isIslandLegacyBriefGestureFallback() },
         onFeedback = { controller.setFeedbackActive(it) },
     )
 
@@ -279,7 +280,7 @@ class IslandCoordinator(
             },
         )
         service.registerReceiver(powerSaveReceiver, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED))
-        controller.fallbackTapKey = { BriefPlugin.ITEM_KEY.takeIf { settings.isIslandBriefEnabled() } }
+        controller.fallbackTapKey = { BriefPlugin.ITEM_KEY.takeIf { settings.isIslandLegacyBriefGestureFallback() } }
         controller.opensOnExpandedTap = { it.key != BriefPlugin.ITEM_KEY && settings.isIslandTapToOpenExpandedEnabled() }
         controller.onStageChanged = { stage ->
             if (stage != IslandStage.Expanded) windowHost.setTextInput(false)
