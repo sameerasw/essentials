@@ -71,6 +71,10 @@ class StarlinkPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_STARLINK_STATUS_COLOR,
         SettingsRepository.KEY_ISLAND_CHIPS,
         SettingsRepository.KEY_ISLAND_BRIEF_ENABLED,
+        SettingsRepository.KEY_ISLAND_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_DOUBLE_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_TRIPLE_TAP_ACTION,
+        SettingsRepository.KEY_ISLAND_LONG_PRESS_ACTION,
     )
 
     private enum class Demand { Off, Idle, Live }
@@ -265,7 +269,7 @@ class StarlinkPlugin : BaseIslandPlugin() {
             return
         }
         val compact = compactOn()
-        if (!compact && !settings.isIslandBriefEnabled()) {
+        if (!compact && !settings.isIslandBriefActive()) {
             lastSignature = null
             publish(null)
             return
