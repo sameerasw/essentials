@@ -2033,7 +2033,7 @@
     <string name="unsupported_cap_hidden_desc">預設隱藏的 OEM 特有功能或多餘功能。</string>
     <string name="unsupported_cap_tiles_title">不支援的功能的圖塊</string>
     <string name="unsupported_cap_tiles_desc">即使此裝置無法執行該功能，快速設定捷徑仍然可用。</string>
-    <string name="hilight_progress_title">即時進度</string>
+    <string name="hilight_progress_title">即时进度</string>
     <string name="feat_hilight_notifications_title">通知效果</string>
     <string name="unsupported_cap_duo_desc">允許您更改雙螢幕在深色螢幕上的隱藏時機。此功能在某些裝置的常亮顯示模式下可能會出現問題。</string>
     <string name="unsupported_cap_duo_title">雙螢幕關閉控制</string>
@@ -2283,4 +2283,6 @@
     <string name="island_animation_speed_title">动画速度</string>
     <string name="bug_report_issue_details">问题细节</string>
     <string name="perm_sensitive_notifications_instructions">通过Shizuku或root获取此权限，或者可以通过在ADB运行命令</string>
+    <string name="hilight_notifications_desc">当收到通知时，播放每个应用程序特有的音效</string>
+    <string name="feat_hilight_progress_desc">通过LED指示灯显示下载进度和实时更新进度。</string>
 </resources>
