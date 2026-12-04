@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Confira os pré-lançamentos</string>
     <string name="check_pre_releases_desc">Pode ser instável</string>
     <string name="label_default_tab">Aba Padrão </string>
-    <string name="label_toolbar">Customizar barra de ferramentas </string>
+    <string name="label_toolbar">Customizar Barra de navegação </string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -27,10 +27,10 @@
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
     <string name="tab_modes">Modos</string>
-    <string name="modes_active_count">%1$d active</string>
-    <string name="modes_empty">Nenhum modo criado ainda</string>
+    <string name="modes_active_count">%1$d Ativos</string>
+    <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
-    <string name="action_new_mode">Novo Modo</string>
+    <string name="action_new_mode">New mode</string>
     <string name="mode_editor_edit_title">Edit mode</string>
     <string name="mode_name_hint">Mode name</string>
     <string name="mode_system_settings">Open in system settings</string>
@@ -93,11 +93,11 @@
     <string name="flashlight_options_title">Opções de lanterna</string>
     <string name="flashlight_options_desc">Ajustar o desbotamento e outras configurações</string>
     <string name="setting_pitch_black_theme_title">Tema preto como breu</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Usar fonte do sistema</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
-    <string name="app_color_variant_neutral">Neutral</string>
+    <string name="setting_app_color_title">Cor do app</string>
+    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="app_color_variant_soft">Macio</string>
+    <string name="app_color_variant_bright">Claro</string>
+    <string name="app_color_variant_neutral">Neutro</string>
     <string name="setting_pitch_black_theme_desc">Use fundo preto puro no modo escuro</string>
     <string name="settings_section_haptic">Feedback tátil</string>
     <string name="button_remap_section_long_press">Remapear toque longo</string>
@@ -657,7 +657,7 @@
     <string name="perm_write_settings_desc">Necessário para alternar o brilho adaptável e outras configurações do sistema</string>
     <string name="perm_overlay_title">Permissão de sobreposição</string>
     <string name="perm_overlay_desc">Necessário para exibir a sobreposição de iluminação de notificação na tela</string>
-    <string name="perm_xiaomi_background_popup_title">Janelas pop-up em segundo plano</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
     <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Administrador do dispositivo</string>
     <string name="perm_device_admin_desc">Necessário para bloquear o dispositivo (desativando a biometria) em tentativas de acesso não autorizado</string>
@@ -724,7 +724,7 @@
     <string name="action_report_bug">Reportar um bug</string>
     <!-- Sentry Crash Reporting -->
     <string name="sentry_report_mode_title">Relatório de falhas</string>
-    <string name="sentry_mode_off">Off</string>
+    <string name="sentry_mode_off">Desligado</string>
     <string name="sentry_mode_auto">Automático</string>
     <string name="sentry_crash_toast">O Essentials crashou, o relatório foi enviado</string>
     <string name="simulate_crash">Simulate crash</string>
@@ -800,11 +800,11 @@
     <string name="location_reached_resolving">Resolving location…</string>
     <string name="location_reached_last_trip">Last Trip</string>
     <string name="location_reached_saved_destinations">Saved Destinations</string>
-    <string name="location_reached_no_saved_dest">No destinations saved yet.</string>
+    <string name="location_reached_no_saved_dest">Nenhuma destinação salvada (Ainda!)</string>
     <string name="location_reached_delete">Delete Destination</string>
     <string name="location_reached_tracking_now">Tracking Now</string>
     <string name="location_reached_restart_btn">Re-Start</string>
-    <string name="location_reached_instructional_desc">Share coordinates (Dropped pin) from Google Maps to Essentials to save as a destination.\n\nThe distance shown is the direct distance to the destination, not the distance along the roads.\n\nTake all calculations of time and distance with a grain of salt as they are not always accurate.</string>
+    <string name="location_reached_instructional_desc">Compartilhe coordenadas (Pontinho) do Google Maps para Essentials para salvar como uma destinação, a distância mostrada é a distância direta para a destinação, não a distância entre as ruas, por favor, o tempo estimado não está sempre correto, então vai com uma pitadinha de sal.</string>
     <string name="tile_location_reached">Are we there yet?</string>
     <string name="location_reached_pause">Pause</string>
     <string name="location_reached_resume">Resume</string>
@@ -1296,7 +1296,7 @@
     <string name="watch_install_companion_action">Instalar companheiro</string>
     <string name="action_download_from_github">Download from GitHub</string>
     <string name="watch_help_title">Install on Watch</string>
-    <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
+    <string name="watch_help_description">Para usar às funções do relógio, você precisa de instalar o app de companhia do Essentials no seu relógio com Wear Os, Clique o botão abaixo para abrir a Play Store direto no seu relógio.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
     <string name="cat_interaction">Interação</string>
     <string name="cat_interface">Interface</string>
@@ -1401,7 +1401,7 @@
     <string name="feat_auto_accessibility_desc">Concede automaticamente a permissão de acessibilidade na inicialização do aplicativo, caso esteja faltando, usando WRITE_SECURE_SETTINGS.</string>
     <string name="label_help_guide">Ajuda e guias</string>
     <string name="tab_your_android">Seu Android</string>
-    <string name="label_device_storage">Armazenar</string>
+    <string name="label_device_storage">Armazenamento</string>
     <string name="label_device_ram">Memória</string>
     <string name="label_use_blur">Usar desfoque</string>
     <string name="desc_use_blur">Habilite elementos de desfoque progressivo na IU</string>
@@ -1644,7 +1644,7 @@
     <string name="icon_network_speed">velocidade de rede</string>
     <string name="feat_aod_wallpaper_title">Papel de parede no AOD</string>
     <string name="feat_aod_wallpaper_desc">Usando uma sobreposição</string>
-    <string name="setting_location_reached_full_screen_alarm_title">alarme em tela cheia</string>
+    <string name="setting_location_reached_full_screen_alarm_title">Alarme em tela cheia</string>
     <string name="setting_location_reached_full_screen_alarm_desc">Reproduza o toque do alarme e mostre um alerta em tela cheia ao chegar.</string>
     <string name="label_motion_blur">desfoque de movimento </string>
     <string name="label_seasonal_effects">Efeitos sazonais</string>
@@ -1717,7 +1717,7 @@
     <string name="feat_prefer_gpu_composing_desc">Desative as sobreposições de hardware para forçar a composição da tela pela GPU. A configuração é redefinida ao reiniciar o dispositivo.</string>
     <string name="feat_allow_overlays_in_settings_title">permitir sobreposição nas configurações (nota: isso pode permitir malware/adware de sobreposição para não o deixar ver a tela das configurações para poder desinstalar).</string>
     <string name="feat_allow_overlays_in_settings_desc">Permitir que os apps desenhem sobreposições nas configurações do sistema.</string>
-    <string name="label_device_battery">nível da bateria</string>
+    <string name="label_device_battery">De Bateria</string>
     <string name="label_battery_health">saúde</string>
     <string name="label_battery_temperature">Temperatura</string>
     <string name="label_battery_capacity">Capacidade </string>
@@ -1778,7 +1778,7 @@
     <string name="app_colors_auto">Automático</string>
     <string name="island_call_show_peek">Espiar</string>
     <string name="island_call_show_expanded">Expandido</string>
-    <string name="setting_hidden_debugging_title">Esconder Suporte para depuração</string>
+    <string name="setting_hidden_debugging_title">esconder Suporte para depuração</string>
     <string name="freeze_tag_color_coded_title">Etiquetas com código de cores</string>
     <string name="freeze_tag_color_coded_desc">Exibir cores de etiquetas na grade do aplicativo</string>
     <string name="feat_hilight_title">Destaque</string>
@@ -1946,7 +1946,7 @@ adicionar algum app</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
     <string name="duo_material_you_title">use cores do material you</string>
     <string name="haptic_mode_stronger">Forçado</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Design da interface</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -1979,7 +1979,7 @@ adicionar algum app</string>
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
-    <string name="what_is_this">O que isso faz? </string>
+    <string name="what_is_this">O quê é isso?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
@@ -2099,7 +2099,7 @@ adicionar algum app</string>
     <string name="tour_reset_toast">Tour reset</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">App Ops</string>
+    <string name="feat_app_ops_title">(App Ops)</string>
     <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
     <string name="app_ops_apps_page">Apps</string>
@@ -2128,8 +2128,8 @@ adicionar algum app</string>
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
-    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="setting_show_whats_new_title">Indique o quê é novo por um dia</string>
+    <string name="feat_stay_on_weak_wifi_title">Fique em Wi-Fi fraco</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Continuar animando durante o carregamento</string>
@@ -2217,7 +2217,7 @@ adicionar algum app</string>
     <string name="qs_tiles_long_press_add">Pressione e segure os blocos para adicionar</string>
     <string name="qs_tiles_widget_empty_state">Nenhum bloco favorito fixado ainda. Nenhum bloco fixado ainda. Pressione e segure para fixar alguns!!</string>
     <string name="diy_category_notifications">Notificações</string>
-    <string name="watch_call_sync_desc">Somente para o iniciador</string>
+    <string name="watch_call_sync_desc">Apenas para o launcher.</string>
     <string name="watchface_category_battery">Bateria e Ícones </string>
     <string name="watchface_category_complications">Complicações</string>
     <string name="watchface_category_clock">Relógio </string>
@@ -2230,4 +2230,11 @@ adicionar algum app</string>
     <string name="diy_no_automations">Nenhuma automação criada ainda</string>
     <string name="label_reset_battery_stats_title">Reiniciar os indicadores/estatísticas da bateria</string>
     <string name="action_reset_battery_stats">Reiniciar os status</string>
+    <string name="action_licenses_and_credits">Licenças </string>
+    <string name="btn_export_config">Exportar Config</string>
+    <string name="btn_import_config">Importar Config</string>
+    <string name="device_api_patch">API %1$s • Atualização de segurança: %2$s</string>
+    <string name="device_build">Versão: %1$s</string>
+    <string name="tile_lockdown_mode">Bloquear</string>
+    <string name="watch_call_sync_title">Chamadas</string>
 </resources>
