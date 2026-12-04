@@ -1692,8 +1692,8 @@
     <string name="label_charging_mode_limited">限制</string>
     <string name="setting_show_legacy_features_title">显示旧版功能</string>
     <string name="setting_show_legacy_features_desc">由于技术限制或这些功能并非必需，它们可能会在未来进行更新。</string>
-    <string name="island_title">靈動島</string>
-    <string name="island_desc">仿效動態島的浮動通知膠囊</string>
+    <string name="island_title">灵动岛</string>
+    <string name="island_desc">仿效灵动岛的动态通知胶囊</string>
     <string name="island_enable_title">启用灵动岛</string>
     <string name="island_camera_position_title">摄像头位置</string>
     <string name="island_camera_position_left">左侧</string>
@@ -1785,8 +1785,8 @@
     <string name="duo_show_progress_title">下載進度</string>
     <string name="duo_differentiate_wifi_title">WiFi信号强度显示</string>
     <string name="duo_desc">這不會把手機折起來</string>
-    <string name="feat_status_glance_title">狀態欄</string>
-    <string name="feat_status_glance_desc">透過懸浮圖層顯示即時資訊</string>
+    <string name="feat_status_glance_title">状态栏</string>
+    <string name="feat_status_glance_desc">透过悬浮图层显示即时资讯</string>
     <string name="feat_aod_wallpaper_title">息屏的桌布</string>
     <string name="duo_title">Duo（雙格顯示）</string>
     <string name="island_brief_title">日曆</string>
@@ -2014,7 +2014,7 @@
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="label_haptics_title">觸控震動</string>
     <string name="label_motion_blur_amount">強度</string>
-    <string name="settings_permissions_all">所有權限</string>
+    <string name="settings_permissions_all">所有权限</string>
     <string name="settings_section_permissions">權限</string>
     <string name="setting_privileged_mode_title">特殊权限</string>
     <string name="privileged_mode_auto">自動</string>
@@ -2070,7 +2070,7 @@
     <string name="perm_files_media_desc">要在Pixel搜尋結果中搜尋和顯示照片、影片、音訊和文件，Essentials 需要存取文件和媒體的權限。</string>
     <string name="perm_sensitive_notifications_title">讀取敏感通知</string>
     <string name="perm_sensitive_notifications_desc">Android 系統會對通知監聽器隱藏一次性驗證碼。 Essentials 需要此權限才能在主畫面上顯示驗證碼。</string>
-    <string name="perm_local_network_title">本機網路存取</string>
+    <string name="perm_local_network_title">本机网路存取</string>
     <string name="perm_local_network_desc">Android 17 會阻止應用程式與 Wi-Fi 網路上的裝置通訊，除非您允許。 Essentials 需要此權限才能透過本機網路與您的手錶搭配使用。</string>
     <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
     <string name="island_action_open_label">Open Island</string>
