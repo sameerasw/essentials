@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Buscar versiones preliminares</string>
     <string name="check_pre_releases_desc">Podría ser inestable</string>
     <string name="label_default_tab">Pestaña predeterminada</string>
-    <string name="label_toolbar">Customizar barra de herramientas</string>
+    <string name="label_toolbar">Personalizar la barra de herramientas</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -25,9 +25,9 @@
     <string name="action_customize">Customize</string>
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
-    <string name="modes_none_active">Nada activado </string>
+    <string name="modes_none_active">None active</string>
     <string name="tab_modes">Modos</string>
-    <string name="modes_active_count">%1$d activo</string>
+    <string name="modes_active_count">%1$d active</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
     <string name="action_new_mode">New mode</string>
@@ -57,8 +57,12 @@
     <string name="mode_linked_to">Linked to %1$s</string>
     <string name="mode_owned">Essentials mode</string>
     <string name="tab_modes_desc">Turn Essentials and system modes into routines</string>
-    <string name="about_desc_tab_modes">Modes build on Android\'s own Modes, the ones you see in Quick Settings and Settings.\n\nWhile a mode is on, Essentials can switch features and system settings on or off, freeze apps by tag or category, run your own actions and start an Are we there yet? trip. Everything is put back when the mode ends.\n\nModes can turn on by themselves from a schedule, calendar events or your working location, Wi-Fi, Bluetooth, a place, charging or Android Auto. You can also link existing system modes like Bedtime.</string>
-    <string name="how_to_use_tab_modes">Tap + to create a mode or link a system mode. Open a mode to choose what turns it on and what it changes. Use the switch to turn it on or off yourself.</string>
+    <string name="about_desc_tab_modes">Los Modos se basan en los modos nativos de Android, los mismos que puedes encontrar en los Ajustes rápidos y en la aplicación Configuración.
+
+Mientras un modo está activado, Essentials puede activar o desactivar funciones y ajustes del sistema, congelar aplicaciones según etiquetas o categorías, ejecutar tus propias acciones e iniciar un viaje de ¿Ya llegamos? Cuando el modo finaliza, todos los cambios se revierten y el dispositivo vuelve a su estado anterior.
+
+Los modos pueden activarse automáticamente mediante horarios programados, eventos del calendario o tu ubicación de trabajo, conexiones Wi-Fi o Bluetooth, ubicaciones específicas, cuando el dispositivo comienza a cargarse o Android Auto. También puedes vincular los modos existentes del sistema, como el modo Descanso (Bedtime).</string>
+    <string name="how_to_use_tab_modes">Pulsa + para crear un modo o vincular un modo de sistema. Abre un modo para elegir qué lo activa y qué cambia. Usa el interruptor para encenderlo o desactivarlo tú mismo.</string>
     <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
     <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
@@ -95,8 +99,8 @@
     <string name="setting_pitch_black_theme_title">Tema negro absoluto</string>
     <string name="setting_app_color_title">Color de la app</string>
     <string name="setting_use_system_font_title">Usar fuente del sistema</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
+    <string name="app_color_variant_soft">Suave</string>
+    <string name="app_color_variant_bright">Brillante</string>
     <string name="app_color_variant_neutral">Neutral</string>
     <string name="setting_pitch_black_theme_desc">Utiliza un fondo negro puro en el modo oscuro</string>
     <string name="settings_section_haptic">Retroalimentación háptica</string>
@@ -1910,7 +1914,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="settings_genai_automation_title">Activar el uso de GenAI</string>
     <string name="label_ripple_animation">Animación de onda</string>
     <string name="haptic_mode_stronger">Fuerte</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Diseño de la interfaz </string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -2495,7 +2499,7 @@ Algunas opciones necesitan permiso de Shizuku o de accesibilidad, y los resultad
     <string name="section_graphics">Gráficos </string>
     <string name="qs_tiles_widget_empty_state">Aún no hay mosaicos favoritos. Aún no hay mosaicos. Mantén presionado para fijar algunos!!</string>
     <string name="about_desc_networks">Configure los límites de velocidad de descarga de la red, mantenga los datos móviles continuamente activos incluso cuando se conectan a Wi-Fi y active la configuración de certificación de pantalla inalámbrica. </string>
-    <string name="feat_stay_on_weak_wifi_title">Manténgase con una conexión Wi-Fi débil </string>
+    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Seguir animando mientras se carga</string>
@@ -2507,4 +2511,6 @@ Algunas opciones necesitan permiso de Shizuku o de accesibilidad, y los resultad
     <string name="island_lock_mode_unlocked_keyguard">Desbloqueado en la pantalla de bloqueo</string>
     <string name="island_device_state_unlocked">Desbloqueado</string>
     <string name="island_device_state_desc">Muestra el estado de bloqueo del dispositivo</string>
+    <string name="setting_force_flashlight_controls_title">Forzar la activación de controles de la linterna</string>
+    <string name="setting_force_flashlight_controls_desc">Esto puede estropear la aplicación de la cámara o causar anomalías</string>
 </resources>
