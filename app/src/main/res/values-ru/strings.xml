@@ -2081,7 +2081,7 @@
     <string name="diy_cts_method_shizuku">Shizuku / Root</string>
     <string name="island_dynamic_hide_status_bar_title">Динамично скрывать элементы статус-бара</string>
     <string name="island_suppress_system_heads_up_title">Скрыть системные напоминания </string>
-    <string name="island_hide_live_updates_title">Скрыать обновления в режиме реального времени динамично</string>
+    <string name="island_hide_live_updates_title">Скрывать обновления в режиме реального времени динамично</string>
     <string name="island_hide_icons_title">Динамично скрывать иконки статус-бара</string>
     <string name="feat_app_volume_title">Громкость приложений</string>
     <string name="feat_app_volume_desc">Поставьте отдельную громкость для разных приложений</string>
