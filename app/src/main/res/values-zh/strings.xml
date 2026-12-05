@@ -894,7 +894,7 @@
     <string name="diy_effect_dim_wallpaper">调暗壁纸</string>
     <string name="diy_effect_night_mode">夜间模式</string>
     <string name="diy_device_effects_android_15_warning">此功能需要Android 15或更高版本。</string>
-    <string name="diy_device_effects_enabled">已啟用</string>
+    <string name="diy_device_effects_enabled">已启用</string>
     <string name="diy_device_effects_disabled">已停用</string>
     <string name="diy_action_sound_mode">声音模式</string>
     <string name="diy_sound_mode_desc">此操作允许根据触发器在声音、振动和静音模式之间切换。需要勿扰权限。</string>
@@ -2012,7 +2012,7 @@
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
-    <string name="label_haptics_title">觸控震動</string>
+    <string name="label_haptics_title">触控振动</string>
     <string name="label_motion_blur_amount">強度</string>
     <string name="settings_permissions_all">所有权限</string>
     <string name="settings_section_permissions">權限</string>
