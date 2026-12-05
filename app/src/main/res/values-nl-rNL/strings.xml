@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">Blijven animeren tijdens opladen</string>
     <string name="island_show_device_state_title">Apparaatstatus</string>
     <string name="island_device_state_locked">Vergrendeld</string>
+    <string name="island_device_state_keep_until_dismiss_title">Zichtbaar houden tot scherm wordt gesloten</string>
     <string name="island_lock_mode_title">Toon wanneer</string>
     <string name="island_lock_mode_always">Altijd</string>
     <string name="island_lock_mode_unlocked_keyguard">Ontgrendeld op vergrendelscherm</string>

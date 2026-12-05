@@ -1795,6 +1795,7 @@
     <string name="duo_battery_charging_animation_loop_title">Hou aan animeer tydens laai</string>
     <string name="island_show_device_state_title">Toesteltoestand</string>
     <string name="island_device_state_locked">Gesluit</string>
+    <string name="island_device_state_keep_until_dismiss_title">Hou sigbaar totdat skerm toegemaak word</string>
     <string name="island_lock_mode_title">Wys wanneer</string>
     <string name="island_lock_mode_always">Altyd</string>
     <string name="island_lock_mode_unlocked_keyguard">Ontsluit op sluitskerm</string>

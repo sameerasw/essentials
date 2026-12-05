@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">Animáció töltés közben is</string>
     <string name="island_show_device_state_title">Eszköz állapota</string>
     <string name="island_device_state_locked">Zárolva</string>
+    <string name="island_device_state_keep_until_dismiss_title">Látható marad a képernyő bezárásáig</string>
     <string name="island_lock_mode_title">Megjelenítés, ha</string>
     <string name="island_lock_mode_always">Mindig</string>
     <string name="island_lock_mode_unlocked_keyguard">Feloldva a lezárási képernyőn</string>

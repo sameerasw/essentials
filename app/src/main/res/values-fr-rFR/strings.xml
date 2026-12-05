@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">Continuer l\'animation pendant la charge</string>
     <string name="island_show_device_state_title">État de l\'appareil</string>
     <string name="island_device_state_locked">Verrouillé</string>
+    <string name="island_device_state_keep_until_dismiss_title">Garder visible jusqu\'à la fermeture de l\'écran</string>
     <string name="island_lock_mode_title">Afficher quand</string>
     <string name="island_lock_mode_always">Toujours</string>
     <string name="island_lock_mode_unlocked_keyguard">Déverrouillé sur l\'écran de verrouillage</string>

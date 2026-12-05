@@ -1833,6 +1833,7 @@
     <string name="duo_battery_charging_animation_loop_title">Συνέχιση κίνησης κατά τη φόρτιση</string>
     <string name="island_show_device_state_title">Κατάσταση συσκευής</string>
     <string name="island_device_state_locked">Κλειδωμένο</string>
+    <string name="island_device_state_keep_until_dismiss_title">Ορατό μέχρι την απόρριψη της οθόνης</string>
     <string name="island_lock_mode_title">Εμφάνιση όταν</string>
     <string name="island_lock_mode_always">Πάντα</string>
     <string name="island_lock_mode_unlocked_keyguard">Ξεκλείδωτο στην οθόνη κλειδώματος</string>

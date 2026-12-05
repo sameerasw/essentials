@@ -2629,6 +2629,7 @@
     <string name="duo_battery_charging_animation_loop_title">Анимация во время зарядки</string>
     <string name="island_show_device_state_title">Состояние устройства</string>
     <string name="island_device_state_locked">Заблокировано</string>
+    <string name="island_device_state_keep_until_dismiss_title">Показывать до закрытия экрана</string>
     <string name="island_lock_mode_title">Показывать когда</string>
     <string name="island_lock_mode_always">Всегда</string>
     <string name="island_lock_mode_unlocked_keyguard">Разблокировано на экране блокировки</string>

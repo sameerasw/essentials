@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">مواصلة الحركة أثناء الشحن</string>
     <string name="island_show_device_state_title">حالة الجهاز</string>
     <string name="island_device_state_locked">مقفل</string>
+    <string name="island_device_state_keep_until_dismiss_title">إبقاء الظهور حتى إغلاق الشاشة</string>
     <string name="island_lock_mode_title">الإظهار عندما</string>
     <string name="island_lock_mode_always">دائمًا</string>
     <string name="island_lock_mode_unlocked_keyguard">غير مقفل على شاشة القفل</string>

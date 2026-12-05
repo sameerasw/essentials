@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">Beim Laden weiter animieren</string>
     <string name="island_show_device_state_title">Gerätestatus</string>
     <string name="island_device_state_locked">Gesperrt</string>
+    <string name="island_device_state_keep_until_dismiss_title">Sichtbar lassen, bis Bildschirm geschlossen wird</string>
     <string name="island_lock_mode_title">Anzeigen, wenn</string>
     <string name="island_lock_mode_always">Immer</string>
     <string name="island_lock_mode_unlocked_keyguard">Entsperrt auf Sperrbildschirm</string>

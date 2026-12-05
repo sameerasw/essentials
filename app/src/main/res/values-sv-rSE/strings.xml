@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">Fortsätt animera vid laddning</string>
     <string name="island_show_device_state_title">Enhetsstatus</string>
     <string name="island_device_state_locked">Låst</string>
+    <string name="island_device_state_keep_until_dismiss_title">Håll synlig tills skärmen stängs</string>
     <string name="island_lock_mode_title">Visa när</string>
     <string name="island_lock_mode_always">Alltid</string>
     <string name="island_lock_mode_unlocked_keyguard">Upplåst på låsskärmen</string>

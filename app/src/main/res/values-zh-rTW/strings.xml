@@ -1833,6 +1833,7 @@
     <string name="duo_battery_charging_animation_loop_title">充電時持續播放動畫</string>
     <string name="island_show_device_state_title">裝置狀態</string>
     <string name="island_device_state_locked">已鎖定</string>
+    <string name="island_device_state_keep_until_dismiss_title">保持顯示直到關閉螢幕鎖定畫面</string>
     <string name="island_lock_mode_title">顯示時機</string>
     <string name="island_lock_mode_always">一律</string>
     <string name="island_lock_mode_unlocked_keyguard">在螢幕鎖定畫面上已解鎖</string>

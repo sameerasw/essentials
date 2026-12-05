@@ -2050,6 +2050,7 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="duo_battery_charging_animation_loop_title">Seguir animando mientras se carga</string>
     <string name="island_show_device_state_title">Estado del dispositivo</string>
     <string name="island_device_state_locked">Bloqueado</string>
+    <string name="island_device_state_keep_until_dismiss_title">Mantener visible hasta descartar la pantalla</string>
     <string name="island_lock_mode_title">Mostrar cuando</string>
     <string name="island_lock_mode_always">Siempre</string>
     <string name="island_lock_mode_unlocked_keyguard">Desbloqueado en la pantalla de bloqueo</string>

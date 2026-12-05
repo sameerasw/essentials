@@ -2087,6 +2087,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="duo_battery_charging_animation_loop_title">Continua l\'animazione durante la ricarica</string>
     <string name="island_show_device_state_title">Stato del dispositivo</string>
     <string name="island_device_state_locked">Bloccato</string>
+    <string name="island_device_state_keep_until_dismiss_title">Mantieni visibile fino alla chiusura della schermata</string>
     <string name="island_lock_mode_title">Mostra quando</string>
     <string name="island_lock_mode_always">Sempre</string>
     <string name="island_lock_mode_unlocked_keyguard">Sbloccato sulla schermata di blocco</string>

@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">ආරෝපණය වන විට සජීවීකරණය දිගටම කරන්න</string>
     <string name="island_show_device_state_title">උපාංග තත්ත්වය</string>
     <string name="island_device_state_locked">අගුළු දමා ඇත</string>
+    <string name="island_device_state_keep_until_dismiss_title">තිරය ඉවත් කරන තුරු දෘශ්‍යමාන තබන්න</string>
     <string name="island_lock_mode_title">පෙන්වන්නේ කවදාද</string>
     <string name="island_lock_mode_always">සැමවිටම</string>
     <string name="island_lock_mode_unlocked_keyguard">අගුළු තිරයේ අගුළු හැර ඇත</string>

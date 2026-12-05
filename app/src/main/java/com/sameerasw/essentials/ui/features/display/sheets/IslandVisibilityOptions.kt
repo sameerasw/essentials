@@ -127,6 +127,16 @@ fun IslandEntryOptionsBottomSheet(
                     .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            if (entryId == "device_state") {
+                RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+                    IslandPrefToggle(
+                        settingKey = SettingsRepository.KEY_ISLAND_DEVICE_STATE_KEEP_UNTIL_DISMISS,
+                        iconRes = R.drawable.rounded_mobile_lock_portrait_24,
+                        title = stringResource(R.string.island_device_state_keep_until_dismiss_title),
+                        defaultValue = true,
+                    )
+                }
+            }
             IslandVisibilityOptions(entryId = entryId)
             if (moreSettingsTitle != null && onMoreSettings != null) {
                 RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {

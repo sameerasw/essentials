@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">충전 중 애니메이션 계속</string>
     <string name="island_show_device_state_title">기기 상태</string>
     <string name="island_device_state_locked">잠김</string>
+    <string name="island_device_state_keep_until_dismiss_title">화면을 닫을 때까지 표시</string>
     <string name="island_lock_mode_title">표시 조건</string>
     <string name="island_lock_mode_always">항상</string>
     <string name="island_lock_mode_unlocked_keyguard">잠금 화면에서 잠금 해제됨</string>

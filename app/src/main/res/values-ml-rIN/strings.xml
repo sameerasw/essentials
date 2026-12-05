@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">ചാർജ് ചെയ്യുമ്പോൾ ആനിമേഷൻ തുടരുക</string>
     <string name="island_show_device_state_title">ഉപകരണ നില</string>
     <string name="island_device_state_locked">ലോക്ക് ചെയ്തു</string>
+    <string name="island_device_state_keep_until_dismiss_title">സ്ക്രീൻ ഒഴിവാക്കുന്നതുവരെ ദൃശ്യമാക്കുക</string>
     <string name="island_lock_mode_title">എപ്പോൾ കാണിക്കണം</string>
     <string name="island_lock_mode_always">എപ്പോഴും</string>
     <string name="island_lock_mode_unlocked_keyguard">ലോക്ക് സ്ക്രീനിൽ അൺലോക്ക് ചെയ്തു</string>

@@ -2048,6 +2048,7 @@
     <string name="duo_battery_charging_animation_loop_title">चार्ज हुँदा एनिमेसन जारी राख्नुहोस्</string>
     <string name="island_show_device_state_title">उपकरणको अवस्था</string>
     <string name="island_device_state_locked">लक गरिएको</string>
+    <string name="island_device_state_keep_until_dismiss_title">स्क्रिन नहटाएसम्म देखिने राख्नुहोस्</string>
     <string name="island_lock_mode_title">कहिले देखाउने</string>
     <string name="island_lock_mode_always">सधैं</string>
     <string name="island_lock_mode_unlocked_keyguard">लक स्क्रिनमा अनलक</string>

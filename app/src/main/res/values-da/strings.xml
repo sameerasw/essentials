@@ -1795,6 +1795,7 @@
     <string name="duo_battery_charging_animation_loop_title">Bliv ved med at animere under opladning</string>
     <string name="island_show_device_state_title">Enhedstilstand</string>
     <string name="island_device_state_locked">Låst</string>
+    <string name="island_device_state_keep_until_dismiss_title">Hold synlig, indtil skærmen lukkes</string>
     <string name="island_lock_mode_title">Vis når</string>
     <string name="island_lock_mode_always">Altid</string>
     <string name="island_lock_mode_unlocked_keyguard">Låst op på låseskærmen</string>

@@ -1795,6 +1795,7 @@
     <string name="duo_battery_charging_animation_loop_title">Jatka animointia latauksen aikana</string>
     <string name="island_show_device_state_title">Laitteen tila</string>
     <string name="island_device_state_locked">Lukittu</string>
+    <string name="island_device_state_keep_until_dismiss_title">Pidä näkyvissä, kunnes näyttö ohitetaan</string>
     <string name="island_lock_mode_title">Näytä, kun</string>
     <string name="island_lock_mode_always">Aina</string>
     <string name="island_lock_mode_unlocked_keyguard">Avattu lukitusnäytöllä</string>

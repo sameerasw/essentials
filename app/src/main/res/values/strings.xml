@@ -3574,6 +3574,7 @@
     <string name="island_show_hotspot_title">Hotspot</string>
     <string name="island_show_device_state_title">Device state</string>
     <string name="island_device_state_locked">Locked</string>
+    <string name="island_device_state_keep_until_dismiss_title">Keep visible until screen dismiss</string>
     <string name="island_lock_mode_title">Show when</string>
     <string name="island_lock_mode_always">Always</string>
     <string name="island_lock_mode_unlocked_keyguard">Unlocked on lock screen</string>

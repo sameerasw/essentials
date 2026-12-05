@@ -43,7 +43,10 @@ import kotlinx.coroutines.launch
 class DeviceStatePlugin : BaseIslandPlugin() {
     override val id = "device_state"
 
-    override val settingKeys = setOf(SettingsRepository.KEY_ISLAND_SHOW_DEVICE_STATE)
+    override val settingKeys = setOf(
+        SettingsRepository.KEY_ISLAND_SHOW_DEVICE_STATE,
+        SettingsRepository.KEY_ISLAND_DEVICE_STATE_KEEP_UNTIL_DISMISS,
+    )
 
     private enum class Lock { Locked, UnlockedOnKeyguard, Unlocked, Hidden }
 
@@ -51,6 +54,7 @@ class DeviceStatePlugin : BaseIslandPlugin() {
     private val power by lazy { context.getSystemService(Context.POWER_SERVICE) as? PowerManager }
     private var state = Lock.Hidden
     private var registered = false
+    private var dismissedEarly = false
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, intent: Intent) {
@@ -74,6 +78,34 @@ class DeviceStatePlugin : BaseIslandPlugin() {
         }
     }
 
+    private val autoHide = Runnable {
+        autoHidePending = false
+        when (state) {
+            Lock.UnlockedOnKeyguard -> dismissedEarly = true
+            Lock.Unlocked -> state = Lock.Hidden
+            else -> return@Runnable
+        }
+        render()
+    }
+
+    private var autoHidePending = false
+
+    private fun scheduleAutoHide() {
+        val handler = ctx?.mainHandler ?: return
+        if (autoHidePending) return
+        autoHidePending = true
+        handler.postDelayed(autoHide, AUTO_HIDE_MS)
+    }
+
+    private fun cancelAutoHide() {
+        ctx?.mainHandler?.removeCallbacks(autoHide)
+        autoHidePending = false
+        dismissedEarly = false
+    }
+
+    private fun keepUntilDismiss() =
+        settings.getBoolean(SettingsRepository.KEY_ISLAND_DEVICE_STATE_KEEP_UNTIL_DISMISS, true)
+
     override fun onStart() {
         context.registerReceiver(
             receiver,
@@ -90,6 +122,7 @@ class DeviceStatePlugin : BaseIslandPlugin() {
     override fun onStop() {
         ctx?.mainHandler?.removeCallbacks(poll)
         ctx?.mainHandler?.removeCallbacks(hide)
+        cancelAutoHide()
         if (registered) {
             try {
                 context.unregisterReceiver(receiver)
@@ -112,7 +145,13 @@ class DeviceStatePlugin : BaseIslandPlugin() {
         handler.removeCallbacks(poll)
         if (keyguard?.isKeyguardLocked == true) {
             handler.removeCallbacks(hide)
-            state = readKeyguardState()
+            val next = readKeyguardState()
+            if (next == Lock.Locked) {
+                cancelAutoHide()
+            } else if (state == Lock.Locked && !keepUntilDismiss()) {
+                scheduleAutoHide()
+            }
+            state = next
             if (power?.isInteractive == true) handler.postDelayed(poll, POLL_MS)
         } else if (state == Lock.Locked || state == Lock.UnlockedOnKeyguard) {
             onUnlocked()
@@ -127,6 +166,19 @@ class DeviceStatePlugin : BaseIslandPlugin() {
         if (state == Lock.Hidden || state == Lock.Unlocked) return
         val wasOpen = state == Lock.UnlockedOnKeyguard
         handler.removeCallbacks(hide)
+        if (!keepUntilDismiss()) {
+            if (dismissedEarly) {
+                cancelAutoHide()
+                state = Lock.Hidden
+                render()
+                return
+            }
+            state = Lock.Unlocked
+            scheduleAutoHide()
+            render()
+            return
+        }
+        cancelAutoHide()
         if (wasOpen) {
             state = Lock.Hidden
             render()
@@ -138,7 +190,7 @@ class DeviceStatePlugin : BaseIslandPlugin() {
     }
 
     private fun render() {
-        if (ctx == null || state == Lock.Hidden || !settings.isIslandShowDeviceStateEnabled()) {
+        if (ctx == null || state == Lock.Hidden || dismissedEarly || !settings.isIslandShowDeviceStateEnabled()) {
             publish(null)
             return
         }
@@ -164,6 +216,7 @@ class DeviceStatePlugin : BaseIslandPlugin() {
         const val KEY = "device_state"
         private const val POLL_MS = 250L
         private const val UNLOCK_REVEAL_MS = 350L
+        private const val AUTO_HIDE_MS = 2_000L
     }
 }
 
