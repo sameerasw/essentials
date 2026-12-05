@@ -766,6 +766,8 @@
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d Minuten</string>
     <string name="action_restart_systemui">Oberfläche Neustarten</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Beendet und startet den SystemUI-Prozess sofort neu, um einige Änderungen zu übernehmen</string>
     <string name="msg_error_load_release_notes">Die Änderungshinweise konnten nicht geladen werden</string>
     <string name="action_view_on_web">Im Web anzeigen</string>

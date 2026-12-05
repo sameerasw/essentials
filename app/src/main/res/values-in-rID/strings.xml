@@ -826,6 +826,8 @@ Izin ini hanya perlu diberikan sekali.</string>
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
     <string name="action_restart_systemui">Mulai ulang SystemUI</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Matikan dan mulai ulang proses SystemUI untuk segera mengatur perubahan</string>
     <string name="tile_restart_systemui">SystemUI Restart</string>
     <string name="tile_restart_systemui_subtitle_restart">Now</string>

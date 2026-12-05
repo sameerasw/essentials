@@ -766,6 +766,8 @@
     <string name="unit_minute">1 분</string>
     <string name="unit_minutes">%d 분</string>
     <string name="action_restart_systemui">SystemUI 재시작</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">즉시 변경 사항을 반영하기 위해 SystemUI 재시작</string>
     <string name="msg_error_load_release_notes">Couldn\'t load the release note</string>
     <string name="action_view_on_web">브라우자에서 보기</string>

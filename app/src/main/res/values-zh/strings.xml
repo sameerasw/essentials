@@ -766,6 +766,8 @@
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
     <string name="action_restart_systemui">重新啟動系統介面</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">終止並重新啟動系統介面程式並將更動的選項即時套用</string>
     <string name="action_view_on_web">View on web</string>
     <string name="action_done">完成</string>
