@@ -1628,7 +1628,7 @@ Ve ayarın etkili olması için birden fazla kez uygulanması gerekebilir.</stri
     <string name="setting_swipe_tabs_desc">Ana ekranda</string>
     <string name="setting_enable_unsupported_features_title">Desteklenmeyen özellikleri etkinleştir</string>
     <string name="setting_enable_unsupported_features_desc">Varsayılan olarak gizlenmiş olan, OEM\'e özgü veya gereksiz özellikleri göster.</string>
-    <string name="settings_translated_texts">Çevirildi</string>
+    <string name="settings_translated_texts">Çevrildi</string>
     <string name="settings_translated_texts_desc">%d düzenleme beklemede — göndermek veya iptal etmek için dokunun</string>
     <string name="settings_translate_mode">Çeviri Modu</string>
     <string name="settings_translate_mode_desc">Çeviri yapmak ve topluluğa katkıda bulunmak için herhangi bir metne uzun basın</string>
@@ -2638,4 +2638,5 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="app_sort_name">Ad</string>
     <string name="app_sort_install_time">Yüklenme zamanı</string>
     <string name="island_brief_event_count_title">Calendar events</string>
+    <string name="action_install_update">Güncellemeyi Yükle</string>
 </resources>
