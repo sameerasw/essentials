@@ -1565,10 +1565,83 @@ private fun IslandRootContent(
                 }
                 .pointerInput(stage) {
                     if (stage == IslandStage.Hidden) return@pointerInput
-                    detectTapGestures(
-                        onTap = { handleTap(null) },
-                        onLongPress = { handleLongPress(null) },
-                    )
+                    if (stage != IslandStage.Compact) {
+                        detectTapGestures(
+                            onTap = { handleTap(null) },
+                            onLongPress = { handleLongPress(null) },
+                        )
+                        return@pointerInput
+                    }
+                    coroutineScope {
+                        val gestureScope = this
+                        val multiTap = MultiTapTracker()
+                        var pendingTapJob: Job? = null
+                        val doubleTapSlop = ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat()
+                        val multiTapTimeoutMs = viewConfiguration.doubleTapTimeoutMillis
+
+                        fun dispatchDotTap(count: Int) {
+                            val g = actions.compactGestures
+                            when (count) {
+                                1 -> if (g.hasTap) {
+                                    if (g.tapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.tap(context)
+                                    g.tap()
+                                } else {
+                                    handleTap(null)
+                                }
+                                2 -> if (g.hasDoubleTap) {
+                                    if (g.doubleTapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.commit(context)
+                                    g.doubleTap()
+                                }
+                                3 -> if (g.hasTripleTap) {
+                                    if (g.tripleTapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.commit(context)
+                                    g.tripleTap()
+                                }
+                            }
+                        }
+
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = true)
+                            val onDot = isOnCameraDot(down.position)
+                            val hadPending = pendingTapJob != null
+                            pendingTapJob?.cancel()
+                            pendingTapJob = null
+                            if (onDot) {
+                                multiTap.onDown(down.position.x, down.position.y, doubleTapSlop, hadPending)
+                            } else {
+                                multiTap.reset()
+                            }
+
+                            var longPressFired = false
+                            val longPressJob = gestureScope.launch {
+                                delay(viewConfiguration.longPressTimeoutMillis)
+                                longPressFired = true
+                                multiTap.reset()
+                                handleLongPress(null)
+                            }
+                            val up = waitForUpOrCancellation()
+                            longPressJob.cancel()
+                            if (longPressFired || up == null) {
+                                multiTap.reset()
+                                return@awaitEachGesture
+                            }
+                            up.consume()
+                            if (!onDot) {
+                                handleTap(null)
+                                return@awaitEachGesture
+                            }
+                            val g = actions.compactGestures
+                            when (val res = multiTap.onUp(up.position.x, up.position.y, g.hasDoubleTap, g.hasTripleTap)) {
+                                is MultiTapTracker.Resolution.Commit -> dispatchDotTap(res.count)
+                                is MultiTapTracker.Resolution.Wait -> {
+                                    pendingTapJob = gestureScope.launch {
+                                        delay(multiTapTimeoutMs)
+                                        pendingTapJob = null
+                                        dispatchDotTap(multiTap.onTimeout())
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
                 .pointerInput(stage) {
                     if (stage != IslandStage.Compact) return@pointerInput
