@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Odomknuté na uzamknutej obrazovke</string>
     <string name="island_device_state_unlocked">Odomknuté</string>
     <string name="island_device_state_desc">Zobraziť stav zamknutia zariadenia</string>
+    <string name="label_seasonal_effects">Sezónne efekty</string>
 </resources>

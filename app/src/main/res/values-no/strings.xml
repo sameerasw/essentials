@@ -1926,4 +1926,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Låst opp på låseskjermen</string>
     <string name="island_device_state_unlocked">Låst opp</string>
     <string name="island_device_state_desc">Vis enhetens låsestatus</string>
+    <string name="label_seasonal_effects">Sesongeffekter</string>
 </resources>

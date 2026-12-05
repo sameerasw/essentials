@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">ロック画面でロック解除時</string>
     <string name="island_device_state_unlocked">ロック解除</string>
     <string name="island_device_state_desc">デバイスのロック状態を表示</string>
+    <string name="label_seasonal_effects">季節のエフェクト</string>
 </resources>

@@ -546,6 +546,7 @@ class SettingsRepository(
         const val KEY_USE_RIPPLE = "use_ripple"
         const val KEY_MOTION_BLUR = "motion_blur"
         const val KEY_MOTION_BLUR_SCALE = "motion_blur_scale"
+        const val KEY_SEASONAL_EFFECTS = "seasonal_effects"
         const val KEY_ONLINE_HELP_MEDIA = "online_help_media"
         const val KEY_SHAKE_FOR_HELP = "shake_for_help"
         const val KEY_SWIPE_TABS = "swipe_tabs"
@@ -4875,6 +4876,10 @@ class SettingsRepository(
 
     fun isIslandShowHotspotEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_HOTSPOT, false)
     fun setIslandShowHotspotEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_HOTSPOT, enabled)
+
+    fun isSeasonalEffectsEnabled(): Boolean = getBoolean(KEY_SEASONAL_EFFECTS, true)
+
+    fun setSeasonalEffectsEnabled(enabled: Boolean) = putBoolean(KEY_SEASONAL_EFFECTS, enabled)
 
     fun isIslandShowDeviceStateEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_DEVICE_STATE, false)
     fun setIslandShowDeviceStateEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_DEVICE_STATE, enabled)

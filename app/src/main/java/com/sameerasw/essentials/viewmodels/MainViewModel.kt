@@ -656,6 +656,7 @@ class MainViewModel : ViewModel() {
     val isMotionBlurSettingEnabled = mutableStateOf(false)
     val motionBlurScale = mutableFloatStateOf(1.0f)
     val isOnlineHelpMediaEnabled = mutableStateOf(true)
+    val isSeasonalEffectsEnabled = mutableStateOf(true)
     val isShakeForHelpEnabled = mutableStateOf(true)
     val isSwipeTabsEnabled = mutableStateOf(true)
     val sentryReportMode = mutableStateOf("auto")
@@ -2485,6 +2486,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_SWIPE_TABS, true)
         isOnlineHelpMediaEnabled.value =
             settingsRepository.isOnlineHelpMediaEnabled()
+        isSeasonalEffectsEnabled.value = settingsRepository.isSeasonalEffectsEnabled()
         isShakeForHelpEnabled.value = settingsRepository.isShakeForHelpEnabled()
         sentryReportMode.value =
             settingsRepository.getString(SettingsRepository.KEY_SENTRY_REPORT_MODE, "auto")
@@ -3754,6 +3756,11 @@ class MainViewModel : ViewModel() {
     ) {
         settingsRepository.putBoolean(SettingsRepository.KEY_USE_RIPPLE, enabled)
         updateRippleState(context)
+    }
+
+    fun setSeasonalEffectsEnabled(enabled: Boolean) {
+        isSeasonalEffectsEnabled.value = enabled
+        settingsRepository.setSeasonalEffectsEnabled(enabled)
     }
 
     fun setMotionBlurEnabled(

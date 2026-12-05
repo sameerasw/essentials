@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Разблокировано на экране блокировки</string>
     <string name="island_device_state_unlocked">Разблокировано</string>
     <string name="island_device_state_desc">Показывать состояние блокировки устройства</string>
+    <string name="label_seasonal_effects">Сезонные эффекты</string>
 </resources>

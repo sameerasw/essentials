@@ -1618,6 +1618,7 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="label_battery_charge_counter"> Charge Actuelle </string>
     <string name="label_ripple_animation">Animation ondulante</string>
     <string name="label_motion_blur">Flou de mouvement</string>
+    <string name="label_seasonal_effects">Effets saisonniers</string>
     <string name="setting_app_icon_title">Icône de l\'App</string>
     <string name="setting_app_icon_desc">Changer l\'icone de l\'application sur l\'écran d\'accueil </string>
     <string name="icon_no_sim">Pas de SIM</string>

@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">लॉक स्क्रीन पर अनलॉक</string>
     <string name="island_device_state_unlocked">अनलॉक है</string>
     <string name="island_device_state_desc">अपने डिवाइस की लॉक स्थिति दिखाएं</string>
+    <string name="label_seasonal_effects">मौसमी इफ़ेक्ट</string>
 </resources>

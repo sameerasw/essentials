@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Sbloccato sulla schermata di blocco</string>
     <string name="island_device_state_unlocked">Sbloccato</string>
     <string name="island_device_state_desc">Mostra lo stato di blocco del dispositivo</string>
+    <string name="label_seasonal_effects">Effetti stagionali</string>
 </resources>

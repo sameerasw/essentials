@@ -2055,4 +2055,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Kilit ekranında kilidi açık</string>
     <string name="island_device_state_unlocked">Kilit açık</string>
     <string name="island_device_state_desc">Cihazın kilit durumunu göster</string>
+    <string name="label_seasonal_effects">Mevsimsel efektler</string>
 </resources>

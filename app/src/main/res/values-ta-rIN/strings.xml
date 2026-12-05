@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">பூட்டுத் திரையில் திறக்கப்பட்டது</string>
     <string name="island_device_state_unlocked">திறக்கப்பட்டது</string>
     <string name="island_device_state_desc">உங்கள் சாதனத்தின் பூட்டு நிலையைக் காட்டு</string>
+    <string name="label_seasonal_effects">பருவகால விளைவுகள்</string>
 </resources>

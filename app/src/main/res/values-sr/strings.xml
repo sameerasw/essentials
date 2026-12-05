@@ -1801,4 +1801,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Откључано на закључаном екрану</string>
     <string name="island_device_state_unlocked">Откључано</string>
     <string name="island_device_state_desc">Прикажи стање закључавања уређаја</string>
+    <string name="label_seasonal_effects">Сезонски ефекти</string>
 </resources>

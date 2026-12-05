@@ -1801,4 +1801,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Deblocat pe ecranul de blocare</string>
     <string name="island_device_state_unlocked">Deblocat</string>
     <string name="island_device_state_desc">Afișează starea de blocare a dispozitivului</string>
+    <string name="label_seasonal_effects">Efecte sezoniere</string>
 </resources>

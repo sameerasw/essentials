@@ -1743,6 +1743,7 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="setting_location_reached_full_screen_alarm_desc">Phát nhạc chuông báo thức và hiển thị thông báo toàn màn hình khi đến nơi</string>
     <string name="label_ripple_animation">Hoạt ảnh gợn sóng</string>
     <string name="label_motion_blur">Hiệu ứng mờ chuyển động</string>
+    <string name="label_seasonal_effects">Hiệu ứng theo mùa</string>
     <string name="setting_app_icon_title">Biểu tượng ứng dụng</string>
     <string name="setting_app_icon_desc">Tùy chỉnh biểu tượng trình khởi chạy màn hình chính</string>
     <string name="app_icon_default">Mặc định</string>

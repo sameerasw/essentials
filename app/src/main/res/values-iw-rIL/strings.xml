@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">לא נעול במסך הנעילה</string>
     <string name="island_device_state_unlocked">לא נעול</string>
     <string name="island_device_state_desc">הצגת מצב הנעילה של המכשיר</string>
+    <string name="label_seasonal_effects">אפקטים עונתיים</string>
 </resources>

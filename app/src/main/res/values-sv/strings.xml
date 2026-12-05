@@ -1801,4 +1801,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Upplåst på låsskärmen</string>
     <string name="island_device_state_unlocked">Upplåst</string>
     <string name="island_device_state_desc">Visa enhetens låsstatus</string>
+    <string name="label_seasonal_effects">Säsongseffekter</string>
 </resources>

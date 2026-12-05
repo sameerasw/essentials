@@ -3252,6 +3252,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="label_ripple_animation">Риппель эффектісі</string>
     <string name="desc_ripple_animation">Пайдаланушы интерфейсінде сұйық толқынды анимацияларды қосыңыз</string>
     <string name="label_motion_blur">Айналдыру кезінде бұлыңғыр</string>
+    <string name="label_seasonal_effects">Маусымдық әсерлер</string>
     <string name="label_motion_blur_amount">Мағынасы</string>
     <string name="label_online_help_media">Онлайн анықтамалық медиа</string>
     <string name="bug_report_issue_details">Мәселе туралы мәлімет</string>

@@ -2357,4 +2357,5 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_lock_mode_unlocked_keyguard">Tidak terkunci di layar kunci</string>
     <string name="island_device_state_unlocked">Tidak terkunci</string>
     <string name="island_device_state_desc">Tampilkan status kunci perangkat</string>
+    <string name="label_seasonal_effects">Efek musiman</string>
 </resources>

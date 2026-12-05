@@ -1855,4 +1855,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Розблоковано на екрані блокування</string>
     <string name="island_device_state_unlocked">Розблоковано</string>
     <string name="island_device_state_desc">Показувати стан блокування пристрою</string>
+    <string name="label_seasonal_effects">Сезонні ефекти</string>
 </resources>

@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Avattu lukitusnäytöllä</string>
     <string name="island_device_state_unlocked">Lukitus avattu</string>
     <string name="island_device_state_desc">Näytä laitteen lukitustila</string>
+    <string name="label_seasonal_effects">Vuodenaikatehosteet</string>
 </resources>

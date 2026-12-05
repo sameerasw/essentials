@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Entsperrt auf Sperrbildschirm</string>
     <string name="island_device_state_unlocked">Entsperrt</string>
     <string name="island_device_state_desc">Sperrstatus des Geräts anzeigen</string>
+    <string name="label_seasonal_effects">Saisonale Effekte</string>
 </resources>

@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">लक स्क्रिनमा अनलक</string>
     <string name="island_device_state_unlocked">अनलक गरिएको</string>
     <string name="island_device_state_desc">तपाईंको उपकरणको लक अवस्था देखाउनुहोस्</string>
+    <string name="label_seasonal_effects">मौसमी प्रभावहरू</string>
 </resources>

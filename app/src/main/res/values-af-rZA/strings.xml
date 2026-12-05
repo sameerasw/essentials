@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Ontsluit op sluitskerm</string>
     <string name="island_device_state_unlocked">Ontsluit</string>
     <string name="island_device_state_desc">Wys die sluittoestand van jou toestel</string>
+    <string name="label_seasonal_effects">Seisoenale effekte</string>
 </resources>

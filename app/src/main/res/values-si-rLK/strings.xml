@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">අගුළු තිරයේ අගුළු හැර ඇත</string>
     <string name="island_device_state_unlocked">අගුළු හැර ඇත</string>
     <string name="island_device_state_desc">ඔබේ උපාංගයේ අගුළු තත්ත්වය පෙන්වන්න</string>
+    <string name="label_seasonal_effects">සෘතුමය ප්‍රයෝග</string>
 </resources>

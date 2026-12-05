@@ -1963,4 +1963,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Desbloquejat a la pantalla de bloqueig</string>
     <string name="island_device_state_unlocked">Desbloquejat</string>
     <string name="island_device_state_desc">Mostra l\'estat de bloqueig del dispositiu</string>
+    <string name="label_seasonal_effects">Efectes de temporada</string>
 </resources>

@@ -2601,6 +2601,7 @@
     <string name="label_ripple_animation">Ripple animation</string>
     <string name="desc_ripple_animation">Enable liquid ripple animations across the UI</string>
     <string name="label_motion_blur">Motion blur</string>
+    <string name="label_seasonal_effects">Seasonal effects</string>
     <string name="label_motion_blur_amount">Amount</string>
     <string name="label_online_help_media">Online help media</string>
     <string name="label_shake_for_help">Shake for help</string>

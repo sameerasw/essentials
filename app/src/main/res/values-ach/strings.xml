@@ -1801,4 +1801,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Unlocked on lock screen</string>
     <string name="island_device_state_unlocked">Unlocked</string>
     <string name="island_device_state_desc">Show the lock state of your device</string>
+    <string name="label_seasonal_effects">Seasonal effects</string>
 </resources>

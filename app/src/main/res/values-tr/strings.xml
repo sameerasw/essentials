@@ -1728,6 +1728,7 @@ Ve ayarın etkili olması için birden fazla kez uygulanması gerekebilir.</stri
     <string name="tile_url_shortener">URL\'i kısalt</string>
     <string name="tile_url_shortener_subtitle">Panoyu Kısalt</string>
     <string name="label_motion_blur">Hareket bulanıklığı</string>
+    <string name="label_seasonal_effects">Mevsimsel efektler</string>
     <string name="label_ripple_animation">Dalgalanma animasyonu</string>
     <string name="smart_pixels_disable_on_cast_title">Ekran kaydı sırasında devre dışı bırak</string>
     <string name="smart_pixels_disable_on_cast_desc">Ekranı yayınlarken veya kaydederken piksel ızgarası yerleşimini otomatik olarak duraklat</string>

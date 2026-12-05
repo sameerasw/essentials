@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Ξεκλείδωτο στην οθόνη κλειδώματος</string>
     <string name="island_device_state_unlocked">Ξεκλείδωτο</string>
     <string name="island_device_state_desc">Εμφάνιση κατάστασης κλειδώματος της συσκευής</string>
+    <string name="label_seasonal_effects">Εποχικά εφέ</string>
 </resources>

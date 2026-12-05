@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Ontgrendeld op vergrendelscherm</string>
     <string name="island_device_state_unlocked">Ontgrendeld</string>
     <string name="island_device_state_desc">Toon de vergrendelstatus van je apparaat</string>
+    <string name="label_seasonal_effects">Seizoenseffecten</string>
 </resources>

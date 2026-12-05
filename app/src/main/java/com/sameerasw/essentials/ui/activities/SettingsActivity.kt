@@ -742,6 +742,15 @@ fun SettingsContent(
                 )
             }
 
+            if (remember { com.sameerasw.essentials.ui.components.SeasonalEffects.isAvailable(context) }) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_snowflake_24,
+                    title = stringResource(R.string.label_seasonal_effects),
+                    isChecked = viewModel.isSeasonalEffectsEnabled.value,
+                    onCheckedChange = { viewModel.setSeasonalEffectsEnabled(it) },
+                )
+            }
+
             val hapticModeLabels = mapOf(
                 AppHapticMode.DISABLED to stringResource(R.string.haptic_mode_disabled),
                 AppHapticMode.ENABLED to stringResource(R.string.haptic_mode_enabled),

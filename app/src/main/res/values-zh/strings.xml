@@ -1686,6 +1686,7 @@
     <string name="feat_sim_names_desc">更換使用中的 SIM 卡電信業者顯示名稱</string>
     <string name="label_online_help_media">線上支援媒體</string>
     <string name="label_motion_blur">动态模糊</string>
+    <string name="label_seasonal_effects">季节特效</string>
     <string name="label_charging_mode_title">充电模式</string>
     <string name="conscious_gate_reappear_off">关闭</string>
     <string name="label_charging_mode_limited">限制</string>

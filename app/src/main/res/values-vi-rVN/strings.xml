@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Đã mở khóa trên màn hình khóa</string>
     <string name="island_device_state_unlocked">Đã mở khóa</string>
     <string name="island_device_state_desc">Hiển thị trạng thái khóa của thiết bị</string>
+    <string name="label_seasonal_effects">Hiệu ứng theo mùa</string>
 </resources>

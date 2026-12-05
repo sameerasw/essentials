@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">Naka-unlock sa lock screen</string>
     <string name="island_device_state_unlocked">Naka-unlock</string>
     <string name="island_device_state_desc">Ipakita ang lock state ng device mo</string>
+    <string name="label_seasonal_effects">Mga seasonal effect</string>
 </resources>

@@ -2056,4 +2056,5 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_lock_mode_unlocked_keyguard">Desbloqueado en la pantalla de bloqueo</string>
     <string name="island_device_state_unlocked">Desbloqueado</string>
     <string name="island_device_state_desc">Muestra el estado de bloqueo del dispositivo</string>
+    <string name="label_seasonal_effects">Efectos de temporada</string>
 </resources>

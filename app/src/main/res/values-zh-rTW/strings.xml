@@ -1839,4 +1839,5 @@
     <string name="island_lock_mode_unlocked_keyguard">在螢幕鎖定畫面上已解鎖</string>
     <string name="island_device_state_unlocked">已解鎖</string>
     <string name="island_device_state_desc">顯示裝置的鎖定狀態</string>
+    <string name="label_seasonal_effects">季節特效</string>
 </resources>

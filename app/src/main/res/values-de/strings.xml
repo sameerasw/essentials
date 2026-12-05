@@ -1774,6 +1774,7 @@ Zudem muss die Einstellung unter Umständen mehrfach angewendet werden, damit si
     <string name="settings_genai_automation_title">GenAl-Nutzung aktivieren</string>
     <string name="settings_genai_automation_desc">Verwende Gemini Nano auf dem Gerät, um Automatisierungen aus Beschreibungen zu erstellen</string>
     <string name="label_motion_blur">Bewegungsunschärfe</string>
+    <string name="label_seasonal_effects">Saisonale Effekte</string>
     <string name="watchface_hide_battery_desc">Akkuanzeige und -indikatoren ausblenden</string>
     <string name="watchface_hide_device_icons_desc">Uhren- und Telefonsymbole unten ausblenden</string>
     <string name="watchface_show_complications_title">Komplikationen anzeigen</string>

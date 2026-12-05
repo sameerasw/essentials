@@ -2054,4 +2054,5 @@
     <string name="island_lock_mode_unlocked_keyguard">잠금 화면에서 잠금 해제됨</string>
     <string name="island_device_state_unlocked">잠금 해제됨</string>
     <string name="island_device_state_desc">기기의 잠금 상태 표시</string>
+    <string name="label_seasonal_effects">계절 효과</string>
 </resources>
