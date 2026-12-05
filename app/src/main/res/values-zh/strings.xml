@@ -2264,9 +2264,6 @@
     <string name="island_lock_mode_unlocked_keyguard">在锁屏上已解锁</string>
     <string name="island_device_state_unlocked">已解锁</string>
     <string name="island_device_state_desc">显示设备的锁定状态</string>
-    <string name="feat_watch_wireless_debugging_title">无线调试</string>
-    <string name="feat_watch_wireless_debugging_desc">远程启用</string>
-    <string name="about_desc_watch_wireless_debugging">Turn on wireless debugging on your watch remotely from your phone.\n\nThis saves you from digging through the watch\'s developer options when you want to connect over ADB.</string>
     <string name="feat_split_screen_gesture_title">分屏手势</string>
     <string name="feat_split_screen_gesture_desc">从底部向上滑动两根手指即可拆分或合并当前应用窗口</string>
     <string name="feat_back_gesture_title">返回手势</string>
