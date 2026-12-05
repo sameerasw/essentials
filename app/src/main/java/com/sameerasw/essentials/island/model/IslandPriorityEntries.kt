@@ -6,6 +6,7 @@ object IslandPriorityEntries {
     val all = listOf(
         Entry("time", setOf("time"), IslandPriority.TIME),
         Entry("battery", setOf("battery"), IslandPriority.BATTERY_ALERT),
+        Entry("device_state", setOf("device_state"), IslandPriority.DEVICE_STATE),
         Entry("live_updates", setOf("progress"), IslandPriority.PROGRESS),
         Entry("notifications", setOf("notifications"), IslandPriority.NOTIFICATION),
         Entry("flashlight", setOf("flashlight"), IslandPriority.FLASHLIGHT),

@@ -3862,6 +3862,10 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_navigation_expand_meters">%d м</string>
     <string name="island_navigation_peek_after_expand_title">Ықшам көріністе көрсете беру</string>
     <string name="island_show_hotspot_title">Хотспот</string>
+    <string name="island_show_device_state_title">Құрылғы күйі</string>
+    <string name="island_device_state_locked">Құлыпталған</string>
+    <string name="island_device_state_unlocked">Құлпы ашылған</string>
+    <string name="island_device_state_desc">Құрылғының құлып күйін көрсету</string>
     <string name="island_hotspot_desc">Хотспот қосулы кезде, қосылған құрылғылармен және ортақ деректермен көрсетіледі</string>
     <plurals name="island_hotspot_clients">
         <item quantity="one">%d құрылғысы</item>

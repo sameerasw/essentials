@@ -1992,4 +1992,8 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Animuj podczas ładowania</string>
+    <string name="island_show_device_state_title">Stan urządzenia</string>
+    <string name="island_device_state_locked">Zablokowane</string>
+    <string name="island_device_state_unlocked">Odblokowane</string>
+    <string name="island_device_state_desc">Pokazuj stan blokady urządzenia</string>
 </resources>

@@ -2498,4 +2498,8 @@ Algunas opciones necesitan permiso de Shizuku o de accesibilidad, y los resultad
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Seguir animando mientras se carga</string>
+    <string name="island_show_device_state_title">Estado del dispositivo</string>
+    <string name="island_device_state_locked">Bloqueado</string>
+    <string name="island_device_state_unlocked">Desbloqueado</string>
+    <string name="island_device_state_desc">Muestra el estado de bloqueo del dispositivo</string>
 </resources>

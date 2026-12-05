@@ -61,6 +61,7 @@ import com.sameerasw.essentials.island.plugins.consciousgate.ConsciousGatePlugin
 import com.sameerasw.essentials.island.plugins.devices.DevicesPlugin
 import com.sameerasw.essentials.island.plugins.flashlight.FlashlightPlugin
 import com.sameerasw.essentials.island.plugins.hotspot.HotspotPlugin
+import com.sameerasw.essentials.island.plugins.devicestate.DeviceStatePlugin
 import com.sameerasw.essentials.island.plugins.media.MediaPlugin
 import com.sameerasw.essentials.island.plugins.navigation.NavigationPlugin
 import com.sameerasw.essentials.island.plugins.network.NetworkPlugin
@@ -162,6 +163,7 @@ class IslandCoordinator(
         NetworkPlugin(),
         SignalPlugin(),
         HotspotPlugin(),
+        DeviceStatePlugin(),
         StarlinkPlugin(),
         DevicesPlugin(),
         BriefPlugin(),

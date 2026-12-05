@@ -147,6 +147,7 @@ fun IslandSettingsUI(
             "alarm" -> viewModel.setIslandShowAlarm(enabled)
             "navigation" -> viewModel.setIslandShowNavigation(enabled)
             "hotspot" -> viewModel.setIslandShowHotspot(enabled)
+            "device_state" -> viewModel.setIslandShowDeviceState(enabled)
             "starlink" -> viewModel.setIslandShowStarlink(enabled)
             "devices" -> viewModel.setIslandShowDevices(enabled)
             else -> if (IslandPriorityEntries.isProvider(id)) {
@@ -536,6 +537,18 @@ fun IslandSettingsUI(
                         },
                         onSettingsClick = { showStarlinkOptionsSheet = true },
                         modifier = Modifier.highlight("island_show_starlink", highlightSetting),
+                    )
+                    "device_state" -> IconToggleItem(
+                        dragHandle = handle,
+                        iconRes = R.drawable.rounded_lock_24,
+                        title = stringResource(R.string.island_show_device_state_title),
+                        isChecked = viewModel.isIslandShowDeviceState.value,
+                        onCheckedChange = { checked ->
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            viewModel.setIslandShowDeviceState(checked)
+                        },
+                        onSettingsClick = { entryOptionsFor = "device_state" },
+                        modifier = Modifier.highlight("island_show_device_state", highlightSetting),
                     )
                     "devices" -> IconToggleItem(
                         dragHandle = handle,

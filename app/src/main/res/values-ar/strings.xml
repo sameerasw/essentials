@@ -3661,6 +3661,10 @@
     <string name="island_navigation_expand_meters">%d م</string>
     <string name="island_navigation_peek_after_expand_title">الاستمرار في العرض خلال النظرة السريعة</string>
     <string name="island_show_hotspot_title">نقطة الاتصال</string>
+    <string name="island_show_device_state_title">حالة الجهاز</string>
+    <string name="island_device_state_locked">مقفل</string>
+    <string name="island_device_state_unlocked">غير مقفل</string>
+    <string name="island_device_state_desc">عرض حالة قفل جهازك</string>
     <string name="island_hotspot_desc">يظهر أثناء تشغيل نقطة الاتصال، مع الأجهزة المتصلة والبيانات المشاركة</string>
     <string name="island_devices_connected">متصل</string>
     <string name="island_devices_disconnected">غير متصل</string>

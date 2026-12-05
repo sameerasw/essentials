@@ -299,6 +299,7 @@ class MainViewModel : ViewModel() {
     val isIslandNavigationPeekAfterExpand = mutableStateOf(false)
     val isIslandNavigationHideWhileDriving = mutableStateOf(false)
     val isIslandShowHotspot = mutableStateOf(false)
+    val isIslandShowDeviceState = mutableStateOf(false)
     val isIslandShowStarlink = mutableStateOf(false)
     val isIslandShowDevices = mutableStateOf(true)
     val isIslandBriefEnabled = mutableStateOf(false)
@@ -2691,6 +2692,7 @@ class MainViewModel : ViewModel() {
         isIslandNavigationPeekAfterExpand.value = settingsRepository.isIslandNavigationPeekAfterExpandEnabled()
         isIslandNavigationHideWhileDriving.value = settingsRepository.isIslandNavigationHideWhileDrivingEnabled()
         isIslandShowHotspot.value = settingsRepository.isIslandShowHotspotEnabled()
+        isIslandShowDeviceState.value = settingsRepository.isIslandShowDeviceStateEnabled()
         isIslandShowStarlink.value = settingsRepository.isIslandShowStarlinkEnabled()
         isIslandShowDevices.value = settingsRepository.isIslandShowDevicesEnabled()
         isIslandBriefEnabled.value = settingsRepository.isIslandBriefEnabled()
@@ -6099,6 +6101,11 @@ class MainViewModel : ViewModel() {
     fun setIslandShowHotspot(enabled: Boolean) {
         isIslandShowHotspot.value = enabled
         settingsRepository.setIslandShowHotspotEnabled(enabled)
+    }
+
+    fun setIslandShowDeviceState(enabled: Boolean) {
+        isIslandShowDeviceState.value = enabled
+        settingsRepository.setIslandShowDeviceStateEnabled(enabled)
     }
 
     fun setIslandShowCaffeinate(enabled: Boolean) {
