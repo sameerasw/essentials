@@ -494,7 +494,7 @@
     <string name="feat_freeze_title">Congelar</string>
     <string name="feat_freeze_desc">Desative aplicativos raramente usados</string>
     <string name="feat_watermark_title">Marca d\'água</string>
-    <string name="feat_watermark_desc">Adicione dados EXIF ​​e logotipos às fotos</string>
+    <string name="feat_watermark_desc">Adicione dados EXIF ​​e logos às fotos</string>
     <string name="feat_always_on_display_title">Sempre em exibição</string>
     <string name="feat_always_on_display_desc">Mostrar hora e informações enquanto a tela está desligada</string>
     <string name="feat_calendar_sync_title">Sincronização de calendário</string>
@@ -530,11 +530,11 @@
     <string name="watermark_custom_text_hint">Digite seu texto...</string>
     <string name="watermark_spacing">Espaçamento</string>
     <string name="watermark_border_width">Largura da borda</string>
-    <string name="watermark_border_corners">Cantos Arredondados</string>
+    <string name="watermark_border_corners">Arredondamento dos cantos</string>
     <string name="watermark_color_section">Cor</string>
-    <string name="watermark_logo_section">Logotipo</string>
-    <string name="watermark_logo_show">Mostrar logotipo</string>
-    <string name="watermark_logo_size">Tamanho do logotipo</string>
+    <string name="watermark_logo_section">Logo</string>
+    <string name="watermark_logo_show">Mostrar logo</string>
+    <string name="watermark_logo_size">Tamanho do logo</string>
     <string name="watermark_edit_texts">Editar textos de marca d\'água</string>
     <string name="watermark_device_brand">Marca do dispositivo</string>
     <string name="watermark_date_time">Data e hora</string>
@@ -794,21 +794,25 @@
     <string name="location_reached_add_title">Add Destination</string>
     <string name="location_reached_edit_title">Edit Destination</string>
     <string name="location_reached_name_placeholder">Home, Office, etc.</string>
-    <string name="location_reached_name_label">Name</string>
-    <string name="location_reached_save_btn">Save</string>
-    <string name="location_reached_cancel_btn">Cancel</string>
+    <string name="location_reached_name_label">Nome</string>
+    <string name="location_reached_save_btn">Salvar</string>
+    <string name="location_reached_cancel_btn">Cancelar</string>
     <string name="location_reached_resolving">Resolving location…</string>
-    <string name="location_reached_last_trip">Last Trip</string>
+    <string name="location_reached_last_trip">Última Rota</string>
     <string name="location_reached_saved_destinations">Saved Destinations</string>
-    <string name="location_reached_no_saved_dest">No destinations saved yet.</string>
+    <string name="location_reached_no_saved_dest">Nenhum destino salvo ainda.</string>
     <string name="location_reached_delete">Delete Destination</string>
-    <string name="location_reached_tracking_now">Tracking Now</string>
-    <string name="location_reached_restart_btn">Re-Start</string>
-    <string name="location_reached_instructional_desc">Share coordinates (Dropped pin) from Google Maps to Essentials to save as a destination.\n\nThe distance shown is the direct distance to the destination, not the distance along the roads.\n\nTake all calculations of time and distance with a grain of salt as they are not always accurate.</string>
+    <string name="location_reached_tracking_now">Rastreando Agora</string>
+    <string name="location_reached_restart_btn">Reiniciar</string>
+    <string name="location_reached_instructional_desc">Compartilhe coordenadas (alfinete inserido) do Google Maps para o Essentials para salvar como um destino.
+
+A distância mostrada é a distância direta até o destino, não a distância seguindo as ruas.
+
+Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.</string>
     <string name="tile_location_reached">Já estamos lá?</string>
     <string name="location_reached_pause">Pause</string>
     <string name="location_reached_resume">Resume</string>
-    <string name="location_reached_radius_label">Radius: %1$d m</string>
+    <string name="location_reached_radius_label">Raio: %1$d m</string>
     <string name="location_reached_distance_label">Distance to target: %1$s</string>
     <string name="location_reached_last_travelled">Last: %1$s</string>
     <string name="location_reached_never">Never</string>
@@ -1165,8 +1169,8 @@
     <string name="bug_report_email_subject">Relatório de erros essenciais</string>
     <string name="bug_report_send_via">Enviar por</string>
     <!-- Location Reached -->
-    <string name="feat_location_reached_title">Já chegamos?</string>
-    <string name="feat_location_reached_desc">Alertas de destino próximo</string>
+    <string name="feat_location_reached_title">Já estamos lá?</string>
+    <string name="feat_location_reached_desc">Se prepare para seu destino</string>
     <string name="location_reached_how_to">Abra o Google Maps, escolha um local e compartilhe-o no Essentials.</string>
     <string name="location_reached_radius_title">Raio de alerta: %d m</string>
     <string name="perm_location_title">Localização</string>
@@ -1646,8 +1650,8 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="icon_network_speed">velocidade de rede</string>
     <string name="feat_aod_wallpaper_title">Papel de parede no AOD</string>
     <string name="feat_aod_wallpaper_desc">Usando uma sobreposição</string>
-    <string name="setting_location_reached_full_screen_alarm_title">alarme em tela cheia</string>
-    <string name="setting_location_reached_full_screen_alarm_desc">Reproduza o toque do alarme e mostre um alerta em tela cheia ao chegar.</string>
+    <string name="setting_location_reached_full_screen_alarm_title">Alarme em tela cheia</string>
+    <string name="setting_location_reached_full_screen_alarm_desc">Reproduza o toque do alarme e mostre um alerta em tela cheia ao chegar</string>
     <string name="label_motion_blur">desfoque de movimento </string>
     <string name="label_seasonal_effects">Efeitos sazonais</string>
     <string name="label_motion_blur_amount">força</string>
@@ -2298,7 +2302,7 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="freeze_tags_section_title">Etiquetas</string>
     <string name="freeze_tags_empty">Nenhuma etiqueta por enquanto</string>
     <string name="freeze_tag_color_picker_label">Escolha uma cor</string>
-    <string name="freeze_tag_icon_picker_label">Escolha um ícone</string>
+    <string name="freeze_tag_icon_picker_label">Selecione um ícone</string>
     <string name="action_lock_auto_freeze">Nunca auto-congelar</string>
     <string name="freeze_tag_never_auto_freeze_desc">Aplicativos nessa etiqueta não poderão ser congelados automaticamente</string>
     <string name="freeze_tag_name_hint">Nome da etiqueta</string>
@@ -2428,4 +2432,6 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="screenshots_cleaned_count_title">Capturas limpas</string>
     <string name="screenshots_storage_saved_title">Armazenamento economizado</string>
     <string name="about_desc_screenshots">Deixa sua galeria livre de capturas de tela de uso único. Capturas compartilhadas podem ser enviadas à lixeira logo após o envio ou um pouquinho mais tarde, e cada captura nova pode ser enviada à lixeira automaticamente após alguns dias exceto se você optar por mantê-la a partir da notificação ou Favoritá-la no Fotos. Capturas na lixeira podem ser restauradas a partir do Files ou do Fotos por 30 dias.</string>
+    <string name="location_reached_coordinates">Coordenadas</string>
+    <string name="watermark_border">Borda</string>
 </resources>
