@@ -18,6 +18,7 @@ class RemoteProvidersPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_PROVIDERS_HIDE_LOCKED,
         SettingsRepository.KEY_ISLAND_PROVIDERS_CHIP,
         SettingsRepository.KEY_ISLAND_PROVIDERS_ATTACHMENTS_BLOCKED,
+        SettingsRepository.KEY_ISLAND_ATTACHMENTS,
         SettingsRepository.KEY_ISLAND_CHIPS,
     )
 

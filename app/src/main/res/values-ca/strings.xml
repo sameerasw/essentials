@@ -1603,6 +1603,10 @@
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape</string>
+    <string name="island_section_attachments">Attachments</string>
+    <string name="island_attachments_title">Allow app attachments</string>
+    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_section_experimental">Experimental</string>
     <string name="island_max_items_title">Màxim d\'elements a mostrar</string>
     <string name="island_call_options_title">Trucades</string>
