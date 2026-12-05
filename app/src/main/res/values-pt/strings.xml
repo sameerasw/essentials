@@ -14,10 +14,10 @@
     <string name="screen_off_widget_label">Tela vazia fora do widget</string>
     <string name="app_freezing_tile_label">Congelamento de aplicativos</string>
     <string name="flashlight_pulse_tile_label">Pulso de lanterna</string>
-    <string name="check_pre_releases_label">Confira os pré-lançamentos</string>
+    <string name="check_pre_releases_label">Conferir por pré-lançamentos</string>
     <string name="check_pre_releases_desc">Pode ser instável</string>
     <string name="label_default_tab">Aba Padrão </string>
-    <string name="label_toolbar">Customizar Barra de navegação </string>
+    <string name="label_toolbar">Customizar toolbar</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -26,8 +26,8 @@
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modos</string>
-    <string name="modes_active_count">%1$d Ativos</string>
+    <string name="tab_modes">Modes</string>
+    <string name="modes_active_count">%1$d active</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
     <string name="action_new_mode">New mode</string>
@@ -79,7 +79,7 @@
     <string name="app_lock_description">Proteja seus aplicativos com autenticação biométrica. Os aplicativos bloqueados exigirão autenticação ao serem iniciados. Permanecem desbloqueados até que a tela seja desligada.</string>
     <string name="app_lock_warning">Esteja ciente de que esta não é uma solução robusta, pois é apenas um aplicativo de terceiros. Se você precisar de segurança forte, considere usar o Private Space ou outros recursos semelhantes.</string>
     <string name="app_lock_biometric_note">Outra observação: o prompt de autenticação biométrica só permite usar métodos de classe seguros FORTES. Os métodos de segurança de desbloqueio facial na classe FRACA em dispositivos como o Pixel 7 só poderão utilizar os outros métodos de autenticação STRONG disponíveis, como impressão digital ou PIN.</string>
-    <string name="setting_use_usage_access_title">Acesso ao uso</string>
+    <string name="setting_use_usage_access_title">Usar o acesso ao uso</string>
     <string name="setting_use_usage_access_desc">Em vez de acessibilidade (Congelar, Bloqueio de Aplicativos, Luz Noturna Dinâmica)</string>
     <!-- Button Remap -->
     <string name="button_remap_enable_title">Ativar remapeamento de botão</string>
@@ -93,11 +93,11 @@
     <string name="flashlight_options_title">Opções de lanterna</string>
     <string name="flashlight_options_desc">Ajustar o desbotamento e outras configurações</string>
     <string name="setting_pitch_black_theme_title">Tema preto como breu</string>
-    <string name="setting_app_color_title">Cor do app</string>
-    <string name="setting_use_system_font_title">Use system font</string>
-    <string name="app_color_variant_soft">Macio</string>
+    <string name="setting_app_color_title">Cor do App</string>
+    <string name="setting_use_system_font_title">Usar fonte do sistema</string>
+    <string name="app_color_variant_soft">Leve</string>
     <string name="app_color_variant_bright">Claro</string>
-    <string name="app_color_variant_neutral">Neutro</string>
+    <string name="app_color_variant_neutral">Natural</string>
     <string name="setting_pitch_black_theme_desc">Use fundo preto puro no modo escuro</string>
     <string name="settings_section_haptic">Feedback tátil</string>
     <string name="button_remap_section_long_press">Remapear toque longo</string>
@@ -643,20 +643,20 @@
     <string name="perm_notif_listener_desc_lighting">Requer acesso de ouvinte de notificação para detectar novas notificações e acionar iluminação de borda.</string>
     <string name="perm_notif_listener_desc_snooze">Requer acesso de ouvinte de notificação para monitorar e adiar notificações indesejadas do sistema.</string>
     <string name="perm_accessibility_title">Serviço de acessibilidade</string>
-    <string name="perm_accessibility_desc_common">Necessário para App Lock, widget Screen off e outros recursos para detectar interações</string>
+    <string name="perm_accessibility_desc_common">Necessário para o App Lock, Screen off widget e outros recursos para detectar interações</string>
     <string name="perm_accessibility_desc_lighting">Necessário para acionar a iluminação de notificação em novas notificações</string>
     <string name="perm_default_browser_title">Navegador padrão</string>
     <string name="perm_default_browser_desc">Necessário para lidar com links de forma eficiente</string>
     <string name="perm_accessibility_desc_remap">Necessário para interceptar eventos de botão de hardware</string>
     <string name="perm_accessibility_desc_essentials_on_display">Required to intercept volume key events while the screen is off to trigger the Essentials On Display overlay.</string>
     <string name="perm_accessibility_desc_night_light">Necessário para monitorar aplicativos em primeiro plano.</string>
-    <string name="perm_write_secure_title">Gravar configurações seguras</string>
+    <string name="perm_write_secure_title">Configurações Seguras de Escrita (Write)</string>
     <string name="perm_write_secure_desc_common">Obrigatório para ícones da barra de status e segurança de tela bloqueada</string>
     <string name="perm_write_secure_desc_night_light">Necessário para alternar a luz noturna. Conceda via ADB ou root.</string>
     <string name="perm_write_settings_title">Modificar configurações do sistema</string>
     <string name="perm_write_settings_desc">Necessário para alternar o brilho adaptável e outras configurações do sistema</string>
     <string name="perm_overlay_title">Permissão de sobreposição</string>
-    <string name="perm_overlay_desc">Necessário para exibir a sobreposição de iluminação de notificação na tela</string>
+    <string name="perm_overlay_desc">Necessário para exibir a overlay (sobreposição) da iluminação de notificação na tela</string>
     <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
     <string name="perm_xiaomi_background_popup_desc">Xiaomi devices block the Conscious Gate and App Lock screens unless Essentials can display pop-up windows while running in the background</string>
     <string name="perm_device_admin_title">Administrador do dispositivo</string>
@@ -724,7 +724,7 @@
     <string name="action_report_bug">Reportar um bug</string>
     <!-- Sentry Crash Reporting -->
     <string name="sentry_report_mode_title">Relatório de falhas</string>
-    <string name="sentry_mode_off">Desligado</string>
+    <string name="sentry_mode_off">Off</string>
     <string name="sentry_mode_auto">Automático</string>
     <string name="sentry_crash_toast">O Essentials crashou, o relatório foi enviado</string>
     <string name="simulate_crash">Simulate crash</string>
@@ -743,11 +743,11 @@
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure algumas coisas básicas para começar.</string>
     <string name="label_app_settings">Configurações do aplicativo</string>
-    <string name="label_app_language">Linguagem</string>
+    <string name="label_app_language">Idioma</string>
     <string name="label_haptic_feedback">Feedback tátil</string>
-    <string name="label_updates">Updates</string>
+    <string name="label_updates">Atualizações </string>
     <string name="label_auto_check_updates">Busca automática por atualizações</string>
-    <string name="desc_auto_check_updates">Procurar por atualização no início do aplicativo</string>
+    <string name="desc_auto_check_updates">Procurar por atualizações no início do aplicativo</string>
     <string name="action_all_set">All Set</string>
     <string name="action_check_whats_new">Check What\'s New?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
@@ -765,10 +765,10 @@
     <string name="unit_seconds">%d seconds</string>
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
-    <string name="action_restart_systemui">Reiniciar UI do Sistema</string>
+    <string name="action_restart_systemui">Reiniciar SystemUI</string>
     <string name="action_remove_device_admin">Remove device admin</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
-    <string name="desc_restart_systemui">Para e Reinicia a  UI do Sistema para aplicar alterações imediatamente</string>
+    <string name="desc_restart_systemui">Para e reinicia o processo SystemUI para aplicar alterações imediatamente</string>
     <string name="msg_error_load_release_notes">Couldn\'t load the release note</string>
     <string name="action_view_on_web">View on web</string>
     <string name="action_done">Feito</string>
@@ -800,11 +800,11 @@
     <string name="location_reached_resolving">Resolving location…</string>
     <string name="location_reached_last_trip">Last Trip</string>
     <string name="location_reached_saved_destinations">Saved Destinations</string>
-    <string name="location_reached_no_saved_dest">Nenhuma destinação salvada (Ainda!)</string>
+    <string name="location_reached_no_saved_dest">No destinations saved yet.</string>
     <string name="location_reached_delete">Delete Destination</string>
     <string name="location_reached_tracking_now">Tracking Now</string>
     <string name="location_reached_restart_btn">Re-Start</string>
-    <string name="location_reached_instructional_desc">Compartilhe coordenadas (Pontinho) do Google Maps para Essentials para salvar como uma destinação, a distância mostrada é a distância direta para a destinação, não a distância entre as ruas, por favor, o tempo estimado não está sempre correto, então vai com uma pitadinha de sal.</string>
+    <string name="location_reached_instructional_desc">Share coordinates (Dropped pin) from Google Maps to Essentials to save as a destination.\n\nThe distance shown is the direct distance to the destination, not the distance along the roads.\n\nTake all calculations of time and distance with a grain of salt as they are not always accurate.</string>
     <string name="tile_location_reached">Are we there yet?</string>
     <string name="location_reached_pause">Pause</string>
     <string name="location_reached_resume">Resume</string>
@@ -892,7 +892,7 @@
     <string name="diy_effect_night_mode">Modo noturno</string>
     <string name="diy_device_effects_android_15_warning">Este recurso requer Android 15 ou superior.</string>
     <string name="diy_device_effects_enabled">Habilitado</string>
-    <string name="diy_device_effects_disabled">Desabilitado</string>
+    <string name="diy_device_effects_disabled">Desativado</string>
     <string name="diy_action_sound_mode">Modo de som</string>
     <string name="diy_sound_mode_desc">Esta ação permite alternar entre os modos Som, Vibração e Silêncio com base nos gatilhos. Requer acesso Não perturbe.</string>
     <!-- About Section -->
@@ -1296,7 +1296,7 @@
     <string name="watch_install_companion_action">Instalar companheiro</string>
     <string name="action_download_from_github">Download from GitHub</string>
     <string name="watch_help_title">Install on Watch</string>
-    <string name="watch_help_description">Para usar às funções do relógio, você precisa de instalar o app de companhia do Essentials no seu relógio com Wear Os, Clique o botão abaixo para abrir a Play Store direto no seu relógio.</string>
+    <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
     <string name="cat_interaction">Interação</string>
     <string name="cat_interface">Interface</string>
@@ -1401,7 +1401,7 @@
     <string name="feat_auto_accessibility_desc">Concede automaticamente a permissão de acessibilidade na inicialização do aplicativo, caso esteja faltando, usando WRITE_SECURE_SETTINGS.</string>
     <string name="label_help_guide">Ajuda e guias</string>
     <string name="tab_your_android">Seu Android</string>
-    <string name="label_device_storage">Armazenamento</string>
+    <string name="label_device_storage">Armazenar</string>
     <string name="label_device_ram">Memória</string>
     <string name="label_use_blur">Usar desfoque</string>
     <string name="desc_use_blur">Habilite elementos de desfoque progressivo na IU</string>
@@ -1573,7 +1573,7 @@
     <string name="settings_translated_texts">Traduzido</string>
     <string name="settings_translated_texts_desc">%d edições pendentes - toque para enviar ou descartar</string>
     <string name="setting_enable_unsupported_features_title">Ativar recursos não compatíveis</string>
-    <string name="setting_enable_unsupported_features_desc">Mostrar recursos específicos do fabricante ou redundantes que estão ocultos por padrão.</string>
+    <string name="setting_enable_unsupported_features_desc">Mostrar recursos específicos do fabricante ou redundantes que são ocultos por padrão.</string>
     <string name="setting_swipe_tabs_title">Deslizar entre guias</string>
     <string name="setting_swipe_tabs_desc">Na tela inicial</string>
     <string name="label_thermal_skin">Temperatura da Superfície</string>
@@ -1609,9 +1609,9 @@
     <string name="island_expanded_width_title">Largura expandido </string>
     <string name="island_cutout_gap_title">Distância da câmera </string>
     <string name="island_padding_around_title">Área vazia ao redor</string>
-    <string name="setting_show_legacy_features_title">mostrar funções legacy (nota: legacy no português é legado)</string>
-    <string name="setting_show_legacy_features_desc">Essas funcionalidades não vão receber atualizações futuras devido a limitações técnicas ou por não serem consideradas essenciais.</string>
-    <string name="setting_app_icon_title">ícone do aplicativo (nota deixa ele mais estiloso)</string>
+    <string name="setting_show_legacy_features_title">Mostrar funções legacy (nota: legacy no português é legado)</string>
+    <string name="setting_show_legacy_features_desc">Essas funcionalidades podem não receber atualizações futuras devido a limitações técnicas ou por não serem consideradas essenciais.</string>
+    <string name="setting_app_icon_title">Ícone do aplicativo (nota: deixa ele mais estiloso)</string>
     <string name="setting_app_icon_desc">Personalize o ícone do launcher da tela inicial</string>
     <string name="conscious_gate_reappear_title">Reaparece após o uso</string>
     <string name="conscious_gate_reappear_desc">Exibir novamente a tela de controle remoto após uso contínuo.</string>
@@ -1637,22 +1637,22 @@
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
-    <string name="settings_reset_all_info_title">Reset Essentials data</string>
-    <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
+    <string name="settings_reset_all_info_title">Limpar data do Essentials</string>
+    <string name="settings_reset_all_info_desc">Limpa todas as configurações e data do Essentials para uma inicialização limpa. Configurações do sistema, permissões e tudo que o Essentials mudou em seu dispositivo, como configurações seguras, não são revertidas.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
     <string name="icon_network_speed">velocidade de rede</string>
     <string name="feat_aod_wallpaper_title">Papel de parede no AOD</string>
     <string name="feat_aod_wallpaper_desc">Usando uma sobreposição</string>
-    <string name="setting_location_reached_full_screen_alarm_title">Alarme em tela cheia</string>
+    <string name="setting_location_reached_full_screen_alarm_title">alarme em tela cheia</string>
     <string name="setting_location_reached_full_screen_alarm_desc">Reproduza o toque do alarme e mostre um alerta em tela cheia ao chegar.</string>
-    <string name="label_motion_blur">desfoque de movimento </string>
+    <string name="label_motion_blur">Desfoque de movimento (motion blur)</string>
     <string name="label_seasonal_effects">Efeitos sazonais</string>
     <string name="label_motion_blur_amount">força</string>
     <string name="label_online_help_media">Mídia de ajuda online</string>
     <string name="duo_action_long_press_title">toque longo</string>
     <string name="diy_action_open_app">abrir algum app</string>
-    <string name="app_icon_default">padrão</string>
+    <string name="app_icon_default">Padrão</string>
     <string name="feat_circle_to_search_gesture_width_title">Largura da zona de gestos</string>
     <string name="feat_circle_to_search_gesture_width_desc">Ajuste a largura da área de toque na parte inferior.</string>
     <string name="feat_conscious_gate_desc">Faz uma pausa antes de abrir os aplicativos escolhidos.</string>
@@ -1717,7 +1717,7 @@
     <string name="feat_prefer_gpu_composing_desc">Desative as sobreposições de hardware para forçar a composição da tela pela GPU. A configuração é redefinida ao reiniciar o dispositivo.</string>
     <string name="feat_allow_overlays_in_settings_title">permitir sobreposição nas configurações (nota: isso pode permitir malware/adware de sobreposição para não o deixar ver a tela das configurações para poder desinstalar).</string>
     <string name="feat_allow_overlays_in_settings_desc">Permitir que os apps desenhem sobreposições nas configurações do sistema.</string>
-    <string name="label_device_battery">De Bateria</string>
+    <string name="label_device_battery">nível da bateria</string>
     <string name="label_battery_health">saúde</string>
     <string name="label_battery_temperature">Temperatura</string>
     <string name="label_battery_capacity">Capacidade </string>
@@ -1778,7 +1778,7 @@
     <string name="app_colors_auto">Automático</string>
     <string name="island_call_show_peek">Espiar</string>
     <string name="island_call_show_expanded">Expandido</string>
-    <string name="setting_hidden_debugging_title">esconder Suporte para depuração</string>
+    <string name="setting_hidden_debugging_title">Suporte para depuração oculto</string>
     <string name="freeze_tag_color_coded_title">Etiquetas com código de cores</string>
     <string name="freeze_tag_color_coded_desc">Exibir cores de etiquetas na grade do aplicativo</string>
     <string name="feat_hilight_title">Destaque</string>
@@ -1946,7 +1946,7 @@ adicionar algum app</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
     <string name="duo_material_you_title">use cores do material you</string>
     <string name="haptic_mode_stronger">Forçado</string>
-    <string name="label_ui_design">Design da interface</string>
+    <string name="label_ui_design">Design da UI</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -1979,7 +1979,7 @@ adicionar algum app</string>
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
-    <string name="what_is_this">O quê é isso?</string>
+    <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
@@ -1992,7 +1992,7 @@ adicionar algum app</string>
     <string name="feat_aod_wallpaper_share_lock">Compartilhar com papel de parede de tela de bloqueio</string>
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="label_notify_new_updates">Notifique para novas atualizações</string>
-    <string name="settings_section_customizations">customizações </string>
+    <string name="settings_section_customizations">Customizações</string>
     <string name="island_auto_align_camera">Alinhar automaticamente com a câmera </string>
     <string name="island_expanded_offset_y_title">Distância vertical expandido</string>
     <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
@@ -2099,7 +2099,7 @@ adicionar algum app</string>
     <string name="tour_reset_toast">Tour reset</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">(App Ops)</string>
+    <string name="feat_app_ops_title">App Ops</string>
     <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
     <string name="app_ops_apps_page">Apps</string>
@@ -2128,8 +2128,8 @@ adicionar algum app</string>
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indique o quê é novo por um dia</string>
-    <string name="feat_stay_on_weak_wifi_title">Fique em Wi-Fi fraco</string>
+    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Continuar animando durante o carregamento</string>
@@ -2217,7 +2217,7 @@ adicionar algum app</string>
     <string name="qs_tiles_long_press_add">Pressione e segure os blocos para adicionar</string>
     <string name="qs_tiles_widget_empty_state">Nenhum bloco favorito fixado ainda. Nenhum bloco fixado ainda. Pressione e segure para fixar alguns!!</string>
     <string name="diy_category_notifications">Notificações</string>
-    <string name="watch_call_sync_desc">Apenas para o launcher.</string>
+    <string name="watch_call_sync_desc">Apenas para o launcher (tela inicial)</string>
     <string name="watchface_category_battery">Bateria e Ícones </string>
     <string name="watchface_category_complications">Complicações</string>
     <string name="watchface_category_clock">Relógio </string>
@@ -2226,15 +2226,57 @@ adicionar algum app</string>
     <string name="watch_controls_reorder_title">Reordenar controles do relógio</string>
     <string name="watch_notif_sync_choose_apps">Escolher Aplicativos</string>
     <string name="watch_notif_sync_choose_apps_desc">Apenas os aplicativos selecionados serão sincronizados com o relógio</string>
-    <string name="settings_permissions_all">Todas as Permissões</string>
+    <string name="settings_permissions_all">Todas as permissões </string>
     <string name="diy_no_automations">Nenhuma automação criada ainda</string>
     <string name="label_reset_battery_stats_title">Reiniciar os indicadores/estatísticas da bateria</string>
     <string name="action_reset_battery_stats">Reiniciar os status</string>
     <string name="action_licenses_and_credits">Licenças </string>
-    <string name="btn_export_config">Exportar Config</string>
-    <string name="btn_import_config">Importar Config</string>
+    <string name="btn_export_config">Exportar Configs</string>
+    <string name="btn_import_config">Importar Configs</string>
     <string name="device_api_patch">API %1$s • Atualização de segurança: %2$s</string>
     <string name="device_build">Versão: %1$s</string>
     <string name="tile_lockdown_mode">Bloquear</string>
     <string name="watch_call_sync_title">Chamadas</string>
+    <string name="subreddit_description">Um local para discutir sobre o Essentials e outros apps feitos por mim. Junte-se a comunidade e contribua aos projetos, receba ajuda e aprenda sobre uma coisa ou outra. ( ´ ▽ ` )ﾉ</string>
+    <string name="label_top_contributors">Top Contribuidores, muito obrigado!</string>
+    <string name="translation_logged_in_as">Logado como %1$s</string>
+    <string name="setting_hidden_debugging_help_1">No Android 17 QPR1, A Google introduziu uma mudança onde o status das Opções do Desenvolvedor e das opções da Depuração USB ficam escondidos para aplicativos de terceiros e sempre reportam 0.</string>
+    <string name="setting_hidden_debugging_help_2">Isso ajuda a evitar o salvamento de lixo e de outros aplicativos que tem medidas protetivas horríveis, que também evitamos com a função Calado!</string>
+    <string name="setting_hidden_debugging_help_3">Mas isso também quebra a detecção para o Essentials. Nesse caso, ative essa opção para usar o shell do Shizuku para detectar o status que ainda é possível. Tenha em mente que a Depuração por Wi-Fi não é oculta.</string>
+    <string name="setting_hidden_debugging_auto_help">Certifique-se que as Opções do Desenvolvedor e a Depuração USB está habilitada.</string>
+    <string name="setting_hidden_debugging_auto_title">Detectar Automaticamente </string>
+    <string name="action_got_it">Entendi</string>
+    <string name="shizuku_auth_token_label">Token de autenticação do Shizuku</string>
+    <string name="external_control_token_title">Token de controle externo</string>
+    <string name="setting_privileged_mode_title">Acesso privilegiado</string>
+    <string name="permission_required_for">Necessário para:</string>
+    <string name="perm_write_secure_instructions">Essa permissão pode ser liberada ou por um PC usando ADB. Copie o comando do ADB e execute ele no shell.
+
+Ou voice pode facilmente liberar ele usando Shizuku pelo botão abaixo.
+
+Essa permissão apenas precisa ser liberada uma vez.</string>
+    <string name="perm_calendar_title">Calendário </string>
+    <string name="perm_install_packages_title">Instalar Apps desconhecidos</string>
+    <string name="perm_install_packages_desc">Necessário para automaticamente baixar e instalar atualizações de aplicativos.</string>
+    <string name="perm_contacts_title">Permissão de contatos</string>
+    <string name="perm_contacts_desc">Para mostrar contatos nos resultados da pesquisa no Pixel, o Essentials precisa da permissão para ler seus contatos.</string>
+    <string name="perm_storage_title">Acesso a todos os arquivos</string>
+    <string name="perm_files_media_desc">Para pesquisar e mostrar fotos, vídeos, áudios e documentos nos resultados da pesquisa do Pixel, o Essentials precisa da permissão para acessar Arquivos e mídia.</string>
+    <string name="perm_sensitive_notifications_title">Ler notificações sensíveis </string>
+    <string name="perm_sensitive_notifications_desc">O Android esconde códigos de uso-único dos leitores de notificação. O Essentials precisa desse acesso para mostrar códigos na Ilha Dinâmica.</string>
+    <string name="perm_sensitive_notifications_instructions">Libere com Shizuku ou root, ou rode o comando via ADB.</string>
+    <string name="perm_local_network_title">Acesso local da rede</string>
+    <string name="perm_local_network_desc">O Android 17 bloqueia aplicativos de conversar com outros dispositivos na sua rede Wi-Fi a não ser que você permita ele. O Essentials precisa disso para trabalhar com seu relógio pela rede local.</string>
+    <string name="perm_bubbles_title">Balões flutuantes</string>
+    <string name="perm_bubbles_desc">Permite que prévias da web abram em balões de conversa flutuantes sobre outros apps</string>
+    <string name="perm_bubbles_instructions">Coloque em Todas as conversas podem gerar balões nas configurações, ou permita via Shizuku / Root.</string>
+    <string name="label_haptics_title">Táteis </string>
+    <string name="settings_section_permissions">Permissões </string>
+    <string name="app_icon_legacy">Legacy (Legado)</string>
+    <string name="app_icon_black">Dinâmico </string>
+    <string name="app_icon_google">Espectro </string>
+    <string name="shizuku_auth_token_title">Token de Autenticação do Shizuku</string>
+    <string name="shizuku_auth_token_help">No Shizuku, na aba \"Controlar Shizuku com aplicativos de automação\", Abra \"Ver intents\" e copie e cole o token de autenticação da seção \"Extras\".
+
+Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em funções como o Calado!</string>
 </resources>
