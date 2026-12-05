@@ -50,6 +50,7 @@ import androidx.core.content.ContextCompat
 import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.remote.ProviderDiscovery
 import com.sameerasw.essentials.island.remote.ProviderPriorities
@@ -239,6 +240,13 @@ fun IslandInteractionsSettingsUI(
             spacing = 2.dp,
             cornerRadius = 24.dp,
         ) {
+            val hasBriefGesture =
+                viewModel.islandTapAction.value is Action.ShowIslandBrief ||
+                    viewModel.islandDoubleTapAction.value is Action.ShowIslandBrief ||
+                    viewModel.islandTripleTapAction.value is Action.ShowIslandBrief ||
+                    viewModel.islandLongPressAction.value is Action.ShowIslandBrief
+            val legacyBriefOnLongPress = viewModel.isIslandBriefEnabled.value && !hasBriefGesture
+
             IconToggleItem(
                 iconRes = R.drawable.rounded_pan_tool_alt_24,
                 title = stringResource(R.string.island_action_single_tap_title),
@@ -281,14 +289,13 @@ fun IslandInteractionsSettingsUI(
             IconToggleItem(
                 iconRes = R.drawable.rounded_front_hand_24,
                 title = stringResource(R.string.duo_action_long_press_title),
-                description = if (viewModel.isIslandBriefEnabled.value) {
-                    stringResource(R.string.island_brief_title)
-                } else {
-                    viewModel.islandLongPressAction.value?.let { stringResource(it.title) }
-                        ?: stringResource(R.string.duo_action_none)
-                },
+                description = viewModel.islandLongPressAction.value?.let { stringResource(it.title) }
+                    ?: if (legacyBriefOnLongPress) {
+                        stringResource(R.string.island_brief_title)
+                    } else {
+                        stringResource(R.string.duo_action_none)
+                    },
                 showToggle = false,
-                enabled = !viewModel.isIslandBriefEnabled.value,
                 onClick = {
                     HapticUtil.performVirtualKeyHaptic(view)
                     pickingGesture = "long_press"
@@ -428,11 +435,25 @@ fun IslandInteractionsSettingsUI(
         Spacer(modifier = Modifier.height(32.dp))
     }
 
-    if (pickingGesture != null) {
+    pickingGesture?.let { gesture ->
+        val currentAction = when (gesture) {
+            "tap" -> viewModel.islandTapAction.value
+            "double_tap" -> viewModel.islandDoubleTapAction.value
+            "triple_tap" -> viewModel.islandTripleTapAction.value
+            "long_press" -> viewModel.islandLongPressAction.value
+            else -> null
+        }
+        val onActionSelected: (Action?) -> Unit = when (gesture) {
+            "tap" -> viewModel::setIslandTapAction
+            "double_tap" -> viewModel::setIslandDoubleTapAction
+            "triple_tap" -> viewModel::setIslandTripleTapAction
+            "long_press" -> viewModel::setIslandLongPressAction
+            else -> ({})
+        }
         GestureActionPickerSheet(
             viewModel = viewModel,
-            currentAction = viewModel.islandLongPressAction.value,
-            onActionSelected = viewModel::setIslandLongPressAction,
+            currentAction = currentAction,
+            onActionSelected = onActionSelected,
             onPickerClosed = { pickingGesture = null },
         )
     }
