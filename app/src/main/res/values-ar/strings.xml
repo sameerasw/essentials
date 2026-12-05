@@ -2350,6 +2350,7 @@
     <string name="island_media_bubble_title">الإظهار كفقاعة</string>
     <string name="island_media_bubble_wide_title">شريط أوسع</string>
     <string name="island_media_bubble_fill_art_title">ملء غلاف الألبوم</string>
+    <string name="island_media_keep_expanded_title">إبقاء موسّعًا</string>
     <string name="island_transparency_title">شفافية الجزيرة</string>
     <string name="island_transparency_intensity_title">شدة الشفافية</string>
     <string name="island_backdrop_blur_title">ضباب الخلفية</string>

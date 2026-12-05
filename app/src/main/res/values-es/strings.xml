@@ -2092,6 +2092,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_media_bubble_title">Mostrar como burbuja</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Mantener expandido</string>
     <string name="island_transparency_title">Transparencia de la isla </string>
     <string name="island_transparency_intensity_title">Intensidad</string>
     <string name="island_backdrop_blur_title">Blur de fondo </string>

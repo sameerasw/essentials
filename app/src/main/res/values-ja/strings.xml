@@ -2215,6 +2215,7 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_media_bubble_title">バブルに表示</string>
     <string name="island_media_bubble_wide_title">大きめのピル</string>
     <string name="island_media_bubble_fill_art_title">アルバムアートで塗りつぶす</string>
+    <string name="island_media_keep_expanded_title">展開したままにする</string>
     <string name="island_transparency_title">Island の透明度</string>
     <string name="island_transparency_intensity_title">透明度の強度</string>
     <string name="island_backdrop_blur_title">バックドロップぼかし</string>

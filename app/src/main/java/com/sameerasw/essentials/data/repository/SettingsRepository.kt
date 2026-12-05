@@ -861,6 +861,7 @@ class SettingsRepository(
         const val KEY_ISLAND_ATTACHMENTS = "island_attachments"
         const val KEY_ISLAND_MEDIA_BUBBLE_WIDE = "island_media_bubble_wide"
         const val KEY_ISLAND_MEDIA_BUBBLE_FILL_ART = "island_media_bubble_fill_art"
+        const val KEY_ISLAND_MEDIA_KEEP_EXPANDED = "island_media_keep_expanded"
         const val KEY_ISLAND_MEDIA_PLAYER_STYLE = "island_media_player_style"
         const val KEY_ISLAND_MEDIA_SHOW_LIKE = "island_media_show_like"
         const val KEY_ISLAND_NOTIF_CONDENSED_INFO = "island_notif_condensed_info"
@@ -5043,6 +5044,10 @@ class SettingsRepository(
     fun isIslandMediaBubbleFillArtEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_BUBBLE_FILL_ART, false)
 
     fun setIslandMediaBubbleFillArtEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_BUBBLE_FILL_ART, enabled)
+
+    fun isIslandMediaKeepExpandedEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_KEEP_EXPANDED, false)
+
+    fun setIslandMediaKeepExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_KEEP_EXPANDED, enabled)
 
     fun getIslandMediaPlayerStyle(): String = getString(KEY_ISLAND_MEDIA_PLAYER_STYLE, null) ?: "default"
 

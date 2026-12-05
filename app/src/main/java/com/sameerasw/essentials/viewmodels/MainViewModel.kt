@@ -322,6 +322,7 @@ class MainViewModel : ViewModel() {
     val isIslandMediaBubble = mutableStateOf(false)
     val isIslandMediaBubbleWide = mutableStateOf(false)
     val isIslandMediaBubbleFillArt = mutableStateOf(false)
+    val isIslandMediaKeepExpanded = mutableStateOf(false)
     val islandMediaPlayerStyle = mutableStateOf("default")
     val isIslandMediaShowLike = mutableStateOf(true)
     val isIslandAttachments = mutableStateOf(true)
@@ -2717,6 +2718,7 @@ class MainViewModel : ViewModel() {
         isIslandMediaBubble.value = settingsRepository.isIslandMediaBubbleEnabled()
         isIslandMediaBubbleWide.value = settingsRepository.isIslandMediaBubbleWideEnabled()
         isIslandMediaBubbleFillArt.value = settingsRepository.isIslandMediaBubbleFillArtEnabled()
+        isIslandMediaKeepExpanded.value = settingsRepository.isIslandMediaKeepExpandedEnabled()
         islandMediaPlayerStyle.value = settingsRepository.getIslandMediaPlayerStyle()
         isIslandMediaShowLike.value = settingsRepository.isIslandMediaShowLikeEnabled()
         isIslandAttachments.value = settingsRepository.isIslandAttachmentsEnabled()
@@ -6459,6 +6461,11 @@ class MainViewModel : ViewModel() {
     fun setIslandMediaBubbleFillArt(enabled: Boolean) {
         isIslandMediaBubbleFillArt.value = enabled
         settingsRepository.setIslandMediaBubbleFillArtEnabled(enabled)
+    }
+
+    fun setIslandMediaKeepExpanded(enabled: Boolean) {
+        isIslandMediaKeepExpanded.value = enabled
+        settingsRepository.setIslandMediaKeepExpandedEnabled(enabled)
     }
 
     fun setIslandAttachments(enabled: Boolean) {

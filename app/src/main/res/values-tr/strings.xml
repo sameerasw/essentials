@@ -2197,6 +2197,7 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_media_bubble_title">Balon olarak göster</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Genişletilmiş tut</string>
     <string name="island_transparency_title">Ada arkaplan opaklığı</string>
     <string name="island_transparency_intensity_title">Transparency intensity</string>
     <string name="island_backdrop_blur_title">Arka plan bulanıklığı</string>

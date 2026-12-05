@@ -2383,6 +2383,7 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_media_bubble_title">Show as a bubble</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Luôn mở rộng</string>
     <string name="island_transparency_title">Nền trong suốt Island</string>
     <string name="island_transparency_intensity_title">Mức độ trong suốt</string>
     <string name="island_backdrop_blur_title">Nền mờ </string>

@@ -2379,6 +2379,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_media_bubble_title">Көпіршік түрінде көрсету</string>
     <string name="island_media_bubble_wide_title">Сопақшаны кеңейту</string>
     <string name="island_media_bubble_fill_art_title">Альбом мұқабасымен толтыру</string>
+    <string name="island_media_keep_expanded_title">Жайылған күйде қалдыру</string>
     <string name="island_transparency_title">Аралдың мөлдірлігі</string>
     <string name="island_transparency_intensity_title">Мөлдірлік деңгейі</string>
     <string name="island_backdrop_blur_title">Артқы көріністі бұлыңғырлау</string>

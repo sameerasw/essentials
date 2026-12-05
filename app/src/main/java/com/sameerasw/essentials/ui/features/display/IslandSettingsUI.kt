@@ -823,6 +823,18 @@ fun IslandSettingsUI(
                             }
                         }
                     }
+                    RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+                        IconToggleItem(
+                            iconRes = R.drawable.rounded_push_pin_24,
+                            title = stringResource(R.string.island_media_keep_expanded_title),
+                            isChecked = viewModel.isIslandMediaKeepExpanded.value,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.setIslandMediaKeepExpanded(checked)
+                            },
+                            modifier = Modifier.highlight("island_media_keep_expanded", highlightSetting),
+                        )
+                    }
                     TranslatableText(
                         stringResId = R.string.duo_media_skip_apps_title,
                         style = MaterialTheme.typography.titleSmall,
