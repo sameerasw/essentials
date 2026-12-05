@@ -86,6 +86,9 @@ class IslandController(
     private var landscape = false
     private var launcherModes: Map<String, String> = emptyMap()
     private var rotationModes: Map<String, String> = emptyMap()
+    private var lockModes: Map<String, String> = emptyMap()
+    private var locked = false
+    private var deviceLocked = false
     private var chipOverrides: Map<String, Boolean> = emptyMap()
     private var updateOnlySources: Set<String> = emptySet()
     private var updateOnlyProviders: Set<String> = emptySet()
@@ -144,12 +147,19 @@ class IslandController(
         launcherModes: Map<String, String>,
         rotationModes: Map<String, String>,
         chipOverrides: Map<String, Boolean>,
+        locked: Boolean = false,
+        lockModes: Map<String, String> = emptyMap(),
+        deviceLocked: Boolean = locked,
     ) {
         if (this.onLauncher == onLauncher && this.landscape == landscape && this.launcherModes == launcherModes &&
-            this.rotationModes == rotationModes && this.chipOverrides == chipOverrides
+            this.rotationModes == rotationModes && this.chipOverrides == chipOverrides &&
+            this.locked == locked && this.lockModes == lockModes && this.deviceLocked == deviceLocked
         ) {
             return
         }
+        this.locked = locked
+        this.deviceLocked = deviceLocked
+        this.lockModes = lockModes
         this.onLauncher = onLauncher
         this.landscape = landscape
         this.launcherModes = launcherModes
@@ -172,7 +182,14 @@ class IslandController(
                 SettingsRepository.ISLAND_ROTATION_LANDSCAPE -> landscape
                 else -> true
             }
-        return launcherOk && rotationOk
+        val lockOk =
+            when (lockModes[group]) {
+                SettingsRepository.ISLAND_LOCK_UNLOCKED -> !locked
+                SettingsRepository.ISLAND_LOCK_UNLOCKED_KEYGUARD -> !deviceLocked
+                SettingsRepository.ISLAND_LOCK_LOCKED -> locked
+                else -> true
+            }
+        return launcherOk && rotationOk && lockOk
     }
 
     fun relayout() = recompute()

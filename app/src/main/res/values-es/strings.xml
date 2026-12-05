@@ -2500,6 +2500,9 @@ Algunas opciones necesitan permiso de Shizuku o de accesibilidad, y los resultad
     <string name="duo_battery_charging_animation_loop_title">Seguir animando mientras se carga</string>
     <string name="island_show_device_state_title">Estado del dispositivo</string>
     <string name="island_device_state_locked">Bloqueado</string>
+    <string name="island_lock_mode_title">Mostrar cuando</string>
+    <string name="island_lock_mode_always">Siempre</string>
+    <string name="island_lock_mode_unlocked_keyguard">Desbloqueado en la pantalla de bloqueo</string>
     <string name="island_device_state_unlocked">Desbloqueado</string>
     <string name="island_device_state_desc">Muestra el estado de bloqueo del dispositivo</string>
 </resources>

@@ -113,6 +113,7 @@ class IslandCoordinator(
 
     private val settings by lazy { SettingsRepository(service) }
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val lockPoll = Runnable { applyVisibilityRules() }
     private val wm by lazy { service.getSystemService(Context.WINDOW_SERVICE) as WindowManager }
     private val keyguardManager by lazy { service.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager }
     private val windowHost by lazy { IslandWindowHost(service, wm) }
@@ -265,6 +266,7 @@ class IslandCoordinator(
             }
             if (!running) return
             applySuppression()
+            applyVisibilityRules()
             plugins.forEach { it.onScreenStateChanged() }
         }
     }
@@ -430,19 +432,33 @@ class IslandCoordinator(
             (CALLS_ENTRY to setOf("call"))
         val launcherModes = HashMap<String, String>()
         val rotationModes = HashMap<String, String>()
+        val lockModes = HashMap<String, String>()
         val chipOverrides = HashMap<String, Boolean>()
         entries.forEach { (entryId, groups) ->
             val launcher = settings.getIslandLauncherMode(entryId)
             val rotation = settings.getIslandRotationMode(entryId)
+            val lock = settings.getIslandLockMode(entryId)
             val chip = settings.getIslandChipOverride(entryId)
             groups.forEach { group ->
                 if (launcher != SettingsRepository.ISLAND_LAUNCHER_DEFAULT) launcherModes[group] = launcher
                 if (rotation != SettingsRepository.ISLAND_ROTATION_DEFAULT) rotationModes[group] = rotation
+                if (lock != SettingsRepository.ISLAND_LOCK_ALWAYS) lockModes[group] = lock
                 if (chip != null) chipOverrides[group] = chip
             }
         }
-        controller.setVisibilityRules(onLauncher, isLandscape, launcherModes, rotationModes, chipOverrides)
+        val keyguardLocked = keyguardManager?.isKeyguardLocked == true
+        controller.setVisibilityRules(
+            onLauncher, isLandscape, launcherModes, rotationModes, chipOverrides,
+            locked = keyguardLocked,
+            lockModes = lockModes,
+            deviceLocked = keyguardLocked && keyguardManager?.isDeviceLocked != false,
+        )
+        mainHandler.removeCallbacks(lockPoll)
+        if (running && keyguardLocked && !isScreenOff && SettingsRepository.ISLAND_LOCK_UNLOCKED_KEYGUARD in lockModes.values) {
+            mainHandler.postDelayed(lockPoll, LOCK_POLL_MS)
+        }
     }
+
 
     private fun applyUpdateOnly() {
         controller.setUpdateOnly(emptySet(), ProviderTrustStore(settings).showOnUpdate(), settings.getIslandPeekDurationMs())
@@ -524,6 +540,7 @@ class IslandCoordinator(
         mainHandler.removeCallbacks(applyForegroundPackage)
         mainHandler.removeCallbacks(applyFullscreen)
         mainHandler.removeCallbacks(applyShadeExpanded)
+        mainHandler.removeCallbacks(lockPoll)
         settings.unregisterOnSharedPreferenceChangeListener(this)
         try {
             service.unregisterReceiver(screenReceiver)
@@ -1121,6 +1138,7 @@ class IslandCoordinator(
         const val MAX_ATTACH_RETRIES = 4
         const val ATTACH_RETRY_BASE_MS = 60L
         const val HOLD_TICK_MS = 1000L
+        private const val LOCK_POLL_MS = 300L
         const val PREVIEW_SOURCE = "preview"
         const val PREVIEW_KEY = "preview.sample"
         const val QUEUE_PREVIEW_SOURCE = "preview.queue"
@@ -1135,6 +1153,7 @@ class IslandCoordinator(
         val VISIBILITY_PREFIXES = listOf(
             SettingsRepository.KEY_ISLAND_LAUNCHER_MODE_PREFIX,
             SettingsRepository.KEY_ISLAND_ROTATION_MODE_PREFIX,
+            SettingsRepository.KEY_ISLAND_LOCK_MODE_PREFIX,
             SettingsRepository.KEY_ISLAND_CHIP_PREFIX,
         )
         val CONFIG_KEYS = setOf(

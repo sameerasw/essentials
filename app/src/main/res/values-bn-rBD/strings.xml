@@ -2048,6 +2048,9 @@
     <string name="duo_battery_charging_animation_loop_title">চার্জ হওয়ার সময় অ্যানিমেশন চালু রাখুন</string>
     <string name="island_show_device_state_title">ডিভাইসের অবস্থা</string>
     <string name="island_device_state_locked">লক করা</string>
+    <string name="island_lock_mode_title">কখন দেখাবে</string>
+    <string name="island_lock_mode_always">সবসময়</string>
+    <string name="island_lock_mode_unlocked_keyguard">লক স্ক্রিনে আনলক</string>
     <string name="island_device_state_unlocked">আনলক করা</string>
     <string name="island_device_state_desc">আপনার ডিভাইসের লক অবস্থা দেখান</string>
 </resources>

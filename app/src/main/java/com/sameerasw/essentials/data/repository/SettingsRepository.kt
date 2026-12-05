@@ -813,6 +813,11 @@ class SettingsRepository(
         const val KEY_ISLAND_ALARM_LAUNCHER_ONLY = "island_alarm_launcher_only"
         const val KEY_ISLAND_LAUNCHER_MODE_PREFIX = "island_launcher_mode_"
         const val KEY_ISLAND_ROTATION_MODE_PREFIX = "island_rotation_mode_"
+        const val KEY_ISLAND_LOCK_MODE_PREFIX = "island_lock_mode_"
+        const val ISLAND_LOCK_ALWAYS = "always"
+        const val ISLAND_LOCK_UNLOCKED = "unlocked"
+        const val ISLAND_LOCK_UNLOCKED_KEYGUARD = "unlocked_keyguard"
+        const val ISLAND_LOCK_LOCKED = "locked"
         const val KEY_ISLAND_CHIP_PREFIX = "island_chip_"
         const val ISLAND_LAUNCHER_DEFAULT = "default"
         const val ISLAND_LAUNCHER_HIDE = "hide"
@@ -4552,6 +4557,26 @@ class SettingsRepository(
         entryId: String,
         mode: String,
     ) = putString(KEY_ISLAND_LAUNCHER_MODE_PREFIX + entryId, mode)
+
+    fun getIslandLockMode(entryId: String): String {
+        getString(KEY_ISLAND_LOCK_MODE_PREFIX + entryId)?.let { return it }
+        val hiddenWhileLocked =
+            when (entryId) {
+                "time" -> getBoolean(KEY_ISLAND_TIME_HIDE_LOCKED, false)
+                "battery" -> getBoolean(KEY_ISLAND_BATTERY_HIDE_LOCKED, false)
+                "calendar" -> getBoolean(KEY_ISLAND_CALENDAR_HIDE_LOCKED, false)
+                "notifications" -> getBoolean(KEY_ISLAND_NOTIF_DISABLE_LOCKED, true)
+                else ->
+                    IslandPriorityEntries.isProvider(entryId) &&
+                        IslandPriorityEntries.providerPackage(entryId) in ProviderTrustStore(this).hideWhenLocked()
+            }
+        return if (hiddenWhileLocked) ISLAND_LOCK_UNLOCKED else ISLAND_LOCK_ALWAYS
+    }
+
+    fun setIslandLockMode(
+        entryId: String,
+        mode: String,
+    ) = putString(KEY_ISLAND_LOCK_MODE_PREFIX + entryId, mode)
 
     fun getIslandRotationMode(entryId: String): String =
         getString(KEY_ISLAND_ROTATION_MODE_PREFIX + entryId) ?: ISLAND_ROTATION_DEFAULT

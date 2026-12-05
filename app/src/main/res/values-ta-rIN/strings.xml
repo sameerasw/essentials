@@ -2048,6 +2048,9 @@
     <string name="duo_battery_charging_animation_loop_title">சார்ஜ் ஆகும்போது அனிமேஷனைத் தொடர்</string>
     <string name="island_show_device_state_title">சாதன நிலை</string>
     <string name="island_device_state_locked">பூட்டப்பட்டது</string>
+    <string name="island_lock_mode_title">எப்போது காட்டு</string>
+    <string name="island_lock_mode_always">எப்போதும்</string>
+    <string name="island_lock_mode_unlocked_keyguard">பூட்டுத் திரையில் திறக்கப்பட்டது</string>
     <string name="island_device_state_unlocked">திறக்கப்பட்டது</string>
     <string name="island_device_state_desc">உங்கள் சாதனத்தின் பூட்டு நிலையைக் காட்டு</string>
 </resources>

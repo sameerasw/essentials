@@ -2435,6 +2435,9 @@
     <string name="duo_battery_charging_animation_loop_title">充电时持续播放动画</string>
     <string name="island_show_device_state_title">设备状态</string>
     <string name="island_device_state_locked">已锁定</string>
+    <string name="island_lock_mode_title">显示时机</string>
+    <string name="island_lock_mode_always">始终</string>
+    <string name="island_lock_mode_unlocked_keyguard">在锁屏上已解锁</string>
     <string name="island_device_state_unlocked">已解锁</string>
     <string name="island_device_state_desc">显示设备的锁定状态</string>
 </resources>

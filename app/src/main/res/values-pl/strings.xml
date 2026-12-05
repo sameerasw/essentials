@@ -1994,6 +1994,9 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="duo_battery_charging_animation_loop_title">Animuj podczas ładowania</string>
     <string name="island_show_device_state_title">Stan urządzenia</string>
     <string name="island_device_state_locked">Zablokowane</string>
+    <string name="island_lock_mode_title">Pokaż, gdy</string>
+    <string name="island_lock_mode_always">Zawsze</string>
+    <string name="island_lock_mode_unlocked_keyguard">Odblokowany na ekranie blokady</string>
     <string name="island_device_state_unlocked">Odblokowane</string>
     <string name="island_device_state_desc">Pokazuj stan blokady urządzenia</string>
 </resources>

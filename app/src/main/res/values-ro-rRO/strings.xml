@@ -2048,6 +2048,9 @@
     <string name="duo_battery_charging_animation_loop_title">Continuă animația în timpul încărcării</string>
     <string name="island_show_device_state_title">Starea dispozitivului</string>
     <string name="island_device_state_locked">Blocat</string>
+    <string name="island_lock_mode_title">Afișează când</string>
+    <string name="island_lock_mode_always">Întotdeauna</string>
+    <string name="island_lock_mode_unlocked_keyguard">Deblocat pe ecranul de blocare</string>
     <string name="island_device_state_unlocked">Deblocat</string>
     <string name="island_device_state_desc">Afișează starea de blocare a dispozitivului</string>
 </resources>

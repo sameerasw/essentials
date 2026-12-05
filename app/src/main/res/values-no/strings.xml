@@ -1920,6 +1920,9 @@
     <string name="duo_battery_charging_animation_loop_title">Fortsett animasjonen under lading</string>
     <string name="island_show_device_state_title">Enhetsstatus</string>
     <string name="island_device_state_locked">Låst</string>
+    <string name="island_lock_mode_title">Vis når</string>
+    <string name="island_lock_mode_always">Alltid</string>
+    <string name="island_lock_mode_unlocked_keyguard">Låst opp på låseskjermen</string>
     <string name="island_device_state_unlocked">Låst opp</string>
     <string name="island_device_state_desc">Vis enhetens låsestatus</string>
 </resources>

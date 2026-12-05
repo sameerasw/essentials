@@ -2103,6 +2103,9 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="duo_battery_charging_animation_loop_title">Continuer l\'animation pendant la charge</string>
     <string name="island_show_device_state_title">État de l\'appareil</string>
     <string name="island_device_state_locked">Verrouillé</string>
+    <string name="island_lock_mode_title">Afficher quand</string>
+    <string name="island_lock_mode_always">Toujours</string>
+    <string name="island_lock_mode_unlocked_keyguard">Déverrouillé sur l\'écran de verrouillage</string>
     <string name="island_device_state_unlocked">Déverrouillé</string>
     <string name="island_device_state_desc">Afficher l\'état de verrouillage de l\'appareil</string>
 </resources>

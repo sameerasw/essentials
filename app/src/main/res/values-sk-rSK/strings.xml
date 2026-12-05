@@ -2048,6 +2048,9 @@
     <string name="duo_battery_charging_animation_loop_title">Animovať aj počas nabíjania</string>
     <string name="island_show_device_state_title">Stav zariadenia</string>
     <string name="island_device_state_locked">Zamknuté</string>
+    <string name="island_lock_mode_title">Zobraziť, keď</string>
+    <string name="island_lock_mode_always">Vždy</string>
+    <string name="island_lock_mode_unlocked_keyguard">Odomknuté na uzamknutej obrazovke</string>
     <string name="island_device_state_unlocked">Odomknuté</string>
     <string name="island_device_state_desc">Zobraziť stav zamknutia zariadenia</string>
 </resources>

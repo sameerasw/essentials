@@ -2048,6 +2048,9 @@
     <string name="duo_battery_charging_animation_loop_title">充電中はアニメーションを続ける</string>
     <string name="island_show_device_state_title">デバイスの状態</string>
     <string name="island_device_state_locked">ロック中</string>
+    <string name="island_lock_mode_title">表示するタイミング</string>
+    <string name="island_lock_mode_always">常に表示</string>
+    <string name="island_lock_mode_unlocked_keyguard">ロック画面でロック解除時</string>
     <string name="island_device_state_unlocked">ロック解除</string>
     <string name="island_device_state_desc">デバイスのロック状態を表示</string>
 </resources>

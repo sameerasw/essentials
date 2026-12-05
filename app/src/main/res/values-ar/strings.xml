@@ -3663,6 +3663,9 @@
     <string name="island_show_hotspot_title">نقطة الاتصال</string>
     <string name="island_show_device_state_title">حالة الجهاز</string>
     <string name="island_device_state_locked">مقفل</string>
+    <string name="island_lock_mode_title">الإظهار عندما</string>
+    <string name="island_lock_mode_always">دائمًا</string>
+    <string name="island_lock_mode_unlocked_keyguard">غير مقفل على شاشة القفل</string>
     <string name="island_device_state_unlocked">غير مقفل</string>
     <string name="island_device_state_desc">عرض حالة قفل جهازك</string>
     <string name="island_hotspot_desc">يظهر أثناء تشغيل نقطة الاتصال، مع الأجهزة المتصلة والبيانات المشاركة</string>

@@ -3864,6 +3864,9 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_show_hotspot_title">Хотспот</string>
     <string name="island_show_device_state_title">Құрылғы күйі</string>
     <string name="island_device_state_locked">Құлыпталған</string>
+    <string name="island_lock_mode_title">Қашан көрсету</string>
+    <string name="island_lock_mode_always">Әрқашан</string>
+    <string name="island_lock_mode_unlocked_keyguard">Құлып экранында ашылған</string>
     <string name="island_device_state_unlocked">Құлпы ашылған</string>
     <string name="island_device_state_desc">Құрылғының құлып күйін көрсету</string>
     <string name="island_hotspot_desc">Хотспот қосулы кезде, қосылған құрылғылармен және ортақ деректермен көрсетіледі</string>

@@ -1492,7 +1492,7 @@ fun IslandNotificationSettingsUI(
     var showOtpPermissions by remember { mutableStateOf(false) }
     var lockedDisabled by remember {
         mutableStateOf(
-            SettingsRepository(context).getBoolean(SettingsRepository.KEY_ISLAND_NOTIF_DISABLE_LOCKED, true)
+            SettingsRepository(context).getIslandLockMode("notifications") == SettingsRepository.ISLAND_LOCK_UNLOCKED
         )
     }
     var concealed by remember {
@@ -1509,7 +1509,10 @@ fun IslandNotificationSettingsUI(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions("notifications")
+        com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions(
+            "notifications",
+            onLockModeChanged = { lockedDisabled = it == SettingsRepository.ISLAND_LOCK_UNLOCKED },
+        )
         RoundedCardContainer(
             spacing = 2.dp,
             cornerRadius = 24.dp,
@@ -1797,21 +1800,13 @@ fun IslandNotificationSettingsUI(
         }
 
         val showsWhileLocked = rememberIslandShowsWhileLocked()
+        AnimatedVisibility(
+            visible = showsWhileLocked && !lockedDisabled,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
         IslandSettingsSection(R.string.island_notif_section_lock_screen) {
-            IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_NOTIF_DISABLE_LOCKED,
-                iconRes = R.drawable.rounded_notifications_off_24,
-                title = stringResource(R.string.island_notif_lock_hidden_title),
-                defaultValue = true,
-                enabled = showsWhileLocked,
-                forceChecked = !showsWhileLocked,
-                onChanged = { lockedDisabled = it },
-            )
-            AnimatedVisibility(
-                visible = showsWhileLocked && !lockedDisabled,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically(),
-            ) {
+            run {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     IslandPrefToggle(
                         settingKey = SettingsRepository.KEY_ISLAND_NOTIF_CONCEAL_LOCKED,
@@ -1832,6 +1827,7 @@ fun IslandNotificationSettingsUI(
                     }
                 }
             }
+        }
         }
     }
 

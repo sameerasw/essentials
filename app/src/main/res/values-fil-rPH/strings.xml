@@ -2048,6 +2048,9 @@
     <string name="duo_battery_charging_animation_loop_title">Patuloy na mag-animate habang nagcha-charge</string>
     <string name="island_show_device_state_title">Estado ng device</string>
     <string name="island_device_state_locked">Naka-lock</string>
+    <string name="island_lock_mode_title">Ipakita kapag</string>
+    <string name="island_lock_mode_always">Palagi</string>
+    <string name="island_lock_mode_unlocked_keyguard">Naka-unlock sa lock screen</string>
     <string name="island_device_state_unlocked">Naka-unlock</string>
     <string name="island_device_state_desc">Ipakita ang lock state ng device mo</string>
 </resources>

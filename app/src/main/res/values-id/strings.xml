@@ -555,6 +555,9 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="duo_battery_charging_animation_loop_title">Tetap beranimasi saat mengisi daya</string>
     <string name="island_show_device_state_title">Status perangkat</string>
     <string name="island_device_state_locked">Terkunci</string>
+    <string name="island_lock_mode_title">Tampilkan saat</string>
+    <string name="island_lock_mode_always">Selalu</string>
+    <string name="island_lock_mode_unlocked_keyguard">Tidak terkunci di layar kunci</string>
     <string name="island_device_state_unlocked">Tidak terkunci</string>
     <string name="island_device_state_desc">Tampilkan status kunci perangkat</string>
 </resources>

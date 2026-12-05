@@ -2048,6 +2048,9 @@
     <string name="duo_battery_charging_animation_loop_title">Continuar animando durante o carregamento</string>
     <string name="island_show_device_state_title">Estado do dispositivo</string>
     <string name="island_device_state_locked">Bloqueado</string>
+    <string name="island_lock_mode_title">Mostrar quando</string>
+    <string name="island_lock_mode_always">Sempre</string>
+    <string name="island_lock_mode_unlocked_keyguard">Desbloqueado na tela de bloqueio</string>
     <string name="island_device_state_unlocked">Desbloqueado</string>
     <string name="island_device_state_desc">Mostrar o estado de bloqueio do dispositivo</string>
 </resources>

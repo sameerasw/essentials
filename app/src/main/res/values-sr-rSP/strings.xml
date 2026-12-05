@@ -2048,6 +2048,9 @@
     <string name="duo_battery_charging_animation_loop_title">Настави анимацију током пуњења</string>
     <string name="island_show_device_state_title">Стање уређаја</string>
     <string name="island_device_state_locked">Закључано</string>
+    <string name="island_lock_mode_title">Прикажи када</string>
+    <string name="island_lock_mode_always">Увек</string>
+    <string name="island_lock_mode_unlocked_keyguard">Откључано на закључаном екрану</string>
     <string name="island_device_state_unlocked">Откључано</string>
     <string name="island_device_state_desc">Прикажи стање закључавања уређаја</string>
 </resources>

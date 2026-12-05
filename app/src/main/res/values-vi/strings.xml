@@ -2664,6 +2664,9 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="duo_battery_charging_animation_loop_title">Tiếp tục hiệu ứng khi sạc</string>
     <string name="island_show_device_state_title">Trạng thái thiết bị</string>
     <string name="island_device_state_locked">Đã khóa</string>
+    <string name="island_lock_mode_title">Hiển thị khi</string>
+    <string name="island_lock_mode_always">Luôn luôn</string>
+    <string name="island_lock_mode_unlocked_keyguard">Đã mở khóa trên màn hình khóa</string>
     <string name="island_device_state_unlocked">Đã mở khóa</string>
     <string name="island_device_state_desc">Hiển thị trạng thái khóa của thiết bị</string>
 </resources>

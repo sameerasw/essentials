@@ -1957,6 +1957,9 @@
     <string name="duo_battery_charging_animation_loop_title">Continua l\'animació mentre es carrega</string>
     <string name="island_show_device_state_title">Estat del dispositiu</string>
     <string name="island_device_state_locked">Bloquejat</string>
+    <string name="island_lock_mode_title">Mostra quan</string>
+    <string name="island_lock_mode_always">Sempre</string>
+    <string name="island_lock_mode_unlocked_keyguard">Desbloquejat a la pantalla de bloqueig</string>
     <string name="island_device_state_unlocked">Desbloquejat</string>
     <string name="island_device_state_desc">Mostra l\'estat de bloqueig del dispositiu</string>
 </resources>
