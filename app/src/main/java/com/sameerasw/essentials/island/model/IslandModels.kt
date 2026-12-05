@@ -200,7 +200,7 @@ class IslandItem(
         key = key,
         priority = priority,
         placement = placement,
-        compact = listOf(cell) + compact.take(1),
+        compact = if (compactVisible) listOf(cell) + compact.take(1) else listOf(cell),
         line = line,
         expanded = expanded,
         accent = accent,
