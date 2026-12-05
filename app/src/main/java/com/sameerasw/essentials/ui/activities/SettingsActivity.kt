@@ -1437,12 +1437,18 @@ fun SettingsContent(
                                 viewModel.check(context)
                                 Toast.makeText(
                                     context,
-                                    context.getString(if (done) R.string.toast_permissions_granted else R.string.shizuku_not_running_desc),
+                                    context.getString(
+                                        when {
+                                            done -> R.string.toast_permissions_granted
+                                            isRootEnabled -> R.string.root_not_available_toast
+                                            else -> R.string.shizuku_not_running_desc
+                                        },
+                                    ),
                                     Toast.LENGTH_SHORT,
                                 ).show()
                             }
                         },
-                        enabled = isShizukuAvailable && isShizukuPermissionGranted,
+                        enabled = if (isRootEnabled) isRootPermissionGranted else isShizukuAvailable && isShizukuPermissionGranted,
                         modifier =
                             Modifier
                                 .fillMaxWidth()
