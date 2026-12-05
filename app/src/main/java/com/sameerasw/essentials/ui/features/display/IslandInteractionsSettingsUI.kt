@@ -240,6 +240,45 @@ fun IslandInteractionsSettingsUI(
             cornerRadius = 24.dp,
         ) {
             IconToggleItem(
+                iconRes = R.drawable.rounded_pan_tool_alt_24,
+                title = stringResource(R.string.island_action_single_tap_title),
+                description = viewModel.islandTapAction.value?.let { stringResource(it.title) }
+                    ?: stringResource(R.string.duo_action_none),
+                showToggle = false,
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    pickingGesture = "tap"
+                },
+                modifier = Modifier.highlight("island_tap_action", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_touch_app_24,
+                title = stringResource(R.string.duo_action_double_tap_title),
+                description = viewModel.islandDoubleTapAction.value?.let { stringResource(it.title) }
+                    ?: stringResource(R.string.duo_action_none),
+                showToggle = false,
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    pickingGesture = "double_tap"
+                },
+                modifier = Modifier.highlight("island_double_tap_action", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_touch_app_24,
+                title = stringResource(R.string.island_action_triple_tap_title),
+                description = viewModel.islandTripleTapAction.value?.let { stringResource(it.title) }
+                    ?: stringResource(R.string.duo_action_none),
+                showToggle = false,
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    pickingGesture = "triple_tap"
+                },
+                modifier = Modifier.highlight("island_triple_tap_action", highlightSetting),
+            )
+
+            IconToggleItem(
                 iconRes = R.drawable.rounded_front_hand_24,
                 title = stringResource(R.string.duo_action_long_press_title),
                 description = if (viewModel.isIslandBriefEnabled.value) {
@@ -268,6 +307,13 @@ fun IslandInteractionsSettingsUI(
                 modifier = Modifier.highlight("island_like_while_playing", highlightSetting),
             )
         }
+
+        TranslatableText(
+            stringResId = R.string.island_gestures_notch_hint,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
 
         RoundedCardContainer(
             spacing = 2.dp,
