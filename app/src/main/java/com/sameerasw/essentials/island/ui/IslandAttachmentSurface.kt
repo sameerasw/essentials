@@ -41,6 +41,7 @@ import kotlin.math.sin
 internal fun IslandAttachmentSurface(
     accent: Color,
     corner: Dp,
+    topCorner: () -> Float,
     spec: IslandLayoutSpec,
     active: Boolean,
     lights: Boolean,
@@ -71,6 +72,7 @@ internal fun IslandAttachmentSurface(
     }
     val phase by phaseState
     val rimPaint = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE } }
+    val rimPath = remember { android.graphics.Path() }
     val hsv = remember { FloatArray(3) }
     Box(
         modifier
@@ -196,15 +198,17 @@ internal fun IslandAttachmentSurface(
                             )
                             val inset = rimWidth / 2f
                             val rimCorner = (cornerPx - inset).coerceAtLeast(0f)
-                            canvas.drawRoundRect(
+                            val rimTop = (topCorner().coerceAtMost(minOf(w, h) / 2f) - inset).coerceAtLeast(0f)
+                            rimPath.rewind()
+                            rimPath.addRoundRect(
                                 inset,
                                 inset,
                                 w - inset,
                                 h - inset,
-                                rimCorner,
-                                rimCorner,
-                                rimPaint
+                                floatArrayOf(rimTop, rimTop, rimTop, rimTop, rimCorner, rimCorner, rimCorner, rimCorner),
+                                android.graphics.Path.Direction.CW,
                             )
+                            canvas.drawPath(rimPath, rimPaint)
                         }
                     }
                 }

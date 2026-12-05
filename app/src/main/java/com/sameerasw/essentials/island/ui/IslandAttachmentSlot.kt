@@ -1,6 +1,5 @@
 package com.sameerasw.essentials.island.ui
 
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
@@ -30,6 +28,7 @@ import kotlin.math.roundToInt
 fun IslandAttachmentSlot(
     attachment: IslandAttachment?,
     shown: Boolean,
+    presence: () -> Float,
     widthPx: Int,
     centerX: () -> Float,
     top: () -> Float,
@@ -44,51 +43,48 @@ fun IslandAttachmentSlot(
 ) {
     val last = remember { arrayOfNulls<IslandAttachment>(1) }
     if (attachment != null) last[0] = attachment
-    val presence = animateFloatAsState(
-        if (shown && attachment != null) 1f else 0f,
-        IslandMotion.float(),
-        label = "attachmentPresence",
-    )
     val current = last[0] ?: return
-    if (presence.value <= 0.001f && !shown) return
+    val latestPresence by rememberUpdatedState(presence)
     val latestCollapse by rememberUpdatedState(collapse)
-    fun visible(): Float = presence.value * (1f - latestCollapse() * 2f).coerceIn(0f, 1f)
-    val maxCornerPx = with(LocalDensity.current) { IslandAttachment.CORNER.toPx() }
-    val bond = remember(maxCornerPx) {
-        LiquidBond(
-            "attachment",
-            radius = { minOf(maxCornerPx, it.height / 2f) },
-            presence = { visible() })
-    }
-    val body = rememberLiquidBody(LiquidSpec.Droplet, bond)
+    val gone by remember { derivedStateOf { latestPresence() <= 0.001f } }
+    if (gone && !shown) return
+    fun seam(): Float = latestPresence().coerceIn(0f, 1f)
+    fun visible(): Float = (seam() * 1.6f).coerceIn(0f, 1f) * (1f - latestCollapse() * 2f).coerceIn(0f, 1f)
     var heightPx by remember { mutableIntStateOf(0) }
-    val corner = with(LocalDensity.current) {
-        if (heightPx > 0) minOf(
-            IslandAttachment.CORNER,
-            (heightPx / 2f).toDp()
-        ) else IslandAttachment.CORNER
+    val density = LocalDensity.current
+    val corner = with(density) {
+        if (heightPx > 0) minOf(IslandAttachment.CORNER, (heightPx / 2f).toDp()) else IslandAttachment.CORNER
     }
-    val shape = RoundedCornerShape(corner)
-    val settled by remember { derivedStateOf { presence.value > 0.99f && latestCollapse() <= 0.02f } }
-    val cornerPx = with(LocalDensity.current) { corner.toPx() }
+    val cornerPx = with(density) { corner.toPx() }
+    val seamCornerPx = with(density) { IslandAttachment.SEAM_CORNER.toPx() }
+    fun topCornerPx(): Float = cornerPx + (minOf(seamCornerPx, cornerPx) - cornerPx) * seam()
+    val outlineShape = RoundedCornerShape(
+        topStart = IslandAttachment.SEAM_CORNER,
+        topEnd = IslandAttachment.SEAM_CORNER,
+        bottomEnd = corner,
+        bottomStart = corner,
+    )
+    val settled by remember { derivedStateOf { latestPresence() > 0.99f && latestCollapse() <= 0.02f } }
+    fun growY(): Float = 0.55f + 0.45f * latestPresence()
+    fun growX(): Float = 0.94f + 0.06f * latestPresence()
     Box(Modifier.fillMaxSize()) {
         if (spec.backdropBlur) {
-            val blurRadiusPx = with(LocalDensity.current) { spec.backdropBlurRadius.toPx() }
+            val blurRadiusPx = with(density) { spec.backdropBlurRadius.toPx() }
             IslandBackdropBlur(
                 {
                     val v = visible()
-                    val s = 0.85f + 0.15f * v
                     val cx = centerX()
                     val y = top()
-                    val w = widthPx * s
-                    val h = heightPx * s
+                    val w = widthPx * growX()
+                    val h = heightPx * growY()
                     IslandVisualFrame(
                         bounds = Rect(cx - w / 2f, y, cx + w / 2f, y + h),
-                        cornerRadius = cornerPx * s,
+                        cornerRadius = topCornerPx(),
                         alpha = if (heightPx > 0) v else 0f,
                         pulse = 0f,
                         cameraCenter = Offset.Zero,
                         cameraRadius = 0f,
+                        bottomCornerRadius = cornerPx,
                     )
                 },
                 blurRadiusPx,
@@ -100,16 +96,14 @@ fun IslandAttachmentSlot(
                 .layout { measurable, constraints ->
                     val p = measurable.measure(Constraints(minWidth = widthPx, maxWidth = widthPx))
                     layout(constraints.maxWidth, constraints.maxHeight) {
-                        p.placeWithLayer(
-                            (centerX() - p.width / 2f).roundToInt(),
-                            top().roundToInt()
-                        ) {
-                            val v = visible()
-                            alpha = v
-                            val s = 0.85f + 0.15f * v
-                            scaleX = s
-                            scaleY = s
+                        p.placeWithLayer((centerX() - p.width / 2f).roundToInt(), top().roundToInt()) {
+                            alpha = visible()
+                            scaleX = growX()
+                            scaleY = growY()
                             transformOrigin = TransformOrigin(0.5f, 0f)
+                            val t = topCornerPx()
+                            shape = RoundedCornerShape(t, t, cornerPx, cornerPx)
+                            clip = true
                         }
                     }
                 }
@@ -117,13 +111,12 @@ fun IslandAttachmentSlot(
                     heightPx = it.height
                     onSizeChanged(it)
                 }
-                .liquid(body, TransformOrigin(0.5f, 0f))
-                .clip(shape)
-                .islandOutline(outlineColor, outlineThickness, shape),
+                .islandOutline(outlineColor, outlineThickness, outlineShape),
         ) {
             IslandAttachmentSurface(
                 accent = glow,
                 corner = corner,
+                topCorner = { topCornerPx() },
                 spec = spec,
                 active = active,
                 lights = current.movingLights,
