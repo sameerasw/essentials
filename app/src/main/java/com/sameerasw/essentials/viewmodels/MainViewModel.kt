@@ -379,6 +379,9 @@ class MainViewModel : ViewModel() {
     val isIslandBatteryIconConditional = mutableStateOf(false)
     val isIslandBatteryOnlyLow = mutableStateOf(false)
     val isIslandDevicesBatteryOnlyLow = mutableStateOf(false)
+    val islandTapAction = mutableStateOf<Action?>(null)
+    val islandDoubleTapAction = mutableStateOf<Action?>(null)
+    val islandTripleTapAction = mutableStateOf<Action?>(null)
     val islandLongPressAction = mutableStateOf<Action?>(null)
     val islandSlideMode = mutableStateOf("none")
     val isIslandSlideTrack = mutableStateOf(false)
@@ -2774,6 +2777,9 @@ class MainViewModel : ViewModel() {
         isIslandBatteryIconConditional.value = settingsRepository.isIslandBatteryIconConditional()
         isIslandBatteryOnlyLow.value = settingsRepository.isIslandBatteryOnlyLowEnabled()
         isIslandDevicesBatteryOnlyLow.value = settingsRepository.isIslandDevicesBatteryOnlyLowEnabled()
+        islandTapAction.value = settingsRepository.getIslandTapAction()
+        islandDoubleTapAction.value = settingsRepository.getIslandDoubleTapAction()
+        islandTripleTapAction.value = settingsRepository.getIslandTripleTapAction()
         islandLongPressAction.value = settingsRepository.getIslandLongPressAction()
         islandSlideMode.value = settingsRepository.getIslandSlideMode()
         isIslandSlideTrack.value = settingsRepository.isIslandSlideTrackEnabled()
@@ -6776,6 +6782,21 @@ class MainViewModel : ViewModel() {
     fun setIslandBatteryPercentageConditional(enabled: Boolean) {
         isIslandBatteryPercentageConditional.value = enabled
         settingsRepository.setIslandBatteryPercentageConditional(enabled)
+    }
+
+    fun setIslandTapAction(action: Action?) {
+        islandTapAction.value = action
+        settingsRepository.setIslandTapAction(action)
+    }
+
+    fun setIslandDoubleTapAction(action: Action?) {
+        islandDoubleTapAction.value = action
+        settingsRepository.setIslandDoubleTapAction(action)
+    }
+
+    fun setIslandTripleTapAction(action: Action?) {
+        islandTripleTapAction.value = action
+        settingsRepository.setIslandTripleTapAction(action)
     }
 
     fun setIslandLongPressAction(action: Action?) {
