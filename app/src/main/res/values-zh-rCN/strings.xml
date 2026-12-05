@@ -906,6 +906,8 @@
     <string name="unit_minute">1 分钟</string>
     <string name="unit_minutes">%d 分钟</string>
     <string name="action_restart_systemui">重启 SystemUI</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">结束并重启 SystemUI 进程以立即应用某些更改</string>
     <string name="tile_restart_systemui">SystemUI 重启</string>
     <string name="tile_restart_systemui_subtitle_restart">现在</string>
@@ -2283,6 +2285,10 @@
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape</string>
+    <string name="island_section_attachments">Attachments</string>
+    <string name="island_attachments_title">Allow app attachments</string>
+    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_section_experimental">Experimental</string>
     <string name="island_padding_around_title">Padding around</string>
     <string name="island_notif_lock_hidden_title">Hidden</string>

@@ -550,7 +550,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
     // Live updates and conversations always stand alone, everything else can fold into one entry per app
     private fun hubEntries(): List<HubEntry> {
         val shown = alerts
-            .filter { settings.isIslandNotifHubIncludeSilent() || !it.isSilent || it.ongoing }
+            .filter { !it.isSilent || it.ongoing || !settings.isIslandNotifSkipSilentEnabled() || settings.isIslandNotifHubIncludeSilent() }
             .sortedByDescending { it.timestamp }
         val entries = if (settings.isIslandNotifHubGroupByApps()) {
             val chats = settings.isIslandNotifHubPreferChatPictures()

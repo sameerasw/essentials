@@ -186,6 +186,11 @@ class IslandItem(
     val expandedQueueOnly: Boolean = false,
     val queueAccent: Color? = null,
 
+    val attachmentAnchor: String? = null,
+    val attachmentTitle: String? = null,
+    val attachmentActive: Boolean = true,
+    val attachmentPositionMs: (() -> Long)? = null,
+
     val stack: List<StackIcon> = emptyList(),
     val queued: List<StackIcon>? = null,
     val priorityGroup: String? = null,
@@ -196,11 +201,11 @@ class IslandItem(
 ) {
     var userPriority: Int? = null
 
-    fun withInlineBubble(cell: CompactCell) = IslandItem(
+    fun withInlineBubble(cell: CompactCell, replace: Boolean = !compactVisible) = IslandItem(
         key = key,
         priority = priority,
         placement = placement,
-        compact = listOf(cell) + compact.take(1),
+        compact = if (replace) listOf(cell) else listOf(cell) + compact.take(1),
         line = line,
         expanded = expanded,
         accent = accent,
@@ -224,6 +229,10 @@ class IslandItem(
         hideExpandedQueue = hideExpandedQueue,
         expandedQueueOnly = expandedQueueOnly,
         queueAccent = queueAccent,
+        attachmentAnchor = attachmentAnchor,
+        attachmentTitle = attachmentTitle,
+        attachmentActive = attachmentActive,
+        attachmentPositionMs = attachmentPositionMs,
         stack = stack,
         queued = queued,
         priorityGroup = priorityGroup,

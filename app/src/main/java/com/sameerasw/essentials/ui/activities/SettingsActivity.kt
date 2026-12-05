@@ -226,6 +226,7 @@ fun SettingsContent(
     var showShizukuHelpBottomSheet by remember { mutableStateOf(false) }
     var showHiddenDebuggingHelpSheet by remember { mutableStateOf(false) }
     var showResetAllInfo by remember { mutableStateOf(false) }
+    var isDeviceAdminActive by remember { mutableStateOf(PermissionUtils.isDeviceAdminActive(context)) }
     var showUnsupportedFeaturesSheet by remember { mutableStateOf(false) }
     var showToolbarConfigSheet by remember { mutableStateOf(false) }
 
@@ -1341,6 +1342,22 @@ fun SettingsContent(
                 onClick = { viewModel.restartSystemUI() },
                 iconRes = R.drawable.rounded_refresh_24,
             )
+            if (isDeviceAdminActive) {
+                FeatureCard(
+                    title = R.string.action_remove_device_admin,
+                    isEnabled = true,
+                    onToggle = {},
+                    showToggle = false,
+                    onClick = {
+                        AppResetHelper.removeDeviceAdmin(context)
+                        isDeviceAdminActive = PermissionUtils.isDeviceAdminActive(context)
+                        if (!isDeviceAdminActive) {
+                            Toast.makeText(context, context.getString(R.string.toast_device_admin_removed), Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    iconRes = R.drawable.rounded_admin_panel_settings_24,
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -1437,12 +1454,18 @@ fun SettingsContent(
                                 viewModel.check(context)
                                 Toast.makeText(
                                     context,
-                                    context.getString(if (done) R.string.toast_permissions_granted else R.string.shizuku_not_running_desc),
+                                    context.getString(
+                                        when {
+                                            done -> R.string.toast_permissions_granted
+                                            isRootEnabled -> R.string.root_not_available_toast
+                                            else -> R.string.shizuku_not_running_desc
+                                        },
+                                    ),
                                     Toast.LENGTH_SHORT,
                                 ).show()
                             }
                         },
-                        enabled = isShizukuAvailable && isShizukuPermissionGranted,
+                        enabled = if (isRootEnabled) isRootPermissionGranted else isShizukuAvailable && isShizukuPermissionGranted,
                         modifier =
                             Modifier
                                 .fillMaxWidth()

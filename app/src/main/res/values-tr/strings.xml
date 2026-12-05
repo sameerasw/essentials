@@ -766,6 +766,8 @@
     <string name="unit_minute">1 dakika</string>
     <string name="unit_minutes">%d dakika</string>
     <string name="action_restart_systemui">SystemUI\'ı yeniden başlat</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Bazı değişikliklerin hemen uygulanması için SystemUI işlemini sonlandırıp yeniden başlatır</string>
     <string name="msg_error_load_release_notes">Sürüm notları yüklenemedi</string>
     <string name="action_view_on_web">Web üzerinden görüntüle</string>
@@ -1967,6 +1969,10 @@ Düğme yeniden eşleme bir ses seviyesi tuşu için uzun basma eylemi varsa, o 
     <string name="island_section_gestures">Etkileşimler</string>
     <string name="island_section_expanded">Genişletilmiş ada</string>
     <string name="island_section_landscape">Manzara</string>
+    <string name="island_section_attachments">Attachments</string>
+    <string name="island_attachments_title">Allow app attachments</string>
+    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_section_experimental">Deneysel</string>
     <string name="about_desc_screenshots">Galeriyi tek seferlik ekran görüntülerinden arındırır. Paylaşılan ekran görüntüleri, paylaşımdan hemen sonra veya biraz sonra silinebilir ve her yeni ekran görüntüsü bildirimde görünmediği veya Fotoğraflar uygulamasında yıldızlanmadığı sürece birkaç gün sonra otomatik olarak silinebilir. Silinen ekran görüntüleri, Dosyalar veya Fotoğraflar uygulamasından 30 gün boyunca geri yüklenebilir.</string>
     <string name="screenshot_auto_clean_title">Ekran görüntülerini otomatik temizle</string>

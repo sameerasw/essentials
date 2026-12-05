@@ -165,7 +165,12 @@ jobs:
             echo "No changes to commit"
           else
             git commit --author="$CONTRIBUTOR_NAME <$AUTHOR_EMAIL>" -m "Community translations by @${CONTRIBUTOR}"
-            git push origin "$BRANCH"
+            for attempt in 1 2 3; do
+              if git push origin "$BRANCH"; then break; fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep $((attempt * 5))
+              git pull --rebase origin "$BRANCH"
+            done
           fi
           echo "BRANCH_NAME=$BRANCH" >> $GITHUB_ENV
 

@@ -24,9 +24,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -105,6 +107,7 @@ fun SimpleMarkdown(
 
                 is MarkdownBlock.ImageGroup -> ImageBlock(block.images, block.isCentered)
                 is MarkdownBlock.CodeBlock -> CodeBlock(block.code)
+                is MarkdownBlock.Quote -> QuoteBlock(block.text, block.isCentered)
                 is MarkdownBlock.HorizontalRule -> HorizontalRule()
                 is MarkdownBlock.Spacer -> Spacer(modifier = Modifier.height(8.dp))
             }
@@ -144,6 +147,11 @@ private sealed class MarkdownBlock {
         val code: String,
     ) : MarkdownBlock()
 
+    data class Quote(
+        val text: String,
+        val isCentered: Boolean,
+    ) : MarkdownBlock()
+
     object HorizontalRule : MarkdownBlock()
 
     object Spacer : MarkdownBlock()
@@ -162,6 +170,14 @@ private fun parseMarkdownToBlocks(content: String): List<MarkdownBlock> {
     var isInsideCodeBlock = false
     val codeBlockLines = mutableListOf<String>()
     val imageBuffer = mutableListOf<ImageData>()
+    val quoteBuffer = mutableListOf<String>()
+
+    fun flushQuote() {
+        if (quoteBuffer.isNotEmpty()) {
+            blocks.add(MarkdownBlock.Quote(quoteBuffer.joinToString("\n"), isInsideCenter))
+            quoteBuffer.clear()
+        }
+    }
 
     fun flushImages() {
         if (imageBuffer.isNotEmpty()) {
@@ -180,6 +196,12 @@ private fun parseMarkdownToBlocks(content: String): List<MarkdownBlock> {
         }
 
         flushImages()
+
+        if (!isInsideCodeBlock && trimmedLine.startsWith(">")) {
+            quoteBuffer.add(trimmedLine.trimStart('>').trim())
+            return@forEach
+        }
+        flushQuote()
 
         when {
             trimmedLine.startsWith("```") -> {
@@ -304,6 +326,7 @@ private fun parseMarkdownToBlocks(content: String): List<MarkdownBlock> {
         }
     }
     flushImages()
+    flushQuote()
     return blocks
 }
 
@@ -372,6 +395,44 @@ private fun CodeBlock(code: String) {
             style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+@Composable
+private fun QuoteBlock(
+    text: String,
+    isCentered: Boolean,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                .height(IntrinsicSize.Min),
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .width(4.dp)
+                    .fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.primary),
+        )
+        Column(
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+        ) {
+            text.split("\n").forEach { line ->
+                if (line.isBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                } else {
+                    MarkdownText(line, isCentered)
+                }
+            }
+        }
     }
 }
 
@@ -737,6 +798,9 @@ private fun SimpleMarkdownPreview() {
         1. Ordered 1
         2. Ordered 2
         
+        > A quoted line
+        > that continues here.
+
         ### Code
         Inline `code block` is supported.
         
