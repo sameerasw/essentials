@@ -184,7 +184,7 @@
     <string name="action_select_apps">Wybierz aplikacje</string>
     <!-- App Freezing -->
     <string name="settings_section_app_control">Kontrola aplikacji</string>
-    <string name="action_freeze">Zamrażać</string>
+    <string name="action_freeze">Zamroź</string>
     <string name="action_unfreeze">Odmrozić</string>
     <string name="action_remove">Remove</string>
     <string name="action_create_shortcut">Create shortcut</string>
@@ -224,7 +224,7 @@
     <string name="freeze_mode_title">Freeze mode</string>
     <string name="freeze_mode_freeze">Zamrażanie</string>
     <string name="freeze_mode_suspend">Zawieszenie aplikacji</string>
-    <string name="freeze_mode_warning_desc">Can not switch mode while apps are frozen. Please unfreeze all and try again.</string>
+    <string name="freeze_mode_warning_desc">Nie można zmienić trybu podczas gdy aplikacje są zamrożone. Odmróź wszystkie i spróbuj ponownie.</string>
     <!-- Notification Lighting -->
     <string name="notification_lighting_screen_off_title">Pokazuj tylko przy wyłączonym ekranie</string>
     <string name="notification_lighting_skip_silent_title">Pomiń ciche powiadomienia</string>
@@ -329,7 +329,7 @@
     <!-- Screen Locked Security -->
     <string name="screen_locked_security_title">Bezpieczeństwo z blokadą ekranu</string>
     <string name="screen_locked_security_dialog_title">Zabezpieczenia z blokadą ekranu</string>
-    <string name="warning_title">⚠️UWAGA</string>
+    <string name="warning_title">⚠️ UWAGA</string>
     <string name="screen_locked_security_auth_enable">Uwierzytelnij, aby włączyć zabezpieczenie z blokadą ekranu</string>
     <string name="screen_locked_security_auth_disable">Uwierzytelnij, aby wyłączyć zabezpieczenie z blokadą ekranu</string>
     <string name="screen_locked_security_desc">Zablokuj dostęp do szybkich ustawień (Wi-Fi, Bluetooth) na ekranie blokady.</string>
@@ -491,7 +491,7 @@
     <string name="app_lock_auto_lock_delay_10min">10 minutes</string>
     <string name="app_lock_auto_lock_delay_20min">20 minutes</string>
     <string name="app_lock_auto_lock_delay_30min">30 minutes</string>
-    <string name="feat_freeze_title">Zamrażarka</string>
+    <string name="feat_freeze_title">Zamroź</string>
     <string name="feat_freeze_desc">Wyłącz rzadko używane aplikacje</string>
     <string name="feat_watermark_title">Znak wodny</string>
     <string name="feat_watermark_desc">Dodaj dane EXIF ​​i logo do zdjęć</string>
@@ -672,7 +672,7 @@
     <!-- Tabs -->
     <string name="tab_freeze">Zamrażać</string>
     <string name="tab_freeze_title">Zamrażarka</string>
-    <string name="tab_diy">DIY</string>
+    <string name="tab_diy">Automatyzacje</string>
     <string name="tab_apps">Aplikacje</string>
     <string name="tab_freeze_subtitle">Wyłączone aplikacje</string>
     <string name="tab_diy_subtitle">Zrób to sam</string>
@@ -723,7 +723,7 @@
     <string name="label_settings">Ustawienia</string>
     <string name="action_report_bug">Zgłoś błąd</string>
     <!-- Sentry Crash Reporting -->
-    <string name="sentry_report_mode_title">Raportowanie błędów </string>
+    <string name="sentry_report_mode_title">Zgłaszanie błędów</string>
     <string name="sentry_mode_off">Wyłączone </string>
     <string name="sentry_mode_auto">Automatyczne</string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
@@ -1167,7 +1167,7 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <string name="bug_report_email_subject">Raport o błędach Essentials</string>
     <string name="bug_report_send_via">Wyślij przez</string>
     <!-- Location Reached -->
-    <string name="feat_location_reached_title">Czy już dotarliśmy? </string>
+    <string name="feat_location_reached_title">Daleko jeszcze?</string>
     <string name="feat_location_reached_desc">Alerty dotyczące miejsc docelowych w pobliżu</string>
     <string name="location_reached_how_to">Otwórz Mapy Google, wybierz lokalizację i udostępnij ją w Essentials.</string>
     <string name="location_reached_radius_title">Promień alertu: %d m</string>
@@ -1279,12 +1279,12 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <string name="search_sound_mode_show_slider_desc">Pokaż suwak głośności na kafelku</string>
     <string name="search_sound_mode_behavior_title">Zachowanie w cyklu</string>
     <string name="search_sound_mode_behavior_desc">Wybierz tryby, które chcesz przełączać</string>
-    <string name="feat_sound_haptics_title">Dźwięk i haptyka</string>
-    <string name="feat_sound_haptics_desc">Dźwięk i wibracje</string>
+    <string name="feat_sound_haptics_title">Dźwięk i wibracje</string>
+    <string name="feat_sound_haptics_desc">Głośność oraz funkcje wykorzystujące wibracje</string>
     <string name="feat_security_privacy_title">Bezpieczeństwo i prywatność</string>
     <string name="feat_security_privacy_desc">Chroń i zabezpiecz swoje urządzenie</string>
     <string name="feat_notifications_alerts_title">Powiadomienia i alerty</string>
-    <string name="feat_notifications_alerts_desc">Nigdy nie zapominaj o swoich priorytetach</string>
+    <string name="feat_notifications_alerts_desc">Nigdy nie zapomnij o swoich priorytetach</string>
     <string name="feat_input_actions_title">Dotyk i Akcje </string>
     <string name="feat_input_actions_desc">Steruj swoim urządzeniem z łatwością</string>
     <string name="feat_widgets_title">Widżety</string>
@@ -1352,7 +1352,7 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <string name="kaomoji_cat_writing">Writing</string>
     <string name="msg_restrict_own_app_repo">Oj! Możesz sprawdzić aktualizacje w ustawieniach aplikacji, nie musisz tutaj dodawać XD</string>
     <string name="action_export">Eksport</string>
-    <string name="action_import">Import</string>
+    <string name="action_import">Importuj</string>
     <string name="msg_export_success">Repozytoria zostały pomyślnie wyeksportowane</string>
     <string name="msg_export_failed">Nie udało się wyeksportować repozytoriów</string>
     <string name="msg_import_success">Repozytoria zaimportowano pomyślnie</string>
@@ -1412,7 +1412,7 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <string name="msg_no_apps_frozen">No apps selected to freeze.</string>
     <string name="action_get_started">Get Started</string>
     <string name="action_new_automation">New Automation</string>
-    <string name="action_add_repository">Add Repository</string>
+    <string name="action_add_repository">Dodaj repozytorium</string>
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Describe the issue or provide feedback…</string>
     <string name="bug_report_contact_email_label">Contact email</string>
@@ -1583,7 +1583,7 @@ Użyj niestandardowych skrótów, aby upewnić się, że ustawienia są ukryte p
     <string name="cat_navigation">Nawigacja systemowa </string>
     <string name="feat_transparent_navigation_bar_title">Przezroczysty panel nawigacji </string>
     <string name="feat_transparent_navigation_bar_desc">Ustaw przezroczyste tło paska nawigacji systemu</string>
-    <string name="feat_power_battery_title">Moc i bateria </string>
+    <string name="feat_power_battery_title">Ładowanie i bateria</string>
     <string name="feat_power_battery_desc">Optymalizuj pobór energii </string>
     <string name="feat_power_saving_title">Oszczędzanie energii </string>
     <string name="feat_pixel_searchbar_title">Zastąp pasek wyszukiwania </string>
@@ -2001,4 +2001,11 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_lock_mode_unlocked_keyguard">Odblokowany na ekranie blokady</string>
     <string name="island_device_state_unlocked">Odblokowane</string>
     <string name="island_device_state_desc">Pokazuj stan blokady urządzenia</string>
+    <string name="settings_permissions_all">Wszystkie permisje</string>
+    <string name="perm_install_packages_title">Instaluj nieznane aplikacje</string>
+    <string name="perm_install_packages_desc">Wymagane, aby automatycznie pobierać i instalować aktualizacje aplikacji.</string>
+    <string name="setting_force_flashlight_controls_title">Wymuszaj uruchamianie kontroli latarki</string>
+    <string name="setting_force_flashlight_controls_desc">Może spowodować, że aplikacja kamery przestanie działać, lub inne anomalie</string>
+    <string name="freeze_tags_section_title">Tagi</string>
+    <string name="freeze_tags_empty">Brak utworzonych tagów</string>
 </resources>
