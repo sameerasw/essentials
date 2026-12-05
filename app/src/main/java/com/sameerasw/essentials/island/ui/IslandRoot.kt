@@ -35,8 +35,10 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.input.pointer.PointerEventPass
+import android.view.ViewConfiguration
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.border
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
@@ -110,6 +112,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.collectAsState
 import com.sameerasw.essentials.island.gestures.CompactGestures
+import com.sameerasw.essentials.island.gestures.MultiTapTracker
 import com.sameerasw.essentials.island.gestures.IslandSlideFeedback
 import com.sameerasw.essentials.island.gestures.SlideFeedback
 import com.sameerasw.essentials.island.ui.components.SlideFeedbackCompact
@@ -130,6 +133,7 @@ import com.sameerasw.essentials.island.model.SideBubble
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.state.IslandUiState
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -433,6 +437,7 @@ private fun IslandRootContent(
     val backdropSink = remember { IslandBackdropSlot() }
     val layeredSurface = stage == IslandStage.Expanded && focusedLayered
     var visualRootCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    var surfaceCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var visualBounds by remember { mutableStateOf(Rect.Zero) }
     var visualExpandedSize by remember { mutableStateOf(IntSize.Zero) }
     val contentAlpha = remember { Animatable(1f) }
@@ -609,6 +614,18 @@ private fun IslandRootContent(
         }
         IslandHaptics.longPress(context)
         actions.onLongPress(itemKey)
+    }
+
+    fun isOnCameraDot(localOffset: Offset): Boolean {
+        val geo = cameraGeometry ?: return false
+        val host = visualRootCoordinates ?: return false
+        val surface = surfaceCoordinates ?: return false
+        if (!host.isAttached || !surface.isAttached) return false
+        val rootPos = host.localPositionOf(surface, localOffset)
+        val center = Offset(geo.centerX - islandDrawViewport(geo).left, geo.centerY)
+        val hitHalfW = maxOf(geo.cameraSlotWidth / 2f, with(density) { 24.dp.toPx() })
+        val hitHalfH = maxOf(geo.compactHeight / 2f, with(density) { 24.dp.toPx() })
+        return abs(rootPos.x - center.x) <= hitHalfW && abs(rootPos.y - center.y) <= hitHalfH
     }
 
     // Non-gesture collapses replay the swipe path: scrub progress to 1, then hand over to compact.
@@ -1502,6 +1519,7 @@ private fun IslandRootContent(
                     growTarget[1] = p.height.coerceAtLeast(minSurfaceHeight)
                     layout(p.width, p.height) { p.place(0, 0) }
                 }
+                .onGloballyPositioned { surfaceCoordinates = it }
                 .pointerInput(Unit) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
