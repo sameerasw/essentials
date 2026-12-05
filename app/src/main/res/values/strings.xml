@@ -3383,6 +3383,9 @@
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape</string>
+    <string name="island_section_attachments">Attachments</string>
+    <string name="island_attachments_title">Allow app attachments</string>
+    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
     <string name="island_section_experimental">Experimental</string>
     <string name="island_suppress_system_heads_up_title">Hide system notification banner</string>
     <string name="island_suppress_system_heads_up_desc">Prevent default Android heads-up banners</string>
@@ -3637,7 +3640,7 @@
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
     <string name="island_provider_chip_title">Show as a chip</string>
-    <string name="island_provider_attachments_title">Allow media attachments</string>
+    <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_alarm_window_title">Show alarms within</string>
     <string name="island_alarm_window_hours">%1$d hours</string>
     <string name="island_sound_mode_sound">Sound</string>
@@ -3909,7 +3912,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_attachments_title">Allow app attachments</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_transparency_title">Island transparency</string>

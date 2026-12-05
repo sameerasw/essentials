@@ -195,7 +195,7 @@ attachments = listOf(
 - The content is a surface with the key `IslandSurfaceKey.attachment(key)`, which is `"attach." + key`. Return it from `ExpandedContent` like an item or Brief page. Check `IslandSurfaceKey.isAttachment(surfaceKey)` and `IslandSurfaceKey.attachmentKey(surfaceKey)` to tell it apart.
 - Only one attachment per anchor is kept from your payload. If several apps match, the one that attached first wins.
 
-The user can turn off **Allow media attachments** in your app's options in Island settings, or **Allow app attachments** in the media settings to hide them all. Send attachments only when `hostInfo.supportsAttachments` is true; the host ignores them on Android 10 and earlier.
+The user can turn off **Allow attachments** in your app's options in Island settings, or **Allow app attachments** under Island → Placement to hide them for every app and anchor. Send attachments only when `hostInfo.supportsAttachments` is true; the host ignores them on Android 10 and earlier.
 
 ---
 

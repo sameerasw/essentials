@@ -57,7 +57,6 @@ class MediaPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_MEDIA_USE_ART_COLOR,
         SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE,
-        SettingsRepository.KEY_ISLAND_MEDIA_ATTACHMENTS,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE_WIDE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE_FILL_ART,
     )
@@ -302,7 +301,7 @@ class MediaPlugin : BaseIslandPlugin() {
                 queueAccent = t.accent?.let { Color(it) },
                 stack = stack,
                 sideBubble = if (settings.isIslandMediaBubbleEnabled()) mediaBubble(t, isPlaying, artAccent) else null,
-                attachmentAnchor = if (settings.isIslandMediaAttachmentsEnabled()) IslandAnchor.MEDIA else null,
+                attachmentAnchor = IslandAnchor.MEDIA,
                 attachmentTitle = t.title,
                 attachmentActive = isPlaying,
                 attachmentPositionMs = { active?.let(MediaSessionSource::positionMs) ?: 0L },

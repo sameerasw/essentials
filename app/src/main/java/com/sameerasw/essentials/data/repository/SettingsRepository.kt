@@ -858,7 +858,7 @@ class SettingsRepository(
         const val KEY_ISLAND_MEDIA_SHOW_PREVIOUS = "island_media_show_previous"
         const val KEY_ISLAND_MEDIA_USE_ART_COLOR = "island_media_use_art_color"
         const val KEY_ISLAND_MEDIA_BUBBLE = "island_media_bubble"
-        const val KEY_ISLAND_MEDIA_ATTACHMENTS = "island_media_attachments"
+        const val KEY_ISLAND_ATTACHMENTS = "island_attachments"
         const val KEY_ISLAND_MEDIA_BUBBLE_WIDE = "island_media_bubble_wide"
         const val KEY_ISLAND_MEDIA_BUBBLE_FILL_ART = "island_media_bubble_fill_art"
         const val KEY_ISLAND_MEDIA_PLAYER_STYLE = "island_media_player_style"
@@ -5028,9 +5028,9 @@ class SettingsRepository(
 
     fun setIslandMediaUseArtColorEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_USE_ART_COLOR, enabled)
 
-    fun isIslandMediaAttachmentsEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_ATTACHMENTS, true)
+    fun isIslandAttachmentsEnabled(): Boolean = getBoolean(KEY_ISLAND_ATTACHMENTS, true)
 
-    fun setIslandMediaAttachmentsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_ATTACHMENTS, enabled)
+    fun setIslandAttachmentsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ATTACHMENTS, enabled)
 
     fun isIslandMediaBubbleEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_BUBBLE, false)
 

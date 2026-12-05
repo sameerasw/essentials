@@ -84,6 +84,7 @@ import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.ui.core.sheets.HideStatusBarInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.StatusBarAwareWidthInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PersistentOrderInfoBottomSheet
+import com.sameerasw.essentials.ui.core.sheets.IslandAttachmentsInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PreferStillIslandInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.BackdropBlurUnavailableBottomSheet
 import com.sameerasw.essentials.utils.ShellUtils
@@ -131,6 +132,12 @@ fun IslandPlacementSettingsUI(
 
     if (showStatusBarAwareInfo) {
         StatusBarAwareWidthInfoBottomSheet(onDismissRequest = { showStatusBarAwareInfo = false })
+    }
+
+    var showAttachmentsInfo by remember { mutableStateOf(false) }
+
+    if (showAttachmentsInfo) {
+        IslandAttachmentsInfoBottomSheet(onDismissRequest = { showAttachmentsInfo = false })
     }
 
     Column(
@@ -468,6 +475,31 @@ fun IslandPlacementSettingsUI(
                 valueFormatter = { "${it.toInt()} dp" },
                 modifier = Modifier.highlight("island_expanded_bottom_padding", highlightSetting),
             )
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            TranslatableText(
+                stringResId = R.string.island_section_attachments,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+            RoundedCardContainer(
+                spacing = 2.dp,
+                cornerRadius = 24.dp,
+            ) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_link_24,
+                    title = stringResource(R.string.island_attachments_title),
+                    isChecked = viewModel.isIslandAttachments.value,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandAttachments(checked)
+                    },
+                    onInfoClick = { showAttachmentsInfo = true },
+                    modifier = Modifier.highlight("island_attachments", highlightSetting),
+                )
+            }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
