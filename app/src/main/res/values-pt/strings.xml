@@ -2145,9 +2145,6 @@ adicionar algum app</string>
     <string name="island_lock_mode_unlocked_keyguard">Desbloqueado na tela de bloqueio</string>
     <string name="island_device_state_unlocked">Desbloqueado</string>
     <string name="island_device_state_desc">Mostrar o estado de bloqueio do dispositivo</string>
-    <string name="feat_watch_wireless_debugging_title">Depuração sem fio</string>
-    <string name="feat_watch_wireless_debugging_desc">Ativar remotamente</string>
-    <string name="about_desc_watch_wireless_debugging">Turn on wireless debugging on your watch remotely from your phone.\n\nThis saves you from digging through the watch\'s developer options when you want to connect over ADB.</string>
     <string name="app_volume_hint">Os aplicativos que reproduzem som aparecem aqui automaticamente. Toque em um aplicativo para alterar o volume ou remova-o para retornar ao volume normal.</string>
     <string name="volume_steps_hint">Cada pressionamento de uma tecla de volume move o volume da mídia em 2 passos. Manter uma tecla pressionada repete o movimento, a menos que o Remapeamento de Botões tenha uma ação de pressionamento longo para essa tecla, que tem prioridade.</string>
     <string name="stb_hide_entire_status_bar_title">Ocultar toda a barra de status</string>
