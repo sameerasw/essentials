@@ -785,7 +785,7 @@ fun IslandSideBubble(
     }
 }
 
-fun inlineBubbleCell(bubble: SideBubble): CompactCell = CompactCell("bubble.inline") {
+fun inlineBubbleCell(bubble: SideBubble, ownerKey: String): CompactCell = CompactCell("bubble.inline.$ownerKey") {
     val tap = Modifier.pointerInput(bubble) { detectTapGestures { bubble.onOpen() } }
     val content = bubble.content
     val cell = LocalIslandCellSize.current

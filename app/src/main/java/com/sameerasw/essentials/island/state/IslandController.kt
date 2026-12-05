@@ -368,7 +368,7 @@ class IslandController(
     private fun inlineBubbleIfDisabled(item: IslandItem): IslandItem {
         val bubble = item.sideBubble
         if (secondaryBubbleEnabled || bubble == null || bubble.whenOccupiedOnly) return item
-        return item.withInlineBubble(inlineBubbleCell(bubble))
+        return item.withInlineBubble(inlineBubbleCell(bubble, item.key), replace = !item.compactVisible || bubble.priority == SideBubblePriority.MEDIA)
     }
 
     private fun recompute() {

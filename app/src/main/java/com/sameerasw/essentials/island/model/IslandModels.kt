@@ -196,11 +196,11 @@ class IslandItem(
 ) {
     var userPriority: Int? = null
 
-    fun withInlineBubble(cell: CompactCell) = IslandItem(
+    fun withInlineBubble(cell: CompactCell, replace: Boolean = !compactVisible) = IslandItem(
         key = key,
         priority = priority,
         placement = placement,
-        compact = if (compactVisible) listOf(cell) + compact.take(1) else listOf(cell),
+        compact = if (replace) listOf(cell) else listOf(cell) + compact.take(1),
         line = line,
         expanded = expanded,
         accent = accent,
