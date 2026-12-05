@@ -44,6 +44,11 @@ import com.sameerasw.essentials.island.plugins.media.particles.MediaCameraGeomet
 import com.sameerasw.essentials.island.plugins.media.particles.MediaVisualGeometry
 import kotlin.math.max
 import kotlin.math.min
+import com.sameerasw.essentials.island.ui.MovingGlowLink
+import com.sameerasw.essentials.island.ui.drawMovingGlow
+import com.sameerasw.essentials.island.ui.movingGlowFrame
+import com.sameerasw.essentials.island.ui.rememberMovingGlowClock
+import com.sameerasw.essentials.island.ui.rememberPowerSaveMode
 
 private class SurfaceGradient(val center: Offset, val radiusX: Float, val radiusY: Float, val stops: FloatArray)
 
@@ -80,6 +85,8 @@ private fun DrawScope.innerGlow(layer: GlowLayer, rect: Rect, corner: Float, bot
     drawContext.canvas.nativeCanvas.drawPath(layer.path, layer.paint)
 }
 
+private val MovingGlowBand = 110.dp
+
 private fun shadowClearUntil(rect: Rect, corner: Float, camera: MediaCameraGeometry?, clearance: Float): Float =
     max(rect.top + corner, camera?.takeIf { it.radius > 0f }?.let { it.center.y + it.radius + clearance } ?: rect.top)
 
@@ -100,6 +107,12 @@ fun MediaSurface(
 ) {
     val accentState = rememberUpdatedState(accent)
     var viewportHeight by remember { mutableIntStateOf(1) }
+    val glowSource = MovingGlowLink.player
+    val powerSave = rememberPowerSaveMode()
+    val moving = glowSource != null && !powerSave && glowIntensity > 0f
+    val glowSourceState = rememberUpdatedState(glowSource.takeIf { moving })
+    val glowClock = rememberMovingGlowClock(moving)
+    val hsv = remember { FloatArray(3) }
     val softGlow = remember { GlowLayer() }
     val rimGlow = remember { GlowLayer() }
     val cardPath = remember { Path() }
@@ -197,7 +210,22 @@ fun MediaSurface(
                             val tame = if (accentColor.luminance() > 0.8f) 0.4f else 1f
                             val radius = (40.dp.toPx() * glowSize).coerceAtMost(rect.height * 0.4f * glowSize.coerceAtLeast(1f))
                             val dy = (-14).dp.toPx() * glowSize.coerceAtMost(1f)
-                            innerGlow(softGlow, rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.6f * glowIntensity * tame).coerceAtMost(1f)), radius, 4.dp.toPx(), dy)
+                            val source = glowSourceState.value
+                            if (source != null) {
+                                val band = min(rect.height * 0.55f, MovingGlowBand.toPx())
+                                drawMovingGlow(
+                                    area = Rect(rect.left, rect.bottom - band, rect.right, rect.bottom),
+                                    color = accentColor,
+                                    strength = (glowIntensity * tame).coerceIn(0f, 1.5f),
+                                    glowSize = glowSize,
+                                    frame = movingGlowFrame(glowClock.value, source.beat, source.positionMs, true),
+                                    lights = source.lights,
+                                    fromBottom = true,
+                                    hsv = hsv,
+                                )
+                            } else {
+                                innerGlow(softGlow, rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.6f * glowIntensity * tame).coerceAtMost(1f)), radius, 4.dp.toPx(), dy)
+                            }
                             if (glowRim) {
                                 innerGlow(rimGlow, rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.5f * glowIntensity * tame).coerceAtMost(1f)), 3.dp.toPx(), 0f, 0f)
                             }

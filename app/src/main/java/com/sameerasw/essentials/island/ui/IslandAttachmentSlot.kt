@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import com.sameerasw.essentials.island.model.IslandAttachment
+import com.sameerasw.island.sdk.IslandAnchor
 import kotlin.math.roundToInt
 
 @Composable
@@ -48,6 +50,17 @@ fun IslandAttachmentSlot(
     val latestCollapse by rememberUpdatedState(collapse)
     val gone by remember { derivedStateOf { latestPresence() <= 0.001f } }
     if (gone && !shown) return
+    val playerSource = remember(shown, active, current, positionMs) {
+        if (shown && active && current.anchor == IslandAnchor.MEDIA) {
+            MovingGlowSource(current.beat?.takeIf { positionMs != null }, positionMs, current.movingLights)
+        } else {
+            null
+        }
+    }
+    DisposableEffect(playerSource) {
+        MovingGlowLink.player = playerSource
+        onDispose { if (MovingGlowLink.player === playerSource) MovingGlowLink.player = null }
+    }
     fun seam(): Float = latestPresence().coerceIn(0f, 1f)
     fun visible(): Float = (seam() * 1.6f).coerceIn(0f, 1f) * (1f - latestCollapse() * 2f).coerceIn(0f, 1f)
     var heightPx by remember { mutableIntStateOf(0) }
