@@ -925,6 +925,7 @@ class DuoOverlayHandler(
                     this.customColor = Color.parseColor(settingsRepository.getDuoCustomColor())
                 } catch (_: Exception) {}
                 this.isBatteryChargingColorEnabled = settingsRepository.isDuoBatteryChargingColorEnabled()
+                this.isChargingTracerLoopEnabled = settingsRepository.isDuoBatteryChargingAnimationLoopEnabled()
                 val chargingColorStr = settingsRepository.getDuoBatteryChargingColor()
                 if (chargingColorStr.equals("auto", ignoreCase = true)) {
                     this.isChargingColorAuto = true

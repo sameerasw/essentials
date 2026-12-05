@@ -3553,6 +3553,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="duo_battery_percentage_only_colored_desc">Процентті тек зарядтау кезінде, батареяны үнемдеу режимінде немесе батарея заряды аз болғанда көрсетіңіз</string>
     <string name="duo_battery_options_title">Батарея опциялары</string>
     <string name="duo_battery_charging_color_title">Зарядталуда</string>
+    <string name="duo_battery_charging_animation_loop_title">Зарядтау кезінде анимацияны жалғастыру</string>
     <string name="island_battery_idle_color_title">Қарапайым түс</string>
     <string name="duo_battery_charging_color_auto">Автоматты зарядтау жылдамдығы</string>
     <string name="duo_battery_power_save_color_title">Энергияны үнемдеу</string>

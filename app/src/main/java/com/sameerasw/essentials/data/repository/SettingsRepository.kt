@@ -590,6 +590,7 @@ class SettingsRepository(
         const val KEY_DUO_BATTERY_PERCENTAGE_ONLY_COLORED = "duo_battery_percentage_only_colored"
         const val KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED = "duo_battery_charging_color_enabled"
         const val KEY_DUO_BATTERY_CHARGING_COLOR = "duo_battery_charging_color"
+        const val KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP = "duo_battery_charging_animation_loop"
         const val KEY_DUO_BATTERY_POWER_SAVE_COLOR_ENABLED = "duo_battery_power_save_color_enabled"
         const val KEY_DUO_BATTERY_POWER_SAVE_COLOR = "duo_battery_power_save_color"
         const val KEY_DUO_BATTERY_LOW_COLOR_ENABLED = "duo_battery_low_color_enabled"
@@ -4391,6 +4392,9 @@ class SettingsRepository(
 
     fun isDuoBatteryChargingColorEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED, true)
     fun setDuoBatteryChargingColorEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED, enabled)
+
+    fun isDuoBatteryChargingAnimationLoopEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP, false)
+    fun setDuoBatteryChargingAnimationLoopEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP, enabled)
 
     fun getDuoBatteryChargingColor(): String = getString(KEY_DUO_BATTERY_CHARGING_COLOR, "auto") ?: "auto"
     fun setDuoBatteryChargingColor(colorHex: String) = putString(KEY_DUO_BATTERY_CHARGING_COLOR, colorHex)

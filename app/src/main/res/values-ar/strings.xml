@@ -3397,6 +3397,7 @@
     <string name="duo_time_options_title">خيارات الوقت</string>
     <string name="duo_battery_options_title">خيارات البطارية</string>
     <string name="duo_battery_charging_color_title">الشحن</string>
+    <string name="duo_battery_charging_animation_loop_title">مواصلة الحركة أثناء الشحن</string>
     <string name="island_battery_idle_color_title">لون الخمول</string>
     <string name="duo_battery_charging_color_auto">سرعة الشحن التلقائية</string>
     <string name="duo_battery_low_level_title">مستوى البطارية المنخفض</string>

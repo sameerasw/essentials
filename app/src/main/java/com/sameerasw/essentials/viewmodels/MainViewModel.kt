@@ -201,6 +201,7 @@ class MainViewModel : ViewModel() {
     val isDuoShowBatteryPercentage = mutableStateOf(false)
     val isDuoBatteryPercentageOnlyColored = mutableStateOf(false)
     val isDuoBatteryChargingColorEnabled = mutableStateOf(true)
+    val isDuoBatteryChargingAnimationLoop = mutableStateOf(false)
     val duoBatteryChargingColor = mutableStateOf("auto")
     val isDuoBatteryPowerSaveColorEnabled = mutableStateOf(true)
     val duoBatteryPowerSaveColor = mutableStateOf("#FF9800")
@@ -890,6 +891,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED ->
                         isDuoBatteryChargingColorEnabled.value = settingsRepository.isDuoBatteryChargingColorEnabled()
+
+                    SettingsRepository.KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP ->
+                        isDuoBatteryChargingAnimationLoop.value = settingsRepository.isDuoBatteryChargingAnimationLoopEnabled()
 
                     SettingsRepository.KEY_DUO_BATTERY_CHARGING_COLOR ->
                         duoBatteryChargingColor.value = settingsRepository.getDuoBatteryChargingColor()
@@ -2587,6 +2591,7 @@ class MainViewModel : ViewModel() {
         isDuoShowBatteryPercentage.value = settingsRepository.isDuoShowBatteryPercentageEnabled()
         isDuoBatteryPercentageOnlyColored.value = settingsRepository.isDuoBatteryPercentageOnlyColoredEnabled()
         isDuoBatteryChargingColorEnabled.value = settingsRepository.isDuoBatteryChargingColorEnabled()
+        isDuoBatteryChargingAnimationLoop.value = settingsRepository.isDuoBatteryChargingAnimationLoopEnabled()
         duoBatteryChargingColor.value = settingsRepository.getDuoBatteryChargingColor()
         isDuoBatteryPowerSaveColorEnabled.value = settingsRepository.isDuoBatteryPowerSaveColorEnabled()
         duoBatteryPowerSaveColor.value = settingsRepository.getDuoBatteryPowerSaveColor()
@@ -5805,6 +5810,11 @@ class MainViewModel : ViewModel() {
     fun setDuoBatteryChargingColorEnabled(enabled: Boolean) {
         isDuoBatteryChargingColorEnabled.value = enabled
         settingsRepository.setDuoBatteryChargingColorEnabled(enabled)
+    }
+
+    fun setDuoBatteryChargingAnimationLoop(enabled: Boolean) {
+        isDuoBatteryChargingAnimationLoop.value = enabled
+        settingsRepository.setDuoBatteryChargingAnimationLoopEnabled(enabled)
     }
 
     fun setDuoBatteryChargingColor(colorHex: String) {

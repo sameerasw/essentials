@@ -3223,6 +3223,7 @@
     <string name="duo_battery_percentage_only_colored_desc">Show percentage only when charging, in battery saver, or at low battery levels</string>
     <string name="duo_battery_options_title">Battery options</string>
     <string name="duo_battery_charging_color_title">Charging</string>
+    <string name="duo_battery_charging_animation_loop_title">Keep animating while charging</string>
     <string name="island_battery_idle_color_title">Idle color</string>
     <string name="duo_battery_charging_color_auto">Auto charging speed</string>
     <string name="duo_battery_power_save_color_title">Battery saver</string>

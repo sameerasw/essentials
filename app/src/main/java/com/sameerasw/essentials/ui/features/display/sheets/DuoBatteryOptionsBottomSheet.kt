@@ -252,6 +252,22 @@ fun DuoBatteryOptionsBottomSheet(
                 modifier = Modifier.padding(start = 8.dp, bottom = 4.dp),
             )
 
+            val view = LocalView.current
+            RoundedCardContainer(
+                spacing = 2.dp,
+                cornerRadius = 24.dp,
+            ) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_battery_charging_60_24,
+                    title = stringResource(R.string.duo_battery_charging_animation_loop_title),
+                    isChecked = viewModel.isDuoBatteryChargingAnimationLoop.value,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setDuoBatteryChargingAnimationLoop(checked)
+                    },
+                )
+            }
+
             BatteryColorOptions(viewModel, showLevels = true)
         }
     }
