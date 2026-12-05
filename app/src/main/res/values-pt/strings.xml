@@ -2003,7 +2003,7 @@ Ela também pode acionar o desbloqueio para você. É necessário fornecer a per
 5. Quando sair do app, o Fica Quieto! espera pelo Atraso de Restauração e depois mostra uma notificação. Aperte nela para ligar tudo como estava antes. Defina o Modo de restauração como \"Automático\" se você quer que as configurações se restaurem sozinhas.
 
 Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funcionar, então ative o Tentar reiniciar o Shizuku. Use a opção do Teclado para escolher qual teclado restaurar, ou deixe ela no \"Pular\". Com o Auto-congelar, uma notificação faz uma contagem regressiva e deixa você congelar agora ou abortar o congelamento.</string>
-    <string name="widget_stack_interval_seconds">Notifique-nos sobre novas atualizações. </string>
+    <string name="widget_stack_interval_seconds">%1$ds</string>
     <string name="island_notif_lock_hidden_title">Hidden</string>
     <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
     <string name="duo_show_battery_percentage_title">porcentagem da bateria</string>
@@ -2409,8 +2409,6 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="translation_discard">Descartar</string>
     <string name="action_create">Criar</string>
     <string name="button_remap_power_actions">Ações customizadas</string>
-    <string name="action_got_it">Entendi</string>
-    <string name="label_wallpaper_apply">Aplicar Papel de Parede</string>
     <string name="label_wallpaper_auto_update">Automaticamente atualizar</string>
     <string name="wallpaper_home_screen">Tela de Início</string>
     <string name="wallpaper_lock_screen">Tela de Bloqueio</string>
