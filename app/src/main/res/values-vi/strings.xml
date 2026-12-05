@@ -2167,7 +2167,7 @@ Các tiện ích trong chồng (stack) sẽ tự động chuyển đổi theo b�
     <string name="screenshot_auto_clean_title">Tự động dọn dẹp ảnh chụp màn hình</string>
     <string name="screenshot_auto_clean_note">Mỗi ảnh chụp màn hình mới đều đi kèm một thông báo kín đáo để bạn chọn giữ lại. Những ảnh chụp màn hình được gắn dấu sao sẽ luôn được lưu giữ.</string>
     <string name="screenshots_cleaned_count_title">Ảnh chụp màn hình đã được làm sạch</string>
-    <string name="screenshots_storage_saved_title">Đã lưu vào bộ nhớ</string>
+    <string name="screenshots_storage_saved_title">Bộ nhớ đã dọn</string>
     <string name="about_desc_duo">Cái này không gập được
 
 Một chỉ báo trạng thái kiểu iPhone Duo giúp hiển thị pin, mạng, trạng thái phát nội dung đa phương tiện và nhiều thông tin khác trong giao diện nhỏ gọn, tối giản, lý tưởng nhất là quanh camera, với nhiều mục hiển thị và thao tác bằng cử chỉ.
