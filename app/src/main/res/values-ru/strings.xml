@@ -2645,9 +2645,6 @@
     <string name="island_lock_mode_unlocked_keyguard">Разблокировано на экране блокировки</string>
     <string name="island_device_state_unlocked">Разблокировано</string>
     <string name="island_device_state_desc">Показывать состояние блокировки устройства</string>
-    <string name="feat_watch_wireless_debugging_title">Беспроводная отладка</string>
-    <string name="feat_watch_wireless_debugging_desc">Включить дистанционно</string>
-    <string name="about_desc_watch_wireless_debugging">Turn on wireless debugging on your watch remotely from your phone.\n\nThis saves you from digging through the watch\'s developer options when you want to connect over ADB.</string>
     <string name="island_notif_themed_bubble_title">Цветные пузыри иконки приложения </string>
     <string name="perm_local_network_title">Доступ к локальной сети </string>
     <string name="perm_sensitive_notifications_title">Прочтитать чувствительные уведомления </string>
