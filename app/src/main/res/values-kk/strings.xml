@@ -913,6 +913,8 @@
     <string name="unit_minute">1 минут</string>
     <string name="unit_minutes">%d мин</string>
     <string name="action_restart_systemui">SystemUI қайта іске қосыңыз</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Кейбір өзгерістерді дереу қолдану үшін SystemUI процесін тоқтатады және қайта іске қосады</string>
     <string name="tile_restart_systemui">SystemUI қайта іске қосыңыз</string>
     <string name="tile_restart_systemui_subtitle_restart">Қазір</string>

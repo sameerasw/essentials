@@ -897,6 +897,8 @@
     <string name="unit_minute">دقيقة واحدة</string>
     <string name="unit_minutes">%d دقيقة</string>
     <string name="action_restart_systemui">إعادة تشغيل SystemUI</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">إنهاء وإعادة تشغيل عملية SystemUI لتطبيق بعض التغييرات فوراً</string>
     <string name="tile_restart_systemui">إعادة تشغيل SystemUI</string>
     <string name="tile_restart_systemui_subtitle_restart">الآن</string>

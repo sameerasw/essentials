@@ -822,6 +822,8 @@
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
     <string name="action_restart_systemui">SystemUI পুনরায় আরম্ভ করুন</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">অবিলম্বে কিছু পরিবর্তন প্রয়োগ করতে সিস্টেমইউআই প্রক্রিয়া হত্যা এবং পুনরায় আরম্ভ করে</string>
     <string name="tile_restart_systemui">SystemUI Restart</string>
     <string name="tile_restart_systemui_subtitle_restart">Now</string>
