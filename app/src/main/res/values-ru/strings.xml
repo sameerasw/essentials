@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="label_customization">Настройка </string>
+    <string name="label_customization">Customization</string>
     <string name="label_beta">БЕТА</string>
     <string name="shut_up_attempt_shizuku_restart">Attempt Shizuku restart</string>
     <string name="shut_up_shizuku_restart_warning_title">Shizuku Restart Warning</string>
@@ -132,7 +132,7 @@
     <string name="essentials_on_display_respect_notifications_desc">Выключать для показа новых сообщений</string>
     <string name="essentials_on_display_random_shapes_title">Случайные фигуры</string>
     <string name="essentials_on_display_random_shapes_desc">Использовать различные фигуры Material 3 для обложки альбома</string>
-    <string name="essentials_on_display_album_art_title">Альбомы </string>
+    <string name="essentials_on_display_album_art_title">Album art</string>
     <string name="essentials_on_display_clock_title">Clock</string>
     <string name="essentials_on_display_force_fill_while_charging_title">Всегда использовать при зарядке</string>
     <string name="essentials_on_display_force_fill_while_charging_desc">Принудительное заполнение при зарядке независимо от выбранного режима</string>
@@ -670,7 +670,7 @@
     <string name="perm_action_check">Проверить</string>
     <string name="perm_action_enable">Включить в настройках</string>
     <string name="perm_action_how_to">Как предоставить</string>
-    <string name="perm_action_granted">Выдан</string>
+    <string name="perm_action_granted">Granted</string>
     <string name="perm_battery_optimization_title">Оптимизация батареи</string>
     <string name="perm_battery_optimization_desc">Убедитесь, что служба не отключена системой для экономии энергии.</string>
     <!-- Tabs -->
@@ -840,11 +840,7 @@
     <string name="about_desc_bubbles">Включите или отключите плавающие всплывающие уведомления.\n\nБыстро переключайте общесистемные настройки для всплывающих окон разговоров.</string>
     <string name="about_desc_sensitive_content">Скрыть конфиденциальное содержимое на экране блокировки.\n\nПереключите, будет ли отображаться или скрываться содержимое уведомлений, когда ваше устройство заблокировано.</string>
     <string name="about_desc_tap_to_wake">Переключите функцию пробуждения нажатием.\n\nВключите или отключите возможность пробуждения экрана нажатием.</string>
-    <string name="about_desc_aod">Управляйте Always On Display из одного места. Включите или выключите его и быстро проверьте время, уведомления и другую информацию на первый взгляд, пока экран выключен.
-
-Вы также можете заставить его отключиться, когда нет уведомлений, и показать свои обои за часами с помощью наложения.
-
-Для его переключения требуется разрешение на написание безопасных настроек, а для опции принудительного отключения необходима доступность. </string>
+    <string name="about_desc_aod">Control the Always On Display from one place. Turn it on or off, and quickly check the time, notifications and other info at a glance while the screen is off.\n\nYou can also force it to turn off when there are no notifications, and show your wallpaper behind the clock using an overlay.\n\nWriting secure settings permission is required to toggle it, and accessibility is needed for the force turn off option.</string>
     <string name="about_desc_notification_glance">Автоматически управляйте функцией Всегда на дисплее на основе ваших уведомлений. Когда сообщение или оповещение поступает из выбранного приложения, AOD будет оставаться включенным до тех пор, пока вы не закроете уведомление, гарантируя, что вы никогда не пропустите важную информацию, не тратя заряд батареи при отсутствии оповещений.</string>
     <string name="about_desc_mono_audio">Объедините аудио в моно.\n\nПолезно при использовании одного наушника или в целях доступности.</string>
     <string name="about_desc_flashlight_tile">Включите фонарик.\n\nДлительное нажатие открывает элементы управления для регулировки интенсивности, для чего может потребоваться аппаратная реализация, которой может не хватать на некоторых устройствах.</string>
@@ -1407,7 +1403,7 @@
     <string name="refresh_rate_peak_title">Пиковая частоты обновления </string>
     <string name="refresh_rate_peak_desc">Выберите наибольшую частоту обновления которую дисплей может использовать</string>
     <string name="refresh_rate_system_default">System</string>
-    <string name="refresh_rate_reset_desc">Удалите пользовательский обход и вернитесь к поведению обновления системы по умолчанию </string>
+    <string name="refresh_rate_reset_desc">Remove the custom override and return to the system default refresh behavior</string>
     <string name="msg_refresh_rate_permission_required">Shizuku permission required to adjust refresh rate</string>
     <string name="search_refresh_rate_mode_title">Refresh Rate Mode</string>
     <string name="search_refresh_rate_mode_desc">Switch between fixed and ranged refresh rate control</string>
@@ -1540,7 +1536,7 @@
     <string name="lock_screen_clock_metro">Metro</string>
     <string name="lock_screen_clock_numoverlap">Number Overlap</string>
     <string name="lock_screen_clock_weather">Погода</string>
-    <string name="lock_screen_clock_select_label">Выберите стиль часов</string>
+    <string name="lock_screen_clock_select_label">Select Clock Style</string>
     <string name="lock_screen_clock_current_label">Current</string>
     <string name="lock_screen_clock_apply_label">Apply</string>
     <string name="lock_screen_clock_applied_toast">Clock style applied</string>
@@ -1552,7 +1548,7 @@
     <string name="label_roundness">Скруглённость</string>
     <string name="label_color_tone">Яркость</string>
     <string name="label_variation">Variation</string>
-    <string name="label_color">Цвет</string>
+    <string name="label_color">Color</string>
     <string name="label_style_font">Style &amp; Font</string>
     <string name="about_title">Об этом</string>
     <string name="color_default">Default</string>
@@ -1705,7 +1701,7 @@
     <string name="desc_disable_aod">Отключить Ambient / Always-on display.</string>
     <string name="label_soundtrigger_mode">Режим Звукового Триггера</string>
     <string name="desc_soundtrigger_mode">Отключить активацию ассистента с помощью ключевых слов (например \"Hey Google\").</string>
-    <string name="duo_desc">Это устройство не складывается</string>
+    <string name="duo_desc">Оно не складывается</string>
     <string name="duo_camera_size_title">Размер камеры </string>
     <string name="duo_auto_detect_title">Автоматическое определение камеры </string>
     <string name="duo_auto_detect_desc">Автоматически определять вырез для фронтальной камеры</string>
@@ -1756,7 +1752,7 @@
     <string name="icon_no_sim">Нет SIM-карты</string>
     <string name="icon_frame_rate">Частота обновления / Частота кадров</string>
     <string name="island_title">Остров </string>
-    <string name="island_desc">Динамичный остров </string>
+    <string name="island_desc">Динамический остров</string>
     <string name="status_glance_enable_title">Включить Динамичный статус </string>
     <string name="status_glance_enable_desc">Отобразить Динамичный статус</string>
     <string name="status_glance_action_tap_media_desc">Продолжить / Пауза когда играет медиа</string>
@@ -1826,24 +1822,24 @@
     <string name="watchface_clock_dual_tone_desc">Часы белым, минуты акцентным цветом</string>
     <string name="pocket_mode_use_light_desc">Используйте уровень освещенности в дополнение к близости для повышения точности</string>
     <string name="pocket_mode_use_light_title">Используйте датчик освещенности</string>
-    <string name="pocket_mode_trigger_delay_title">задержка запуска</string>
+    <string name="pocket_mode_trigger_delay_title">Задержка запуска</string>
     <string name="feat_aod_wallpaper_desc">Использование оверлея</string>
     <string name="status_glance_hide_in_quick_settings_title">Скрыть в быстрых настройках</string>
     <string name="island_notif_queue_title">Очередь уведомлений</string>
     <string name="island_notif_keep_progress_title">Сохраняйте уведомления о ходе выполнения</string>
-    <string name="island_live_updates_title">Живые обновления</string>
-    <string name="island_live_updates_count_title">Live updates count</string>
-    <string name="island_live_updates_expanded_title">Expanded live update</string>
-    <string name="island_secondary_bubbles_count_title">Считать вторые пузыри</string>
-    <string name="island_secondary_bubble_side_title">Размещение вторичного пузыря</string>
+    <string name="island_live_updates_title">Живые уведомления</string>
+    <string name="island_live_updates_count_title">Количество живых уведомлений</string>
+    <string name="island_live_updates_expanded_title">Развернутые живые уведомления</string>
+    <string name="island_secondary_bubbles_count_title">Количество пузырьков</string>
+    <string name="island_secondary_bubble_side_title">Размещение второго  пузырька</string>
     <string name="island_catch_up_title">Удержание</string>
     <string name="island_catch_up_desc">Держать последнее уведомление в острове дольше</string>
     <string name="island_catch_up_timeout_title">Время удержания </string>
     <string name="island_show_timers_title">Таймеры и секундомеры </string>
     <string name="feat_conscious_gate_title">Осознанная пауза</string>
-    <string name="island_show_glow_title">Расширенный акцент сияния </string>
-    <string name="island_glow_intensity_title">Glow intensity</string>
-    <string name="island_glow_size_title">Glow size</string>
+    <string name="island_show_glow_title">Акцентное свечение в развернутом положении</string>
+    <string name="island_glow_intensity_title">Интенсивность свечения</string>
+    <string name="island_glow_size_title">Размер свечения</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
@@ -1852,11 +1848,11 @@
     <string name="settings_reset_all_info_desc">Позволяет заново выполнить сброс всех настроек и данных Essentials. Системные настройки, разрешения и все, что было изменено в Essentials на вашем устройстве, например настройки безопасности, не восстанавливаются.</string>
     <string name="island_prefer_still_title">Предпочитать меньше анимаций у острова</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_line_peek_desc">Кратко покажите обновления по всему острову, затем вернитесь к компактному</string>
-    <string name="island_line_peek_title">Подглядывание за линией</string>
+    <string name="island_line_peek_desc">Уведомления отображаются в свёрнутом виде, затем остров возвращается в компактный вид</string>
+    <string name="island_line_peek_title">Уведомления в свёрнутом виде</string>
     <string name="island_hide_in_owner_app_title">Скрыть виджет внутри приложения </string>
     <string name="island_hide_media_in_owner_app_title">Скрыть медиаплеер внутри приложения</string>
-    <string name="island_tap_to_open_expanded_title">Нажмите, чтобы открыться при расширении </string>
+    <string name="island_tap_to_open_expanded_title">Нажмите, чтобы открыть когда остров развернут</string>
     <string name="island_dismiss_on_outside_title">Скрывать при действиях снаружи</string>
     <string name="duo_battery_percentage_only_colored_title">Только для цветных экземпляров</string>
     <string name="duo_battery_percentage_only_colored_desc">Отображать процентное содержание только при зарядке, в режиме экономии заряда батареи или при низком уровне заряда батареи</string>
@@ -1898,7 +1894,7 @@
     <string name="island_section_interactions">Взаимодействия</string>
     <string name="island_section_gestures">Жесты</string>
     <string name="island_section_expanded">Расширенный остров</string>
-    <string name="island_section_landscape">Горизонтальный режим </string>
+    <string name="island_section_landscape">Пейзаж</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1918,11 +1914,11 @@
     <string name="conscious_gate_enable_title">Включить осознанную паузу</string>
     <string name="conscious_gate_select_apps_title">Выбрать приложения</string>
     <string name="status_glance_calendar_timeframe_title">Показывать предстоящие события в</string>
-    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_launcher_mode_title">Лаунчер</string>
     <string name="island_mode_default">Default</string>
     <string name="island_launcher_mode_hide">Hide in launcher</string>
     <string name="island_launcher_mode_only">Only in launcher</string>
-    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_title">Ориентация</string>
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
@@ -1934,7 +1930,7 @@
     <string name="about_desc_conscious_gate">Добавляет короткий экран осознанного контроля перед открытием приложений, к которым вы решили подходить более осознанно, например, соц сетей
 
 Кнопка Продолжить остается неактивной в течение нескольких секунд, чтобы у вас было время принять решение, и при желании пауза может появиться снова, если вы продолжите использовать приложение после истечения установленного времени</string>
-    <string name="perm_contacts_title">Контакты</string>
+    <string name="perm_contacts_title">Разрешение на контакты</string>
     <string name="perm_contacts_desc">Чтобы показывать контакты в результатах Pixel Search, Essentials требуется доступ к вашим контактам.</string>
     <string name="perm_install_packages_title">Установка неизвестных приложений</string>
     <string name="perm_install_packages_desc">Требуется для автоматического скачивания и установки обновлений приложения</string>
@@ -1957,7 +1953,7 @@
     <string name="island_expanded_bottom_padding_title">Отступ снизу в развёрнутом виде</string>
     <string name="island_border_outline_title">Контур границы</string>
     <string name="island_border_outline_desc">Рисует тонкую обводку вокруг острова</string>
-    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
+    <string name="island_pulse_shadow_title">Пульсация при уведомлении</string>
     <string name="island_pulse_shadow_desc">Кратковременно светится за островом в цвет приложения</string>
     <string name="island_show_when_title">Показывать когда</string>
     <string name="island_show_when_unlocked">Разблокировано</string>
@@ -2008,7 +2004,7 @@
     <string name="freeze_tag_color_coded_title">Тег цветовая кодировка</string>
     <string name="freeze_tag_color_coded_desc">Показать цвета тегов в сетке приложения </string>
     <string name="duo_slide_mirror_direction_title">Инвертировать направления</string>
-    <string name="island_always_gestures_title">Всегда доступные жесты</string>
+    <string name="island_always_gestures_title">Жесты доступны всегда</string>
     <string name="island_always_gestures_desc">Оставлять пространство для жестов даже когда остров спрятан</string>
     <string name="label_battery_capacity">Вместимость</string>
     <string name="label_battery_capacity_health">Здоровье батареи</string>
@@ -2019,12 +2015,12 @@
     <string name="feat_aod_wallpaper_extended_media">Показать информацию о воспроизведении</string>
     <string name="feat_aod_wallpaper_extended_app_icon">Заменить заметку иконкой приложения</string>
     <string name="keep_in_full_screen_title">Держать в полном экране</string>
-    <string name="disable_interactions_in_full_screen_title">Отключить взаимодействия в полном экране</string>
+    <string name="disable_interactions_in_full_screen_title">Отключить жесты в полноэкранном режиме</string>
     <string name="island_balance_compact_title">Визуальная балансировка компактного острова</string>
-    <string name="island_neural_expressive_title">Нейронная экспрессивная расширенная анимация </string>
+    <string name="island_neural_expressive_title">Анимация при расширении</string>
     <string name="island_neural_expressive_always_title">Всегда показывать при расширении</string>
     <string name="island_statusbar_aware_width_title">Ширина панели состояния </string>
-    <string name="island_secondary_bubble_title">Вторичный пузырь</string>
+    <string name="island_secondary_bubble_title">Второй пузырёк</string>
     <string name="island_max_items_title">Максимальное количество отображаемых предметов</string>
     <string name="duo_action_horizontal_slide_brightness">Яркость</string>
     <string name="island_keep_on_landscape_title">Показывать в горизонтальном режиме</string>
@@ -2066,7 +2062,7 @@
     <string name="about_desc_call_sync">Sync call status between your phone and your watch.\n\nThis is only used for the launcher and is not a full call handler.</string>
     <string name="about_desc_mono_audio_tile">Quick Settings tile to toggle mono audio.\n\nMono audio plays the same sound in both ears, which helps when using a single earbud or if you have hearing difficulty in one ear.</string>
     <string name="about_desc_back_gesture">Fine tune the system back gesture.\n\nAdjust the edge widths for the left and right gesture areas and set up per-app back gesture behavior. Requires secure settings permission.</string>
-    <string name="island_chips_title">Стиль \"островков\"</string>
+    <string name="island_chips_title">Чипы островка</string>
     <string name="island_calendar_compact_time_title">Compact time</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
     <string name="feat_aod_wallpaper_compat_title">Режим совместимости</string>
@@ -2074,14 +2070,14 @@
     <string name="feat_aod_wallpaper_compat_info_what">Compatibility mode turns off the fade animations of the wallpaper. The wallpaper appears at full strength right away, disappears instantly when the screen wakes, and image changes are applied without a crossfade. Turn it on only if the wallpaper looks faded, never shows, or stays after waking.</string>
     <string name="feat_circle_to_search_gesture_hide_on_shade">Отключить расширение статусной панели </string>
     <string name="island_themed_app_icons_title">Тематические иконки</string>
-    <string name="island_time_day_suffix_title">Show date suffix</string>
-    <string name="island_time_tap_opens_clock_title">Tap to open clock</string>
+    <string name="island_time_day_suffix_title">Покзывать день недели</string>
+    <string name="island_time_tap_opens_clock_title">Открывать часы при нажатии</string>
     <string name="diy_cts_method_title">Trigger method</string>
     <string name="diy_cts_method_accessibility">Accessibility</string>
     <string name="diy_cts_method_shizuku">Shizuku / Root</string>
     <string name="island_dynamic_hide_status_bar_title">Динамично скрывать элементы статус-бара</string>
-    <string name="island_suppress_system_heads_up_title">Скрыть системные напоминания </string>
-    <string name="island_hide_live_updates_title">Скрывать обновления в режиме реального времени динамично</string>
+    <string name="island_suppress_system_heads_up_title">Скрыть системные уведомления</string>
+    <string name="island_hide_live_updates_title">Скрыть системные уведомления в реальном времени когда остров активен</string>
     <string name="island_hide_icons_title">Динамично скрывать иконки статус-бара</string>
     <string name="feat_app_volume_title">Громкость приложений</string>
     <string name="feat_app_volume_desc">Поставьте отдельную громкость для разных приложений</string>
@@ -2133,9 +2129,9 @@
     <string name="notification_lighting_ripple_sparkle_count_title">Коливество частиц</string>
     <string name="notification_lighting_ripple_wave_size_title">Размер волны</string>
     <string name="island_landscape_top_spacing_title">Расстояние от верха</string>
-    <string name="island_bond_edge_title">Склеивание с выемкой в неактивном состоянии</string>
-    <string name="island_bond_scale_title">Масштаб острова </string>
-    <string name="island_always_bond_title">Always bond with notch</string>
+    <string name="island_bond_edge_title">Режим чёлки когда неактивен</string>
+    <string name="island_bond_scale_title">Размер чёлки</string>
+    <string name="island_always_bond_title">Режим чёлки по умолчанию</string>
     <string name="island_bond_keep_gap_title">Keep camera gap</string>
     <string name="island_hide_status_bar_title">Скрыть строку состояния</string>
     <string name="island_themed_text_title">Тематический цвет текста</string>
@@ -2153,7 +2149,7 @@
     <string name="duo_battery_critical_color_title">Критически низкий заряд батареи</string>
     <string name="duo_battery_critical_level_title">Критический заряд батареи </string>
     <string name="duo_battery_power_save_color_title">Энергосбережение</string>
-    <string name="island_battery_idle_color_title">Цвет на простое</string>
+    <string name="island_battery_idle_color_title">Цвет по умолчанию </string>
     <string name="battery_separate_channels_title">Отдельные каналы батареи </string>
     <string name="battery_separate_channels_desc">Отдельные LR-каналы </string>
     <string name="batteries_notification_title">Уведомление о батареях </string>
@@ -2165,10 +2161,10 @@
     <string name="island_notif_hub_desc">Замените значки уведомлений на панели статуса островом </string>
     <string name="island_notif_filter_apps_title">Фильтрация приложений </string>
     <string name="island_notif_filter_apps_desc">Показ уведомлений только из приложений, которые вы выбираете </string>
-    <string name="island_notif_skip_silent_title">Пропустите тихие уведомления </string>
+    <string name="island_notif_skip_silent_title">Пропускать уведомления без звука</string>
     <string name="island_notif_skip_silent_desc">Игнорируйте уведомления, которые приходят без звука </string>
-    <string name="island_notif_follow_dnd_title">Следуйте: не беспокойте </string>
-    <string name="island_notif_follow_dnd_desc">Скрыть уведомления, которые не нарушают тишину </string>
+    <string name="island_notif_follow_dnd_title">Режим \"Не беспокоить\"</string>
+    <string name="island_notif_follow_dnd_desc">Скрыть уведомления, которые не отображаются в режиме \"Не беспокоить\"</string>
     <string name="island_notif_keep_progress_desc">Показать загрузки и другой текущий прогресс </string>
     <string name="island_notif_queue_desc">Предварительные просмотры уведомлений </string>
     <string name="island_otp_enabled_title">Обнаружение кодов OTP </string>
@@ -2190,8 +2186,8 @@
     <string name="about_desc_haptics">Переключите вибрацию системы и сенсорную обратную связь вместе. Требуется разрешение на изменение настроек системы. </string>
     <string name="tile_haptics">Вибрация</string>
     <string name="app_overcast">Overcast</string>
-    <string name="island_media_use_art_color_title">Advertise album art color</string>
-    <string name="island_media_player_style_title">Player style</string>
+    <string name="island_media_use_art_color_title">Акцентный цвет обложки альбома</string>
+    <string name="island_media_player_style_title">Стиль плеера</string>
     <string name="debug_ui_margin_overlay_title">Отладочное наложение полей пользовательского интерфейса</string>
     <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
     <string name="app_volume_apps_section">Приложения </string>
@@ -2203,7 +2199,7 @@
     <string name="island_time_format_24h">24 часа</string>
     <string name="island_time_format_12h">12 часов</string>
     <string name="island_time_format_title">Формат времени </string>
-    <string name="island_time_leading_zero_title">Показывать 0 перед числом</string>
+    <string name="island_time_leading_zero_title">Показывать 0 в однозначных часах</string>
     <string name="island_time_show_seconds_title">Показать секунды </string>
     <string name="island_network_activity_title">Показывать сетевую активность </string>
     <string name="island_show_signal_title">Показать мобильный сигнал </string>
@@ -2231,8 +2227,11 @@
     <string name="about_desc_widget_stack">Поместите несколько виджетов из любого приложения в одно место на главном экране.
 
 Стек переключается на следующий виджет на таймере, или вы можете переключиться со стрелками под ним. Виджеты, которые показывают список прокрутки, такие как календарная повестка дня, не могут быть показаны в стеке. </string>
-    <string name="about_desc_pixel_searchbar">Замените панель поиска Pixel Launcher по умолчанию на главном экране. Вы можете настроить контент, чтобы показывать либо ничего (пусто), либо текущую дату. Обратите внимание, что включение этого может сломать виджеты Pixel Launcher At a Glance (такие как спортивные и финансовые виджеты). И настройка, возможно, придётся применять несколько раз, чтобы она вступила в силу.
-Обязательно прочитайте предупреждение!</string>
+    <string name="about_desc_pixel_searchbar">Замените панель поиска Pixel Launcher по умолчанию на главном экране. Вы можете настроить контент, чтобы показывать либо ничего (пусто), либо текущую дату.
+
+Обратите внимание, что включение этого может сломать виджеты Pixel Launcher At a Glance (такие как спортивные и финансовые виджеты).
+
+И настройка, возможно, придётся применять несколько раз, чтобы она вступила в силу. </string>
     <string name="about_desc_power_battery">Тонкая настройка внутренней политики Android Battery Saver. Настройте поведение, такое как ограничение яркости, дроссирование местоположения, переключатель вибрации, отсрочки фоновой синхронизации и состояния датчика при включении экономии батареи. </string>
     <string name="about_desc_data_sim">Переключите мобильные данные на следующую активную SIM-карту. Требуется разрешение состояния телефона Red и либо Shizuku, либо корень; выбранная SIM-карта также включена для мобильных данных. </string>
     <string name="tile_data_sim">SIM-карта данных </string>
@@ -2250,20 +2249,20 @@
     <string name="island_dismiss_direction_title">Отклонить свайп</string>
     <string name="island_dismiss_direction_horizontal">Горизонтально</string>
     <string name="island_dismiss_direction_down">Вниз</string>
-    <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
-    <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_bubble_title">Показывать как пузырёк</string>
+    <string name="island_media_bubble_wide_title">Вид пилюли</string>
+    <string name="island_media_bubble_fill_art_title">Заполнить обложкой песни</string>
     <string name="island_media_keep_expanded_title">Не сворачивать</string>
     <string name="island_transparency_title">Прозрачность острова </string>
-    <string name="island_transparency_intensity_title">Интенсивность прозрачности </string>
-    <string name="island_backdrop_blur_title">Фонарное размытие </string>
+    <string name="island_transparency_intensity_title">Интенсивность прозрачности</string>
+    <string name="island_backdrop_blur_title">Размытие прозрачности</string>
     <string name="island_backdrop_blur_incompatible_chip">Device is reporting incompatible</string>
     <string name="island_backdrop_blur_unavailable_os">Backdrop blur needs Android 12 or newer. This device runs an older version, so the system can\'t blur what is behind the island.</string>
     <string name="island_backdrop_blur_unavailable_disabled">В настоящее время в вашей системе отключено размытие окон. Обычно это происходит, когда Battery Saver включён, когда в опциях для разработчиков включено \"Отключить размытие окна\" или когда устройство его не поддерживает. Эта опция автоматически разблокируется, как только снова включается размытие окна. </string>
     <string name="island_backdrop_blur_unavailable_api">This device\'s system doesn\'t expose the blur feature the island needs for backdrop blur, so it can\'t be enabled here.</string>
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
-    <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_backdrop_blur_radius_title">Сила размытия</string>
     <string name="what_is_this">Что это?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">Как использовать </string>
@@ -2271,17 +2270,9 @@
     <string name="island_pulse_shadow_offset_y_title">Вертикальное смещение </string>
     <string name="island_animation_speed_title">Скорость анимации </string>
     <string name="app_icon_gta">6</string>
-    <string name="island_notif_lock_hidden_title">Hidden</string>
-    <string name="text_snippets_how_to_use">1. Включите текстовые фрагменты и предоставьте разрешение на доступность, чтобы ярлыки могли расширяться в любом приложении.
-
-2. Выберите приставку триггера: ; : @@ или пробел.
-
-3. Нажмите на кнопку +, чтобы добавить фрагмент. Введите ключевое слово без пробелов и текст, в который оно должно расширяться.
-
-4. Введите префикс, за которым следует ключевое слово, например ;brb, чтобы расширить его. С префиксом пробела введите ключевое слово и нажмите пробел.
-
-Советы: ключевые слова расширяются только в начале слова, поэтому URL-адреса и время остаются в покое. Поля пароля всегда игнорируются. Некоторые приложения не позволяют заменять текст и не будут расширять фрагменты. </string>
-    <string name="duo_section_what_to_show">Что показать</string>
+    <string name="island_notif_lock_hidden_title">Скрыт</string>
+    <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
+    <string name="duo_section_what_to_show">Что показывать</string>
     <string name="island_progressive_blur_title">Прогрессивная анимация размытия </string>
     <string name="instruction_section_freezetags_title">Замораживание приложений и умное замораживание </string>
     <string name="instruction_section_diy_title">DIY Автоматизация</string>
@@ -2318,7 +2309,7 @@
 
 Если вы измените эти значения, ваша пользовательская политика экономии батареи вступит в силу в следующий раз, когда будет включён Battery Saver. Вы можете сбросить до дефолта в любое время, используя кнопку в нижней части экрана. Для написания этих конфигураций системы требуется разрешение WRITE_SECURE_SETTINGS. </string>
     <string name="privileged_mode_auto">Авто</string>
-    <string name="privileged_mode_root">Root</string>
+    <string name="privileged_mode_root">Рут</string>
     <string name="privileged_mode_porter">Портер </string>
     <string name="shizuku_auth_token_label">Токен авторизации Shizuku</string>
     <string name="shizuku_auth_token_help">В сидзуку, в разделе «Контролирование Shizuku с приложениями автоматизации», откройте «Просмотр интенсивно», скопируйте и вставьте токен авторства из раздела «Дополнительные услуги». Это позволяет Essentials автоматизировать и перезапускать Сидзуку по требованию в таких функциях, как Shut-Up</string>
@@ -2480,7 +2471,7 @@
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Показать жесты </string>
+    <string name="island_gesture_hints_title">Show gesture hints</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
     <string name="action_got_it">Понял</string>
     <string name="island_reorder_hide_line">Drag below to hide</string>
@@ -2504,11 +2495,11 @@
     <string name="island_starlink_alert_mast">Mast not vertical</string>
     <string name="island_starlink_alert_ethernet">Slow ethernet</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
-    <string name="island_persistent_order_title">Persistent ordering</string>
-    <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
+    <string name="island_persistent_order_title">Правильный порядок</string>
+    <string name="island_persistent_order_info">В этом режиме приоритет отдается упорядочиванию элементов острова, а не их перемещению для достижения оптимального баланса. Это может привести к неожиданному расположению предметов</string>
     <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
     <string name="island_calendar_icon_only_title">Icon only</string>
-    <string name="config_share_row_title">Поделится своим конфигом </string>
+    <string name="config_share_row_title">Share my config</string>
     <string name="config_share_action_share">Share</string>
     <string name="config_share_action_import">Import</string>
     <string name="config_share_save_file">Save to file</string>
@@ -2562,7 +2553,7 @@
     <string name="diy_action_show_taps_on">Turn On Show Taps</string>
     <string name="diy_action_show_taps_off">Turn Off Show Taps</string>
     <string name="diy_action_show_taps_toggle">Toggle Show Taps</string>
-    <string name="island_camera_gap_toggle_title">Зазор камеры </string>
+    <string name="island_camera_gap_toggle_title">Вырез камеры</string>
     <string name="island_starlink_status_color_title">Status colors</string>
     <string name="island_starlink_offline">Offline</string>
     <string name="tour_toolbar">Long press the toolbar to customize it</string>
@@ -2573,7 +2564,7 @@
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
     <string name="action_reset_tour">Reset tour</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="island_reorder_title">Переупорядочивание </string>
+    <string name="island_reorder_title">Упорядочить</string>
     <string name="keyboard_user_dictionary_title">Пользовательский словарь</string>
     <string name="feat_text_snippets_title">Фрагменты текста</string>
     <string name="snippets_empty_title">Пока что нет фрагментов</string>
@@ -2592,12 +2583,12 @@
     <string name="auto_backup_title">Автоматическая резервная копия настроек</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">Разрешения приложений</string>
-    <string name="feat_app_ops_desc">Контролируйте, что разрешено делать каждому приложению </string>
+    <string name="feat_app_ops_title">App Ops</string>
+    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
-    <string name="app_ops_apps_page">Приложения </string>
-    <string name="app_ops_ops_page">Операции</string>
-    <string name="app_ops_system_apps">Системные приложения</string>
+    <string name="app_ops_apps_page">Apps</string>
+    <string name="app_ops_ops_page">Operations</string>
+    <string name="app_ops_system_apps">System apps</string>
     <string name="app_ops_scanning">Reading app ops…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
     <string name="app_ops_changed_count">%1$d changed</string>
@@ -2674,4 +2665,16 @@
     <string name="qs_tiles_long_press_info">Длинно нажмите на плитку, чтобы увидеть, что она делает (или перевести и помочь Essentials)</string>
     <string name="qs_tiles_widget_empty_state">Любимые плитки ещё не закреплены. Обычные тоже. Зажми чтоб прикрепить несколько!!</string>
     <string name="sim_names_carrier_label">Имя оператора</string>
+    <string name="island_call_ring_shake_title">Встряхнуть остров во время звонка</string>
+    <string name="island_signal_options_title">Параметры сети</string>
+    <string name="island_signal_types_title">Показывать когда</string>
+    <string name="island_sound_mode_vibrate_shake_title">Встряхнуть остров при смене на вибрацию </string>
+    <string name="island_notif_section_lock_screen">Экран блокировки</string>
+    <string name="island_notif_section_in_island">В островке</string>
+    <string name="island_otp_section">OTP коды</string>
+    <string name="island_notif_section_sources">При уведомлениях</string>
+    <string name="island_time_chip_title">Показывать в виде чипа</string>
+    <string name="duo_media_skip_apps_title">Черный список приложений</string>
+    <string name="island_devices_battery_title">Батареи устройств</string>
+    <string name="pocket_mode_warning">Предупреждение: на некоторых устройствах с отсутствующими датчиками включение режима \"В кармане\"  может нарушить глубокий сон и привести к повышенному расходу заряда батареи</string>
 </resources>
