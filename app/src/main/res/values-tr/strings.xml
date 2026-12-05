@@ -417,7 +417,7 @@ Modlar bir programdan, takvim etkinliklerinden veya çalışma konumunuzdan, Wi-
     <string name="feat_hide_gesture_bar_desc">Alttaki gezinme çubuğunu gizle</string>
     <string name="feat_hide_gesture_bar_on_launcher_title">Uygulama olarak göster</string>
     <string name="feat_hide_gesture_bar_on_launcher_desc">Dinamik olarak hareket çubuğunu yalnızca ana ekranda olduğunuzda gösterir</string>
-    <string name="feat_circle_to_search_gesture_title">Aramak için daire hareketi</string>
+    <string name="feat_circle_to_search_gesture_title">Seçerek Arat hareketi</string>
     <string name="feat_circle_to_search_gesture_desc">Seçerek Arat\'ı başlatmak için alt alana uzun basın</string>
     <string name="feat_circle_to_search_gesture_height_title">Hareket bölgesi yüksekliği</string>
     <string name="feat_circle_to_search_gesture_height_desc">Alt kısımdaki dokunma alanının yüksekliğini ayarlayın</string>
@@ -2617,7 +2617,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_alarm_window_title">Yakın alarmları şuna göre göster</string>
     <string name="island_alarm_hide_time_title">Süreyi gizle</string>
     <string name="island_alarm_show_remaining_title">Kalan süreyi göster</string>
-    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_title">Zayıf Wi-Fi\'de açık kal</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Şarj olurken canlandırmaya devam et</string>
