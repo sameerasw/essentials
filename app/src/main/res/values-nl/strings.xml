@@ -202,9 +202,9 @@
     <string name="action_import_freeze">Exporteer de lijst met bevroren apps</string>
     <string name="freeze_pick_apps_title">Kies apps om te bevriezen</string>
     <string name="freeze_pick_apps_desc">Kies welke apps bevroren kunnen worden</string>
-    <string name="freeze_show_in_launcher_title">Show in launcher</string>
-    <string name="freeze_show_in_launcher_desc">Add a launcher shortcut for easier access</string>
-    <string name="settings_section_automation">Automatisatie</string>
+    <string name="freeze_show_in_launcher_title">Toon in launcher</string>
+    <string name="freeze_show_in_launcher_desc">Voeg een launcher snelkoppeling toe voor snellere toegang</string>
+    <string name="settings_section_automation">Automatisering</string>
     <string name="freeze_when_locked_title">Bevriezen bij vergrendeling</string>
     <string name="freeze_delay_title">Vertraging bij bevriezen</string>
     <string name="delay_immediate">Meteen</string>
@@ -2131,4 +2131,9 @@
     <string name="widget_stack_add_to_home">Voeg stapel toe aan startscherm</string>
     <string name="widget_stack_add_to_home_desc">En kies vervolgens welke widgets er in moeten komen</string>
     <string name="permission_required_for">Vereist voor:</string>
+    <string name="watermark_border">Rand</string>
+    <string name="freeze_tags_section_title">Label</string>
+    <string name="freeze_tags_empty">Geen labels aangemaakt</string>
+    <string name="freeze_tag_color_coded_title">Label kleur gecodeerd</string>
+    <string name="freeze_tag_color_coded_desc">Toon label kleuren in de app grid</string>
 </resources>
