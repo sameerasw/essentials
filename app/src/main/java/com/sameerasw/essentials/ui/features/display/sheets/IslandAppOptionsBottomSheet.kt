@@ -40,7 +40,6 @@ fun IslandAppOptionsBottomSheet(
     val context = LocalContext.current
     val view = LocalView.current
     val store = remember { ProviderTrustStore(SettingsRepository(context)) }
-    var hideWhenLocked by remember { mutableStateOf(packageName in store.hideWhenLocked()) }
     var showOnUpdate by remember { mutableStateOf(packageName in store.showOnUpdate()) }
     var chip by remember { mutableStateOf(packageName in store.chipped()) }
     var attachments by remember { mutableStateOf(packageName !in store.attachmentsBlocked()) }
@@ -66,16 +65,6 @@ fun IslandAppOptionsBottomSheet(
             IslandVisibilityOptions(IslandPriorityEntries.providerId(packageName), showChip = false)
 
             RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_lock_24,
-                    title = stringResource(R.string.island_hide_when_locked_title),
-                    isChecked = hideWhenLocked,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        hideWhenLocked = it
-                        store.setHideWhenLocked(packageName, it)
-                    },
-                )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_sync_24,
                     title = stringResource(R.string.island_show_on_update_title),

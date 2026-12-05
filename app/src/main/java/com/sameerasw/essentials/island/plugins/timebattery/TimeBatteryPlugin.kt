@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import com.sameerasw.essentials.island.IslandTimeFormat
-import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -53,9 +52,7 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_TIME_LEADING_ZERO,
         SettingsRepository.KEY_ISLAND_TIME_DAY_SUFFIX,
         SettingsRepository.KEY_ISLAND_TIME_TAP_OPENS_CLOCK,
-        SettingsRepository.KEY_ISLAND_TIME_HIDE_LOCKED,
         SettingsRepository.KEY_ISLAND_TIME_CHIP,
-        SettingsRepository.KEY_ISLAND_BATTERY_HIDE_LOCKED,
         SettingsRepository.KEY_ISLAND_SHOW_BATTERY,
         SettingsRepository.KEY_ISLAND_BATTERY_STYLE,
         SettingsRepository.KEY_ISLAND_BATTERY_PERCENTAGE,
@@ -263,11 +260,8 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
 
     private fun render() {
         ctx ?: return
-        val locked = (context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager)?.isKeyguardLocked == true
-        val showTime = settings.isIslandShowTimeBatteryEnabled() &&
-            !(locked && settings.getBoolean(SettingsRepository.KEY_ISLAND_TIME_HIDE_LOCKED, false))
-        val showBatteryItem = settings.isIslandShowBatteryEnabled() &&
-            !(locked && settings.getBoolean(SettingsRepository.KEY_ISLAND_BATTERY_HIDE_LOCKED, false))
+        val showTime = settings.isIslandShowTimeBatteryEnabled()
+        val showBatteryItem = settings.isIslandShowBatteryEnabled()
         if (!showTime && !showBatteryItem) {
             publish(emptyList())
             return

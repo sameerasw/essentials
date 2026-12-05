@@ -1694,6 +1694,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="feat_circle_to_search_gesture_width_desc">Ajuste el ancho del área táctil en la parte inferior.</string>
     <string name="feat_circle_to_search_gesture_width_title">Ancho de la zona de gestos</string>
     <string name="label_motion_blur">Desenfoque de movimiento</string>
+    <string name="label_seasonal_effects">Efectos de temporada</string>
     <string name="crash_logs_title">Reportes de errores</string>
     <string name="crash_logs_desc">Mira y comparte los reportes de errores recientes</string>
     <string name="settings_translated_texts">Traducido</string>
@@ -2092,6 +2093,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_media_bubble_title">Mostrar como burbuja</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Mantener expandido</string>
     <string name="island_transparency_title">Transparencia de la isla </string>
     <string name="island_transparency_intensity_title">Intensidad</string>
     <string name="island_backdrop_blur_title">Blur de fondo </string>
@@ -2496,4 +2498,13 @@ Algunas opciones necesitan permiso de Shizuku o de accesibilidad, y los resultad
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
+    <string name="duo_battery_charging_animation_loop_title">Seguir animando mientras se carga</string>
+    <string name="island_show_device_state_title">Estado del dispositivo</string>
+    <string name="island_device_state_locked">Bloqueado</string>
+    <string name="island_device_state_keep_until_dismiss_title">Mantener visible hasta descartar la pantalla</string>
+    <string name="island_lock_mode_title">Mostrar cuando</string>
+    <string name="island_lock_mode_always">Siempre</string>
+    <string name="island_lock_mode_unlocked_keyguard">Desbloqueado en la pantalla de bloqueo</string>
+    <string name="island_device_state_unlocked">Desbloqueado</string>
+    <string name="island_device_state_desc">Muestra el estado de bloqueo del dispositivo</string>
 </resources>

@@ -201,6 +201,7 @@ class MainViewModel : ViewModel() {
     val isDuoShowBatteryPercentage = mutableStateOf(false)
     val isDuoBatteryPercentageOnlyColored = mutableStateOf(false)
     val isDuoBatteryChargingColorEnabled = mutableStateOf(true)
+    val isDuoBatteryChargingAnimationLoop = mutableStateOf(false)
     val duoBatteryChargingColor = mutableStateOf("auto")
     val isDuoBatteryPowerSaveColorEnabled = mutableStateOf(true)
     val duoBatteryPowerSaveColor = mutableStateOf("#FF9800")
@@ -298,6 +299,7 @@ class MainViewModel : ViewModel() {
     val isIslandNavigationPeekAfterExpand = mutableStateOf(false)
     val isIslandNavigationHideWhileDriving = mutableStateOf(false)
     val isIslandShowHotspot = mutableStateOf(false)
+    val isIslandShowDeviceState = mutableStateOf(false)
     val isIslandShowStarlink = mutableStateOf(false)
     val isIslandShowDevices = mutableStateOf(true)
     val isIslandBriefEnabled = mutableStateOf(false)
@@ -322,6 +324,7 @@ class MainViewModel : ViewModel() {
     val isIslandMediaBubble = mutableStateOf(false)
     val isIslandMediaBubbleWide = mutableStateOf(false)
     val isIslandMediaBubbleFillArt = mutableStateOf(false)
+    val isIslandMediaKeepExpanded = mutableStateOf(false)
     val islandMediaPlayerStyle = mutableStateOf("default")
     val isIslandMediaShowLike = mutableStateOf(true)
     val isIslandAttachments = mutableStateOf(true)
@@ -653,6 +656,7 @@ class MainViewModel : ViewModel() {
     val isMotionBlurSettingEnabled = mutableStateOf(false)
     val motionBlurScale = mutableFloatStateOf(1.0f)
     val isOnlineHelpMediaEnabled = mutableStateOf(true)
+    val isSeasonalEffectsEnabled = mutableStateOf(true)
     val isShakeForHelpEnabled = mutableStateOf(true)
     val isSwipeTabsEnabled = mutableStateOf(true)
     val sentryReportMode = mutableStateOf("auto")
@@ -889,6 +893,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED ->
                         isDuoBatteryChargingColorEnabled.value = settingsRepository.isDuoBatteryChargingColorEnabled()
+
+                    SettingsRepository.KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP ->
+                        isDuoBatteryChargingAnimationLoop.value = settingsRepository.isDuoBatteryChargingAnimationLoopEnabled()
 
                     SettingsRepository.KEY_DUO_BATTERY_CHARGING_COLOR ->
                         duoBatteryChargingColor.value = settingsRepository.getDuoBatteryChargingColor()
@@ -2479,6 +2486,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_SWIPE_TABS, true)
         isOnlineHelpMediaEnabled.value =
             settingsRepository.isOnlineHelpMediaEnabled()
+        isSeasonalEffectsEnabled.value = settingsRepository.isSeasonalEffectsEnabled()
         isShakeForHelpEnabled.value = settingsRepository.isShakeForHelpEnabled()
         sentryReportMode.value =
             settingsRepository.getString(SettingsRepository.KEY_SENTRY_REPORT_MODE, "auto")
@@ -2586,6 +2594,7 @@ class MainViewModel : ViewModel() {
         isDuoShowBatteryPercentage.value = settingsRepository.isDuoShowBatteryPercentageEnabled()
         isDuoBatteryPercentageOnlyColored.value = settingsRepository.isDuoBatteryPercentageOnlyColoredEnabled()
         isDuoBatteryChargingColorEnabled.value = settingsRepository.isDuoBatteryChargingColorEnabled()
+        isDuoBatteryChargingAnimationLoop.value = settingsRepository.isDuoBatteryChargingAnimationLoopEnabled()
         duoBatteryChargingColor.value = settingsRepository.getDuoBatteryChargingColor()
         isDuoBatteryPowerSaveColorEnabled.value = settingsRepository.isDuoBatteryPowerSaveColorEnabled()
         duoBatteryPowerSaveColor.value = settingsRepository.getDuoBatteryPowerSaveColor()
@@ -2685,6 +2694,7 @@ class MainViewModel : ViewModel() {
         isIslandNavigationPeekAfterExpand.value = settingsRepository.isIslandNavigationPeekAfterExpandEnabled()
         isIslandNavigationHideWhileDriving.value = settingsRepository.isIslandNavigationHideWhileDrivingEnabled()
         isIslandShowHotspot.value = settingsRepository.isIslandShowHotspotEnabled()
+        isIslandShowDeviceState.value = settingsRepository.isIslandShowDeviceStateEnabled()
         isIslandShowStarlink.value = settingsRepository.isIslandShowStarlinkEnabled()
         isIslandShowDevices.value = settingsRepository.isIslandShowDevicesEnabled()
         isIslandBriefEnabled.value = settingsRepository.isIslandBriefEnabled()
@@ -2717,6 +2727,7 @@ class MainViewModel : ViewModel() {
         isIslandMediaBubble.value = settingsRepository.isIslandMediaBubbleEnabled()
         isIslandMediaBubbleWide.value = settingsRepository.isIslandMediaBubbleWideEnabled()
         isIslandMediaBubbleFillArt.value = settingsRepository.isIslandMediaBubbleFillArtEnabled()
+        isIslandMediaKeepExpanded.value = settingsRepository.isIslandMediaKeepExpandedEnabled()
         islandMediaPlayerStyle.value = settingsRepository.getIslandMediaPlayerStyle()
         isIslandMediaShowLike.value = settingsRepository.isIslandMediaShowLikeEnabled()
         isIslandAttachments.value = settingsRepository.isIslandAttachmentsEnabled()
@@ -3745,6 +3756,11 @@ class MainViewModel : ViewModel() {
     ) {
         settingsRepository.putBoolean(SettingsRepository.KEY_USE_RIPPLE, enabled)
         updateRippleState(context)
+    }
+
+    fun setSeasonalEffectsEnabled(enabled: Boolean) {
+        isSeasonalEffectsEnabled.value = enabled
+        settingsRepository.setSeasonalEffectsEnabled(enabled)
     }
 
     fun setMotionBlurEnabled(
@@ -5805,6 +5821,11 @@ class MainViewModel : ViewModel() {
         settingsRepository.setDuoBatteryChargingColorEnabled(enabled)
     }
 
+    fun setDuoBatteryChargingAnimationLoop(enabled: Boolean) {
+        isDuoBatteryChargingAnimationLoop.value = enabled
+        settingsRepository.setDuoBatteryChargingAnimationLoopEnabled(enabled)
+    }
+
     fun setDuoBatteryChargingColor(colorHex: String) {
         duoBatteryChargingColor.value = colorHex
         settingsRepository.setDuoBatteryChargingColor(colorHex)
@@ -6087,6 +6108,11 @@ class MainViewModel : ViewModel() {
     fun setIslandShowHotspot(enabled: Boolean) {
         isIslandShowHotspot.value = enabled
         settingsRepository.setIslandShowHotspotEnabled(enabled)
+    }
+
+    fun setIslandShowDeviceState(enabled: Boolean) {
+        isIslandShowDeviceState.value = enabled
+        settingsRepository.setIslandShowDeviceStateEnabled(enabled)
     }
 
     fun setIslandShowCaffeinate(enabled: Boolean) {
@@ -6459,6 +6485,11 @@ class MainViewModel : ViewModel() {
     fun setIslandMediaBubbleFillArt(enabled: Boolean) {
         isIslandMediaBubbleFillArt.value = enabled
         settingsRepository.setIslandMediaBubbleFillArtEnabled(enabled)
+    }
+
+    fun setIslandMediaKeepExpanded(enabled: Boolean) {
+        isIslandMediaKeepExpanded.value = enabled
+        settingsRepository.setIslandMediaKeepExpandedEnabled(enabled)
     }
 
     fun setIslandAttachments(enabled: Boolean) {

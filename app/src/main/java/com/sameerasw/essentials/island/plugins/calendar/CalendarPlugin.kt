@@ -3,9 +3,7 @@ package com.sameerasw.essentials.island.plugins.calendar
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
 import com.sameerasw.essentials.island.IslandTimeFormat
-import android.app.KeyguardManager
 import android.content.ContentUris
-import android.content.Context
 import android.content.Intent
 import android.provider.CalendarContract
 import android.text.format.DateFormat
@@ -38,7 +36,6 @@ class CalendarPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_SHOW_GLOW,
         SettingsRepository.KEY_ISLAND_CALENDAR_ICONS,
         SettingsRepository.KEY_ISLAND_CALENDAR_PRIORITY_MINUTES,
-        SettingsRepository.KEY_ISLAND_CALENDAR_HIDE_LOCKED,
         SettingsRepository.KEY_ISLAND_CALENDAR_COMPACT_TIME,
         SettingsRepository.KEY_ISLAND_CALENDAR_ICON_ONLY,
         SettingsRepository.KEY_ISLAND_CALENDAR_HIDE_NOW,
@@ -100,9 +97,7 @@ class CalendarPlugin : BaseIslandPlugin() {
             publish(emptyList())
             return
         }
-        val hiddenWhileLocked = settings.getBoolean(SettingsRepository.KEY_ISLAND_CALENDAR_HIDE_LOCKED, false) &&
-            (context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager)?.isKeyguardLocked == true
-        if (events.isEmpty() || hiddenWhileLocked) {
+        if (events.isEmpty()) {
             publish(emptyList())
             return
         }

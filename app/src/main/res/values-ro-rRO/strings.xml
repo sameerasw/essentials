@@ -1877,6 +1877,7 @@
     <string name="island_media_bubble_title">Show as a bubble</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Păstrează extins</string>
     <string name="island_transparency_title">Island transparency</string>
     <string name="island_transparency_intensity_title">Transparency intensity</string>
     <string name="island_backdrop_blur_title">Backdrop blur</string>
@@ -2044,4 +2045,14 @@
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
+    <string name="duo_battery_charging_animation_loop_title">Continuă animația în timpul încărcării</string>
+    <string name="island_show_device_state_title">Starea dispozitivului</string>
+    <string name="island_device_state_locked">Blocat</string>
+    <string name="island_device_state_keep_until_dismiss_title">Păstrează vizibil până la închiderea ecranului</string>
+    <string name="island_lock_mode_title">Afișează când</string>
+    <string name="island_lock_mode_always">Întotdeauna</string>
+    <string name="island_lock_mode_unlocked_keyguard">Deblocat pe ecranul de blocare</string>
+    <string name="island_device_state_unlocked">Deblocat</string>
+    <string name="island_device_state_desc">Afișează starea de blocare a dispozitivului</string>
+    <string name="label_seasonal_effects">Efecte sezoniere</string>
 </resources>

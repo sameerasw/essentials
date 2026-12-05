@@ -546,6 +546,7 @@ class SettingsRepository(
         const val KEY_USE_RIPPLE = "use_ripple"
         const val KEY_MOTION_BLUR = "motion_blur"
         const val KEY_MOTION_BLUR_SCALE = "motion_blur_scale"
+        const val KEY_SEASONAL_EFFECTS = "seasonal_effects"
         const val KEY_ONLINE_HELP_MEDIA = "online_help_media"
         const val KEY_SHAKE_FOR_HELP = "shake_for_help"
         const val KEY_SWIPE_TABS = "swipe_tabs"
@@ -590,6 +591,7 @@ class SettingsRepository(
         const val KEY_DUO_BATTERY_PERCENTAGE_ONLY_COLORED = "duo_battery_percentage_only_colored"
         const val KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED = "duo_battery_charging_color_enabled"
         const val KEY_DUO_BATTERY_CHARGING_COLOR = "duo_battery_charging_color"
+        const val KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP = "duo_battery_charging_animation_loop"
         const val KEY_DUO_BATTERY_POWER_SAVE_COLOR_ENABLED = "duo_battery_power_save_color_enabled"
         const val KEY_DUO_BATTERY_POWER_SAVE_COLOR = "duo_battery_power_save_color"
         const val KEY_DUO_BATTERY_LOW_COLOR_ENABLED = "duo_battery_low_color_enabled"
@@ -812,6 +814,11 @@ class SettingsRepository(
         const val KEY_ISLAND_ALARM_LAUNCHER_ONLY = "island_alarm_launcher_only"
         const val KEY_ISLAND_LAUNCHER_MODE_PREFIX = "island_launcher_mode_"
         const val KEY_ISLAND_ROTATION_MODE_PREFIX = "island_rotation_mode_"
+        const val KEY_ISLAND_LOCK_MODE_PREFIX = "island_lock_mode_"
+        const val ISLAND_LOCK_ALWAYS = "always"
+        const val ISLAND_LOCK_UNLOCKED = "unlocked"
+        const val ISLAND_LOCK_UNLOCKED_KEYGUARD = "unlocked_keyguard"
+        const val ISLAND_LOCK_LOCKED = "locked"
         const val KEY_ISLAND_CHIP_PREFIX = "island_chip_"
         const val ISLAND_LAUNCHER_DEFAULT = "default"
         const val ISLAND_LAUNCHER_HIDE = "hide"
@@ -835,6 +842,8 @@ class SettingsRepository(
         const val ISLAND_NAVIGATION_ON_NEW_OFF = "off"
         const val KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE = "island_navigation_expand_distance"
         const val KEY_ISLAND_SHOW_HOTSPOT = "island_show_hotspot"
+        const val KEY_ISLAND_SHOW_DEVICE_STATE = "island_show_device_state"
+        const val KEY_ISLAND_DEVICE_STATE_KEEP_UNTIL_DISMISS = "island_device_state_keep_until_dismiss"
         const val KEY_ISLAND_SHOW_STARLINK = "island_show_starlink"
         const val KEY_ISLAND_STARLINK_COMPACT = "island_starlink_compact"
         const val KEY_ISLAND_STARLINK_SPEEDS = "island_starlink_speeds"
@@ -861,6 +870,7 @@ class SettingsRepository(
         const val KEY_ISLAND_ATTACHMENTS = "island_attachments"
         const val KEY_ISLAND_MEDIA_BUBBLE_WIDE = "island_media_bubble_wide"
         const val KEY_ISLAND_MEDIA_BUBBLE_FILL_ART = "island_media_bubble_fill_art"
+        const val KEY_ISLAND_MEDIA_KEEP_EXPANDED = "island_media_keep_expanded"
         const val KEY_ISLAND_MEDIA_PLAYER_STYLE = "island_media_player_style"
         const val KEY_ISLAND_MEDIA_SHOW_LIKE = "island_media_show_like"
         const val KEY_ISLAND_NOTIF_CONDENSED_INFO = "island_notif_condensed_info"
@@ -4391,6 +4401,9 @@ class SettingsRepository(
     fun isDuoBatteryChargingColorEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED, true)
     fun setDuoBatteryChargingColorEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED, enabled)
 
+    fun isDuoBatteryChargingAnimationLoopEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP, false)
+    fun setDuoBatteryChargingAnimationLoopEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP, enabled)
+
     fun getDuoBatteryChargingColor(): String = getString(KEY_DUO_BATTERY_CHARGING_COLOR, "auto") ?: "auto"
     fun setDuoBatteryChargingColor(colorHex: String) = putString(KEY_DUO_BATTERY_CHARGING_COLOR, colorHex)
 
@@ -4546,6 +4559,26 @@ class SettingsRepository(
         entryId: String,
         mode: String,
     ) = putString(KEY_ISLAND_LAUNCHER_MODE_PREFIX + entryId, mode)
+
+    fun getIslandLockMode(entryId: String): String {
+        getString(KEY_ISLAND_LOCK_MODE_PREFIX + entryId)?.let { return it }
+        val hiddenWhileLocked =
+            when (entryId) {
+                "time" -> getBoolean(KEY_ISLAND_TIME_HIDE_LOCKED, false)
+                "battery" -> getBoolean(KEY_ISLAND_BATTERY_HIDE_LOCKED, false)
+                "calendar" -> getBoolean(KEY_ISLAND_CALENDAR_HIDE_LOCKED, false)
+                "notifications" -> getBoolean(KEY_ISLAND_NOTIF_DISABLE_LOCKED, true)
+                else ->
+                    IslandPriorityEntries.isProvider(entryId) &&
+                        IslandPriorityEntries.providerPackage(entryId) in ProviderTrustStore(this).hideWhenLocked()
+            }
+        return if (hiddenWhileLocked) ISLAND_LOCK_UNLOCKED else ISLAND_LOCK_ALWAYS
+    }
+
+    fun setIslandLockMode(
+        entryId: String,
+        mode: String,
+    ) = putString(KEY_ISLAND_LOCK_MODE_PREFIX + entryId, mode)
 
     fun getIslandRotationMode(entryId: String): String =
         getString(KEY_ISLAND_ROTATION_MODE_PREFIX + entryId) ?: ISLAND_ROTATION_DEFAULT
@@ -4843,6 +4876,13 @@ class SettingsRepository(
 
     fun isIslandShowHotspotEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_HOTSPOT, false)
     fun setIslandShowHotspotEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_HOTSPOT, enabled)
+
+    fun isSeasonalEffectsEnabled(): Boolean = getBoolean(KEY_SEASONAL_EFFECTS, true)
+
+    fun setSeasonalEffectsEnabled(enabled: Boolean) = putBoolean(KEY_SEASONAL_EFFECTS, enabled)
+
+    fun isIslandShowDeviceStateEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_DEVICE_STATE, false)
+    fun setIslandShowDeviceStateEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_DEVICE_STATE, enabled)
     fun isIslandShowStarlinkEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_STARLINK, false)
     fun setIslandShowStarlinkEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_STARLINK, enabled)
 
@@ -5043,6 +5083,10 @@ class SettingsRepository(
     fun isIslandMediaBubbleFillArtEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_BUBBLE_FILL_ART, false)
 
     fun setIslandMediaBubbleFillArtEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_BUBBLE_FILL_ART, enabled)
+
+    fun isIslandMediaKeepExpandedEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_KEEP_EXPANDED, false)
+
+    fun setIslandMediaKeepExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_KEEP_EXPANDED, enabled)
 
     fun getIslandMediaPlayerStyle(): String = getString(KEY_ISLAND_MEDIA_PLAYER_STYLE, null) ?: "default"
 

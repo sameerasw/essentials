@@ -2601,6 +2601,7 @@
     <string name="label_ripple_animation">Ripple animation</string>
     <string name="desc_ripple_animation">Enable liquid ripple animations across the UI</string>
     <string name="label_motion_blur">Motion blur</string>
+    <string name="label_seasonal_effects">Seasonal effects</string>
     <string name="label_motion_blur_amount">Amount</string>
     <string name="label_online_help_media">Online help media</string>
     <string name="label_shake_for_help">Shake for help</string>
@@ -3223,6 +3224,7 @@
     <string name="duo_battery_percentage_only_colored_desc">Show percentage only when charging, in battery saver, or at low battery levels</string>
     <string name="duo_battery_options_title">Battery options</string>
     <string name="duo_battery_charging_color_title">Charging</string>
+    <string name="duo_battery_charging_animation_loop_title">Keep animating while charging</string>
     <string name="island_battery_idle_color_title">Idle color</string>
     <string name="duo_battery_charging_color_auto">Auto charging speed</string>
     <string name="duo_battery_power_save_color_title">Battery saver</string>
@@ -3571,6 +3573,14 @@
     <string name="island_navigation_peek_after_expand_title">Keep showing in peek</string>
     <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
     <string name="island_show_hotspot_title">Hotspot</string>
+    <string name="island_show_device_state_title">Device state</string>
+    <string name="island_device_state_locked">Locked</string>
+    <string name="island_device_state_keep_until_dismiss_title">Keep visible until screen dismiss</string>
+    <string name="island_lock_mode_title">Show when</string>
+    <string name="island_lock_mode_always">Always</string>
+    <string name="island_lock_mode_unlocked_keyguard">Unlocked on lock screen</string>
+    <string name="island_device_state_unlocked">Unlocked</string>
+    <string name="island_device_state_desc">Show the lock state of your device</string>
     <string name="island_hotspot_desc">Shows while your hotspot is on, with connected devices and data shared</string>
     <string name="island_show_starlink_title">Starlink</string>
     <string name="island_starlink_desc">Shows dish status while connected to a Starlink network</string>
@@ -3915,6 +3925,7 @@
     <string name="island_media_bubble_title">Show as a bubble</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Keep expanded</string>
     <string name="island_transparency_title">Island transparency</string>
     <string name="island_transparency_intensity_title">Transparency intensity</string>
     <string name="island_backdrop_blur_title">Backdrop blur</string>

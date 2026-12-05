@@ -2379,6 +2379,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_media_bubble_title">Көпіршік түрінде көрсету</string>
     <string name="island_media_bubble_wide_title">Сопақшаны кеңейту</string>
     <string name="island_media_bubble_fill_art_title">Альбом мұқабасымен толтыру</string>
+    <string name="island_media_keep_expanded_title">Жайылған күйде қалдыру</string>
     <string name="island_transparency_title">Аралдың мөлдірлігі</string>
     <string name="island_transparency_intensity_title">Мөлдірлік деңгейі</string>
     <string name="island_backdrop_blur_title">Артқы көріністі бұлыңғырлау</string>
@@ -3251,6 +3252,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="label_ripple_animation">Риппель эффектісі</string>
     <string name="desc_ripple_animation">Пайдаланушы интерфейсінде сұйық толқынды анимацияларды қосыңыз</string>
     <string name="label_motion_blur">Айналдыру кезінде бұлыңғыр</string>
+    <string name="label_seasonal_effects">Маусымдық әсерлер</string>
     <string name="label_motion_blur_amount">Мағынасы</string>
     <string name="label_online_help_media">Онлайн анықтамалық медиа</string>
     <string name="bug_report_issue_details">Мәселе туралы мәлімет</string>
@@ -3552,6 +3554,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="duo_battery_percentage_only_colored_desc">Процентті тек зарядтау кезінде, батареяны үнемдеу режимінде немесе батарея заряды аз болғанда көрсетіңіз</string>
     <string name="duo_battery_options_title">Батарея опциялары</string>
     <string name="duo_battery_charging_color_title">Зарядталуда</string>
+    <string name="duo_battery_charging_animation_loop_title">Зарядтау кезінде анимацияны жалғастыру</string>
     <string name="island_battery_idle_color_title">Қарапайым түс</string>
     <string name="duo_battery_charging_color_auto">Автоматты зарядтау жылдамдығы</string>
     <string name="duo_battery_power_save_color_title">Энергияны үнемдеу</string>
@@ -3860,6 +3863,14 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_navigation_expand_meters">%d м</string>
     <string name="island_navigation_peek_after_expand_title">Ықшам көріністе көрсете беру</string>
     <string name="island_show_hotspot_title">Хотспот</string>
+    <string name="island_show_device_state_title">Құрылғы күйі</string>
+    <string name="island_device_state_locked">Құлыпталған</string>
+    <string name="island_device_state_keep_until_dismiss_title">Экран жабылғанша көрінетін ету</string>
+    <string name="island_lock_mode_title">Қашан көрсету</string>
+    <string name="island_lock_mode_always">Әрқашан</string>
+    <string name="island_lock_mode_unlocked_keyguard">Құлып экранында ашылған</string>
+    <string name="island_device_state_unlocked">Құлпы ашылған</string>
+    <string name="island_device_state_desc">Құрылғының құлып күйін көрсету</string>
     <string name="island_hotspot_desc">Хотспот қосулы кезде, қосылған құрылғылармен және ортақ деректермен көрсетіледі</string>
     <plurals name="island_hotspot_clients">
         <item quantity="one">%d құрылғысы</item>

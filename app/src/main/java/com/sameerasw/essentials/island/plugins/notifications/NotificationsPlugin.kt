@@ -345,10 +345,15 @@ class NotificationsPlugin : BaseIslandPlugin() {
 
     private fun maskOtp(code: String) = formatOtp(code).map { if (it == ' ') ' ' else '•' }.joinToString("")
 
-    private fun lockedOut(): Boolean =
-        settings.getBoolean(SettingsRepository.KEY_ISLAND_NOTIF_DISABLE_LOCKED, true) &&
-            ((context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager)?.isKeyguardLocked == true ||
-                (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive == false)
+    private fun lockedOut(): Boolean {
+        val keyguard = context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+        val asleep = (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive == false
+        return when (settings.getIslandLockMode(ITEM_KEY)) {
+            SettingsRepository.ISLAND_LOCK_UNLOCKED -> keyguard?.isKeyguardLocked == true || asleep
+            SettingsRepository.ISLAND_LOCK_UNLOCKED_KEYGUARD -> keyguard?.isDeviceLocked == true || asleep
+            else -> false
+        }
+    }
 
     private fun concealed(): Boolean =
         settings.getBoolean(SettingsRepository.KEY_ISLAND_NOTIF_CONCEAL_LOCKED, false) &&

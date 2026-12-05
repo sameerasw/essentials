@@ -1429,6 +1429,8 @@ class MainActivity : AppCompatActivity() {
                             }
                         }
 
+                        com.sameerasw.essentials.ui.components.SeasonalEffectsOverlay(Modifier.fillMaxSize())
+
                         androidx.compose.animation.AnimatedVisibility(
                             visible = !isOnboardingCompleted || isWhatsNewVisible,
                             enter = fadeIn() + slideInVertically { it },

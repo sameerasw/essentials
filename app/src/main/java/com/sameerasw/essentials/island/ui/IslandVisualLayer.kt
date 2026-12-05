@@ -15,6 +15,7 @@ internal data class IslandVisualFrame(
     val pulse: Float,
     val cameraCenter: Offset,
     val cameraRadius: Float,
+    val bottomCornerRadius: Float = cornerRadius,
 )
 
 internal fun visualExpansionAmount(live: IntSize, compact: IntSize, expanded: IntSize): Float {
