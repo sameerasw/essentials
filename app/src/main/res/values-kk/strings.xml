@@ -2397,6 +2397,10 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_section_gestures">Қимылдар</string>
     <string name="island_section_expanded">Кеңейтілген арал</string>
     <string name="island_section_landscape">Көлденең бағдар</string>
+    <string name="island_section_attachments">Attachments</string>
+    <string name="island_attachments_title">Allow app attachments</string>
+    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_section_experimental">Сынақтағы мүмкіндіктер</string>
     <string name="island_padding_around_title">Айналасындағы бос орын</string>
     <string name="island_notif_lock_hidden_title">Жасырылған</string>

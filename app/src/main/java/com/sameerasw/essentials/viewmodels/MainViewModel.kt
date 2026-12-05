@@ -324,6 +324,7 @@ class MainViewModel : ViewModel() {
     val isIslandMediaBubbleFillArt = mutableStateOf(false)
     val islandMediaPlayerStyle = mutableStateOf("default")
     val isIslandMediaShowLike = mutableStateOf(true)
+    val isIslandAttachments = mutableStateOf(true)
     val islandNotifPeekStyle = mutableStateOf(SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_FULL)
     val isIslandNotifKeepProgress = mutableStateOf(true)
     val isIslandNotifQueue = mutableStateOf(true)
@@ -1042,6 +1043,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_MEDIA_SHOW_LIKE ->
                         isIslandMediaShowLike.value = settingsRepository.isIslandMediaShowLikeEnabled()
+
+                    SettingsRepository.KEY_ISLAND_ATTACHMENTS ->
+                        isIslandAttachments.value = settingsRepository.isIslandAttachmentsEnabled()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_PEEK_STYLE ->
                         islandNotifPeekStyle.value = settingsRepository.getIslandNotifPeekStyle()
@@ -2715,6 +2719,7 @@ class MainViewModel : ViewModel() {
         isIslandMediaBubbleFillArt.value = settingsRepository.isIslandMediaBubbleFillArtEnabled()
         islandMediaPlayerStyle.value = settingsRepository.getIslandMediaPlayerStyle()
         isIslandMediaShowLike.value = settingsRepository.isIslandMediaShowLikeEnabled()
+        isIslandAttachments.value = settingsRepository.isIslandAttachmentsEnabled()
         islandNotifPeekStyle.value = settingsRepository.getIslandNotifPeekStyle()
         isIslandNotifKeepProgress.value = settingsRepository.isIslandNotifKeepProgressEnabled()
         isIslandNotifQueue.value = settingsRepository.isIslandNotifQueueEnabled()
@@ -6454,6 +6459,11 @@ class MainViewModel : ViewModel() {
     fun setIslandMediaBubbleFillArt(enabled: Boolean) {
         isIslandMediaBubbleFillArt.value = enabled
         settingsRepository.setIslandMediaBubbleFillArtEnabled(enabled)
+    }
+
+    fun setIslandAttachments(enabled: Boolean) {
+        isIslandAttachments.value = enabled
+        settingsRepository.setIslandAttachmentsEnabled(enabled)
     }
 
     fun setIslandMediaShowLike(enabled: Boolean) {
