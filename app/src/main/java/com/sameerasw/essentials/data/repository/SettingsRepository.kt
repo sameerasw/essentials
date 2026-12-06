@@ -715,6 +715,7 @@ class SettingsRepository(
         const val KEY_ISLAND_DOUBLE_TAP_ACTION = "island_double_tap_action"
         const val KEY_ISLAND_TRIPLE_TAP_ACTION = "island_triple_tap_action"
         const val KEY_ISLAND_LONG_PRESS_ACTION = "island_long_press_action"
+        const val KEY_ISLAND_MIRROR_SHAPE = "island_mirror_shape"
         const val KEY_ISLAND_SLIDE_MODE = "island_slide_mode"
         const val KEY_ISLAND_SLIDE_TRACK = "island_slide_track"
         const val KEY_ISLAND_LIKE_WHILE_PLAYING = "island_like_while_playing"
@@ -4724,6 +4725,12 @@ class SettingsRepository(
 
     fun getIslandLongPressAction(): Action? = getRemapAction(KEY_ISLAND_LONG_PRESS_ACTION)
     fun setIslandLongPressAction(action: Action?) = setRemapAction(KEY_ISLAND_LONG_PRESS_ACTION, action)
+
+    fun getIslandMirrorShape(): com.sameerasw.essentials.island.model.NotchMirrorShape =
+        com.sameerasw.essentials.island.model.NotchMirrorShape.fromKey(getString(KEY_ISLAND_MIRROR_SHAPE, null))
+
+    fun setIslandMirrorShape(shape: com.sameerasw.essentials.island.model.NotchMirrorShape) =
+        putString(KEY_ISLAND_MIRROR_SHAPE, shape.key)
 
     fun getIslandSlideMode(): String = getString(KEY_ISLAND_SLIDE_MODE, "none") ?: "none"
     fun setIslandSlideMode(mode: String) = putString(KEY_ISLAND_SLIDE_MODE, mode)

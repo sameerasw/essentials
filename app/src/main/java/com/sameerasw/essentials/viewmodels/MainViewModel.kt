@@ -383,6 +383,7 @@ class MainViewModel : ViewModel() {
     val islandDoubleTapAction = mutableStateOf<Action?>(null)
     val islandTripleTapAction = mutableStateOf<Action?>(null)
     val islandLongPressAction = mutableStateOf<Action?>(null)
+    val islandMirrorShape = mutableStateOf(com.sameerasw.essentials.island.model.NotchMirrorShape.SQUIRCLE)
     val islandSlideMode = mutableStateOf("none")
     val isIslandSlideTrack = mutableStateOf(false)
     val isIslandLikeWhilePlaying = mutableStateOf(false)
@@ -2783,6 +2784,7 @@ class MainViewModel : ViewModel() {
         islandDoubleTapAction.value = settingsRepository.getIslandDoubleTapAction()
         islandTripleTapAction.value = settingsRepository.getIslandTripleTapAction()
         islandLongPressAction.value = settingsRepository.getIslandLongPressAction()
+        islandMirrorShape.value = settingsRepository.getIslandMirrorShape()
         islandSlideMode.value = settingsRepository.getIslandSlideMode()
         isIslandSlideTrack.value = settingsRepository.isIslandSlideTrackEnabled()
         isIslandLikeWhilePlaying.value = settingsRepository.isIslandLikeWhilePlayingEnabled()
@@ -6804,6 +6806,11 @@ class MainViewModel : ViewModel() {
     fun setIslandLongPressAction(action: Action?) {
         islandLongPressAction.value = action
         settingsRepository.setIslandLongPressAction(action)
+    }
+
+    fun setIslandMirrorShape(shape: com.sameerasw.essentials.island.model.NotchMirrorShape) {
+        islandMirrorShape.value = shape
+        settingsRepository.setIslandMirrorShape(shape)
     }
 
     fun setIslandSlideMode(mode: String) {
