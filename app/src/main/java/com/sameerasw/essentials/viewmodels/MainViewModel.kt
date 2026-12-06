@@ -678,6 +678,7 @@ class MainViewModel : ViewModel() {
     val isKeyboardSelected = mutableStateOf(false)
     val isWriteSettingsEnabled = mutableStateOf(false)
     val isCalendarPermissionGranted = mutableStateOf(false)
+    val isCameraPermissionGranted = mutableStateOf(false)
     val isBubblePermissionGranted = mutableStateOf(false)
     val isSensitiveNotificationsGranted = mutableStateOf(true)
     val isLocalNetworkGranted = mutableStateOf(true)
@@ -2213,6 +2214,7 @@ class MainViewModel : ViewModel() {
         val calendarGranted = PermissionUtils.hasReadCalendarPermission(context)
         if (calendarGranted != isCalendarPermissionGranted.value) CalendarRepository.onPermissionChanged(context)
         isCalendarPermissionGranted.value = calendarGranted
+        isCameraPermissionGranted.value = PermissionUtils.hasCameraPermission(context)
         isUsageStatsPermissionGranted.value = PermissionUtils.hasUsageStatsPermission(context)
 
         isBluetoothPermissionGranted.value = PermissionUtils.hasBluetoothPermission(context)
