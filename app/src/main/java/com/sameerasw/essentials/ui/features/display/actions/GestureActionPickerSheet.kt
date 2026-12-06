@@ -116,6 +116,7 @@ fun GestureActionPickerSheet(
                 "WRITE_SECURE_SETTINGS" -> !viewModel.isWriteSecureSettingsEnabled.value
                 "DRAW_OVERLAYS" -> !viewModel.isOverlayPermissionGranted.value
                 "ACCESSIBILITY" -> !viewModel.isAccessibilityEnabled.value
+                "CAMERA" -> !viewModel.isCameraPermissionGranted.value
                 else -> false
             }
         }
