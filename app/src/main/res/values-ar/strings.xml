@@ -2602,7 +2602,7 @@
     <string name="error_open_link_inspector">تعذّر فتح فاحص الروابط</string>
     <string name="error_share_qr_image">تعذّر مشاركة صورة QR</string>
     <string name="error_save_qr_image">فشل حفظ صورة QR</string>
-    <string name="setting_hidden_debugging_title">دعم تصحيح الأخطاء المخفي</string>
+    <string name="setting_hidden_debugging_title">دعم التصحيح المخفي</string>
     <string name="setting_hidden_debugging_help_1">في Android 17 QPR1، أدخلت Google تغييرًا يخفي حالة خيارات المطوّر وخيارات تصحيح أخطاء USB عن تطبيقات الطرف الثالث وتُبلّغ دائمًا عن 0.</string>
     <string name="setting_hidden_debugging_help_2">يساعد ذلك على مواجهة تطبيقات البنوك وغيرها من التطبيقات ذات إجراءات الأمان غير المجدية، والتي نواجهها أيضًا بميزة \"Shut Up\".</string>
     <string name="setting_hidden_debugging_help_3">لكن هذا يعطّل أيضًا اكتشاف Essentials. في هذه الحالة، فعّل هذا الخيار لاستخدام Shizuku shell لاكتشاف الحالة، وهو أمر لا يزال ممكنًا. ضع في اعتبارك أن تصحيح الأخطاء اللاسلكي غير مخفي.</string>
@@ -2912,8 +2912,8 @@
     <string name="unsupported_hold_to_enable">اضغط مطولًا للتفعيل</string>
     <string name="unsupported_auth_title">تأكيد هويتك</string>
     <string name="unsupported_auth_subtitle">تحقق لتفعيل الميزات غير المدعومة</string>
-    <string name="setting_show_legacy_features_title">إظهار الميزات القديمة</string>
-    <string name="setting_show_legacy_features_desc">قد لا تتلقى هذه الميزات تحديثات مستقبلية بسبب قيود تقنية أو لأنها غير أساسية.</string>
+    <string name="setting_show_legacy_features_title">عرض الميزات القديمة</string>
+    <string name="setting_show_legacy_features_desc">قد لا تتلقى هذه الميزات تحديثات مستقبلية بسبب القيود التقنية أو لعدم كونها ضرورية.</string>
     <string name="widget_center_items_title">توسيط العناصر</string>
     <string name="island_battery_charge_limited">حد الشحن</string>
     <string name="battery_show_percentage_title">إظهار النسبة المئوية</string>
