@@ -1904,7 +1904,7 @@
     <string name="island_section_expanded">Расширенный остров</string>
     <string name="island_section_landscape">Пейзаж</string>
     <string name="island_section_attachments">Attachments</string>
-    <string name="island_attachments_title">Allow app attachments</string>
+    <string name="island_attachments_title">Разрешить вложение файлов приложения</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
     <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_section_experimental">Экспериментальные</string>
@@ -2142,7 +2142,7 @@
     <string name="island_bond_edge_title">Режим чёлки когда неактивен</string>
     <string name="island_bond_scale_title">Размер чёлки</string>
     <string name="island_always_bond_title">Режим чёлки по умолчанию</string>
-    <string name="island_bond_keep_gap_title">Keep camera gap</string>
+    <string name="island_bond_keep_gap_title">Расстояние между камерой</string>
     <string name="island_hide_status_bar_title">Скрыть строку состояния</string>
     <string name="island_themed_text_title">Тематический цвет текста</string>
     <string name="island_section_icon_color">Цвет иконок</string>
@@ -2481,7 +2481,7 @@
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_gesture_hints_title">Показать подсказки жестов</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
     <string name="action_got_it">Понял</string>
     <string name="island_reorder_hide_line">Drag below to hide</string>
@@ -2507,7 +2507,7 @@
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
     <string name="island_persistent_order_title">Правильный порядок</string>
     <string name="island_persistent_order_info">В этом режиме приоритет отдается упорядочиванию элементов острова, а не их перемещению для достижения оптимального баланса. Это может привести к неожиданному расположению предметов</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
+    <string name="island_timeout_after_marquee_title">Дождитесь завершения прокрутки текста</string>
     <string name="island_calendar_icon_only_title">Icon only</string>
     <string name="config_share_row_title">Share my config</string>
     <string name="config_share_action_share">Share</string>
@@ -2690,4 +2690,5 @@
     <string name="label_sort">Сортировка</string>
     <string name="app_sort_name">Название</string>
     <string name="app_sort_install_time">Время установки</string>
+    <string name="stb_clock_position">Позиция часов</string>
 </resources>
