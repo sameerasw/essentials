@@ -509,6 +509,12 @@ object PermissionUtils {
         return hasRead && hasWrite
     }
 
+    fun hasCameraPermission(context: Context): Boolean =
+        androidx.core.content.ContextCompat.checkSelfPermission(
+            context,
+            android.Manifest.permission.CAMERA,
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
     /**
      * Executes the open notification policy settings operation.
      *
