@@ -75,6 +75,7 @@ import com.sameerasw.essentials.ui.features.consciousgate.CONSCIOUS_GATE_FEATURE
 import com.sameerasw.essentials.ui.features.display.actions.GestureActionPickerSheet
 import com.sameerasw.essentials.ui.features.display.actions.HorizontalSlideModeSheet
 import com.sameerasw.essentials.ui.features.display.actions.horizontalSlideDescription
+import com.sameerasw.essentials.ui.features.display.mirror.NotchMirrorSettingsCard
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAlarmOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAppOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBatteryOptionsBottomSheet
@@ -94,6 +95,7 @@ import com.sameerasw.essentials.ui.features.display.sheets.IslandTimeOptionsBott
 import com.sameerasw.essentials.ui.features.display.sheets.IslandTimerOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.StatusGlanceCalendarOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.rememberIslandShowsWhileLocked
+import com.sameerasw.essentials.ui.activities.NotchMirrorActivity
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -421,6 +423,20 @@ fun IslandInteractionsSettingsUI(
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
         }
+
+        NotchMirrorSettingsCard(
+            selectedShape = viewModel.islandMirrorShape.value,
+            onShapeSelected = viewModel::setIslandMirrorShape,
+            onPreviewClick = {
+                if (PermissionUtils.hasCameraPermission(context)) {
+                    NotchMirrorActivity.open(context)
+                } else {
+                    viewModel.check(context)
+                    requestingPermissionsFor = R.string.notch_mirror_title to listOf("CAMERA")
+                }
+            },
+            modifier = Modifier.highlight("island_mirror_shape", highlightSetting),
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
     }

@@ -1157,6 +1157,11 @@ object FeatureRegistry {
                             R.string.island_section_gestures,
                             "island_long_press_action",
                         ),
+                        SearchSetting(
+                            R.string.notch_mirror_title,
+                            R.string.island_section_interactions,
+                            "island_mirror_shape",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
