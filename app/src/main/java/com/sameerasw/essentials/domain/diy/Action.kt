@@ -561,6 +561,13 @@ sealed interface Action {
     }
 
     @Keep
+    data object OpenNotchMirror : Action {
+        override val title: Int = R.string.diy_action_notch_mirror
+        override val icon: Int = R.drawable.rounded_face_retouching_natural_24
+        override val permissions: List<String> = listOf("CAMERA")
+    }
+
+    @Keep
     data object TurnOnStatusGlance : Action {
         override val title: Int = R.string.diy_action_statusglance_turnon
         override val icon: Int = R.drawable.rounded_ad_units_24
