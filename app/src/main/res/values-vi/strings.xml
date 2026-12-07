@@ -1743,6 +1743,7 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="setting_location_reached_full_screen_alarm_desc">Phát nhạc chuông báo thức và hiển thị thông báo toàn màn hình khi đến nơi</string>
     <string name="label_ripple_animation">Hoạt ảnh gợn sóng</string>
     <string name="label_motion_blur">Hiệu ứng mờ chuyển động</string>
+    <string name="label_seasonal_effects">Hiệu ứng theo mùa</string>
     <string name="setting_app_icon_title">Biểu tượng ứng dụng</string>
     <string name="setting_app_icon_desc">Tùy chỉnh biểu tượng trình khởi chạy màn hình chính</string>
     <string name="app_icon_default">Mặc định</string>
@@ -2166,7 +2167,7 @@ Các tiện ích trong chồng (stack) sẽ tự động chuyển đổi theo b�
     <string name="screenshot_auto_clean_title">Tự động dọn dẹp ảnh chụp màn hình</string>
     <string name="screenshot_auto_clean_note">Mỗi ảnh chụp màn hình mới đều đi kèm một thông báo kín đáo để bạn chọn giữ lại. Những ảnh chụp màn hình được gắn dấu sao sẽ luôn được lưu giữ.</string>
     <string name="screenshots_cleaned_count_title">Ảnh chụp màn hình đã được làm sạch</string>
-    <string name="screenshots_storage_saved_title">Đã lưu vào bộ nhớ</string>
+    <string name="screenshots_storage_saved_title">Bộ nhớ đã dọn</string>
     <string name="about_desc_duo">Cái này không gập được
 
 Một chỉ báo trạng thái kiểu iPhone Duo giúp hiển thị pin, mạng, trạng thái phát nội dung đa phương tiện và nhiều thông tin khác trong giao diện nhỏ gọn, tối giản, lý tưởng nhất là quanh camera, với nhiều mục hiển thị và thao tác bằng cử chỉ.
@@ -2383,6 +2384,7 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_media_bubble_title">Show as a bubble</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Luôn mở rộng</string>
     <string name="island_transparency_title">Nền trong suốt Island</string>
     <string name="island_transparency_intensity_title">Mức độ trong suốt</string>
     <string name="island_backdrop_blur_title">Nền mờ </string>
@@ -2660,4 +2662,13 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
+    <string name="duo_battery_charging_animation_loop_title">Tiếp tục hiệu ứng khi sạc</string>
+    <string name="island_show_device_state_title">Trạng thái thiết bị</string>
+    <string name="island_device_state_locked">Đã khóa</string>
+    <string name="island_device_state_keep_until_dismiss_title">Giữ hiển thị đến khi đóng màn hình</string>
+    <string name="island_lock_mode_title">Hiển thị khi</string>
+    <string name="island_lock_mode_always">Luôn luôn</string>
+    <string name="island_lock_mode_unlocked_keyguard">Đã mở khóa trên màn hình khóa</string>
+    <string name="island_device_state_unlocked">Đã mở khóa</string>
+    <string name="island_device_state_desc">Hiển thị trạng thái khóa của thiết bị</string>
 </resources>

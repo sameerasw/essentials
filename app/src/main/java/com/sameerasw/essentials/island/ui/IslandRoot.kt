@@ -116,6 +116,7 @@ import com.sameerasw.essentials.island.gestures.MultiTapTracker
 import com.sameerasw.essentials.island.gestures.IslandSlideFeedback
 import com.sameerasw.essentials.island.gestures.SlideFeedback
 import com.sameerasw.essentials.island.ui.components.SlideFeedbackCompact
+import com.sameerasw.essentials.island.model.IslandAttachment
 import com.sameerasw.essentials.island.model.IslandAttachments
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.ExpandedSurfaceStyle
@@ -265,12 +266,12 @@ private fun IslandRootContent(
     val compactHeightPx = with(density) { spec.compactHeight.toPx() }
     val surfaceTopPx = with(density) { spec.surfaceTop.roundToPx() }
     val expandedCornerPx = with(density) { spec.expandedCorner.toPx() }
-    val surfaceShape = remember(compactHeightPx, expandedCornerPx) {
+    val seamCornerPx = with(density) { IslandAttachment.SEAM_CORNER.toPx() }
+    val attachmentPresence = remember { Animatable(0f) }
+    val surfaceShape = remember(compactHeightPx, expandedCornerPx, seamCornerPx) {
         object : Shape {
-            override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-                val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx)
-                return Outline.Rounded(RoundRect(size.toRect(), CornerRadius(r)))
-            }
+            override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
+                seamedSurfaceOutline(size, compactHeightPx, expandedCornerPx, seamCornerPx, attachmentPresence.value)
         }
     }
 
@@ -833,7 +834,12 @@ private fun IslandRootContent(
     val attachment = focusedItem?.attachmentAnchor?.let { IslandAttachments.resolve(attachmentsAll, it, focusedItem.attachmentTitle) }
     val attachmentShown = stage == IslandStage.Expanded && attachment != null
     var attachmentSize by remember { mutableStateOf(IntSize.Zero) }
-    val attachmentGapPx = with(density) { 4.dp.roundToPx() }
+    val attachmentGapPx = with(density) { IslandAttachment.SEAM_GAP.roundToPx() }
+    LaunchedEffect(attachmentShown) {
+        attachmentPresence.animateTo(if (attachmentShown) 1f else 0f, IslandMotion.expressiveDefaultSpatial())
+    }
+    fun attachmentSeam(): Float = attachmentPresence.value.coerceIn(0f, 1f)
+    fun attachmentDrop(): Float = if (attachmentSize.height > 0) (attachmentSize.height + attachmentGapPx) * attachmentSeam() else 0f
     
     val foreignStackOwner = if (focusedItem != null && focusedItem.stack.isEmpty()) {
         state.items.values.firstOrNull { it.key != focusedItem.key && it.stack.isNotEmpty() && !it.expandedQueueOnly }
@@ -1010,13 +1016,15 @@ private fun IslandRootContent(
         } ?: Offset(windowWidth / 2f, with(density) { (targetSpec.surfaceTop + targetSpec.compactHeight / 2).toPx() })
         val cameraRadius = cameraGeometry?.let { if (it.hasCamera) it.radius else 0f }
             ?: with(density) { targetSpec.cameraDiameter.toPx() / 2f }
+        val corner = surfaceCornerPx(bounds.height, compactHeightPx, expandedCornerPx)
         return IslandVisualFrame(
             bounds,
-            surfaceCornerPx(bounds.height, compactHeightPx, expandedCornerPx),
+            corner,
             if (bounds.width > 0f && bounds.height > 0f && hasDetachedSurface()) shellAlpha else 0f,
             if (layeredSurface) surfacePulse.value else 0f,
             cameraCenter,
             cameraRadius,
+            bottomCornerRadius = seamCorner(corner, seamCornerPx, attachmentSeam()),
         )
     }
 
@@ -1043,7 +1051,7 @@ private fun IslandRootContent(
                 spec.glowColor ?: reportedAccents[owner] ?: ownerItem?.accent ?: islandAccent(),
                 label = "islandSurfaceGlow",
             )
-            val geometry = { visualFrame().let { MediaVisualGeometry(it.bounds, it.cornerRadius) } }
+            val geometry = { visualFrame().let { MediaVisualGeometry(it.bounds, it.cornerRadius, it.bottomCornerRadius) } }
             val camera = { visualFrame().let { MediaCameraGeometry(it.cameraCenter, it.cameraRadius) } }
             Box(
                 Modifier.fillMaxSize().graphicsLayer {
@@ -1088,7 +1096,7 @@ private fun IslandRootContent(
                             val sideX = queueX(w) + queueWidthLive() / 2f
                             val sideY = surfaceTopPx + bubbleSizePx / 2f
                             val belowX = surfaceLeft(w) + w / 2f
-                            val belowY = surfaceTopPx - edgeShift.floatValue + liveSurfaceHeight.intValue + pillGapPx + p.height / 2f
+                            val belowY = surfaceTopPx - edgeShift.floatValue + liveSurfaceHeight.intValue + attachmentDrop() + pillGapPx + p.height / 2f
                             val k = t()
                             val cx = sideX + (belowX - sideX) * k
                             val cy = sideY + (belowY - sideY) * k
@@ -1159,12 +1167,10 @@ private fun IslandRootContent(
         IslandAttachmentSlot(
             attachment = attachment,
             shown = attachmentShown,
+            presence = { attachmentPresence.value },
             widthPx = with(density) { (spec.expandedWidth + spec.expandedOutset * 2).roundToPx() },
             centerX = { val w = visibleWidth(); surfaceLeft(w) + w / 2f },
-            top = {
-                val pill = if (queueShown && currentState.stage == IslandStage.Expanded && pillSize.height > 0) pillSize.height + pillGapPx else 0
-                (surfaceTopPx + liveSurfaceHeight.intValue + attachmentGapPx + pill).toFloat()
-            },
+            top = { surfaceTopPx - edgeShift.floatValue + liveSurfaceHeight.intValue + attachmentGapPx },
             collapse = { collapse.value },
             outlineColor = outlineFor(1f),
             outlineThickness = spec.outlineThickness,
@@ -1395,7 +1401,12 @@ private fun IslandRootContent(
                 .graphicsLayer {
                     alpha = (if (visible) 1f else 0f) * (1f - if (bubbleOnlyLayout) catchUpAnim.value.coerceIn(0f, 1f) else 0f)
                     // Corner follows the live height so it can never outrun the size animation.
-                    shape = if (bond > 0f) bondedShape(bond, compactHeightPx, expandedCornerPx) else surfaceShape
+                    val seam = attachmentSeam()
+                    shape = when {
+                        bond > 0f -> bondedShape(bond, compactHeightPx, expandedCornerPx)
+                        seam > 0f -> seamedSurfaceShape(compactHeightPx, expandedCornerPx, seamCornerPx, seam)
+                        else -> surfaceShape
+                    }
                     clip = true
                 }
                 .drawBehind {
@@ -2148,6 +2159,20 @@ private const val BOND_DELAY_MS = 3000L
 private fun surfaceCornerPx(height: Float, compactHeightPx: Float, expandedCornerPx: Float): Float {
     val t = ((height - compactHeightPx) / compactHeightPx).coerceIn(0f, 1f)
     return (compactHeightPx / 2f + (expandedCornerPx - compactHeightPx / 2f) * t).coerceAtMost(height / 2f)
+}
+
+private fun seamCorner(corner: Float, seamCornerPx: Float, seam: Float): Float = corner + (minOf(seamCornerPx, corner) - corner) * seam
+
+private fun seamedSurfaceOutline(size: Size, compactHeightPx: Float, expandedCornerPx: Float, seamCornerPx: Float, seam: Float): Outline {
+    val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx)
+    val top = CornerRadius(r)
+    val bottom = CornerRadius(seamCorner(r, seamCornerPx, seam.coerceIn(0f, 1f)))
+    return Outline.Rounded(RoundRect(size.toRect(), top, top, bottom, bottom))
+}
+
+private fun seamedSurfaceShape(compactHeightPx: Float, expandedCornerPx: Float, seamCornerPx: Float, seam: Float): Shape = object : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
+        seamedSurfaceOutline(size, compactHeightPx, expandedCornerPx, seamCornerPx, seam)
 }
 
 private fun bondedShape(progress: Float, compactHeightPx: Float, expandedCornerPx: Float): Shape = object : Shape {

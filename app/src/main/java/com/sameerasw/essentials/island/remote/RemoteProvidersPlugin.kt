@@ -1,6 +1,5 @@
 package com.sameerasw.essentials.island.remote
 
-import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -15,7 +14,6 @@ class RemoteProvidersPlugin : BaseIslandPlugin() {
     override val settingKeys = setOf(
         SettingsRepository.KEY_ISLAND_PROVIDERS,
         SettingsRepository.KEY_ISLAND_PROVIDERS_HIDDEN,
-        SettingsRepository.KEY_ISLAND_PROVIDERS_HIDE_LOCKED,
         SettingsRepository.KEY_ISLAND_PROVIDERS_CHIP,
         SettingsRepository.KEY_ISLAND_PROVIDERS_ATTACHMENTS_BLOCKED,
         SettingsRepository.KEY_ISLAND_ATTACHMENTS,
@@ -85,9 +83,6 @@ class RemoteProvidersPlugin : BaseIslandPlugin() {
         publishAll()
     }
 
-    private fun isDeviceLocked(): Boolean =
-        (context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager)?.isKeyguardLocked == true
-
     private fun onProviderUnauthorized(packageName: String) {
         ProviderTrustStore(settings).disable(packageName)
         connections.remove(packageName)?.disconnect()
@@ -97,7 +92,7 @@ class RemoteProvidersPlugin : BaseIslandPlugin() {
     private fun publishAll() {
         if (ctx == null) return
         val trust = ProviderTrustStore(settings)
-        val hidden = trust.hiddenFromIsland() + if (isDeviceLocked()) trust.hideWhenLocked() else emptySet()
+        val hidden = trust.hiddenFromIsland()
         publish(connections.filterKeys { it !in hidden }.values.flatMap { it.items.value })
     }
 }

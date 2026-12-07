@@ -2273,6 +2273,7 @@
     <string name="app_icon_google">الطيف</string>
     <string name="label_ripple_animation">الرسوم المتحركة التموجية</string>
     <string name="label_motion_blur">ضبابية الحركة</string>
+    <string name="label_seasonal_effects">تأثيرات موسمية</string>
     <string name="label_online_help_media">وسائل المساعدة عبر الإنترنت</string>
     <string name="perm_contacts_title">إذن جهات الاتصال</string>
     <string name="perm_contacts_desc">لعرض جهات الاتصال في نتائج بحث Pixel، يحتاج Essentials إلى إذن لقراءة جهات الاتصال الخاصة بك.</string>
@@ -2350,6 +2351,7 @@
     <string name="island_media_bubble_title">الإظهار كفقاعة</string>
     <string name="island_media_bubble_wide_title">شريط أوسع</string>
     <string name="island_media_bubble_fill_art_title">ملء غلاف الألبوم</string>
+    <string name="island_media_keep_expanded_title">إبقاء موسّعًا</string>
     <string name="island_transparency_title">شفافية الجزيرة</string>
     <string name="island_transparency_intensity_title">شدة الشفافية</string>
     <string name="island_backdrop_blur_title">ضباب الخلفية</string>
@@ -3396,6 +3398,7 @@
     <string name="duo_time_options_title">خيارات الوقت</string>
     <string name="duo_battery_options_title">خيارات البطارية</string>
     <string name="duo_battery_charging_color_title">الشحن</string>
+    <string name="duo_battery_charging_animation_loop_title">مواصلة الحركة أثناء الشحن</string>
     <string name="island_battery_idle_color_title">لون الخمول</string>
     <string name="duo_battery_charging_color_auto">سرعة الشحن التلقائية</string>
     <string name="duo_battery_low_level_title">مستوى البطارية المنخفض</string>
@@ -3659,6 +3662,14 @@
     <string name="island_navigation_expand_meters">%d م</string>
     <string name="island_navigation_peek_after_expand_title">الاستمرار في العرض خلال النظرة السريعة</string>
     <string name="island_show_hotspot_title">نقطة الاتصال</string>
+    <string name="island_show_device_state_title">حالة الجهاز</string>
+    <string name="island_device_state_locked">مقفل</string>
+    <string name="island_device_state_keep_until_dismiss_title">إبقاء الظهور حتى إغلاق الشاشة</string>
+    <string name="island_lock_mode_title">الإظهار عندما</string>
+    <string name="island_lock_mode_always">دائمًا</string>
+    <string name="island_lock_mode_unlocked_keyguard">غير مقفل على شاشة القفل</string>
+    <string name="island_device_state_unlocked">غير مقفل</string>
+    <string name="island_device_state_desc">عرض حالة قفل جهازك</string>
     <string name="island_hotspot_desc">يظهر أثناء تشغيل نقطة الاتصال، مع الأجهزة المتصلة والبيانات المشاركة</string>
     <string name="island_devices_connected">متصل</string>
     <string name="island_devices_disconnected">غير متصل</string>

@@ -23,6 +23,8 @@ class IslandAttachment(
 
     companion object {
         val CORNER = 28.dp
+        val SEAM_CORNER = 4.dp
+        val SEAM_GAP = 2.dp
     }
 }
 

@@ -35,10 +35,12 @@ fun IslandVisibilityOptions(
     entryId: String,
     modifier: Modifier = Modifier,
     showChip: Boolean = true,
+    onLockModeChanged: ((String) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val view = LocalView.current
     val settings = remember { SettingsRepository(context) }
+    var lockMode by remember(entryId) { mutableStateOf(settings.getIslandLockMode(entryId)) }
     var launcherMode by remember(entryId) { mutableStateOf(settings.getIslandLauncherMode(entryId)) }
     var rotationMode by remember(entryId) { mutableStateOf(settings.getIslandRotationMode(entryId)) }
     val chipsAvailable = remember { settings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false) }
@@ -47,6 +49,23 @@ fun IslandVisibilityOptions(
     }
 
     RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp, modifier = modifier) {
+        IslandModeDropdownItem(
+            iconRes = R.drawable.rounded_lock_24,
+            title = stringResource(R.string.island_lock_mode_title),
+            selected = lockMode,
+            options =
+                listOf(
+                    SettingsRepository.ISLAND_LOCK_ALWAYS to stringResource(R.string.island_lock_mode_always),
+                    SettingsRepository.ISLAND_LOCK_UNLOCKED to stringResource(R.string.island_device_state_unlocked),
+                    SettingsRepository.ISLAND_LOCK_UNLOCKED_KEYGUARD to stringResource(R.string.island_lock_mode_unlocked_keyguard),
+                    SettingsRepository.ISLAND_LOCK_LOCKED to stringResource(R.string.island_device_state_locked),
+                ),
+            onSelected = {
+                lockMode = it
+                settings.setIslandLockMode(entryId, it)
+                onLockModeChanged?.invoke(it)
+            },
+        )
         IslandModeDropdownItem(
             iconRes = R.drawable.rounded_home_24,
             title = stringResource(R.string.island_launcher_mode_title),
@@ -108,6 +127,16 @@ fun IslandEntryOptionsBottomSheet(
                     .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            if (entryId == "device_state") {
+                RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+                    IslandPrefToggle(
+                        settingKey = SettingsRepository.KEY_ISLAND_DEVICE_STATE_KEEP_UNTIL_DISMISS,
+                        iconRes = R.drawable.rounded_mobile_lock_portrait_24,
+                        title = stringResource(R.string.island_device_state_keep_until_dismiss_title),
+                        defaultValue = true,
+                    )
+                }
+            }
             IslandVisibilityOptions(entryId = entryId)
             if (moreSettingsTitle != null && onMoreSettings != null) {
                 RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {

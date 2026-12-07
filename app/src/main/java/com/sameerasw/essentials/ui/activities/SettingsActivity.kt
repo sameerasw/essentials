@@ -89,6 +89,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -227,6 +228,10 @@ fun SettingsContent(
     var showHiddenDebuggingHelpSheet by remember { mutableStateOf(false) }
     var showResetAllInfo by remember { mutableStateOf(false) }
     var isDeviceAdminActive by remember { mutableStateOf(PermissionUtils.isDeviceAdminActive(context)) }
+    LifecycleResumeEffect(Unit) {
+        isDeviceAdminActive = PermissionUtils.isDeviceAdminActive(context)
+        onPauseOrDispose {}
+    }
     var showUnsupportedFeaturesSheet by remember { mutableStateOf(false) }
     var showToolbarConfigSheet by remember { mutableStateOf(false) }
 
@@ -734,6 +739,15 @@ fun SettingsContent(
                     valueRange = 0.5f..2.5f,
                     increment = 0.1f,
                     showValue = false,
+                )
+            }
+
+            if (remember { com.sameerasw.essentials.ui.components.SeasonalEffects.isAvailable(context) }) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_snowflake_24,
+                    title = stringResource(R.string.label_seasonal_effects),
+                    isChecked = viewModel.isSeasonalEffectsEnabled.value,
+                    onCheckedChange = { viewModel.setSeasonalEffectsEnabled(it) },
                 )
             }
 

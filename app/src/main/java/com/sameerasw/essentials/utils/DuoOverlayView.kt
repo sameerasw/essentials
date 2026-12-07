@@ -540,6 +540,7 @@ class DuoOverlayView(context: Context) : View(context) {
 
     companion object {
         private const val DEFAULT_BOTTOM_GAP = 116f
+        private const val TRACER_LOOP_DELAY_MS = 2200L
         private const val MIN_TIME_GAP = 60f
         private const val MAX_BOTTOM_GAP = 220f
         const val INTERACTIVE_MODE_NONE = 0
@@ -576,6 +577,51 @@ class DuoOverlayView(context: Context) : View(context) {
     private var chargingBoltBitmap: Bitmap? = null
     private var tracerFraction: Float = -1f
     private var tracerAnimator: ValueAnimator? = null
+    private var tracerSpark = true
+    private val tracerLoopRunnable = Runnable {
+        if (!isChargingTracerLoopEnabled || !isCharging) return@Runnable
+        if (isCustomProgressActive()) scheduleTracerLoop() else startTracer(spark = false)
+    }
+
+    var isChargingTracerLoopEnabled: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            scheduleTracerLoop()
+        }
+
+    private fun scheduleTracerLoop() {
+        removeCallbacks(tracerLoopRunnable)
+        if (isChargingTracerLoopEnabled && isCharging && tracerAnimator?.isRunning != true) {
+            postDelayed(tracerLoopRunnable, TRACER_LOOP_DELAY_MS)
+        }
+    }
+
+    private fun startTracer(spark: Boolean) {
+        tracerAnimator?.cancel()
+        tracerSpark = spark
+        tracerAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 800
+            interpolator = DecelerateInterpolator(1.3f)
+            addUpdateListener { animation ->
+                tracerFraction = animation.animatedFraction
+                invalidate()
+            }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                private var cancelled = false
+                override fun onAnimationEnd(animation: android.animation.Animator) {
+                    tracerFraction = -1f
+                    invalidate()
+                    if (!cancelled) scheduleTracerLoop()
+                }
+                override fun onAnimationCancel(animation: android.animation.Animator) {
+                    cancelled = true
+                    tracerFraction = -1f
+                }
+            })
+            start()
+        }
+    }
 
     private val revertChargingRunnable = Runnable {
         if (isChargingAnnounce) {
@@ -757,25 +803,8 @@ class DuoOverlayView(context: Context) : View(context) {
 
         updateActiveProgressMode()
 
-        tracerAnimator?.cancel()
-        tracerAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = 800
-            interpolator = DecelerateInterpolator(1.3f)
-            addUpdateListener { animation ->
-                tracerFraction = animation.animatedFraction
-                invalidate()
-            }
-            addListener(object : android.animation.AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: android.animation.Animator) {
-                    tracerFraction = -1f
-                    invalidate()
-                }
-                override fun onAnimationCancel(animation: android.animation.Animator) {
-                    tracerFraction = -1f
-                }
-            })
-            start()
-        }
+        removeCallbacks(tracerLoopRunnable)
+        startTracer(spark = true)
 
         postDelayed({
             if (isCharging) {
@@ -809,6 +838,7 @@ class DuoOverlayView(context: Context) : View(context) {
             isChargingThemeActive = false
             tracerAnimator?.cancel()
             tracerFraction = -1f
+            removeCallbacks(tracerLoopRunnable)
             removeCallbacks(revertChargingRunnable)
             updateActiveProgressMode()
             animateThemeChange()
@@ -819,6 +849,7 @@ class DuoOverlayView(context: Context) : View(context) {
                 animateThemeChange()
             }
             updateBatteryPercentageVisibility()
+            scheduleTracerLoop()
         }
     }
 
@@ -1754,16 +1785,18 @@ class DuoOverlayView(context: Context) : View(context) {
 
         if (tracerFraction in 0f..1f) {
             val t = tracerFraction
-            val headAngle = animatedStartAngle + t * 360f
+            val clipped = !tracerSpark
             val tailSpan = (20f + 48f * sin(t * Math.PI.toFloat())).coerceIn(16f, 68f)
-            val tracerStartAngle = headAngle - tailSpan
+            val headAngle = animatedStartAngle + t * (if (clipped) animatedTotalSweep + tailSpan else 360f)
+            val tracerStartAngle = if (clipped) maxOf(headAngle - tailSpan, animatedStartAngle) else headAngle - tailSpan
+            val tracerSweep = if (clipped) minOf(headAngle, animatedStartAngle + animatedTotalSweep) - tracerStartAngle else tailSpan
             val tracerAlpha = when {
                 t < 0.12f -> t / 0.12f
                 t > 0.82f -> (1f - t) / 0.18f
                 else -> 1.0f
             }.coerceIn(0f, 1f) * animatedVisibilityAlpha
 
-            if (tracerAlpha > 0.01f) {
+            if (tracerAlpha > 0.01f && tracerSweep > 0f) {
                 if (useUniversalContrast && contrastAlpha > 0) {
                     val shadowAlpha = (contrastAlpha * tracerAlpha).toInt().coerceIn(0, 255)
                     contrastTracerPaint.color = Color.argb(
@@ -1772,7 +1805,7 @@ class DuoOverlayView(context: Context) : View(context) {
                         Color.green(contrastColor),
                         Color.blue(contrastColor)
                     )
-                    canvas.drawArc(arcBounds, tracerStartAngle, tailSpan, false, contrastTracerPaint)
+                    canvas.drawArc(arcBounds, tracerStartAngle, tracerSweep, false, contrastTracerPaint)
                 }
 
                 val adjustedChargeColor = if (isChargingColorAuto) {
@@ -1792,7 +1825,7 @@ class DuoOverlayView(context: Context) : View(context) {
                     Color.blue(adjustedChargeColor)
                 )
                 tracerPaint.color = beamColor
-                canvas.drawArc(arcBounds, tracerStartAngle, tailSpan, false, tracerPaint)
+                canvas.drawArc(arcBounds, tracerStartAngle, tracerSweep, false, tracerPaint)
 
                 val headRad = Math.toRadians(headAngle.toDouble())
                 val sparkX = (cameraCenterX + baseRadius * cos(headRad)).toFloat()
@@ -1800,7 +1833,7 @@ class DuoOverlayView(context: Context) : View(context) {
                 val sparkPaint = dotPaint.apply {
                     color = Color.argb((255 * tracerAlpha).toInt(), 255, 255, 255)
                 }
-                canvas.drawCircle(sparkX, sparkY, (arcThicknessPx / 2f + 0.6f * density) * tracerAlpha, sparkPaint)
+                if (tracerSpark) canvas.drawCircle(sparkX, sparkY, (arcThicknessPx / 2f + 0.6f * density) * tracerAlpha, sparkPaint)
             }
         }
 
@@ -2005,6 +2038,7 @@ class DuoOverlayView(context: Context) : View(context) {
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         updateMediaArtSpin()
+        scheduleTracerLoop()
     }
 
     override fun onVisibilityChanged(changedView: View, visibility: Int) {
@@ -2021,6 +2055,7 @@ class DuoOverlayView(context: Context) : View(context) {
         super.onDetachedFromWindow()
         removeCallbacks(revertChargingRunnable)
         removeCallbacks(revertInteractiveRunnable)
+        removeCallbacks(tracerLoopRunnable)
         mediaArtSpinAnimator?.cancel()
         mediaArtSpinAnimator = null
         tracerAnimator?.cancel()

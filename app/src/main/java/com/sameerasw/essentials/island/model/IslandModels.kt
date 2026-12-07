@@ -18,6 +18,7 @@ object IslandPriority {
     const val TIME = 0
     const val BATTERY = 1
     const val BATTERY_ALERT = 2
+    const val DEVICE_STATE = 4
 
     const val TIMER_OVERRIDE = 5
     const val CALENDAR_OVERRIDE = 6
@@ -215,6 +216,8 @@ class IslandItem(
         dismissible = dismissible,
         onDismiss = onDismiss,
         onOpen = onOpen,
+        onClearAll = onClearAll,
+        onSnoozeAll = onSnoozeAll,
         interactions = interactions,
         queue = queue,
         sourcePackage = sourcePackage,
@@ -271,6 +274,10 @@ class IslandItem(
         hideExpandedQueue = hideExpandedQueue,
         expandedQueueOnly = expandedQueueOnly,
         queueAccent = queueAccent,
+        attachmentAnchor = attachmentAnchor,
+        attachmentTitle = attachmentTitle,
+        attachmentActive = attachmentActive,
+        attachmentPositionMs = attachmentPositionMs,
         stack = stack,
         queued = queued,
         priorityGroup = priorityGroup,

@@ -44,6 +44,11 @@ import com.sameerasw.essentials.island.plugins.media.particles.MediaCameraGeomet
 import com.sameerasw.essentials.island.plugins.media.particles.MediaVisualGeometry
 import kotlin.math.max
 import kotlin.math.min
+import com.sameerasw.essentials.island.ui.MovingGlowLink
+import com.sameerasw.essentials.island.ui.drawMovingGlow
+import com.sameerasw.essentials.island.ui.movingGlowFrame
+import com.sameerasw.essentials.island.ui.rememberMovingGlowClock
+import com.sameerasw.essentials.island.ui.rememberPowerSaveMode
 
 private class SurfaceGradient(val center: Offset, val radiusX: Float, val radiusY: Float, val stops: FloatArray)
 
@@ -63,12 +68,15 @@ private class GlowLayer {
     var maskRadius = -1f
 }
 
-private fun DrawScope.innerGlow(layer: GlowLayer, rect: Rect, corner: Float, color: Color, radius: Float, spread: Float, dy: Float) {
+private fun cornerRadii(top: Float, bottom: Float) = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom)
+
+private fun DrawScope.innerGlow(layer: GlowLayer, rect: Rect, corner: Float, bottomCorner: Float, color: Color, radius: Float, spread: Float, dy: Float) {
     val innerCorner = (corner - spread).coerceAtLeast(0f)
+    val innerBottom = (bottomCorner - spread).coerceAtLeast(0f)
     val reach = radius * 2f + abs(dy) + spread
     layer.path.rewind()
     layer.path.addRect(rect.left - reach, rect.top - reach, rect.right + reach, rect.bottom + reach, android.graphics.Path.Direction.CW)
-    layer.path.addRoundRect(rect.left + spread, rect.top + spread + dy, rect.right - spread, rect.bottom - spread + dy, innerCorner, innerCorner, android.graphics.Path.Direction.CW)
+    layer.path.addRoundRect(rect.left + spread, rect.top + spread + dy, rect.right - spread, rect.bottom - spread + dy, cornerRadii(innerCorner, innerBottom), android.graphics.Path.Direction.CW)
     if (layer.maskRadius != radius) {
         layer.maskRadius = radius
         layer.paint.maskFilter = if (radius > 0f) BlurMaskFilter(radius / 2f, BlurMaskFilter.Blur.NORMAL) else null
@@ -76,6 +84,8 @@ private fun DrawScope.innerGlow(layer: GlowLayer, rect: Rect, corner: Float, col
     layer.paint.color = color.toArgb()
     drawContext.canvas.nativeCanvas.drawPath(layer.path, layer.paint)
 }
+
+private val MovingGlowBand = 110.dp
 
 private fun shadowClearUntil(rect: Rect, corner: Float, camera: MediaCameraGeometry?, clearance: Float): Float =
     max(rect.top + corner, camera?.takeIf { it.radius > 0f }?.let { it.center.y + it.radius + clearance } ?: rect.top)
@@ -97,6 +107,12 @@ fun MediaSurface(
 ) {
     val accentState = rememberUpdatedState(accent)
     var viewportHeight by remember { mutableIntStateOf(1) }
+    val glowSource = MovingGlowLink.player
+    val powerSave = rememberPowerSaveMode()
+    val moving = glowSource != null && !powerSave && glowIntensity > 0f
+    val glowSourceState = rememberUpdatedState(glowSource.takeIf { moving })
+    val glowClock = rememberMovingGlowClock(moving)
+    val hsv = remember { FloatArray(3) }
     val softGlow = remember { GlowLayer() }
     val rimGlow = remember { GlowLayer() }
     val cardPath = remember { Path() }
@@ -117,12 +133,20 @@ fun MediaSurface(
         val rect = g?.bounds ?: Rect(0f, 0f, size.width, size.height)
         return rect to (g?.cornerRadius ?: 0f)
     }
+    fun bottomCorner(top: Float): Float {
+        val g = geometry?.invoke() ?: return top
+        return g.bottomCornerRadius.coerceIn(0f, minOf(g.bounds.width, g.bounds.height).coerceAtLeast(0f) / 2f)
+    }
     Box(modifier.onSizeChanged { viewportHeight = it.height.coerceAtLeast(1) }) {
         Box(Modifier.matchParentSize().then(blurModifier)) {
             Box(Modifier.matchParentSize().drawWithCache {
                 val (rect, geometryCorner) = surfaceRect(size)
                 val cornerPx = (if (geometry != null) geometryCorner else corner.toPx())
                     .coerceIn(0f, minOf(rect.width, rect.height).coerceAtLeast(0f) / 2f)
+                val bottomPx = bottomCorner(cornerPx)
+                val fillPath = android.graphics.Path().apply {
+                    addRoundRect(rect.left, rect.top, rect.right, rect.bottom, cornerRadii(cornerPx, bottomPx), android.graphics.Path.Direction.CW)
+                }
                 val gradient = surfaceGradient(rect, camera(), MediaCameraClearance.toPx())
                 val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     shader = RadialGradient(
@@ -146,7 +170,7 @@ fun MediaSurface(
                 }
                 onDrawBehind {
                     if (rect.width > 0f && rect.height > 0f) {
-                        drawContext.canvas.nativeCanvas.drawRoundRect(rect.left, rect.top, rect.right, rect.bottom, cornerPx, cornerPx, paint)
+                        drawContext.canvas.nativeCanvas.drawPath(fillPath, paint)
                     }
                 }
             })
@@ -178,16 +202,32 @@ fun MediaSurface(
                         if (rect.width <= 0f || rect.height <= 0f) return@drawBehind
                         val cornerPx = (if (geometry != null) geometryCorner else corner.toPx())
                             .coerceIn(0f, minOf(rect.width, rect.height) / 2f)
+                        val bottomPx = bottomCorner(cornerPx)
                         cardPath.rewind()
-                        cardPath.addRoundRect(RoundRect(rect, CornerRadius(cornerPx)))
+                        cardPath.addRoundRect(RoundRect(rect, CornerRadius(cornerPx), CornerRadius(cornerPx), CornerRadius(bottomPx), CornerRadius(bottomPx)))
                         clipPath(cardPath) {
                             val accentColor = accentState.value
                             val tame = if (accentColor.luminance() > 0.8f) 0.4f else 1f
                             val radius = (40.dp.toPx() * glowSize).coerceAtMost(rect.height * 0.4f * glowSize.coerceAtLeast(1f))
                             val dy = (-14).dp.toPx() * glowSize.coerceAtMost(1f)
-                            innerGlow(softGlow, rect, cornerPx, accentColor.copy(alpha = (0.6f * glowIntensity * tame).coerceAtMost(1f)), radius, 4.dp.toPx(), dy)
+                            val source = glowSourceState.value
+                            if (source != null) {
+                                val band = min(rect.height * 0.55f, MovingGlowBand.toPx())
+                                drawMovingGlow(
+                                    area = Rect(rect.left, rect.bottom - band, rect.right, rect.bottom),
+                                    color = accentColor,
+                                    strength = (glowIntensity * tame).coerceIn(0f, 1.5f),
+                                    glowSize = glowSize,
+                                    frame = movingGlowFrame(glowClock.value, source.beat, source.positionMs, true),
+                                    lights = source.lights,
+                                    fromBottom = true,
+                                    hsv = hsv,
+                                )
+                            } else {
+                                innerGlow(softGlow, rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.6f * glowIntensity * tame).coerceAtMost(1f)), radius, 4.dp.toPx(), dy)
+                            }
                             if (glowRim) {
-                                innerGlow(rimGlow, rect, cornerPx, accentColor.copy(alpha = (0.5f * glowIntensity * tame).coerceAtMost(1f)), 3.dp.toPx(), 0f, 0f)
+                                innerGlow(rimGlow, rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.5f * glowIntensity * tame).coerceAtMost(1f)), 3.dp.toPx(), 0f, 0f)
                             }
                         }
                     },
@@ -199,7 +239,8 @@ fun MediaSurface(
                 val (rect, geometryCorner) = surfaceRect(size)
                 val cornerPx = (if (geometry != null) geometryCorner else corner.toPx())
                     .coerceIn(0f, minOf(rect.width, rect.height).coerceAtLeast(0f) / 2f)
-                val clip = Path().apply { addRoundRect(RoundRect(rect, CornerRadius(cornerPx))) }
+                val bottomPx = bottomCorner(cornerPx)
+                val clip = Path().apply { addRoundRect(RoundRect(rect, CornerRadius(cornerPx), CornerRadius(cornerPx), CornerRadius(bottomPx), CornerRadius(bottomPx))) }
                 val clearance = MediaCameraClearance.toPx()
                 onDrawBehind {
                     if (spot != null && spot.radius > 0f && rect.width > 0f && rect.height > 0f) {

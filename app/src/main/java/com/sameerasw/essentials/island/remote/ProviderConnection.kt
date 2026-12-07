@@ -95,7 +95,7 @@ class ProviderConnection(
                     try {
                         when {
                             stub.schemaVersion > IslandSchema.VERSION -> Status.INCOMPATIBLE
-                            !stub.isHostAuthorized -> Status.UNAUTHORIZED
+                            !stub.isHostAuthorized && !(stub.grantHost() && stub.isHostAuthorized) -> Status.UNAUTHORIZED
                             else -> Status.READY
                         }
                     } catch (_: Exception) {

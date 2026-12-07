@@ -1732,8 +1732,8 @@
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
-    <string name="settings_reset_all_info_title">Reset Essentials data</string>
-    <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
+    <string name="settings_reset_all_info_title">Tilbakestill Essentials-data</string>
+    <string name="settings_reset_all_info_desc">Tilbakestiller alle Essentials-innstillingene -og dataene til en frisk start. Systeminnstillinger, tillatelser, og alt Essentials endret på enheten din, som sikre innstillinger, er ikke tilbakestilt.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
     <string name="island_pulse_shadow_title">Pulse for new notifications</string>
@@ -1745,6 +1745,7 @@
     <string name="island_media_bubble_title">Show as a bubble</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Hold utvidet</string>
     <string name="island_transparency_title">Island transparency</string>
     <string name="island_transparency_intensity_title">Transparency intensity</string>
     <string name="island_backdrop_blur_title">Backdrop blur</string>
@@ -1916,4 +1917,14 @@
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
+    <string name="duo_battery_charging_animation_loop_title">Fortsett animasjonen under lading</string>
+    <string name="island_show_device_state_title">Enhetsstatus</string>
+    <string name="island_device_state_locked">Låst</string>
+    <string name="island_device_state_keep_until_dismiss_title">Hold synlig til skjermen lukkes</string>
+    <string name="island_lock_mode_title">Vis når</string>
+    <string name="island_lock_mode_always">Alltid</string>
+    <string name="island_lock_mode_unlocked_keyguard">Låst opp på låseskjermen</string>
+    <string name="island_device_state_unlocked">Låst opp</string>
+    <string name="island_device_state_desc">Vis enhetens låsestatus</string>
+    <string name="label_seasonal_effects">Sesongeffekter</string>
 </resources>

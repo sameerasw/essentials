@@ -4,7 +4,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.dp
 
-data class MediaVisualGeometry(val bounds: Rect, val cornerRadius: Float)
+data class MediaVisualGeometry(val bounds: Rect, val cornerRadius: Float, val bottomCornerRadius: Float = cornerRadius)
 
 data class MediaCameraGeometry(val center: Offset, val radius: Float)
 

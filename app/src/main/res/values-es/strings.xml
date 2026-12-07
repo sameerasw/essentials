@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Buscar versiones preliminares</string>
     <string name="check_pre_releases_desc">Podría ser inestable</string>
     <string name="label_default_tab">Pestaña predeterminada</string>
-    <string name="label_toolbar">Customize toolbar</string>
+    <string name="label_toolbar">Personalizar la barra de herramientas</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -26,7 +26,7 @@
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
+    <string name="tab_modes">Modos</string>
     <string name="modes_active_count">%1$d active</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
@@ -34,15 +34,15 @@
     <string name="mode_editor_edit_title">Edit mode</string>
     <string name="mode_name_hint">Mode name</string>
     <string name="mode_system_settings">Open in system settings</string>
-    <string name="mode_section_features">While active</string>
-    <string name="mode_section_freeze">Freeze apps</string>
+    <string name="mode_section_features">Mientras está activo</string>
+    <string name="mode_section_freeze">Congelar aplicaciones</string>
     <string name="mode_feature_mobile_data">Mobile data</string>
     <string name="mode_feature_show_taps">Show taps</string>
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
     <string name="mode_copy_id">Copy mode ID</string>
-    <string name="mode_section_conditions">Turn on automatically</string>
+    <string name="mode_section_conditions">Activarse automáticamente</string>
     <string name="mode_condition_add">Add condition</string>
     <string name="mode_condition_place">At a location</string>
     <string name="mode_condition_working_location_named">Working at %1$s</string>
@@ -57,8 +57,12 @@
     <string name="mode_linked_to">Linked to %1$s</string>
     <string name="mode_owned">Essentials mode</string>
     <string name="tab_modes_desc">Turn Essentials and system modes into routines</string>
-    <string name="about_desc_tab_modes">Modes build on Android\'s own Modes, the ones you see in Quick Settings and Settings.\n\nWhile a mode is on, Essentials can switch features and system settings on or off, freeze apps by tag or category, run your own actions and start an Are we there yet? trip. Everything is put back when the mode ends.\n\nModes can turn on by themselves from a schedule, calendar events or your working location, Wi-Fi, Bluetooth, a place, charging or Android Auto. You can also link existing system modes like Bedtime.</string>
-    <string name="how_to_use_tab_modes">Tap + to create a mode or link a system mode. Open a mode to choose what turns it on and what it changes. Use the switch to turn it on or off yourself.</string>
+    <string name="about_desc_tab_modes">Los Modos se basan en los modos nativos de Android, los mismos que puedes encontrar en los Ajustes rápidos y en la aplicación Configuración.
+
+Mientras un modo está activado, Essentials puede activar o desactivar funciones y ajustes del sistema, congelar aplicaciones según etiquetas o categorías, ejecutar tus propias acciones e iniciar un viaje de ¿Ya llegamos? Cuando el modo finaliza, todos los cambios se revierten y el dispositivo vuelve a su estado anterior.
+
+Los modos pueden activarse automáticamente mediante horarios programados, eventos del calendario o tu ubicación de trabajo, conexiones Wi-Fi o Bluetooth, ubicaciones específicas, cuando el dispositivo comienza a cargarse o Android Auto. También puedes vincular los modos existentes del sistema, como el modo Descanso (Bedtime).</string>
+    <string name="how_to_use_tab_modes">Pulsa + para crear un modo o vincular un modo de sistema. Abre un modo para elegir qué lo activa y qué cambia. Usa el interruptor para encenderlo o desactivarlo tú mismo.</string>
     <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
     <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
@@ -95,8 +99,8 @@
     <string name="setting_pitch_black_theme_title">Tema negro absoluto</string>
     <string name="setting_app_color_title">Color de la app</string>
     <string name="setting_use_system_font_title">Usar fuente del sistema</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
+    <string name="app_color_variant_soft">Suave</string>
+    <string name="app_color_variant_bright">Brillante</string>
     <string name="app_color_variant_neutral">Neutral</string>
     <string name="setting_pitch_black_theme_desc">Utiliza un fondo negro puro en el modo oscuro</string>
     <string name="settings_section_haptic">Retroalimentación háptica</string>
@@ -806,7 +810,7 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="location_reached_tracking_now">Seguimiento en curso</string>
     <string name="location_reached_restart_btn">Reiniciar</string>
     <string name="location_reached_instructional_desc">Comparte las coordenadas (Pin colocado) desde Google Maps con Essentials para guardarlas como destino.\n\nLa distancia mostrada es la distancia directa al destino, no la distancia por carretera.\n\nToma todos los cálculos de tiempo y distancia con cautela, ya que no siempre son precisos.</string>
-    <string name="tile_location_reached">¿Ya hemos llegado?</string>
+    <string name="tile_location_reached">¿Ya llegamos?</string>
     <string name="location_reached_pause">Pausar</string>
     <string name="location_reached_resume">Reanudar</string>
     <string name="location_reached_radius_label">Radio: %1$d m</string>
@@ -1480,7 +1484,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
     <string name="label_none">None</string>
-    <string name="wallpaper_album_art_link">Album art on wallpaper</string>
+    <string name="wallpaper_album_art_link">Portada de álbum sobre el fondo de pantalla</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
     <string name="live_wallpaper_video_title">Vídeo</string>
     <string name="btn_apply">Aplicar</string>
@@ -1694,6 +1698,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="feat_circle_to_search_gesture_width_desc">Ajuste el ancho del área táctil en la parte inferior.</string>
     <string name="feat_circle_to_search_gesture_width_title">Ancho de la zona de gestos</string>
     <string name="label_motion_blur">Desenfoque de movimiento</string>
+    <string name="label_seasonal_effects">Efectos de temporada</string>
     <string name="crash_logs_title">Reportes de errores</string>
     <string name="crash_logs_desc">Mira y comparte los reportes de errores recientes</string>
     <string name="settings_translated_texts">Traducido</string>
@@ -1909,7 +1914,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="settings_genai_automation_title">Activar el uso de GenAI</string>
     <string name="label_ripple_animation">Animación de onda</string>
     <string name="haptic_mode_stronger">Fuerte</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Diseño de la interfaz </string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -2092,6 +2097,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_media_bubble_title">Mostrar como burbuja</string>
     <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="island_media_keep_expanded_title">Mantener expandido</string>
     <string name="island_transparency_title">Transparencia de la isla </string>
     <string name="island_transparency_intensity_title">Intensidad</string>
     <string name="island_backdrop_blur_title">Blur de fondo </string>
@@ -2142,7 +2148,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="flashlight_pulse_disable_on_dnd_title">No usar en No Molestar</string>
     <string name="hilight_only_screen_off_title">Solo si la pantalla esta apagada</string>
     <string name="diy_wait_duration">Duracion</string>
-    <string name="island_notif_lock_hidden_title">Hidden</string>
+    <string name="island_notif_lock_hidden_title">Oculto</string>
     <string name="text_snippets_how_to_use">1. Activa los fragmentos de texto y concede el permiso de Accesibilidad para que los atajos puedan expandirse en cualquier aplicación.
 
 2. Elige un prefijo activador : ; : @@  o un espacio.
@@ -2184,7 +2190,7 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_gesture_hints_title">Mostrar pistas de gestos</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
     <string name="diy_action_location_on">Turn On Location</string>
     <string name="diy_action_location_off">Turn Off Location</string>
@@ -2211,8 +2217,8 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="island_starlink_alert_ethernet">Slow ethernet</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
     <string name="island_persistent_order_title">Orden persistente</string>
-    <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
+    <string name="island_persistent_order_info">Este modo prioriza el orden de los objetos de la isla en lugar de moverlos para lograr el mejor equilibrio. Esto puede provocar un espaciamiento inesperado.</string>
+    <string name="island_timeout_after_marquee_title">Espera a que termine de desplazarse el texto </string>
     <string name="island_calendar_icon_only_title">Icon only</string>
     <string name="config_share_row_title">Share my config</string>
     <string name="config_share_action_share">Share</string>
@@ -2385,10 +2391,10 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
     <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
+    <string name="feat_app_ops_desc">Controla lo que cada aplicación puede hacer</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
     <string name="app_ops_apps_page">Apps</string>
-    <string name="app_ops_ops_page">Operations</string>
+    <string name="app_ops_ops_page">Operaciones</string>
     <string name="app_ops_system_apps">System apps</string>
     <string name="app_ops_scanning">Reading app ops…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
@@ -2496,4 +2502,24 @@ Algunas opciones necesitan permiso de Shizuku o de accesibilidad, y los resultad
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
+    <string name="duo_battery_charging_animation_loop_title">Seguir animando mientras se carga</string>
+    <string name="island_show_device_state_title">Estado del dispositivo</string>
+    <string name="island_device_state_locked">Bloqueado</string>
+    <string name="island_device_state_keep_until_dismiss_title">Mantener visible hasta descartar la pantalla</string>
+    <string name="island_lock_mode_title">Mostrar cuando</string>
+    <string name="island_lock_mode_always">Siempre</string>
+    <string name="island_lock_mode_unlocked_keyguard">Desbloqueado en la pantalla de bloqueo</string>
+    <string name="island_device_state_unlocked">Desbloqueado</string>
+    <string name="island_device_state_desc">Muestra el estado de bloqueo del dispositivo</string>
+    <string name="setting_force_flashlight_controls_title">Forzar la activación de controles de la linterna</string>
+    <string name="setting_force_flashlight_controls_desc">Esto puede estropear la aplicación de la cámara o causar anomalías</string>
+    <string name="island_gesture_visuals_hint">Activa la Hora y la batería para ver los cambios en volumen, brillo y modo de sonido en la isla.</string>
+    <string name="island_notif_queue_title">Cola de notificaciones</string>
+    <string name="island_notif_queue_desc">Previsualizaciones de notificaciones escalonadas</string>
+    <string name="about_desc_aod_wallpaper">Muestra tu fondo de pantalla detrás del reloj en la pantalla Siempre Activa usando una superposición, con opacidad, desenfoque, viñeta y umbral negro ajustables. También puedes elegir una imagen personalizada o mostrar la portada del álbum de la música que se está sonando. 
+
+Esto solo funciona con fondos de pantalla fijos. Los fondos de pantalla en vivo y de vídeo no están soportados. 
+
+Se requiere accesibilidad para dibujar la superposición y se requiere acceso al almacenamiento para leer tu fondo de pantalla actual. El acceso a notificaciones solo es necesario si activas la portada del álbum. </string>
+    <string name="button_remap_power_actions">Acciones personalizadas</string>
 </resources>

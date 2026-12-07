@@ -46,6 +46,10 @@ private class BackdropBlurView(context: Context) : View(context) {
     private var failed = false
     private val setRadius by lazy { blur?.javaClass?.getMethod("setBlurRadius", Int::class.javaPrimitiveType) }
     private val setCorner by lazy { blur?.javaClass?.getMethod("setCornerRadius", Float::class.javaPrimitiveType) }
+    private val setCorners by lazy {
+        val f = Float::class.javaPrimitiveType
+        runCatching { blur?.javaClass?.getMethod("setCornerRadius", f, f, f, f) }.getOrNull()
+    }
 
     init {
         setWillNotDraw(false)
@@ -69,7 +73,12 @@ private class BackdropBlurView(context: Context) : View(context) {
         val visible = frame.alpha > 0f && b.width > 0f && b.height > 0f
         try {
             setRadius?.invoke(d, if (visible) maxRadius.roundToInt() else 0)
-            setCorner?.invoke(d, frame.cornerRadius)
+            val corners = setCorners
+            if (corners != null && frame.bottomCornerRadius != frame.cornerRadius) {
+                corners.invoke(d, frame.cornerRadius, frame.cornerRadius, frame.bottomCornerRadius, frame.bottomCornerRadius)
+            } else {
+                setCorner?.invoke(d, frame.cornerRadius)
+            }
         } catch (_: Throwable) {
         }
         d.alpha = if (visible) 255 else 0
