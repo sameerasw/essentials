@@ -131,44 +131,28 @@ object ShizukuUtils {
         }
     }
 
-    fun runCommand(command: String) {
-        if (!hasPermission() || !isBinderAlive) return
+    fun runCommand(command: String): Boolean {
+        if (!hasPermission() || !isBinderAlive) return false
 
-        val service = IShizukuService.Stub.asInterface(binder)
-        try {
+        val service = IShizukuService.Stub.asInterface(binder) ?: return false
+        return try {
             val process = service.newProcess(arrayOf("sh", "-c", command), null, "/")
-            process?.waitFor()
+            process?.waitFor() == 0
         } catch (
             @Suppress("UNUSED_PARAMETER") e: Exception,
         ) {
-            // Command execution failed
+            false
         }
     }
 
     fun grantWriteSecureSettingsPermission(): Boolean {
         if (!hasPermission() || !isBinderAlive) return false
-
-        return try {
-            runCommand("pm grant com.sameerasw.essentials android.permission.WRITE_SECURE_SETTINGS")
-            true
-        } catch (
-            @Suppress("UNUSED_PARAMETER") e: Exception,
-        ) {
-            false
-        }
+        return runCommand("pm grant com.sameerasw.essentials android.permission.WRITE_SECURE_SETTINGS")
     }
 
     fun grantBatteryStatsPermission(): Boolean {
         if (!hasPermission() || !isBinderAlive) return false
-
-        return try {
-            runCommand("pm grant com.sameerasw.essentials android.permission.BATTERY_STATS")
-            true
-        } catch (
-            @Suppress("UNUSED_PARAMETER") e: Exception,
-        ) {
-            false
-        }
+        return runCommand("pm grant com.sameerasw.essentials android.permission.BATTERY_STATS")
     }
 
     fun getSystemBinder(name: String): IBinder? {
