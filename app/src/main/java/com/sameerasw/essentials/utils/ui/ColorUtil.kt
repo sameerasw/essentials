@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
 import com.sameerasw.essentials.ui.theme.LocalUiDesign
 import com.sameerasw.essentials.ui.theme.UiDesign
 import kotlin.math.abs
@@ -76,7 +77,13 @@ object ColorUtil {
         android.graphics.Color.colorToHSV(getPastelColorFor(key).toArgb(), hsv)
         hsv[1] = 0.78f
         hsv[2] = 0.88f
-        return Color(android.graphics.Color.HSVToColor(hsv))
+        var color = android.graphics.Color.HSVToColor(hsv)
+        // Ensure white icon foregrounds maintain >= 3.0:1 WCAG contrast on bright hues.
+        while (hsv[2] > 0.25f && ColorUtils.calculateContrast(android.graphics.Color.WHITE, color) < 3.0) {
+            hsv[2] = (hsv[2] - 0.04f).coerceAtLeast(0.25f)
+            color = android.graphics.Color.HSVToColor(hsv)
+        }
+        return Color(color)
     }
 
     @Composable
