@@ -102,6 +102,7 @@ fun FeatureCard(
     iconTint: androidx.compose.ui.graphics.Color? = null,
     oneUiAppIcon: Boolean = false,
     whatsNewId: String? = null,
+    colorKey: Any? = null,
 ) {
     val useAppIcon = oneUiAppIcon && LocalUiDesign.current == UiDesign.ONE_UI
     val selectedContainer by androidx.compose.animation.animateColorAsState(
@@ -151,9 +152,11 @@ fun FeatureCard(
             is String -> title
             else -> ""
         }
+    // Use the stable resource ID (or explicit colorKey) so icon colors stay consistent across locales.
+    val resolvedColorKey = colorKey ?: if (title is Int) title else resolvedTitle
     val appIconBrush =
-        remember(resolvedTitle) {
-            val base = ColorUtil.getAppIconColorFor(resolvedTitle)
+        remember(resolvedColorKey) {
+            val base = ColorUtil.getAppIconColorFor(resolvedColorKey)
             Brush.linearGradient(
                 colors = listOf(lerp(base, Color.White, 0.22f), base),
                 start = Offset.Zero,
@@ -200,7 +203,7 @@ fun FeatureCard(
                                 Modifier
                                     .size(40.dp)
                                     .background(
-                                        color = ColorUtil.iconContainerColor(resolvedTitle),
+                                        color = ColorUtil.iconContainerColor(resolvedColorKey),
                                         shape = CircleShape,
                                     )
                             } else {
@@ -237,7 +240,7 @@ fun FeatureCard(
                                         contentDescription = resolvedTitle,
                                         modifier = Modifier.size(iconSize),
                                         colorFilter = ColorFilter.tint(
-                                            if (useAppIcon) Color.White else iconTint ?: ColorUtil.iconTintColor(resolvedTitle)
+                                            if (useAppIcon) Color.White else iconTint ?: ColorUtil.iconTintColor(resolvedColorKey)
                                         ),
                                     )
                                 } else {
@@ -245,7 +248,7 @@ fun FeatureCard(
                                         painter = painterResource(id = R.drawable.rounded_settings_24),
                                         contentDescription = resolvedTitle,
                                         modifier = Modifier.size(iconSize),
-                                        tint = if (useAppIcon) Color.White else iconTint ?: ColorUtil.iconTintColor(resolvedTitle),
+                                        tint = if (useAppIcon) Color.White else iconTint ?: ColorUtil.iconTintColor(resolvedColorKey),
                                     )
                                 }
                             }
