@@ -42,8 +42,8 @@ class CompactGestureController(
 
     override val longPressOpensBrief get() =
         !likeWhilePlaying && (
-            settings.getIslandLongPressAction() is Action.ShowIslandBrief ||
-                (settings.getIslandLongPressAction() == null && settings.isIslandLegacyBriefGestureFallback())
+            settings.isIslandLegacyBriefGestureFallback() ||
+                settings.getIslandLongPressAction() is Action.ShowIslandBrief
             )
 
     override val hasLongPress get() =
@@ -78,14 +78,11 @@ class CompactGestureController(
             execute(Action.LikeCurrentSong)
             return
         }
-        val configured = settings.getIslandLongPressAction()
-        if (configured != null) {
-            runConfiguredAction(configured)
-            return
-        }
         if (settings.isIslandLegacyBriefGestureFallback()) {
             openBrief()
+            return
         }
+        settings.getIslandLongPressAction()?.let(::runConfiguredAction)
     }
 
     private fun runConfiguredAction(action: Action) {

@@ -289,13 +289,14 @@ fun IslandInteractionsSettingsUI(
             IconToggleItem(
                 iconRes = R.drawable.rounded_front_hand_24,
                 title = stringResource(R.string.duo_action_long_press_title),
-                description = viewModel.islandLongPressAction.value?.let { stringResource(it.title) }
-                    ?: if (legacyBriefOnLongPress) {
-                        stringResource(R.string.island_brief_title)
-                    } else {
-                        stringResource(R.string.duo_action_none)
-                    },
+                description = if (legacyBriefOnLongPress) {
+                    stringResource(R.string.island_brief_title)
+                } else {
+                    viewModel.islandLongPressAction.value?.let { stringResource(it.title) }
+                        ?: stringResource(R.string.duo_action_none)
+                },
                 showToggle = false,
+                enabled = !legacyBriefOnLongPress,
                 onClick = {
                     HapticUtil.performVirtualKeyHaptic(view)
                     pickingGesture = "long_press"

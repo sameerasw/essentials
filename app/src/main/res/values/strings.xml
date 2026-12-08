@@ -3396,7 +3396,7 @@
     <string name="island_section_gestures">Gestures</string>
     <string name="island_action_single_tap_title">Single tap</string>
     <string name="island_action_triple_tap_title">Triple tap</string>
-    <string name="island_gestures_notch_hint">Tap and hold gestures trigger on the notch camera dot</string>
+    <string name="island_gestures_notch_hint">Tap gestures trigger on the notch camera dot. Long press triggers anywhere on the compact island.</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Attachments</string>
