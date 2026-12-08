@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">Розблоковано</string>
     <string name="island_device_state_desc">Показувати стан блокування пристрою</string>
     <string name="label_seasonal_effects">Сезонні ефекти</string>
+    <string name="label_sort">Сортувати</string>
+    <string name="freeze_sort_name">Назва</string>
+    <string name="freeze_sort_install_time">Час встановлення</string>
 </resources>

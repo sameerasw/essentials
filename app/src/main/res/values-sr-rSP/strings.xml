@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">Откључано</string>
     <string name="island_device_state_desc">Прикажи стање закључавања уређаја</string>
     <string name="label_seasonal_effects">Сезонски ефекти</string>
+    <string name="label_sort">Сортирај</string>
+    <string name="freeze_sort_name">Назив</string>
+    <string name="freeze_sort_install_time">Време инсталације</string>
 </resources>

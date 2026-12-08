@@ -2432,4 +2432,7 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="about_desc_screenshots">Deixa sua galeria livre de capturas de tela de uso único. Capturas compartilhadas podem ser enviadas à lixeira logo após o envio ou um pouquinho mais tarde, e cada captura nova pode ser enviada à lixeira automaticamente após alguns dias exceto se você optar por mantê-la a partir da notificação ou Favoritá-la no Fotos. Capturas na lixeira podem ser restauradas a partir do Files ou do Fotos por 30 dias.</string>
     <string name="location_reached_coordinates">Coordenadas</string>
     <string name="watermark_border">Borda</string>
+    <string name="label_sort">Ordenar</string>
+    <string name="freeze_sort_name">Nome</string>
+    <string name="freeze_sort_install_time">Data de instalação</string>
 </resources>

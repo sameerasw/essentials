@@ -1840,4 +1840,7 @@
     <string name="island_lock_mode_unlocked_keyguard">Ξεκλείδωτο στην οθόνη κλειδώματος</string>
     <string name="island_device_state_unlocked">Ξεκλείδωτο</string>
     <string name="island_device_state_desc">Εμφάνιση κατάστασης κλειδώματος της συσκευής</string>
+    <string name="label_sort">Ταξινόμηση</string>
+    <string name="freeze_sort_name">Όνομα</string>
+    <string name="freeze_sort_install_time">Ώρα εγκατάστασης</string>
 </resources>

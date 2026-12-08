@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">Naka-unlock</string>
     <string name="island_device_state_desc">Ipakita ang lock state ng device mo</string>
     <string name="label_seasonal_effects">Mga seasonal effect</string>
+    <string name="label_sort">Pagbukud-bukurin</string>
+    <string name="freeze_sort_name">Pangalan</string>
+    <string name="freeze_sort_install_time">Oras ng pag-install</string>
 </resources>

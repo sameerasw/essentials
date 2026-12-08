@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">അൺലോക്ക് ചെയ്തു</string>
     <string name="island_device_state_desc">ഉപകരണത്തിന്റെ ലോക്ക് നില കാണിക്കുക</string>
     <string name="label_seasonal_effects">സീസണൽ ഇഫക്റ്റുകൾ</string>
+    <string name="label_sort">ക്രമീകരിക്കുക</string>
+    <string name="freeze_sort_name">പേര്</string>
+    <string name="freeze_sort_install_time">ഇൻസ്റ്റാൾ ചെയ്ത സമയം</string>
 </resources>

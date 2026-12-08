@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">திறக்கப்பட்டது</string>
     <string name="island_device_state_desc">உங்கள் சாதனத்தின் பூட்டு நிலையைக் காட்டு</string>
     <string name="label_seasonal_effects">பருவகால விளைவுகள்</string>
+    <string name="label_sort">வரிசைப்படுத்து</string>
+    <string name="freeze_sort_name">பெயர்</string>
+    <string name="freeze_sort_install_time">நிறுவிய நேரம்</string>
 </resources>

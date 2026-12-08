@@ -2671,4 +2671,7 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_lock_mode_unlocked_keyguard">Đã mở khóa trên màn hình khóa</string>
     <string name="island_device_state_unlocked">Đã mở khóa</string>
     <string name="island_device_state_desc">Hiển thị trạng thái khóa của thiết bị</string>
+    <string name="label_sort">Sắp xếp</string>
+    <string name="freeze_sort_name">Tên</string>
+    <string name="freeze_sort_install_time">Thời gian cài đặt</string>
 </resources>

@@ -1820,4 +1820,7 @@
     <string name="island_device_state_unlocked">අගුළු හැර ඇත</string>
     <string name="island_device_state_desc">ඔබේ උපාංගයේ අගුළු තත්ත්වය පෙන්වන්න</string>
     <string name="label_seasonal_effects">සෘතුමය ප්‍රයෝග</string>
+    <string name="label_sort">වර්ග කරන්න</string>
+    <string name="freeze_sort_name">නම</string>
+    <string name="freeze_sort_install_time">ස්ථාපනය කළ වේලාව</string>
 </resources>

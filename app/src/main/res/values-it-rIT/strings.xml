@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">Sbloccato</string>
     <string name="island_device_state_desc">Mostra lo stato di blocco del dispositivo</string>
     <string name="label_seasonal_effects">Effetti stagionali</string>
+    <string name="label_sort">Ordina</string>
+    <string name="freeze_sort_name">Nome</string>
+    <string name="freeze_sort_install_time">Data di installazione</string>
 </resources>

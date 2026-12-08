@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">Déverrouillé</string>
     <string name="island_device_state_desc">Afficher l\'état de verrouillage de l\'appareil</string>
     <string name="label_seasonal_effects">Effets saisonniers</string>
+    <string name="label_sort">Trier</string>
+    <string name="freeze_sort_name">Nom</string>
+    <string name="freeze_sort_install_time">Date d’installation</string>
 </resources>

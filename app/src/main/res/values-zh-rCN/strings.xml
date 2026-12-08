@@ -2442,4 +2442,7 @@
     <string name="island_device_state_unlocked">已解锁</string>
     <string name="island_device_state_desc">显示设备的锁定状态</string>
     <string name="label_seasonal_effects">季节特效</string>
+    <string name="label_sort">排序</string>
+    <string name="freeze_sort_name">名称</string>
+    <string name="freeze_sort_install_time">安装时间</string>
 </resources>

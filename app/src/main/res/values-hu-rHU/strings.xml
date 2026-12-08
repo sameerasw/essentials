@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">Feloldva</string>
     <string name="island_device_state_desc">Az eszköz zárolási állapotának megjelenítése</string>
     <string name="label_seasonal_effects">Szezonális effektek</string>
+    <string name="label_sort">Rendezés</string>
+    <string name="freeze_sort_name">Név</string>
+    <string name="freeze_sort_install_time">Telepítés ideje</string>
 </resources>

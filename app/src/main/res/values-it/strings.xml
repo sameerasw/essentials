@@ -2131,4 +2131,7 @@ con il ❤️ da 🇱🇰</string>
     <string name="tile_restart_systemui">Riavvio di UI Sistema</string>
     <string name="tile_haptics">Aptici</string>
     <string name="cat_sync">Sincronizzazione</string>
+    <string name="label_sort">Ordina</string>
+    <string name="freeze_sort_name">Nome</string>
+    <string name="freeze_sort_install_time">Data di installazione</string>
 </resources>

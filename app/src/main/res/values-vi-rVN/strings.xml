@@ -2055,4 +2055,7 @@
     <string name="island_device_state_unlocked">Đã mở khóa</string>
     <string name="island_device_state_desc">Hiển thị trạng thái khóa của thiết bị</string>
     <string name="label_seasonal_effects">Hiệu ứng theo mùa</string>
+    <string name="label_sort">Sắp xếp</string>
+    <string name="freeze_sort_name">Tên</string>
+    <string name="freeze_sort_install_time">Thời gian cài đặt</string>
 </resources>

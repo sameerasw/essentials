@@ -2522,4 +2522,7 @@ Esto solo funciona con fondos de pantalla fijos. Los fondos de pantalla en vivo 
 
 Se requiere accesibilidad para dibujar la superposición y se requiere acceso al almacenamiento para leer tu fondo de pantalla actual. El acceso a notificaciones solo es necesario si activas la portada del álbum. </string>
     <string name="button_remap_power_actions">Acciones personalizadas</string>
+    <string name="label_sort">Ordenar</string>
+    <string name="freeze_sort_name">Nombre</string>
+    <string name="freeze_sort_install_time">Fecha de instalación</string>
 </resources>

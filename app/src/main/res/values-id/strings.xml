@@ -562,4 +562,7 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_device_state_unlocked">Tidak terkunci</string>
     <string name="island_device_state_desc">Tampilkan status kunci perangkat</string>
     <string name="label_seasonal_effects">Efek musiman</string>
+    <string name="label_sort">Urutkan</string>
+    <string name="freeze_sort_name">Nama</string>
+    <string name="freeze_sort_install_time">Waktu pemasangan</string>
 </resources>

@@ -1802,4 +1802,7 @@
     <string name="island_device_state_unlocked">Odemčeno</string>
     <string name="island_device_state_desc">Zobrazit stav zamčení zařízení</string>
     <string name="label_seasonal_effects">Sezónní efekty</string>
+    <string name="label_sort">Seřadit</string>
+    <string name="freeze_sort_name">Název</string>
+    <string name="freeze_sort_install_time">Čas instalace</string>
 </resources>

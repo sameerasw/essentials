@@ -9,6 +9,11 @@
 
 package com.sameerasw.essentials.ui.composables
 
+import com.sameerasw.essentials.domain.model.FreezeSort
+import androidx.compose.runtime.produceState
+import java.io.File
+import android.content.pm.PackageManager
+import android.content.Context
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.WhatIsThisButton
 import androidx.compose.foundation.clickable
@@ -155,9 +160,14 @@ fun FreezeGridUI(
 
     var selectedTagId by rememberSaveable { mutableStateOf<String?>(null) }
 
+    val freezeSort by viewModel.freezeSort
+    val sortedApps by produceState(pickedApps, pickedApps, freezeSort) {
+        value = withContext(Dispatchers.IO) { sortFreezeApps(context, pickedApps, freezeSort) }
+    }
+
     val filteredApps =
-        remember(pickedApps, searchQuery, selectedTagId, freezeAppTagMap) {
-            var list = pickedApps
+        remember(sortedApps, searchQuery, selectedTagId, freezeAppTagMap) {
+            var list = sortedApps
             val filterTagId = selectedTagId
             if (!filterTagId.isNullOrEmpty()) {
                 list =
@@ -397,54 +407,55 @@ fun FreezeGridUI(
                     }
                 }
 
-                if (freezeTags.isNotEmpty()) {
-                    item(key = "tags") {
-                        LazyRow(
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            items(freezeTags) { tag ->
-                                val isSelected = selectedTagId == tag.id
-                                val color = tagColors[tag.id] ?: MaterialTheme.colorScheme.primary
-                                val iconResId =
-                                    remember(tag.iconName) {
-                                        context.resources.getIdentifier(tag.iconName, "drawable", context.packageName)
-                                    }
-                                val richColor = remember(color) { ColorUtil.toRichColor(color) }
+                item(key = "tags") {
+                    LazyRow(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        item(key = "sort") {
+                            FreezeSortChip(selected = freezeSort, onSelect = { viewModel.setFreezeSort(it) })
+                        }
+                        items(freezeTags) { tag ->
+                            val isSelected = selectedTagId == tag.id
+                            val color = tagColors[tag.id] ?: MaterialTheme.colorScheme.primary
+                            val iconResId =
+                                remember(tag.iconName) {
+                                    context.resources.getIdentifier(tag.iconName, "drawable", context.packageName)
+                                }
+                            val richColor = remember(color) { ColorUtil.toRichColor(color) }
 
-                                androidx.compose.material3.FilterChip(
-                                    selected = isSelected,
-                                    onClick = {
-                                        HapticUtil.performVirtualKeyHaptic(view)
-                                        selectedTagId = if (isSelected) null else tag.id
-                                    },
-                                    label = { Text(tag.name) },
-                                    shape = if (isSelected) CircleShape else androidx.compose.material3.FilterChipDefaults.shape,
-                                    leadingIcon = {
-                                        if (isSelected) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.rounded_check_24),
-                                                contentDescription = null,
-                                                modifier = Modifier.size(androidx.compose.material3.FilterChipDefaults.IconSize),
-                                            )
-                                        } else {
-                                            Icon(
-                                                painter =
-                                                    painterResource(
-                                                        id = if (iconResId != 0) iconResId else R.drawable.rounded_interests_24,
-                                                    ),
-                                                contentDescription = null,
-                                                tint = richColor,
-                                                modifier = Modifier.size(18.dp),
-                                            )
-                                        }
-                                    },
-                                )
-                            }
+                            androidx.compose.material3.FilterChip(
+                                selected = isSelected,
+                                onClick = {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    selectedTagId = if (isSelected) null else tag.id
+                                },
+                                label = { Text(tag.name) },
+                                shape = if (isSelected) CircleShape else androidx.compose.material3.FilterChipDefaults.shape,
+                                leadingIcon = {
+                                    if (isSelected) {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.rounded_check_24),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(androidx.compose.material3.FilterChipDefaults.IconSize),
+                                        )
+                                    } else {
+                                        Icon(
+                                            painter =
+                                                painterResource(
+                                                    id = if (iconResId != 0) iconResId else R.drawable.rounded_interests_24,
+                                                ),
+                                            contentDescription = null,
+                                            tint = richColor,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    }
+                                },
+                            )
                         }
                     }
                 }
@@ -1018,4 +1029,79 @@ private fun FreezeSplitButton(
             }
         },
     )
+}
+
+@Composable
+private fun FreezeSortChip(
+    selected: FreezeSort,
+    onSelect: (FreezeSort) -> Unit,
+) {
+    val view = LocalView.current
+    var expanded by remember { mutableStateOf(false) }
+
+    Box {
+        androidx.compose.material3.FilterChip(
+            selected = false,
+            onClick = {
+                HapticUtil.performVirtualKeyHaptic(view)
+                expanded = true
+            },
+            label = { Text(stringResource(R.string.label_sort)) },
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(id = R.drawable.rounded_swap_vert_24),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+            },
+        )
+        SegmentedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+        ) {
+            FreezeSort.entries.forEach { sort ->
+                SegmentedDropdownMenuItem(
+                    text = { Text(stringResource(sort.titleRes)) },
+                    onClick = {
+                        expanded = false
+                        onSelect(sort)
+                    },
+                    trailingIcon =
+                        if (sort == selected) {
+                            {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.rounded_check_24),
+                                    contentDescription = null,
+                                )
+                            }
+                        } else {
+                            null
+                        },
+                )
+            }
+        }
+    }
+}
+
+private fun sortFreezeApps(
+    context: Context,
+    apps: List<NotificationApp>,
+    sort: FreezeSort,
+): List<NotificationApp> {
+    if (sort == FreezeSort.NAME) return apps
+    val pm = context.packageManager
+    val keys =
+        apps.associate { app ->
+            app.packageName to
+                runCatching {
+                    val info = pm.getPackageInfo(app.packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES)
+                    if (sort == FreezeSort.INSTALL_TIME) {
+                        info.firstInstallTime
+                    } else {
+                        val appInfo = info.applicationInfo!!
+                        (listOf(appInfo.sourceDir) + appInfo.splitSourceDirs.orEmpty()).sumOf { File(it).length() }
+                    }
+                }.getOrDefault(0L)
+        }
+    return apps.sortedByDescending { keys[it.packageName] }
 }

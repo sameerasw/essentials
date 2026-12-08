@@ -614,6 +614,7 @@ class MainViewModel : ViewModel() {
     val freezeTags = mutableStateOf<List<com.sameerasw.essentials.domain.model.AppTag>>(emptyList())
     val freezeAppTagMap = mutableStateOf<Map<String, List<String>>>(emptyMap())
     val isFreezeTagColorCodedEnabled = mutableStateOf(false)
+    val freezeSort = mutableStateOf(com.sameerasw.essentials.domain.model.FreezeSort.NAME)
 
     // Search state
     val searchQuery = mutableStateOf("")
@@ -2989,6 +2990,10 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_SHOW_IN_LAUNCHER, true)
         freezeTags.value = settingsRepository.getFreezeTags()
         freezeAppTagMap.value = settingsRepository.getFreezeAppTagMap()
+        val savedSort = settingsRepository.getString(SettingsRepository.KEY_FREEZE_SORT)
+        freezeSort.value =
+            com.sameerasw.essentials.domain.model.FreezeSort.entries.firstOrNull { it.name == savedSort }
+                ?: com.sameerasw.essentials.domain.model.FreezeSort.NAME
         isFreezeTagColorCodedEnabled.value =
             settingsRepository.getBoolean(
                 SettingsRepository.KEY_FREEZE_TAG_COLOR_CODED_ENABLED,
@@ -9370,6 +9375,11 @@ class MainViewModel : ViewModel() {
             SettingsRepository.KEY_FREEZE_TAG_COLOR_CODED_ENABLED,
             enabled,
         )
+    }
+
+    fun setFreezeSort(sort: com.sameerasw.essentials.domain.model.FreezeSort) {
+        freezeSort.value = sort
+        settingsRepository.putString(SettingsRepository.KEY_FREEZE_SORT, sort.name)
     }
 
     private fun sameFreezeApps(
