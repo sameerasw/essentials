@@ -155,6 +155,9 @@ class LiveWallpaperService : WallpaperService() {
         private var clockShownText: String? = null
         private var clockPreviousText: String? = null
         private var clockChangeStart = 0L
+        private var clockEnterProgress = 1f
+        private var clockEnterPending = false
+        private var clockEnterAnimator: ValueAnimator? = null
         private val clockEasing = PathInterpolator(0.2f, 0f, 0f, 1f)
 
         private val livePrefsListener =
@@ -231,12 +234,14 @@ class LiveWallpaperService : WallpaperService() {
                         Intent.ACTION_USER_PRESENT -> {
                             exoPlayer?.play()
                             // keyguard can still report locked while USER_PRESENT is delivered
+                            playClockEntrance()
                             animateRevealTo(if (revealAllowed()) 1f else 0f)
                             animateZoomTo(0f, ZOOM_OUT_DURATION)
                             animateArtTo(artTarget(locked = false))
                         }
 
                         Intent.ACTION_SCREEN_OFF -> {
+                            holdClockEntrance()
                             setRevealImmediately(0f)
                             setZoomImmediately(0f)
                             setArtImmediately(artTarget(locked = true))
@@ -258,9 +263,11 @@ class LiveWallpaperService : WallpaperService() {
                         Intent.ACTION_SCREEN_ON -> {
                             setArtImmediately(artTarget())
                             if (keyguardManager.isKeyguardLocked) {
+                                holdClockEntrance()
                                 setRevealImmediately(0f)
                                 if (zoomAllowed()) animateZoomTo(1f, ZOOM_IN_DURATION)
                             } else {
+                                playClockEntrance()
                                 animateRevealTo(revealTarget())
                             }
 
@@ -467,6 +474,9 @@ class LiveWallpaperService : WallpaperService() {
                     if (!keyguardManager.isKeyguardLocked) {
                         zoomAnimator?.cancel()
                         zoomProgress = 0f
+                        playClockEntrance()
+                    } else {
+                        holdClockEntrance()
                     }
                     artAnimator?.cancel()
                     artProgress = artTarget()
@@ -533,6 +543,9 @@ class LiveWallpaperService : WallpaperService() {
             } else {
                 imageMode = false
                 imageLoadJob?.cancel()
+                clockEnterAnimator?.cancel()
+                clockEnterPending = false
+                clockEnterProgress = 1f
                 revealAnimator?.cancel()
                 zoomAnimator?.cancel()
                 zoomProgress = 0f
@@ -596,6 +609,29 @@ class LiveWallpaperService : WallpaperService() {
             revealAnimator?.cancel()
             revealProgress = value
             drawImage()
+        }
+
+        private fun holdClockEntrance() {
+            if (isPreview) return
+            clockEnterAnimator?.cancel()
+            clockEnterProgress = 0f
+            clockEnterPending = true
+        }
+
+        private fun playClockEntrance() {
+            if (!imageMode || !clockEnterPending || !isVisible) return
+            clockEnterPending = false
+            clockEnterAnimator =
+                ValueAnimator.ofFloat(0f, 1f).apply {
+                    startDelay = CLOCK_ENTER_DELAY
+                    duration = CLOCK_ENTER_DURATION
+                    interpolator = clockEasing
+                    addUpdateListener {
+                        clockEnterProgress = it.animatedValue as Float
+                        requestDraw()
+                    }
+                    start()
+                }
         }
 
         private fun zoomAllowed(): Boolean = !isPreview && repository.isLiveWallpaperZoomEffectEnabled()
@@ -1041,7 +1077,7 @@ class LiveWallpaperService : WallpaperService() {
                 val showDock =
                     revealProgress > 0f && dockAlpha > 0f && dock != null && !isPreview &&
                         repository.isLiveWallpaperDockEnabled()
-                val showClock = revealProgress > 0f && repository.isLiveWallpaperClockEnabled()
+                val showClock = revealProgress > 0f && clockEnterProgress > 0f && repository.isLiveWallpaperClockEnabled()
                 val legacyBlur = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
                 if (legacyBlur && (showEdges || showDock || showClock)) ensureBlurLayer(bitmap, matrix, width, height)
                 if (showEdges) {
@@ -1158,7 +1194,8 @@ class LiveWallpaperService : WallpaperService() {
         ) {
             val text = LiveWallpaperClock.format(repository.isLiveWallpaperClock24h())
             val style = autoStyle(width, height) ?: LiveWallpaperClock.style(repository, resources.displayMetrics.density)
-            val reveal = revealProgress.coerceIn(0f, 1f)
+            val reveal = (revealProgress * clockEnterProgress).coerceIn(0f, 1f)
+            val enterOffset = (1f - clockEnterProgress) * CLOCK_ENTER_RISE_DP * resources.displayMetrics.density
             val shown = clockShownText
             if (shown != null && shown != text) {
                 clockPreviousText = shown
@@ -1176,7 +1213,8 @@ class LiveWallpaperService : WallpaperService() {
                     clockPathKey = key
                     LiveWallpaperClock.buildPath(clockPaint, text, style, width, height, clockPath)
                 }
-                drawGlass(canvas, clockPath, glass, reveal, width, height)
+                clockPath.offset(0f, enterOffset, clockCharPath)
+                drawGlass(canvas, clockCharPath, glass, reveal, width, height)
                 return
             }
 
@@ -1185,15 +1223,15 @@ class LiveWallpaperService : WallpaperService() {
             for (index in text.indices) {
                 val unchanged = previous.length == text.length && previous[index] == text[index]
                 if (unchanged) {
-                    LiveWallpaperClock.buildCharPath(clockPaint, text, index, style, width, height, 0f, clockCharPath)
+                    LiveWallpaperClock.buildCharPath(clockPaint, text, index, style, width, height, enterOffset, clockCharPath)
                     drawGlass(canvas, clockCharPath, glass, reveal, width, height)
                     continue
                 }
                 if (index < previous.length) {
-                    LiveWallpaperClock.buildCharPath(clockPaint, previous, index, style, width, height, -rise * t, clockCharPath)
+                    LiveWallpaperClock.buildCharPath(clockPaint, previous, index, style, width, height, enterOffset - rise * t, clockCharPath)
                     drawGlass(canvas, clockCharPath, glass, reveal * (1f - t), width, height)
                 }
-                LiveWallpaperClock.buildCharPath(clockPaint, text, index, style, width, height, rise * (1f - t), clockCharPath)
+                LiveWallpaperClock.buildCharPath(clockPaint, text, index, style, width, height, enterOffset + rise * (1f - t), clockCharPath)
                 drawGlass(canvas, clockCharPath, glass, reveal * t, width, height)
             }
             clockPathKey = null
@@ -1343,6 +1381,8 @@ class LiveWallpaperService : WallpaperService() {
 
         override fun onSurfaceDestroyed(holder: SurfaceHolder) {
             surfaceReady = false
+            clockEnterAnimator?.cancel()
+            if (!clockEnterPending) clockEnterProgress = 1f
             revealAnimator?.cancel()
             zoomAnimator?.cancel()
             dockAnimator?.cancel()
@@ -1370,6 +1410,7 @@ class LiveWallpaperService : WallpaperService() {
             revealAnimator?.cancel()
             zoomAnimator?.cancel()
             dockAnimator?.cancel()
+            clockEnterAnimator?.cancel()
             Choreographer.getInstance().removeFrameCallback(frameCallback)
             scope.cancel()
             clearImageState()
@@ -1444,6 +1485,9 @@ class LiveWallpaperService : WallpaperService() {
         private const val BLUR_RADIUS_DP = 28f
         private const val CLOCK_CHANGE_DURATION = 650L
         private const val CLOCK_CHANGE_RISE = 0.45f
+        private const val CLOCK_ENTER_DELAY = 120L
+        private const val CLOCK_ENTER_DURATION = 900L
+        private const val CLOCK_ENTER_RISE_DP = 48f
         private const val ZOOM_AMOUNT = 0.06f
         private const val IMAGE_HEADROOM = 1.1f
         private const val DOCK_ANIM_DURATION = 320L

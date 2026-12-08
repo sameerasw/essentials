@@ -15,10 +15,10 @@ import kotlin.math.roundToInt
 object WallpaperClockPlacement {
     private const val REFERENCE_TEXT = "08:08"
 
-    private const val MIN_COVERAGE = 0.04f
-    private const val TARGET_COVERAGE = 0.16f
-    private const val MAX_COVERAGE = 0.32f
-    private const val MAX_DIGIT_COVERAGE = 0.5f
+    private const val MIN_COVERAGE = 0.02f
+    private const val TARGET_COVERAGE = 0.09f
+    private const val MAX_COVERAGE = 0.2f
+    private const val MAX_DIGIT_COVERAGE = 0.32f
     private const val TOP_LIMIT = 0.07f
     private const val BOTTOM_LIMIT = 0.72f
     private const val MAX_WIDTH = 0.94f
