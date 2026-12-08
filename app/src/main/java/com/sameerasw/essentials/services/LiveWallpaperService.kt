@@ -1127,6 +1127,7 @@ class LiveWallpaperService : WallpaperService() {
             val padX = repository.getLiveWallpaperDockPaddingX() * density
             val padY = repository.getLiveWallpaperDockPaddingY() * density
             val container = RectF(icons.left - padX, icons.top - padY, icons.right + padX, icons.bottom + padY)
+            if (container.width() <= 0f || container.height() <= 0f) return
             val corner = minOf(container.height() / 2f, repository.getLiveWallpaperDockCornerRadius() * density)
             dockClipPath.reset()
             dockClipPath.addRoundRect(container, corner, corner, Path.Direction.CW)
