@@ -27,7 +27,7 @@ object WallpaperSubjectUtil {
     const val MAX_CLOCK_COVERAGE = 0.6f
 
     private const val CACHE_DIR = "live_wallpaper_subject"
-    private const val CACHE_LIMIT = 4
+    private const val CACHE_LIMIT = 12
     private const val KEY_SAMPLE_SIZE = 32
     private const val COVERAGE_COLUMNS = 32
     private const val COVERAGE_ROWS = 12
@@ -62,6 +62,7 @@ object WallpaperSubjectUtil {
             val dir = File(context.filesDir, CACHE_DIR).apply { mkdirs() }
             val cacheFile = File(dir, "${cacheKey(source)}.png")
             if (cacheFile.exists()) {
+                cacheFile.setLastModified(System.currentTimeMillis())
                 return@withContext if (cacheFile.length() == 0L) null else BitmapFactory.decodeFile(cacheFile.absolutePath)
             }
             if (!installModel(context)) return@withContext null

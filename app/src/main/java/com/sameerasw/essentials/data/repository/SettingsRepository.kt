@@ -1095,6 +1095,7 @@ class SettingsRepository(
         const val KEY_POWER_SAVING_APPLY_ON_BOOT = "power_saving_apply_on_boot"
         const val KEY_UNSPLASH_ACCESS_KEY = "unsplash_access_key"
         const val KEY_WALLPAPER_STAGING_SEEN = "wallpaper_staging_seen"
+        const val KEY_WALLPAPER_STAGING_LIVE_PREVIEW = "wallpaper_staging_live_preview"
         private const val WALLPAPER_STAGING_SEEN_MAX = 300
         const val KEY_EXTERNAL_CONTROL_TOKEN = "external_control_token"
         private val CONFIG_PREF_FILES =

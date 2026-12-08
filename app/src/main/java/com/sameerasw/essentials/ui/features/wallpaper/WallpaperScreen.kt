@@ -2349,6 +2349,48 @@ private fun LiveSettingExpandableSection(
 }
 
 @Composable
+internal fun SavedLiveWallpaperPreview(
+    imageUrl: Any?,
+    repository: SettingsRepository,
+    onTap: () -> Unit,
+) {
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val dockBounds by WallpaperDockBridge.bounds.collectAsState()
+    val showDock =
+        remember { repository.isLiveWallpaperDockEnabled() && PermissionUtils.isAccessibilityServiceEnabled(context) }
+    val showClock = remember { repository.isLiveWallpaperClockEnabled() }
+    val behindSubject =
+        remember { repository.isLiveWallpaperClockBehindSubject() && WallpaperSubjectUtil.isSupported(context) }
+    val clockStyle = remember(density) { LiveWallpaperClock.style(repository, density.density) }
+    val clockNow by produceState(System.currentTimeMillis()) {
+        while (true) {
+            delay(60_000L - System.currentTimeMillis() % 60_000L)
+            value = System.currentTimeMillis()
+        }
+    }
+    LiveWallpaperHomePreview(
+        imageUrl = imageUrl,
+        progressiveBlurEnabled = remember { repository.isLiveWallpaperProgressiveBlurEnabled() },
+        progressiveBlurHeight = remember { repository.getLiveWallpaperProgressiveBlurHeight() },
+        showDock = showDock,
+        dockBounds = dockBounds,
+        dockAnchorCenterYPx = { null },
+        dockPaddingX = remember { repository.getLiveWallpaperDockPaddingX() },
+        dockPaddingY = remember { repository.getLiveWallpaperDockPaddingY() },
+        dockCornerRadius = remember { repository.getLiveWallpaperDockCornerRadius() },
+        showClock = showClock,
+        clockText = LiveWallpaperClock.format(repository.isLiveWallpaperClock24h(), Date(clockNow)),
+        clockStyle = clockStyle,
+        glassOpacity = remember { repository.getLiveWallpaperDockOpacity() },
+        glassBlur = remember { repository.getLiveWallpaperGlassBlur() },
+        glassStrongTint = remember { repository.isLiveWallpaperGlassStrongTint() },
+        clockBehindSubject = behindSubject,
+        onTap = onTap,
+    )
+}
+
+@Composable
 private fun LiveWallpaperHomePreview(
     imageUrl: Any?,
     progressiveBlurEnabled: Boolean,

@@ -12,6 +12,7 @@ package com.sameerasw.essentials.ui.features.wallpaper
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -47,6 +48,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -74,6 +76,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.data.repository.WallpaperStagingRepository
 import com.sameerasw.essentials.domain.model.WallpaperInfo
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.composables.wallpaper.SavedLiveWallpaperPreview
 import com.sameerasw.essentials.ui.components.EssentialsFloatingToolbar
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
@@ -117,6 +120,14 @@ fun WallpaperStagingScreen(
         remember {
             settingsRepository.getBoolean(SettingsRepository.KEY_USE_BLUR, true)
         }
+
+    var isLivePreview by remember {
+        mutableStateOf(settingsRepository.getBoolean(SettingsRepository.KEY_WALLPAPER_STAGING_LIVE_PREVIEW, false))
+    }
+    var areControlsHidden by remember { mutableStateOf(false) }
+    val showControls = !(isLivePreview && areControlsHidden)
+
+    BackHandler(enabled = !showControls) { areControlsHidden = false }
 
     val density = LocalDensity.current
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -252,9 +263,10 @@ fun WallpaperStagingScreen(
             Modifier
                 .fillMaxSize()
                 .progressiveBlur(
-                    blurRadius = if (isBlurEnabled) 40f else 0f,
+                    blurRadius = if (isBlurEnabled && !isLivePreview) 40f else 0f,
                     height = topBlurHeightPx,
                     direction = BlurDirection.TOP,
+                    showGradientOverlay = !isLivePreview,
                 ),
     ) {
         // Main Image Preview
@@ -275,94 +287,107 @@ fun WallpaperStagingScreen(
             }
         } else if (currentPhoto != null) {
             Box(modifier = Modifier.fillMaxSize()) {
-                SubcomposeAsyncImage(
-                    model = currentPhoto.urlMobile,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .progressiveBlur(
-                                blurRadius = if (isBlurEnabled) 40f else 0f,
-                                height = bottomBlurHeightPx,
-                                direction = BlurDirection.BOTTOM,
-                            ),
-                    loading = {
-                        Box(
-                            modifier =
-                                Modifier
-                                    .fillMaxSize()
-                                    .background(MaterialTheme.colorScheme.surfaceContainer),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            LoadingIndicator(modifier = Modifier.size(36.dp))
-                        }
-                    },
-                    error = {
-                        Box(
-                            modifier =
-                                Modifier
-                                    .fillMaxSize()
-                                    .background(MaterialTheme.colorScheme.surfaceContainer),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.rounded_wallpaper_24),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(48.dp),
-                            )
-                        }
-                    },
-                )
-
-                // Top Credits & Status Chip
-                Row(
-                    modifier =
-                        Modifier
-                            .align(Alignment.TopCenter)
-                            .padding(top = statusBarHeight + 16.dp, start = 20.dp, end = 20.dp)
-                            .background(
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-                                shape = CircleShape,
-                            )
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                            .zIndex(3f),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    if (isCurrentStaged) {
-                        Box(
-                            modifier =
-                                Modifier
-                                    .background(MaterialTheme.colorScheme.primary, CircleShape)
-                                    .padding(horizontal = 8.dp, vertical = 3.dp),
-                        ) {
-                            TranslatableText(
-                                stringResId = R.string.wallpaper_staging_staged_badge,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.onPrimary,
-                            )
-                        }
-                    }
-
-                    TranslatableText(
-                        stringResId = R.string.wallpaper_photo_by,
-                        formatArgs = listOf(currentPhoto.authorName),
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                if (isLivePreview) {
+                    SavedLiveWallpaperPreview(
+                        imageUrl = currentPhoto.urlMobile,
+                        repository = settingsRepository,
+                        onTap = {
+                            HapticUtil.performUIHaptic(view)
+                            areControlsHidden = !areControlsHidden
+                        },
+                    )
+                } else {
+                    SubcomposeAsyncImage(
+                        model = currentPhoto.urlMobile,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
                         modifier =
                             Modifier
-                                .clickable {
-                                    HapticUtil.performUIHaptic(view)
-                                    val url = currentPhoto.photoLink.ifBlank { currentPhoto.authorLink }
-                                    if (url.isNotBlank()) {
-                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                                    }
-                                },
+                                .fillMaxSize()
+                                .progressiveBlur(
+                                    blurRadius = if (isBlurEnabled) 40f else 0f,
+                                    height = bottomBlurHeightPx,
+                                    direction = BlurDirection.BOTTOM,
+                                ),
+                        loading = {
+                            Box(
+                                modifier =
+                                    Modifier
+                                        .fillMaxSize()
+                                        .background(MaterialTheme.colorScheme.surfaceContainer),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                LoadingIndicator(modifier = Modifier.size(36.dp))
+                            }
+                        },
+                        error = {
+                            Box(
+                                modifier =
+                                    Modifier
+                                        .fillMaxSize()
+                                        .background(MaterialTheme.colorScheme.surfaceContainer),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.rounded_wallpaper_24),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(48.dp),
+                                )
+                            }
+                        },
                     )
+                }
+
+                // Top Credits & Status Chip
+                if (showControls) {
+                    Row(
+                        modifier =
+                            Modifier
+                                .align(Alignment.TopCenter)
+                                .padding(top = statusBarHeight + 16.dp, start = 20.dp, end = 20.dp)
+                                .background(
+                                    color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
+                                    shape = CircleShape,
+                                )
+                                .padding(horizontal = 16.dp, vertical = 10.dp)
+                                .zIndex(3f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        if (isCurrentStaged) {
+                            Box(
+                                modifier =
+                                    Modifier
+                                        .background(MaterialTheme.colorScheme.primary, CircleShape)
+                                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                            ) {
+                                TranslatableText(
+                                    stringResId = R.string.wallpaper_staging_staged_badge,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.onPrimary,
+                                )
+                            }
+                        }
+
+                        TranslatableText(
+                            stringResId = R.string.wallpaper_photo_by,
+                            formatArgs = listOf(currentPhoto.authorName),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier =
+                                Modifier
+                                    .clickable {
+                                        HapticUtil.performUIHaptic(view)
+                                        val url = currentPhoto.photoLink.ifBlank { currentPhoto.authorLink }
+                                        if (url.isNotBlank()) {
+                                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                                        }
+                                    },
+                        )
+                    }
                 }
             }
         } else {
@@ -405,7 +430,7 @@ fun WallpaperStagingScreen(
 
         
         AnimatedVisibility(
-            visible = isOwner && currentPhoto != null && !isLoading,
+            visible = isOwner && currentPhoto != null && !isLoading && showControls,
             enter = fadeIn() + slideInVertically { it / 2 },
             exit = fadeOut() + slideOutVertically { it / 2 },
             modifier =
@@ -552,28 +577,59 @@ fun WallpaperStagingScreen(
         }
 
         
-        EssentialsFloatingToolbar(
-            title = stringResource(R.string.feat_wallpaper_staging_title),
-            onBackClick = {
-                HapticUtil.performUIHaptic(view)
-                onBack()
-            },
-            fabAction = if (isOwner) {
-                {
-                    HapticUtil.performUIHaptic(view)
-                    tempApiKey = accessKey
-                    showApiKeyDialog = true
-                }
-            } else {
-                null
-            },
-            fabIconRes = R.drawable.rounded_vpn_key_24.takeIf { isOwner },
-            fabContentDescription = stringResource(R.string.wallpaper_staging_set_api_key),
+        AnimatedVisibility(
+            visible = currentPhoto != null && !isLoading && showControls,
+            enter = fadeIn() + slideInVertically { it / 2 },
+            exit = fadeOut() + slideOutVertically { it / 2 },
             modifier =
                 Modifier
                     .align(Alignment.BottomCenter)
-                    .zIndex(1f),
-        )
+                    .padding(bottom = (if (isOwner) 160.dp else 96.dp) + bottomPadding)
+                    .zIndex(2f),
+        ) {
+            ToggleButton(
+                checked = isLivePreview,
+                onCheckedChange = { checked ->
+                    HapticUtil.performUIHaptic(view)
+                    isLivePreview = checked
+                    areControlsHidden = false
+                    settingsRepository.putBoolean(SettingsRepository.KEY_WALLPAPER_STAGING_LIVE_PREVIEW, checked)
+                },
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.rounded_slow_motion_video_24),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                TranslatableText(R.string.wallpaper_staging_live_preview)
+            }
+        }
+
+        if (showControls) {
+            EssentialsFloatingToolbar(
+                title = stringResource(R.string.feat_wallpaper_staging_title),
+                onBackClick = {
+                    HapticUtil.performUIHaptic(view)
+                    onBack()
+                },
+                fabAction = if (isOwner) {
+                    {
+                        HapticUtil.performUIHaptic(view)
+                        tempApiKey = accessKey
+                        showApiKeyDialog = true
+                    }
+                } else {
+                    null
+                },
+                fabIconRes = R.drawable.rounded_vpn_key_24.takeIf { isOwner },
+                fabContentDescription = stringResource(R.string.wallpaper_staging_set_api_key),
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .zIndex(1f),
+            )
+        }
 
         // API Key Modal Dialog
         if (showApiKeyDialog) {
