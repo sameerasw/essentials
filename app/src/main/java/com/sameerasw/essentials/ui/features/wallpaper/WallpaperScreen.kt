@@ -15,7 +15,13 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Matrix
+import android.graphics.Paint
+import android.graphics.Path as AndroidPath
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.Rect as AndroidRect
+import android.graphics.RectF
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
@@ -115,11 +121,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -141,10 +150,14 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.rememberAsyncImagePainter
+import coil.imageLoader
+import coil.request.ImageRequest
+import coil.size.Scale
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.registry.PermissionRegistry
@@ -172,6 +185,7 @@ import com.sameerasw.essentials.ui.navigation.BottomBarSpec
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
+import com.sameerasw.essentials.utils.WallpaperSubjectUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import java.time.Duration
 import java.time.LocalDateTime
@@ -231,6 +245,9 @@ fun WallpaperScreen(
     var clockLetterSpacing by remember { mutableFloatStateOf(repository.getLiveWallpaperClockLetterSpacing()) }
     var clockSlant by remember { mutableFloatStateOf(repository.getLiveWallpaperClockSlant()) }
     var clockGrade by remember { mutableFloatStateOf(repository.getLiveWallpaperClockGrade()) }
+    var clockBehindSubject by remember { mutableStateOf(repository.isLiveWallpaperClockBehindSubject()) }
+    var isSubjectModelInstalling by remember { mutableStateOf(false) }
+    val isSubjectSupported = remember { WallpaperSubjectUtil.isSupported(context) }
     var sheetTopPx by remember { mutableFloatStateOf(Float.NaN) }
     val clockNow by produceState(System.currentTimeMillis()) {
         while (true) {
@@ -755,6 +772,7 @@ fun WallpaperScreen(
                 glassOpacity = dockOpacity,
                 glassBlur = glassBlur,
                 glassStrongTint = glassStrongTint,
+                clockBehindSubject = clockBehindSubject && isSubjectSupported,
                 onTap = {
                     HapticUtil.performUIHaptic(view)
                     isDailyLivePreviewExpanded = false
@@ -1200,6 +1218,32 @@ fun WallpaperScreen(
                                 contentPadding = PaddingValues(0.dp),
                                 modifier = Modifier.fillMaxWidth(),
                             )
+                            if (isSubjectSupported) {
+                                WallpaperSwitchRow(
+                                    titleRes = R.string.live_wallpaper_clock_behind_subject,
+                                    checked = clockBehindSubject,
+                                    loading = isSubjectModelInstalling,
+                                    onCheckedChange = { checked ->
+                                        HapticUtil.performUIHaptic(view)
+                                        if (!checked) {
+                                            clockBehindSubject = false
+                                            repository.setLiveWallpaperClockBehindSubject(false)
+                                        } else {
+                                            isSubjectModelInstalling = true
+                                            coroutineScope.launch {
+                                                val installed = WallpaperSubjectUtil.installModel(context)
+                                                isSubjectModelInstalling = false
+                                                if (installed) {
+                                                    clockBehindSubject = true
+                                                    repository.setLiveWallpaperClockBehindSubject(true)
+                                                } else {
+                                                    Toast.makeText(context, R.string.live_wallpaper_subject_failed, Toast.LENGTH_SHORT).show()
+                                                }
+                                            }
+                                        }
+                                    },
+                                )
+                            }
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_size,
                                 value = clockSize,
@@ -2025,6 +2069,7 @@ private fun WallpaperSwitchRow(
     titleRes: Int,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    loading: Boolean = false,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -2036,7 +2081,11 @@ private fun WallpaperSwitchRow(
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onSurface,
         )
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        if (loading) {
+            LoadingIndicator(modifier = Modifier.size(32.dp))
+        } else {
+            Switch(checked = checked, onCheckedChange = onCheckedChange)
+        }
     }
 }
 
@@ -2316,6 +2365,7 @@ private fun LiveWallpaperHomePreview(
     glassOpacity: Float,
     glassBlur: Float,
     glassStrongTint: Boolean,
+    clockBehindSubject: Boolean,
     onTap: () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -2362,16 +2412,24 @@ private fun LiveWallpaperHomePreview(
             )
         }
         if (showClock) {
-            PreviewGlassClock(
-                painter = painter,
+            PreviewSubjectCutout(
+                imageUrl = imageUrl.takeIf { clockBehindSubject },
                 text = clockText,
                 style = clockStyle,
-                opacity = glassOpacity,
-                blurDp = glassBlur,
                 widthPx = widthPx,
                 heightPx = heightPx,
-                strongTint = glassStrongTint,
-            )
+            ) {
+                PreviewGlassClock(
+                    painter = painter,
+                    text = clockText,
+                    style = clockStyle,
+                    opacity = glassOpacity,
+                    blurDp = glassBlur,
+                    widthPx = widthPx,
+                    heightPx = heightPx,
+                    strongTint = glassStrongTint,
+                )
+            }
         }
         if (painter.state is AsyncImagePainter.State.Loading) {
             LoadingIndicator(modifier = Modifier.align(Alignment.Center))
@@ -2463,6 +2521,71 @@ private fun glassTintRes(night: Boolean, strong: Boolean): Int =
         night -> if (strong) AndroidR.color.system_accent1_700 else AndroidR.color.system_accent1_900
         else -> if (strong) AndroidR.color.system_accent1_200 else AndroidR.color.system_accent1_50
     }
+
+@Composable
+private fun PreviewSubjectCutout(
+    imageUrl: Any?,
+    text: String,
+    style: LiveWallpaperClock.Style,
+    widthPx: Int,
+    heightPx: Int,
+    content: @Composable () -> Unit,
+) {
+    val context = LocalContext.current
+    val subject by produceState<Bitmap?>(null, imageUrl, widthPx, heightPx) {
+        value = null
+        if (imageUrl == null) return@produceState
+        val request =
+            ImageRequest
+                .Builder(context)
+                .data(imageUrl)
+                .size(widthPx, heightPx)
+                .scale(Scale.FILL)
+                .allowHardware(false)
+                .build()
+        val source = context.imageLoader.execute(request).drawable?.toBitmap() ?: return@produceState
+        value = WallpaperSubjectUtil.foreground(context, source)
+    }
+    val matrix =
+        remember(subject, widthPx, heightPx) {
+            subject?.let {
+                val scale = maxOf(widthPx.toFloat() / it.width, heightPx.toFloat() / it.height)
+                Matrix().apply {
+                    setScale(scale, scale)
+                    postTranslate((widthPx - it.width * scale) / 2f, (heightPx - it.height * scale) / 2f)
+                }
+            }
+        }
+    val coversClock =
+        remember(subject, text, style, widthPx, heightPx) {
+            val bitmap = subject ?: return@remember false
+            val imageToScreen = matrix ?: return@remember false
+            val paint = Paint().apply { typeface = ResourcesCompat.getFont(context, R.font.google_sans_flex) }
+            val path = AndroidPath()
+            LiveWallpaperClock.buildPath(paint, text, style, widthPx, heightPx, path)
+            val bounds = RectF().also { path.computeBounds(it, true) }
+            WallpaperSubjectUtil.coverage(bitmap, bounds, imageToScreen) > WallpaperSubjectUtil.MAX_CLOCK_COVERAGE
+        }
+    val erasePaint =
+        remember {
+            Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_OUT) }
+        }
+    Box(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    val bitmap = subject
+                    if (bitmap != null && matrix != null && !coversClock) {
+                        drawIntoCanvas { it.nativeCanvas.drawBitmap(bitmap, matrix, erasePaint) }
+                    }
+                },
+    ) {
+        content()
+    }
+}
 
 @Composable
 private fun PreviewGlassClock(

@@ -281,4 +281,7 @@ dependencies {
     // QR Code Engine
     implementation(libs.zxing.core)
     implementation(libs.play.services.code.scanner)
+
+    implementation(libs.play.services.base)
+    implementation(libs.play.services.mlkit.subject.segmentation)
 }

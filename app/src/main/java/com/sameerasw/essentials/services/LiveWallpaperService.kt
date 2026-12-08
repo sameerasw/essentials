@@ -61,6 +61,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.data.repository.WallpaperRepository
 import com.sameerasw.essentials.services.handlers.WallpaperDockBridge
+import com.sameerasw.essentials.utils.WallpaperSubjectUtil
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -85,6 +86,13 @@ class LiveWallpaperService : WallpaperService() {
         private var imageMode = false
         private var imageLoadJob: Job? = null
         private var dailyBitmap: Bitmap? = null
+        private var subjectBitmap: Bitmap? = null
+        private var subjectJob: Job? = null
+        private var subjectCoverageKey: String? = null
+        private var subjectCoversClock = false
+        private val subjectPaint =
+            Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_OUT) }
+        private val clockBoundsPath = Path()
         private var dailyColors: WallpaperColors? = null
         private var colorsJob: Job? = null
         private var blurCacheKey: String? = null
@@ -158,6 +166,7 @@ class LiveWallpaperService : WallpaperService() {
                             if (surfaceReady) loadDailyImage()
                         }
                     }
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT -> loadSubject()
                     SettingsRepository.KEY_LIVE_WALLPAPER_ALBUM_ART -> {
                         updateMediaTracking()
                         animateArtTo(artTarget())
@@ -644,8 +653,29 @@ class LiveWallpaperService : WallpaperService() {
                     val previous = dailyBitmap
                     dailyBitmap = bitmap
                     blurCacheKey = null
+                    if (previous == null || !previous.sameAs(bitmap)) subjectBitmap = null
                     drawImage()
+                    loadSubject()
                     if (previous == null || !previous.sameAs(bitmap)) updateWallpaperColors(bitmap)
+                }
+        }
+
+        private fun loadSubject() {
+            subjectJob?.cancel()
+            subjectCoverageKey = null
+            val bitmap = dailyBitmap
+            if (bitmap == null || !repository.isLiveWallpaperClockBehindSubject()) {
+                subjectBitmap = null
+                requestDraw()
+                return
+            }
+            subjectJob =
+                scope.launch {
+                    val subject = WallpaperSubjectUtil.foreground(applicationContext, bitmap)
+                    if (dailyBitmap !== bitmap) return@launch
+                    subjectBitmap = subject
+                    subjectCoverageKey = null
+                    requestDraw()
                 }
         }
 
@@ -971,6 +1001,8 @@ class LiveWallpaperService : WallpaperService() {
 
         private fun clearImageState() {
             dailyBitmap = null
+            subjectJob?.cancel()
+            subjectBitmap = null
             colorsJob?.cancel()
             if (dailyColors != null) {
                 dailyColors = null
@@ -1019,7 +1051,7 @@ class LiveWallpaperService : WallpaperService() {
                 if (showDock || showClock) {
                     val glass = recordGlassNode(width, height)
                     if (showDock && dock != null) drawDock(canvas, dock, glass, width, height)
-                    if (showClock) drawClock(canvas, glass, width, height)
+                    if (showClock) drawLayeredClock(canvas, glass, width, height)
                 }
             } finally {
                 holder.unlockCanvasAndPost(canvas)
@@ -1057,6 +1089,43 @@ class LiveWallpaperService : WallpaperService() {
             dockClipPath.reset()
             dockClipPath.addRoundRect(container, corner, corner, Path.Direction.CW)
             drawGlass(canvas, dockClipPath, glass, (revealProgress * dockAlpha).coerceIn(0f, 1f), width, height)
+        }
+
+        private fun drawLayeredClock(
+            canvas: Canvas,
+            glass: RenderNode?,
+            width: Int,
+            height: Int,
+        ) {
+            val subject = subjectBitmap
+            val alpha = ((1f - artProgress) * 255).toInt().coerceIn(0, 255)
+            if (subject == null || alpha == 0 || coversClock(subject, width, height)) {
+                drawClock(canvas, glass, width, height)
+                return
+            }
+            val save = canvas.saveLayer(0f, 0f, width.toFloat(), height.toFloat(), null)
+            drawClock(canvas, glass, width, height)
+            subjectPaint.alpha = alpha
+            canvas.drawBitmap(subject, sceneMatrix(subject, width, height), subjectPaint)
+            canvas.restoreToCount(save)
+        }
+
+        private fun coversClock(
+            subject: Bitmap,
+            width: Int,
+            height: Int,
+        ): Boolean {
+            val text = LiveWallpaperClock.format(repository.isLiveWallpaperClock24h())
+            val style = LiveWallpaperClock.style(repository, resources.displayMetrics.density)
+            val key = "$text|$style|$width|$height"
+            if (key != subjectCoverageKey) {
+                subjectCoverageKey = key
+                LiveWallpaperClock.buildPath(clockPaint, text, style, width, height, clockBoundsPath)
+                val bounds = RectF().also { clockBoundsPath.computeBounds(it, true) }
+                val coverage = WallpaperSubjectUtil.coverage(subject, bounds, centerCropMatrix(subject, width, height))
+                subjectCoversClock = coverage > WallpaperSubjectUtil.MAX_CLOCK_COVERAGE
+            }
+            return subjectCoversClock
         }
 
         private fun drawClock(

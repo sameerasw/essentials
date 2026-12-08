@@ -1484,6 +1484,8 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Portada de álbum sobre el fondo de pantalla</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
