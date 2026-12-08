@@ -11,6 +11,7 @@ import com.sameerasw.essentials.liveupdates.sources.MediaLiveSource
 import com.sameerasw.essentials.liveupdates.sources.SoundModeLiveSource
 import com.sameerasw.essentials.liveupdates.sources.StarlinkLiveSource
 import com.sameerasw.essentials.liveupdates.sources.TimeLiveSource
+import com.sameerasw.essentials.liveupdates.sources.WeatherLiveSource
 
 object LiveUpdatesPlugins {
     const val SOUND_MODE = "sound_mode"
@@ -20,6 +21,7 @@ object LiveUpdatesPlugins {
     const val TIME = "time"
     const val DEVICES = "devices"
     const val STARLINK = "starlink"
+    const val WEATHER = "weather"
 
     class Entry(
         val id: String,
@@ -37,6 +39,7 @@ object LiveUpdatesPlugins {
         Entry(CALENDAR, R.string.status_glance_show_calendar_title, R.drawable.rounded_calendar_today_24, false) { CalendarLiveSource() },
         Entry(BATTERY, R.string.island_show_battery_title, R.drawable.rounded_battery_charging_60_24, true) { BatteryLiveSource() },
         Entry(STARLINK, R.string.island_show_starlink_title, R.drawable.ic_starlink_24, false) { StarlinkLiveSource() },
+        Entry(WEATHER, R.string.lock_screen_clock_weather, R.drawable.rounded_partly_cloudy_day_24, false) { WeatherLiveSource() },
         Entry(TIME, R.string.island_show_time_title, R.drawable.rounded_schedule_24, false) { TimeLiveSource() },
     )
 

@@ -34,6 +34,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.island.remote.OvercastLink
+import com.sameerasw.essentials.island.remote.ProviderDiscovery
+import com.sameerasw.essentials.island.remote.ProviderInfo
+import com.sameerasw.essentials.island.remote.ProviderTrustStore
+import com.sameerasw.essentials.ui.features.display.ProviderPairingFlow
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.liveupdates.LiveUpdatesPlugins
@@ -60,6 +65,9 @@ fun LiveUpdatesSettingsUI(
     var requestingPermissions by remember { mutableStateOf<List<String>?>(null) }
     var promotionAllowed by remember { mutableStateOf(LiveUpdatesNotifier.canPostPromoted(context)) }
     var optionsFor by remember { mutableStateOf<String?>(null) }
+    var pairing by remember { mutableStateOf<ProviderInfo?>(null) }
+    var providerVersion by remember { mutableIntStateOf(0) }
+    val weatherPaired = remember(providerVersion) { ProviderTrustStore(settings).isVerified(context, OvercastLink.PACKAGE) }
     var temporarySeconds by remember { mutableIntStateOf(settings.getLiveUpdatesTemporarySeconds()) }
 
     var reorderMode by remember { mutableStateOf(false) }
@@ -73,6 +81,7 @@ fun LiveUpdatesSettingsUI(
 
     LifecycleResumeEffect(Unit) {
         promotionAllowed = LiveUpdatesNotifier.canPostPromoted(context)
+        providerVersion++
         onPauseOrDispose {}
     }
 
@@ -84,6 +93,14 @@ fun LiveUpdatesSettingsUI(
             },
             featureTitle = R.string.island_live_updates_title,
             permissions = PermissionUIHelper.getPermissionItems(keys, context, viewModel),
+        )
+    }
+
+    pairing?.let { provider ->
+        ProviderPairingFlow(
+            provider = provider,
+            onChanged = { providerVersion++ },
+            onDismissRequest = { pairing = null },
         )
     }
 
@@ -172,12 +189,21 @@ fun LiveUpdatesSettingsUI(
                             },
                             iconRes = entry.iconRes,
                             title = stringResource(entry.titleRes),
-                            isChecked = enabled[id] == true && missingPermissions(id, viewModel).isEmpty(),
+                            isChecked = enabled[id] == true && missingPermissions(id, viewModel).isEmpty() &&
+                                (id != LiveUpdatesPlugins.WEATHER || weatherPaired),
                             onCheckedChange = { checked ->
                                 HapticUtil.performVirtualKeyHaptic(view)
                                 val missing = missingPermissions(id, viewModel)
                                 if (checked && missing.isNotEmpty()) {
                                     requestingPermissions = missing
+                                }
+                                if (checked && id == LiveUpdatesPlugins.WEATHER && !weatherPaired) {
+                                    val provider = ProviderDiscovery.find(context, OvercastLink.PACKAGE)
+                                    when {
+                                        provider != null -> pairing = provider
+                                        OvercastLink.isInstalled(context) -> OvercastLink.openApp(context)
+                                        else -> OvercastLink.openInstallPage(context)
+                                    }
                                 }
                                 enabled[id] = checked
                                 settings.setLiveUpdatesPluginEnabled(id, checked)
