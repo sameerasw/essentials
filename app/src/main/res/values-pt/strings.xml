@@ -720,7 +720,7 @@
     <!-- UI Components General -->
     <string name="action_back">Voltar</string>
     <string name="content_desc_back">Voltar</string>
-    <string name="label_settings">Configurações</string>
+    <string name="label_settings">Ajustes</string>
     <string name="action_report_bug">Reportar um bug</string>
     <!-- Sentry Crash Reporting -->
     <string name="sentry_report_mode_title">Relatório de falhas</string>
@@ -2494,4 +2494,28 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="btn_reset_onboarding">Redefinir a introdução inicial</string>
     <string name="btn_reset_update_note">Redefinir a nota de atualização</string>
     <string name="btn_clear_search_history">Limpar o histórico de pesquisa</string>
+    <string name="shorten_copy_link">Copiar</string>
+    <string name="action_preview_web">Prévia</string>
+    <string name="shorten_root_button">Encurtar</string>
+    <string name="link_preview_show_preview">Mostrar prévia do link</string>
+    <string name="link_preview_show_images">Mostrar imagens</string>
+    <string name="label_share_with">Compartilhar</string>
+    <string name="link_edit_title">Editar Link</string>
+    <string name="shorten_settings_title">Ajustes do Encurtador</string>
+    <string name="shorten_settings_custom_domain_title">Domínio Customizado</string>
+    <string name="shorten_settings_custom_domain_desc">Configure o endpoint do seu encurtador pessoal</string>
+    <string name="shorten_settings_auto_copy_title">Automaticamente Copiar o Link</string>
+    <string name="shorten_settings_auto_strip_title">Remover o Rastreamento</string>
+    <string name="shorten_settings_auto_copy_desc">Copiar link encurtado para a área de transferência automaticamente</string>
+    <string name="shorten_settings_auto_strip_desc">Remover parâmetros de marketing, telemetria e rastreamento</string>
+    <string name="shorten_settings_notification_title">Notificação de Ação</string>
+    <string name="shorten_settings_notification_desc">Mostrar botões de Copiar e Compartilhar em notificações</string>
+    <string name="shorten_history_empty_title">Nenhum link curto ainda</string>
+    <string name="shorten_history_empty_desc">Links que você encurtar serão salvos aqui para acesso rápido</string>
+    <string name="shorten_expiry_label">Expirar em</string>
+    <string name="shorten_custom_alias_label">Alias Customizado (opcional)</string>
+    <string name="shorten_passcode_label">Proteção por Código (opcional)</string>
+    <string name="shorten_passcode_hint">ex. \"1234\" ou \"segredo\"</string>
+    <string name="shorten_custom_alias_hint">ex. \"portifolio\", \"oferta-de-verao\"</string>
+    <string name="shorten_url_title">Encurtar Link</string>
 </resources>
