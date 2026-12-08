@@ -242,6 +242,7 @@ class MainViewModel : ViewModel() {
     val islandCameraOffsetY = mutableFloatStateOf(3f)
     val islandCameraSize = mutableFloatStateOf(1.0f)
     val islandMaxWidth = mutableFloatStateOf(360f)
+    val islandPeekWidth = mutableFloatStateOf(0f)
     val islandCutoutGap = mutableFloatStateOf(6f)
     val isIslandCameraGapEnabled = mutableStateOf(true)
     val islandPaddingAround = mutableFloatStateOf(6f)
@@ -304,6 +305,7 @@ class MainViewModel : ViewModel() {
     val isIslandShowDevices = mutableStateOf(true)
     val isIslandBriefEnabled = mutableStateOf(false)
     val isIslandBriefShowAlarm = mutableStateOf(true)
+    val islandBriefEventCount = mutableIntStateOf(1)
     val islandDevicesBatteryOrder = mutableStateOf<List<String>>(emptyList())
     val islandExpandedPadding = mutableFloatStateOf(16f)
     val islandExpandedTopPadding = mutableFloatStateOf(0f)
@@ -614,6 +616,7 @@ class MainViewModel : ViewModel() {
     val freezeTags = mutableStateOf<List<com.sameerasw.essentials.domain.model.AppTag>>(emptyList())
     val freezeAppTagMap = mutableStateOf<Map<String, List<String>>>(emptyMap())
     val isFreezeTagColorCodedEnabled = mutableStateOf(false)
+    val freezeSort = mutableStateOf(com.sameerasw.essentials.domain.model.AppSort.NAME)
 
     // Search state
     val searchQuery = mutableStateOf("")
@@ -1004,6 +1007,8 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_MAX_WIDTH ->
                         islandMaxWidth.floatValue = settingsRepository.getIslandMaxWidth()
+                    SettingsRepository.KEY_ISLAND_PEEK_WIDTH ->
+                        islandPeekWidth.floatValue = settingsRepository.getIslandPeekWidth()
 
                     SettingsRepository.KEY_ISLAND_CUTOUT_GAP ->
                         islandCutoutGap.floatValue = settingsRepository.getIslandCutoutGap()
@@ -2632,6 +2637,7 @@ class MainViewModel : ViewModel() {
         islandCameraOffsetY.floatValue = settingsRepository.getIslandCameraOffsetY()
         islandCameraSize.floatValue = settingsRepository.getIslandCameraSize()
         islandMaxWidth.floatValue = settingsRepository.getIslandMaxWidth()
+        islandPeekWidth.floatValue = settingsRepository.getIslandPeekWidth()
         islandCutoutGap.floatValue = settingsRepository.getIslandCutoutGap()
         isIslandCameraGapEnabled.value = settingsRepository.isIslandCameraGapEnabled()
         islandPaddingAround.floatValue = settingsRepository.getIslandPaddingAround()
@@ -2699,6 +2705,7 @@ class MainViewModel : ViewModel() {
         isIslandShowDevices.value = settingsRepository.isIslandShowDevicesEnabled()
         isIslandBriefEnabled.value = settingsRepository.isIslandBriefEnabled()
         isIslandBriefShowAlarm.value = settingsRepository.isIslandBriefShowAlarmEnabled()
+        islandBriefEventCount.intValue = settingsRepository.getIslandBriefEventCount()
         islandDevicesBatteryOrder.value = settingsRepository.getIslandDevicesBatteryOrder()
         islandExpandedPadding.floatValue = settingsRepository.getIslandExpandedPadding()
         islandExpandedTopPadding.floatValue = settingsRepository.getIslandExpandedTopPadding()
@@ -2989,6 +2996,10 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_SHOW_IN_LAUNCHER, true)
         freezeTags.value = settingsRepository.getFreezeTags()
         freezeAppTagMap.value = settingsRepository.getFreezeAppTagMap()
+        freezeSort.value =
+            com.sameerasw.essentials.domain.model.AppSort.fromName(
+                settingsRepository.getString(SettingsRepository.KEY_FREEZE_SORT),
+            )
         isFreezeTagColorCodedEnabled.value =
             settingsRepository.getBoolean(
                 SettingsRepository.KEY_FREEZE_TAG_COLOR_CODED_ENABLED,
@@ -5741,6 +5752,7 @@ class MainViewModel : ViewModel() {
         islandCameraPosition.value = settingsRepository.getIslandCameraPosition()
         isIslandAutoDetect.value = settingsRepository.isIslandAutoDetectEnabled()
         islandMaxWidth.floatValue = settingsRepository.getIslandMaxWidth()
+        islandPeekWidth.floatValue = settingsRepository.getIslandPeekWidth()
         islandCutoutGap.floatValue = settingsRepository.getIslandCutoutGap()
         isIslandCameraGapEnabled.value = settingsRepository.isIslandCameraGapEnabled()
         islandPaddingAround.floatValue = settingsRepository.getIslandPaddingAround()
@@ -6030,6 +6042,11 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandCameraSize(value)
     }
 
+    fun setIslandPeekWidth(value: Float) {
+        islandPeekWidth.floatValue = value
+        settingsRepository.setIslandPeekWidth(value)
+    }
+
     fun setIslandMaxWidth(value: Float) {
         islandMaxWidth.floatValue = value
         settingsRepository.setIslandMaxWidth(value)
@@ -6058,6 +6075,11 @@ class MainViewModel : ViewModel() {
     fun setIslandDevicesBatteryOrder(addresses: List<String>) {
         islandDevicesBatteryOrder.value = addresses
         settingsRepository.setIslandDevicesBatteryOrder(addresses)
+    }
+
+    fun setIslandBriefEventCount(count: Int) {
+        islandBriefEventCount.intValue = count
+        settingsRepository.setIslandBriefEventCount(count)
     }
 
     fun setIslandBriefShowAlarm(enabled: Boolean) {
@@ -9370,6 +9392,11 @@ class MainViewModel : ViewModel() {
             SettingsRepository.KEY_FREEZE_TAG_COLOR_CODED_ENABLED,
             enabled,
         )
+    }
+
+    fun setFreezeSort(sort: com.sameerasw.essentials.domain.model.AppSort) {
+        freezeSort.value = sort
+        settingsRepository.putString(SettingsRepository.KEY_FREEZE_SORT, sort.name)
     }
 
     private fun sameFreezeApps(

@@ -1482,6 +1482,7 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1827,6 +1828,7 @@ Gizlendiğinde, bildirimler ekranınızın üzerinde belirmek yerine bildirim pa
     <string name="duo_camera_offset_x_title">Yatay konum</string>
     <string name="duo_camera_offset_y_title">Dikey konum</string>
     <string name="island_max_width_title">Maksimum genişlik</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_font_scale_title">Font boyutu</string>
     <string name="duo_show_flashlight_title">Fener</string>
     <string name="status_glance_show_calendar_title">Takvim etkinlikleri</string>
@@ -2625,4 +2627,8 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_lock_mode_unlocked_keyguard">Kilit ekranında kilidi açık</string>
     <string name="island_device_state_unlocked">Kilit açık</string>
     <string name="island_device_state_desc">Cihazın kilit durumunu göster</string>
+    <string name="label_sort">Sırala</string>
+    <string name="app_sort_name">Ad</string>
+    <string name="app_sort_install_time">Yüklenme zamanı</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

@@ -1002,6 +1002,11 @@ object FeatureRegistry {
                             "island_max_width",
                         ),
                         SearchSetting(
+                            R.string.island_peek_width_title,
+                            R.string.island_section_placement,
+                            "island_peek_width",
+                        ),
+                        SearchSetting(
                             R.string.island_camera_position_title,
                             R.string.island_camera_position_center,
                             "island_camera_position",

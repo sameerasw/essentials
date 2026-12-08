@@ -77,6 +77,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import com.sameerasw.essentials.island.plugins.calendar.CalendarExpanded
 import com.sameerasw.essentials.island.plugins.soften
+import com.sameerasw.essentials.island.plugins.signal.IslandSignalState
+import com.sameerasw.essentials.island.plugins.signal.SignalIndicator
+import com.sameerasw.essentials.island.plugins.signal.SignalPlugin
 import com.sameerasw.essentials.island.ui.IslandHaptics
 import com.sameerasw.essentials.translation.TranslatableText
 import kotlinx.coroutines.launch
@@ -110,6 +113,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -159,6 +163,7 @@ class BriefPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_SHOW_CALENDAR,
         SettingsRepository.KEY_ISLAND_BRIEF_SHOW_ALARM,
         SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER,
+        SettingsRepository.KEY_ISLAND_BRIEF_EVENT_COUNT,
         SettingsRepository.KEY_ISLAND_ALARM_WINDOW_HOURS,
     )
 
@@ -174,6 +179,7 @@ class BriefPlugin : BaseIslandPlugin() {
         val calendarIds = settings.getStatusGlanceCalendarSelectedCalendars().mapNotNull { it.toLongOrNull() }.toSet()
         val showAllDay = settings.isStatusGlanceCalendarShowAllDayEnabled()
         val showGlow = settings.isIslandShowGlowEnabled()
+        val eventCount = settings.getIslandBriefEventCount()
         val calendarEnabled = settings.isIslandShowCalendarEnabled() &&
             context.checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
         val twoLineHeader = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER, false)
@@ -182,7 +188,7 @@ class BriefPlugin : BaseIslandPlugin() {
             BriefDevicesCache.settings(context)
             BriefDevicesCache.devices = readDevices(context)
             BriefDevicesCache.stamp = System.currentTimeMillis()
-            if (calendarEnabled) BriefDevicesCache.events = CalendarEventUtil.queryBriefEvents(context, calendarIds, showAllDay)
+            if (calendarEnabled) BriefDevicesCache.events = CalendarEventUtil.queryBriefEvents(context, calendarIds, showAllDay, eventCount)
         }
         publish(
             IslandItem(
@@ -193,7 +199,7 @@ class BriefPlugin : BaseIslandPlugin() {
                 compact = listOf(CompactCell("brief.placeholder") {}),
                 expanded = ExpandedContent { scope ->
                     BriefExpanded(
-                        scope, iconStyle, devicesIconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, showGlow, twoLineHeader,
+                        scope, iconStyle, devicesIconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, twoLineHeader,
                         onOpenLivePlayer = { ctx?.request?.invoke(PluginRequest.Expand(MediaPlugin.ITEM_KEY)) },
                         onRequestExpand = { ctx?.request?.invoke(PluginRequest.Expand(it)) },
                     ) { open ->
@@ -221,6 +227,7 @@ private fun BriefExpanded(
     calendarEnabled: Boolean,
     calendarIds: Set<Long>,
     showAllDay: Boolean,
+    eventCount: Int,
     showGlow: Boolean,
     twoLineHeader: Boolean,
     onOpenLivePlayer: () -> Unit,
@@ -272,6 +279,7 @@ private fun BriefExpanded(
                         calendarEnabled = calendarEnabled,
                         calendarIds = calendarIds,
                         showAllDay = showAllDay,
+                        eventCount = eventCount,
                         media = media,
                         twoLineHeader = twoLineHeader,
                         onEventClick = { page = BriefPage.Event(it) },
@@ -451,6 +459,7 @@ private fun BriefOverview(
     calendarEnabled: Boolean,
     calendarIds: Set<Long>,
     showAllDay: Boolean,
+    eventCount: Int,
     media: MediaSnapshot?,
     twoLineHeader: Boolean,
     onEventClick: (UpcomingCalendarEvent) -> Unit,
@@ -465,6 +474,7 @@ private fun BriefOverview(
     val accent = islandAccent()
     val cardsByPackage by RemoteBriefCards.cards.collectAsState()
     val remoteCards = remember(cardsByPackage) { cardsByPackage.values.flatten() }
+    val signal by IslandSignalState.current.collectAsState()
     val itemEntries = remember(allItemEntries, cardsByPackage) {
         val briefPackages = cardsByPackage.filterValues { it.isNotEmpty() }.keys
         allItemEntries.filter { entry -> !entry.shown && briefPackages.none { entry.item.key.startsWith("$it:") } }
@@ -502,12 +512,12 @@ private fun BriefOverview(
         BriefDevicesCache.stamp = System.currentTimeMillis()
         if (fresh != value) value = fresh
     }
-    val events by produceState<List<UpcomingCalendarEvent>?>(if (calendarEnabled) BriefDevicesCache.events else emptyList(), calendarEnabled) {
+    val events by produceState<List<UpcomingCalendarEvent>?>(if (calendarEnabled) BriefDevicesCache.events?.take(eventCount) else emptyList(), calendarEnabled, eventCount) {
         if (!calendarEnabled) {
             value = emptyList()
             return@produceState
         }
-        val fresh = withContext(Dispatchers.IO) { CalendarEventUtil.queryBriefEvents(context, calendarIds, showAllDay) }
+        val fresh = withContext(Dispatchers.IO) { CalendarEventUtil.queryBriefEvents(context, calendarIds, showAllDay, eventCount) }
         BriefDevicesCache.events = fresh
         if (fresh != value) value = fresh
     }
@@ -536,8 +546,10 @@ private fun BriefOverview(
                     if (!twoLineHeader) {
                         alarm?.let {
                             BriefAlarmChip(NextAlarm.format(context, it.triggerTime, withPeriod = false), accent)
-                            Spacer(Modifier.width(8.dp))
                         }
+                    }
+                    signal?.let {
+                        SignalIndicator(it.wifiLevel, it.mobileLevel, accent, it.label)
                     }
                     if (battery != null) {
                         if (iconStyle) {
@@ -562,7 +574,9 @@ private fun BriefOverview(
             val blockPadding = sidePadding
             val macEntry = allItemEntries.firstOrNull { it.item.key == AirSyncLink.DEVICE_ITEM_KEY }
             val hasMacTile = devices.any { it.key == BluetoothDeviceOrder.MAC }
-            val carouselItems = itemEntries.filter { !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) }.map { entry ->
+            val carouselItems = itemEntries.filter {
+                !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) && !(signal != null && it.item.key == SignalPlugin.KEY)
+            }.map { entry ->
                 BriefCarouselItem(entry.item.key, { onItemClick(entry) }, entry.item.accent ?: accent) {
                     entry.item.compact.forEach { it.content() }
                 }
@@ -594,17 +608,14 @@ private fun BriefOverview(
                 if (calendarEnabled) {
                     Spacer(Modifier.height(12.dp))
                     val list = events
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = blockPadding),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
+                    Box(Modifier.fillMaxWidth().padding(horizontal = blockPadding)) {
                         when {
                             list == null -> Unit
                             list.isEmpty() -> TranslatableText(
                                 stringResId = R.string.island_brief_no_events,
                                 style = IslandTextStyles.body,
                             )
-                            else -> list.forEach { event -> BriefEventRow(event, now, accent, timeSettings) { onEventClick(event) } }
+                            else -> BriefEventList(list, now, accent, timeSettings, onEventClick)
                         }
                     }
                 }
@@ -626,7 +637,7 @@ private fun BriefOverview(
                         when {
                             list == null -> Unit
                             list.isEmpty() -> add { TranslatableText(R.string.island_brief_no_events, style = IslandTextStyles.body) }
-                            else -> list.forEach { event -> add { BriefEventRow(event, now, accent, timeSettings) { onEventClick(event) } } }
+                            else -> add { BriefEventList(list, now, accent, timeSettings, onEventClick) }
                         }
                     }
                 }
@@ -649,14 +660,39 @@ private fun BriefOverview(
 }
 
 @Composable
-private fun BriefEventRow(event: UpcomingCalendarEvent, now: Long, accent: Color, timeSettings: SettingsRepository, onClick: () -> Unit) {
+private fun BriefEventList(
+    events: List<UpcomingCalendarEvent>,
+    now: Long,
+    accent: Color,
+    timeSettings: SettingsRepository,
+    onEventClick: (UpcomingCalendarEvent) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        events.forEachIndexed { index, event ->
+            val top = if (index == 0) 24.dp else 4.dp
+            val bottom = if (index == events.lastIndex) 24.dp else 4.dp
+            val shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
+            BriefEventRow(event, now, accent, timeSettings, shape) { onEventClick(event) }
+        }
+    }
+}
+
+@Composable
+private fun BriefEventRow(
+    event: UpcomingCalendarEvent,
+    now: Long,
+    accent: Color,
+    timeSettings: SettingsRepository,
+    shape: Shape,
+    onClick: () -> Unit,
+) {
     val context = LocalContext.current
     val whenText = remember(event, now) { briefWhen(context, timeSettings, event, now) }
     val color = event.calendarColor?.let { Color(soften(it)) } ?: accent
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(islandSectionBackground(color))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),

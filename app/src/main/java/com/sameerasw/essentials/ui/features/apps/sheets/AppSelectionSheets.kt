@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -53,6 +54,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.domain.model.AppSort
+import com.sameerasw.essentials.ui.components.menus.AppSortChip
+import com.sameerasw.essentials.ui.components.menus.rememberAppComparator
 import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.domain.model.NotificationApp
 import com.sameerasw.essentials.translation.TranslatableText
@@ -88,6 +93,9 @@ fun AppSelectionSheet(
     var initialEnabledPackageNames by remember { mutableStateOf<Set<String>>(emptySet()) }
     var restrictedPackages by remember { mutableStateOf<Set<String>>(emptySet()) }
     val scope = rememberCoroutineScope()
+    val settings = remember { SettingsRepository(context) }
+    var sort by remember { mutableStateOf(AppSort.fromName(settings.getString(SettingsRepository.KEY_APP_PICKER_SORT))) }
+    val appComparator = rememberAppComparator(selectedApps, sort)
 
     // Load apps when sheet opens
     LaunchedEffect(Unit) {
@@ -149,7 +157,7 @@ fun AppSelectionSheet(
                     initialEnabledPackageNames.contains(
                         it.packageName,
                     )
-                }.thenBy { it.appName.lowercase() },
+                }.then(appComparator),
             )
 
     EssentialsBottomSheet(
@@ -165,11 +173,24 @@ fun AppSelectionSheet(
             contentPadding = com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheetDefaults.contentPadding(),
         ) {
             item(key = "title") {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.padding(bottom = 16.dp),
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.headlineSmall,
+                        modifier = Modifier.weight(1f),
+                    )
+                    AppSortChip(
+                        selected = sort,
+                        onSelect = {
+                            sort = it
+                            settings.putString(SettingsRepository.KEY_APP_PICKER_SORT, it.name)
+                        },
+                    )
+                }
             }
 
             if (headerContent != null) {
@@ -334,6 +355,11 @@ fun SingleAppSelectionSheet(
     var searchQuery by remember { mutableStateOf("") }
     var apps by remember { mutableStateOf<List<NotificationApp>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
+    val settings = remember { SettingsRepository(context) }
+    var sort by remember { mutableStateOf(AppSort.fromName(settings.getString(SettingsRepository.KEY_APP_PICKER_SORT))) }
+    val appComparator = rememberAppComparator(apps, sort)
+    val listState = rememberLazyListState()
+    LaunchedEffect(appComparator) { listState.scrollToItem(0) }
 
     LaunchedEffect(Unit) {
         isLoading = true
@@ -357,7 +383,7 @@ fun SingleAppSelectionSheet(
         apps
             .filter {
                 searchQuery.isEmpty() || it.appName.contains(searchQuery, ignoreCase = true)
-            }.sortedBy { it.appName.lowercase() }
+            }.sortedWith(appComparator)
 
     EssentialsBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -370,10 +396,24 @@ fun SingleAppSelectionSheet(
                     .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            TranslatableText(
-                stringResId = R.string.action_select_app,
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                TranslatableText(
+                    stringResId = R.string.action_select_app,
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                AppSortChip(
+                    selected = sort,
+                    onSelect = {
+                        sort = it
+                        settings.putString(SettingsRepository.KEY_APP_PICKER_SORT, it.name)
+                    },
+                )
+            }
 
             OutlinedTextField(
                 value = searchQuery,
@@ -402,6 +442,7 @@ fun SingleAppSelectionSheet(
                 }
             } else {
                 LazyColumn(
+                    state = listState,
                     modifier =
                         Modifier
                             .weight(1f)

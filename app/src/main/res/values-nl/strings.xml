@@ -1457,6 +1457,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1734,6 +1735,7 @@
     <string name="duo_camera_offset_x_title">Horizontale positie</string>
     <string name="duo_camera_offset_y_title">Verticale positie</string>
     <string name="island_max_width_title">Maximum breedte</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">Uitgeklapte breedte</string>
     <string name="island_cutout_gap_title">Camera ruimte</string>
     <string name="island_padding_around_title">Padding around</string>
@@ -2136,4 +2138,8 @@
     <string name="freeze_tags_empty">Geen labels aangemaakt</string>
     <string name="freeze_tag_color_coded_title">Label kleur gecodeerd</string>
     <string name="freeze_tag_color_coded_desc">Toon label kleuren in de app grid</string>
+    <string name="label_sort">Sorteren</string>
+    <string name="app_sort_name">Naam</string>
+    <string name="app_sort_install_time">Installatietijd</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

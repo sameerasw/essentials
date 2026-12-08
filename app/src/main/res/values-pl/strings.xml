@@ -1459,6 +1459,7 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1974,6 +1975,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="wallpaper_home_screen">Ekran główny</string>
     <string name="wallpaper_lock_screen">Ekran blokady</string>
     <string name="island_max_width_title">Maksymalna szerokość</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="duo_camera_size_title">Rozmiar kamery</string>
     <string name="island_cutout_gap_title">Odstęp kamery</string>
     <string name="island_hide_icon_notifications">Ikony powiadomień</string>
@@ -2008,4 +2010,8 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="setting_force_flashlight_controls_desc">Może spowodować, że aplikacja kamery przestanie działać, lub inne anomalie</string>
     <string name="freeze_tags_section_title">Tagi</string>
     <string name="freeze_tags_empty">Brak utworzonych tagów</string>
+    <string name="label_sort">Sortuj</string>
+    <string name="app_sort_name">Nazwa</string>
+    <string name="app_sort_install_time">Czas instalacji</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

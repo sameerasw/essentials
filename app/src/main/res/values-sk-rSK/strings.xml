@@ -1625,6 +1625,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -2055,4 +2056,9 @@
     <string name="island_device_state_unlocked">Odomknuté</string>
     <string name="island_device_state_desc">Zobraziť stav zamknutia zariadenia</string>
     <string name="label_seasonal_effects">Sezónne efekty</string>
+    <string name="label_sort">Zoradiť</string>
+    <string name="app_sort_name">Názov</string>
+    <string name="app_sort_install_time">Čas inštalácie</string>
+    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

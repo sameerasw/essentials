@@ -30,6 +30,13 @@ import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.ui.core.pickers.NetworkType
+import kotlinx.coroutines.flow.MutableStateFlow
+
+data class SignalStatus(val wifiLevel: Int?, val mobileLevel: Int, val label: String?)
+
+object IslandSignalState {
+    val current = MutableStateFlow<SignalStatus?>(null)
+}
 
 class SignalPlugin : BaseIslandPlugin() {
     override val id = "signal"
@@ -88,6 +95,7 @@ class SignalPlugin : BaseIslandPlugin() {
         } catch (_: Exception) {
         }
         unregisterTelephony()
+        IslandSignalState.current.value = null
     }
 
     override fun refresh() = render()
@@ -242,7 +250,17 @@ class SignalPlugin : BaseIslandPlugin() {
         return level
     }
 
+    private fun activeStatus(): SignalStatus? {
+        if (ctx == null || !settings.isIslandShowNetworkEnabled()) return null
+        val active = connectivity.activeNetwork ?: return null
+        NetworkUtil.underlyingWifi(connectivity)?.let { return SignalStatus(readWifiLevel(it), 0, null) }
+        if (connectivity.getNetworkCapabilities(active)?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) != true) return null
+        val label = if (settings.isIslandSignalShowModeEnabled()) modeLabel(rawDataType()) else null
+        return SignalStatus(null, readLevel(), label)
+    }
+
     private fun render() {
+        IslandSignalState.current.value = activeStatus()
         if (ctx == null || !settings.isIslandShowNetworkEnabled() || !(settings.isIslandShowSignalEnabled() || settings.isIslandSignalWifiEnabled())) {
             publish(null)
             return

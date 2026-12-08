@@ -1475,6 +1475,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1904,6 +1905,7 @@
     <string name="island_preview_ring_title">Показывать подсказку выравнивания</string>
     <string name="diy_volume_channel_alarm">Будильник</string>
     <string name="island_brief_two_line_header_title">2-линейный заголовок </string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_brief_show_alarm_title">Показать время наступления </string>
     <string name="island_call_sticky_title">Не сворачиваться автоматически </string>
     <string name="island_call_show_mode_title">Как показывать</string>
@@ -1942,6 +1944,7 @@
     <string name="island_call_show_peek">Свёрнут</string>
     <string name="island_camera_position_title">Позиция камеры</string>
     <string name="island_max_width_title">Максимальная ширина</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">Ширина в развёрнутом виде</string>
     <string name="island_cutout_gap_title">Отступ от камеры</string>
     <string name="island_padding_around_title">Padding around</string>
@@ -2677,4 +2680,7 @@
     <string name="duo_media_skip_apps_title">Черный список приложений</string>
     <string name="island_devices_battery_title">Батареи устройств</string>
     <string name="pocket_mode_warning">Предупреждение: на некоторых устройствах с отсутствующими датчиками включение режима \"В кармане\"  может нарушить глубокий сон и привести к повышенному расходу заряда батареи</string>
+    <string name="label_sort">Сортировка</string>
+    <string name="app_sort_name">Название</string>
+    <string name="app_sort_install_time">Время установки</string>
 </resources>

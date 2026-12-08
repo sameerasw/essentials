@@ -1626,6 +1626,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -2056,4 +2057,9 @@
     <string name="island_device_state_unlocked">Kilit açık</string>
     <string name="island_device_state_desc">Cihazın kilit durumunu göster</string>
     <string name="label_seasonal_effects">Mevsimsel efektler</string>
+    <string name="label_sort">Sırala</string>
+    <string name="app_sort_name">Ad</string>
+    <string name="app_sort_install_time">Yüklenme zamanı</string>
+    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

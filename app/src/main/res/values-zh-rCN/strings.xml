@@ -1943,6 +1943,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -2442,4 +2443,9 @@
     <string name="island_device_state_unlocked">已解锁</string>
     <string name="island_device_state_desc">显示设备的锁定状态</string>
     <string name="label_seasonal_effects">季节特效</string>
+    <string name="label_sort">排序</string>
+    <string name="app_sort_name">名称</string>
+    <string name="app_sort_install_time">安装时间</string>
+    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

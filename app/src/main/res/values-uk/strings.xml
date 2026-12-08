@@ -1457,6 +1457,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1868,4 +1869,9 @@
     <string name="settings_permissions_all">Всі дозволи</string>
     <string name="permission_required_for">Потрібне для:</string>
     <string name="perm_calendar_title">Календар</string>
+    <string name="label_sort">Сортувати</string>
+    <string name="app_sort_name">Назва</string>
+    <string name="app_sort_install_time">Час встановлення</string>
+    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

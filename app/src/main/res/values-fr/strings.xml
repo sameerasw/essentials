@@ -1460,6 +1460,7 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -2110,4 +2111,9 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_lock_mode_unlocked_keyguard">Déverrouillé sur l\'écran de verrouillage</string>
     <string name="island_device_state_unlocked">Déverrouillé</string>
     <string name="island_device_state_desc">Afficher l\'état de verrouillage de l\'appareil</string>
+    <string name="label_sort">Trier</string>
+    <string name="app_sort_name">Nom</string>
+    <string name="app_sort_install_time">Date d’installation</string>
+    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

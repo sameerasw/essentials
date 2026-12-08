@@ -1481,6 +1481,7 @@ Một số cài đặt có thể cần quyền nâng cao hoặc phải khởi đ
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1912,6 +1913,7 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_padding_around_title">Padding around</string>
     <string name="island_expanded_width_title">Chiều rộng mở rộng</string>
     <string name="island_max_width_title">Chiều rộng tối đa</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_scale_title">Quy mô mở rộng</string>
     <string name="island_expanded_scale_desc">Mở rộng island một cách đồng đều về mọi phía</string>
     <string name="island_font_scale_title">Kích cỡ phông chữ</string>
@@ -2040,6 +2042,7 @@ Nút Tiếp tục sẽ bị vô hiệu hóa trong vài giây để bạn có th�
     <string name="island_show_when_always">Luôn luôn</string>
     <string name="island_brief_show_alarm_title">Hiển thị báo thức sắp tới</string>
     <string name="island_brief_two_line_header_title">Tiêu đề 2 dòng</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="diy_action_wifi_toggle">Bật/Tắt WiFi</string>
     <string name="diy_action_cellular_toggle">Bật/Tắt Dữ liệu di động</string>
     <string name="diy_action_auto_brightness_toggle">Bật/Tắt tự động điều chỉnh độ sáng</string>
@@ -2671,4 +2674,7 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_lock_mode_unlocked_keyguard">Đã mở khóa trên màn hình khóa</string>
     <string name="island_device_state_unlocked">Đã mở khóa</string>
     <string name="island_device_state_desc">Hiển thị trạng thái khóa của thiết bị</string>
+    <string name="label_sort">Sắp xếp</string>
+    <string name="app_sort_name">Tên</string>
+    <string name="app_sort_install_time">Thời gian cài đặt</string>
 </resources>

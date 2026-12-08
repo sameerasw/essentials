@@ -409,6 +409,8 @@ class SettingsRepository(
         const val KEY_FREEZE_MODE = "freeze_mode"
         const val KEY_FREEZE_SHOW_IN_LAUNCHER = "freeze_show_in_launcher"
         const val KEY_FREEZE_TAGS = "freeze_tags"
+        const val KEY_FREEZE_SORT = "freeze_sort"
+        const val KEY_APP_PICKER_SORT = "app_picker_sort"
         const val KEY_FREEZE_APP_TAG_MAP = "freeze_app_tag_map"
         const val KEY_FREEZE_TAG_COLOR_CODED_ENABLED = "freeze_tag_color_coded_enabled"
 
@@ -630,6 +632,7 @@ class SettingsRepository(
         const val KEY_ISLAND_CAMERA_OFFSET_Y = "island_camera_offset_y"
         const val KEY_ISLAND_CAMERA_SIZE = "island_camera_size"
         const val KEY_ISLAND_MAX_WIDTH = "island_max_width"
+        const val KEY_ISLAND_PEEK_WIDTH = "island_peek_width"
         const val KEY_ISLAND_CUTOUT_GAP = "island_cutout_gap"
         const val KEY_ISLAND_CAMERA_GAP_ENABLED = "island_camera_gap_enabled"
         const val KEY_ISLAND_PADDING_AROUND = "island_padding_around"
@@ -856,6 +859,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_ENABLED = "island_brief_enabled"
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
         const val KEY_ISLAND_BRIEF_TWO_LINE_HEADER = "island_brief_two_line_header"
+        const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val ISLAND_CAMERA_POSITION_LEFT = "left"
         const val ISLAND_CAMERA_POSITION_CENTER = "center"
@@ -982,6 +986,7 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT = 32f
         const val KEY_LIVE_WALLPAPER_GLASS_BLUR = "glass_blur"
         const val LIVE_WALLPAPER_GLASS_BLUR_DEFAULT = 28f
+        const val KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT = "glass_strong_tint"
         const val KEY_LIVE_WALLPAPER_CLOCK = "clock"
         const val KEY_LIVE_WALLPAPER_CLOCK_SIZE = "clock_size"
         const val LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT = 96f
@@ -3100,6 +3105,12 @@ class SettingsRepository(
     fun setLiveWallpaperGlassBlur(radius: Float) =
         liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_GLASS_BLUR, radius).apply()
 
+    fun isLiveWallpaperGlassStrongTint(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT, false)
+
+    fun setLiveWallpaperGlassStrongTint(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT, enabled).apply()
+
     fun isLiveWallpaperClockEnabled(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK, false)
 
     fun setLiveWallpaperClockEnabled(enabled: Boolean) =
@@ -4520,6 +4531,10 @@ class SettingsRepository(
     fun getIslandMaxWidth(): Float = getDisplayFloat(KEY_ISLAND_MAX_WIDTH, 360f)
     fun setIslandMaxWidth(value: Float) = putDisplayFloat(KEY_ISLAND_MAX_WIDTH, value)
 
+    // 0 means auto, following the max width
+    fun getIslandPeekWidth(): Float = getDisplayFloat(KEY_ISLAND_PEEK_WIDTH, 0f)
+    fun setIslandPeekWidth(value: Float) = putDisplayFloat(KEY_ISLAND_PEEK_WIDTH, value)
+
     fun getIslandCutoutGap(): Float = getDisplayFloat(KEY_ISLAND_CUTOUT_GAP, 6f)
     fun setIslandCutoutGap(value: Float) = putDisplayFloat(KEY_ISLAND_CUTOUT_GAP, value)
     fun isIslandCameraGapEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_CAMERA_GAP_ENABLED, true)
@@ -4891,6 +4906,9 @@ class SettingsRepository(
 
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
+
+    fun getIslandBriefEventCount(): Int = getInt(KEY_ISLAND_BRIEF_EVENT_COUNT, 1).coerceIn(1, 5)
+    fun setIslandBriefEventCount(count: Int) = putInt(KEY_ISLAND_BRIEF_EVENT_COUNT, count)
 
     // Ordered addresses; the first connected one with a battery reading is shown
     fun getIslandDevicesBatteryOrder(): List<String> =

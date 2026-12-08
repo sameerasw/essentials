@@ -32,7 +32,7 @@ materialIconsExtended = "1.7.8"
 palette = "1.0.0"
 playServicesWearableVersion = "20.0.1"
 reorderable = "3.1.0"
-shevery = "14.6.4"
+shizuku = "13.1.5"
 appcompat = "1.7.1"
 hiddenapibypass = "6.1"
 foundationLayout = "1.13.0-alpha03"
@@ -103,8 +103,8 @@ kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutine
 lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
 play-services-wearable-v1900 = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearableVersion" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
-shevery-api = { group = "com.hamondev.shevery.api", name = "api", version.ref = "shevery" }
-shevery-provider = { group = "com.hamondev.shevery.api", name = "provider", version.ref = "shevery" }
+shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
+shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 hiddenapibypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypass", version.ref = "hiddenapibypass" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout", version.ref = "foundationLayout" }
