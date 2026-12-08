@@ -34,6 +34,7 @@ object LiveUpdatesEngine {
     private var posted: LiveUpdate? = null
     private var lastPostAt = 0L
     private val deferredRender = Runnable { render() }
+    private val marquee = ChipMarquee(handler) { render() }
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key -> handler.post { onSettingChanged(key) } }
 
@@ -73,6 +74,7 @@ object LiveUpdatesEngine {
     fun detach() {
         val ctx = context ?: return
         handler.removeCallbacks(deferredRender)
+        marquee.reset()
         running.values.forEach { it.stop() }
         running.clear()
         collectJob = null
@@ -119,6 +121,7 @@ object LiveUpdatesEngine {
                 order = LiveUpdatesPlugins.order(repo)
                 render()
             }
+            key == SettingsRepository.KEY_LIVE_UPDATES_MARQUEE -> render()
             else -> running.values
                 .filter { key.startsWith(LIVE_PREFIX + it.id) || key in it.settingKeys }
                 .forEach { it.refresh() }
@@ -160,18 +163,29 @@ object LiveUpdatesEngine {
         handler.removeCallbacks(deferredRender)
         val top = if (visible) order.firstNotNullOfOrNull { running[it]?.update?.value } else null
         if (top == null) {
+            marquee.reset()
             if (posted != null) LiveUpdatesNotifier.cancel(ctx)
             posted = null
             return
         }
-        if (top == posted) return
+        val shown = if (settings?.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MARQUEE, false) == true) {
+            marquee.frame(top)
+        } else {
+            marquee.reset()
+            top
+        }
+        if (shown == posted) {
+            marquee.scheduleNext()
+            return
+        }
         val wait = lastPostAt + MIN_POST_GAP_MS - SystemClock.elapsedRealtime()
         if (wait > 0) {
             handler.postDelayed(deferredRender, wait)
             return
         }
-        if (!LiveUpdatesNotifier.post(ctx, top)) return
-        posted = top
+        if (!LiveUpdatesNotifier.post(ctx, shown)) return
+        posted = shown
         lastPostAt = SystemClock.elapsedRealtime()
+        marquee.scheduleNext()
     }
 }

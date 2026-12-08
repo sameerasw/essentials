@@ -23,7 +23,7 @@ object LiveUpdatesNotifier {
     private const val TAG = "LiveUpdatesNotifier"
     private const val NOTIFICATION_TAG = "live_updates"
     private const val NOTIFICATION_ID = 1
-    private const val MAX_CHIP_CHARS = 7
+    const val MAX_CHIP_CHARS = 7
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.BAKLAVA)
     fun isSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA

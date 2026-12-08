@@ -68,6 +68,7 @@ fun LiveUpdatesSettingsUI(
     var pairing by remember { mutableStateOf<ProviderInfo?>(null) }
     var providerVersion by remember { mutableIntStateOf(0) }
     val weatherPaired = remember(providerVersion) { ProviderTrustStore(settings).isVerified(context, OvercastLink.PACKAGE) }
+    var marquee by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MARQUEE, false)) }
     var temporarySeconds by remember { mutableIntStateOf(settings.getLiveUpdatesTemporarySeconds()) }
 
     var reorderMode by remember { mutableStateOf(false) }
@@ -235,6 +236,17 @@ fun LiveUpdatesSettingsUI(
         )
 
         RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_compare_arrows_24,
+                title = stringResource(R.string.live_updates_marquee_title),
+                isChecked = marquee,
+                onCheckedChange = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    marquee = it
+                    settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_MARQUEE, it)
+                },
+                modifier = Modifier.highlight(SettingsRepository.KEY_LIVE_UPDATES_MARQUEE, highlightSetting),
+            )
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
