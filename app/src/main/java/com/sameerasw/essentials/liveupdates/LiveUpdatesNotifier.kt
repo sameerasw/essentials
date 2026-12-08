@@ -23,7 +23,7 @@ object LiveUpdatesNotifier {
     private const val TAG = "LiveUpdatesNotifier"
     private const val NOTIFICATION_TAG = "live_updates"
     private const val NOTIFICATION_ID = 1
-    const val MAX_CHIP_CHARS = 7
+    const val MAX_CHIP_CHARS = 8
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.BAKLAVA)
     fun isSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
@@ -127,8 +127,8 @@ object LiveUpdatesNotifier {
         val trimmed = text.trim().replace(Regex("\\s+"), " ")
         if (trimmed.isEmpty()) return null
         if (trimmed.codePointCount(0, trimmed.length) <= MAX_CHIP_CHARS) return trimmed
-        val end = trimmed.offsetByCodePoints(0, MAX_CHIP_CHARS - 1)
-        return trimmed.substring(0, end).trimEnd() + "…"
+        val end = trimmed.offsetByCodePoints(0, MAX_CHIP_CHARS)
+        return trimmed.substring(0, end).trimEnd()
     }
 
     private fun defaultIntent(context: Context): PendingIntent =
