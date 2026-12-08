@@ -7,7 +7,6 @@ import com.sameerasw.essentials.island.remote.OvercastLink
 import com.sameerasw.essentials.island.remote.ProviderFeed
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.liveupdates.LiveUpdate
-import com.sameerasw.essentials.liveupdates.LiveUpdateProgress
 import com.sameerasw.essentials.liveupdates.LiveUpdateSource
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.liveupdates.LiveUpdatesPlugins
@@ -79,7 +78,6 @@ class WeatherLiveSource : LiveUpdateSource(LiveUpdatesPlugins.WEATHER) {
                 ).joinToString(" · "),
                 iconBitmap = icon,
                 largeIcon = icon?.takeIf { iconCell?.tone == IslandTone.NONE },
-                progress = rain?.let { LiveUpdateProgress(it.coerceIn(0, 100), 100) },
                 contentIntent = context.packageManager.getLaunchIntentForPackage(OvercastLink.PACKAGE)?.let {
                     LiveUpdatesNotifier.activityIntent(context, REQUEST_CODE, Intent(it))
                 },

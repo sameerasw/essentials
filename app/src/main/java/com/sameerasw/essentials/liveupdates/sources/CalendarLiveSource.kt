@@ -117,7 +117,7 @@ class CalendarLiveSource : LiveUpdateSource(LiveUpdatesPlugins.CALENDAR) {
     }
 
     // Ongoing events fill as they run; upcoming ones fill as the start gets closer
-    private fun progress(event: UpcomingCalendarEvent, now: Long, ongoing: Boolean): LiveUpdateProgress {
+    private fun progress(event: UpcomingCalendarEvent, now: Long, ongoing: Boolean): LiveUpdateProgress? {
         if (ongoing) {
             val total = ((endOf(event) - event.startTimeMillis) / 60_000L).toInt().coerceAtLeast(1)
             val elapsed = ((now - event.startTimeMillis) / 60_000L).toInt()
@@ -125,6 +125,7 @@ class CalendarLiveSource : LiveUpdateSource(LiveUpdatesPlugins.CALENDAR) {
         }
         val window = settings.getLiveUpdatesCalendarLeadMinutes().takeIf { it > 0 } ?: DEFAULT_WINDOW_MINUTES
         val remaining = ((event.startTimeMillis - now) / 60_000L).toInt()
+        if (remaining > window) return null
         return LiveUpdateProgress((window - remaining).coerceIn(0, window), window, event.calendarColor)
     }
 

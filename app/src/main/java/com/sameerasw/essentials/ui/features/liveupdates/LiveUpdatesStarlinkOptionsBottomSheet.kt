@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.ui.features.liveupdates
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,6 +22,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -31,6 +33,12 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val view = LocalView.current
     val settings = remember { SettingsRepository(context) }
     var speed by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, true)) }
+    var mode by remember { mutableStateOf(settings.getLiveUpdatesStarlinkSpeedMode()) }
+    val modeLabels = mapOf(
+        SettingsRepository.LIVE_UPDATES_STARLINK_SPEED_SUM to stringResource(R.string.island_starlink_speed_combined),
+        SettingsRepository.LIVE_UPDATES_STARLINK_SPEED_BOTH to stringResource(R.string.status_glance_battery_mode_both),
+    )
+    val both = mode == SettingsRepository.LIVE_UPDATES_STARLINK_SPEED_BOTH
     var hideUnit by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT, false)) }
 
     EssentialsBottomSheet(onDismissRequest = onDismissRequest) {
@@ -59,11 +67,36 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, it)
                     },
                 )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
+                        .padding(top = 12.dp),
+                ) {
+                    TranslatableText(
+                        stringResId = R.string.island_starlink_speed_mode_title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                    SegmentedPicker(
+                        items = modeLabels.keys.toList(),
+                        selectedItem = mode,
+                        onItemSelected = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            mode = it
+                            settings.setLiveUpdatesStarlinkSpeedMode(it)
+                        },
+                        labelProvider = { modeLabels[it].orEmpty() },
+                        title = R.string.island_starlink_speed_mode_title,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 IconToggleItem(
                     iconRes = R.drawable.rounded_visibility_off_24,
                     title = stringResource(R.string.island_starlink_hide_unit_title),
-                    isChecked = hideUnit,
-                    enabled = speed,
+                    isChecked = hideUnit || both,
+                    enabled = speed && !both,
                     onCheckedChange = {
                         HapticUtil.performVirtualKeyHaptic(view)
                         hideUnit = it

@@ -12,7 +12,6 @@ import com.sameerasw.essentials.island.plugins.starlink.StarlinkSpeedFormat
 import com.sameerasw.essentials.island.plugins.starlink.StarlinkState
 import com.sameerasw.essentials.island.plugins.starlink.StarlinkStatus
 import com.sameerasw.essentials.liveupdates.LiveUpdate
-import com.sameerasw.essentials.liveupdates.LiveUpdateProgress
 import com.sameerasw.essentials.liveupdates.LiveUpdateSource
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.liveupdates.LiveUpdatesPlugins
@@ -134,11 +133,8 @@ class StarlinkLiveSource : LiveUpdateSource(LiveUpdatesPlugins.STARLINK) {
         val up = current.uplinkBps?.let { StarlinkSpeedFormat.compact(it) }
         val chip = when {
             !connected -> stateLabel
-            !settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, true) -> null
-            // Without units there is room for both directions, always in mbps
-            settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT, false) ->
-                StarlinkSpeedFormat.forMode(StarlinkSpeedFormat.MODE_COMBINED, current.downlinkBps, current.uplinkBps, fixedMbps = true)?.text
-            else -> down?.let { "${it.text}${it.unit.label}" }
+            settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, true) -> speedChip(current)
+            else -> null
         }
         val details = listOfNotNull(
             stateLabel,
@@ -153,7 +149,6 @@ class StarlinkLiveSource : LiveUpdateSource(LiveUpdatesPlugins.STARLINK) {
                 title = context.getString(R.string.island_show_starlink_title),
                 chipText = chip,
                 text = details.joinToString(" · "),
-                progress = quality(current),
                 contentIntent = context.packageManager.getLaunchIntentForPackage(STARLINK_APP)?.let {
                     LiveUpdatesNotifier.activityIntent(context, REQUEST_CODE, Intent(it))
                 },
@@ -161,10 +156,17 @@ class StarlinkLiveSource : LiveUpdateSource(LiveUpdatesPlugins.STARLINK) {
         )
     }
 
-    // Link quality from the dish's ping drop rate; a full bar means nothing is being dropped
-    private fun quality(status: StarlinkStatus): LiveUpdateProgress? {
-        val drop = status.dropRate ?: return null
-        return LiveUpdateProgress(((1f - drop.coerceIn(0f, 1f)) * 100).roundToInt(), 100)
+    private fun speedChip(status: StarlinkStatus): String? {
+        val down = status.downlinkBps
+        val up = status.uplinkBps
+        // Both directions only fit without units, so they are always in mbps
+        if (settings.getLiveUpdatesStarlinkSpeedMode() == SettingsRepository.LIVE_UPDATES_STARLINK_SPEED_BOTH) {
+            return StarlinkSpeedFormat.forMode(StarlinkSpeedFormat.MODE_COMBINED, down, up, fixedMbps = true)?.text
+        }
+        if (down == null && up == null) return null
+        val hideUnit = settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT, false)
+        val total = StarlinkSpeedFormat.compact((down ?: 0f) + (up ?: 0f), fixedMbps = hideUnit)
+        return if (hideUnit) total.text else "${total.text}${total.unit.label}"
     }
 
     private companion object {

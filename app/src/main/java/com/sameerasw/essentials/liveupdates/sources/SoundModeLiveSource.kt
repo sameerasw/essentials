@@ -13,7 +13,6 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.modes.ModesController
 import com.sameerasw.essentials.domain.modes.ModesRepository
 import com.sameerasw.essentials.liveupdates.LiveUpdate
-import com.sameerasw.essentials.liveupdates.LiveUpdateProgress
 import com.sameerasw.essentials.liveupdates.LiveUpdateSource
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.liveupdates.LiveUpdatesPlugins
@@ -48,7 +47,6 @@ class SoundModeLiveSource : LiveUpdateSource(LiveUpdatesPlugins.SOUND_MODE) {
                     ringer = audioManager.ringerMode
                     if (ringer != previous) announce(ringerChange = true) else render()
                 }
-                else -> render()
             }
         }
     }
@@ -61,7 +59,6 @@ class SoundModeLiveSource : LiveUpdateSource(LiveUpdatesPlugins.SOUND_MODE) {
                 IntentFilter().apply {
                     addAction(AudioManager.RINGER_MODE_CHANGED_ACTION)
                     addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
-                    addAction(ACTION_VOLUME_CHANGED)
                 },
             )
             registered = true
@@ -148,17 +145,9 @@ class SoundModeLiveSource : LiveUpdateSource(LiveUpdatesPlugins.SOUND_MODE) {
                 title = if (showZen) modeName else context.getString(R.string.island_show_sound_mode_title),
                 chipText = if (showZen) modeName else ringerLabel,
                 text = if (showZen) context.getString(R.string.on) else ringerLabel,
-                progress = ringVolume(),
                 contentIntent = LiveUpdatesNotifier.activityIntent(context, REQUEST_CODE, Intent(Settings.ACTION_SOUND_SETTINGS)),
             ),
         )
-    }
-
-    private fun ringVolume(): LiveUpdateProgress? {
-        val max = audioManager.getStreamMaxVolume(AudioManager.STREAM_RING)
-        if (max <= 0) return null
-        val level = if (ringer == AudioManager.RINGER_MODE_NORMAL) audioManager.getStreamVolume(AudioManager.STREAM_RING) else 0
-        return LiveUpdateProgress(level, max)
     }
 
     private fun zenIcon(): Int = mode?.iconRes ?: when (mode?.type) {
@@ -183,6 +172,5 @@ class SoundModeLiveSource : LiveUpdateSource(LiveUpdatesPlugins.SOUND_MODE) {
 
     private companion object {
         const val REQUEST_CODE = 7400
-        const val ACTION_VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
     }
 }

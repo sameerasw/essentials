@@ -882,6 +882,9 @@ class SettingsRepository(
         const val KEY_LIVE_UPDATES_DEVICES_ONLY_LOW = "live_updates_devices_only_low"
         const val KEY_LIVE_UPDATES_STARLINK_SPEED = "live_updates_starlink_speed"
         const val KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT = "live_updates_starlink_hide_unit"
+        const val KEY_LIVE_UPDATES_STARLINK_SPEED_MODE = "live_updates_starlink_speed_mode"
+        const val LIVE_UPDATES_STARLINK_SPEED_SUM = "sum"
+        const val LIVE_UPDATES_STARLINK_SPEED_BOTH = "both"
         const val LIVE_UPDATES_MEDIA_CHIP_SONG = "song"
         const val LIVE_UPDATES_MEDIA_CHIP_ARTIST = "artist"
         const val LIVE_UPDATES_MEDIA_CHIP_NONE = "none"
@@ -4966,6 +4969,9 @@ class SettingsRepository(
 
     fun getLiveUpdatesMediaChip(): String = getString(KEY_LIVE_UPDATES_MEDIA_CHIP, LIVE_UPDATES_MEDIA_CHIP_SONG) ?: LIVE_UPDATES_MEDIA_CHIP_SONG
     fun setLiveUpdatesMediaChip(value: String) = putString(KEY_LIVE_UPDATES_MEDIA_CHIP, value)
+    fun getLiveUpdatesStarlinkSpeedMode(): String =
+        getString(KEY_LIVE_UPDATES_STARLINK_SPEED_MODE, LIVE_UPDATES_STARLINK_SPEED_SUM) ?: LIVE_UPDATES_STARLINK_SPEED_SUM
+    fun setLiveUpdatesStarlinkSpeedMode(value: String) = putString(KEY_LIVE_UPDATES_STARLINK_SPEED_MODE, value)
 
     fun getLiveUpdatesTemporarySeconds(): Int = getInt(KEY_LIVE_UPDATES_TEMPORARY_SECONDS, 5)
     fun setLiveUpdatesTemporarySeconds(seconds: Int) = putInt(KEY_LIVE_UPDATES_TEMPORARY_SECONDS, seconds)
