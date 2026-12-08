@@ -2077,7 +2077,6 @@
     <string name="live_updates_media_chip_title">Chip text</string>
     <string name="live_updates_media_chip_song">Song</string>
     <string name="live_updates_media_chip_artist">Artist</string>
-    <string name="live_updates_media_show_paused_title">Show when paused</string>
     <string name="live_updates_media_like_title">Replace previous with like</string>
     <string name="live_updates_temporary_duration_title">Show changes for</string>
     <string name="live_updates_seconds">%1$ds</string>
@@ -2085,4 +2084,5 @@
     <string name="live_updates_any_time">Any time</string>
     <string name="live_updates_sound_mode_keep_title">Keep showing while active</string>
     <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
+    <string name="live_updates_media_chip_liked">Liked</string>
 </resources>

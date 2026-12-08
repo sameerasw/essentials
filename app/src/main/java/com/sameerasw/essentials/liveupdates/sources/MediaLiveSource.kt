@@ -4,7 +4,9 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.media.MediaMetadata
 import android.media.session.MediaController
+import android.media.session.MediaSession
 import android.media.session.PlaybackState
+import android.os.SystemClock
 import androidx.core.graphics.scale
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -28,9 +30,12 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
     private var artKey: String? = null
     private var art: Bitmap? = null
     private var artColor: Int? = null
+    private var lastPlaying: MediaSession.Token? = null
+    private var stoppedAt = 0L
 
     private val tick = Runnable { refresh() }
     private val settle = Runnable { refresh() }
+    private val linger = Runnable { refresh() }
 
     override fun onStart() {
         val h = host ?: return
@@ -40,12 +45,15 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
     override fun onStop() {
         host?.handler?.removeCallbacks(tick)
         host?.handler?.removeCallbacks(settle)
+        host?.handler?.removeCallbacks(linger)
         sessions?.stop()
         sessions = null
         current = null
         artKey = null
         art = null
         artColor = null
+        lastPlaying = null
+        stoppedAt = 0L
     }
 
     override fun refresh() {
@@ -83,9 +91,33 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
 
     private fun pick(): MediaController? {
         val all = sessions?.all.orEmpty().filter { !it.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE).isNullOrBlank() }
-        all.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }?.let { return it }
-        if (!settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_SHOW_PAUSED, false)) return null
-        return all.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PAUSED }
+        all.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }?.let {
+            lastPlaying = it.sessionToken
+            stoppedAt = 0L
+            host?.handler?.removeCallbacks(linger)
+            return it
+        }
+        return lingering(all)
+    }
+
+    // Keeps the last playing session around for a bit after it stops, so pausing or skipping doesn't dismiss it instantly
+    private fun lingering(all: List<MediaController>): MediaController? {
+        val token = lastPlaying ?: return null
+        val last = all.firstOrNull { it.sessionToken == token }
+        val now = SystemClock.elapsedRealtime()
+        if (stoppedAt == 0L) stoppedAt = now
+        val remaining = stoppedAt + PAUSE_LINGER_MS - now
+        if (last == null || remaining <= 0L) {
+            lastPlaying = null
+            stoppedAt = 0L
+            host?.handler?.removeCallbacks(linger)
+            return null
+        }
+        host?.handler?.let {
+            it.removeCallbacks(linger)
+            it.postDelayed(linger, remaining)
+        }
+        return last
     }
 
     private fun build(controller: MediaController, playing: Boolean): LiveUpdate {
@@ -96,14 +128,21 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
         val artist = (metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: metadata?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST))
             ?.takeIf { it.isNotBlank() }
         loadArt(metadata, title, artist)
-        val chip = when (settings.getLiveUpdatesMediaChip()) {
-            SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_ARTIST -> artist ?: title
-            SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_NONE -> null
+        val mode = settings.getLiveUpdatesMediaChip()
+        val likeState = mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_LIKED && controller.ratingType != 0
+        val chip = when {
+            !playing || mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_LIKED || mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_NONE -> null
+            mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_ARTIST -> artist ?: title
             else -> title
+        }
+        val icon = when {
+            likeState -> if (MediaSessionSource.isLiked(controller)) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24
+            playing -> R.drawable.rounded_music_note_24
+            else -> R.drawable.rounded_pause_24
         }
         return LiveUpdate(
             sourceId = id,
-            iconRes = if (playing) R.drawable.rounded_music_note_24 else R.drawable.rounded_pause_24,
+            iconRes = icon,
             title = title,
             chipText = chip,
             text = artist,
@@ -129,7 +168,7 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
         return buildList {
             if (settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_LIKE, false) && controller.ratingType != 0) {
                 val liked = MediaSessionSource.isLiked(controller)
-                add(action(R.drawable.rounded_favorite_24, if (liked) SYMBOL_LIKED else SYMBOL_LIKE, ACTION_LIKE, if (liked) 5 else 6))
+                add(action(if (liked) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24, if (liked) SYMBOL_LIKED else SYMBOL_LIKE, ACTION_LIKE, if (liked) 5 else 6))
             } else if (available and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L) {
                 add(action(R.drawable.rounded_skip_previous_24, SYMBOL_PREVIOUS, ACTION_PREVIOUS, 1))
             }
@@ -184,6 +223,7 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
         const val SYMBOL_LIKE = "\u2661"
         const val SYMBOL_LIKED = "\u2665\uFE0E"
         const val SETTLE_MS = 600L
+        const val PAUSE_LINGER_MS = 10_000L
         const val ACTION_LIKE = "like"
         const val ACTION_PREVIOUS = "previous"
         const val ACTION_PLAY = "play"
