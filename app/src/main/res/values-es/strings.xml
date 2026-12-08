@@ -1867,6 +1867,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_section_placement">Posicion</string>
     <string name="island_brief_show_alarm_title">Mostrar las siguientes alarmas</string>
     <string name="island_brief_two_line_header_title">Encabezado de 2 líneas</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="diy_volume_channel_alarm">Alarmas</string>
     <string name="island_launcher_mode_title">Launcher</string>
     <string name="island_mode_default">Default</string>

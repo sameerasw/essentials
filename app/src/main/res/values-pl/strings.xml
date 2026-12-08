@@ -2012,4 +2012,5 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="label_sort">Sortuj</string>
     <string name="app_sort_name">Nazwa</string>
     <string name="app_sort_install_time">Czas instalacji</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

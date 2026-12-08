@@ -305,6 +305,7 @@ class MainViewModel : ViewModel() {
     val isIslandShowDevices = mutableStateOf(true)
     val isIslandBriefEnabled = mutableStateOf(false)
     val isIslandBriefShowAlarm = mutableStateOf(true)
+    val islandBriefEventCount = mutableIntStateOf(1)
     val islandDevicesBatteryOrder = mutableStateOf<List<String>>(emptyList())
     val islandExpandedPadding = mutableFloatStateOf(16f)
     val islandExpandedTopPadding = mutableFloatStateOf(0f)
@@ -2704,6 +2705,7 @@ class MainViewModel : ViewModel() {
         isIslandShowDevices.value = settingsRepository.isIslandShowDevicesEnabled()
         isIslandBriefEnabled.value = settingsRepository.isIslandBriefEnabled()
         isIslandBriefShowAlarm.value = settingsRepository.isIslandBriefShowAlarmEnabled()
+        islandBriefEventCount.intValue = settingsRepository.getIslandBriefEventCount()
         islandDevicesBatteryOrder.value = settingsRepository.getIslandDevicesBatteryOrder()
         islandExpandedPadding.floatValue = settingsRepository.getIslandExpandedPadding()
         islandExpandedTopPadding.floatValue = settingsRepository.getIslandExpandedTopPadding()
@@ -6073,6 +6075,11 @@ class MainViewModel : ViewModel() {
     fun setIslandDevicesBatteryOrder(addresses: List<String>) {
         islandDevicesBatteryOrder.value = addresses
         settingsRepository.setIslandDevicesBatteryOrder(addresses)
+    }
+
+    fun setIslandBriefEventCount(count: Int) {
+        islandBriefEventCount.intValue = count
+        settingsRepository.setIslandBriefEventCount(count)
     }
 
     fun setIslandBriefShowAlarm(enabled: Boolean) {

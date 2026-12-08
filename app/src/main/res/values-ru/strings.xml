@@ -1904,6 +1904,7 @@
     <string name="island_preview_ring_title">Показывать подсказку выравнивания</string>
     <string name="diy_volume_channel_alarm">Будильник</string>
     <string name="island_brief_two_line_header_title">2-линейный заголовок </string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_brief_show_alarm_title">Показать время наступления </string>
     <string name="island_call_sticky_title">Не сворачиваться автоматически </string>
     <string name="island_call_show_mode_title">Как показывать</string>

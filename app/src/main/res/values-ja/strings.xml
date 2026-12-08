@@ -2042,6 +2042,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_alarm_window_title">表示するアラームの範囲</string>
     <string name="island_brief_show_alarm_title">次のアラームを表示</string>
     <string name="island_brief_two_line_header_title">2行ヘッダー</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="setting_hidden_debugging_title">デバッグ非表示をサポート</string>
     <string name="island_keep_on_landscape_title">横向きでも表示</string>
     <string name="island_landscape_top_spacing_title">横向き時の上部のスペース</string>

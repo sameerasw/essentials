@@ -2140,4 +2140,5 @@
     <string name="label_sort">Sorteren</string>
     <string name="app_sort_name">Naam</string>
     <string name="app_sort_install_time">Installatietijd</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

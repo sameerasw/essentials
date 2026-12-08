@@ -3609,6 +3609,7 @@
     <string name="island_call_sticky_title">عدم الطي التلقائي</string>
     <string name="duo_hide_when_locked_title">الإخفاء عند القفل</string>
     <string name="island_brief_two_line_header_title">ترويسة من سطرين</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_preview_ring_title">إظهار تلميح المحاذاة</string>
     <string name="island_preview_stage_title">مرحلة المعاينة</string>
     <string name="island_preview_stage_auto">تلقائي</string>

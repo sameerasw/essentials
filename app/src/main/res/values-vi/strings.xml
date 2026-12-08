@@ -2041,6 +2041,7 @@ Nút Tiếp tục sẽ bị vô hiệu hóa trong vài giây để bạn có th�
     <string name="island_show_when_always">Luôn luôn</string>
     <string name="island_brief_show_alarm_title">Hiển thị báo thức sắp tới</string>
     <string name="island_brief_two_line_header_title">Tiêu đề 2 dòng</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="diy_action_wifi_toggle">Bật/Tắt WiFi</string>
     <string name="diy_action_cellular_toggle">Bật/Tắt Dữ liệu di động</string>
     <string name="diy_action_auto_brightness_toggle">Bật/Tắt tự động điều chỉnh độ sáng</string>

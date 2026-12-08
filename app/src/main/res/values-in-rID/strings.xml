@@ -2395,4 +2395,5 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="label_sort">Urutkan</string>
     <string name="app_sort_name">Nama</string>
     <string name="app_sort_install_time">Waktu pemasangan</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

@@ -2059,4 +2059,5 @@
     <string name="app_sort_name">이름</string>
     <string name="app_sort_install_time">설치 시간</string>
     <string name="island_peek_width_title">Peek width</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

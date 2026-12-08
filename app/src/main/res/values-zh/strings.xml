@@ -2245,6 +2245,7 @@
     <string name="island_hide_status_bar_title">隱藏狀態欄</string>
     <string name="island_brief_show_alarm_title">顯示即將到來的事情</string>
     <string name="island_brief_two_line_header_title">兩行標題</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_max_items_title">顯示最大項目數量</string>
     <string name="duo_section_what_to_show">顯示</string>
     <string name="island_live_updates_title">下載進度</string>

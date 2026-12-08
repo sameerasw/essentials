@@ -2436,4 +2436,5 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="label_sort">Ordenar</string>
     <string name="app_sort_name">Nome</string>
     <string name="app_sort_install_time">Data de instalação</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

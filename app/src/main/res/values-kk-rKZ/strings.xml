@@ -3810,6 +3810,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_call_sticky_title">Автоматты түрде құлатпаңыз</string>
     <string name="duo_hide_when_locked_title">Блокталған кезде жасыру</string>
     <string name="island_brief_two_line_header_title">2 жолдық тақырып</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_preview_ring_title">Туралау туралы кеңесті көрсету</string>
     <string name="island_preview_stage_title">Алдын ала қарау режимі</string>
     <string name="island_preview_stage_auto">Авто</string>
