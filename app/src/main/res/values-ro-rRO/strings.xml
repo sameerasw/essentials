@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">Afișează starea de blocare a dispozitivului</string>
     <string name="label_seasonal_effects">Efecte sezoniere</string>
     <string name="label_sort">Sortează</string>
-    <string name="freeze_sort_name">Nume</string>
-    <string name="freeze_sort_install_time">Data instalării</string>
+    <string name="app_sort_name">Nume</string>
+    <string name="app_sort_install_time">Data instalării</string>
 </resources>

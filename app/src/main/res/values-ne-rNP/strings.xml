@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">तपाईंको उपकरणको लक अवस्था देखाउनुहोस्</string>
     <string name="label_seasonal_effects">मौसमी प्रभावहरू</string>
     <string name="label_sort">क्रमबद्ध गर्नुहोस्</string>
-    <string name="freeze_sort_name">नाम</string>
-    <string name="freeze_sort_install_time">इन्स्टल गरिएको समय</string>
+    <string name="app_sort_name">नाम</string>
+    <string name="app_sort_install_time">इन्स्टल गरिएको समय</string>
 </resources>

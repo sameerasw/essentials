@@ -1803,6 +1803,6 @@
     <string name="island_device_state_desc">Näytä laitteen lukitustila</string>
     <string name="label_seasonal_effects">Vuodenaikatehosteet</string>
     <string name="label_sort">Lajittele</string>
-    <string name="freeze_sort_name">Nimi</string>
-    <string name="freeze_sort_install_time">Asennusaika</string>
+    <string name="app_sort_name">Nimi</string>
+    <string name="app_sort_install_time">Asennusaika</string>
 </resources>

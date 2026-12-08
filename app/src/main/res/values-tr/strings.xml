@@ -2626,6 +2626,6 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_device_state_unlocked">Kilit açık</string>
     <string name="island_device_state_desc">Cihazın kilit durumunu göster</string>
     <string name="label_sort">Sırala</string>
-    <string name="freeze_sort_name">Ad</string>
-    <string name="freeze_sort_install_time">Yüklenme zamanı</string>
+    <string name="app_sort_name">Ad</string>
+    <string name="app_sort_install_time">Yüklenme zamanı</string>
 </resources>

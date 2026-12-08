@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">عرض حالة قفل جهازك</string>
     <string name="label_seasonal_effects">تأثيرات موسمية</string>
     <string name="label_sort">فرز</string>
-    <string name="freeze_sort_name">الاسم</string>
-    <string name="freeze_sort_install_time">وقت التثبيت</string>
+    <string name="app_sort_name">الاسم</string>
+    <string name="app_sort_install_time">وقت التثبيت</string>
 </resources>

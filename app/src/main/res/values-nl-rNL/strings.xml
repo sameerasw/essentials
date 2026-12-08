@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">Toon de vergrendelstatus van je apparaat</string>
     <string name="label_seasonal_effects">Seizoenseffecten</string>
     <string name="label_sort">Sorteren</string>
-    <string name="freeze_sort_name">Naam</string>
-    <string name="freeze_sort_install_time">Installatietijd</string>
+    <string name="app_sort_name">Naam</string>
+    <string name="app_sort_install_time">Installatietijd</string>
 </resources>

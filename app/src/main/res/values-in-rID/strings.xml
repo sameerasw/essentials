@@ -2392,6 +2392,6 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="feat_allow_overlays_in_settings_title">Izinkan overlay di setelan </string>
     <string name="feat_allow_overlays_in_settings_desc">Izinkan aplikasi menggambar overlay diatas setelan sistem</string>
     <string name="label_sort">Urutkan</string>
-    <string name="freeze_sort_name">Nama</string>
-    <string name="freeze_sort_install_time">Waktu pemasangan</string>
+    <string name="app_sort_name">Nama</string>
+    <string name="app_sort_install_time">Waktu pemasangan</string>
 </resources>

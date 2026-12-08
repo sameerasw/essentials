@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">Wys die sluittoestand van jou toestel</string>
     <string name="label_seasonal_effects">Seisoenale effekte</string>
     <string name="label_sort">Sorteer</string>
-    <string name="freeze_sort_name">Naam</string>
-    <string name="freeze_sort_install_time">Installeertyd</string>
+    <string name="app_sort_name">Naam</string>
+    <string name="app_sort_install_time">Installeertyd</string>
 </resources>

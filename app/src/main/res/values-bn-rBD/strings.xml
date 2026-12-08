@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">আপনার ডিভাইসের লক অবস্থা দেখান</string>
     <string name="label_seasonal_effects">মৌসুমি ইফেক্ট</string>
     <string name="label_sort">সাজান</string>
-    <string name="freeze_sort_name">নাম</string>
-    <string name="freeze_sort_install_time">ইনস্টলের সময়</string>
+    <string name="app_sort_name">নাম</string>
+    <string name="app_sort_install_time">ইনস্টলের সময়</string>
 </resources>

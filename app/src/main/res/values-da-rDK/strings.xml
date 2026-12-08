@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">Vis enhedens låsetilstand</string>
     <string name="label_seasonal_effects">Sæsoneffekter</string>
     <string name="label_sort">Sortér</string>
-    <string name="freeze_sort_name">Navn</string>
-    <string name="freeze_sort_install_time">Installationstidspunkt</string>
+    <string name="app_sort_name">Navn</string>
+    <string name="app_sort_install_time">Installationstidspunkt</string>
 </resources>

@@ -2137,6 +2137,6 @@
     <string name="freeze_tag_color_coded_title">Label kleur gecodeerd</string>
     <string name="freeze_tag_color_coded_desc">Toon label kleuren in de app grid</string>
     <string name="label_sort">Sorteren</string>
-    <string name="freeze_sort_name">Naam</string>
-    <string name="freeze_sort_install_time">Installatietijd</string>
+    <string name="app_sort_name">Naam</string>
+    <string name="app_sort_install_time">Installatietijd</string>
 </resources>

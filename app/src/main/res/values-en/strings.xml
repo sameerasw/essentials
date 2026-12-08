@@ -1814,6 +1814,6 @@
     <string name="island_device_state_desc">Show the lock state of your device</string>
     <string name="label_seasonal_effects">Seasonal effects</string>
     <string name="label_sort">Sort</string>
-    <string name="freeze_sort_name">Name</string>
-    <string name="freeze_sort_install_time">Install time</string>
+    <string name="app_sort_name">Name</string>
+    <string name="app_sort_install_time">Install time</string>
 </resources>

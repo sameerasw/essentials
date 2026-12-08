@@ -2009,6 +2009,6 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="freeze_tags_section_title">Tagi</string>
     <string name="freeze_tags_empty">Brak utworzonych tagów</string>
     <string name="label_sort">Sortuj</string>
-    <string name="freeze_sort_name">Nazwa</string>
-    <string name="freeze_sort_install_time">Czas instalacji</string>
+    <string name="app_sort_name">Nazwa</string>
+    <string name="app_sort_install_time">Czas instalacji</string>
 </resources>

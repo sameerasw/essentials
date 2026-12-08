@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">Sperrstatus des Geräts anzeigen</string>
     <string name="label_seasonal_effects">Saisonale Effekte</string>
     <string name="label_sort">Sortieren</string>
-    <string name="freeze_sort_name">Name</string>
-    <string name="freeze_sort_install_time">Installationszeit</string>
+    <string name="app_sort_name">Name</string>
+    <string name="app_sort_install_time">Installationszeit</string>
 </resources>

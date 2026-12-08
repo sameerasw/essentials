@@ -2314,6 +2314,6 @@
     <string name="diy_action_set_volume">设置音量</string>
     <string name="button_remap_sequence_hint">操作从上到下执行，长按以排序</string>
     <string name="label_sort">排序</string>
-    <string name="freeze_sort_name">名称</string>
-    <string name="freeze_sort_install_time">安装时间</string>
+    <string name="app_sort_name">名称</string>
+    <string name="app_sort_install_time">安装时间</string>
 </resources>

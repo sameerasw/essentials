@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">Показывать состояние блокировки устройства</string>
     <string name="label_seasonal_effects">Сезонные эффекты</string>
     <string name="label_sort">Сортировка</string>
-    <string name="freeze_sort_name">Название</string>
-    <string name="freeze_sort_install_time">Время установки</string>
+    <string name="app_sort_name">Название</string>
+    <string name="app_sort_install_time">Время установки</string>
 </resources>

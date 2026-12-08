@@ -2056,6 +2056,6 @@
     <string name="island_device_state_desc">Zobraziť stav zamknutia zariadenia</string>
     <string name="label_seasonal_effects">Sezónne efekty</string>
     <string name="label_sort">Zoradiť</string>
-    <string name="freeze_sort_name">Názov</string>
-    <string name="freeze_sort_install_time">Čas inštalácie</string>
+    <string name="app_sort_name">Názov</string>
+    <string name="app_sort_install_time">Čas inštalácie</string>
 </resources>

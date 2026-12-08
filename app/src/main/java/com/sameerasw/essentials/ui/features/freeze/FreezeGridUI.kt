@@ -9,11 +9,6 @@
 
 package com.sameerasw.essentials.ui.composables
 
-import com.sameerasw.essentials.domain.model.FreezeSort
-import androidx.compose.runtime.produceState
-import java.io.File
-import android.content.pm.PackageManager
-import android.content.Context
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.WhatIsThisButton
 import androidx.compose.foundation.clickable
@@ -112,6 +107,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.model.NotificationApp
+import com.sameerasw.essentials.ui.components.menus.AppSortChip
+import com.sameerasw.essentials.ui.components.menus.rememberAppComparator
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
@@ -161,9 +158,8 @@ fun FreezeGridUI(
     var selectedTagId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val freezeSort by viewModel.freezeSort
-    val sortedApps by produceState(pickedApps, pickedApps, freezeSort) {
-        value = withContext(Dispatchers.IO) { sortFreezeApps(context, pickedApps, freezeSort) }
-    }
+    val appComparator = rememberAppComparator(pickedApps, freezeSort)
+    val sortedApps = remember(pickedApps, appComparator) { pickedApps.sortedWith(appComparator) }
 
     val filteredApps =
         remember(sortedApps, searchQuery, selectedTagId, freezeAppTagMap) {
@@ -417,7 +413,7 @@ fun FreezeGridUI(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         item(key = "sort") {
-                            FreezeSortChip(selected = freezeSort, onSelect = { viewModel.setFreezeSort(it) })
+                            AppSortChip(selected = freezeSort, onSelect = { viewModel.setFreezeSort(it) })
                         }
                         items(freezeTags) { tag ->
                             val isSelected = selectedTagId == tag.id
@@ -1029,79 +1025,4 @@ private fun FreezeSplitButton(
             }
         },
     )
-}
-
-@Composable
-private fun FreezeSortChip(
-    selected: FreezeSort,
-    onSelect: (FreezeSort) -> Unit,
-) {
-    val view = LocalView.current
-    var expanded by remember { mutableStateOf(false) }
-
-    Box {
-        androidx.compose.material3.FilterChip(
-            selected = false,
-            onClick = {
-                HapticUtil.performVirtualKeyHaptic(view)
-                expanded = true
-            },
-            label = { Text(stringResource(R.string.label_sort)) },
-            leadingIcon = {
-                Icon(
-                    painter = painterResource(id = R.drawable.rounded_swap_vert_24),
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-            },
-        )
-        SegmentedDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-        ) {
-            FreezeSort.entries.forEach { sort ->
-                SegmentedDropdownMenuItem(
-                    text = { Text(stringResource(sort.titleRes)) },
-                    onClick = {
-                        expanded = false
-                        onSelect(sort)
-                    },
-                    trailingIcon =
-                        if (sort == selected) {
-                            {
-                                Icon(
-                                    painter = painterResource(id = R.drawable.rounded_check_24),
-                                    contentDescription = null,
-                                )
-                            }
-                        } else {
-                            null
-                        },
-                )
-            }
-        }
-    }
-}
-
-private fun sortFreezeApps(
-    context: Context,
-    apps: List<NotificationApp>,
-    sort: FreezeSort,
-): List<NotificationApp> {
-    if (sort == FreezeSort.NAME) return apps
-    val pm = context.packageManager
-    val keys =
-        apps.associate { app ->
-            app.packageName to
-                runCatching {
-                    val info = pm.getPackageInfo(app.packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES)
-                    if (sort == FreezeSort.INSTALL_TIME) {
-                        info.firstInstallTime
-                    } else {
-                        val appInfo = info.applicationInfo!!
-                        (listOf(appInfo.sourceDir) + appInfo.splitSourceDirs.orEmpty()).sumOf { File(it).length() }
-                    }
-                }.getOrDefault(0L)
-        }
-    return apps.sortedByDescending { keys[it.packageName] }
 }

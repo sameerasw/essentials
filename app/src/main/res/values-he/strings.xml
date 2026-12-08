@@ -1803,6 +1803,6 @@
     <string name="island_device_state_desc">הצגת מצב הנעילה של המכשיר</string>
     <string name="label_seasonal_effects">אפקטים עונתיים</string>
     <string name="label_sort">מיון</string>
-    <string name="freeze_sort_name">שם</string>
-    <string name="freeze_sort_install_time">זמן התקנה</string>
+    <string name="app_sort_name">שם</string>
+    <string name="app_sort_install_time">זמן התקנה</string>
 </resources>

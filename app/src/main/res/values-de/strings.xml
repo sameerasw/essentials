@@ -2442,6 +2442,6 @@ Die Stufen können nur von der normalen Lautstärke abwärts, niemals darüber h
     <string name="diy_use_current_network">Aktuelles Netzwerk verwenden</string>
     <string name="diy_select_bluetooth_device_title">Bluetooth-Gerät auswählen</string>
     <string name="label_sort">Sortieren</string>
-    <string name="freeze_sort_name">Name</string>
-    <string name="freeze_sort_install_time">Installationszeit</string>
+    <string name="app_sort_name">Name</string>
+    <string name="app_sort_install_time">Installationszeit</string>
 </resources>

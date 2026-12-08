@@ -1803,6 +1803,6 @@
     <string name="island_device_state_desc">Visa enhetens låsstatus</string>
     <string name="label_seasonal_effects">Säsongseffekter</string>
     <string name="label_sort">Sortera</string>
-    <string name="freeze_sort_name">Namn</string>
-    <string name="freeze_sort_install_time">Installationstid</string>
+    <string name="app_sort_name">Namn</string>
+    <string name="app_sort_install_time">Installationstid</string>
 </resources>

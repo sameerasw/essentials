@@ -2433,6 +2433,6 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="location_reached_coordinates">Coordenadas</string>
     <string name="watermark_border">Borda</string>
     <string name="label_sort">Ordenar</string>
-    <string name="freeze_sort_name">Nome</string>
-    <string name="freeze_sort_install_time">Data de instalação</string>
+    <string name="app_sort_name">Nome</string>
+    <string name="app_sort_install_time">Data de instalação</string>
 </resources>
