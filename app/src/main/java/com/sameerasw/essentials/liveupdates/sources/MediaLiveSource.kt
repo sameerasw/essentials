@@ -128,12 +128,14 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
         val artist = (metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: metadata?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST))
             ?.takeIf { it.isNotBlank() }
         loadArt(metadata, title, artist)
+        val shortTitle = withoutBrackets(title)
+        val shortArtist = artist?.let(::withoutBrackets)
         val mode = settings.getLiveUpdatesMediaChip()
         val likeState = mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_LIKED && controller.ratingType != 0
         val chip = when {
             !playing || mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_LIKED || mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_NONE -> null
-            mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_ARTIST -> artist ?: title
-            else -> title
+            mode == SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_ARTIST -> shortArtist ?: shortTitle
+            else -> shortTitle
         }
         val icon = when {
             likeState -> if (MediaSessionSource.isLiked(controller)) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24
@@ -143,9 +145,9 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
         return LiveUpdate(
             sourceId = id,
             iconRes = icon,
-            title = title,
+            title = shortTitle,
             chipText = chip,
-            text = artist,
+            text = shortArtist,
             subText = appLabel,
             largeIcon = art,
             progress = progress(controller),
@@ -153,6 +155,13 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
             contentIntent = controller.sessionActivity ?: launchIntent(packageName),
             color = artColor,
         )
+    }
+
+    // Drops "(feat. …)", "[Remastered]" and whatever follows, unless the text starts with the bracket
+    private fun withoutBrackets(text: String): String {
+        val start = text.indexOfAny(OPENING_BRACKETS)
+        if (start <= 0) return text
+        return text.substring(0, start).trim().ifEmpty { text }
     }
 
     private fun progress(controller: MediaController): LiveUpdateProgress? {
@@ -215,6 +224,7 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
         const val REQUEST_CODE = 7200
         const val TICK_MS = 5_000L
         const val ART_SIZE = 256
+        val OPENING_BRACKETS = charArrayOf('(', '[', '{', '（', '［', '【')
         // U+FE0E forces the text glyph so these never render as colour emoji
         const val SYMBOL_PREVIOUS = "\u23EE\uFE0E"
         const val SYMBOL_PLAY = "\u25B6\uFE0E"
