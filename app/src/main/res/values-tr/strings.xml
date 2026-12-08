@@ -766,7 +766,7 @@
     <string name="unit_minute">1 dakika</string>
     <string name="unit_minutes">%d dakika</string>
     <string name="action_restart_systemui">SystemUI\'ı yeniden başlat</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">Cihaz yöneticisini kaldır</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Bazı değişikliklerin hemen uygulanması için SystemUI işlemini sonlandırıp yeniden başlatır</string>
     <string name="msg_error_load_release_notes">Sürüm notları yüklenemedi</string>
@@ -1977,8 +1977,8 @@ Düğme yeniden eşleme bir ses seviyesi tuşu için uzun basma eylemi varsa, o 
     <string name="island_section_expanded">Genişletilmiş ada</string>
     <string name="island_section_landscape">Manzara</string>
     <string name="island_section_attachments">Attachments</string>
-    <string name="island_attachments_title">Allow app attachments</string>
-    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_attachments_title">Uygulama eklentilerine izin ver</string>
+    <string name="island_attachments_info">Bağlı olan uygulamaların ekstra bilgisini bir şekil olarak genişletilmiş ada içerisinde gösterir. Bunu kapalı tutarak her uygulamadan gelen eklentiyi gizlersiniz. Ayrıca bunu sadece tek bir uygulamada ayarlamak için ada ayarlarından yapabilirsiniz.</string>
     <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_section_experimental">Deneysel</string>
     <string name="about_desc_screenshots">Galeriyi tek seferlik ekran görüntülerinden arındırır. Paylaşılan ekran görüntüleri, paylaşımdan hemen sonra veya biraz sonra silinebilir ve her yeni ekran görüntüsü bildirimde görünmediği veya Fotoğraflar uygulamasında yıldızlanmadığı sürece birkaç gün sonra otomatik olarak silinebilir. Silinen ekran görüntüleri, Dosyalar veya Fotoğraflar uygulamasından 30 gün boyunca geri yüklenebilir.</string>
@@ -2150,7 +2150,7 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_live_updates_count_title">Canlı güncelleme sayısı</string>
     <string name="island_live_updates_expanded_title">Genişletilmiş canlı güncelleme</string>
     <string name="island_secondary_bubbles_count_title">İkincil balon sayısı</string>
-    <string name="island_secondary_bubble_side_title">İkincil balon yerleşimi</string>
+    <string name="island_secondary_bubble_side_title">İkincil baloncuk yerleşimi</string>
     <string name="island_notif_keep_progress_desc">İndirmeleri ve diğer devam eden işlemleri göster</string>
     <string name="island_otp_enabled_title">Doğrulama kodlarını algıla</string>
     <string name="island_otp_tap_to_copy_title">Dokunarak kopyala</string>
@@ -2309,7 +2309,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_providers_title">Ada uygulamaları</string>
     <string name="duo_section_actions">Eylemler</string>
     <string name="island_gesture_visuals_hint">Ada üzerindeki ses seviyesi, parlaklık ve ses modu değişikliklerini görmek için Zaman ve pil özelliğini açın.</string>
-    <string name="island_secondary_bubble_title">İkincil balon</string>
+    <string name="island_secondary_bubble_title">İkincil baloncuk</string>
     <string name="island_navigation_hide_while_driving_title">Sürüşte gizle</string>
     <string name="island_action_open_label">Open Island</string>
     <string name="tile_accessibility">Accessibility</string>
@@ -2481,7 +2481,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_expanded_timeout_desc">Yineden küçük hapa dönmeden önce verilen zaman aşımı süresi (0 yazarak sonsuz olarak ayarlanır)</string>
     <string name="island_line_peek_title">Çubuk ön izlemesi</string>
     <string name="island_line_peek_desc">Düz yazı olarak başlangıç yazı gözükür sonradan normal hale geti döndürür</string>
-    <string name="island_show_when_title">Buna göre göster</string>
+    <string name="island_show_when_title">Duruma göre göster</string>
     <string name="island_show_when_unlocked">Kilidi açık</string>
     <string name="island_show_when_screen_on">Ekran açıkken</string>
     <string name="island_show_when_always">Herzaman</string>
@@ -2638,4 +2638,8 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="app_sort_name">Ad</string>
     <string name="app_sort_install_time">Yüklenme zamanı</string>
     <string name="island_brief_event_count_title">Calendar events</string>
+    <string name="action_install_update">Güncellemeyi Yükle</string>
+    <string name="island_hide_icons_title">Ada öndeyken durum çubuğu ikonlarını gizle</string>
+    <string name="island_dynamic_hide_status_bar_title">Genişletilmişdeyken durum çubuğunu gizle</string>
+    <string name="island_hide_in_owner_app_title">Komplikasyonları uygulama içerisinde gizle</string>
 </resources>

@@ -771,7 +771,7 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="unit_minute">1 minuto</string>
     <string name="unit_minutes">%d minutos</string>
     <string name="action_restart_systemui">Reiniciar SystemUI</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">Quitar administrador del dispositivo</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Finaliza y reinicia el proceso de SystemUI para aplicar algunos cambios de inmediato</string>
     <string name="msg_error_load_release_notes">No se han podido cargar las notas de la versión</string>
@@ -2429,7 +2429,7 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="setting_show_whats_new_title">Indicar que hay de nuevo</string>
     <string name="auto_backup_folder">Carpeta de la copia de seguridad</string>
     <string name="shizuku_auth_token_title">Token de autorización de Shizuku</string>
     <string name="shizuku_auth_token_help">En Shizuku, en la sección \"Controla Shizuku con apps de automatización\", abre \"Ver intents\" y copia y pega el token de autorización en la seccion de \"Extras\".
