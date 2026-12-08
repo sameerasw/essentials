@@ -875,6 +875,13 @@ class SettingsRepository(
         const val KEY_LIVE_UPDATES_MEDIA_CHIP = "live_updates_media_chip"
         const val KEY_LIVE_UPDATES_MEDIA_SHOW_PAUSED = "live_updates_media_show_paused"
         const val KEY_LIVE_UPDATES_MEDIA_LIKE = "live_updates_media_like"
+        const val KEY_LIVE_UPDATES_TEMPORARY_SECONDS = "live_updates_temporary_seconds"
+        const val KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES = "live_updates_calendar_lead_minutes"
+        const val KEY_LIVE_UPDATES_CALENDAR_ONGOING = "live_updates_calendar_ongoing"
+        const val KEY_LIVE_UPDATES_SOUND_MODE_KEEP = "live_updates_sound_mode_keep"
+        const val KEY_LIVE_UPDATES_DEVICES_BATTERY = "live_updates_devices_battery"
+        const val KEY_LIVE_UPDATES_DEVICES_ONLY_LOW = "live_updates_devices_only_low"
+        const val KEY_LIVE_UPDATES_STARLINK_SPEED = "live_updates_starlink_speed"
         const val LIVE_UPDATES_MEDIA_CHIP_SONG = "song"
         const val LIVE_UPDATES_MEDIA_CHIP_ARTIST = "artist"
         const val LIVE_UPDATES_MEDIA_CHIP_NONE = "none"
@@ -4958,6 +4965,13 @@ class SettingsRepository(
 
     fun getLiveUpdatesMediaChip(): String = getString(KEY_LIVE_UPDATES_MEDIA_CHIP, LIVE_UPDATES_MEDIA_CHIP_SONG) ?: LIVE_UPDATES_MEDIA_CHIP_SONG
     fun setLiveUpdatesMediaChip(value: String) = putString(KEY_LIVE_UPDATES_MEDIA_CHIP, value)
+
+    fun getLiveUpdatesTemporarySeconds(): Int = getInt(KEY_LIVE_UPDATES_TEMPORARY_SECONDS, 5)
+    fun setLiveUpdatesTemporarySeconds(seconds: Int) = putInt(KEY_LIVE_UPDATES_TEMPORARY_SECONDS, seconds)
+
+    // 0 means any time
+    fun getLiveUpdatesCalendarLeadMinutes(): Int = getInt(KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES, 60)
+    fun setLiveUpdatesCalendarLeadMinutes(minutes: Int) = putInt(KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES, minutes)
 
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)

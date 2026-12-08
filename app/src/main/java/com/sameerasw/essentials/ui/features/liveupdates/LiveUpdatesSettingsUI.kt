@@ -5,6 +5,10 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
+import androidx.compose.runtime.mutableIntStateOf
+import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.features.display.sheets.StatusGlanceCalendarOptionsBottomSheet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -56,6 +60,7 @@ fun LiveUpdatesSettingsUI(
     var requestingPermissions by remember { mutableStateOf<List<String>?>(null) }
     var promotionAllowed by remember { mutableStateOf(LiveUpdatesNotifier.canPostPromoted(context)) }
     var optionsFor by remember { mutableStateOf<String?>(null) }
+    var temporarySeconds by remember { mutableIntStateOf(settings.getLiveUpdatesTemporarySeconds()) }
 
     var reorderMode by remember { mutableStateOf(false) }
     var savedOrder by remember { mutableStateOf(LiveUpdatesPlugins.order(settings)) }
@@ -167,9 +172,13 @@ fun LiveUpdatesSettingsUI(
                             },
                             iconRes = entry.iconRes,
                             title = stringResource(entry.titleRes),
-                            isChecked = enabled[id] == true,
+                            isChecked = enabled[id] == true && missingPermissions(id, viewModel).isEmpty(),
                             onCheckedChange = { checked ->
                                 HapticUtil.performVirtualKeyHaptic(view)
+                                val missing = missingPermissions(id, viewModel)
+                                if (checked && missing.isNotEmpty()) {
+                                    requestingPermissions = missing
+                                }
                                 enabled[id] = checked
                                 settings.setLiveUpdatesPluginEnabled(id, checked)
                             },
@@ -199,13 +208,69 @@ fun LiveUpdatesSettingsUI(
             onReset = { workingOrder = LiveUpdatesPlugins.defaultOrder },
         )
 
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
+                    .padding(top = 12.dp)
+                    .highlight(SettingsRepository.KEY_LIVE_UPDATES_TEMPORARY_SECONDS, highlightSetting),
+            ) {
+                TranslatableText(
+                    stringResId = R.string.live_updates_temporary_duration_title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                SegmentedPicker(
+                    items = TEMPORARY_SECONDS,
+                    selectedItem = temporarySeconds,
+                    onItemSelected = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        temporarySeconds = it
+                        settings.setLiveUpdatesTemporarySeconds(it)
+                    },
+                    labelProvider = { context.getString(R.string.live_updates_seconds, it) },
+                    title = R.string.live_updates_temporary_duration_title,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+
         Spacer(modifier = Modifier.height(32.dp))
     }
 
     when (optionsFor) {
         LiveUpdatesPlugins.MEDIA -> LiveUpdatesMediaOptionsBottomSheet(onDismissRequest = { optionsFor = null })
         LiveUpdatesPlugins.BATTERY -> LiveUpdatesBatteryOptionsBottomSheet(onDismissRequest = { optionsFor = null })
+        LiveUpdatesPlugins.SOUND_MODE -> LiveUpdatesSoundModeOptionsBottomSheet(onDismissRequest = { optionsFor = null })
+        LiveUpdatesPlugins.DEVICES -> LiveUpdatesDevicesOptionsBottomSheet(onDismissRequest = { optionsFor = null })
+        LiveUpdatesPlugins.STARLINK -> LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest = { optionsFor = null })
+        LiveUpdatesPlugins.CALENDAR -> LiveUpdatesCalendarOptionsBottomSheet(
+            onDismissRequest = { optionsFor = null },
+            onOpenCalendars = { optionsFor = CALENDAR_SOURCES },
+        )
+        CALENDAR_SOURCES -> StatusGlanceCalendarOptionsBottomSheet(viewModel = viewModel, onDismissRequest = { optionsFor = null })
     }
 }
 
-private fun hasOptions(id: String): Boolean = id == LiveUpdatesPlugins.MEDIA || id == LiveUpdatesPlugins.BATTERY
+private const val CALENDAR_SOURCES = "calendar_sources"
+
+private val TEMPORARY_SECONDS = listOf(3, 5, 10, 15)
+
+private val PLUGINS_WITH_OPTIONS = setOf(
+    LiveUpdatesPlugins.SOUND_MODE,
+    LiveUpdatesPlugins.MEDIA,
+    LiveUpdatesPlugins.CALENDAR,
+    LiveUpdatesPlugins.BATTERY,
+    LiveUpdatesPlugins.DEVICES,
+    LiveUpdatesPlugins.STARLINK,
+)
+
+private fun hasOptions(id: String): Boolean = id in PLUGINS_WITH_OPTIONS
+
+private fun missingPermissions(id: String, viewModel: MainViewModel): List<String> = when (id) {
+    LiveUpdatesPlugins.CALENDAR -> listOfNotNull("READ_CALENDAR".takeIf { !viewModel.isCalendarPermissionGranted.value })
+    LiveUpdatesPlugins.DEVICES -> if (viewModel.isBluetoothPermissionGranted.value) emptyList() else listOf("BLUETOOTH_CONNECT", "BLUETOOTH_SCAN")
+    else -> emptyList()
+}
