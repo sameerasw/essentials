@@ -113,7 +113,7 @@ object LiveUpdatesNotifier {
             val segment = Notification.ProgressStyle.Segment(max).apply { progress.color?.let { setColor(it) } }
             builder.setStyle(
                 Notification.ProgressStyle()
-                    .setStyledByProgress(false)
+                    .setStyledByProgress(true)
                     .setProgressSegments(listOf(segment))
                     .setProgressIndeterminate(progress.indeterminate)
                     .setProgress(progress.value.coerceIn(0, max)),

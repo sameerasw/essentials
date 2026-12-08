@@ -34,6 +34,7 @@ fun LiveUpdatesMediaOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val settings = remember { SettingsRepository(context) }
     var chip by remember { mutableStateOf(settings.getLiveUpdatesMediaChip()) }
     var showPaused by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_SHOW_PAUSED, false)) }
+    var like by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_LIKE, false)) }
     val chipLabels = mapOf(
         SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_SONG to stringResource(R.string.live_updates_media_chip_song),
         SettingsRepository.LIVE_UPDATES_MEDIA_CHIP_ARTIST to stringResource(R.string.live_updates_media_chip_artist),
@@ -90,6 +91,17 @@ fun LiveUpdatesMediaOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         HapticUtil.performVirtualKeyHaptic(view)
                         showPaused = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_SHOW_PAUSED, it)
+                    },
+                )
+
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_favorite_24,
+                    title = stringResource(R.string.live_updates_media_like_title),
+                    isChecked = like,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        like = it
+                        settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_LIKE, it)
                     },
                 )
             }

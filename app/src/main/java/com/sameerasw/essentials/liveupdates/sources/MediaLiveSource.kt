@@ -17,6 +17,7 @@ import com.sameerasw.essentials.liveupdates.LiveUpdateSource
 import com.sameerasw.essentials.liveupdates.LiveUpdatesActionReceiver
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.liveupdates.LiveUpdatesPlugins
+import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.utils.AppUtil
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -29,6 +30,7 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
     private var artColor: Int? = null
 
     private val tick = Runnable { refresh() }
+    private val settle = Runnable { refresh() }
 
     override fun onStart() {
         val h = host ?: return
@@ -37,6 +39,7 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
 
     override fun onStop() {
         host?.handler?.removeCallbacks(tick)
+        host?.handler?.removeCallbacks(settle)
         sessions?.stop()
         sessions = null
         current = null
@@ -67,8 +70,14 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
                 ACTION_PLAY -> controls.play()
                 ACTION_PAUSE -> controls.pause()
                 ACTION_NEXT -> controls.skipToNext()
+                ACTION_LIKE -> context.sendBroadcast(Intent(NotificationListener.ACTION_LIKE_CURRENT_SONG).setPackage(context.packageName))
             }
         } catch (_: Exception) {
+        }
+        // Players report the new state a beat later, and session callbacks are debounced
+        host?.handler?.let { h ->
+            h.removeCallbacks(settle)
+            h.postDelayed(settle, SETTLE_MS)
         }
     }
 
@@ -118,23 +127,26 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
     private fun actions(controller: MediaController, playing: Boolean): List<LiveUpdateAction> {
         val available = controller.playbackState?.actions ?: 0L
         return buildList {
-            if (available and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L) {
-                add(action(R.drawable.rounded_skip_previous_24, R.string.live_updates_action_previous, ACTION_PREVIOUS, 1))
+            if (settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_LIKE, false) && controller.ratingType != 0) {
+                val liked = MediaSessionSource.isLiked(controller)
+                add(action(R.drawable.rounded_favorite_24, if (liked) SYMBOL_LIKED else SYMBOL_LIKE, ACTION_LIKE, if (liked) 5 else 6))
+            } else if (available and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L) {
+                add(action(R.drawable.rounded_skip_previous_24, SYMBOL_PREVIOUS, ACTION_PREVIOUS, 1))
             }
             if (playing) {
-                add(action(R.drawable.rounded_pause_24, R.string.live_updates_action_pause, ACTION_PAUSE, 2))
+                add(action(R.drawable.rounded_pause_24, SYMBOL_PAUSE, ACTION_PAUSE, 2))
             } else {
-                add(action(R.drawable.rounded_play_arrow_24, R.string.live_updates_action_play, ACTION_PLAY, 3))
+                add(action(R.drawable.rounded_play_arrow_24, SYMBOL_PLAY, ACTION_PLAY, 3))
             }
             if (available and PlaybackState.ACTION_SKIP_TO_NEXT != 0L) {
-                add(action(R.drawable.rounded_skip_next_24, R.string.action_next, ACTION_NEXT, 4))
+                add(action(R.drawable.rounded_skip_next_24, SYMBOL_NEXT, ACTION_NEXT, 4))
             }
         }
     }
 
-    private fun action(iconRes: Int, titleRes: Int, action: String, index: Int) = LiveUpdateAction(
+    private fun action(iconRes: Int, symbol: String, action: String, index: Int) = LiveUpdateAction(
         iconRes = iconRes,
-        title = context.getString(titleRes),
+        title = symbol,
         intent = LiveUpdatesActionReceiver.intent(context, id, action, REQUEST_CODE + index),
     )
 
@@ -164,6 +176,15 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
         const val REQUEST_CODE = 7200
         const val TICK_MS = 5_000L
         const val ART_SIZE = 256
+        // U+FE0E forces the text glyph so these never render as colour emoji
+        const val SYMBOL_PREVIOUS = "\u23EE\uFE0E"
+        const val SYMBOL_PLAY = "\u25B6\uFE0E"
+        const val SYMBOL_PAUSE = "\u275A\u275A"
+        const val SYMBOL_NEXT = "\u23ED\uFE0E"
+        const val SYMBOL_LIKE = "\u2661"
+        const val SYMBOL_LIKED = "\u2665\uFE0E"
+        const val SETTLE_MS = 600L
+        const val ACTION_LIKE = "like"
         const val ACTION_PREVIOUS = "previous"
         const val ACTION_PLAY = "play"
         const val ACTION_PAUSE = "pause"

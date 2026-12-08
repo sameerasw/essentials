@@ -2134,7 +2134,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="live_updates_media_chip_song">Song</string>
     <string name="live_updates_media_chip_artist">Artist</string>
     <string name="live_updates_media_show_paused_title">Show when paused</string>
-    <string name="live_updates_action_previous">Previous</string>
-    <string name="live_updates_action_play">Play</string>
-    <string name="live_updates_action_pause">Pause</string>
+    <string name="live_updates_media_like_title">Replace previous with like</string>
 </resources>

@@ -874,6 +874,7 @@ class SettingsRepository(
         const val KEY_LIVE_UPDATES_BATTERY_ALWAYS = "live_updates_battery_always"
         const val KEY_LIVE_UPDATES_MEDIA_CHIP = "live_updates_media_chip"
         const val KEY_LIVE_UPDATES_MEDIA_SHOW_PAUSED = "live_updates_media_show_paused"
+        const val KEY_LIVE_UPDATES_MEDIA_LIKE = "live_updates_media_like"
         const val LIVE_UPDATES_MEDIA_CHIP_SONG = "song"
         const val LIVE_UPDATES_MEDIA_CHIP_ARTIST = "artist"
         const val LIVE_UPDATES_MEDIA_CHIP_NONE = "none"
