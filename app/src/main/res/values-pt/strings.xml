@@ -67,7 +67,7 @@
     <string name="diy_calendar_working_location">Working location only</string>
     <string name="diy_calendar_working_location_name">Location, like Office</string>
     <string name="toolbar_tab_your_android_desc">Specs and track app updates</string>
-    <string name="toolbar_tab_freeze_no_apps">No apps</string>
+    <string name="toolbar_tab_freeze_no_apps">Sem apps</string>
     <!-- App Lock -->
     <string name="settings_section_security">Segurança</string>
     <string name="app_lock_enable_title">Ativar bloqueio de apps</string>
@@ -671,7 +671,7 @@
     <string name="perm_battery_optimization_desc">Certifique-se de que o serviço não seja eliminado pelo sistema para economizar energia.</string>
     <!-- Tabs -->
     <string name="tab_freeze">Congelar</string>
-    <string name="tab_freeze_title">Congelado</string>
+    <string name="tab_freeze_title">Congelar</string>
     <string name="tab_diy">faça você mesmo</string>
     <string name="tab_apps">Aplicativos</string>
     <string name="tab_freeze_subtitle">Aplicativos desativados</string>
@@ -727,7 +727,7 @@
     <string name="sentry_mode_off">Off</string>
     <string name="sentry_mode_auto">Automático</string>
     <string name="sentry_crash_toast">O Essentials crashou, o relatório foi enviado</string>
-    <string name="simulate_crash">Simulate crash</string>
+    <string name="simulate_crash">Simular uma trava</string>
     <string name="welcome_title">Bem vindo ao Essentials</string>
     <string name="welcome_subtitle">A Toolbox for Android Nerds</string>
     <string name="welcome_developer_attribution">por sameerasw.com</string>
@@ -1974,7 +1974,7 @@ Ela também pode acionar o desbloqueio para você. É necessário fornecer a per
     <string name="island_hide_status_bar_title">esconder barra de status</string>
     <string name="island_media_use_art_color_title">Use album art color</string>
     <string name="island_media_player_style_title">Player style</string>
-    <string name="debug_ui_margin_overlay_title">Debug UI margin overlay</string>
+    <string name="debug_ui_margin_overlay_title">Depuração da sobreposição da margem de IU </string>
     <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
@@ -2121,7 +2121,7 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="tour_bug_report_fab">Something not right? Report a bug from here</string>
     <string name="tour_help_fab">Use this anytime for help</string>
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
-    <string name="action_reset_tour">Reset tour</string>
+    <string name="action_reset_tour">Reiniciar o tour</string>
     <string name="tour_reset_toast">Tour reset</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
@@ -2154,7 +2154,7 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="setting_show_whats_new_title">Indicar o que há de novo</string>
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
@@ -2476,4 +2476,10 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="duo_outline_color_light">Light</string>
     <string name="media_output_this_phone">This phone</string>
     <string name="media_output_wired">Wired</string>
+    <string name="label_developer_options">Opções de Desenvolvedor</string>
+    <string name="auto_backup_title">Automaticamente fazer o backup dos ajustes</string>
+    <string name="btn_grant_all_permissions">Conceder todas as permissões</string>
+    <string name="btn_reset_onboarding">Redefinir a introdução inicial</string>
+    <string name="btn_reset_update_note">Redefinir a nota de atualização</string>
+    <string name="btn_clear_search_history">Limpar o histórico de pesquisa</string>
 </resources>
