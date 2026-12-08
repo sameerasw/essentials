@@ -449,7 +449,7 @@
     <string name="feat_statusbar_icons_desc">Controlar a visibilidade dos ícones da barra de status</string>
     <string name="feat_caffeinate_title">Cafeinar</string>
     <string name="feat_caffeinate_desc">Mantenha a tela ativa</string>
-    <string name="feat_maps_power_saving_title">Modo de economia de energia do Maps</string>
+    <string name="feat_maps_power_saving_title">Modo de Pouca Energia do Maps</string>
     <string name="feat_maps_power_saving_desc">Para qualquer dispositivo Android</string>
     <string name="feat_notification_lighting_title">Iluminação de notificação</string>
     <string name="feat_notification_lighting_desc">Acenda para notificações</string>
@@ -1127,10 +1127,10 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Ajuda e guias</string>
-    <string name="need_more_support_reach_out">Precisa de mais suporte? Estenda a mão,</string>
+    <string name="need_more_support_reach_out">Precisa de mais suporte? Fale conosco,</string>
     <string name="action_collapse">Colapso</string>
     <string name="action_expand">Expandir</string>
-    <string name="support_group_label">Grupo de Apoio</string>
+    <string name="support_group_label">Grupo de Suporte</string>
     <string name="email_label">E-mail</string>
     <string name="send_email_chooser_title">Enviar e-mail</string>
     <string name="error_no_email_app">Nenhum aplicativo de e-mail disponível</string>
@@ -1141,7 +1141,9 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="instruction_step_perms_2">1. Vá para a página de informações do aplicativo Essentials.</string>
     <string name="instruction_step_perms_3">2. Abra o menu de 3 pontos e selecione \'Permitir configurações restritas\'. Talvez seja necessário autenticar com biometria. Uma vez feito isso, tente conceder a permissão novamente.</string>
     <string name="instruction_section_shizuku_title">Shizuku</string>
-    <string name="instruction_section_shizuku_desc">Shizuku é uma ferramenta poderosa que permite que aplicativos usem APIs do sistema diretamente com ADB ou permissões de root. É necessário para recursos como modo mínimo do Maps e App Freezer. E insistirá em conceder algumas permissões, como WRITE_SECURE_SETTINGS. \n\nMas a versão do Shizuku na Play Store pode estar desatualizada e provavelmente ficará inutilizável em versões recentes do Android, portanto, nesse caso, obtenha a versão mais recente no github ou um fork atualizado dele.</string>
+    <string name="instruction_section_shizuku_desc">O Shizuku é uma ferramenta poderosa que permite que apps utilizem APIs do sistema diretamente com o ADB ou permissões de root. Ele é necessário para que recursos como o Congelar e o Modo de Pouca Energia do Maps, e ele vai auxiliar com a concessão de algumas permissões como o WRITE_SECURE_SETTINGS.
+
+A versão da Play Store do Shizuku pode estar desatualizada e provavelmente não poderá ser usada em versões mais recentes do Android, então nesse caso, por favor baixe a versão mais recente do GitHub ou um fork atualizado.</string>
     <string name="instruction_section_maps_title">Modo de economia de energia do Maps</string>
     <string name="instruction_section_maps_desc">Este recurso aciona automaticamente o modo de economia de energia do Google Maps, que atualmente é exclusivo da série Pixel 10. Um membro da comunidade descobriu que ele ainda pode ser usado em qualquer dispositivo Android iniciando a atividade minMode dos mapas com privilégios de root. \n\nE então, eu o automatizei com Tasker para acionar automaticamente quando a tela desliga durante uma sessão de navegação e então consegui fazer o mesmo com apenas permissões de tempo de execução do Shizuku. \n\nEle deve ser mostrado no AOD da série Pixel 10, por causa disso, você poderá ver uma mensagem ocasional aparecendo na tela informando que ele não suporta o modo paisagem. Isso não pode ser evitado pelo aplicativo e você pode ignorar.</string>
     <string name="instruction_section_freeze_title">O que é congelar?</string>
@@ -1154,8 +1156,18 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="instruction_section_button_desc">Alguns OEMs limitam os relatórios do serviço de acessibilidade quando a tela está realmente desligada, mas eles ainda podem funcionar enquanto o AOD está ligado. \nNesse caso, você pode usar remapeamentos de botão com o AOD ativado, mas não desativado. \n\nComo solução alternativa, você precisará usar as permissões do Shizuku e ativar o \'Use Shizuku ou Root\' toggle nas configurações de remapeamento do botão que identifica e ouve eventos de entrada de hardware.\nIsso não é garantido para funcionar em todos os dispositivos e necessidades testando.\n\nE mesmo que\'estive ativado, o método Shizuku só será usado quando for\'s necessário. Caso contrário, ele sempre retornará para Acessibilidade, que também controla o bloqueio da entrada real durante um toque longo.</string>
     <string name="instruction_section_flashlight_title">O brilho da lanterna não funciona</string>
     <string name="instruction_section_flashlight_desc">Apenas um número limitado de dispositivos tem suporte de hardware e software para ajustar a intensidade da lanterna. \n\n\'A versão mínima do Android é 13 (SDK33).\nO controle de brilho da lanterna suporta apenas HAL versão 3.8 e superior, portanto, entre os dispositivos suportados, os mais recentes (por exemplo, Pixel 6/7, Samsung S23, etc.)\'\npolodarb/Lanterna-Tiramisu</string>
-    <string name="instruction_section_about_title">Que diabos é esse aplicativo?</string>
-    <string name="instruction_section_about_desc">Boa pergunta,\n\nSempre quis extrair o máximo dos meus dispositivos à medida que\'Sou um usuário rooteado desde que comprei meu primeiro dispositivo Project Treble. E eu\'Tenho adorado o aplicativo Tasker, que é como um deus quando se trata de automação e utiliza todas as APIs e recursos internos possíveis do Android.\n\nPortanto, não estou desenraizado e de volta à experiência beta do Android e queria aproveitar ao máximo o que é possível com determinados privilégios. É melhor compartilhá-los. Então, com meu conhecimento iniciante em Kotlin Jetpack e com o apoio de muitas ferramentas de pesquisa e assistência e também da grande comunidade, construí um aplicativo completo contendo tudo o que eu queria que estivesse em meu Android com determinadas permissões. E aqui está.\n\nSolicitações de recursos são bem-vindas. Vou considerar e ver se elas são viáveis ​​com as permissões disponíveis e minhas habilidades. Hoje em dia o que não é possível. :)\n\nPor que não na Play Store?\nEu não\'Não quero arriscar que minha conta de desenvolvedor seja banida devido às permissões e APIs altamente confidenciais e internas usadas no aplicativo. Mas com a forma como o sideload do Android está indo, vamos\'vamos ver o que temos que fazer. Eu entendo as preocupações de aplicativos transferidos serem maliciosos.\nJá que estamos no assunto, confira meu outro aplicativo AirSync se você for um usuário Mac + Android. *plugue sem vergonha*\n\nAproveite, continue construindo! (っ◕‿◕)っ</string>
+    <string name="instruction_section_about_title">Que diacho é esse aplicativo?</string>
+    <string name="instruction_section_about_desc">Boa pergunta!
+
+Sempre quis extrair o máximo dos meus dispositivos pois eu sou um usuário rooteado desde que tive meu primeiro dispositivo do Project Treble. E eu amo o aplicativo Tasker que é mais ou menos o Deus quando se fala de automação de utilização de todas as APIs e funções internas do Android.
+
+Então eu não estou não-rooteado e voltei pra versão de fábrica do beta do Android, e queria fazer o máximo possível com os privilégios disponíveis. Melhor compartilhá-los. Então com meu conhecimento de novato no Kotlin Jetpack, o suporte de muitas ferramentas de pesquisa e assistência e com a ajuda da maravilhosa comunidade, eu criei um aplicativo tudo-em-um contendo tudo que eu queria no meu Android com as permissões disponíveis. E esse é tal aplicativo!
+
+Solicitações de recursos são bem+vindas, eu vou as considerar d ver se são possíveis com as permissões que o Android dispõe e com minhas habilidades. Hoje em dia, o que não é possível? :)
+
+Por que não adicionar o Essentials à Play Store? Eu não quero arriscar ter minha conta de desenvolvedor banida devido às permissões altamente sensíveis e internas e as APIs sendo usadas no aplicativo, mas com a forma que o sideloading está indo no Android, vamos ver o que podemos fazer. Eu entendo as preocupações que aplicativos instalados fora das lojas oficiais podem ser nocivos. Enquanto estamos falando disso, dá uma olhada no meu outro aplicativo, o AirSync, se você é um usuário de Mac + Android. *publi bem súbita*
+
+Aproveite e continue construindo! (っ◕‿◕)っ</string>
     <!-- Bug Reporting -->
     <string name="toast_bug_report_copied">Relatório de bug copiado para a área de transferência</string>
     <string name="bug_report_title">Relatório de bug</string>
