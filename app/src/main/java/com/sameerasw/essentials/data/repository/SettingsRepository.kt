@@ -586,6 +586,9 @@ class SettingsRepository(
         const val KEY_DUO_KNOWN_DISPLAY_PROFILES = "duo_known_display_profiles"
         const val KEY_DUO_ARC_THICKNESS = "duo_arc_thickness"
         const val KEY_DUO_DOT_SIZE = "duo_dot_size"
+        const val KEY_DUO_OUTLINE_ENABLED = "duo_outline_enabled"
+        const val KEY_DUO_OUTLINE_THICKNESS = "duo_outline_thickness"
+        const val KEY_DUO_OUTLINE_OPACITY = "duo_outline_opacity"
         const val KEY_DUO_RING_RADIUS = "duo_ring_radius"
         const val KEY_DUO_TIME_TEXT_SCALE = "duo_time_text_scale"
         const val KEY_DUO_SHOW_BATTERY = "duo_show_battery"
@@ -988,6 +991,8 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_GLASS_BLUR_DEFAULT = 28f
         const val KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT = "glass_strong_tint"
         const val KEY_LIVE_WALLPAPER_CLOCK = "clock"
+        const val KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT = "clock_behind_subject"
+        const val KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION = "clock_auto_position"
         const val KEY_LIVE_WALLPAPER_CLOCK_SIZE = "clock_size"
         const val LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT = 96f
         const val KEY_LIVE_WALLPAPER_CLOCK_WEIGHT = "clock_weight"
@@ -1094,6 +1099,7 @@ class SettingsRepository(
         const val KEY_POWER_SAVING_APPLY_ON_BOOT = "power_saving_apply_on_boot"
         const val KEY_UNSPLASH_ACCESS_KEY = "unsplash_access_key"
         const val KEY_WALLPAPER_STAGING_SEEN = "wallpaper_staging_seen"
+        const val KEY_WALLPAPER_STAGING_LIVE_PREVIEW = "wallpaper_staging_live_preview"
         private const val WALLPAPER_STAGING_SEEN_MAX = 300
         const val KEY_EXTERNAL_CONTROL_TOKEN = "external_control_token"
         private val CONFIG_PREF_FILES =
@@ -3116,6 +3122,18 @@ class SettingsRepository(
     fun setLiveWallpaperClockEnabled(enabled: Boolean) =
         liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK, enabled).apply()
 
+    fun isLiveWallpaperClockBehindSubject(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT, false)
+
+    fun setLiveWallpaperClockBehindSubject(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT, enabled).apply()
+
+    fun isLiveWallpaperClockAutoPosition(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION, false)
+
+    fun setLiveWallpaperClockAutoPosition(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION, enabled).apply()
+
     fun getLiveWallpaperClockSize(): Float =
         liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_SIZE, LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT)
 
@@ -4479,6 +4497,13 @@ class SettingsRepository(
 
     fun isDuoHideWhenLockedEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_WHEN_LOCKED, false)
     fun setDuoHideWhenLockedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_WHEN_LOCKED, enabled)
+
+    fun isDuoOutlineEnabled(): Boolean = getBoolean(KEY_DUO_OUTLINE_ENABLED, false)
+    fun setDuoOutlineEnabled(enabled: Boolean) = putBoolean(KEY_DUO_OUTLINE_ENABLED, enabled)
+    fun getDuoOutlineThickness(): Float = getFloat(KEY_DUO_OUTLINE_THICKNESS, 1.5f)
+    fun setDuoOutlineThickness(value: Float) = putFloat(KEY_DUO_OUTLINE_THICKNESS, value)
+    fun getDuoOutlineOpacity(): Float = getFloat(KEY_DUO_OUTLINE_OPACITY, 0.8f)
+    fun setDuoOutlineOpacity(value: Float) = putFloat(KEY_DUO_OUTLINE_OPACITY, value)
 
     fun isDuoUseMaterialYouEnabled(): Boolean = getBoolean(KEY_DUO_USE_MATERIAL_YOU, true)
     fun setDuoUseMaterialYouEnabled(enabled: Boolean) = putBoolean(KEY_DUO_USE_MATERIAL_YOU, enabled)

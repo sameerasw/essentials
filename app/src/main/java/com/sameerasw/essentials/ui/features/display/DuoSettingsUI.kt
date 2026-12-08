@@ -77,6 +77,7 @@ import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import androidx.compose.foundation.rememberScrollState
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -355,6 +356,48 @@ fun DuoSettingsUI(
                 iconRes = R.drawable.rounded_circles_24,
                 valueFormatter = { if (it % 1f == 0f) "${it.toInt()} dp" else "%.1f dp".format(it) },
             )
+            IconToggleItem(
+                iconRes = R.drawable.rounded_circle_24,
+                title = stringResource(R.string.duo_outline_title),
+                isChecked = viewModel.isDuoOutline.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setDuoOutline(checked)
+                },
+                modifier = Modifier.highlight("duo_outline", highlightSetting),
+            )
+            AnimatedVisibility(
+                visible = viewModel.isDuoOutline.value,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    ConfigSliderItem(
+                        title = stringResource(R.string.duo_outline_thickness_title),
+                        value = viewModel.duoOutlineThickness.floatValue,
+                        onValueChange = {
+                            HapticUtil.performUIHaptic(view)
+                            viewModel.setDuoOutlineThickness(it)
+                        },
+                        valueRange = 0.5f..4f,
+                        increment = 0.5f,
+                        iconRes = R.drawable.rounded_line_weight_24,
+                        valueFormatter = { if (it % 1f == 0f) "${it.toInt()} dp" else "%.1f dp".format(it) },
+                    )
+                    ConfigSliderItem(
+                        title = stringResource(R.string.duo_outline_opacity_title),
+                        value = viewModel.duoOutlineOpacity.floatValue,
+                        onValueChange = {
+                            HapticUtil.performUIHaptic(view)
+                            viewModel.setDuoOutlineOpacity(it)
+                        },
+                        valueRange = 0.1f..1f,
+                        increment = 0.05f,
+                        iconRes = R.drawable.rounded_circle_24,
+                        valueFormatter = { "${(it * 100).roundToInt()}%" },
+                    )
+                }
+            }
         }
 
         TranslatableText(

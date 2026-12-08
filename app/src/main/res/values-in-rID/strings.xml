@@ -1689,6 +1689,10 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Album art on wallpaper</string>
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
@@ -2285,6 +2289,9 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="duo_ring_radius_title">Radius ring</string>
     <string name="duo_arc_thickness_title">Ketebalan ring</string>
     <string name="duo_dot_size_title">Ukuran dot status</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_section_what_to_show">Apa yang ditampilkan</string>
     <string name="duo_show_battery_percentage_title">Persentase baterai</string>
     <string name="cat_networks">Jaringan</string>

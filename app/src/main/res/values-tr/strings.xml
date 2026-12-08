@@ -1497,6 +1497,10 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Duvar kağıdı üstüne albüm resmi</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
@@ -2491,6 +2495,9 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="duo_ring_radius_title">Yüzük büyüklüğü</string>
     <string name="duo_arc_thickness_title">Yüzük kalınlığı</string>
     <string name="duo_dot_size_title">Bilgi noktası büyüklüğü</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_percentage_title">Batarya yüzdesi</string>
     <string name="cat_networks">Ağlar</string>
     <string name="duo_show_progress_title">İlerleme bildirimi</string>

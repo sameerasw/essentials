@@ -80,6 +80,9 @@ import com.sameerasw.essentials.island.plugins.soften
 import com.sameerasw.essentials.island.plugins.signal.IslandSignalState
 import com.sameerasw.essentials.island.plugins.signal.SignalIndicator
 import com.sameerasw.essentials.island.plugins.signal.SignalPlugin
+import com.sameerasw.essentials.island.plugins.soundmode.IslandSoundState
+import com.sameerasw.essentials.island.plugins.soundmode.SoundModePlugin
+import com.sameerasw.essentials.island.plugins.soundmode.SoundStatus
 import com.sameerasw.essentials.island.ui.IslandHaptics
 import com.sameerasw.essentials.translation.TranslatableText
 import kotlinx.coroutines.launch
@@ -475,6 +478,7 @@ private fun BriefOverview(
     val cardsByPackage by RemoteBriefCards.cards.collectAsState()
     val remoteCards = remember(cardsByPackage) { cardsByPackage.values.flatten() }
     val signal by IslandSignalState.current.collectAsState()
+    val sound by IslandSoundState.current.collectAsState()
     val itemEntries = remember(allItemEntries, cardsByPackage) {
         val briefPackages = cardsByPackage.filterValues { it.isNotEmpty() }.keys
         allItemEntries.filter { entry -> !entry.shown && briefPackages.none { entry.item.key.startsWith("$it:") } }
@@ -548,6 +552,9 @@ private fun BriefOverview(
                             BriefAlarmChip(NextAlarm.format(context, it.triggerTime, withPeriod = false), accent)
                         }
                     }
+                    sound?.let {
+                        IslandIcon(it.ringerIcon, tint = accent, size = 18.dp)
+                    }
                     signal?.let {
                         SignalIndicator(it.wifiLevel, it.mobileLevel, accent, it.label)
                     }
@@ -568,6 +575,19 @@ private fun BriefOverview(
                 ) {
                     Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     alarm?.let { BriefAlarmChip(NextAlarm.format(context, it.triggerTime, withPeriod = false), accent) }
+                    sound?.takeIf { it.modeName != null }?.let {
+                        Spacer(Modifier.width(8.dp))
+                        BriefModeLabel(it, accent)
+                    }
+                }
+            } else {
+                sound?.takeIf { it.modeName != null }?.let {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = headerPadding).padding(top = 2.dp),
+                        horizontalArrangement = Arrangement.End,
+                    ) {
+                        BriefModeLabel(it, accent)
+                    }
                 }
             }
 
@@ -575,7 +595,9 @@ private fun BriefOverview(
             val macEntry = allItemEntries.firstOrNull { it.item.key == AirSyncLink.DEVICE_ITEM_KEY }
             val hasMacTile = devices.any { it.key == BluetoothDeviceOrder.MAC }
             val carouselItems = itemEntries.filter {
-                !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) && !(signal != null && it.item.key == SignalPlugin.KEY)
+                !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) &&
+                    !(signal != null && it.item.key == SignalPlugin.KEY) &&
+                    !(sound != null && it.item.key == SoundModePlugin.ITEM_KEY)
             }.map { entry ->
                 BriefCarouselItem(entry.item.key, { onItemClick(entry) }, entry.item.accent ?: accent) {
                     entry.item.compact.forEach { it.content() }
@@ -656,6 +678,15 @@ private fun BriefOverview(
                 playerBlock()
             }
         }
+    }
+}
+
+@Composable
+private fun BriefModeLabel(status: SoundStatus, accent: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(status.modeName.orEmpty(), style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Spacer(Modifier.width(4.dp))
+        IslandIcon(status.modeIcon, tint = accent, size = 16.dp)
     }
 }
 
