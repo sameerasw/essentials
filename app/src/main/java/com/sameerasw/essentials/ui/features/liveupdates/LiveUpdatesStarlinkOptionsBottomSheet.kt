@@ -31,6 +31,7 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val view = LocalView.current
     val settings = remember { SettingsRepository(context) }
     var speed by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, true)) }
+    var hideUnit by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT, false)) }
 
     EssentialsBottomSheet(onDismissRequest = onDismissRequest) {
         Column(
@@ -56,6 +57,17 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         HapticUtil.performVirtualKeyHaptic(view)
                         speed = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, it)
+                    },
+                )
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_visibility_off_24,
+                    title = stringResource(R.string.island_starlink_hide_unit_title),
+                    isChecked = hideUnit,
+                    enabled = speed,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        hideUnit = it
+                        settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT, it)
                     },
                 )
             }

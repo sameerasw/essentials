@@ -881,6 +881,7 @@ class SettingsRepository(
         const val KEY_LIVE_UPDATES_DEVICES_BATTERY = "live_updates_devices_battery"
         const val KEY_LIVE_UPDATES_DEVICES_ONLY_LOW = "live_updates_devices_only_low"
         const val KEY_LIVE_UPDATES_STARLINK_SPEED = "live_updates_starlink_speed"
+        const val KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT = "live_updates_starlink_hide_unit"
         const val LIVE_UPDATES_MEDIA_CHIP_SONG = "song"
         const val LIVE_UPDATES_MEDIA_CHIP_ARTIST = "artist"
         const val LIVE_UPDATES_MEDIA_CHIP_NONE = "none"

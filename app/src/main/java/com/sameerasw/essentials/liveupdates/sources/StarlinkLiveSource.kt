@@ -134,8 +134,11 @@ class StarlinkLiveSource : LiveUpdateSource(LiveUpdatesPlugins.STARLINK) {
         val up = current.uplinkBps?.let { StarlinkSpeedFormat.compact(it) }
         val chip = when {
             !connected -> stateLabel
-            settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, true) -> down?.let { "${it.text}${it.unit.label}" }
-            else -> null
+            !settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, true) -> null
+            // Without units there is room for both directions, always in mbps
+            settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT, false) ->
+                StarlinkSpeedFormat.forMode(StarlinkSpeedFormat.MODE_COMBINED, current.downlinkBps, current.uplinkBps, fixedMbps = true)?.text
+            else -> down?.let { "${it.text}${it.unit.label}" }
         }
         val details = listOfNotNull(
             stateLabel,
