@@ -2331,4 +2331,11 @@
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
     <string name="live_updates_battery_until_full">%1$s until full</string>
+    <string name="live_updates_media_chip_title">Chip text</string>
+    <string name="live_updates_media_chip_song">Song</string>
+    <string name="live_updates_media_chip_artist">Artist</string>
+    <string name="live_updates_media_show_paused_title">Show when paused</string>
+    <string name="live_updates_action_previous">Previous</string>
+    <string name="live_updates_action_play">Play</string>
+    <string name="live_updates_action_pause">Pause</string>
 </resources>

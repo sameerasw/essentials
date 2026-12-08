@@ -203,8 +203,9 @@ fun LiveUpdatesSettingsUI(
     }
 
     when (optionsFor) {
+        LiveUpdatesPlugins.MEDIA -> LiveUpdatesMediaOptionsBottomSheet(onDismissRequest = { optionsFor = null })
         LiveUpdatesPlugins.BATTERY -> LiveUpdatesBatteryOptionsBottomSheet(onDismissRequest = { optionsFor = null })
     }
 }
 
-private fun hasOptions(id: String): Boolean = id == LiveUpdatesPlugins.BATTERY
+private fun hasOptions(id: String): Boolean = id == LiveUpdatesPlugins.MEDIA || id == LiveUpdatesPlugins.BATTERY

@@ -23,6 +23,7 @@ object LiveUpdatesNotifier {
     private const val TAG = "LiveUpdatesNotifier"
     private const val NOTIFICATION_TAG = "live_updates"
     private const val NOTIFICATION_ID = 1
+    private const val MAX_CHIP_CHARS = 7
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.BAKLAVA)
     fun isSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
@@ -99,7 +100,7 @@ object LiveUpdatesNotifier {
             .setContentIntent(update.contentIntent ?: defaultIntent(context))
         update.text?.let { builder.setContentText(it) }
         update.subText?.let { builder.setSubText(it) }
-        update.chipText?.takeIf { it.isNotBlank() }?.let { builder.setShortCriticalText(it) }
+        update.chipText?.let(::chipSafe)?.let { builder.setShortCriticalText(it) }
         update.largeIcon?.let { builder.setLargeIcon(it) }
         update.color?.let { builder.setColor(it) }
         update.actions.forEach { action ->
@@ -119,6 +120,15 @@ object LiveUpdatesNotifier {
             )
         }
         return builder.build()
+    }
+
+    // The status bar drops short critical text past roughly 7 characters, so longer text gets cut with an ellipsis
+    fun chipSafe(text: String): String? {
+        val trimmed = text.trim().replace(Regex("\\s+"), " ")
+        if (trimmed.isEmpty()) return null
+        if (trimmed.codePointCount(0, trimmed.length) <= MAX_CHIP_CHARS) return trimmed
+        val end = trimmed.offsetByCodePoints(0, MAX_CHIP_CHARS - 1)
+        return trimmed.substring(0, end).trimEnd() + "…"
     }
 
     private fun defaultIntent(context: Context): PendingIntent =

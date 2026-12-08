@@ -5,9 +5,11 @@ import androidx.annotation.StringRes
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.liveupdates.sources.BatteryLiveSource
+import com.sameerasw.essentials.liveupdates.sources.MediaLiveSource
 import com.sameerasw.essentials.liveupdates.sources.TimeLiveSource
 
 object LiveUpdatesPlugins {
+    const val MEDIA = "media"
     const val BATTERY = "battery"
     const val TIME = "time"
 
@@ -21,6 +23,7 @@ object LiveUpdatesPlugins {
 
     // Default priority order, highest first
     val all: List<Entry> = listOf(
+        Entry(MEDIA, R.string.duo_show_media_title, R.drawable.rounded_motion_play_24, true) { MediaLiveSource() },
         Entry(BATTERY, R.string.island_show_battery_title, R.drawable.rounded_battery_charging_60_24, true) { BatteryLiveSource() },
         Entry(TIME, R.string.island_show_time_title, R.drawable.rounded_schedule_24, false) { TimeLiveSource() },
     )

@@ -872,6 +872,11 @@ class SettingsRepository(
         const val KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL = "live_updates_battery_low_level"
         const val KEY_LIVE_UPDATES_BATTERY_POWER_SAVE = "live_updates_battery_power_save"
         const val KEY_LIVE_UPDATES_BATTERY_ALWAYS = "live_updates_battery_always"
+        const val KEY_LIVE_UPDATES_MEDIA_CHIP = "live_updates_media_chip"
+        const val KEY_LIVE_UPDATES_MEDIA_SHOW_PAUSED = "live_updates_media_show_paused"
+        const val LIVE_UPDATES_MEDIA_CHIP_SONG = "song"
+        const val LIVE_UPDATES_MEDIA_CHIP_ARTIST = "artist"
+        const val LIVE_UPDATES_MEDIA_CHIP_NONE = "none"
         const val ISLAND_CAMERA_POSITION_LEFT = "left"
         const val ISLAND_CAMERA_POSITION_CENTER = "center"
         const val ISLAND_CAMERA_POSITION_RIGHT = "right"
@@ -4949,6 +4954,9 @@ class SettingsRepository(
 
     fun getLiveUpdatesBatteryLowLevel(): Int = getInt(KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL, 20).coerceIn(5, 50)
     fun setLiveUpdatesBatteryLowLevel(level: Int) = putInt(KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL, level)
+
+    fun getLiveUpdatesMediaChip(): String = getString(KEY_LIVE_UPDATES_MEDIA_CHIP, LIVE_UPDATES_MEDIA_CHIP_SONG) ?: LIVE_UPDATES_MEDIA_CHIP_SONG
+    fun setLiveUpdatesMediaChip(value: String) = putString(KEY_LIVE_UPDATES_MEDIA_CHIP, value)
 
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
