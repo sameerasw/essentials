@@ -802,11 +802,9 @@ Auf alle stummgeschalteten Benachrichtigungen kannst weiterhin über den Benachr
     <string name="about_desc_quick_settings_tiles">Füge den Schnelleinstellungen benutzerdefinierte Kacheln hinzu.\n\nDrücke lange auf eine beliebige Kachel, um zu erfahren, welche Funktion sie hat.</string>
     <string name="about_desc_button_remap">Belege deine Hardwaretasten neu, um verschiedene Aktionen und Tastenkombinationen auszuführen. Passe an, was passiert, wenn du die Lautstärketasten unter bestimmten Bedingungen lange drückst. Einige Verhaltensweisen, wie z.B. das Ausschalten des Bildschirms oder die Steuerung der Taschenlampe, können von der Implementierung des jeweiligen Herstellers abhängen und funktionieren möglicherweise nicht auf allen Geräten wie erwartet. Einige Szenarien können mithilfe von Shizuku-Berechtigungen umgangen werden, bieten aber aufgrund der Implementierungen möglicherweise nicht dasselbe Benutzererlebnis.</string>
     <string name="about_desc_dynamic_night_light">Schalte den Blaulichtfilter deines Bildschirms automatisch je nach der aktuell geöffneten App ein oder aus.</string>
-    <string name="about_desc_screen_locked_security">Erhöhen Sie die Sicherheit, wenn Ihr Gerät gesperrt ist.
+    <string name="about_desc_screen_locked_security">Erhöhe die Sicherheit, wenn dein Gerät gesperrt ist.
 
-Beschränken Sie den Zugriff auf einige sensible QS-Kacheln, um unbefugte Netzwerkänderungen zu verhindern und weitere Versuche zu unterbinden, indem die Animationsgeschwindigkeit erhöht wird, um Touch-Spam zu verhindern.
-
-Diese Funktion ist nicht robust und kann Fehler aufweisen, z. B. dass einige Kacheln, die ein direktes Umschalten ermöglichen, wie Bluetooth oder Flugmodus, nicht verhindert werden können</string>
+Beschränke den Zugriff auf einige sensible Kacheln in den Schnelleinstellungen, um unbefugte Netzwerkänderungen zu verhindern und weitere Versuche zu unterbinden, indem die Animationsgeschwindigkeit erhöht wird, um Touch-Spam zu verhindern. Diese Funktion ist nicht robust und kann Fehler aufweisen, z.B. dass einige Kacheln, die ein direktes Umschalten ermöglichen, wie Bluetooth oder Flugmodus, nicht verhindert werden können.</string>
     <string name="about_desc_app_lock">Sichere deine Apps mit einer zusätzlichen Authentifizierungsebene.\n\nDie Authentifizierungsmethode deines Gerätesperrbildschirms wird verwendet, sofern sie den biometrischen Sicherheitsstandards der Klasse 3 gemäß den Android-Richtlinien entspricht.</string>
     <string name="about_desc_location_reached">Lass dich benachrichtigen, wenn du dich deinem Ziel näherst, damit du niemals mehr eine Haltestelle verpasst.\n\nÖffne Google Maps, drücke lange in der Nähe deines Ziels um einen Marker zu setzen und vergewissere dich, dass dort „Gesetzte Markierung“ angezeigt wird (ansonsten ist die Entfernungsberechnung möglicherweise ungenau). Teile den Standort anschließend mit der Essentials-App und starte die Verfolgung.</string>
     <string name="location_reached_add_title">Ziel hinzufügen</string>
@@ -843,9 +841,9 @@ Es ist nur ein Experiment. Mehrere Sprachen werden möglicherweise nicht unterst
     <string name="about_desc_batteries">Überwache den Akkustand all deiner verbundenen Geräte.
 
 Sehe dir den Akkustatus deiner Bluetooth-Kopfhörer, deiner Smartwatch und anderem Zubehör an einem Ort an. Verbinde dich mit der AirSync-App, um auch den Akkustand deines Mac anzuzeigen.</string>
-    <string name="about_desc_watermark">Fügen Sie Ihren Fotos eine benutzerdefinierte Bildunterschrift/ein Wasserzeichen mit EXIF-Daten und Geräteinformationen hinzu.
+    <string name="about_desc_watermark">Fügen deinen Fotos eine benutzerdefinierte Bildunterschrift/ein Wasserzeichen mit EXIF-Daten und Geräteinformationen hinzu. 
 
-Teilen Sie ein Bild direkt aus einer anderen App mit Essentials, um ganz einfach ein Wasserzeichen hinzuzufügen</string>
+Teile ein Bild direkt aus einer anderen App mit Essentials, um ganz einfach ein Wasserzeichen hinzuzufügen.</string>
     <string name="about_desc_calendar_sync">Synchronisieren Sie Ihren gesamten anstehenden Kalender, unabhängig von den Einschränkungen, die Google-Konten aufgrund von Arbeits- oder Schulrichtlinien möglicherweise nicht zu WearOS-Geräten hinzufügen lassen.
 
 Stellen Sie sicher, dass Sie die WearOS Essentials-Begleit-App installieren, um den Zeitplan sowohl in der App als auch in einer Kachel oder Komplikation anzuzeigen</string>
@@ -1197,7 +1195,13 @@ ADB-Debugging-Zugriff direkt über die Schnelleinstellungen aktivieren oder deak
     <string name="instruction_section_lighting_title">Das Benachrichtigungslicht funktioniert nicht</string>
     <string name="instruction_section_lighting_desc">Das hängt vom OEM ab. Einige wie OneUI scheinen keine Überlagerungen über dem Always-On-Display zuzulassen, wodurch die Lichteffekte nicht angezeigt werden können. Versuche in diesem Fall, das Ambient-Display als Workaround zu verwenden. </string>
     <string name="instruction_section_button_title">Die Neuzuweisung der Tasten funktioniert nicht, wenn das Display ausgeschaltet ist</string>
-    <string name="instruction_section_button_desc">Some OEMs limit the accessibility service reporting once the display is actually off but they may still work while the AOD is on. \nIn this case, you may able to use button remaps with AOD on but not with off. \n\nAs a workaround, you will need to use Shizuku permissions and turn on the \'Use Shizuku\' toggle in button remap settings which identifies and listen to hardware input events.\nThis is not guaranteed to work on all devices and needs testing.\n\nAnd even if it\'s on, Shizuku method only will be used when it\'s needed. Otherwise it will always fallback to Accessibility which also handles the blocking of the actual input during long press.</string>
+    <string name="instruction_section_button_desc">Einige OEMs schränken die Meldungen des Barrierefreiheitsdienstes ein, sobald das Display ausgeschaltet ist. Bei aktiviertem Always-on-Display (AOD) funktionieren diese Dienste jedoch möglicherweise weiterhin.
+In diesem Fall kannst du die Tastenbelegung bei aktiviertem AOD anpassen, jedoch nicht bei deaktiviertem.
+
+Als Workaround wird Shizuku verwendet. Aktiviere dazu die Option „Shizuku verwenden“ in den Einstellungen für die Tastenbelegung. Dadurch werden Hardware-Eingabeereignisse erkannt und verarbeitet.
+Dies funktioniert nicht garantiert auf allen Geräten und muss getestet werden.
+
+Selbst wenn die Option aktiviert ist, wird die Shizuku-Methode nur bei Bedarf verwendet. Andernfalls greift das System auf die Barrierefreiheitsfunktionen zurück, die auch die Eingabe bei langem Drücken blockieren.</string>
     <string name="instruction_section_flashlight_title">Die Helligkeit der Taschenlampe funktioniert nicht</string>
     <string name="instruction_section_flashlight_desc">Nur eine begrenzte Anzahl von Geräten verfügt über Hardware- und Software-Unterstützung zur Einstellung der Taschenlampenintensität. \n\nDie Mindestversion von Android ist 13 (SDK33).\nDie Helligkeitseinstellung der Taschenlampe unterstützt nur HAL Version 3.8 und höher, daher gehören zu den unterstützten Geräten die neuesten Modelle (z. B. Pixel 6/7, Samsung S23 usw.).\'\npolodarb/Flashlight-Tiramisu</string>
     <string name="instruction_section_about_title">Was zum Teufel ist das für eine App?</string>
@@ -1769,7 +1773,7 @@ Zudem muss die Einstellung unter Umständen mehrfach angewendet werden, damit si
     <string name="setting_location_reached_full_screen_alarm_desc">Bei Ankunft den Alarmklingelton abspielen und eine Vollbild-Warnmeldung anzeigen</string>
     <string name="label_ripple_animation">Wellenanimation</string>
     <string name="desc_ripple_animation">Aktiviere Ripplranimationen in der Benutzeroberfläche</string>
-    <string name="tile_lockdown_mode_desc">Bildschirm aus QS-tile</string>
+    <string name="tile_lockdown_mode_desc">Bildschirm-aus-Schnelleinstellungskachel</string>
     <string name="watch_watchface_title">Zifferblatt</string>
     <string name="watch_watchface_desc">Das Zifferblatt anpassen</string>
     <string name="watchface_clock_font_size">Schriftgröße</string>
@@ -2047,7 +2051,7 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="feat_face_unlock_brightness_title">Gesichtsbeleuchtung</string>
     <string name="feat_face_unlock_brightness_desc">Bei schlechtem Licht die Helligkeit erhöhen </string>
     <string name="face_unlock_ambient_threshold_title">Umgebungslichtschwelle</string>
-    <string name="face_unlock_auto_illuminate_title">Automatische Beleuchtung beim Aufwachen</string>
+    <string name="face_unlock_auto_illuminate_title">Automatische Beleuchtung beim Aufwecken</string>
     <string name="face_unlock_trigger_unlock_title">Entsperren auslösen</string>
     <string name="face_unlock_light_tint_title">Leichte Tönung</string>
     <string name="label_online_help_media">Online-Hilfemedien</string>
@@ -2380,17 +2384,17 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="tour_reset_toast">Tour reset</string>
     <string name="app_volume_ignore_focus_title">Audiofokus ignorieren</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
-    <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
+    <string name="feat_app_ops_title">App-Betrieb</string>
+    <string name="feat_app_ops_desc">Steuere, was jede App tun darf</string>
+    <string name="about_desc_app_ops">Durchsuche und änder die Arbeitsmodi einzelner Android-Apps, z. B. Hintergrundausführung, Zwischenablage lesen, Vibration oder Audiofokus. Wähle eine App aus, um alle ihre Funktionen anzuzeigen, oder wähle eine Funktion aus, um zu sehen, welche Apps diese nutzen. Erfordert Shizuku oder Root-Zugriff.</string>
     <string name="app_ops_apps_page">Apps</string>
-    <string name="app_ops_ops_page">Operations</string>
-    <string name="app_ops_system_apps">System apps</string>
+    <string name="app_ops_ops_page">Betrieb</string>
+    <string name="app_ops_system_apps">System-Apps</string>
     <string name="app_ops_scanning">Reading app ops…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
     <string name="app_ops_changed_count">%1$d changed</string>
     <string name="app_ops_add_app">Add app</string>
-    <string name="app_ops_section_used">Used or changed</string>
+    <string name="app_ops_section_used">Verwendet oder geändert</string>
     <string name="app_ops_section_other">Other operations</string>
     <string name="app_ops_last_used">Used %1$s ago</string>
     <string name="app_ops_uid_mode">UID mode</string>
@@ -2400,7 +2404,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="app_ops_mode_ignore">Ignore</string>
     <string name="app_ops_mode_deny">Deny</string>
     <string name="app_ops_mode_default">Default</string>
-    <string name="app_ops_reset_app">Reset all</string>
+    <string name="app_ops_reset_app">Alle zurücksetzen</string>
     <string name="app_ops_reset_done">App ops reset to defaults</string>
     <string name="app_ops_reset_failed">Couldn\'t reset app ops</string>
     <string name="app_ops_set_failed">Couldn\'t change %1$s</string>
@@ -2652,4 +2656,59 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="duo_outline_color_light">Light</string>
     <string name="media_output_this_phone">This phone</string>
     <string name="media_output_wired">Wired</string>
+    <string name="instruction_section_battery_saver_title">Wie funktionieren die Einstellungen für Stromversorgung und Akku?</string>
+    <string name="instruction_section_battery_saver_desc">Diese Einstellungen überschreiben direkt die internen Konstanten der Android-Batteriesparrichtlinie (insbesondere die globale Einstellungstabellen-Eigenschaft `battery_saver_constants`).
+
+Wenn Android den Energiesparmodus aktiviert, liest es diese Schlüssel, um zu bestimmen, welche Systemfunktionen eingeschränkt werden sollen (z. B. Bildschirmhelligkeit reduzieren, Always-on-Display deaktivieren, GPS-Standortzugriff einschränken oder Apps in den Ruhezustand versetzen).
+
+Wenn du diese Werte änderst, wird deine benutzerdefinierte Batteriesparrichtlinie beim nächsten Aktivieren des Batteriesparmodus wirksam. Du kannst die Standardeinstellungen jederzeit über die Schaltfläche am unteren Bildschirmrand wiederherstellen. Zum Schreiben dieser Systemkonfigurationen wird die Berechtigung `WRITE_SECURE_SETTINGS` benötigt.</string>
+    <string name="instruction_section_notification_snoozing_title">Wie nutze ich \"Benachrichtigungen stummschalten\"?</string>
+    <string name="instruction_section_notification_snoozing_desc">Nach der Aktivierung, wische eine Benachrichtigung nach unten oder ziehe sie leicht nach oben, um das Schlummersymbol (Uhr) anzuzeigen. Alternativ kannst du die Schlummertaste gedrückt halten oder antippen, falls sie bereits sichtbar ist. Tippe darauf, um die Benachrichtigung neu zu planen. Die verfügbaren Dauern und die Standard-Schlummerzeit können in den Einstellungen angepasst werden. Die Funktion schreibt in Sicherheitseinstellungen und globale Einstellungen.</string>
+    <string name="instruction_section_safe_volume_title">Warum sollten Warnungen zur sicheren Lautstärke deaktiviert werden?</string>
+    <string name="instruction_section_safe_volume_desc">Zum Schutz des Gehörs schreiben EU-Vorschriften eine Warnmeldung vor, sobald die Lautstärke 85 dB überschreitet. Da diese Meldung nach jedem Systemstart oder nach 20 Stunden Audiowiedergabe erscheint, kann sie die Medienwiedergabe stören. Durch Aktivieren dieser Option wird die Beschränkung dauerhaft umgangen, indem die globale Einstellung `audio_safe_volume_state` geändert wird.</string>
+    <string name="instruction_section_genai_title">Lokale generative KI (Gemini Nano)</string>
+    <string name="instruction_section_genai_desc">Wird lokal von Google Gemini Nano über den Android-Systemdienst AICore bereitgestellt. Führt Basismodelle direkt auf dem Gerät aus, um den Datenschutz zu verbessern, ohne Daten an externe Server zu senden.
+
+• Anforderungen &amp; AICore: Nutzt die ML Kit GenAI Prompt APIs auf unterstützten Geräten (z. B. Pixel 9/10-Serie, Galaxy S25/S26 usw.) mit Android AICore.
+• Einschränkung im Vordergrund: Die GenAI API-Inferenz ist nur verwendbar, wenn die App im Vordergrund ausgeführt wird.
+• Kontingent &amp; Ausführung: Unterliegt den AICore-Kontingenten für Akkuverbrauch und Inferenz pro App. Die Funktionen sind nach Abschluss des AICore-Modell-Downloads vollständig offline nutzbar.
+• Kontextautomatisierungen: Ordnet Prompt-Anfragen lokal auf dem Gerät benutzerdefinierten Triggern, Zuständen, App-Tags und erweiterten Einstellungen zu.</string>
+    <string name="instruction_section_freezetags_title">Apps einfrieren &amp; Intelligentes Einfrieren</string>
+    <string name="instruction_section_diy_title">Eigene Automatisierungen</string>
+    <string name="instruction_section_backup_title">Sichern &amp; Wiederherstellen</string>
+    <string name="instruction_section_freezetags_desc">Organisiere und friere Hintergrundanwendungen mithilfe benutzerdefinierter App-Tags ein.
+
+• Benutzerdefinierte Tags: Erstelle benutzerdefinierte Tags mit individuellen Farben (z. B. Soziale Netzwerke, Spiele, Arbeit).
+• Zielregeln: Weise kritischen Apps den Schutz „Nie automatisch einfrieren“ zu, damit diese aktiv bleiben.
+• Automatisierungsintegration: Löse tagweite Einfrierungs- oder Entsperrungsaktionen automatisch basierend auf Geräteauslösern, Zeitfenstern oder App-Starts aus.</string>
+    <string name="instruction_section_backup_desc">Sichere und übertrage deine individuellen Einstellungen auf andere Geräte.
+
+• Konfiguration exportieren: Erstelle eine JSON-Sicherung deiner selbst erstellten Automatisierungen, App-Tags, Kachelkonfigurationen und benutzerdefinierten Einstellungen.
+• Konfiguration importieren: Stelle deine gespeicherte Konfigurationsdatei einfach wieder her, ohne einzelne Einstellungen erneut vornehmen zu müssen.</string>
+    <string name="instruction_section_diy_desc">Erstelle leistungsstarke, individuell anpassbare Routinen für deinen täglichen Gebrauch.
+
+• Trigger-Automatisierungen: Ereignisgesteuerte Regeln, die bestimmte Aktionen ausführen, sobald ein Ereignis eintritt (z. B. haptische Vibration auslösen, wenn das Ladegerät getrennt wird).
+• Status-Automatisierungen: Bedingungsgesteuerte Regeln, die Aktionen beim Eintritt in einen Status (z. B. Laden oder Zeitfenster) und Aktionen beim Verlassen dieses Status ausführen.
+• App-Automatisierungen: Profile oder Tags zum Einfrieren/Auftauen beim Starten oder Beenden bestimmter Anwendungen automatisch anwenden.</string>
+    <string name="watermark_border">Rand</string>
+    <string name="screen_locked_keep_qs_on_extended_unlock_title">Behalte die Schnelleinstellungen beim erweiterten Entsperren</string>
+    <string name="screen_locked_disable_notification_interactions_title">Benachrichtigungsinteraktionen deaktivieren</string>
+    <string name="screen_locked_disable_notification_interactions_desc">Verhindern, dass die Benachrichtigungsleiste und die Schnelleinstellungen im gesperrten Zustand heruntergezogen werden können</string>
+    <string name="action_view_all">Alle anzeigen</string>
+    <string name="tile_lockdown_mode_about_desc">Sperren dein Telefon oder aktiviere den Sperrmodus, wenn dieser eingeschaltet ist.
+
+Der Sperrmodus deaktiviert schwache Entsperrmethoden wie Gesichtserkennung/Fingerabdruck und erfordert zum sicheren Entsperren deines Telefons ein Muster oder eine PIN.
+
+Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators erforderlich.</string>
+    <string name="tile_lockdown_mode">Sperrmodus</string>
+    <string name="about_desc_screenshots">Hält deine Galerie frei von einzelnen Screenshots. Geteilte Screenshots können direkt nach dem Teilen oder etwas später gelöscht werden. Jeder neue Screenshot wird nach einigen Tagen automatisch gelöscht, es sei denn, du behälst ihn über die Benachrichtigung oder markierst ihn in Fotos mit einem Stern. Gelöschte Screenshots können 30 Tage lang aus der Dateien- oder Fotos-App wiederhergestellt werden.</string>
+    <string name="screenshots_section_after_sharing">Nach dem Teilen</string>
+    <string name="screenshots_section_auto_clean">Automatisches Reinigen</string>
+    <string name="screenshots_section_stats">Bisher gereinigt</string>
+    <string name="screenshots_cleaned_count_title">Screenshots bereinigt</string>
+    <string name="screenshots_storage_saved_title">Speicherplatz gespart</string>
+    <string name="feat_screenshot_share_cleanup_title">Geteilte Screenshots löschen</string>
+    <string name="feat_screenshot_share_cleanup_desc">Screenshots nach dem Teilen löschen</string>
+    <string name="screenshot_auto_clean_title">Screenshots automatisch bereinigen</string>
+    <string name="screenshot_auto_clean_note">Für jeden neuen Screenshot wird eine Benachrichtigung angezeigt, damit er gespeichert wird. Mit einem Stern markierte Screenshots bleiben immer erhalten.</string>
 </resources>
