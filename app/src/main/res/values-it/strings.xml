@@ -1635,6 +1635,9 @@ con il ❤️ da 🇱🇰</string>
     <string name="duo_ring_radius_title">Raggio anello</string>
     <string name="duo_arc_thickness_title">Spessore anello</string>
     <string name="duo_dot_size_title">Dimensione pallino di stato</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_title">Batteria</string>
     <string name="duo_show_battery_percentage_title">Percentuale batteria</string>
     <string name="cat_networks">Reti</string>

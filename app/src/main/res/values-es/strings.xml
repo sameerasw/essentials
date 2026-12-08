@@ -1939,6 +1939,9 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="status_glance_hide_when_locked_desc">Ocultar el chip mientras el dispositivo está bloqueado. </string>
     <string name="duo_tap_for_brief_title">Ver Actividades</string>
     <string name="duo_dot_size_title">Tamaño del punto de estado</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_arc_thickness_title">Grosor del Anillo</string>
     <string name="island_line_peek_title">Vista Previa</string>
     <string name="island_expanded_timeout_desc">Duración antes de volver a la notificación compacta (0 para infinito)</string>

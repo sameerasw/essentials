@@ -15,10 +15,13 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Picture
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
+import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.os.Build
@@ -31,6 +34,7 @@ import androidx.core.content.ContextCompat
 import androidx.palette.graphics.Palette
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.services.dreams.AmbientDreamService
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -68,6 +72,36 @@ class DuoOverlayView(context: Context) : View(context) {
                 invalidate()
             }
         }
+
+    var isOutlineEnabled: Boolean = false
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
+    var outlineThicknessPx: Float = 0f
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
+    var outlineOpacity: Float = 1f
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
+    private val outlinePicture by lazy { Picture() }
+    private val outlineBounds = RectF()
+    private val outlineLayerPaint = Paint()
+    private val outlineSilhouettePaint = Paint()
+    private val outlinePunchPaint = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_OUT) }
 
     var arcThicknessPx: Float = 10f
         set(value) {
@@ -539,6 +573,7 @@ class DuoOverlayView(context: Context) : View(context) {
         }
 
     companion object {
+        private const val OUTLINE_ALPHA_BOOST = 4f
         private const val DEFAULT_BOTTOM_GAP = 116f
         private const val TRACER_LOOP_DELAY_MS = 2200L
         private const val MIN_TIME_GAP = 60f
@@ -1587,6 +1622,57 @@ class DuoOverlayView(context: Context) : View(context) {
         if (cameraCenterX <= 0 && cameraCenterY <= 0) return
         if (animatedVisibilityAlpha <= 0.005f) return
 
+        if (!isOutlineEnabled || outlineThicknessPx <= 0f || outlineOpacity <= 0f) {
+            drawIndicator(canvas)
+            return
+        }
+        drawIndicator(outlinePicture.beginRecording(width, height))
+        outlinePicture.endRecording()
+        drawOutline(canvas, outlinePicture)
+        canvas.drawPicture(outlinePicture)
+    }
+
+    private fun isLightColor(color: Int): Boolean =
+        (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0 > 0.45
+
+    private fun drawOutline(canvas: Canvas, content: Picture) {
+        val tone = if (isLightColor(currentProgressColor)) 0f else 255f
+        val solidify = ColorMatrixColorFilter(
+            floatArrayOf(
+                0f, 0f, 0f, 0f, tone,
+                0f, 0f, 0f, 0f, tone,
+                0f, 0f, 0f, 0f, tone,
+                0f, 0f, 0f, OUTLINE_ALPHA_BOOST, 0f
+            )
+        )
+        outlineSilhouettePaint.colorFilter = solidify
+        outlinePunchPaint.colorFilter = solidify
+        outlineLayerPaint.alpha = (255 * outlineOpacity * animatedVisibilityAlpha).toInt().coerceIn(0, 255)
+
+        val ringReach = (cameraRadiusPx + 14f * density) * ringRadiusScale * 2f + 48f * density
+        val reach = ringReach * maxOf(1f, pullDownStretchY) + abs(pullDownOffsetY) + outlineThicknessPx
+        outlineBounds.set(cameraCenterX - reach, cameraCenterY - reach, cameraCenterX + reach, cameraCenterY + reach)
+
+        val layer = canvas.saveLayer(outlineBounds, outlineLayerPaint)
+        canvas.saveLayer(outlineBounds, outlineSilhouettePaint)
+        for (ring in 1..2) {
+            val distance = outlineThicknessPx * ring / 2f
+            val steps = 8 * ring
+            for (step in 0 until steps) {
+                val angle = 2.0 * Math.PI * step / steps
+                canvas.save()
+                canvas.translate((distance * cos(angle)).toFloat(), (distance * sin(angle)).toFloat())
+                canvas.drawPicture(content)
+                canvas.restore()
+            }
+        }
+        canvas.restore()
+        canvas.saveLayer(outlineBounds, outlinePunchPaint)
+        canvas.drawPicture(content)
+        canvas.restoreToCount(layer)
+    }
+
+    private fun drawIndicator(canvas: Canvas) {
         val baseRadius = (cameraRadiusPx + 14f * density) * ringRadiusScale * animatedScaleBounce * tapBounceScale
         arcBounds.set(
             cameraCenterX - baseRadius,
@@ -1604,13 +1690,10 @@ class DuoOverlayView(context: Context) : View(context) {
             canvas.scale(animatedVisibilityScale, animatedVisibilityScale * pullDownStretchY)
             canvas.translate(-cameraCenterX, -cameraCenterY)
 
-            val r = Color.red(currentProgressColor) / 255.0
-            val g = Color.green(currentProgressColor) / 255.0
-            val b = Color.blue(currentProgressColor) / 255.0
-            val isProgressLight = (0.299 * r + 0.587 * g + 0.114 * b) > 0.45
+            val isProgressLight = isLightColor(currentProgressColor)
             val contrastColor = if (isProgressLight) Color.BLACK else Color.WHITE
             val baseContrastAlpha = if (isProgressLight) 24 else 28
-            val contrastAlpha = (baseContrastAlpha * effectiveRingAlpha).toInt()
+            val contrastAlpha = if (isOutlineEnabled) 0 else (baseContrastAlpha * effectiveRingAlpha).toInt()
 
         val bpFraction = animatedBatteryPercentageFraction
         val isSplitBatteryActive = (bpFraction > 0.001f || isBatteryPercentageActive()) && animatedCustomFraction < 0.5f && showBattery

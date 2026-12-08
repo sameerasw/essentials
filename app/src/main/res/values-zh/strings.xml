@@ -1785,6 +1785,9 @@
     <string name="duo_ring_radius_title">圓環半徑</string>
     <string name="duo_arc_thickness_title">圓環粗細</string>
     <string name="duo_dot_size_title">狀態圓點大小</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_battery_low_color_title">低于20％</string>
     <string name="duo_battery_critical_color_title">低于10％</string>
     <string name="duo_battery_power_save_color_title">省电模式</string>

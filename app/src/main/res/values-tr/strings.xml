@@ -2495,6 +2495,9 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="duo_ring_radius_title">Yüzük büyüklüğü</string>
     <string name="duo_arc_thickness_title">Yüzük kalınlığı</string>
     <string name="duo_dot_size_title">Bilgi noktası büyüklüğü</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_percentage_title">Batarya yüzdesi</string>
     <string name="cat_networks">Ağlar</string>
     <string name="duo_show_progress_title">İlerleme bildirimi</string>

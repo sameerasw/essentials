@@ -1688,6 +1688,9 @@
     <string name="duo_ring_radius_title">고리 반지름</string>
     <string name="duo_arc_thickness_title">고리 두께</string>
     <string name="duo_dot_size_title">상태 표시점 크기</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_title">배터리</string>
     <string name="duo_battery_low_color_title">낮은 배터리 (&lt;20%)</string>
     <string name="duo_battery_critical_color_title">매우 낮은 배터리 (&lt;10%)</string>

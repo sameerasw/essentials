@@ -1715,6 +1715,9 @@
     <string name="duo_ring_radius_title">Радиус кольца</string>
     <string name="duo_arc_thickness_title">Толщина кольца</string>
     <string name="duo_dot_size_title">Размер индикатора статуса</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_title">Батарея</string>
     <string name="duo_show_battery_percentage_title">Уровень заряда батареи</string>
     <string name="cat_networks">Сети</string>

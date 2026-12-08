@@ -907,6 +907,9 @@ class DuoOverlayHandler(
                 this.timeTextScale = settingsRepository.getDuoTimeTextScale()
                 this.arcThicknessPx = settingsRepository.getDuoArcThickness() * density
                 this.dotRadiusPx = settingsRepository.getDuoDotSize() * density
+                this.isOutlineEnabled = settingsRepository.isDuoOutlineEnabled()
+                this.outlineThicknessPx = settingsRepository.getDuoOutlineThickness() * density
+                this.outlineOpacity = settingsRepository.getDuoOutlineOpacity()
                 this.isDarkTheme = isNightMode
                 this.isScreenOff = this@DuoOverlayHandler.isScreenOff
                 this.isFullscreen = shouldHideForFullscreen()

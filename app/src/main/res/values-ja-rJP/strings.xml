@@ -2065,4 +2065,7 @@
     <string name="app_sort_install_time">インストール日時</string>
     <string name="island_peek_width_title">Peek width</string>
     <string name="island_brief_event_count_title">Calendar events</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
 </resources>

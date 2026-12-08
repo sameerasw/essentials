@@ -1708,6 +1708,9 @@
     <string name="duo_camera_size_title">Camera formaat</string>
     <string name="duo_arc_thickness_title">Ring dikte</string>
     <string name="duo_dot_size_title">Status stip grootte</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_battery_low_color_title">Laag batterijniveau (&lt;20%)</string>
     <string name="duo_battery_critical_color_title">Zeer laag batterijniveau (&lt;10%)</string>
     <string name="duo_battery_power_save_color_title">Batterijbesparing</string>

@@ -3218,6 +3218,9 @@
     <string name="duo_arc_thickness_title">Ring thickness</string>
     <string name="duo_ring_radius_title">Ring radius</string>
     <string name="duo_dot_size_title">Status dot size</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_section_position">Position and dimensions</string>
     <string name="duo_section_style">Style</string>
     <string name="duo_section_what_to_show">What to show</string>

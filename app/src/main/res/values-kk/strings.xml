@@ -3548,6 +3548,9 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="duo_arc_thickness_title">Сақина қалыңдығы</string>
     <string name="duo_ring_radius_title">Сақина радиусы</string>
     <string name="duo_dot_size_title">Күй көрсеткішінің өлшемі</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_section_position">Позиция және өлшемдер</string>
     <string name="duo_section_style">Стиль</string>
     <string name="duo_section_what_to_show">Көрсетілетін ақпарат</string>

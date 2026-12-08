@@ -1581,6 +1581,9 @@
     <string name="duo_ring_radius_title">Radi de l\'anell</string>
     <string name="duo_arc_thickness_title">Gruix de l\'anell</string>
     <string name="duo_dot_size_title">Mida del punt d\'estat</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_title">Bateria </string>
     <string name="duo_show_battery_percentage_title">Percentatge de bateria</string>
     <string name="cat_networks">Xarxes</string>

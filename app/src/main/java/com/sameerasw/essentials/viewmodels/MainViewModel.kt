@@ -194,6 +194,9 @@ class MainViewModel : ViewModel() {
     val duoCameraOffsetY = mutableFloatStateOf(3f)
     val duoCameraSize = mutableFloatStateOf(1.0f)
     val duoArcThickness = mutableFloatStateOf(4f)
+    val isDuoOutline = mutableStateOf(false)
+    val duoOutlineThickness = mutableFloatStateOf(1.5f)
+    val duoOutlineOpacity = mutableFloatStateOf(0.8f)
     val duoDotSize = mutableFloatStateOf(4f)
     val duoRingRadius = mutableFloatStateOf(1.0f)
     val duoTimeTextScale = mutableFloatStateOf(1.0f)
@@ -873,6 +876,12 @@ class MainViewModel : ViewModel() {
                     SettingsRepository.KEY_DUO_CAMERA_SIZE ->
                         duoCameraSize.floatValue = settingsRepository.getDuoCameraSize()
 
+                    SettingsRepository.KEY_DUO_OUTLINE_ENABLED ->
+                        isDuoOutline.value = settingsRepository.isDuoOutlineEnabled()
+                    SettingsRepository.KEY_DUO_OUTLINE_THICKNESS ->
+                        duoOutlineThickness.floatValue = settingsRepository.getDuoOutlineThickness()
+                    SettingsRepository.KEY_DUO_OUTLINE_OPACITY ->
+                        duoOutlineOpacity.floatValue = settingsRepository.getDuoOutlineOpacity()
                     SettingsRepository.KEY_DUO_ARC_THICKNESS ->
                         duoArcThickness.floatValue = settingsRepository.getDuoArcThickness()
 
@@ -2592,6 +2601,9 @@ class MainViewModel : ViewModel() {
         duoCameraOffsetY.floatValue = settingsRepository.getDuoCameraOffsetY()
         duoCameraSize.floatValue = settingsRepository.getDuoCameraSize()
         duoArcThickness.floatValue = settingsRepository.getDuoArcThickness()
+        isDuoOutline.value = settingsRepository.isDuoOutlineEnabled()
+        duoOutlineThickness.floatValue = settingsRepository.getDuoOutlineThickness()
+        duoOutlineOpacity.floatValue = settingsRepository.getDuoOutlineOpacity()
         duoDotSize.floatValue = settingsRepository.getDuoDotSize()
         duoRingRadius.floatValue = settingsRepository.getDuoRingRadius()
         duoTimeTextScale.floatValue = settingsRepository.getDuoTimeTextScale()
@@ -5783,6 +5795,21 @@ class MainViewModel : ViewModel() {
     fun setIslandHiddenInCurrentOrientation(hidden: Boolean) {
         settingsRepository.setIslandHiddenInCurrentOrientation(hidden)
         isIslandHiddenInCurrentOrientation.value = hidden
+    }
+
+    fun setDuoOutline(enabled: Boolean) {
+        isDuoOutline.value = enabled
+        settingsRepository.setDuoOutlineEnabled(enabled)
+    }
+
+    fun setDuoOutlineThickness(value: Float) {
+        duoOutlineThickness.floatValue = value
+        settingsRepository.setDuoOutlineThickness(value)
+    }
+
+    fun setDuoOutlineOpacity(value: Float) {
+        duoOutlineOpacity.floatValue = value
+        settingsRepository.setDuoOutlineOpacity(value)
     }
 
     fun setDuoArcThickness(value: Float) {
