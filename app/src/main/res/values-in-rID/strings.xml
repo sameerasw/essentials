@@ -2404,4 +2404,9 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="app_sort_name">Nama</string>
     <string name="app_sort_install_time">Waktu pemasangan</string>
     <string name="island_brief_event_count_title">Calendar events</string>
+    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="live_updates_enable_title">Enable Live updates</string>
+    <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
+    <string name="live_updates_battery_always_title">Always show</string>
+    <string name="live_updates_battery_until_full">%1$s until full</string>
 </resources>

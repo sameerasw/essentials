@@ -864,6 +864,14 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_TWO_LINE_HEADER = "island_brief_two_line_header"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
+        const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
+        const val KEY_LIVE_UPDATES_PRIORITY_ORDER = "live_updates_priority_order"
+        const val KEY_LIVE_UPDATES_PLUGIN_PREFIX = "live_updates_plugin_"
+        const val KEY_LIVE_UPDATES_BATTERY_CHARGING = "live_updates_battery_charging"
+        const val KEY_LIVE_UPDATES_BATTERY_LOW = "live_updates_battery_low"
+        const val KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL = "live_updates_battery_low_level"
+        const val KEY_LIVE_UPDATES_BATTERY_POWER_SAVE = "live_updates_battery_power_save"
+        const val KEY_LIVE_UPDATES_BATTERY_ALWAYS = "live_updates_battery_always"
         const val ISLAND_CAMERA_POSITION_LEFT = "left"
         const val ISLAND_CAMERA_POSITION_CENTER = "center"
         const val ISLAND_CAMERA_POSITION_RIGHT = "right"
@@ -4928,6 +4936,19 @@ class SettingsRepository(
 
     fun isIslandBriefEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_ENABLED, false)
     fun setIslandBriefEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_ENABLED, enabled)
+
+    fun isLiveUpdatesEnabled(): Boolean = getBoolean(KEY_LIVE_UPDATES_ENABLED, false)
+    fun setLiveUpdatesEnabled(enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_ENABLED, enabled)
+
+    fun getLiveUpdatesPriorityOrder(): List<String>? =
+        getString(KEY_LIVE_UPDATES_PRIORITY_ORDER, null)?.split(",")?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }
+    fun setLiveUpdatesPriorityOrder(order: List<String>?) = putString(KEY_LIVE_UPDATES_PRIORITY_ORDER, order?.joinToString(","))
+
+    fun isLiveUpdatesPluginEnabled(id: String, default: Boolean): Boolean = getBoolean(KEY_LIVE_UPDATES_PLUGIN_PREFIX + id, default)
+    fun setLiveUpdatesPluginEnabled(id: String, enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_PLUGIN_PREFIX + id, enabled)
+
+    fun getLiveUpdatesBatteryLowLevel(): Int = getInt(KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL, 20).coerceIn(5, 50)
+    fun setLiveUpdatesBatteryLowLevel(level: Int) = putInt(KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL, level)
 
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)

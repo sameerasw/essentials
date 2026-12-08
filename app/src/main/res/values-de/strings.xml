@@ -2621,4 +2621,9 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="watch_adb_permissions_title">ADB-Berechtigungen auf der Smartwatch </string>
     <string name="watchface_promo_step3_desc">Öffne den Play Store-Eintrag direkt auf deiner Smartwatch, um die Installation durchzuführen.</string>
     <string name="button_remap_add_action">Aktion hinzufügen </string>
+    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="live_updates_enable_title">Enable Live updates</string>
+    <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
+    <string name="live_updates_battery_always_title">Always show</string>
+    <string name="live_updates_battery_until_full">%1$s until full</string>
 </resources>

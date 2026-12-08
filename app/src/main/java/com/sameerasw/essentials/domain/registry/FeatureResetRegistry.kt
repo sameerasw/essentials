@@ -32,6 +32,7 @@ object FeatureResetRegistry {
             "App volume" to listOf("app_volume_"),
             "Lock screen shortcuts" to listOf("lockscreen_shortcut"),
             "Text Snippets" to listOf("text_snippets_"),
+            "Live updates" to listOf("live_updates_"),
         )
 
     fun prefixesFor(featureId: String): List<String>? = prefixes[featureId]

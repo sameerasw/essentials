@@ -147,6 +147,8 @@ fun initPermissionRegistry() {
 
     // Post notifications permission
     PermissionRegistry.register("POST_NOTIFICATIONS", R.string.feat_caffeinate_title)
+    PermissionRegistry.register("POST_NOTIFICATIONS", R.string.island_live_updates_title)
+    PermissionRegistry.register("NOTIFICATION_LISTENER", R.string.island_live_updates_title)
     PermissionRegistry.register("SENSITIVE_NOTIFICATIONS", R.string.island_otp_section)
     PermissionRegistry.register("POST_NOTIFICATIONS", R.string.feat_battery_notification_title)
 

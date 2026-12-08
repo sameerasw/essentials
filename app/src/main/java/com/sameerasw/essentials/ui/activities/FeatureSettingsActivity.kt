@@ -9,6 +9,8 @@
 
 package com.sameerasw.essentials
 
+import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
+import com.sameerasw.essentials.ui.features.liveupdates.LiveUpdatesSettingsUI
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.navigation.LocalSelectedFeatureIds
 import androidx.fragment.app.FragmentActivity
@@ -437,6 +439,7 @@ private fun FeatureSettingsContent(
                                 )
 
                         "Caffeinate" -> !viewModel.isPostNotificationsEnabled.value
+                        LiveUpdatesNotifier.FEATURE_ID -> !isNotificationListenerEnabled || !viewModel.isPostNotificationsEnabled.value
                         "Text and animations" -> !viewModel.isWriteSettingsEnabled.value || !isWriteSecureSettingsEnabled
                         "Always on Display" -> !isWriteSecureSettingsEnabled
                         "Lock screen clock" -> !isWriteSecureSettingsEnabled
@@ -724,6 +727,9 @@ private fun FeatureSettingsContent(
                                                     "Hilight",
                                                 ),
                                                 listOf(
+                                                    LiveUpdatesNotifier.FEATURE_ID,
+                                                ),
+                                                listOf(
                                                     "Notification snoozing",
                                                     "Snooze system notifications",
                                                 ),
@@ -911,6 +917,7 @@ private fun FeatureSettingsContent(
                                                             )
 
                                                     "Caffeinate" -> !viewModel.isPostNotificationsEnabled.value
+                                                    LiveUpdatesNotifier.FEATURE_ID -> !isNotificationListenerEnabled || !viewModel.isPostNotificationsEnabled.value
                                                     "Text and animations" ->
                                                         !viewModel.isWriteSettingsEnabled.value ||
                                                             !isWriteSecureSettingsEnabled
@@ -1049,6 +1056,14 @@ private fun FeatureSettingsContent(
                                 StatusBarIconSettingsUI(
                                     viewModel = statusBarViewModel,
                                     mainViewModel = viewModel,
+                                    modifier = Modifier.padding(top = 16.dp),
+                                    highlightSetting = highlightSetting,
+                                )
+                            }
+
+                            LiveUpdatesNotifier.FEATURE_ID -> {
+                                LiveUpdatesSettingsUI(
+                                    viewModel = viewModel,
                                     modifier = Modifier.padding(top = 16.dp),
                                     highlightSetting = highlightSetting,
                                 )

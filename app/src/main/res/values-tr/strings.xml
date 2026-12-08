@@ -2642,4 +2642,9 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_hide_icons_title">Ada öndeyken durum çubuğu ikonlarını gizle</string>
     <string name="island_dynamic_hide_status_bar_title">Genişletilmişdeyken durum çubuğunu gizle</string>
     <string name="island_hide_in_owner_app_title">Komplikasyonları uygulama içerisinde gizle</string>
+    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="live_updates_enable_title">Enable Live updates</string>
+    <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
+    <string name="live_updates_battery_always_title">Always show</string>
+    <string name="live_updates_battery_until_full">%1$s until full</string>
 </resources>

@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services
 
+import com.sameerasw.essentials.liveupdates.LiveUpdatesEngine
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.utils.AppIconUtil
 import android.graphics.drawable.Icon
@@ -381,6 +382,7 @@ class NotificationListener : NotificationListenerService() {
     override fun onListenerConnected() {
         super.onListenerConnected()
         instance = this
+        LiveUpdatesEngine.attach(this)
         val initialNotifications = safeActiveNotifications()
         populateActiveUnreadNotifications(initialNotifications)
         try {
@@ -604,6 +606,7 @@ class NotificationListener : NotificationListenerService() {
     override fun onDestroy() {
         super.onDestroy()
         instance = null
+        LiveUpdatesEngine.detach()
         progressDestroyed = true
         progressHandler.removeCallbacks(progressRefreshRunnable)
         progressExecutor.shutdownNow()
