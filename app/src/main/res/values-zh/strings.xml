@@ -1489,6 +1489,7 @@
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
     <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
     <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
     <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>

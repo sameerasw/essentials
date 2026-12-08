@@ -61,6 +61,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.data.repository.WallpaperRepository
 import com.sameerasw.essentials.services.handlers.WallpaperDockBridge
+import com.sameerasw.essentials.utils.WallpaperClockPlacement
 import com.sameerasw.essentials.utils.WallpaperSubjectUtil
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -89,6 +90,8 @@ class LiveWallpaperService : WallpaperService() {
         private var subjectBitmap: Bitmap? = null
         private var subjectJob: Job? = null
         private var subjectCoverageKey: String? = null
+        private var placementKey: String? = null
+        private var placedStyle: LiveWallpaperClock.Style? = null
         private var subjectCoversClock = false
         private val subjectPaint =
             Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_OUT) }
@@ -191,6 +194,7 @@ class LiveWallpaperService : WallpaperService() {
                     SettingsRepository.KEY_LIVE_WALLPAPER_GLASS_BLUR,
                     SettingsRepository.KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT,
                     SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION,
                     SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_SIZE,
                     SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_WEIGHT,
                     SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_WIDTH,
@@ -663,6 +667,7 @@ class LiveWallpaperService : WallpaperService() {
         private fun loadSubject() {
             subjectJob?.cancel()
             subjectCoverageKey = null
+            placementKey = null
             val bitmap = dailyBitmap
             if (bitmap == null || !repository.isLiveWallpaperClockBehindSubject()) {
                 subjectBitmap = null
@@ -675,6 +680,7 @@ class LiveWallpaperService : WallpaperService() {
                     if (dailyBitmap !== bitmap) return@launch
                     subjectBitmap = subject
                     subjectCoverageKey = null
+                    placementKey = null
                     requestDraw()
                 }
         }
@@ -1099,7 +1105,7 @@ class LiveWallpaperService : WallpaperService() {
         ) {
             val subject = subjectBitmap
             val alpha = ((1f - artProgress) * 255).toInt().coerceIn(0, 255)
-            if (subject == null || alpha == 0 || coversClock(subject, width, height)) {
+            if (subject == null || alpha == 0 || (autoStyle(width, height) == null && coversClock(subject, width, height))) {
                 drawClock(canvas, glass, width, height)
                 return
             }
@@ -1108,6 +1114,22 @@ class LiveWallpaperService : WallpaperService() {
             subjectPaint.alpha = alpha
             canvas.drawBitmap(subject, sceneMatrix(subject, width, height), subjectPaint)
             canvas.restoreToCount(save)
+        }
+
+        private fun autoStyle(
+            width: Int,
+            height: Int,
+        ): LiveWallpaperClock.Style? {
+            val subject = subjectBitmap ?: return null
+            if (!repository.isLiveWallpaperClockAutoPosition()) return null
+            val style = LiveWallpaperClock.style(repository, resources.displayMetrics.density)
+            val key = "${System.identityHashCode(subject)}|$style|$width|$height"
+            if (key != placementKey) {
+                placementKey = key
+                placedStyle =
+                    WallpaperClockPlacement.place(clockPaint, subject, style, width, height, centerCropMatrix(subject, width, height))
+            }
+            return placedStyle
         }
 
         private fun coversClock(
@@ -1135,7 +1157,7 @@ class LiveWallpaperService : WallpaperService() {
             height: Int,
         ) {
             val text = LiveWallpaperClock.format(repository.isLiveWallpaperClock24h())
-            val style = LiveWallpaperClock.style(repository, resources.displayMetrics.density)
+            val style = autoStyle(width, height) ?: LiveWallpaperClock.style(repository, resources.displayMetrics.density)
             val reveal = revealProgress.coerceIn(0f, 1f)
             val shown = clockShownText
             if (shown != null && shown != text) {

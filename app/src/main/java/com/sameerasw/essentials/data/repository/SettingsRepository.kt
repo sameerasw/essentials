@@ -989,6 +989,7 @@ class SettingsRepository(
         const val KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT = "glass_strong_tint"
         const val KEY_LIVE_WALLPAPER_CLOCK = "clock"
         const val KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT = "clock_behind_subject"
+        const val KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION = "clock_auto_position"
         const val KEY_LIVE_WALLPAPER_CLOCK_SIZE = "clock_size"
         const val LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT = 96f
         const val KEY_LIVE_WALLPAPER_CLOCK_WEIGHT = "clock_weight"
@@ -3123,6 +3124,12 @@ class SettingsRepository(
 
     fun setLiveWallpaperClockBehindSubject(enabled: Boolean) =
         liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT, enabled).apply()
+
+    fun isLiveWallpaperClockAutoPosition(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION, false)
+
+    fun setLiveWallpaperClockAutoPosition(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION, enabled).apply()
 
     fun getLiveWallpaperClockSize(): Float =
         liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_SIZE, LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT)

@@ -185,6 +185,7 @@ import com.sameerasw.essentials.ui.navigation.BottomBarSpec
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
+import com.sameerasw.essentials.utils.WallpaperClockPlacement
 import com.sameerasw.essentials.utils.WallpaperSubjectUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import java.time.Duration
@@ -246,6 +247,7 @@ fun WallpaperScreen(
     var clockSlant by remember { mutableFloatStateOf(repository.getLiveWallpaperClockSlant()) }
     var clockGrade by remember { mutableFloatStateOf(repository.getLiveWallpaperClockGrade()) }
     var clockBehindSubject by remember { mutableStateOf(repository.isLiveWallpaperClockBehindSubject()) }
+    var clockAutoPosition by remember { mutableStateOf(repository.isLiveWallpaperClockAutoPosition()) }
     var isSubjectModelInstalling by remember { mutableStateOf(false) }
     val isSubjectSupported = remember { WallpaperSubjectUtil.isSupported(context) }
     var sheetTopPx by remember { mutableFloatStateOf(Float.NaN) }
@@ -773,6 +775,7 @@ fun WallpaperScreen(
                 glassBlur = glassBlur,
                 glassStrongTint = glassStrongTint,
                 clockBehindSubject = clockBehindSubject && isSubjectSupported,
+                clockAutoPosition = clockAutoPosition,
                 onTap = {
                     HapticUtil.performUIHaptic(view)
                     isDailyLivePreviewExpanded = false
@@ -1244,6 +1247,18 @@ fun WallpaperScreen(
                                     },
                                 )
                             }
+                            val isAutoPositionAvailable = isSubjectSupported && clockEnabled && clockBehindSubject
+                            if (isAutoPositionAvailable) {
+                                WallpaperSwitchRow(
+                                    titleRes = R.string.live_wallpaper_clock_auto_position,
+                                    checked = clockAutoPosition,
+                                    onCheckedChange = { checked ->
+                                        HapticUtil.performUIHaptic(view)
+                                        clockAutoPosition = checked
+                                        repository.setLiveWallpaperClockAutoPosition(checked)
+                                    },
+                                )
+                            }
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_size,
                                 value = clockSize,
@@ -1257,19 +1272,21 @@ fun WallpaperScreen(
                                     repository.setLiveWallpaperClockSize(clockSize)
                                 },
                             )
-                            WallpaperSliderRow(
-                                titleRes = R.string.live_wallpaper_clock_position,
-                                value = clockPosition,
-                                valueRange = 0.05f..0.95f,
-                                defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_POSITION_DEFAULT,
-                                onValueChange = {
-                                    clockPosition = it
-                                    HapticUtil.performSliderHaptic(view)
-                                },
-                                onValueChangeFinished = {
-                                    repository.setLiveWallpaperClockPosition(clockPosition)
-                                },
-                            )
+                            if (!isAutoPositionAvailable || !clockAutoPosition) {
+                                WallpaperSliderRow(
+                                    titleRes = R.string.live_wallpaper_clock_position,
+                                    value = clockPosition,
+                                    valueRange = 0.05f..0.95f,
+                                    defaultValue = SettingsRepository.LIVE_WALLPAPER_CLOCK_POSITION_DEFAULT,
+                                    onValueChange = {
+                                        clockPosition = it
+                                        HapticUtil.performSliderHaptic(view)
+                                    },
+                                    onValueChangeFinished = {
+                                        repository.setLiveWallpaperClockPosition(clockPosition)
+                                    },
+                                )
+                            }
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_horizontal_position,
                                 value = clockHorizontalPosition,
@@ -2386,6 +2403,7 @@ internal fun SavedLiveWallpaperPreview(
         glassBlur = remember { repository.getLiveWallpaperGlassBlur() },
         glassStrongTint = remember { repository.isLiveWallpaperGlassStrongTint() },
         clockBehindSubject = behindSubject,
+        clockAutoPosition = remember { repository.isLiveWallpaperClockAutoPosition() },
         onTap = onTap,
     )
 }
@@ -2408,6 +2426,7 @@ private fun LiveWallpaperHomePreview(
     glassBlur: Float,
     glassStrongTint: Boolean,
     clockBehindSubject: Boolean,
+    clockAutoPosition: Boolean,
     onTap: () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -2460,11 +2479,12 @@ private fun LiveWallpaperHomePreview(
                 style = clockStyle,
                 widthPx = widthPx,
                 heightPx = heightPx,
-            ) {
+                autoPosition = clockAutoPosition,
+            ) { placedStyle ->
                 PreviewGlassClock(
                     painter = painter,
                     text = clockText,
-                    style = clockStyle,
+                    style = placedStyle,
                     opacity = glassOpacity,
                     blurDp = glassBlur,
                     widthPx = widthPx,
@@ -2571,7 +2591,8 @@ private fun PreviewSubjectCutout(
     style: LiveWallpaperClock.Style,
     widthPx: Int,
     heightPx: Int,
-    content: @Composable () -> Unit,
+    autoPosition: Boolean,
+    content: @Composable (LiveWallpaperClock.Style) -> Unit,
 ) {
     val context = LocalContext.current
     val subject by produceState<Bitmap?>(null, imageUrl, widthPx, heightPx) {
@@ -2598,6 +2619,19 @@ private fun PreviewSubjectCutout(
                 }
             }
         }
+    val placed by produceState<LiveWallpaperClock.Style?>(null, subject, style, widthPx, heightPx, autoPosition) {
+        val bitmap = subject
+        val imageToScreen = matrix
+        value =
+            if (!autoPosition || bitmap == null || imageToScreen == null) {
+                null
+            } else {
+                withContext(Dispatchers.Default) {
+                    val paint = Paint().apply { typeface = ResourcesCompat.getFont(context, R.font.google_sans_flex) }
+                    WallpaperClockPlacement.place(paint, bitmap, style, widthPx, heightPx, imageToScreen)
+                }
+            }
+    }
     val coversClock =
         remember(subject, text, style, widthPx, heightPx) {
             val bitmap = subject ?: return@remember false
@@ -2620,12 +2654,12 @@ private fun PreviewSubjectCutout(
                 .drawWithContent {
                     drawContent()
                     val bitmap = subject
-                    if (bitmap != null && matrix != null && !coversClock) {
+                    if (bitmap != null && matrix != null && (placed != null || !coversClock)) {
                         drawIntoCanvas { it.nativeCanvas.drawBitmap(bitmap, matrix, erasePaint) }
                     }
                 },
     ) {
-        content()
+        content(placed ?: style)
     }
 }
 
