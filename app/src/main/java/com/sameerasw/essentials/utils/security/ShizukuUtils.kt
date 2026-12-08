@@ -13,8 +13,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.IBinder
 import android.os.RemoteException
-import com.hamondev.shevery.api.SheveryApiConstants
-import com.hamondev.shevery.api.SheveryProvider
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
@@ -27,11 +25,7 @@ object ShizukuUtils {
             context.packageManager.getPermissionInfo(ShizukuProvider.PERMISSION, 0)
         }.getOrNull()
 
-    fun isShizukuInstalled(context: Context): Boolean =
-        shizukuPermissionInfo(context) != null || runCatching {
-            context.packageManager.getPermissionInfo(SheveryProvider.PERMISSION, 0).packageName ==
-                SheveryApiConstants.MANAGER_APPLICATION_ID
-        }.getOrDefault(false)
+    fun isShizukuInstalled(context: Context): Boolean = shizukuPermissionInfo(context) != null
 
     private const val DHIZUKU_PACKAGE = "com.rosan.dhizuku"
     private const val PORTER_PACKAGE = "eu.darken.porter"
@@ -137,44 +131,28 @@ object ShizukuUtils {
         }
     }
 
-    fun runCommand(command: String) {
-        if (!hasPermission() || !isBinderAlive) return
+    fun runCommand(command: String): Boolean {
+        if (!hasPermission() || !isBinderAlive) return false
 
-        val service = IShizukuService.Stub.asInterface(binder)
-        try {
+        val service = IShizukuService.Stub.asInterface(binder) ?: return false
+        return try {
             val process = service.newProcess(arrayOf("sh", "-c", command), null, "/")
-            process?.waitFor()
+            process?.waitFor() == 0
         } catch (
             @Suppress("UNUSED_PARAMETER") e: Exception,
         ) {
-            // Command execution failed
+            false
         }
     }
 
     fun grantWriteSecureSettingsPermission(): Boolean {
         if (!hasPermission() || !isBinderAlive) return false
-
-        return try {
-            runCommand("pm grant com.sameerasw.essentials android.permission.WRITE_SECURE_SETTINGS")
-            true
-        } catch (
-            @Suppress("UNUSED_PARAMETER") e: Exception,
-        ) {
-            false
-        }
+        return runCommand("pm grant com.sameerasw.essentials android.permission.WRITE_SECURE_SETTINGS")
     }
 
     fun grantBatteryStatsPermission(): Boolean {
         if (!hasPermission() || !isBinderAlive) return false
-
-        return try {
-            runCommand("pm grant com.sameerasw.essentials android.permission.BATTERY_STATS")
-            true
-        } catch (
-            @Suppress("UNUSED_PARAMETER") e: Exception,
-        ) {
-            false
-        }
+        return runCommand("pm grant com.sameerasw.essentials android.permission.BATTERY_STATS")
     }
 
     fun getSystemBinder(name: String): IBinder? {

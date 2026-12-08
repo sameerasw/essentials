@@ -1461,6 +1461,7 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1475,6 +1476,10 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Album art on wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
@@ -1612,6 +1617,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="duo_camera_offset_y_title">Posição vertical</string>
     <string name="duo_camera_size_title">Tamanho da camera</string>
     <string name="island_max_width_title">Largura máxima </string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">Largura expandido </string>
     <string name="island_cutout_gap_title">Distância da câmera </string>
     <string name="island_padding_around_title">Área vazia ao redor</string>
@@ -2432,4 +2438,11 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em fun
     <string name="about_desc_screenshots">Deixa sua galeria livre de capturas de tela de uso único. Capturas compartilhadas podem ser enviadas à lixeira logo após o envio ou um pouquinho mais tarde, e cada captura nova pode ser enviada à lixeira automaticamente após alguns dias exceto se você optar por mantê-la a partir da notificação ou Favoritá-la no Fotos. Capturas na lixeira podem ser restauradas a partir do Files ou do Fotos por 30 dias.</string>
     <string name="location_reached_coordinates">Coordenadas</string>
     <string name="watermark_border">Borda</string>
+    <string name="label_sort">Ordenar</string>
+    <string name="app_sort_name">Nome</string>
+    <string name="app_sort_install_time">Data de instalação</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
 </resources>

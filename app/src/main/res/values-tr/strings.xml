@@ -1482,6 +1482,7 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1496,6 +1497,10 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Duvar kağıdı üstüne albüm resmi</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
@@ -1827,6 +1832,7 @@ Gizlendiğinde, bildirimler ekranınızın üzerinde belirmek yerine bildirim pa
     <string name="duo_camera_offset_x_title">Yatay konum</string>
     <string name="duo_camera_offset_y_title">Dikey konum</string>
     <string name="island_max_width_title">Maksimum genişlik</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_font_scale_title">Font boyutu</string>
     <string name="duo_show_flashlight_title">Fener</string>
     <string name="status_glance_show_calendar_title">Takvim etkinlikleri</string>
@@ -2489,6 +2495,9 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="duo_ring_radius_title">Yüzük büyüklüğü</string>
     <string name="duo_arc_thickness_title">Yüzük kalınlığı</string>
     <string name="duo_dot_size_title">Bilgi noktası büyüklüğü</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_percentage_title">Batarya yüzdesi</string>
     <string name="cat_networks">Ağlar</string>
     <string name="duo_show_progress_title">İlerleme bildirimi</string>
@@ -2625,4 +2634,8 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_lock_mode_unlocked_keyguard">Kilit ekranında kilidi açık</string>
     <string name="island_device_state_unlocked">Kilit açık</string>
     <string name="island_device_state_desc">Cihazın kilit durumunu göster</string>
+    <string name="label_sort">Sırala</string>
+    <string name="app_sort_name">Ad</string>
+    <string name="app_sort_install_time">Yüklenme zamanı</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
 </resources>

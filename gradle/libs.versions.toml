@@ -32,7 +32,7 @@ materialIconsExtended = "1.7.8"
 palette = "1.0.0"
 playServicesWearableVersion = "20.0.1"
 reorderable = "3.1.0"
-shevery = "14.6.4"
+shizuku = "13.1.5"
 appcompat = "1.7.1"
 hiddenapibypass = "6.1"
 foundationLayout = "1.13.0-alpha03"
@@ -41,6 +41,8 @@ ui = "1.13.0-alpha03"
 foundation = "1.13.0-alpha03"
 playServicesLocation = "21.4.0"
 playServicesCodeScanner = "16.1.0"
+playServicesBase = "18.9.0"
+playServicesSubjectSegmentation = "16.0.0-beta1"
 playServicesWearable = "20.0.1"
 gson = "2.14.0"
 material = "1.14.0"
@@ -103,13 +105,15 @@ kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutine
 lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
 play-services-wearable-v1900 = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearableVersion" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
-shevery-api = { group = "com.hamondev.shevery.api", name = "api", version.ref = "shevery" }
-shevery-provider = { group = "com.hamondev.shevery.api", name = "provider", version.ref = "shevery" }
+shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
+shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 hiddenapibypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypass", version.ref = "hiddenapibypass" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout", version.ref = "foundationLayout" }
 androidx-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "ui" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
+play-services-base = { group = "com.google.android.gms", name = "play-services-base", version.ref = "playServicesBase" }
+play-services-mlkit-subject-segmentation = { group = "com.google.android.gms", name = "play-services-mlkit-subject-segmentation", version.ref = "playServicesSubjectSegmentation" }
 play-services-code-scanner = { group = "com.google.android.gms", name = "play-services-code-scanner", version.ref = "playServicesCodeScanner" }
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }

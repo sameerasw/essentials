@@ -14,6 +14,7 @@ data class IslandLayoutSpec(
     val verticalGap: Dp = 6.dp,
     val surfaceTop: Dp = 8.dp,
     val lineWidth: Dp = 360.dp,
+    val peekWidth: Dp = lineWidth,
     val expandedWidth: Dp = 360.dp,
     val expandedCorner: Dp = 24.dp,
     val expandedPadding: Dp = 16.dp,

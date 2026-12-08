@@ -1473,6 +1473,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1487,6 +1488,10 @@
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Album art on wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
@@ -1701,6 +1706,7 @@
     <string name="island_camera_position_right">右侧</string>
     <string name="duo_camera_size_title">尺寸</string>
     <string name="island_max_width_title">最大宽度</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_show_network_title">網路與行動數據</string>
     <string name="island_devices_battery_section">藍牙</string>
     <string name="duo_action_horizontal_slide_sound_mode">聲音模式</string>
@@ -1779,6 +1785,9 @@
     <string name="duo_ring_radius_title">圓環半徑</string>
     <string name="duo_arc_thickness_title">圓環粗細</string>
     <string name="duo_dot_size_title">狀態圓點大小</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_battery_low_color_title">低于20％</string>
     <string name="duo_battery_critical_color_title">低于10％</string>
     <string name="duo_battery_power_save_color_title">省电模式</string>
@@ -2244,6 +2253,7 @@
     <string name="island_hide_status_bar_title">隱藏狀態欄</string>
     <string name="island_brief_show_alarm_title">顯示即將到來的事情</string>
     <string name="island_brief_two_line_header_title">兩行標題</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_max_items_title">顯示最大項目數量</string>
     <string name="duo_section_what_to_show">顯示</string>
     <string name="island_live_updates_title">下載進度</string>
@@ -2313,4 +2323,7 @@
     <string name="essential_search_label">Essential 搜索</string>
     <string name="diy_action_set_volume">设置音量</string>
     <string name="button_remap_sequence_hint">操作从上到下执行，长按以排序</string>
+    <string name="label_sort">排序</string>
+    <string name="app_sort_name">名称</string>
+    <string name="app_sort_install_time">安装时间</string>
 </resources>

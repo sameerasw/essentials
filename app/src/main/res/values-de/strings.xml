@@ -1501,6 +1501,7 @@ Es zeigt den Akkustand all Ihrer verbundenen Geräte in einer einzigen, permanen
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1515,6 +1516,10 @@ Es zeigt den Akkustand all Ihrer verbundenen Geräte in einer einzigen, permanen
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Album art on wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
@@ -1830,6 +1835,9 @@ Zudem muss die Einstellung unter Umständen mehrfach angewendet werden, damit si
     <string name="duo_ring_radius_title">Ringradius</string>
     <string name="duo_arc_thickness_title">Ringdicke</string>
     <string name="duo_dot_size_title">Statuspunktgröße</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_percentage_title">Akkuprozentsatz</string>
     <string name="cat_networks">Netzwerke</string>
     <string name="duo_battery_low_color_title">Niedriger Akkustand (&lt;20%)</string>
@@ -1913,6 +1921,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_enable_title">Aktiviere Insel</string>
     <string name="island_enable_desc">Dynamische Insel anzeigen</string>
     <string name="island_max_width_title">Maximale Breite</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">Erweiterte Breite</string>
     <string name="island_cutout_gap_title">Kameralücke</string>
     <string name="island_padding_around_title">Padding around</string>
@@ -2198,6 +2207,7 @@ Die Stufen können nur von der normalen Lautstärke abwärts, niemals darüber h
     <string name="diy_volume_channel_alarm">Wecker</string>
     <string name="island_brief_show_alarm_title">Nächsten Wecker anzeigen</string>
     <string name="island_brief_two_line_header_title">Zweizeiliger Header</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="duo_slide_mirror_direction_title">Richtungen spiegeln</string>
     <string name="island_combine_with_duo">Kombinieren mit Duo</string>
     <string name="debug_ui_margin_overlay_title">Debug UI margin overlay</string>
@@ -2441,4 +2451,7 @@ Die Stufen können nur von der normalen Lautstärke abwärts, niemals darüber h
     <string name="diy_wifi_ssid_label">Netzwerkname (SSID)</string>
     <string name="diy_use_current_network">Aktuelles Netzwerk verwenden</string>
     <string name="diy_select_bluetooth_device_title">Bluetooth-Gerät auswählen</string>
+    <string name="label_sort">Sortieren</string>
+    <string name="app_sort_name">Name</string>
+    <string name="app_sort_install_time">Installationszeit</string>
 </resources>

@@ -1469,6 +1469,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1483,6 +1484,10 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Portada de álbum sobre el fondo de pantalla</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
@@ -1775,6 +1780,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="status_glance_enable_desc">Muestra un vistaso del estado</string>
     <string name="status_glance_auto_detect_button_title">Detectar posicion de la  cámara</string>
     <string name="island_max_width_title">Ancho maximo</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="status_glance_font_size_title">Tamaño de la letra</string>
     <string name="status_glance_battery_icon_size_title">Tamaño del icono de la bateria</string>
     <string name="status_glance_battery_show_low_title">Mostrar si la bateria esta baja</string>
@@ -1866,6 +1872,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_section_placement">Posicion</string>
     <string name="island_brief_show_alarm_title">Mostrar las siguientes alarmas</string>
     <string name="island_brief_two_line_header_title">Encabezado de 2 líneas</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="diy_volume_channel_alarm">Alarmas</string>
     <string name="island_launcher_mode_title">Launcher</string>
     <string name="island_mode_default">Default</string>
@@ -1932,6 +1939,9 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="status_glance_hide_when_locked_desc">Ocultar el chip mientras el dispositivo está bloqueado. </string>
     <string name="duo_tap_for_brief_title">Ver Actividades</string>
     <string name="duo_dot_size_title">Tamaño del punto de estado</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_arc_thickness_title">Grosor del Anillo</string>
     <string name="island_line_peek_title">Vista Previa</string>
     <string name="island_expanded_timeout_desc">Duración antes de volver a la notificación compacta (0 para infinito)</string>
@@ -2522,4 +2532,7 @@ Esto solo funciona con fondos de pantalla fijos. Los fondos de pantalla en vivo 
 
 Se requiere accesibilidad para dibujar la superposición y se requiere acceso al almacenamiento para leer tu fondo de pantalla actual. El acceso a notificaciones solo es necesario si activas la portada del álbum. </string>
     <string name="button_remap_power_actions">Acciones personalizadas</string>
+    <string name="label_sort">Ordenar</string>
+    <string name="app_sort_name">Nombre</string>
+    <string name="app_sort_install_time">Fecha de instalación</string>
 </resources>

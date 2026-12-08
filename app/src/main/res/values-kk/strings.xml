@@ -1994,6 +1994,7 @@ c ❤\uFE0F ішінен \uD83C\uDDF1\uD83C\uDDF0</string>
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -2008,6 +2009,10 @@ c ❤\uFE0F ішінен \uD83C\uDDF1\uD83C\uDDF0</string>
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Album art on wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
@@ -3543,6 +3548,9 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="duo_arc_thickness_title">Сақина қалыңдығы</string>
     <string name="duo_ring_radius_title">Сақина радиусы</string>
     <string name="duo_dot_size_title">Күй көрсеткішінің өлшемі</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_section_position">Позиция және өлшемдер</string>
     <string name="duo_section_style">Стиль</string>
     <string name="duo_section_what_to_show">Көрсетілетін ақпарат</string>
@@ -3698,6 +3706,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_camera_offset_y_title">Тік позиция</string>
     <string name="island_camera_size_title">Камера өлшемі</string>
     <string name="island_max_width_title">Максималды ені</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_max_width_desc">Кеңейтілген аралдың экран бойындағы енін шектеу</string>
     <string name="island_section_behavior">Мінез-құлық</string>
     <string name="island_suppress_system_heads_up_title">Жүйе еске салғыштарын жасыру</string>
@@ -3809,6 +3818,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_call_sticky_title">Автоматты түрде құлатпаңыз</string>
     <string name="duo_hide_when_locked_title">Блокталған кезде жасыру</string>
     <string name="island_brief_two_line_header_title">2 жолдық тақырып</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_preview_ring_title">Туралау туралы кеңесті көрсету</string>
     <string name="island_preview_stage_title">Алдын ала қарау режимі</string>
     <string name="island_preview_stage_auto">Авто</string>
@@ -4363,4 +4373,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
+    <string name="label_sort">Сұрыптау</string>
+    <string name="app_sort_name">Атауы</string>
+    <string name="app_sort_install_time">Орнатылған уақыты</string>
 </resources>

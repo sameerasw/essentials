@@ -35,6 +35,8 @@ class ModeStatusReceiver : BroadcastReceiver() {
                 NotificationManager.AUTOMATIC_RULE_STATUS_REMOVED -> ModesRepository.remove(modeId)
                 NotificationManager.AUTOMATIC_RULE_STATUS_ENABLED -> ModesRepository.setEnabled(modeId, true)
                 NotificationManager.AUTOMATIC_RULE_STATUS_DISABLED -> ModesRepository.setEnabled(modeId, false)
+                NotificationManager.AUTOMATIC_RULE_STATUS_ACTIVATED -> ModesController.onRuleStateReported(modeId, true)
+                NotificationManager.AUTOMATIC_RULE_STATUS_DEACTIVATED -> ModesController.onRuleStateReported(modeId, false)
             }
         }
         val pending = goAsync()

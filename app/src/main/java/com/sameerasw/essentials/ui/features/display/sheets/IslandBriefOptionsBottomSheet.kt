@@ -23,12 +23,14 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,6 +78,22 @@ fun IslandBriefOptionsBottomSheet(
                     settingKey = SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER,
                     iconRes = R.drawable.rounded_calendar_today_24,
                     title = stringResource(R.string.island_brief_two_line_header_title),
+                )
+
+                ConfigSliderItem(
+                    title = stringResource(R.string.island_brief_event_count_title),
+                    value = viewModel.islandBriefEventCount.intValue.toFloat(),
+                    onValueChange = {
+                        val count = it.roundToInt()
+                        if (count != viewModel.islandBriefEventCount.intValue) {
+                            HapticUtil.performUIHaptic(view)
+                            viewModel.setIslandBriefEventCount(count)
+                        }
+                    },
+                    valueRange = 1f..5f,
+                    steps = 3,
+                    increment = 1f,
+                    iconRes = R.drawable.rounded_calendar_today_24,
                 )
             }
         }

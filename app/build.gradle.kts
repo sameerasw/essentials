@@ -116,7 +116,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 76
-        versionName = "22.1-beta.1"
+        versionName = "22.1-beta.2"
 
         val whatsNewCounter = 10
         buildConfigField("int", "WHATS_NEW_COUNTER", whatsNewCounter.toString())
@@ -208,12 +208,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     // Shizuku
-    // The published Shevery SDK also supplies the Shizuku client and provider.
-    implementation(libs.shevery.api)
-    implementation(libs.shevery.provider)
-    implementation("com.github.d4rken-org.porter-api:shizuku-bridge:0.9.0") {
-        exclude(group = "dev.rikka.shizuku")
-    }
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
+    implementation("com.github.d4rken-org.porter-api:shizuku-bridge:0.9.0")
     implementation(libs.androidx.car.app)
 
     // Hidden API Bypass
@@ -284,4 +281,7 @@ dependencies {
     // QR Code Engine
     implementation(libs.zxing.core)
     implementation(libs.play.services.code.scanner)
+
+    implementation(libs.play.services.base)
+    implementation(libs.play.services.mlkit.subject.segmentation)
 }

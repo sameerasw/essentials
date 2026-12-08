@@ -409,6 +409,8 @@ class SettingsRepository(
         const val KEY_FREEZE_MODE = "freeze_mode"
         const val KEY_FREEZE_SHOW_IN_LAUNCHER = "freeze_show_in_launcher"
         const val KEY_FREEZE_TAGS = "freeze_tags"
+        const val KEY_FREEZE_SORT = "freeze_sort"
+        const val KEY_APP_PICKER_SORT = "app_picker_sort"
         const val KEY_FREEZE_APP_TAG_MAP = "freeze_app_tag_map"
         const val KEY_FREEZE_TAG_COLOR_CODED_ENABLED = "freeze_tag_color_coded_enabled"
 
@@ -584,6 +586,9 @@ class SettingsRepository(
         const val KEY_DUO_KNOWN_DISPLAY_PROFILES = "duo_known_display_profiles"
         const val KEY_DUO_ARC_THICKNESS = "duo_arc_thickness"
         const val KEY_DUO_DOT_SIZE = "duo_dot_size"
+        const val KEY_DUO_OUTLINE_ENABLED = "duo_outline_enabled"
+        const val KEY_DUO_OUTLINE_THICKNESS = "duo_outline_thickness"
+        const val KEY_DUO_OUTLINE_OPACITY = "duo_outline_opacity"
         const val KEY_DUO_RING_RADIUS = "duo_ring_radius"
         const val KEY_DUO_TIME_TEXT_SCALE = "duo_time_text_scale"
         const val KEY_DUO_SHOW_BATTERY = "duo_show_battery"
@@ -630,6 +635,7 @@ class SettingsRepository(
         const val KEY_ISLAND_CAMERA_OFFSET_Y = "island_camera_offset_y"
         const val KEY_ISLAND_CAMERA_SIZE = "island_camera_size"
         const val KEY_ISLAND_MAX_WIDTH = "island_max_width"
+        const val KEY_ISLAND_PEEK_WIDTH = "island_peek_width"
         const val KEY_ISLAND_CUTOUT_GAP = "island_cutout_gap"
         const val KEY_ISLAND_CAMERA_GAP_ENABLED = "island_camera_gap_enabled"
         const val KEY_ISLAND_PADDING_AROUND = "island_padding_around"
@@ -860,6 +866,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_ENABLED = "island_brief_enabled"
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
         const val KEY_ISLAND_BRIEF_TWO_LINE_HEADER = "island_brief_two_line_header"
+        const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val ISLAND_CAMERA_POSITION_LEFT = "left"
         const val ISLAND_CAMERA_POSITION_CENTER = "center"
@@ -986,7 +993,10 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT = 32f
         const val KEY_LIVE_WALLPAPER_GLASS_BLUR = "glass_blur"
         const val LIVE_WALLPAPER_GLASS_BLUR_DEFAULT = 28f
+        const val KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT = "glass_strong_tint"
         const val KEY_LIVE_WALLPAPER_CLOCK = "clock"
+        const val KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT = "clock_behind_subject"
+        const val KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION = "clock_auto_position"
         const val KEY_LIVE_WALLPAPER_CLOCK_SIZE = "clock_size"
         const val LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT = 96f
         const val KEY_LIVE_WALLPAPER_CLOCK_WEIGHT = "clock_weight"
@@ -1093,6 +1103,7 @@ class SettingsRepository(
         const val KEY_POWER_SAVING_APPLY_ON_BOOT = "power_saving_apply_on_boot"
         const val KEY_UNSPLASH_ACCESS_KEY = "unsplash_access_key"
         const val KEY_WALLPAPER_STAGING_SEEN = "wallpaper_staging_seen"
+        const val KEY_WALLPAPER_STAGING_LIVE_PREVIEW = "wallpaper_staging_live_preview"
         private const val WALLPAPER_STAGING_SEEN_MAX = 300
         const val KEY_EXTERNAL_CONTROL_TOKEN = "external_control_token"
         private val CONFIG_PREF_FILES =
@@ -3104,10 +3115,28 @@ class SettingsRepository(
     fun setLiveWallpaperGlassBlur(radius: Float) =
         liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_GLASS_BLUR, radius).apply()
 
+    fun isLiveWallpaperGlassStrongTint(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT, false)
+
+    fun setLiveWallpaperGlassStrongTint(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT, enabled).apply()
+
     fun isLiveWallpaperClockEnabled(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK, false)
 
     fun setLiveWallpaperClockEnabled(enabled: Boolean) =
         liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK, enabled).apply()
+
+    fun isLiveWallpaperClockBehindSubject(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT, false)
+
+    fun setLiveWallpaperClockBehindSubject(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK_BEHIND_SUBJECT, enabled).apply()
+
+    fun isLiveWallpaperClockAutoPosition(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION, false)
+
+    fun setLiveWallpaperClockAutoPosition(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_CLOCK_AUTO_POSITION, enabled).apply()
 
     fun getLiveWallpaperClockSize(): Float =
         liveWallpaperPrefs.getFloat(KEY_LIVE_WALLPAPER_CLOCK_SIZE, LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT)
@@ -4473,6 +4502,13 @@ class SettingsRepository(
     fun isDuoHideWhenLockedEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_WHEN_LOCKED, false)
     fun setDuoHideWhenLockedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_WHEN_LOCKED, enabled)
 
+    fun isDuoOutlineEnabled(): Boolean = getBoolean(KEY_DUO_OUTLINE_ENABLED, false)
+    fun setDuoOutlineEnabled(enabled: Boolean) = putBoolean(KEY_DUO_OUTLINE_ENABLED, enabled)
+    fun getDuoOutlineThickness(): Float = getFloat(KEY_DUO_OUTLINE_THICKNESS, 1.5f)
+    fun setDuoOutlineThickness(value: Float) = putFloat(KEY_DUO_OUTLINE_THICKNESS, value)
+    fun getDuoOutlineOpacity(): Float = getFloat(KEY_DUO_OUTLINE_OPACITY, 0.8f)
+    fun setDuoOutlineOpacity(value: Float) = putFloat(KEY_DUO_OUTLINE_OPACITY, value)
+
     fun isDuoUseMaterialYouEnabled(): Boolean = getBoolean(KEY_DUO_USE_MATERIAL_YOU, true)
     fun setDuoUseMaterialYouEnabled(enabled: Boolean) = putBoolean(KEY_DUO_USE_MATERIAL_YOU, enabled)
     fun isDuoMatchIslandColorsEnabled(): Boolean = getBoolean(KEY_DUO_MATCH_ISLAND_COLORS, false)
@@ -4523,6 +4559,10 @@ class SettingsRepository(
 
     fun getIslandMaxWidth(): Float = getDisplayFloat(KEY_ISLAND_MAX_WIDTH, 360f)
     fun setIslandMaxWidth(value: Float) = putDisplayFloat(KEY_ISLAND_MAX_WIDTH, value)
+
+    // 0 means auto, following the max width
+    fun getIslandPeekWidth(): Float = getDisplayFloat(KEY_ISLAND_PEEK_WIDTH, 0f)
+    fun setIslandPeekWidth(value: Float) = putDisplayFloat(KEY_ISLAND_PEEK_WIDTH, value)
 
     fun getIslandCutoutGap(): Float = getDisplayFloat(KEY_ISLAND_CUTOUT_GAP, 6f)
     fun setIslandCutoutGap(value: Float) = putDisplayFloat(KEY_ISLAND_CUTOUT_GAP, value)
@@ -4920,6 +4960,9 @@ class SettingsRepository(
 
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
+
+    fun getIslandBriefEventCount(): Int = getInt(KEY_ISLAND_BRIEF_EVENT_COUNT, 1).coerceIn(1, 5)
+    fun setIslandBriefEventCount(count: Int) = putInt(KEY_ISLAND_BRIEF_EVENT_COUNT, count)
 
     // Ordered addresses; the first connected one with a battery reading is shown
     fun getIslandDevicesBatteryOrder(): List<String> =

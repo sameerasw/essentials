@@ -1475,6 +1475,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1489,6 +1490,10 @@
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Album art on wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
@@ -1710,6 +1715,9 @@
     <string name="duo_ring_radius_title">Радиус кольца</string>
     <string name="duo_arc_thickness_title">Толщина кольца</string>
     <string name="duo_dot_size_title">Размер индикатора статуса</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_title">Батарея</string>
     <string name="duo_show_battery_percentage_title">Уровень заряда батареи</string>
     <string name="cat_networks">Сети</string>
@@ -1904,6 +1912,7 @@
     <string name="island_preview_ring_title">Показывать подсказку выравнивания</string>
     <string name="diy_volume_channel_alarm">Будильник</string>
     <string name="island_brief_two_line_header_title">2-линейный заголовок </string>
+    <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_brief_show_alarm_title">Показать время наступления </string>
     <string name="island_call_sticky_title">Не сворачиваться автоматически </string>
     <string name="island_call_show_mode_title">Как показывать</string>
@@ -1942,6 +1951,7 @@
     <string name="island_call_show_peek">Свёрнут</string>
     <string name="island_camera_position_title">Позиция камеры</string>
     <string name="island_max_width_title">Максимальная ширина</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">Ширина в развёрнутом виде</string>
     <string name="island_cutout_gap_title">Отступ от камеры</string>
     <string name="island_padding_around_title">Padding around</string>
@@ -2677,4 +2687,7 @@
     <string name="duo_media_skip_apps_title">Черный список приложений</string>
     <string name="island_devices_battery_title">Батареи устройств</string>
     <string name="pocket_mode_warning">Предупреждение: на некоторых устройствах с отсутствующими датчиками включение режима \"В кармане\"  может нарушить глубокий сон и привести к повышенному расходу заряда батареи</string>
+    <string name="label_sort">Сортировка</string>
+    <string name="app_sort_name">Название</string>
+    <string name="app_sort_install_time">Время установки</string>
 </resources>

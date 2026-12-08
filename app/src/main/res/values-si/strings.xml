@@ -1457,6 +1457,7 @@
     <string name="live_wallpaper_dock_opacity">Dock opacity</string>
     <string name="live_wallpaper_dock_corner_radius">Dock corner radius</string>
     <string name="live_wallpaper_glass_blur">Blur</string>
+    <string name="live_wallpaper_strong_tint">Vibrant colors</string>
     <string name="live_wallpaper_clock">Clock</string>
     <string name="live_wallpaper_clock_12h">12-hour</string>
     <string name="live_wallpaper_clock_24h">24-hour</string>
@@ -1471,6 +1472,10 @@
     <string name="live_wallpaper_clock_weight">Weight</string>
     <string name="live_wallpaper_clock_width">Width</string>
     <string name="live_wallpaper_clock_round">Roundness</string>
+    <string name="live_wallpaper_clock_behind_subject">Behind subject</string>
+    <string name="live_wallpaper_clock_auto_position">Auto position</string>
+    <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
+    <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
     <string name="wallpaper_album_art_link">Album art on wallpaper</string>
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
@@ -1820,4 +1825,12 @@
     <string name="island_device_state_unlocked">අගුළු හැර ඇත</string>
     <string name="island_device_state_desc">ඔබේ උපාංගයේ අගුළු තත්ත්වය පෙන්වන්න</string>
     <string name="label_seasonal_effects">සෘතුමය ප්‍රයෝග</string>
+    <string name="label_sort">වර්ග කරන්න</string>
+    <string name="app_sort_name">නම</string>
+    <string name="app_sort_install_time">ස්ථාපනය කළ වේලාව</string>
+    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
+    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_thickness_title">Outline thickness</string>
+    <string name="duo_outline_opacity_title">Outline opacity</string>
 </resources>
