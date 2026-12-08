@@ -2189,7 +2189,7 @@ private fun StageContent(
             val inset = LocalLineInset.current
             LineTemplate(it, spec, inset.first, inset.second, leading = LocalLineLeading.current)
         }
-            ?: Spacer(Modifier.size(spec.lineWidth, spec.compactHeight))
+            ?: Spacer(Modifier.size(spec.peekWidth, spec.compactHeight))
         IslandStage.Expanded -> item?.let {
             ExpandedHost(
                 item = it,

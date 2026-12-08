@@ -2113,4 +2113,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="label_sort">Trier</string>
     <string name="app_sort_name">Nom</string>
     <string name="app_sort_install_time">Date d’installation</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

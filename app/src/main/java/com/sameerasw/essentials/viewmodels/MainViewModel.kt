@@ -242,6 +242,7 @@ class MainViewModel : ViewModel() {
     val islandCameraOffsetY = mutableFloatStateOf(3f)
     val islandCameraSize = mutableFloatStateOf(1.0f)
     val islandMaxWidth = mutableFloatStateOf(360f)
+    val islandPeekWidth = mutableFloatStateOf(0f)
     val islandCutoutGap = mutableFloatStateOf(6f)
     val isIslandCameraGapEnabled = mutableStateOf(true)
     val islandPaddingAround = mutableFloatStateOf(6f)
@@ -1005,6 +1006,8 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_MAX_WIDTH ->
                         islandMaxWidth.floatValue = settingsRepository.getIslandMaxWidth()
+                    SettingsRepository.KEY_ISLAND_PEEK_WIDTH ->
+                        islandPeekWidth.floatValue = settingsRepository.getIslandPeekWidth()
 
                     SettingsRepository.KEY_ISLAND_CUTOUT_GAP ->
                         islandCutoutGap.floatValue = settingsRepository.getIslandCutoutGap()
@@ -2633,6 +2636,7 @@ class MainViewModel : ViewModel() {
         islandCameraOffsetY.floatValue = settingsRepository.getIslandCameraOffsetY()
         islandCameraSize.floatValue = settingsRepository.getIslandCameraSize()
         islandMaxWidth.floatValue = settingsRepository.getIslandMaxWidth()
+        islandPeekWidth.floatValue = settingsRepository.getIslandPeekWidth()
         islandCutoutGap.floatValue = settingsRepository.getIslandCutoutGap()
         isIslandCameraGapEnabled.value = settingsRepository.isIslandCameraGapEnabled()
         islandPaddingAround.floatValue = settingsRepository.getIslandPaddingAround()
@@ -5746,6 +5750,7 @@ class MainViewModel : ViewModel() {
         islandCameraPosition.value = settingsRepository.getIslandCameraPosition()
         isIslandAutoDetect.value = settingsRepository.isIslandAutoDetectEnabled()
         islandMaxWidth.floatValue = settingsRepository.getIslandMaxWidth()
+        islandPeekWidth.floatValue = settingsRepository.getIslandPeekWidth()
         islandCutoutGap.floatValue = settingsRepository.getIslandCutoutGap()
         isIslandCameraGapEnabled.value = settingsRepository.isIslandCameraGapEnabled()
         islandPaddingAround.floatValue = settingsRepository.getIslandPaddingAround()
@@ -6033,6 +6038,11 @@ class MainViewModel : ViewModel() {
     fun setIslandCameraSize(value: Float) {
         islandCameraSize.floatValue = value
         settingsRepository.setIslandCameraSize(value)
+    }
+
+    fun setIslandPeekWidth(value: Float) {
+        islandPeekWidth.floatValue = value
+        settingsRepository.setIslandPeekWidth(value)
     }
 
     fun setIslandMaxWidth(value: Float) {

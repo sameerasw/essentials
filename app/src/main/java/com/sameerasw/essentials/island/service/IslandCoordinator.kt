@@ -849,6 +849,7 @@ class IslandCoordinator(
         val flatExpanded = !geo.hasCamera && settings.isIslandBondEdgeEnabled()
         val scale = if (flatExpanded) 1f else settings.getIslandExpandedScale().coerceIn(1f, 1.3f)
         val lineWidth = minOf(settings.getIslandMaxWidth(), available)
+        val peekWidth = settings.getIslandPeekWidth().takeIf { it > 0f }?.let { minOf(it, lineWidth) } ?: lineWidth
         val expandedWidth = minOf(settings.getIslandExpandedWidth(), available / scale)
         val iconCustomMode = settings.getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, null) == SettingsRepository.ISLAND_ICON_COLOR_CUSTOM
         val iconMaterialYou = settings.getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true)
@@ -860,6 +861,7 @@ class IslandCoordinator(
             verticalGap = (geo.verticalGap / density).dp,
             surfaceTop = (geo.surfaceTop / density).dp,
             lineWidth = lineWidth.dp,
+            peekWidth = peekWidth.dp,
             expandedWidth = expandedWidth.dp,
             expandedCorner = settings.getIslandExpandedRoundness().dp,
             expandedPadding = settings.getIslandExpandedPadding().dp,
@@ -1165,6 +1167,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_CAMERA_OFFSET_Y,
             SettingsRepository.KEY_ISLAND_CAMERA_SIZE,
             SettingsRepository.KEY_ISLAND_MAX_WIDTH,
+            SettingsRepository.KEY_ISLAND_PEEK_WIDTH,
             SettingsRepository.KEY_ISLAND_CUTOUT_GAP,
             SettingsRepository.KEY_ISLAND_CAMERA_GAP_ENABLED,
             SettingsRepository.KEY_ISLAND_PADDING_AROUND,

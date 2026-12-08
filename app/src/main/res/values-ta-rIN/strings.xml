@@ -2058,4 +2058,5 @@
     <string name="label_sort">வரிசைப்படுத்து</string>
     <string name="app_sort_name">பெயர்</string>
     <string name="app_sort_install_time">நிறுவிய நேரம்</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

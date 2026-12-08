@@ -1962,4 +1962,5 @@
     <string name="label_sort">정렬</string>
     <string name="app_sort_name">이름</string>
     <string name="app_sort_install_time">설치 시간</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

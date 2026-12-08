@@ -3380,6 +3380,7 @@
     <string name="island_camera_offset_y_title">Vertical position</string>
     <string name="island_camera_size_title">Camera size</string>
     <string name="island_max_width_title">Maximum width</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_max_width_desc">Limit expanded width across the screen</string>
     <string name="island_section_behavior">Behavior</string>
     <string name="island_section_interactions">Interactions</string>

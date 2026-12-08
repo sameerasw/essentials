@@ -632,6 +632,7 @@ class SettingsRepository(
         const val KEY_ISLAND_CAMERA_OFFSET_Y = "island_camera_offset_y"
         const val KEY_ISLAND_CAMERA_SIZE = "island_camera_size"
         const val KEY_ISLAND_MAX_WIDTH = "island_max_width"
+        const val KEY_ISLAND_PEEK_WIDTH = "island_peek_width"
         const val KEY_ISLAND_CUTOUT_GAP = "island_cutout_gap"
         const val KEY_ISLAND_CAMERA_GAP_ENABLED = "island_camera_gap_enabled"
         const val KEY_ISLAND_PADDING_AROUND = "island_padding_around"
@@ -4521,6 +4522,10 @@ class SettingsRepository(
 
     fun getIslandMaxWidth(): Float = getDisplayFloat(KEY_ISLAND_MAX_WIDTH, 360f)
     fun setIslandMaxWidth(value: Float) = putDisplayFloat(KEY_ISLAND_MAX_WIDTH, value)
+
+    // 0 means auto, following the max width
+    fun getIslandPeekWidth(): Float = getDisplayFloat(KEY_ISLAND_PEEK_WIDTH, 0f)
+    fun setIslandPeekWidth(value: Float) = putDisplayFloat(KEY_ISLAND_PEEK_WIDTH, value)
 
     fun getIslandCutoutGap(): Float = getDisplayFloat(KEY_ISLAND_CUTOUT_GAP, 6f)
     fun setIslandCutoutGap(value: Float) = putDisplayFloat(KEY_ISLAND_CUTOUT_GAP, value)

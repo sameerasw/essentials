@@ -1775,6 +1775,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="status_glance_enable_desc">Muestra un vistaso del estado</string>
     <string name="status_glance_auto_detect_button_title">Detectar posicion de la  cámara</string>
     <string name="island_max_width_title">Ancho maximo</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="status_glance_font_size_title">Tamaño de la letra</string>
     <string name="status_glance_battery_icon_size_title">Tamaño del icono de la bateria</string>
     <string name="status_glance_battery_show_low_title">Mostrar si la bateria esta baja</string>

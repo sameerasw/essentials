@@ -2058,4 +2058,5 @@
     <string name="label_sort">Seřadit</string>
     <string name="app_sort_name">Název</string>
     <string name="app_sort_install_time">Čas instalace</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

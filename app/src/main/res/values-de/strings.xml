@@ -1913,6 +1913,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_enable_title">Aktiviere Insel</string>
     <string name="island_enable_desc">Dynamische Insel anzeigen</string>
     <string name="island_max_width_title">Maximale Breite</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">Erweiterte Breite</string>
     <string name="island_cutout_gap_title">Kameralücke</string>
     <string name="island_padding_around_title">Padding around</string>

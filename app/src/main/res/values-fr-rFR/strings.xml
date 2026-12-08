@@ -2058,4 +2058,5 @@
     <string name="label_sort">Trier</string>
     <string name="app_sort_name">Nom</string>
     <string name="app_sort_install_time">Date d’installation</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

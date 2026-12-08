@@ -1701,6 +1701,7 @@
     <string name="island_camera_position_right">右侧</string>
     <string name="duo_camera_size_title">尺寸</string>
     <string name="island_max_width_title">最大宽度</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_show_network_title">網路與行動數據</string>
     <string name="island_devices_battery_section">藍牙</string>
     <string name="duo_action_horizontal_slide_sound_mode">聲音模式</string>

@@ -3497,6 +3497,7 @@
     <string name="island_camera_offset_y_title">الموضع الرأسي</string>
     <string name="island_camera_size_title">حجم الكاميرا</string>
     <string name="island_max_width_title">الحد الأقصى للعرض</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_max_width_desc">تحديد عرض الجزيرة الموسّعة عبر الشاشة</string>
     <string name="island_section_behavior">السلوك</string>
     <string name="island_suppress_system_heads_up_title">إخفاء لافتة إشعارات النظام</string>

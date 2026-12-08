@@ -1871,4 +1871,5 @@
     <string name="label_sort">Сортувати</string>
     <string name="app_sort_name">Назва</string>
     <string name="app_sort_install_time">Час встановлення</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

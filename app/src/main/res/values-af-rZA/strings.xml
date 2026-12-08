@@ -2058,4 +2058,5 @@
     <string name="label_sort">Sorteer</string>
     <string name="app_sort_name">Naam</string>
     <string name="app_sort_install_time">Installeertyd</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

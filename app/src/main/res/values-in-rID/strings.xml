@@ -2151,6 +2151,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="duo_camera_offset_x_title">Posisi horizontal </string>
     <string name="duo_camera_offset_y_title">Posisi vertikal </string>
     <string name="island_max_width_title">Lebar maksimum </string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="duo_camera_size_title">Ukuran kamera</string>
     <string name="island_cutout_gap_title">Rongga kamera</string>
     <string name="island_expanded_scale_title">Skala perbesar</string>

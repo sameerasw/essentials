@@ -285,6 +285,32 @@ fun IslandPlacementSettingsUI(
                 allowDecimals = true,
                 modifier = Modifier.highlight("island_max_width", highlightSetting),
             )
+
+            AnimatedVisibility(
+                visible = viewModel.isIslandLineStageEnabled.value,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                val widthLimit = viewModel.islandMaxWidth.floatValue.coerceAtLeast(150f)
+                val peekWidth = viewModel.islandPeekWidth.floatValue
+                val autoLabel = stringResource(R.string.label_auto)
+                ConfigSliderItem(
+                    title = stringResource(R.string.island_peek_width_title),
+                    value = if (peekWidth > 0f) peekWidth.coerceIn(150f, widthLimit) else widthLimit,
+                    onValueChange = {
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.setIslandPeekWidth(if (it >= widthLimit) 0f else it)
+                    },
+                    valueRange = 150f..widthLimit,
+                    increment = 10f,
+                    iconRes = R.drawable.rounded_arrows_outward_24,
+                    valueFormatter = {
+                        if (peekWidth <= 0f || it >= widthLimit) autoLabel else "%.1f dp".format(it)
+                    },
+                    allowDecimals = true,
+                    modifier = Modifier.highlight("island_peek_width", highlightSetting),
+                )
+            }
         }
 
         RoundedCardContainer(

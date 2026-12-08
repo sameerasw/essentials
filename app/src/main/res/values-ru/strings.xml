@@ -1942,6 +1942,7 @@
     <string name="island_call_show_peek">Свёрнут</string>
     <string name="island_camera_position_title">Позиция камеры</string>
     <string name="island_max_width_title">Максимальная ширина</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">Ширина в развёрнутом виде</string>
     <string name="island_cutout_gap_title">Отступ от камеры</string>
     <string name="island_padding_around_title">Padding around</string>

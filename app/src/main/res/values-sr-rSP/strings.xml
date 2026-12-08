@@ -2058,4 +2058,5 @@
     <string name="label_sort">Сортирај</string>
     <string name="app_sort_name">Назив</string>
     <string name="app_sort_install_time">Време инсталације</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

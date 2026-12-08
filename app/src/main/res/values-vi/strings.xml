@@ -1912,6 +1912,7 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_padding_around_title">Padding around</string>
     <string name="island_expanded_width_title">Chiều rộng mở rộng</string>
     <string name="island_max_width_title">Chiều rộng tối đa</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_scale_title">Quy mô mở rộng</string>
     <string name="island_expanded_scale_desc">Mở rộng island một cách đồng đều về mọi phía</string>
     <string name="island_font_scale_title">Kích cỡ phông chữ</string>

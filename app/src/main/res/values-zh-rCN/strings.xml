@@ -2445,4 +2445,5 @@
     <string name="label_sort">排序</string>
     <string name="app_sort_name">名称</string>
     <string name="app_sort_install_time">安装时间</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

@@ -2058,4 +2058,5 @@
     <string name="label_sort">Sắp xếp</string>
     <string name="app_sort_name">Tên</string>
     <string name="app_sort_install_time">Thời gian cài đặt</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

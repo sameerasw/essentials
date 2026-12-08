@@ -1885,6 +1885,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_enable_title">アイランドを有効にする</string>
     <string name="island_enable_desc">Dynamic Islandを表示する</string>
     <string name="island_max_width_title">最大幅</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">拡張幅</string>
     <string name="island_cutout_gap_title">カメラの隙間</string>
     <string name="island_padding_around_title">パディング</string>

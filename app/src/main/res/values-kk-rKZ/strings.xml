@@ -3698,6 +3698,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_camera_offset_y_title">Тік позиция</string>
     <string name="island_camera_size_title">Камера өлшемі</string>
     <string name="island_max_width_title">Максималды ені</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_max_width_desc">Кеңейтілген аралдың экран бойындағы енін шектеу</string>
     <string name="island_section_behavior">Мінез-құлық</string>
     <string name="island_suppress_system_heads_up_title">Жүйе еске салғыштарын жасыру</string>

@@ -1827,6 +1827,7 @@ Gizlendiğinde, bildirimler ekranınızın üzerinde belirmek yerine bildirim pa
     <string name="duo_camera_offset_x_title">Yatay konum</string>
     <string name="duo_camera_offset_y_title">Dikey konum</string>
     <string name="island_max_width_title">Maksimum genişlik</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_font_scale_title">Font boyutu</string>
     <string name="duo_show_flashlight_title">Fener</string>
     <string name="status_glance_show_calendar_title">Takvim etkinlikleri</string>

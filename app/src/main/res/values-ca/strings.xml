@@ -1967,4 +1967,5 @@
     <string name="label_sort">Ordena</string>
     <string name="app_sort_name">Nom</string>
     <string name="app_sort_install_time">Data d’instal·lació</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

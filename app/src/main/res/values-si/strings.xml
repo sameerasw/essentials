@@ -1823,4 +1823,5 @@
     <string name="label_sort">වර්ග කරන්න</string>
     <string name="app_sort_name">නම</string>
     <string name="app_sort_install_time">ස්ථාපනය කළ වේලාව</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

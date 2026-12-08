@@ -1805,4 +1805,5 @@
     <string name="label_sort">Sortér</string>
     <string name="app_sort_name">Navn</string>
     <string name="app_sort_install_time">Installationstidspunkt</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

@@ -1805,4 +1805,5 @@
     <string name="label_sort">Sort</string>
     <string name="app_sort_name">Name</string>
     <string name="app_sort_install_time">Install time</string>
+    <string name="island_peek_width_title">Peek width</string>
 </resources>

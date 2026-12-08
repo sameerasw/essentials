@@ -1734,6 +1734,7 @@
     <string name="duo_camera_offset_x_title">Horizontale positie</string>
     <string name="duo_camera_offset_y_title">Verticale positie</string>
     <string name="island_max_width_title">Maximum breedte</string>
+    <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_width_title">Uitgeklapte breedte</string>
     <string name="island_cutout_gap_title">Camera ruimte</string>
     <string name="island_padding_around_title">Padding around</string>
