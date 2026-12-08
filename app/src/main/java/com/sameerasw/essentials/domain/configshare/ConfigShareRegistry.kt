@@ -120,7 +120,7 @@ object ConfigShareRegistry {
     private val statusBarSmart = setOf("smart_wifi_enabled", "smart_data_enabled", "selected_network_types")
     private val statusBarClockBattery = setOf("battery_percent_mode", "clock_position")
     private val statusBarHiding =
-        setOf("hide_system_icons", "hide_system_icons_locked_only", "hide_clock", "hide_notification_icons")
+        setOf("hide_system_icons", "hide_system_icons_locked_only", "hide_clock", "hide_clock_on_launcher", "hide_notification_icons")
     private val statusBarIconKey = Regex("^icon_[a-z0-9_]+_visible$")
 
     private fun statusBarSectionOf(key: String): String? =

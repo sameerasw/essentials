@@ -40,6 +40,7 @@ import com.sameerasw.essentials.utils.FreezeManager
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.OwnAppForeground
 import com.sameerasw.essentials.utils.ShizukuUtils.toggleShizuku
+import com.sameerasw.essentials.utils.LauncherUtils
 import com.sameerasw.essentials.utils.StatusBarManager
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
@@ -230,6 +231,7 @@ class AppFlowHandler(
             checkHighlightNightLight(packageName)
             checkAppAutomations(packageName)
             checkGestureBarAutomation(packageName)
+            checkClockOnLauncher(packageName)
             checkBackGestureApps(packageName)
         }
     }
@@ -616,6 +618,15 @@ class AppFlowHandler(
                 "GestureBarAutomation",
                 setOf(StatusBarManager.FLAG_HOME),
             )
+        }
+    }
+
+    private fun checkClockOnLauncher(packageName: String) {
+        if (!settingsRepository.getBoolean(SettingsRepository.KEY_HIDE_CLOCK_ON_LAUNCHER)) return
+        if (packageName == LauncherUtils.currentLauncher(context)) {
+            StatusBarManager.requestDisable(context, StatusBarManager.REQUESTER_CLOCK_ON_LAUNCHER, setOf(StatusBarManager.FLAG_CLOCK))
+        } else {
+            StatusBarManager.requestRestore(context, StatusBarManager.REQUESTER_CLOCK_ON_LAUNCHER)
         }
     }
 

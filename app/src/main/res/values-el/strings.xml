@@ -1871,4 +1871,5 @@
     <string name="live_updates_media_chip_liked">Liked</string>
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
     <string name="live_updates_marquee_title">Scroll long chip text</string>
+    <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
 </resources>
