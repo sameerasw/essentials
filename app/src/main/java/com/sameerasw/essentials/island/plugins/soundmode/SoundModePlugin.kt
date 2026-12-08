@@ -9,12 +9,12 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioManager
-import android.os.Build
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.domain.controller.ZenModeController
+import com.sameerasw.essentials.domain.modes.ModesController
+import com.sameerasw.essentials.domain.modes.ModesRepository
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.IslandItem
@@ -24,8 +24,8 @@ import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.model.PluginRequest
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.components.IslandIcon
-import com.sameerasw.essentials.utils.ShellUtils
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
@@ -46,22 +46,27 @@ class SoundModePlugin : BaseIslandPlugin() {
     private var zenActive = false
     private var zenName: String? = null
     private var zenType = AutomaticZenRule.TYPE_UNKNOWN
+    private var zenIconRes: Int? = null
+    private var modesJob: Job? = null
     private var registered = false
     private var announcing = false
+    private var announcingRinger = false
+    private var modesLoaded = false
     private val endAnnounce = Runnable {
         announcing = false
+        announcingRinger = false
         render()
     }
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context?, intent: Intent?) {
             if (intent?.action == NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED) {
-                readZen()
+                reloadModes()
                 return
             }
             val previous = mode
             mode = audioManager.ringerMode
-            if (zenActive || isZenOn()) render() else if (mode != previous) announce() else render()
+            if (mode != previous && !isZenOn()) announce(ringer = true) else render()
         }
     }
 
@@ -80,11 +85,21 @@ class SoundModePlugin : BaseIslandPlugin() {
         } catch (_: Exception) {
         }
         readZen(announceChange = false)
+        ModesRepository.init(context)
+        ModesController.startWatching(context)
+        ctx?.let { c ->
+            modesJob = c.scope.launch { ModesController.activeModes.collect { c.mainHandler.post { readZen(announceChange = modesLoaded) } } }
+        }
+        reloadModes()
     }
 
     override fun onStop() {
+        modesJob?.cancel()
+        modesJob = null
         ctx?.mainHandler?.removeCallbacks(endAnnounce)
         announcing = false
+        announcingRinger = false
+        modesLoaded = false
         IslandSoundState.current.value = null
         if (registered) {
             try {
@@ -99,6 +114,18 @@ class SoundModePlugin : BaseIslandPlugin() {
         ctx ?: return
         mode = audioManager.ringerMode
         readZen(announceChange = false)
+        reloadModes()
+    }
+
+    private fun reloadModes() {
+        val c = ctx ?: return
+        c.scope.launch(Dispatchers.IO) {
+            ModesController.refreshActive(c.service)
+            c.mainHandler.post {
+                readZen(announceChange = modesLoaded)
+                modesLoaded = true
+            }
+        }
     }
 
     private fun isZenOn(): Boolean {
@@ -107,32 +134,18 @@ class SoundModePlugin : BaseIslandPlugin() {
     }
 
     private fun readZen(announceChange: Boolean = true) {
-        val c = ctx ?: return
+        if (ctx == null) return
         val wasActive = zenActive
         val previousName = zenName
-        zenActive = isZenOn()
-        if (!zenActive) {
-            zenName = null
-            zenType = AutomaticZenRule.TYPE_UNKNOWN
-            if (announceChange && wasActive) announce() else render()
-            return
-        }
-        render()
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM || !ShellUtils.hasPermission(context)) {
-            if (announceChange && !wasActive) announce()
-            return
-        }
-        c.scope.launch(Dispatchers.IO) {
-            val active = runCatching { ZenModeController.activeModes() }.getOrDefault(emptyList()).firstOrNull()
-            c.mainHandler.post {
-                zenName = active?.name?.takeIf { it.isNotBlank() }
-                zenType = active?.type ?: AutomaticZenRule.TYPE_UNKNOWN
-                if (announceChange && (!wasActive || zenName != previousName)) announce() else render()
-            }
-        }
+        val active = ModesController.activeModes.value.firstOrNull()
+        zenActive = active != null || isZenOn()
+        zenName = active?.name
+        zenType = active?.type ?: AutomaticZenRule.TYPE_UNKNOWN
+        zenIconRes = active?.iconRes
+        if (announceChange && (zenActive != wasActive || zenName != previousName)) announce() else render()
     }
 
-    private fun announce() {
+    private fun announce(ringer: Boolean = false) {
         val c = ctx ?: return
         if (!settings.isIslandShowSoundModeEnabled()) {
             render()
@@ -140,13 +153,14 @@ class SoundModePlugin : BaseIslandPlugin() {
         }
         val duration = settings.getIslandPeekDurationMs()
         announcing = true
+        announcingRinger = ringer
         render()
         c.request(PluginRequest.Peek(ITEM_KEY, duration))
         c.mainHandler.removeCallbacks(endAnnounce)
         c.mainHandler.postDelayed(endAnnounce, duration + 500L)
     }
 
-    private fun zenIcon(): Int = when (zenType) {
+    private fun zenIcon(): Int = zenIconRes ?: when (zenType) {
         AutomaticZenRule.TYPE_BEDTIME -> R.drawable.rounded_bedtime_24
         AutomaticZenRule.TYPE_DRIVING -> R.drawable.rounded_directions_car_24
         AutomaticZenRule.TYPE_IMMERSIVE, AutomaticZenRule.TYPE_THEATER -> R.drawable.rounded_center_focus_strong_24
@@ -186,16 +200,17 @@ class SoundModePlugin : BaseIslandPlugin() {
             publish(null)
             return
         }
-        val icon = if (zenActive) zenIcon() else iconFor(mode)
-        val title = if (zenActive) zenName ?: context.getString(R.string.island_sound_mode_mode_fallback) else context.getString(R.string.island_show_sound_mode_title)
-        val state = if (zenActive) context.getString(R.string.on) else context.getString(labelFor(mode))
+        val showZen = zenActive && !announcingRinger
+        val icon = if (showZen) zenIcon() else iconFor(mode)
+        val title = if (showZen) zenName ?: context.getString(R.string.island_sound_mode_mode_fallback) else context.getString(R.string.island_show_sound_mode_title)
+        val state = if (showZen) context.getString(R.string.on) else context.getString(labelFor(mode))
         publish(
             IslandItem(
                 key = ITEM_KEY,
                 priority = IslandPriority.SOUND_MODE,
                 placement = CompactPlacement.Dynamic,
                 shake = IslandShake.Once.takeIf {
-                    announcing && !zenActive && mode == AudioManager.RINGER_MODE_VIBRATE &&
+                    announcing && !showZen && mode == AudioManager.RINGER_MODE_VIBRATE &&
                     settings.getBoolean(SettingsRepository.KEY_ISLAND_SOUND_MODE_VIBRATE_SHAKE, false)
                 },
                 compact = listOf(

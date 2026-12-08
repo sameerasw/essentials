@@ -22,10 +22,12 @@ import android.os.Looper
 import android.provider.Settings
 import android.service.notification.Condition
 import android.util.Log
+import androidx.annotation.DrawableRes
 import androidx.annotation.RequiresApi
 import com.sameerasw.essentials.domain.controller.ZenModeController
 import com.sameerasw.essentials.ui.activities.ModeEditorActivity
 import com.sameerasw.essentials.utils.ShizukuUtils
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -48,6 +50,16 @@ object ModesController {
     private val _activeModeIds = MutableStateFlow<Set<String>>(emptySet())
     val activeModeIds = _activeModeIds.asStateFlow()
 
+    data class ActiveMode(
+        val name: String?,
+        val type: Int,
+        @DrawableRes val iconRes: Int?,
+    )
+
+    private val _activeModes = MutableStateFlow<List<ActiveMode>>(emptyList())
+    val activeModes = _activeModes.asStateFlow()
+
+    private val reportedStates = ConcurrentHashMap<String, Boolean>()
     private val ruleIds = mutableMapOf<String, String>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var observer: ContentObserver? = null
@@ -153,12 +165,17 @@ object ModesController {
         val linkedIds = modes.filter { it.isLinked }.map { it.id }.toSet()
         val previous = _activeModeIds.value
 
+        val system = systemActiveModes()
+        val ownRuleStates = ownedActiveIds(context)?.let(::withReportedStates)
+        val ownFromSystem = system?.mapNotNull { modeIdOfCondition(it.conditionId) }?.toSet()
+
         // When a side can't be read (no access, Shizuku gone), keep what was last known rather than ending its modes
-        val ownedActive = ownedActiveIds(context)?.intersect(ownedIds) ?: previous.intersect(ownedIds)
-        val linkedActive = linkedActiveIds(modes) ?: previous.intersect(linkedIds)
+        val ownedActive = (ownFromSystem ?: ownRuleStates)?.intersect(ownedIds) ?: previous.intersect(ownedIds)
+        val linkedActive = linkedActiveIds(modes, system) ?: previous.intersect(linkedIds)
         val active = ownedActive + linkedActive
 
         _activeModeIds.value = active
+        _activeModes.value = describeActive(modes, active, system)
         return scope.launch { ModeEffects.reconcile(appContext, active, reapply) }
     }
 
@@ -180,19 +197,63 @@ object ModesController {
     }
 
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
-    private fun linkedActiveIds(modes: List<Mode>): Set<String>? {
+    private fun systemActiveModes(): List<ZenModeController.Mode>? {
+        if (!canLinkSystemModes()) return null
+        return runCatching { ZenModeController.activeModes() }
+            .onFailure { Log.e(TAG, "Failed to read system mode states", it) }
+            .getOrNull()
+    }
+
+    private fun linkedActiveIds(
+        modes: List<Mode>,
+        active: List<ZenModeController.Mode>?,
+    ): Set<String>? {
         val linked = modes.filter { it.isLinked }
         if (linked.isEmpty()) return emptySet()
-        if (!canLinkSystemModes()) return null
-        val active =
-            runCatching { ZenModeController.activeModes() }
-                .onFailure { Log.e(TAG, "Failed to read system mode states", it) }
-                .getOrNull() ?: return null
+        if (active == null) return null
         return linked
             .filter { mode -> active.any { it.id == mode.linkedModeId || (mode.linkedModeName != null && it.name == mode.linkedModeName) } }
             .map { it.id }
             .toSet()
     }
+
+    private fun describeActive(
+        modes: List<Mode>,
+        activeIds: Set<String>,
+        system: List<ZenModeController.Mode>?,
+    ): List<ActiveMode> {
+        if (system == null) {
+            return modes
+                .filter { it.id in activeIds }
+                .map {
+                    ActiveMode(
+                        name = it.name,
+                        type = it.linkedType ?: AutomaticZenRule.TYPE_OTHER,
+                        iconRes = if (it.isLinked) null else ModeIcons.resolve(it.iconName),
+                    )
+                }
+        }
+        return system.map { zen ->
+            val own = modeIdOfCondition(zen.conditionId)?.let { id -> modes.find { it.id == id } }
+            ActiveMode(
+                name = zen.name.takeIf { it.isNotBlank() },
+                type = zen.type,
+                iconRes = own?.let { ModeIcons.resolve(it.iconName) },
+            )
+        }
+    }
+
+    fun onRuleStateReported(
+        modeId: String,
+        active: Boolean,
+    ) {
+        reportedStates[modeId] = active
+    }
+
+    private fun withReportedStates(ids: Set<String>): Set<String> =
+        ids.toMutableSet().apply {
+            reportedStates.forEach { (modeId, active) -> if (active) add(modeId) else remove(modeId) }
+        }
 
     fun setActive(
         context: Context,
@@ -202,6 +263,7 @@ object ModesController {
     ): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return false
         val mode = ModesRepository.getMode(modeId) ?: return false
+        reportedStates.remove(modeId)
         if (mode.linkedModeId != null) {
             if (!canLinkSystemModes()) return false
             return runCatching { ZenModeController.setActive(mode.linkedModeId, mode.linkedModeName.orEmpty(), active) }
@@ -257,8 +319,10 @@ object ModesController {
             .appendPath(modeId)
             .build()
 
-    private fun modeIdOf(rule: AutomaticZenRule): String? {
-        val uri = rule.conditionId ?: return null
+    private fun modeIdOf(rule: AutomaticZenRule): String? = modeIdOfCondition(rule.conditionId)
+
+    private fun modeIdOfCondition(uri: Uri?): String? {
+        if (uri == null) return null
         if (uri.scheme != CONDITION_SCHEME || uri.authority != CONDITION_AUTHORITY) return null
         val segments = uri.pathSegments
         return if (segments.size == 2 && segments[0] == CONDITION_PATH) segments[1] else null
