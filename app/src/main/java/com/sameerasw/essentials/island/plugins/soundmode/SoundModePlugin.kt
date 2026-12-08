@@ -26,7 +26,14 @@ import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.utils.ShellUtils
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+
+data class SoundStatus(val ringerIcon: Int, val modeName: String?, val modeIcon: Int)
+
+object IslandSoundState {
+    val current = MutableStateFlow<SoundStatus?>(null)
+}
 
 class SoundModePlugin : BaseIslandPlugin() {
     override val id = "sound_mode"
@@ -78,6 +85,7 @@ class SoundModePlugin : BaseIslandPlugin() {
     override fun onStop() {
         ctx?.mainHandler?.removeCallbacks(endAnnounce)
         announcing = false
+        IslandSoundState.current.value = null
         if (registered) {
             try {
                 context.unregisterReceiver(receiver)
@@ -158,7 +166,14 @@ class SoundModePlugin : BaseIslandPlugin() {
         else -> R.string.island_sound_mode_sound
     }
 
+    private fun activeStatus(): SoundStatus? {
+        if (ctx == null || !settings.isIslandShowSoundModeEnabled()) return null
+        val modeName = if (zenActive) zenName ?: context.getString(R.string.island_sound_mode_mode_fallback) else null
+        return SoundStatus(iconFor(mode), modeName, zenIcon())
+    }
+
     private fun render() {
+        IslandSoundState.current.value = activeStatus()
         if (ctx == null || !settings.isIslandShowSoundModeEnabled()) {
             publish(null)
             return
