@@ -77,6 +77,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import com.sameerasw.essentials.island.plugins.calendar.CalendarExpanded
 import com.sameerasw.essentials.island.plugins.soften
+import com.sameerasw.essentials.island.plugins.signal.IslandSignalState
+import com.sameerasw.essentials.island.plugins.signal.SignalIndicator
+import com.sameerasw.essentials.island.plugins.signal.SignalPlugin
 import com.sameerasw.essentials.island.ui.IslandHaptics
 import com.sameerasw.essentials.translation.TranslatableText
 import kotlinx.coroutines.launch
@@ -465,6 +468,7 @@ private fun BriefOverview(
     val accent = islandAccent()
     val cardsByPackage by RemoteBriefCards.cards.collectAsState()
     val remoteCards = remember(cardsByPackage) { cardsByPackage.values.flatten() }
+    val signal by IslandSignalState.current.collectAsState()
     val itemEntries = remember(allItemEntries, cardsByPackage) {
         val briefPackages = cardsByPackage.filterValues { it.isNotEmpty() }.keys
         allItemEntries.filter { entry -> !entry.shown && briefPackages.none { entry.item.key.startsWith("$it:") } }
@@ -536,8 +540,10 @@ private fun BriefOverview(
                     if (!twoLineHeader) {
                         alarm?.let {
                             BriefAlarmChip(NextAlarm.format(context, it.triggerTime, withPeriod = false), accent)
-                            Spacer(Modifier.width(8.dp))
                         }
+                    }
+                    signal?.let {
+                        SignalIndicator(it.wifiLevel, it.mobileLevel, accent, it.label)
                     }
                     if (battery != null) {
                         if (iconStyle) {
@@ -562,7 +568,9 @@ private fun BriefOverview(
             val blockPadding = sidePadding
             val macEntry = allItemEntries.firstOrNull { it.item.key == AirSyncLink.DEVICE_ITEM_KEY }
             val hasMacTile = devices.any { it.key == BluetoothDeviceOrder.MAC }
-            val carouselItems = itemEntries.filter { !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) }.map { entry ->
+            val carouselItems = itemEntries.filter {
+                !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) && !(signal != null && it.item.key == SignalPlugin.KEY)
+            }.map { entry ->
                 BriefCarouselItem(entry.item.key, { onItemClick(entry) }, entry.item.accent ?: accent) {
                     entry.item.compact.forEach { it.content() }
                 }
