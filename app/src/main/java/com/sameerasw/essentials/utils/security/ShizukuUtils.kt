@@ -13,8 +13,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.IBinder
 import android.os.RemoteException
-import com.hamondev.shevery.api.SheveryApiConstants
-import com.hamondev.shevery.api.SheveryProvider
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
@@ -27,11 +25,7 @@ object ShizukuUtils {
             context.packageManager.getPermissionInfo(ShizukuProvider.PERMISSION, 0)
         }.getOrNull()
 
-    fun isShizukuInstalled(context: Context): Boolean =
-        shizukuPermissionInfo(context) != null || runCatching {
-            context.packageManager.getPermissionInfo(SheveryProvider.PERMISSION, 0).packageName ==
-                SheveryApiConstants.MANAGER_APPLICATION_ID
-        }.getOrDefault(false)
+    fun isShizukuInstalled(context: Context): Boolean = shizukuPermissionInfo(context) != null
 
     private const val DHIZUKU_PACKAGE = "com.rosan.dhizuku"
     private const val PORTER_PACKAGE = "eu.darken.porter"
