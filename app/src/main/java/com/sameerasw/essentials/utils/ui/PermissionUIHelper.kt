@@ -617,6 +617,32 @@ object PermissionUIHelper {
                     )
                 }
             }
+
+            AppPermission.CAMERA ->
+                PermissionItem(
+                    iconRes = permission.iconRes,
+                    title = permission.titleRes,
+                    description = R.string.perm_camera_desc,
+                    dependentFeatures = PermissionRegistry.getFeatures(permission),
+                    actionLabel = if (viewModel.isCameraPermissionGranted.value) R.string.perm_action_granted else R.string.perm_action_grant,
+                    action = {
+                        val target = activity ?: context.findActivity()
+                        if (target != null) {
+                            PermissionUtils.requestPermissionsSafely(
+                                target,
+                                arrayOf(android.Manifest.permission.CAMERA),
+                                112,
+                            )
+                        } else {
+                            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                data = android.net.Uri.fromParts("package", context.packageName, null)
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            context.startActivity(intent)
+                        }
+                    },
+                    isGranted = viewModel.isCameraPermissionGranted.value,
+                )
         }
 
     fun getPermissionItem(

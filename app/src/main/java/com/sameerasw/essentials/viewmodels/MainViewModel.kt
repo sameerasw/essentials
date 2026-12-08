@@ -387,7 +387,11 @@ class MainViewModel : ViewModel() {
     val isIslandBatteryIconConditional = mutableStateOf(false)
     val isIslandBatteryOnlyLow = mutableStateOf(false)
     val isIslandDevicesBatteryOnlyLow = mutableStateOf(false)
+    val islandTapAction = mutableStateOf<Action?>(null)
+    val islandDoubleTapAction = mutableStateOf<Action?>(null)
+    val islandTripleTapAction = mutableStateOf<Action?>(null)
     val islandLongPressAction = mutableStateOf<Action?>(null)
+    val islandMirrorShape = mutableStateOf(com.sameerasw.essentials.island.model.NotchMirrorShape.SQUIRCLE)
     val islandSlideMode = mutableStateOf("none")
     val isIslandSlideTrack = mutableStateOf(false)
     val isIslandLikeWhilePlaying = mutableStateOf(false)
@@ -685,6 +689,7 @@ class MainViewModel : ViewModel() {
     val isKeyboardSelected = mutableStateOf(false)
     val isWriteSettingsEnabled = mutableStateOf(false)
     val isCalendarPermissionGranted = mutableStateOf(false)
+    val isCameraPermissionGranted = mutableStateOf(false)
     val isBubblePermissionGranted = mutableStateOf(false)
     val isSensitiveNotificationsGranted = mutableStateOf(true)
     val isLocalNetworkGranted = mutableStateOf(true)
@@ -2231,6 +2236,7 @@ class MainViewModel : ViewModel() {
         val calendarGranted = PermissionUtils.hasReadCalendarPermission(context)
         if (calendarGranted != isCalendarPermissionGranted.value) CalendarRepository.onPermissionChanged(context)
         isCalendarPermissionGranted.value = calendarGranted
+        isCameraPermissionGranted.value = PermissionUtils.hasCameraPermission(context)
         isUsageStatsPermissionGranted.value = PermissionUtils.hasUsageStatsPermission(context)
 
         isBluetoothPermissionGranted.value = PermissionUtils.hasBluetoothPermission(context)
@@ -2804,7 +2810,11 @@ class MainViewModel : ViewModel() {
         isIslandBatteryIconConditional.value = settingsRepository.isIslandBatteryIconConditional()
         isIslandBatteryOnlyLow.value = settingsRepository.isIslandBatteryOnlyLowEnabled()
         isIslandDevicesBatteryOnlyLow.value = settingsRepository.isIslandDevicesBatteryOnlyLowEnabled()
+        islandTapAction.value = settingsRepository.getIslandTapAction()
+        islandDoubleTapAction.value = settingsRepository.getIslandDoubleTapAction()
+        islandTripleTapAction.value = settingsRepository.getIslandTripleTapAction()
         islandLongPressAction.value = settingsRepository.getIslandLongPressAction()
+        islandMirrorShape.value = settingsRepository.getIslandMirrorShape()
         islandSlideMode.value = settingsRepository.getIslandSlideMode()
         isIslandSlideTrack.value = settingsRepository.isIslandSlideTrackEnabled()
         isIslandLikeWhilePlaying.value = settingsRepository.isIslandLikeWhilePlayingEnabled()
@@ -6858,9 +6868,29 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandBatteryPercentageConditional(enabled)
     }
 
+    fun setIslandTapAction(action: Action?) {
+        islandTapAction.value = action
+        settingsRepository.setIslandTapAction(action)
+    }
+
+    fun setIslandDoubleTapAction(action: Action?) {
+        islandDoubleTapAction.value = action
+        settingsRepository.setIslandDoubleTapAction(action)
+    }
+
+    fun setIslandTripleTapAction(action: Action?) {
+        islandTripleTapAction.value = action
+        settingsRepository.setIslandTripleTapAction(action)
+    }
+
     fun setIslandLongPressAction(action: Action?) {
         islandLongPressAction.value = action
         settingsRepository.setIslandLongPressAction(action)
+    }
+
+    fun setIslandMirrorShape(shape: com.sameerasw.essentials.island.model.NotchMirrorShape) {
+        islandMirrorShape.value = shape
+        settingsRepository.setIslandMirrorShape(shape)
     }
 
     fun setIslandSlideMode(mode: String) {

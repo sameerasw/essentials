@@ -124,6 +124,8 @@ object ActionRegistry {
                 Action.SometimesEssentials(),
                 Action.TriggerNotificationLighting(),
                 Action.OverlayControl(),
+                Action.ShowIslandBrief,
+                Action.OpenNotchMirror,
                 Action.EssentialSearch,
             )
 

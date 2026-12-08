@@ -13,11 +13,14 @@ class HiddenGestureDetector(
     private val context: Context,
     private val gestures: () -> CompactGestures,
     private val onTap: () -> Unit,
+    private val canLegacyTap: () -> Boolean = { false },
     private val onFeedback: (Boolean) -> Unit,
 ) {
     private val handler = Handler(Looper.getMainLooper())
     private val density = context.resources.displayMetrics.density
     private val slop = ViewConfiguration.get(context).scaledTouchSlop
+    private val multiTapSlop = ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat()
+    private val multiTapTimeoutMs = ViewConfiguration.getDoubleTapTimeout().toLong()
     private val commitThreshold = 56 * density
     private val slideStep = 18 * density
     private val brightnessRange = 240 * density
@@ -30,6 +33,8 @@ class HiddenGestureDetector(
     private var horizontal: Boolean? = null
     private var longFired = false
     private var lastStepX = 0f
+    private val multiTap = MultiTapTracker()
+    private var pendingTapRunnable: Runnable? = null
 
     private val clearFeedback = Runnable {
         IslandSlideFeedback.publish(null)
@@ -50,9 +55,30 @@ class HiddenGestureDetector(
 
     private val longPress = Runnable {
         longFired = true
+        multiTap.reset()
         if (config.hasLongPress) {
-            IslandHaptics.commit(context)
+            if (config.longPressOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.commit(context)
             config.longPress()
+        }
+    }
+
+    private fun dispatchTap(count: Int) {
+        when (count) {
+            1 -> if (config.hasTap) {
+                if (config.tapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.tap(context)
+                config.tap()
+            } else if (canLegacyTap()) {
+                IslandHaptics.tap(context)
+                onTap()
+            }
+            2 -> if (config.hasDoubleTap) {
+                if (config.doubleTapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.commit(context)
+                config.doubleTap()
+            }
+            3 -> if (config.hasTripleTap) {
+                if (config.tripleTapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.commit(context)
+                config.tripleTap()
+            }
         }
     }
 
@@ -67,6 +93,10 @@ class HiddenGestureDetector(
                 longFired = false
                 config = gestures()
                 mode = config.slideMode
+                val hadPending = pendingTapRunnable != null
+                pendingTapRunnable?.let { handler.removeCallbacks(it) }
+                pendingTapRunnable = null
+                multiTap.onDown(downX, downY, multiTapSlop, hadPending)
                 if (config.hasLongPress) handler.postDelayed(longPress, ViewConfiguration.getLongPressTimeout().toLong())
             }
             MotionEvent.ACTION_MOVE -> {
@@ -75,6 +105,7 @@ class HiddenGestureDetector(
                 if (horizontal == null && hypot(dx, dy) > slop) {
                     horizontal = abs(dx) > abs(dy)
                     handler.removeCallbacks(longPress)
+                    multiTap.reset()
                     if (horizontal == true) {
                         config.slideBegin()
                         if (mode != SlideMode.None) {
@@ -104,22 +135,36 @@ class HiddenGestureDetector(
             MotionEvent.ACTION_UP -> {
                 handler.removeCallbacks(longPress)
                 when {
-                    longFired -> {}
+                    longFired -> multiTap.reset()
                     horizontal == null -> {
-                        IslandHaptics.tap(context)
-                        onTap()
+                        when (val res = multiTap.onUp(downX, downY, config.hasDoubleTap, config.hasTripleTap)) {
+                            is MultiTapTracker.Resolution.Commit -> dispatchTap(res.count)
+                            is MultiTapTracker.Resolution.Wait -> {
+                                val runnable = Runnable {
+                                    pendingTapRunnable = null
+                                    dispatchTap(multiTap.onTimeout())
+                                }
+                                pendingTapRunnable = runnable
+                                handler.postDelayed(runnable, multiTapTimeoutMs)
+                            }
+                        }
                     }
                     horizontal == true && abs(dx) >= commitThreshold &&
                         (mode == SlideMode.Track || mode == SlideMode.SoundMode) -> {
+                        multiTap.reset()
                         IslandHaptics.commit(context)
                         config.slideCommit(dx)
                         publish(armed = mode == SlideMode.Track)
                     }
+                    else -> multiTap.reset()
                 }
                 if (horizontal == true && mode != SlideMode.None) handler.postDelayed(clearFeedback, FEEDBACK_LINGER_MS)
             }
             MotionEvent.ACTION_CANCEL -> {
                 handler.removeCallbacks(longPress)
+                pendingTapRunnable?.let { handler.removeCallbacks(it) }
+                pendingTapRunnable = null
+                multiTap.reset()
                 if (horizontal == true && mode != SlideMode.None) clearFeedback.run()
             }
         }

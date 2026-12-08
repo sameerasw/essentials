@@ -50,6 +50,7 @@ import com.sameerasw.essentials.domain.model.RippleConfig
 import com.sameerasw.essentials.services.NotificationLightingService
 import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
+import com.sameerasw.essentials.ui.activities.NotchMirrorActivity
 import com.sameerasw.essentials.ui.activities.PixelSearchResultsActivity
 import com.sameerasw.essentials.utils.AutomationFailureNotifier
 import com.sameerasw.essentials.utils.AutomationNotificationPoster
@@ -653,6 +654,8 @@ object CombinedActionExecutor {
                 is Action.TurnOnIsland -> SettingsRepository(context).setIslandEnabled(true)
                 is Action.TurnOffIsland -> SettingsRepository(context).setIslandEnabled(false)
                 is Action.ToggleIsland -> SettingsRepository(context).let { it.setIslandEnabled(!it.isIslandEnabled()) }
+                is Action.ShowIslandBrief -> ScreenOffAccessibilityService.instance?.openIslandBrief()
+                is Action.OpenNotchMirror -> NotchMirrorActivity.toggle(context)
                 is Action.TurnOnStatusGlance -> SettingsRepository(context).setStatusGlanceEnabled(true)
                 is Action.TurnOffStatusGlance -> SettingsRepository(context).setStatusGlanceEnabled(false)
                 is Action.ToggleStatusGlance -> SettingsRepository(context).let { it.setStatusGlanceEnabled(!it.isStatusGlanceEnabled()) }

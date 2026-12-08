@@ -1147,6 +1147,31 @@ object FeatureRegistry {
                             R.string.island_section_interactions,
                             "island_gesture_hints",
                         ),
+                        SearchSetting(
+                            R.string.island_action_single_tap_title,
+                            R.string.island_section_gestures,
+                            "island_tap_action",
+                        ),
+                        SearchSetting(
+                            R.string.duo_action_double_tap_title,
+                            R.string.island_section_gestures,
+                            "island_double_tap_action",
+                        ),
+                        SearchSetting(
+                            R.string.island_action_triple_tap_title,
+                            R.string.island_section_gestures,
+                            "island_triple_tap_action",
+                        ),
+                        SearchSetting(
+                            R.string.duo_action_long_press_title,
+                            R.string.island_section_gestures,
+                            "island_long_press_action",
+                        ),
+                        SearchSetting(
+                            R.string.notch_mirror_title,
+                            R.string.island_section_interactions,
+                            "island_mirror_shape",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true

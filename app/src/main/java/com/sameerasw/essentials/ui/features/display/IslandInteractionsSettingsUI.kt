@@ -50,6 +50,7 @@ import androidx.core.content.ContextCompat
 import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.remote.ProviderDiscovery
 import com.sameerasw.essentials.island.remote.ProviderPriorities
@@ -74,6 +75,7 @@ import com.sameerasw.essentials.ui.features.consciousgate.CONSCIOUS_GATE_FEATURE
 import com.sameerasw.essentials.ui.features.display.actions.GestureActionPickerSheet
 import com.sameerasw.essentials.ui.features.display.actions.HorizontalSlideModeSheet
 import com.sameerasw.essentials.ui.features.display.actions.horizontalSlideDescription
+import com.sameerasw.essentials.ui.features.display.mirror.NotchMirrorSettingsCard
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAlarmOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAppOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBatteryOptionsBottomSheet
@@ -93,6 +95,7 @@ import com.sameerasw.essentials.ui.features.display.sheets.IslandTimeOptionsBott
 import com.sameerasw.essentials.ui.features.display.sheets.IslandTimerOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.StatusGlanceCalendarOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.rememberIslandShowsWhileLocked
+import com.sameerasw.essentials.ui.activities.NotchMirrorActivity
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -239,17 +242,62 @@ fun IslandInteractionsSettingsUI(
             spacing = 2.dp,
             cornerRadius = 24.dp,
         ) {
+            val hasBriefGesture =
+                viewModel.islandTapAction.value is Action.ShowIslandBrief ||
+                    viewModel.islandDoubleTapAction.value is Action.ShowIslandBrief ||
+                    viewModel.islandTripleTapAction.value is Action.ShowIslandBrief ||
+                    viewModel.islandLongPressAction.value is Action.ShowIslandBrief
+            val legacyBriefOnLongPress = viewModel.isIslandBriefEnabled.value && !hasBriefGesture
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_pan_tool_alt_24,
+                title = stringResource(R.string.island_action_single_tap_title),
+                description = viewModel.islandTapAction.value?.let { stringResource(it.title) }
+                    ?: stringResource(R.string.duo_action_none),
+                showToggle = false,
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    pickingGesture = "tap"
+                },
+                modifier = Modifier.highlight("island_tap_action", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_touch_app_24,
+                title = stringResource(R.string.duo_action_double_tap_title),
+                description = viewModel.islandDoubleTapAction.value?.let { stringResource(it.title) }
+                    ?: stringResource(R.string.duo_action_none),
+                showToggle = false,
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    pickingGesture = "double_tap"
+                },
+                modifier = Modifier.highlight("island_double_tap_action", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_touch_app_24,
+                title = stringResource(R.string.island_action_triple_tap_title),
+                description = viewModel.islandTripleTapAction.value?.let { stringResource(it.title) }
+                    ?: stringResource(R.string.duo_action_none),
+                showToggle = false,
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    pickingGesture = "triple_tap"
+                },
+                modifier = Modifier.highlight("island_triple_tap_action", highlightSetting),
+            )
+
             IconToggleItem(
                 iconRes = R.drawable.rounded_front_hand_24,
                 title = stringResource(R.string.duo_action_long_press_title),
-                description = if (viewModel.isIslandBriefEnabled.value) {
-                    stringResource(R.string.island_brief_title)
-                } else {
-                    viewModel.islandLongPressAction.value?.let { stringResource(it.title) }
-                        ?: stringResource(R.string.duo_action_none)
-                },
+                description = viewModel.islandLongPressAction.value?.let { stringResource(it.title) }
+                    ?: if (legacyBriefOnLongPress) {
+                        stringResource(R.string.island_brief_title)
+                    } else {
+                        stringResource(R.string.duo_action_none)
+                    },
                 showToggle = false,
-                enabled = !viewModel.isIslandBriefEnabled.value,
                 onClick = {
                     HapticUtil.performVirtualKeyHaptic(view)
                     pickingGesture = "long_press"
@@ -268,6 +316,13 @@ fun IslandInteractionsSettingsUI(
                 modifier = Modifier.highlight("island_like_while_playing", highlightSetting),
             )
         }
+
+        TranslatableText(
+            stringResId = R.string.island_gestures_notch_hint,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
 
         RoundedCardContainer(
             spacing = 2.dp,
@@ -369,14 +424,42 @@ fun IslandInteractionsSettingsUI(
             )
         }
 
+        NotchMirrorSettingsCard(
+            selectedShape = viewModel.islandMirrorShape.value,
+            onShapeSelected = viewModel::setIslandMirrorShape,
+            onPreviewClick = {
+                if (PermissionUtils.hasCameraPermission(context)) {
+                    NotchMirrorActivity.open(context)
+                } else {
+                    viewModel.check(context)
+                    requestingPermissionsFor = R.string.notch_mirror_title to listOf("CAMERA")
+                }
+            },
+            modifier = Modifier.highlight("island_mirror_shape", highlightSetting),
+        )
+
         Spacer(modifier = Modifier.height(32.dp))
     }
 
-    if (pickingGesture != null) {
+    pickingGesture?.let { gesture ->
+        val currentAction = when (gesture) {
+            "tap" -> viewModel.islandTapAction.value
+            "double_tap" -> viewModel.islandDoubleTapAction.value
+            "triple_tap" -> viewModel.islandTripleTapAction.value
+            "long_press" -> viewModel.islandLongPressAction.value
+            else -> null
+        }
+        val onActionSelected: (Action?) -> Unit = when (gesture) {
+            "tap" -> viewModel::setIslandTapAction
+            "double_tap" -> viewModel::setIslandDoubleTapAction
+            "triple_tap" -> viewModel::setIslandTripleTapAction
+            "long_press" -> viewModel::setIslandLongPressAction
+            else -> ({})
+        }
         GestureActionPickerSheet(
             viewModel = viewModel,
-            currentAction = viewModel.islandLongPressAction.value,
-            onActionSelected = viewModel::setIslandLongPressAction,
+            currentAction = currentAction,
+            onActionSelected = onActionSelected,
             onPickerClosed = { pickingGesture = null },
         )
     }

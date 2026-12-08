@@ -3,10 +3,19 @@ package com.sameerasw.essentials.island.gestures
 enum class SlideMode { None, Volume, Brightness, SoundMode, Track }
 
 interface CompactGestures {
+    val hasTap: Boolean get() = false
+    val tapOpensBrief: Boolean get() = false
+    val hasDoubleTap: Boolean get() = false
+    val doubleTapOpensBrief: Boolean get() = false
+    val hasTripleTap: Boolean get() = false
+    val tripleTapOpensBrief: Boolean get() = false
     val hasLongPress: Boolean
     val longPressOpensBrief: Boolean get() = false
     val slideMode: SlideMode
 
+    fun tap() {}
+    fun doubleTap() {}
+    fun tripleTap() {}
     fun longPress()
 
     fun slideStep(forward: Boolean)
@@ -22,7 +31,7 @@ interface CompactGestures {
     fun soundModeAfter(dx: Float): RingMode
     fun trackForward(dx: Float): Boolean
 
-    val hasAny: Boolean get() = hasLongPress || slideMode != SlideMode.None
+    val hasAny: Boolean get() = hasTap || hasDoubleTap || hasTripleTap || hasLongPress || slideMode != SlideMode.None
 
     object None : CompactGestures {
         override val hasLongPress = false

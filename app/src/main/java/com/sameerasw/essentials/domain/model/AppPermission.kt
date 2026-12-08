@@ -152,6 +152,11 @@ enum class AppPermission(
         key = "XIAOMI_BACKGROUND_POPUP",
         titleRes = R.string.perm_xiaomi_background_popup_title,
         iconRes = R.drawable.rounded_magnify_fullscreen_24,
+    ),
+    CAMERA(
+        key = "CAMERA",
+        titleRes = R.string.perm_camera_title,
+        iconRes = R.drawable.rounded_photo_camera_24,
     );
 
     fun isGranted(context: Context): Boolean =
@@ -166,6 +171,7 @@ enum class AppPermission(
             LOCAL_NETWORK -> PermissionUtils.hasLocalNetworkPermission(context)
             ROOT, SHIZUKU -> ShellUtils.isAvailable(context) && ShellUtils.hasPermission(context)
             XIAOMI_BACKGROUND_POPUP -> PermissionUtils.canStartFromBackgroundOnXiaomi(context)
+            CAMERA -> PermissionUtils.hasCameraPermission(context)
             else -> true
         }
 
