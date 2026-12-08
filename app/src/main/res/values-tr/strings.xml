@@ -1832,7 +1832,7 @@ Gizlendiğinde, bildirimler ekranınızın üzerinde belirmek yerine bildirim pa
     <string name="duo_camera_offset_x_title">Yatay konum</string>
     <string name="duo_camera_offset_y_title">Dikey konum</string>
     <string name="island_max_width_title">Maksimum genişlik</string>
-    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_peek_width_title">Göz atma genişliği</string>
     <string name="island_font_scale_title">Font boyutu</string>
     <string name="duo_show_flashlight_title">Fener</string>
     <string name="status_glance_show_calendar_title">Takvim etkinlikleri</string>
@@ -2495,7 +2495,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="duo_ring_radius_title">Yüzük büyüklüğü</string>
     <string name="duo_arc_thickness_title">Yüzük kalınlığı</string>
     <string name="duo_dot_size_title">Bilgi noktası büyüklüğü</string>
-    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_title">Dış çizgi</string>
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_percentage_title">Batarya yüzdesi</string>
@@ -2512,12 +2512,12 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="duo_combine_with_island">Adayla birleştir</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
+    <string name="feat_app_ops_title">Uygulama Operasyonları</string>
+    <string name="feat_app_ops_desc">Her uygulamanın ne yapabileceğini kontrol et</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
-    <string name="app_ops_apps_page">Apps</string>
+    <string name="app_ops_apps_page">Uygulamalar</string>
     <string name="app_ops_ops_page">Operations</string>
-    <string name="app_ops_system_apps">System apps</string>
+    <string name="app_ops_system_apps">Sistem uygulamaları</string>
     <string name="app_ops_scanning">Reading app ops…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
     <string name="app_ops_changed_count">%1$d changed</string>
@@ -2673,4 +2673,5 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="duo_outline_color_light">Light</string>
     <string name="media_output_this_phone">This phone</string>
     <string name="media_output_wired">Wired</string>
+    <string name="island_balance_compact_title">Görünüş açısından dengeli ada</string>
 </resources>
