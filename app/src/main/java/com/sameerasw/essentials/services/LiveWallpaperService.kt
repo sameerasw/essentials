@@ -180,6 +180,7 @@ class LiveWallpaperService : WallpaperService() {
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_OPACITY,
                     SettingsRepository.KEY_LIVE_WALLPAPER_DOCK_CORNER_RADIUS,
                     SettingsRepository.KEY_LIVE_WALLPAPER_GLASS_BLUR,
+                    SettingsRepository.KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT,
                     SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK,
                     SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_SIZE,
                     SettingsRepository.KEY_LIVE_WALLPAPER_CLOCK_WEIGHT,
@@ -1145,7 +1146,13 @@ class LiveWallpaperService : WallpaperService() {
         // material you accent tones where available, plain black/white before Android 12
         private fun dockTintColor(night: Boolean): Int =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                getColor(if (night) AndroidR.color.system_accent1_900 else AndroidR.color.system_accent1_50)
+                val strong = repository.isLiveWallpaperGlassStrongTint()
+                getColor(
+                    when {
+                        night -> if (strong) AndroidR.color.system_accent1_700 else AndroidR.color.system_accent1_900
+                        else -> if (strong) AndroidR.color.system_accent1_200 else AndroidR.color.system_accent1_50
+                    },
+                )
             } else if (night) {
                 Color.BLACK
             } else {

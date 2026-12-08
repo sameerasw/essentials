@@ -986,6 +986,7 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_DOCK_CORNER_RADIUS_DEFAULT = 32f
         const val KEY_LIVE_WALLPAPER_GLASS_BLUR = "glass_blur"
         const val LIVE_WALLPAPER_GLASS_BLUR_DEFAULT = 28f
+        const val KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT = "glass_strong_tint"
         const val KEY_LIVE_WALLPAPER_CLOCK = "clock"
         const val KEY_LIVE_WALLPAPER_CLOCK_SIZE = "clock_size"
         const val LIVE_WALLPAPER_CLOCK_SIZE_DEFAULT = 96f
@@ -3103,6 +3104,12 @@ class SettingsRepository(
 
     fun setLiveWallpaperGlassBlur(radius: Float) =
         liveWallpaperPrefs.edit().putFloat(KEY_LIVE_WALLPAPER_GLASS_BLUR, radius).apply()
+
+    fun isLiveWallpaperGlassStrongTint(): Boolean =
+        liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT, false)
+
+    fun setLiveWallpaperGlassStrongTint(enabled: Boolean) =
+        liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_GLASS_STRONG_TINT, enabled).apply()
 
     fun isLiveWallpaperClockEnabled(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_CLOCK, false)
 

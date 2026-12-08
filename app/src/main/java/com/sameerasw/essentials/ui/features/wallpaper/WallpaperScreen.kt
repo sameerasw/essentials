@@ -218,6 +218,7 @@ fun WallpaperScreen(
     var dockOpacity by remember { mutableFloatStateOf(repository.getLiveWallpaperDockOpacity()) }
     var dockCornerRadius by remember { mutableFloatStateOf(repository.getLiveWallpaperDockCornerRadius()) }
     var glassBlur by remember { mutableFloatStateOf(repository.getLiveWallpaperGlassBlur()) }
+    var glassStrongTint by remember { mutableStateOf(repository.isLiveWallpaperGlassStrongTint()) }
     var clockEnabled by remember { mutableStateOf(repository.isLiveWallpaperClockEnabled()) }
     var clockSize by remember { mutableFloatStateOf(repository.getLiveWallpaperClockSize()) }
     var clockWeight by remember { mutableFloatStateOf(repository.getLiveWallpaperClockWeight()) }
@@ -753,6 +754,7 @@ fun WallpaperScreen(
                     ),
                 glassOpacity = dockOpacity,
                 glassBlur = glassBlur,
+                glassStrongTint = glassStrongTint,
                 onTap = {
                     HapticUtil.performUIHaptic(view)
                     isDailyLivePreviewExpanded = false
@@ -1155,6 +1157,17 @@ fun WallpaperScreen(
                                     repository.setLiveWallpaperGlassBlur(glassBlur)
                                 },
                             )
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                WallpaperSwitchRow(
+                                    titleRes = R.string.live_wallpaper_strong_tint,
+                                    checked = glassStrongTint,
+                                    onCheckedChange = { checked ->
+                                        HapticUtil.performUIHaptic(view)
+                                        glassStrongTint = checked
+                                        repository.setLiveWallpaperGlassStrongTint(checked)
+                                    },
+                                )
+                            }
                         }
                         LiveSettingExpandableSection(
                             titleRes = R.string.live_wallpaper_clock,
@@ -1343,6 +1356,17 @@ fun WallpaperScreen(
                                     repository.setLiveWallpaperGlassBlur(glassBlur)
                                 },
                             )
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                WallpaperSwitchRow(
+                                    titleRes = R.string.live_wallpaper_strong_tint,
+                                    checked = glassStrongTint,
+                                    onCheckedChange = { checked ->
+                                        HapticUtil.performUIHaptic(view)
+                                        glassStrongTint = checked
+                                        repository.setLiveWallpaperGlassStrongTint(checked)
+                                    },
+                                )
+                            }
                         }
                     } else {
                         WallpaperSettingsSection(shape = wallpaperSectionShape(0, lastLiveIndex)) {
@@ -1858,6 +1882,7 @@ private fun PreviewDock(
     bottomInsetPx: Float,
     containerWidthPx: Int,
     containerHeightPx: Int,
+    strongTint: Boolean,
 ) {
     val density = LocalDensity.current
     var originInWindow by remember { mutableStateOf(Offset.Zero) }
@@ -1897,7 +1922,7 @@ private fun PreviewDock(
     val isNight = isSystemInDarkTheme()
     val tintColor =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            colorResource(if (isNight) AndroidR.color.system_accent1_900 else AndroidR.color.system_accent1_50)
+            colorResource(glassTintRes(isNight, strongTint))
         } else if (isNight) {
             Color.Black
         } else {
@@ -2290,6 +2315,7 @@ private fun LiveWallpaperHomePreview(
     clockStyle: LiveWallpaperClock.Style,
     glassOpacity: Float,
     glassBlur: Float,
+    glassStrongTint: Boolean,
     onTap: () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -2332,6 +2358,7 @@ private fun LiveWallpaperHomePreview(
                 bottomInsetPx = bottomInsetPx,
                 containerWidthPx = widthPx,
                 containerHeightPx = heightPx,
+                strongTint = glassStrongTint,
             )
         }
         if (showClock) {
@@ -2343,6 +2370,7 @@ private fun LiveWallpaperHomePreview(
                 blurDp = glassBlur,
                 widthPx = widthPx,
                 heightPx = heightPx,
+                strongTint = glassStrongTint,
             )
         }
         if (painter.state is AsyncImagePainter.State.Loading) {
@@ -2430,6 +2458,12 @@ private fun BoxScope.PreviewProgressiveEdge(
     )
 }
 
+private fun glassTintRes(night: Boolean, strong: Boolean): Int =
+    when {
+        night -> if (strong) AndroidR.color.system_accent1_700 else AndroidR.color.system_accent1_900
+        else -> if (strong) AndroidR.color.system_accent1_200 else AndroidR.color.system_accent1_50
+    }
+
 @Composable
 private fun PreviewGlassClock(
     painter: Painter,
@@ -2439,12 +2473,13 @@ private fun PreviewGlassClock(
     blurDp: Float,
     widthPx: Int,
     heightPx: Int,
+    strongTint: Boolean,
 ) {
     val context = LocalContext.current
     val isNight = isSystemInDarkTheme()
     val tintColor =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            colorResource(if (isNight) AndroidR.color.system_accent1_900 else AndroidR.color.system_accent1_50)
+            colorResource(glassTintRes(isNight, strongTint))
         } else if (isNight) {
             Color.Black
         } else {
