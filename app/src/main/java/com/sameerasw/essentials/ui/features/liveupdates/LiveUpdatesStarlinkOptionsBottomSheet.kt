@@ -33,6 +33,7 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val view = LocalView.current
     val settings = remember { SettingsRepository(context) }
     var speed by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, true)) }
+    var onlyOffline by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_ONLY_OFFLINE, false)) }
     var mode by remember { mutableStateOf(settings.getLiveUpdatesStarlinkSpeedMode()) }
     val modeLabels = mapOf(
         SettingsRepository.LIVE_UPDATES_STARLINK_SPEED_SUM to stringResource(R.string.island_starlink_speed_combined),
@@ -57,6 +58,16 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
             )
 
             RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_cloud_off_24,
+                    title = stringResource(R.string.live_updates_starlink_only_offline_title),
+                    isChecked = onlyOffline,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        onlyOffline = it
+                        settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_ONLY_OFFLINE, it)
+                    },
+                )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_speed_24,
                     title = stringResource(R.string.live_updates_starlink_speed_chip_title),

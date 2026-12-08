@@ -1897,4 +1897,5 @@
     <string name="live_updates_sound_mode_keep_title">Keep showing while active</string>
     <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
     <string name="live_updates_media_chip_liked">Liked</string>
+    <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
 </resources>

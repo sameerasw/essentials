@@ -121,6 +121,11 @@ class StarlinkLiveSource : LiveUpdateSource(LiveUpdatesPlugins.STARLINK) {
             return
         }
         val connected = current.state != StarlinkState.Searching && current.state != StarlinkState.Booting
+        // Same condition that turns the Island's Starlink icon red
+        if (connected && !current.degraded && settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_ONLY_OFFLINE, false)) {
+            publish(null)
+            return
+        }
         val stateLabel = context.getString(
             when {
                 current.state == StarlinkState.Searching -> R.string.island_starlink_searching

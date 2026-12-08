@@ -883,6 +883,7 @@ class SettingsRepository(
         const val KEY_LIVE_UPDATES_STARLINK_SPEED = "live_updates_starlink_speed"
         const val KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT = "live_updates_starlink_hide_unit"
         const val KEY_LIVE_UPDATES_STARLINK_SPEED_MODE = "live_updates_starlink_speed_mode"
+        const val KEY_LIVE_UPDATES_STARLINK_ONLY_OFFLINE = "live_updates_starlink_only_offline"
         const val LIVE_UPDATES_STARLINK_SPEED_SUM = "sum"
         const val LIVE_UPDATES_STARLINK_SPEED_BOTH = "both"
         const val LIVE_UPDATES_MEDIA_CHIP_SONG = "song"
