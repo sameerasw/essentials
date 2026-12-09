@@ -1153,6 +1153,11 @@ object FeatureRegistry {
                             R.string.island_section_interactions,
                             "island_gesture_hints",
                         ),
+                        SearchSetting(
+                            R.string.island_brief_app_search_title,
+                            R.string.island_brief_app_search_desc,
+                            "island_brief_app_search",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true

@@ -20,7 +20,6 @@ import android.net.Uri
 import android.util.Log
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.core.graphics.createBitmap
 import androidx.palette.graphics.Palette
 import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.domain.model.NotificationApp
@@ -201,7 +200,7 @@ object AppUtil {
     /**
      * Helper to load and scale an app icon to a lower resolution for better performance.
      */
-    private fun getLowQualityImageBitmap(
+    fun getLowQualityImageBitmap(
         context: Context,
         packageName: String,
     ): ImageBitmap =
@@ -221,25 +220,10 @@ object AppUtil {
                 context.packageManager.defaultActivityIcon
             }
 
-        val bitmap =
-            when (drawable) {
-                is BitmapDrawable -> {
-                    val b = drawable.bitmap
-                    if (b.width > ICON_SIZE || b.height > ICON_SIZE) {
-                        Bitmap.createScaledBitmap(b, ICON_SIZE, ICON_SIZE, true)
-                    } else {
-                        b
-                    }
-                }
-
-                else -> {
-                    val bmp = createBitmap(ICON_SIZE, ICON_SIZE)
-                    val canvas = Canvas(bmp)
-                    drawable.setBounds(0, 0, ICON_SIZE, ICON_SIZE)
-                    drawable.draw(canvas)
-                    bmp
-                }
-            }
+        val bitmap = Bitmap.createBitmap(ICON_SIZE, ICON_SIZE, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        drawable.setBounds(0, 0, ICON_SIZE, ICON_SIZE)
+        drawable.draw(canvas)
 
         // Cache the result
         iconCache[packageName] = bitmap
