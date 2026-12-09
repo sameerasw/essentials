@@ -51,7 +51,7 @@ object DeviceUtils {
     private val isGoogleDeviceLazy: Boolean by lazy {
         Build.MANUFACTURER.equals("google", ignoreCase = true) ||
             Build.BRAND.equals("google", ignoreCase = true) ||
-            Build.PRODUCT.contains("pixel", ignoreCase = true)
+            Build.PRODUCT.orEmpty().contains("pixel", ignoreCase = true)
     }
 
     private val isSamsungDeviceLazy: Boolean by lazy {
@@ -62,7 +62,7 @@ object DeviceUtils {
     private val isTclDeviceLazy: Boolean by lazy {
         Build.MANUFACTURER.equals("tcl", ignoreCase = true) ||
             Build.BRAND.equals("tcl", ignoreCase = true) ||
-            Build.PRODUCT.contains("tcl", ignoreCase = true)
+            Build.PRODUCT.orEmpty().contains("tcl", ignoreCase = true)
     }
 
     private val isMediatekDeviceLazy: Boolean by lazy {
