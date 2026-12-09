@@ -1038,7 +1038,7 @@ private fun IslandRootContent(
         } ?: Offset(windowWidth / 2f, with(density) { (targetSpec.surfaceTop + targetSpec.compactHeight / 2).toPx() })
         val cameraRadius = cameraGeometry?.let { if (it.hasCamera) it.radius else 0f }
             ?: with(density) { targetSpec.cameraDiameter.toPx() / 2f }
-        val corner = surfaceCornerPx(bounds.height, compactHeightPx, expandedCornerPx)
+        val corner = surfaceCornerPx(bounds.height, compactHeightPx, expandedCornerPx, attachmentSeam(), seamCornerPx)
         return IslandVisualFrame(
             bounds,
             corner,
@@ -2156,15 +2156,16 @@ private fun IslandRootContent(
 
 private const val BOND_DELAY_MS = 3000L
 
-private fun surfaceCornerPx(height: Float, compactHeightPx: Float, expandedCornerPx: Float): Float {
+private fun surfaceCornerPx(height: Float, compactHeightPx: Float, expandedCornerPx: Float, seam: Float = 0f, seamCornerPx: Float = 0f): Float {
     val t = ((height - compactHeightPx) / compactHeightPx).coerceIn(0f, 1f)
-    return (compactHeightPx / 2f + (expandedCornerPx - compactHeightPx / 2f) * t).coerceAtMost(height / 2f)
+    val cap = height / 2f + (height / 2f - seamCornerPx).coerceAtLeast(0f) * seam.coerceIn(0f, 1f)
+    return (compactHeightPx / 2f + (expandedCornerPx - compactHeightPx / 2f) * t).coerceAtMost(cap)
 }
 
 private fun seamCorner(corner: Float, seamCornerPx: Float, seam: Float): Float = corner + (minOf(seamCornerPx, corner) - corner) * seam
 
 private fun seamedSurfaceOutline(size: Size, compactHeightPx: Float, expandedCornerPx: Float, seamCornerPx: Float, seam: Float): Outline {
-    val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx)
+    val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx, seam, seamCornerPx)
     val top = CornerRadius(r)
     val bottom = CornerRadius(seamCorner(r, seamCornerPx, seam.coerceIn(0f, 1f)))
     return Outline.Rounded(RoundRect(size.toRect(), top, top, bottom, bottom))
