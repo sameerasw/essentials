@@ -1347,6 +1347,8 @@ class DuoOverlayView(context: Context) : View(context) {
         }
     }
 
+    fun refreshColors() = animateThemeChange()
+
     private fun animateThemeChange() {
         themeAnimator?.cancel()
         val (targetTrack, targetProgress, targetDot) = getTargetColors()
