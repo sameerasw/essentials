@@ -65,6 +65,8 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
+import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
 import com.sameerasw.essentials.ui.modifiers.whatsNewFeature
 import com.sameerasw.essentials.utils.ColorUtil
 import com.sameerasw.essentials.utils.HapticUtil
@@ -90,6 +92,7 @@ fun FeatureCard(
     isPinned: Boolean = false,
     onPinToggle: (() -> Unit)? = null,
     onHelpClick: (() -> Unit)? = null,
+    onCopyLink: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     additionalMenuItems: (@Composable (onDismiss: () -> Unit) -> Unit)? = null,
     customTrailingContent: (@Composable () -> Unit)? = null,
@@ -117,6 +120,8 @@ fun FeatureCard(
     val view = LocalView.current
     var showMenu by remember { mutableStateOf(false) }
     var translationSheetKey by remember { mutableStateOf<String?>(null) }
+    val taggedCopyLink = rememberCopyLinkAction(modifier)
+    val copyLinkAction = onCopyLink ?: taggedCopyLink
 
     val menuState = com.sameerasw.essentials.ui.state.LocalMenuStateManager.current
     androidx.compose.runtime.DisposableEffect(showMenu) {
@@ -465,6 +470,13 @@ fun FeatureCard(
                             )
                         },
                     )
+                }
+
+                if (copyLinkAction != null) {
+                    CopyLinkMenuItem {
+                        showMenu = false
+                        copyLinkAction()
+                    }
                 }
 
                 if (onHelpClick != null) {

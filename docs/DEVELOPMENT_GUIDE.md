@@ -99,7 +99,10 @@ Leverage the rich design system components in `app/src/main/java/com/sameerasw/e
 
 ### 10. Universal Search Integration (`FeatureRegistry.kt`)
 - Register configurable settings in `FeatureRegistry.kt` using `SearchSetting(...)` entries.
-- Attach `Modifier.highlight(highlightSetting == "key")` to composables so universal search can smoothly navigate to and highlight target items.
+- Attach `Modifier.highlight(highlightSetting == "key")` to composables so universal search can smoothly navigate to and highlight target items. The highlighted item is scrolled into view automatically, and `IconToggleItem`, `ConfigSliderItem`, `ConfigPickerItem` and `FeatureCard` get a "Copy link" long-press entry for that key. Custom rows can opt in with `Modifier.linkKey(key)` plus `rememberCopyLinkAction(modifier)`.
+- Route to features with `Destinations.openFeature` / `Destinations.featureRoute` instead of building intents by hand.
+- Deep links come for free: every feature gets `https://sameerasw.com/essentials/open/<feature-slug>/<setting-key>` (or `essentials://open/...`), handled by `DeepLinks` and `DeepLinkActivity`. Run `DeepLinksTest` to catch slug collisions (fix with `DeepLinks.slugOverrides`) and to regenerate `docs/DEEP_LINKS.md`. If a feature id is renamed, add the old slug to `DeepLinks.legacySlugs`.
+- Rows in the app's own Settings tab are keyed in `AppSettingsRegistry`. Add new rows there and attach `Modifier.settingRow(key, highlightSetting)` so they show up in search and get a `settings/<key>` link.
 
 ---
 

@@ -11,6 +11,8 @@ package com.sameerasw.essentials.ui.composables
 
 import com.sameerasw.essentials.ui.core.sheets.WhatIsThisButton
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
+import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.navigation.LocalOpenAutomationId
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
@@ -180,6 +182,7 @@ fun DIYScreen(
                             viewModel.testAutomation(automation)
                         },
                         onShare = { shareTarget = automation },
+                        onCopyLink = { Destinations.copyLink(context, DeepLinkTarget.Automation(automationId = automation.id)) },
                         selectionMode = selectionMode,
                         selected = automation.id in selectedIds,
                         isOpen = automation.id == LocalOpenAutomationId.current,

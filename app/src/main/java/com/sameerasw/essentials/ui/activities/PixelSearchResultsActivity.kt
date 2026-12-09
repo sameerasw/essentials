@@ -119,23 +119,21 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.NotificationApp
 import com.sameerasw.essentials.domain.model.PixelSearchResultItem
-import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.essentials.domain.registry.QSTileInfo
 import com.sameerasw.essentials.domain.registry.QSTileRegistry
 import com.sameerasw.essentials.domain.registry.SearchRegistry
-import com.sameerasw.essentials.ui.activities.PixelSearchbarSettingsActivity
 import com.sameerasw.essentials.ui.activities.WallpaperActivity
-import com.sameerasw.essentials.ui.activities.YourAndroidActivity
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.cards.FeatureCard
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.features.tiles.QSTilesSearchResultCard
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
+import com.sameerasw.essentials.ui.navigation.AppRoutes
+import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.ui.core.sheets.PixelSearchFileActionSheet
@@ -617,13 +615,7 @@ fun PixelSearchResultsScreen(
             }
             hasEssentials -> {
                 val setting = settingResults.first().searchableItem
-                val intent = Intent(context, FeatureSettingsActivity::class.java).apply {
-                    putExtra("feature", setting.featureKey)
-                    setting.targetSettingHighlightKey?.let {
-                        putExtra("highlight_setting", it)
-                    }
-                }
-                context.startActivity(intent)
+                context.startActivity(AppRoutes.toIntent(context, Destinations.featureRoute(setting.featureKey, setting.targetSettingHighlightKey)))
                 onFinish()
             }
             hasShortcuts -> {
@@ -1210,43 +1202,7 @@ fun PixelSearchResultsScreen(
                                         onToggle = {},
                                         onClick = {
                                             HapticUtil.performVirtualKeyHaptic(view)
-                                            val feature = FeatureRegistry.ALL_FEATURES.find { it.id == setting.featureKey }
-                                            val targetFeatureKey =
-                                                if (feature?.searchTargetFeatureId != null) {
-                                                    feature.searchTargetFeatureId
-                                                } else if (feature != null && !feature.hasMoreSettings && feature.parentFeatureId != null) {
-                                                    feature.parentFeatureId
-                                                } else {
-                                                    setting.featureKey
-                                                }
-                                            val highlightKey =
-                                                if (feature != null && !feature.hasMoreSettings && feature.parentFeatureId != null) {
-                                                    feature.id
-                                                } else {
-                                                    setting.targetSettingHighlightKey
-                                                }
-
-                                            val intent =
-                                                if (targetFeatureKey == "Pixel Searchbar") {
-                                                    Intent(context, PixelSearchbarSettingsActivity::class.java)
-                                                } else if (targetFeatureKey == "LiveWallpaper" || targetFeatureKey == "Daily Wallpaper") {
-                                                    Intent(context, WallpaperActivity::class.java).apply {
-                                                        putExtra(
-                                                            "tab",
-                                                            if (targetFeatureKey == "LiveWallpaper") "live" else "daily",
-                                                        )
-                                                    }
-                                                } else if (targetFeatureKey == "App updates") {
-                                                    Intent(context, YourAndroidActivity::class.java)
-                                                } else {
-                                                    Intent(context, FeatureSettingsActivity::class.java).apply {
-                                                        putExtra("feature", targetFeatureKey)
-                                                        highlightKey?.let {
-                                                            putExtra("highlight_setting", it)
-                                                        }
-                                                    }
-                                                }
-                                            context.startActivity(intent)
+                                            context.startActivity(AppRoutes.toIntent(context, Destinations.featureRoute(setting.featureKey, setting.targetSettingHighlightKey)))
                                             onFinish()
                                         },
                                         containerColor = if (isTopmost) highlightColor else normalCardColor,

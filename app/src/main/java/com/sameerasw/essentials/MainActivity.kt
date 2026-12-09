@@ -37,6 +37,9 @@ import com.sameerasw.essentials.ui.navigation.UnderlayBlur
 import com.sameerasw.essentials.ui.navigation.LocalBottomBarHost
 import com.sameerasw.essentials.ui.navigation.BottomBarHost
 import com.sameerasw.essentials.ui.navigation.AppRoutes
+import com.sameerasw.essentials.ui.navigation.Destinations
+import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
+import com.sameerasw.essentials.domain.deeplink.DeepLinks
 import com.sameerasw.essentials.ui.navigation.AppRoute
 import com.sameerasw.essentials.ui.navigation.BottomBarSpec
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
@@ -49,6 +52,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import android.animation.ObjectAnimator
 import android.content.Intent
+import android.net.Uri
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.os.Build
@@ -176,6 +180,7 @@ import com.sameerasw.essentials.viewmodels.AppUpdatesViewModel
 import com.sameerasw.essentials.viewmodels.GitHubAuthViewModel
 import com.sameerasw.essentials.viewmodels.LocationReachedViewModel
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val SPLASH_LOGO_MIN_MS = 1450L
@@ -189,6 +194,7 @@ class MainActivity : AppCompatActivity() {
     private val navViewModel: AppNavigationViewModel by viewModels()
     private val bottomBarHost = BottomBarHost()
     private var isAppReady = false
+    private var pendingDeepLink: DeepLinkTarget? = null
     private val splashLogoHandoff = SplashLogoHandoff()
 
     @OptIn(ExperimentalSharedTransitionApi::class)
@@ -276,6 +282,7 @@ class MainActivity : AppCompatActivity() {
         Log.d("MainActivity", "onCreate with action: ${intent?.action}")
         if (savedInstanceState == null) {
             AppRoutes.fromIntent(intent)?.let { navViewModel.navigate(it) }
+            queueDeepLink(intent)
         }
         handleLocationIntent(intent)
 
@@ -748,10 +755,18 @@ class MainActivity : AppCompatActivity() {
                             }
 
                             DIYTabs.SETTINGS -> {
+                                val settingsHighlight = navViewModel.settingsHighlight
+                                LaunchedEffect(settingsHighlight) {
+                                    if (settingsHighlight != null) {
+                                        delay(4000)
+                                        navViewModel.settingsHighlight = null
+                                    }
+                                }
                                 SettingsContent(
                                     viewModel = viewModel,
                                     contentPadding = contentPadding,
                                     expandPermissionsInitial = navViewModel.expandSettingsPermissions,
+                                    highlightSetting = settingsHighlight,
                                     onAppIconSelectedWithPosition = { _, pos -> AppRipple.fire(pos) },
                                     onAvatarLongClickWithPosition = AppRipple::fire,
                                     onRippleToggleEnabledWithPosition = AppRipple::fire,
@@ -1467,6 +1482,21 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         viewModel.check(this)
+        pendingDeepLink?.let { target ->
+            pendingDeepLink = null
+            Destinations.openDeepLink(this, target) { navViewModel.navigate(it) }
+        }
+    }
+
+    private fun queueDeepLink(intent: Intent?) {
+        val raw = intent?.getStringExtra(DeepLinks.EXTRA_URI) ?: return
+        intent.removeExtra(DeepLinks.EXTRA_URI)
+        val target = DeepLinks.parse(Uri.parse(raw))
+        if (target == null) {
+            Toast.makeText(this, R.string.deep_link_unsupported, Toast.LENGTH_LONG).show()
+        } else {
+            pendingDeepLink = target
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -1474,6 +1504,7 @@ class MainActivity : AppCompatActivity() {
         setIntent(intent)
         Log.d("MainActivity", "onNewIntent with action: ${intent.action}")
         AppRoutes.fromIntent(intent)?.let { navViewModel.navigate(it) }
+        queueDeepLink(intent)
         handleLocationIntent(intent)
     }
 

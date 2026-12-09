@@ -43,6 +43,8 @@ import com.sameerasw.essentials.translation.TranslationManager
 import com.sameerasw.essentials.translation.ui.TranslationBottomSheet
 import com.sameerasw.essentials.ui.components.menus.LocalDropdownMenuDismiss
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
+import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -64,12 +66,15 @@ fun ConfigPickerItem(
     val isTranslationModeActive by TranslationManager.isTranslationModeEnabled
 
     var isMenuExpanded by remember { mutableStateOf(false) }
+    var isLongPressMenu by remember { mutableStateOf(false) }
     var translationSheetKey by remember { mutableStateOf<String?>(null) }
+    val copyLinkAction = rememberCopyLinkAction(modifier)
 
     val onLongClickAction: (() -> Unit)? =
-        if (isTranslationModeActive) {
+        if (isTranslationModeActive || copyLinkAction != null) {
             {
                 HapticUtil.performVirtualKeyHaptic(view)
+                isLongPressMenu = true
                 isMenuExpanded = true
             }
         } else {
@@ -80,6 +85,7 @@ fun ConfigPickerItem(
         onClick = {
             if (isEnabled) {
                 HapticUtil.performVirtualKeyHaptic(view)
+                isLongPressMenu = false
                 isMenuExpanded = true
             } else if (onDisabledClick != null) {
                 HapticUtil.performVirtualKeyHaptic(view)
@@ -172,6 +178,13 @@ fun ConfigPickerItem(
                                 translationSheetKey = key
                             },
                         )
+                    }
+
+                    if (isLongPressMenu && copyLinkAction != null) {
+                        CopyLinkMenuItem {
+                            isMenuExpanded = false
+                            copyLinkAction()
+                        }
                     }
 
                     CompositionLocalProvider(
