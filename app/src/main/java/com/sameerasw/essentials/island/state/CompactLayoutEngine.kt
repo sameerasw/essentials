@@ -50,6 +50,10 @@ object CompactLayoutEngine {
             val result = arrangeOnce(pool, anchor, maxCells, balance, cellWidth, leftExtraWidth, previous, persistentOrder, highFirst)
             if (fits == null || fits(result.before, result.after) != null) return result
             if (anchor != CameraAnchor.Center) return null
+            if (result.visibleItems.size == 1 && leftExtraWidth > 0f && result.before.isEmpty()) {
+                val split = arrangeOnce(pool, anchor, maxCells, balance, cellWidth, 0f, previous, persistentOrder, highFirst)
+                if (fits(split.before, split.after) != null) return split
+            }
             val selected = pool.filter { it.itemKey in result.visibleItems }
             if (persistentOrder) return persistentFitting(selected, result.visibleItems, highFirst, fits)
             return bestSplit(selected, result, fits)
@@ -176,11 +180,14 @@ object CompactLayoutEngine {
         }
 
         val solo = selected.singleOrNull()
+        val besideBubble = leftExtraWidth > 0f
         if (solo != null && solo.soloCellKeys.isNotEmpty() && solo.cellKeys.size == 1) {
             if (solo.chip) return CompactArrangement(emptyList(), solo.soloCellKeys + solo.cellKeys, visible)
+            if (besideBubble) return CompactArrangement(emptyList(), solo.cellKeys + solo.soloCellKeys, visible)
             return CompactArrangement(solo.soloCellKeys, solo.cellKeys, visible)
         }
         if (solo != null && !solo.pinned && solo.cellKeys.size == 2) {
+            if (besideBubble) return CompactArrangement(emptyList(), solo.cellKeys.reversed(), visible)
             return CompactArrangement(listOf(solo.cellKeys[0]), listOf(solo.cellKeys[1]), visible)
         }
 
