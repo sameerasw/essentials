@@ -12,7 +12,7 @@ class IslandAttachment(
     val matchTitle: String?,
     val beat: IslandBeat? = null,
     val movingLights: Boolean = true,
-    val content: @Composable (widthPx: Int, settled: Boolean) -> Unit,
+    val content: @Composable (widthPx: Int, settled: Boolean, cornerPx: Float) -> Unit,
 ) {
     fun matches(title: String?): Boolean {
         val wanted = matchTitle?.normalized() ?: return false
@@ -22,7 +22,6 @@ class IslandAttachment(
     private fun String.normalized() = trim().lowercase()
 
     companion object {
-        val CORNER = 28.dp
         val SEAM_CORNER = 4.dp
         val SEAM_GAP = 2.dp
     }
