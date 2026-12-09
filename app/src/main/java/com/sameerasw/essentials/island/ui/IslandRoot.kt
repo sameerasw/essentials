@@ -953,11 +953,6 @@ private fun IslandRootContent(
             queuePresence.value * (1f - queueBelow.value * 2f).coerceIn(0f, 1f) * (1f - collapse.value).coerceIn(0f, 1f)
         })
     }
-    val pillBond = remember {
-        LiquidBond("pill", presence = {
-            queuePresence.value * ((queueBelow.value - 0.3f) / 0.7f).coerceIn(0f, 1f) * (1f - collapse.value).coerceIn(0f, 1f) * pillGate()
-        })
-    }
 
     var surfaceOwner by remember { mutableStateOf<String?>(null) }
     val activeOwner = if (layeredSurface) state.focusedKey else surfaceOwner
@@ -1058,6 +1053,7 @@ private fun IslandRootContent(
                 }
             }
         }
+        LiquidBridges(liquidField)
         val pillGapPx = with(density) { 8.dp.roundToPx() }
         AnimatedVisibility(
             visible = queueShown,
@@ -1131,7 +1127,6 @@ private fun IslandRootContent(
                     interactive = stage == IslandStage.Expanded,
                     outlineColor = outlineFor(1f),
                     outlineThickness = spec.outlineThickness,
-                    bond = pillBond,
                     accent = focusedItem?.queueAccent,
                     reversed = bubbleRight,
                     onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,

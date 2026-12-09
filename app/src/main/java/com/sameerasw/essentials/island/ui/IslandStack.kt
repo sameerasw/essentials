@@ -551,7 +551,6 @@ fun IslandStackPill(
     modifier: Modifier = Modifier,
     outlineColor: Color? = null,
     outlineThickness: Dp = 1.dp,
-    bond: LiquidBond? = null,
     accent: Color? = null,
     reversed: Boolean = false,
     onClearAll: (() -> Unit)? = null,
@@ -581,7 +580,7 @@ fun IslandStackPill(
         label = "stackContainer",
     )
     val pillAlpha by animateFloatAsState(if (mode == ClearMode.Off) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "pillAlpha")
-    val liquid = rememberLiquidBody(bond = bond)
+    val liquid = rememberLiquidBody()
     val itemWidth = iconSize + 8.dp
     val spacing = 2.dp
     val selectedIndex = icons.indexOfFirst { it.key == selectedKey }
