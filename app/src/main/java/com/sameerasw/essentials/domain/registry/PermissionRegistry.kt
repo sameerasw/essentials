@@ -53,6 +53,9 @@ fun initPermissionRegistry() {
     PermissionRegistry.register("ACCESSIBILITY", R.string.feat_notification_lighting_title)
     PermissionRegistry.register("ACCESSIBILITY", R.string.feat_face_unlock_brightness_title)
     PermissionRegistry.register("SHIZUKU", R.string.feat_face_unlock_brightness_title)
+    PermissionRegistry.register("SHIZUKU", R.string.hide_clock_on_launcher_title)
+    PermissionRegistry.register("ACCESSIBILITY", R.string.hide_clock_on_launcher_title)
+    PermissionRegistry.register("USAGE_STATS", R.string.hide_clock_on_launcher_title)
     PermissionRegistry.register("ROOT", R.string.feat_face_unlock_brightness_title)
     PermissionRegistry.register("ACCESSIBILITY", R.string.feat_dynamic_night_light_title)
     PermissionRegistry.register("ACCESSIBILITY", R.string.feat_app_lock_title)
@@ -147,6 +150,11 @@ fun initPermissionRegistry() {
 
     // Post notifications permission
     PermissionRegistry.register("POST_NOTIFICATIONS", R.string.feat_caffeinate_title)
+    PermissionRegistry.register("POST_NOTIFICATIONS", R.string.island_live_updates_title)
+    PermissionRegistry.register("NOTIFICATION_LISTENER", R.string.island_live_updates_title)
+    PermissionRegistry.register("READ_CALENDAR", R.string.island_live_updates_title)
+    PermissionRegistry.register("BLUETOOTH_CONNECT", R.string.island_live_updates_title)
+    PermissionRegistry.register("BLUETOOTH_SCAN", R.string.island_live_updates_title)
     PermissionRegistry.register("SENSITIVE_NOTIFICATIONS", R.string.island_otp_section)
     PermissionRegistry.register("POST_NOTIFICATIONS", R.string.feat_battery_notification_title)
 

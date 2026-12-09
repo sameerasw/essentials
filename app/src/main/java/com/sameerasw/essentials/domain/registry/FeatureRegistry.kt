@@ -26,6 +26,7 @@ import com.sameerasw.essentials.domain.controller.CaffeinateController
 import com.sameerasw.essentials.domain.model.Feature
 import com.sameerasw.essentials.domain.model.SearchSetting
 import com.sameerasw.essentials.domain.model.SystemShortcutsState
+import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.ui.activities.PixelSearchbarSettingsActivity
 import com.sameerasw.essentials.ui.activities.WatermarkActivity
 import com.sameerasw.essentials.ui.features.consciousgate.CONSCIOUS_GATE_FEATURE_ID
@@ -1128,6 +1129,11 @@ object FeatureRegistry {
                 searchableSettings =
                     listOf(
                         SearchSetting(
+                            R.string.island_dismissible_title,
+                            R.string.island_section_interactions,
+                            "island_dismissible",
+                        ),
+                        SearchSetting(
                             R.string.island_dismiss_direction_title,
                             R.string.island_section_interactions,
                             "island_dismiss_direction",
@@ -1357,6 +1363,40 @@ object FeatureRegistry {
                     context: Context,
                     enabled: Boolean,
                 ) = viewModel.setNotificationLightingEnabled(enabled, context)
+            },
+            object : Feature(
+                id = LiveUpdatesNotifier.FEATURE_ID,
+                title = R.string.island_live_updates_title,
+                iconRes = R.drawable.rounded_downloading_24,
+                category = R.string.cat_system,
+                description = R.string.feat_live_updates_desc,
+                isBeta = true,
+                permissionKeys = listOf("NOTIFICATION_LISTENER", "POST_NOTIFICATIONS"),
+                searchableSettings =
+                    listOf(
+                        SearchSetting(
+                            R.string.live_updates_enable_title,
+                            R.string.feat_live_updates_desc,
+                            SettingsRepository.KEY_LIVE_UPDATES_ENABLED,
+                        ),
+                    ),
+                showToggle = true,
+                parentFeatureId = "Notifications",
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = viewModel.isLiveUpdatesEnabled.value
+
+                override fun isDeviceSupported(context: Context) = LiveUpdatesNotifier.isSupported()
+
+                override fun isToggleEnabled(
+                    viewModel: MainViewModel,
+                    context: Context,
+                ) = viewModel.isNotificationListenerEnabled.value && viewModel.isPostNotificationsEnabled.value
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) = viewModel.setLiveUpdatesEnabled(enabled)
             },
             object : Feature(
                 id = "Hilight",

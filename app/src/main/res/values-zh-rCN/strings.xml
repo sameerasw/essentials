@@ -2455,4 +2455,25 @@
     <string name="duo_outline_title">Outline</string>
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
+    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="live_updates_enable_title">Enable Live updates</string>
+    <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
+    <string name="live_updates_battery_always_title">Always show</string>
+    <string name="live_updates_battery_until_full">%1$s until full</string>
+    <string name="live_updates_media_chip_title">Chip text</string>
+    <string name="live_updates_media_chip_song">Song</string>
+    <string name="live_updates_media_chip_artist">Artist</string>
+    <string name="live_updates_media_like_title">Replace previous with like</string>
+    <string name="live_updates_temporary_duration_title">Show changes for</string>
+    <string name="live_updates_seconds">%1$ds</string>
+    <string name="live_updates_calendar_lead_title">Show before start</string>
+    <string name="live_updates_any_time">Any time</string>
+    <string name="live_updates_sound_mode_keep_title">Keep showing while active</string>
+    <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
+    <string name="live_updates_media_chip_liked">Liked</string>
+    <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
+    <string name="live_updates_marquee_title">Scroll long chip text</string>
+    <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
+    <string name="island_dismissible_title">Dismissible island</string>
+    <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
 </resources>

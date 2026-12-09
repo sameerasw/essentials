@@ -44,7 +44,6 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
     val providers = remember(refresh) { ProviderDiscovery.query(context) }
     val suggested = KnownProviders.all.filter { known -> providers.none { it.packageName == known.packageName } }
     var pending by remember { mutableStateOf<ProviderInfo?>(null) }
-    var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     TranslatableText(
@@ -87,25 +86,41 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
     }
 
     pending?.let { provider ->
-        IslandProviderPairingSheet(
+        ProviderPairingFlow(
             provider = provider,
-            busy = busy,
-            onAllow = {
-                busy = true
-                scope.launch {
-                    val result = ProviderPairing.grant(context, provider)
-                    if (result == PairingResult.Granted && trust.enable(context, provider.packageName)) {
-                        pending = null
-                    } else {
-                        val message = if (result == PairingResult.Refused) R.string.island_provider_pair_refused else R.string.island_provider_pair_failed
-                        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
-                    }
-                    busy = false
-                    refresh++
-                    onChanged()
-                }
+            onChanged = {
+                refresh++
+                onChanged()
             },
-            onDismissRequest = { if (!busy) pending = null },
+            onDismissRequest = { pending = null },
         )
     }
+}
+
+@Composable
+fun ProviderPairingFlow(provider: ProviderInfo, onChanged: () -> Unit, onDismissRequest: () -> Unit) {
+    val context = LocalContext.current
+    val trust = remember { ProviderTrustStore(SettingsRepository(context)) }
+    var busy by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    IslandProviderPairingSheet(
+        provider = provider,
+        busy = busy,
+        onAllow = {
+            busy = true
+            scope.launch {
+                val result = ProviderPairing.grant(context, provider)
+                if (result == PairingResult.Granted && trust.enable(context, provider.packageName)) {
+                    onChanged()
+                    onDismissRequest()
+                } else {
+                    val message = if (result == PairingResult.Refused) R.string.island_provider_pair_refused else R.string.island_provider_pair_failed
+                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                }
+                busy = false
+            }
+        },
+        onDismissRequest = { if (!busy) onDismissRequest() },
+    )
 }

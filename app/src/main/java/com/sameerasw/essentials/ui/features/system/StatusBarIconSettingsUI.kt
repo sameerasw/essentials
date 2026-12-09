@@ -59,6 +59,7 @@ import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import com.sameerasw.essentials.viewmodels.StatusBarIconViewModel
 
@@ -79,6 +80,10 @@ fun StatusBarIconSettingsUI(
 
     var showPermissionSheet by remember { mutableStateOf(false) }
     var showAdvancedPermissionSheet by remember { mutableStateOf(false) }
+    var showLauncherPermissionSheet by remember { mutableStateOf(false) }
+    val useUsageAccess = mainViewModel.isUseUsageAccess.value
+    val isAppDetectionGranted =
+        if (useUsageAccess) mainViewModel.isUsageStatsPermissionGranted.value else mainViewModel.isAccessibilityEnabled.value
     var showHideStatusBarInfo by remember { mutableStateOf(false) }
 
     // Refresh permission state when composable is shown
@@ -141,6 +146,44 @@ fun StatusBarIconSettingsUI(
                             context.startActivity(intent)
                         },
                         isGranted = viewModel.isShellPermissionGranted.value,
+                    ),
+                ),
+        )
+    }
+
+    if (showLauncherPermissionSheet) {
+        PermissionsBottomSheet(
+            onDismissRequest = { showLauncherPermissionSheet = false },
+            featureTitle = R.string.hide_clock_on_launcher_title,
+            permissions =
+                listOf(
+                    PermissionItem(
+                        iconRes = R.drawable.rounded_adb_24,
+                        title = R.string.perm_shizuku_title,
+                        description = R.string.perm_shizuku_desc,
+                        dependentFeatures = listOf(R.string.hide_clock_on_launcher_title),
+                        actionLabel = R.string.perm_shizuku_install_action,
+                        action = {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/rushiranpise/Shizuku-Next")),
+                            )
+                        },
+                        isGranted = viewModel.isShellPermissionGranted.value,
+                    ),
+                    PermissionItem(
+                        iconRes = if (useUsageAccess) R.drawable.rounded_data_usage_24 else R.drawable.rounded_accessibility_new_24,
+                        title = if (useUsageAccess) R.string.perm_usage_stats_title else R.string.perm_accessibility_title,
+                        description = if (useUsageAccess) R.string.perm_usage_stats_desc_app_lock else R.string.perm_accessibility_desc_common,
+                        dependentFeatures = listOf(R.string.hide_clock_on_launcher_title),
+                        actionLabel = if (isAppDetectionGranted) R.string.perm_action_granted else R.string.perm_action_enable,
+                        action = {
+                            if (useUsageAccess) {
+                                PermissionUtils.openUsageStatsSettings(context)
+                            } else {
+                                PermissionUtils.openAccessibilitySettings(context)
+                            }
+                        },
+                        isGranted = isAppDetectionGranted,
                     ),
                 ),
         )
@@ -629,6 +672,21 @@ fun StatusBarIconSettingsUI(
                     }
                 },
                 modifier = Modifier.highlight("hide_clock", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_home_24,
+                title = stringResource(R.string.hide_clock_on_launcher_title),
+                isChecked = viewModel.isHideClockOnLauncherEnabled.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    if (checked && (!isAdvancedEnabled || !isAppDetectionGranted)) {
+                        showLauncherPermissionSheet = true
+                    } else {
+                        viewModel.setHideClockOnLauncherEnabled(context, checked)
+                    }
+                },
+                modifier = Modifier.highlight("hide_clock_on_launcher", highlightSetting),
             )
 
             IconToggleItem(

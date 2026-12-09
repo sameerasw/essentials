@@ -265,7 +265,8 @@ fun IslandStackOverlap(
     val liquid = rememberLiquidBody(LiquidSpec.Droplet, bond)
     val field = remember { LiquidField() }
     field.reach = with(LocalDensity.current) { size.toPx() } * 0.3f
-    Box(modifier.liquid(liquid).size(width, size)) {
+    val dismissPull = LocalDismissPull.current
+    Box(modifier.liquid(liquid) { dismissPull() <= 0f }.size(width, size)) {
         LiquidBridges(field)
         CompositionLocalProvider(LocalLiquidField provides field) {
             val order = shown.asReversed()
@@ -321,7 +322,7 @@ fun IslandStackOverlap(
                                 }
                                 IntOffset(px.roundToInt(), if (isDot) ((size - boxSize) / 2).roundToPx() else 0)
                             }
-                            .liquid(entryLiquid),
+                            .liquid(entryLiquid) { dismissPull() <= 0f },
                     ) {
                         val ringColor = islandAccent()
                         val ringAlpha by animateFloatAsState(if (entry.icon.highlight) 1f else 0f, IslandMotion.expressiveDefaultEffects(), label = "overlapRing")
@@ -551,7 +552,6 @@ fun IslandStackPill(
     modifier: Modifier = Modifier,
     outlineColor: Color? = null,
     outlineThickness: Dp = 1.dp,
-    bond: LiquidBond? = null,
     accent: Color? = null,
     reversed: Boolean = false,
     onClearAll: (() -> Unit)? = null,
@@ -581,7 +581,7 @@ fun IslandStackPill(
         label = "stackContainer",
     )
     val pillAlpha by animateFloatAsState(if (mode == ClearMode.Off) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "pillAlpha")
-    val liquid = rememberLiquidBody(bond = bond)
+    val liquid = rememberLiquidBody()
     val itemWidth = iconSize + 8.dp
     val spacing = 2.dp
     val selectedIndex = icons.indexOfFirst { it.key == selectedKey }

@@ -30,6 +30,7 @@ object StatusBarManager {
     const val FLAG_CLOCK = "clock"
     const val FLAG_NOTIFICATION_ICONS = "notification-icons"
     const val FLAG_QUICK_SETTINGS = "quick-settings"
+    const val REQUESTER_CLOCK_ON_LAUNCHER = "ClockOnLauncher"
 
     private val disableRequests = mutableMapOf<String, Set<String>>()
 

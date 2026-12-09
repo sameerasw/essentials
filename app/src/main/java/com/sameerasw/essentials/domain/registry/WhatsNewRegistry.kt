@@ -79,6 +79,10 @@ object WhatsNewRegistry {
                     WhatsNewItem(SETTINGS, "system_font"),
                     WhatsNewItem(SETTINGS, "toolbar"),
                 ),
+            "22.1" to
+                listOf(
+                    WhatsNewItem("Live updates"),
+                ),
         )
 
     val currentRelease: String

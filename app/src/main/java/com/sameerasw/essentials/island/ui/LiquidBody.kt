@@ -165,8 +165,12 @@ fun rememberLiquidBody(
     return body
 }
 
-fun Modifier.liquid(body: LiquidBody, origin: TransformOrigin = TransformOrigin.Center): Modifier =
-    this.then(LiquidTrackElement(body)).graphicsLayer { body.applyTo(this, origin) }
+fun Modifier.liquid(
+    body: LiquidBody,
+    origin: TransformOrigin = TransformOrigin.Center,
+    stretches: () -> Boolean = { true },
+): Modifier =
+    this.then(LiquidTrackElement(body)).graphicsLayer { if (stretches()) body.applyTo(this, origin) }
 
 private class LiquidTrackElement(val body: LiquidBody) : ModifierNodeElement<LiquidTrackNode>() {
     override fun create() = LiquidTrackNode(body)

@@ -24,6 +24,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -69,6 +70,15 @@ fun DuoTimeOptionsBottomSheet(
                     increment = 0.05f,
                     iconRes = R.drawable.rounded_format_size_24,
                     valueFormatter = { "%.2fx".format(it) },
+                )
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_home_24,
+                    title = stringResource(R.string.hide_clock_on_launcher_title),
+                    isChecked = viewModel.isDuoHideTimeOnLauncher.value,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setDuoHideTimeOnLauncher(checked)
+                    },
                 )
             }
         }

@@ -344,6 +344,16 @@ fun IslandInteractionsSettingsUI(
             cornerRadius = 24.dp,
         ) {
             IconToggleItem(
+                iconRes = R.drawable.rounded_pinch_24,
+                title = stringResource(R.string.island_dismissible_title),
+                isChecked = viewModel.isIslandDismissible.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandDismissible(checked)
+                },
+                modifier = Modifier.highlight("island_dismissible", highlightSetting),
+            )
+            IconToggleItem(
                 iconRes = R.drawable.rounded_touch_app_24,
                 title = stringResource(R.string.island_always_gestures_title),
                 description = stringResource(R.string.island_always_gestures_desc),

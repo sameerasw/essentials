@@ -372,6 +372,7 @@ class SettingsRepository(
         const val KEY_HIDE_SYSTEM_ICONS = "hide_system_icons"
         const val KEY_HIDE_SYSTEM_ICONS_LOCKED_ONLY = "hide_system_icons_locked_only"
         const val KEY_HIDE_CLOCK = "hide_clock"
+        const val KEY_HIDE_CLOCK_ON_LAUNCHER = "hide_clock_on_launcher"
         const val KEY_HIDE_NOTIFICATION_ICONS = "hide_notification_icons"
         const val KEY_HIDE_GESTURE_BAR_ENABLED = "hide_gesture_bar_enabled"
         const val KEY_HIDE_GESTURE_BAR_ON_LAUNCHER_ENABLED = "hide_gesture_bar_on_launcher_enabled"
@@ -574,6 +575,7 @@ class SettingsRepository(
         const val KEY_DUO_ISLAND_COMBINED = "duo_island_combined"
         const val KEY_DUO_TAP_FOR_BRIEF = "duo_tap_for_brief"
         const val KEY_DUO_HIDE_ON_SHADE = "duo_hide_on_shade"
+        const val KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED = "duo_show_when_island_dismissed"
         const val KEY_DUO_KEEP_IN_FULLSCREEN = "duo_keep_in_fullscreen"
         const val KEY_DUO_DISABLE_INTERACTIONS_IN_FULLSCREEN = "duo_disable_interactions_in_fullscreen"
         const val KEY_DUO_USE_AUTO_DETECT = "duo_use_auto_detect"
@@ -610,6 +612,7 @@ class SettingsRepository(
         const val KEY_DUO_SHOW_NETWORKS = "duo_show_networks"
         const val KEY_DUO_DIFFERENTIATE_WIFI = "duo_differentiate_wifi"
         const val KEY_DUO_SHOW_TIME = "duo_show_time"
+        const val KEY_DUO_HIDE_TIME_ON_LAUNCHER = "duo_hide_time_on_launcher"
         const val KEY_DUO_SHOW_MEDIA = "duo_show_media"
         const val KEY_DUO_ROTATE_ALBUM_ART = "duo_rotate_album_art"
         const val KEY_DUO_SHOW_PROGRESS = "duo_show_progress"
@@ -764,6 +767,7 @@ class SettingsRepository(
         const val KEY_ISLAND_SECONDARY_BUBBLE = "island_secondary_bubble"
         const val KEY_ISLAND_MAX_ITEMS = "island_max_items"
         const val KEY_ISLAND_ALWAYS_GESTURES = "island_always_gestures"
+        const val KEY_ISLAND_DISMISSIBLE = "island_dismissible"
         const val KEY_ISLAND_DISMISS_ON_OUTSIDE = "island_dismiss_on_outside"
         const val KEY_ISLAND_GESTURE_HINTS = "island_gesture_hints"
         const val KEY_ISLAND_HIDE_LIVE_UPDATES = "island_hide_live_updates"
@@ -864,6 +868,33 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_TWO_LINE_HEADER = "island_brief_two_line_header"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
+        const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
+        const val KEY_LIVE_UPDATES_PRIORITY_ORDER = "live_updates_priority_order"
+        const val KEY_LIVE_UPDATES_PLUGIN_PREFIX = "live_updates_plugin_"
+        const val KEY_LIVE_UPDATES_BATTERY_CHARGING = "live_updates_battery_charging"
+        const val KEY_LIVE_UPDATES_BATTERY_LOW = "live_updates_battery_low"
+        const val KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL = "live_updates_battery_low_level"
+        const val KEY_LIVE_UPDATES_BATTERY_POWER_SAVE = "live_updates_battery_power_save"
+        const val KEY_LIVE_UPDATES_BATTERY_ALWAYS = "live_updates_battery_always"
+        const val KEY_LIVE_UPDATES_MEDIA_CHIP = "live_updates_media_chip"
+        const val KEY_LIVE_UPDATES_MEDIA_LIKE = "live_updates_media_like"
+        const val KEY_LIVE_UPDATES_TEMPORARY_SECONDS = "live_updates_temporary_seconds"
+        const val KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES = "live_updates_calendar_lead_minutes"
+        const val KEY_LIVE_UPDATES_CALENDAR_ONGOING = "live_updates_calendar_ongoing"
+        const val KEY_LIVE_UPDATES_SOUND_MODE_KEEP = "live_updates_sound_mode_keep"
+        const val KEY_LIVE_UPDATES_DEVICES_BATTERY = "live_updates_devices_battery"
+        const val KEY_LIVE_UPDATES_DEVICES_ONLY_LOW = "live_updates_devices_only_low"
+        const val KEY_LIVE_UPDATES_STARLINK_SPEED = "live_updates_starlink_speed"
+        const val KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT = "live_updates_starlink_hide_unit"
+        const val KEY_LIVE_UPDATES_STARLINK_SPEED_MODE = "live_updates_starlink_speed_mode"
+        const val KEY_LIVE_UPDATES_STARLINK_ONLY_OFFLINE = "live_updates_starlink_only_offline"
+        const val KEY_LIVE_UPDATES_MARQUEE = "live_updates_marquee"
+        const val LIVE_UPDATES_STARLINK_SPEED_SUM = "sum"
+        const val LIVE_UPDATES_STARLINK_SPEED_BOTH = "both"
+        const val LIVE_UPDATES_MEDIA_CHIP_SONG = "song"
+        const val LIVE_UPDATES_MEDIA_CHIP_ARTIST = "artist"
+        const val LIVE_UPDATES_MEDIA_CHIP_NONE = "none"
+        const val LIVE_UPDATES_MEDIA_CHIP_LIKED = "liked"
         const val ISLAND_CAMERA_POSITION_LEFT = "left"
         const val ISLAND_CAMERA_POSITION_CENTER = "center"
         const val ISLAND_CAMERA_POSITION_RIGHT = "right"
@@ -4258,6 +4289,13 @@ class SettingsRepository(
 
     fun setDuoHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_ON_SHADE, enabled)
 
+    fun isDuoShowWhenIslandDismissedEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, false)
+
+    fun setDuoShowWhenIslandDismissedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, enabled)
+
+    fun isDuoOnlyWhenIslandDismissed(): Boolean =
+        isDuoEnabled() && isIslandEnabled() && isIslandDismissibleEnabled() && isDuoShowWhenIslandDismissedEnabled()
+
     fun isDuoKeepInFullscreenEnabled(): Boolean = getBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, false)
 
     fun setDuoKeepInFullscreenEnabled(enabled: Boolean) = putBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, enabled)
@@ -4476,6 +4514,8 @@ class SettingsRepository(
 
     fun isDuoShowTimeEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_TIME, false)
     fun setDuoShowTimeEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_TIME, enabled)
+    fun isDuoHideTimeOnLauncherEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_TIME_ON_LAUNCHER, false)
+    fun setDuoHideTimeOnLauncherEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_TIME_ON_LAUNCHER, enabled)
 
     fun isDuoShowMediaEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_MEDIA, true)
     fun setDuoShowMediaEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_MEDIA, enabled)
@@ -4929,6 +4969,32 @@ class SettingsRepository(
     fun isIslandBriefEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_ENABLED, false)
     fun setIslandBriefEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_ENABLED, enabled)
 
+    fun isLiveUpdatesEnabled(): Boolean = getBoolean(KEY_LIVE_UPDATES_ENABLED, false)
+    fun setLiveUpdatesEnabled(enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_ENABLED, enabled)
+
+    fun getLiveUpdatesPriorityOrder(): List<String>? =
+        getString(KEY_LIVE_UPDATES_PRIORITY_ORDER, null)?.split(",")?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }
+    fun setLiveUpdatesPriorityOrder(order: List<String>?) = putString(KEY_LIVE_UPDATES_PRIORITY_ORDER, order?.joinToString(","))
+
+    fun isLiveUpdatesPluginEnabled(id: String, default: Boolean): Boolean = getBoolean(KEY_LIVE_UPDATES_PLUGIN_PREFIX + id, default)
+    fun setLiveUpdatesPluginEnabled(id: String, enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_PLUGIN_PREFIX + id, enabled)
+
+    fun getLiveUpdatesBatteryLowLevel(): Int = getInt(KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL, 20).coerceIn(5, 50)
+    fun setLiveUpdatesBatteryLowLevel(level: Int) = putInt(KEY_LIVE_UPDATES_BATTERY_LOW_LEVEL, level)
+
+    fun getLiveUpdatesMediaChip(): String = getString(KEY_LIVE_UPDATES_MEDIA_CHIP, LIVE_UPDATES_MEDIA_CHIP_SONG) ?: LIVE_UPDATES_MEDIA_CHIP_SONG
+    fun setLiveUpdatesMediaChip(value: String) = putString(KEY_LIVE_UPDATES_MEDIA_CHIP, value)
+    fun getLiveUpdatesStarlinkSpeedMode(): String =
+        getString(KEY_LIVE_UPDATES_STARLINK_SPEED_MODE, LIVE_UPDATES_STARLINK_SPEED_SUM) ?: LIVE_UPDATES_STARLINK_SPEED_SUM
+    fun setLiveUpdatesStarlinkSpeedMode(value: String) = putString(KEY_LIVE_UPDATES_STARLINK_SPEED_MODE, value)
+
+    fun getLiveUpdatesTemporarySeconds(): Int = getInt(KEY_LIVE_UPDATES_TEMPORARY_SECONDS, 5)
+    fun setLiveUpdatesTemporarySeconds(seconds: Int) = putInt(KEY_LIVE_UPDATES_TEMPORARY_SECONDS, seconds)
+
+    // 0 means any time
+    fun getLiveUpdatesCalendarLeadMinutes(): Int = getInt(KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES, 60)
+    fun setLiveUpdatesCalendarLeadMinutes(minutes: Int) = putInt(KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES, minutes)
+
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
 
@@ -4993,6 +5059,10 @@ class SettingsRepository(
     fun isIslandAlwaysGesturesEnabled(): Boolean = getBoolean(KEY_ISLAND_ALWAYS_GESTURES, false)
 
     fun setIslandAlwaysGesturesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALWAYS_GESTURES, enabled)
+
+    fun isIslandDismissibleEnabled(): Boolean = getBoolean(KEY_ISLAND_DISMISSIBLE, true)
+
+    fun setIslandDismissibleEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DISMISSIBLE, enabled)
 
     fun getIslandMaxItems(): Int = getDisplayInt(KEY_ISLAND_MAX_ITEMS, 2).coerceIn(1, 6)
 

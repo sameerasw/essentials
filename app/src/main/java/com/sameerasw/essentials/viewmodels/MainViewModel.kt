@@ -183,6 +183,7 @@ class MainViewModel : ViewModel() {
     val isDuoIslandCombined = mutableStateOf(false)
     val isDuoTapForBrief = mutableStateOf(false)
     val isDuoHideOnShade = mutableStateOf(false)
+    val isDuoShowWhenIslandDismissed = mutableStateOf(false)
     val isDuoKeepInFullscreen = mutableStateOf(false)
     val isDuoDisableInteractionsInFullscreen = mutableStateOf(false)
     val isDuoAutoDetect = mutableStateOf(true)
@@ -219,6 +220,7 @@ class MainViewModel : ViewModel() {
     val isDuoShowNetworks = mutableStateOf(true)
     val isDuoDifferentiateWifi = mutableStateOf(true)
     val isDuoShowTime = mutableStateOf(false)
+    val isDuoHideTimeOnLauncher = mutableStateOf(false)
     val isDuoShowMedia = mutableStateOf(true)
     val isDuoRotateAlbumArt = mutableStateOf(false)
     val isDuoShowProgress = mutableStateOf(true)
@@ -278,6 +280,7 @@ class MainViewModel : ViewModel() {
     val isIslandSecondaryBubble = mutableStateOf(true)
     val islandMaxItems = mutableStateOf(2)
     val isIslandAlwaysGestures = mutableStateOf(false)
+    val isIslandDismissible = mutableStateOf(true)
     val islandLandscapeTopSpacing = mutableFloatStateOf(0f)
     val isIslandDismissOnOutside = mutableStateOf(false)
     val isIslandGestureHints = mutableStateOf(true)
@@ -307,6 +310,7 @@ class MainViewModel : ViewModel() {
     val isIslandShowStarlink = mutableStateOf(false)
     val isIslandShowDevices = mutableStateOf(true)
     val isIslandBriefEnabled = mutableStateOf(false)
+    val isLiveUpdatesEnabled = mutableStateOf(false)
     val isIslandBriefShowAlarm = mutableStateOf(true)
     val islandBriefEventCount = mutableIntStateOf(1)
     val islandDevicesBatteryOrder = mutableStateOf<List<String>>(emptyList())
@@ -2626,6 +2630,7 @@ class MainViewModel : ViewModel() {
         isDuoShowNetworks.value = settingsRepository.isDuoShowNetworksEnabled()
         isDuoDifferentiateWifi.value = settingsRepository.isDuoDifferentiateWifiEnabled()
         isDuoShowTime.value = settingsRepository.isDuoShowTimeEnabled()
+        isDuoHideTimeOnLauncher.value = settingsRepository.isDuoHideTimeOnLauncherEnabled()
         isDuoShowMedia.value = settingsRepository.isDuoShowMediaEnabled()
         isDuoRotateAlbumArt.value = settingsRepository.isDuoRotateAlbumArtEnabled()
         isDuoShowProgress.value = settingsRepository.isDuoShowProgressEnabled()
@@ -2682,6 +2687,7 @@ class MainViewModel : ViewModel() {
         isIslandSecondaryBubble.value = settingsRepository.isIslandSecondaryBubbleEnabled()
         islandMaxItems.value = settingsRepository.getIslandMaxItems()
         isIslandAlwaysGestures.value = settingsRepository.isIslandAlwaysGesturesEnabled()
+        isIslandDismissible.value = settingsRepository.isIslandDismissibleEnabled()
         islandLandscapeTopSpacing.floatValue = settingsRepository.getIslandLandscapeTopSpacing()
         isIslandDismissOnOutside.value = settingsRepository.isIslandDismissOnOutsideEnabled()
         isIslandGestureHints.value = settingsRepository.isIslandGestureHintsEnabled()
@@ -2703,6 +2709,7 @@ class MainViewModel : ViewModel() {
         isDuoIslandCombined.value = settingsRepository.isDuoIslandCombinedSetting()
         isDuoTapForBrief.value = settingsRepository.isDuoTapForBriefEnabled()
         isDuoHideOnShade.value = settingsRepository.isDuoHideOnShadeEnabled()
+        isDuoShowWhenIslandDismissed.value = settingsRepository.isDuoShowWhenIslandDismissedEnabled()
         isDuoKeepInFullscreen.value = settingsRepository.isDuoKeepInFullscreenEnabled()
         isDuoDisableInteractionsInFullscreen.value = settingsRepository.isDuoDisableInteractionsInFullscreenEnabled()
         isIslandShowCaffeinate.value = settingsRepository.isIslandShowCaffeinateEnabled()
@@ -2716,6 +2723,7 @@ class MainViewModel : ViewModel() {
         isIslandShowStarlink.value = settingsRepository.isIslandShowStarlinkEnabled()
         isIslandShowDevices.value = settingsRepository.isIslandShowDevicesEnabled()
         isIslandBriefEnabled.value = settingsRepository.isIslandBriefEnabled()
+        isLiveUpdatesEnabled.value = settingsRepository.isLiveUpdatesEnabled()
         isIslandBriefShowAlarm.value = settingsRepository.isIslandBriefShowAlarmEnabled()
         islandBriefEventCount.intValue = settingsRepository.getIslandBriefEventCount()
         islandDevicesBatteryOrder.value = settingsRepository.getIslandDevicesBatteryOrder()
@@ -5940,6 +5948,11 @@ class MainViewModel : ViewModel() {
         settingsRepository.setDuoDifferentiateWifiEnabled(enabled)
     }
 
+    fun setDuoHideTimeOnLauncher(enabled: Boolean) {
+        isDuoHideTimeOnLauncher.value = enabled
+        settingsRepository.setDuoHideTimeOnLauncherEnabled(enabled)
+    }
+
     fun setDuoShowTime(enabled: Boolean) {
         isDuoShowTime.value = enabled
         settingsRepository.setDuoShowTimeEnabled(enabled)
@@ -6001,6 +6014,11 @@ class MainViewModel : ViewModel() {
     fun setDuoHideOnShade(enabled: Boolean) {
         isDuoHideOnShade.value = enabled
         settingsRepository.setDuoHideOnShadeEnabled(enabled)
+    }
+
+    fun setDuoShowWhenIslandDismissed(enabled: Boolean) {
+        isDuoShowWhenIslandDismissed.value = enabled
+        settingsRepository.setDuoShowWhenIslandDismissedEnabled(enabled)
     }
 
     fun setDuoTapForBrief(enabled: Boolean) {
@@ -6117,6 +6135,11 @@ class MainViewModel : ViewModel() {
     fun setIslandBriefEnabled(enabled: Boolean) {
         isIslandBriefEnabled.value = enabled
         settingsRepository.setIslandBriefEnabled(enabled)
+    }
+
+    fun setLiveUpdatesEnabled(enabled: Boolean) {
+        isLiveUpdatesEnabled.value = enabled
+        settingsRepository.setLiveUpdatesEnabled(enabled)
     }
 
     fun setIslandShowDevices(enabled: Boolean) {
@@ -6294,6 +6317,11 @@ class MainViewModel : ViewModel() {
     fun setIslandLandscapeTopSpacing(value: Float) {
         islandLandscapeTopSpacing.floatValue = value
         settingsRepository.setIslandLandscapeTopSpacing(value)
+    }
+
+    fun setIslandDismissible(enabled: Boolean) {
+        isIslandDismissible.value = enabled
+        settingsRepository.setIslandDismissibleEnabled(enabled)
     }
 
     fun setIslandAlwaysGestures(enabled: Boolean) {

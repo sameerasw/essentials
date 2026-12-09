@@ -27,6 +27,7 @@ data class IslandLayoutSpec(
     val maxExpandedHeight: Dp = Dp.Unspecified,
     val cameraPresence: Float = 1f,
     val bondEdge: Boolean = false,
+    val swipeDismiss: Boolean = false,
     val bondScale: Float = 0.7f,
     val bondFlatExpanded: Boolean = false,
     val bondKeepGap: Boolean = false,

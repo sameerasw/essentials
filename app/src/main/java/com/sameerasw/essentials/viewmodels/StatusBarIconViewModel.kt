@@ -10,6 +10,9 @@
 
 package com.sameerasw.essentials.viewmodels
 
+import com.sameerasw.essentials.utils.StatusBarManager
+import com.sameerasw.essentials.utils.ServiceUtils
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.NetworkUtil
 import android.content.Context
 import android.content.Intent
@@ -46,6 +49,7 @@ class StatusBarIconViewModel : ViewModel() {
     val isHideSystemIconsEnabled = mutableStateOf(false)
     val isHideSystemIconsLockedOnlyEnabled = mutableStateOf(false)
     val isHideClockEnabled = mutableStateOf(false)
+    val isHideClockOnLauncherEnabled = mutableStateOf(false)
     val isHideNotificationIconsEnabled = mutableStateOf(false)
     val islandHiddenIcons = mutableStateOf<Set<String>>(emptySet())
 
@@ -486,6 +490,7 @@ class StatusBarIconViewModel : ViewModel() {
         }
         setAdvancedFlagEnabled(context, PREF_HIDE_SYSTEM_ICONS, false)
         setAdvancedFlagEnabled(context, PREF_HIDE_CLOCK, false)
+        setHideClockOnLauncherEnabled(context, false)
         setAdvancedFlagEnabled(context, PREF_HIDE_NOTIFICATION_ICONS, false)
         batteryPercentageMode.value = 0
         context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE).edit {
@@ -646,6 +651,7 @@ class StatusBarIconViewModel : ViewModel() {
         isHideSystemIconsLockedOnlyEnabled.value =
             prefs.getBoolean(PREF_HIDE_SYSTEM_ICONS_LOCKED_ONLY, false)
         isHideClockEnabled.value = prefs.getBoolean(PREF_HIDE_CLOCK, false)
+        isHideClockOnLauncherEnabled.value = prefs.getBoolean(SettingsRepository.KEY_HIDE_CLOCK_ON_LAUNCHER, false)
         isHideNotificationIconsEnabled.value = prefs.getBoolean(PREF_HIDE_NOTIFICATION_ICONS, false)
         islandHiddenIcons.value =
             com.sameerasw.essentials.data.repository.SettingsRepository(context).getIslandHideIcons()
@@ -686,6 +692,14 @@ class StatusBarIconViewModel : ViewModel() {
             }
         }
         applyAdvancedFlags(context)
+    }
+
+    fun setHideClockOnLauncherEnabled(context: Context, enabled: Boolean) {
+        isHideClockOnLauncherEnabled.value = enabled
+        SettingsRepository(context).putBoolean(SettingsRepository.KEY_HIDE_CLOCK_ON_LAUNCHER, enabled)
+        // Applying happens on the next app change, since we are not on the launcher right now
+        if (!enabled) StatusBarManager.requestRestore(context, StatusBarManager.REQUESTER_CLOCK_ON_LAUNCHER)
+        ServiceUtils.startRequiredServices(context)
     }
 
     private fun applyAdvancedFlags(context: Context) {

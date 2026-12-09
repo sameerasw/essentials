@@ -1607,6 +1607,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".liveupdates.LiveUpdatesActionReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".services.receivers.ModeStatusReceiver"
             android:exported="false">
             <intent-filter>

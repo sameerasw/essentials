@@ -66,6 +66,9 @@ suspend fun PointerInputScope.detectCompactGestures(
     scope: CoroutineScope,
     context: Context,
     isBlocked: () -> Boolean,
+    cameraDirection: (startX: Float) -> Float = { 0f },
+    onDismissDrag: (pulled: Float) -> Boolean = { false },
+    onDismissRelease: (commit: Boolean, velocity: Float) -> Unit = { _, _ -> },
 ) {
     val commitThreshold = 56.dp.toPx()
     val slideStep = 18.dp.toPx()
@@ -81,6 +84,8 @@ suspend fun PointerInputScope.detectCompactGestures(
     var lastStepX = 0f
     var lastTick = 0f
     var crossed = false
+    var startX = 0f
+    var towardCamera = 0f
 
     fun reset() {
         horizontal = null
@@ -89,17 +94,16 @@ suspend fun PointerInputScope.detectCompactGestures(
         lastStepX = 0f
         lastTick = 0f
         crossed = false
+        towardCamera = 0f
     }
 
     detectDragGestures(
-        onDragStart = {
+        onDragStart = { start ->
             reset()
             tracker.resetTracking()
+            startX = start.x
             config = gestures()
             mode = config.slideMode
-            config.slideBegin()
-            lastBrightnessPercent = config.levelPercent()
-            publish(config, mode, 0f, armed = false)
         },
         onDrag = { change, amount ->
             if (isBlocked()) return@detectDragGestures
@@ -107,9 +111,25 @@ suspend fun PointerInputScope.detectCompactGestures(
             tracker.addPosition(change.uptimeMillis, change.position)
             dx += amount.x
             dy += amount.y
-            val isHorizontal = horizontal ?: (abs(dx) > abs(dy)).also { horizontal = it }
+            val isHorizontal = horizontal ?: (abs(dx) > abs(dy)).also {
+                horizontal = it
+                val direction = cameraDirection(startX)
+                if (it && dx * direction > 0f) {
+                    towardCamera = direction
+                } else {
+                    config.slideBegin()
+                    lastBrightnessPercent = config.levelPercent()
+                    publish(config, mode, 0f, armed = false)
+                }
+            }
 
-            if (isHorizontal) {
+            if (towardCamera != 0f) {
+                val now = onDismissDrag((dx * towardCamera).coerceAtLeast(0f))
+                if (now != crossed) {
+                    crossed = now
+                    if (now) IslandHaptics.thresholdReached(context) else IslandHaptics.thresholdLeft(context)
+                }
+            } else if (isHorizontal) {
                 val active = mode != SlideMode.None
                 scope.launch { jelly.stretchX.snapTo(if (active) dx else dx * 0.35f) }
                 when (mode) {
@@ -146,6 +166,12 @@ suspend fun PointerInputScope.detectCompactGestures(
         },
         onDragEnd = {
             val v = tracker.calculateVelocity()
+            if (towardCamera != 0f) {
+                val blocked = isBlocked()
+                onDismissRelease(!blocked && crossed, if (blocked) 0f else v.x * towardCamera)
+                reset()
+                return@detectDragGestures
+            }
             if (!isBlocked() && crossed && horizontal == true) {
                 IslandHaptics.commit(context)
                 config.slideCommit(dx)
@@ -160,6 +186,7 @@ suspend fun PointerInputScope.detectCompactGestures(
             reset()
         },
         onDragCancel = {
+            if (towardCamera != 0f) onDismissRelease(false, 0f)
             IslandSlideFeedback.publish(null)
             scope.launch { jelly.releaseStretch(0f, 0f) }
             reset()

@@ -74,7 +74,9 @@ class ProviderConnection(
     private val host = object : IIslandHost.Stub() {
         override fun publish(schema: Int, json: String, assets: Bundle?) {
             val decoded = IslandCodec.decode(schema, json, assets) ?: return
-            pending.value = PayloadValidator.sanitize(decoded)
+            val sanitized = PayloadValidator.sanitize(decoded)
+            pending.value = sanitized
+            if (!closed) ProviderFeed.publish(info.packageName, sanitized)
         }
 
         override fun snapshot(itemKey: String, bitmap: Bitmap) {
@@ -112,6 +114,7 @@ class ProviderConnection(
                 if (status != Status.READY) return@launch
                 provider = stub
                 retryDelayMs = INITIAL_RETRY_MS
+                ProviderFeed.hold(info.packageName)
                 try {
                     stub.attach(host, hostInfo().toBundle())
                 } catch (_: Exception) {
@@ -200,6 +203,7 @@ class ProviderConnection(
     }
 
     private fun clear() {
+        ProviderFeed.release(info.packageName)
         provider = null
         sessions.values.forEach { it.onProviderLost() }
         scopes.clear()

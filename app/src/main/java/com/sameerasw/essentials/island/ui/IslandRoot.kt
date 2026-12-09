@@ -148,6 +148,7 @@ interface IslandActions {
     fun onLongPress(itemKey: String?)
     fun onCollapse()
     fun onDismiss(): Boolean
+    fun onDismissIsland() {}
     fun onOpenFocused()
     fun onInteraction()
     fun onHold(held: Boolean) {}
@@ -454,6 +455,8 @@ private fun IslandRootContent(
     val contentShiftPx = with(density) { 10.dp.toPx() }
     // Hidden: the width shrinks to a circle first, then the circle shrinks to nothing, so it never turns oval.
     val squash = remember { Animatable(0f) }
+    val dismissPull = remember { Animatable(0f) }
+    val vanish = remember { Animatable(0f) }
     val holdSize = remember { IntArray(2) }
     val previewCompactSize = remember { IntArray(2) }
     val dismissOffset = remember { Animatable(0f) }
@@ -502,6 +505,7 @@ private fun IslandRootContent(
             visible = true
         }
         if (stage != IslandStage.Compact) {
+            if (stage != IslandStage.Hidden) launch { dismissPull.animateTo(0f, IslandMotion.release()) }
             launch { jelly.press.animateTo(0f, CompactJellyState.JellySpring) }
             launch { jelly.releaseStretch(0f, 0f) }
         }
@@ -703,14 +707,18 @@ private fun IslandRootContent(
     LaunchedEffect(stage == IslandStage.Hidden) {
         if (inspection) return@LaunchedEffect
         if (stage != IslandStage.Hidden) {
+            launch { vanish.animateTo(0f, motionTween(VANISH_MS)) }
+            launch { dismissPull.animateTo(0f, IslandMotion.sizeFloat()) }
             squash.animateTo(0f, IslandMotion.sizeFloat())
             return@LaunchedEffect
         }
-        squash.animateTo(1f, IslandMotion.squash())
+        if (dismissPull.value >= DISMISS_TUCKED && !spec.landscape) squash.snapTo(1f) else squash.animateTo(1f, IslandMotion.squash())
         withTimeoutOrNull(IslandMotion.HIDE_BUBBLE_MS.toLong()) {
             snapshotFlow { catchUpAnim.value }.first { it <= 0.02f }
         }
+        if (visible) vanish.animateTo(1f, motionTween(VANISH_MS))
         visible = false
+        dismissPull.snapTo(0f)
     }
     fun hideLift(): Float = if (spec.landscape) squash.value.coerceIn(0f, 1f) * (surfaceTopPx + compactHeightPx * 1.5f) else 0f
 
@@ -781,13 +789,15 @@ private fun IslandRootContent(
         motionSpring(Spring.DampingRatioNoBouncy, 300f),
         label = "unbalancedShift",
     )
-    fun catchShiftPx(): Float = maxOf(sideBubbleProgress(), unbalancedShift) * slackAnim.value / 2f * balanceSign()
+    fun restingShiftPx(): Float = maxOf(sideBubbleProgress(), unbalancedShift) * slackAnim.value / 2f * balanceSign()
+    fun catchShiftPx(): Float = restingShiftPx() * (1f - dismissPull.value.coerceIn(0f, 1f))
     val lineShift = remember { Animatable(0f) }
     val liveSurfaceHeight = remember { mutableIntStateOf(0) }
     val liveSurfaceWidth = remember { mutableIntStateOf(0) }
     fun visibleWidth(): Int =
-        if ((collapse.value > 0f || squash.value > 0f) && liveSurfaceWidth.intValue > 0) liveSurfaceWidth.intValue else surfaceSize.width
-    fun surfaceShiftFor(width: Int): Int = spec.growDirection * (width - cameraSlotPx) / 2
+        if ((collapse.value > 0f || squash.value > 0f || dismissPull.value > 0f) && liveSurfaceWidth.intValue > 0) liveSurfaceWidth.intValue else surfaceSize.width
+    fun surfaceShiftFor(width: Int): Int =
+        (spec.growDirection * (width - cameraSlotPx) / 2f * (1f - dismissPull.value.coerceIn(0f, 1f))).roundToInt()
     fun surfaceLeft(width: Int): Int = windowWidth / 2 - width / 2 + surfaceShiftFor(width) +
         lineShift.value.roundToInt() + catchShiftPx().roundToInt()
     // Bonded to the edge, the bubble closes the gap and slightly overlaps, so the liquid neck merges both into one body
@@ -810,6 +820,30 @@ private fun IslandRootContent(
             bubbleSide() >= 1f -> maxOf(x, windowWidth / 2 - bubbleSizePx / 2)
             bubbleSide() <= 0f -> minOf(x, windowWidth / 2 + bubbleSizePx / 2 - sideWidthLive())
             else -> x
+        }
+    }
+    fun pulledBubbleX(x: Int): Int = lerp(
+        x,
+        lerpSide(windowWidth / 2 - sideWidthLive() + bubbleSizePx / 2, windowWidth / 2 - bubbleSizePx / 2),
+        dismissPull.value.coerceIn(0f, 1f),
+    )
+    fun dragDismiss(pulled: Float, range: Float): Boolean {
+        val progress = (pulled / range).coerceIn(0f, 1f)
+        if (jelly.press.targetValue != 0f) scope.launch { jelly.press.animateTo(0f, IslandMotion.release()) }
+        scope.launch { dismissPull.animateTo(collapseEased(progress), IslandMotion.collapseFollow()) }
+        return progress > COLLAPSE_COMMIT
+    }
+    fun releaseDismiss(crossed: Boolean, velocity: Float, range: Float) {
+        val pullVelocity = velocity / range
+        val commit = crossed || pullVelocity > 2f
+        scope.launch {
+            if (commit) {
+                IslandHaptics.commit(context)
+                dismissPull.animateTo(1f, IslandMotion.collapseCommit())
+                actions.onDismissIsland()
+            } else {
+                dismissPull.animateTo(0f, IslandMotion.release(), initialVelocity = pullVelocity)
+            }
         }
     }
     val focusedItem = state.focused
@@ -953,11 +987,6 @@ private fun IslandRootContent(
             queuePresence.value * (1f - queueBelow.value * 2f).coerceIn(0f, 1f) * (1f - collapse.value).coerceIn(0f, 1f)
         })
     }
-    val pillBond = remember {
-        LiquidBond("pill", presence = {
-            queuePresence.value * ((queueBelow.value - 0.3f) / 0.7f).coerceIn(0f, 1f) * (1f - collapse.value).coerceIn(0f, 1f) * pillGate()
-        })
-    }
 
     var surfaceOwner by remember { mutableStateOf<String?>(null) }
     val activeOwner = if (layeredSurface) state.focusedKey else surfaceOwner
@@ -1013,6 +1042,7 @@ private fun IslandRootContent(
 
     CompositionLocalProvider(
         LocalLiquidField provides liquidField,
+        LocalDismissPull provides remember { { dismissPull.value } },
         LocalIslandCellSize provides spec.cellSize,
         LocalBubbleIconFraction provides (0.72f + ((6.dp - spec.contentGap) * 2) / spec.compactHeight).coerceIn(0.5f, 0.82f),
         LocalIslandIconColor provides iconColor,
@@ -1058,6 +1088,7 @@ private fun IslandRootContent(
                 }
             }
         }
+        LiquidBridges(liquidField)
         val pillGapPx = with(density) { 8.dp.roundToPx() }
         AnimatedVisibility(
             visible = queueShown,
@@ -1131,7 +1162,6 @@ private fun IslandRootContent(
                     interactive = stage == IslandStage.Expanded,
                     outlineColor = outlineFor(1f),
                     outlineThickness = spec.outlineThickness,
-                    bond = pillBond,
                     accent = focusedItem?.queueAccent,
                     reversed = bubbleRight,
                     onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
@@ -1169,7 +1199,7 @@ private fun IslandRootContent(
                     .layout { measurable, constraints ->
                         val w = visibleWidth()
                         val surfaceStart = surfaceLeft(w)
-                        val bubbleStart = if (bubbleTucking) liveBubbleX(w) else bubbleX(w)
+                        val bubbleStart = pulledBubbleX(if (bubbleTucking) liveBubbleX(w) else bubbleX(w))
                         val left = minOf(bubbleStart, surfaceStart)
                         val right = maxOf(bubbleStart + sideWidthLive(), surfaceStart + w)
                         val body = measurable.measure(Constraints.fixed((right - left).coerceAtLeast(0), compactHeightPx.roundToInt()))
@@ -1254,7 +1284,7 @@ private fun IslandRootContent(
                     outlineThickness = spec.outlineThickness,
                     maxIcons = bubbleMaxIcons,
                     overflow = lastCatchUp?.overflow ?: com.sameerasw.essentials.island.model.QueueOverflow.Number,
-                    spread = { catchUpAnim.value },
+                    spread = { catchUpAnim.value * (1f - dismissPull.value.coerceIn(0f, 1f)) },
                     gatherToEnd = spec.growDirection <= 0,
                     side = if (spec.growDirection == 0) ::bubbleSide else null,
                     sideTarget = bubbleRight,
@@ -1264,10 +1294,10 @@ private fun IslandRootContent(
                             if (bubbleOnlyLayout) {
                                 IntOffset((windowWidth / 2 - sideWidthLive() / 2 + dragX.value).roundToInt(), surfaceTopPx - hideLift().roundToInt())
                             } else {
-                                IntOffset(liveBubbleX(visibleWidth()) + dragX.value.roundToInt(), surfaceTopPx - (surfaceTopPx * bond + hideLift()).roundToInt())
+                                IntOffset(pulledBubbleX(liveBubbleX(visibleWidth())) + dragX.value.roundToInt(), surfaceTopPx - (surfaceTopPx * bond + hideLift()).roundToInt())
                             }
                         }
-                        .liquid(bubbleLiquid)
+                        .liquid(bubbleLiquid) { dismissPull.value <= 0f }
                         .graphicsLayer {
                             val absorbing = bubbleTucking && bubbleAbsorbing
                             val fades = bubbleOnlyLayout || stage == IslandStage.Hidden || bubbleTucking
@@ -1277,13 +1307,14 @@ private fun IslandRootContent(
                                 else -> 1f
                             }
                             alpha = (1f - (abs(dragX.value) / maxDrag).coerceIn(0f, 0.8f)) * appear
-                            val appearScale = if (fades && !absorbing) 0.6f + 0.4f * appear else 1f
+                            val appearScale = if (fades && !absorbing && dismissPull.value <= 0f) 0.6f + 0.4f * appear else 1f
                             scaleX = appearScale
                             scaleY = appearScale
                             val bubbleW = sideWidthLive().coerceAtLeast(1).toFloat()
                             val gatherX = (bubbleSizePx / 2f / bubbleW).coerceIn(0f, 1f)
                             val leftOrigin = if (spec.growDirection <= 0) 1f - gatherX else gatherX
                             transformOrigin = TransformOrigin(leftOrigin + (gatherX - leftOrigin) * bubbleSide(), 0.5f)
+                            if (dismissPull.value >= DISMISS_TUCKED) alpha = 0f
                         }
                         .pointerInput(Unit) {
                             detectTapGestures {
@@ -1296,28 +1327,60 @@ private fun IslandRootContent(
                                 }
                             }
                         }
-                        .pointerInput(Unit) {
+                        .pointerInput(spec.swipeDismiss, towardCamera, stage) {
+                            val collapseRange = 120.dp.toPx()
+                            val tracker = VelocityTracker()
+                            val itemDirection = if (spec.swipeDismiss) -towardCamera else towardCamera
+                            var islandSwipe: Boolean? = null
+                            var travelled = 0f
+                            var crossed = false
                             detectHorizontalDragGestures(
+                                onDragStart = {
+                                    tracker.resetTracking()
+                                    islandSwipe = null
+                                    travelled = 0f
+                                    crossed = false
+                                },
                                 onHorizontalDrag = { change, amount ->
+                                    val toIsland = islandSwipe ?: (spec.swipeDismiss && stage == IslandStage.Compact && amount * towardCamera > 0f)
+                                    islandSwipe = toIsland
+                                    if (toIsland) {
+                                        change.consume()
+                                        travelled += amount * towardCamera
+                                        tracker.addPosition(change.uptimeMillis, Offset(travelled, 0f))
+                                        val now = dragDismiss(travelled.coerceAtLeast(0f), collapseRange)
+                                        if (now != crossed) {
+                                            crossed = now
+                                            if (now) IslandHaptics.thresholdReached(context) else IslandHaptics.thresholdLeft(context)
+                                        }
+                                        return@detectHorizontalDragGestures
+                                    }
                                     if (liveBubble.onDismiss == null) return@detectHorizontalDragGestures
                                     change.consume()
                                     val next = dragX.value + amount
-                                    val lo = if (towardCamera > 0f) -with(density) { 8.dp.toPx() } else -maxDrag
-                                    val hi = if (towardCamera > 0f) maxDrag else with(density) { 8.dp.toPx() }
+                                    val lo = if (itemDirection > 0f) -with(density) { 8.dp.toPx() } else -maxDrag
+                                    val hi = if (itemDirection > 0f) maxDrag else with(density) { 8.dp.toPx() }
                                     scope.launch { dragX.snapTo(next.coerceIn(lo, hi)) }
                                 },
                                 onDragEnd = {
+                                    if (islandSwipe == true) {
+                                        releaseDismiss(crossed, tracker.calculateVelocity().x, collapseRange)
+                                        return@detectHorizontalDragGestures
+                                    }
                                     scope.launch {
-                                        if (dragX.value * towardCamera > threshold) {
+                                        if (dragX.value * itemDirection > threshold) {
                                             IslandHaptics.tap(context)
-                                            dragX.animateTo(towardCamera * maxDrag, motionTween(100))
+                                            dragX.animateTo(itemDirection * maxDrag, motionTween(100))
                                             liveBubble.onDismiss?.invoke()
                                         } else {
                                             dragX.animateTo(0f, IslandMotion.float())
                                         }
                                     }
                                 },
-                                onDragCancel = { scope.launch { dragX.animateTo(0f, IslandMotion.float()) } },
+                                onDragCancel = {
+                                    if (islandSwipe == true) releaseDismiss(false, 0f, collapseRange)
+                                    scope.launch { dragX.animateTo(0f, IslandMotion.float()) }
+                                },
                             )
                         },
                 )
@@ -1345,7 +1408,11 @@ private fun IslandRootContent(
                 }
                 .offset { IntOffset(shake.value.roundToInt(), (-edgeShift.floatValue - surfaceTopPx * bond - hideLift()).roundToInt()) }
                 .compactJelly(jelly, jellyRangePx)
-                .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f))
+                .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f)) { dismissPull.value <= 0f }
+                .graphicsLayer {
+                    scaleX = 1f - vanish.value
+                    scaleY = 1f - vanish.value
+                }
                 .drawBehind {
                     if (bond <= 0f) return@drawBehind
                     val f = compactHeightPx * 0.4f * bond
@@ -1448,7 +1515,8 @@ private fun IslandRootContent(
                     val baseH = if (hiding && holdSize[1] > 0) holdSize[1] else preH
                     val heightProgress = (squash.value / 0.4f).coerceIn(0f, 1f)
                     val widthProgress = ((squash.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
-                    val w = lerp(baseW, minSurfaceWidth, widthProgress)
+                    val pulled = dismissPull.value.coerceIn(0f, 1f)
+                    val w = lerp(lerp(baseW, minSurfaceHeight, widthProgress), minSurfaceHeight, pulled)
                     val h = lerp(baseH, minSurfaceHeight, heightProgress).coerceAtLeast(minSurfaceHeight)
                     if (!hiding) {
                         holdSize[0] = preW
@@ -1477,7 +1545,8 @@ private fun IslandRootContent(
                         spec.growDirection < 0 -> w - child.width
                         else -> (w - child.width) / 2
                     }
-                    layout(w, h) { child.place(childX, 0) }
+                    val heldX = childX + ((restingShiftPx() + spec.growDirection * (w - cameraSlotPx) / 2f) * pulled).roundToInt()
+                    layout(w, h) { child.place(heldX, 0) }
                 }
                 .onSizeChanged { surfaceSize = it }
                 .layout { measurable, constraints ->
@@ -1563,14 +1632,25 @@ private fun IslandRootContent(
                         onLongPress = { handleLongPress(null) },
                     )
                 }
-                .pointerInput(stage) {
+                .pointerInput(stage, spec.swipeDismiss, spec.growDirection, cameraSlotPx) {
                     if (stage != IslandStage.Compact) return@pointerInput
+                    val collapseRange = 120.dp.toPx()
                     detectCompactGestures(
                         gestures = { actions.compactGestures },
                         jelly = jelly,
                         scope = scope,
                         context = context,
                         isBlocked = { compactLongPressed },
+                        cameraDirection = { startX ->
+                            val toCamera = windowWidth / 2f - surfaceLeft(size.width) - startX
+                            when {
+                                !spec.swipeDismiss || abs(toCamera) <= cameraSlotPx / 2f -> 0f
+                                toCamera > 0f -> 1f
+                                else -> -1f
+                            }
+                        },
+                        onDismissDrag = { pulled -> dragDismiss(pulled, collapseRange) },
+                        onDismissRelease = { crossed, velocity -> releaseDismiss(crossed, velocity, collapseRange) },
                     )
                 }
                 .pointerInput(stage) {
@@ -2024,7 +2104,8 @@ private fun IslandRootContent(
                     Box(
                         Modifier.layout { measurable, constraints ->
                             val p = measurable.measure(Constraints(maxHeight = constraints.maxHeight))
-                            previewCompactSize[0] = p.width.coerceAtLeast(minSurfaceWidth)
+                            val empty = state.arrangement.visibleItems.isEmpty() && state.sideBubble == null
+                            previewCompactSize[0] = if (empty) 0 else p.width.coerceAtLeast(minSurfaceWidth)
                             previewCompactSize[1] = p.height
                             layout(p.width, p.height) { p.place(0, 0) }
                         },
@@ -2093,6 +2174,8 @@ private fun bondedShape(progress: Float, compactHeightPx: Float, expandedCornerP
         return Outline.Rounded(RoundRect(size.toRect(), top, top, bottom, bottom))
     }
 }
+
+private const val VANISH_MS = 220
 
 private fun lerp(a: Int, b: Int, t: Float): Int = (a + (b - a) * t).roundToInt()
 
