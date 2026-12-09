@@ -1365,6 +1365,7 @@ object FeatureRegistry {
                 iconRes = R.drawable.rounded_downloading_24,
                 category = R.string.cat_system,
                 description = R.string.feat_live_updates_desc,
+                isBeta = true,
                 permissionKeys = listOf("NOTIFICATION_LISTENER", "POST_NOTIFICATIONS"),
                 searchableSettings =
                     listOf(
