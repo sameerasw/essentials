@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -65,11 +66,10 @@ fun IslandAttachmentSlot(
     fun visible(): Float = (seam() * 1.6f).coerceIn(0f, 1f) * (1f - latestCollapse() * 2f).coerceIn(0f, 1f)
     var heightPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
-    val corner = with(density) {
-        if (heightPx > 0) minOf(IslandAttachment.CORNER, (heightPx / 2f).toDp()) else IslandAttachment.CORNER
-    }
+    val corner = spec.expandedCorner
     val cornerPx = with(density) { corner.toPx() }
     val seamCornerPx = with(density) { IslandAttachment.SEAM_CORNER.toPx() }
+    val minHeightPx = (cornerPx + seamCornerPx).roundToInt()
     fun topCornerPx(): Float = cornerPx + (minOf(seamCornerPx, cornerPx) - cornerPx) * seam()
     val outlineShape = RoundedCornerShape(
         topStart = IslandAttachment.SEAM_CORNER,
@@ -105,9 +105,10 @@ fun IslandAttachmentSlot(
             )
         }
         Box(
-            Modifier
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
                 .layout { measurable, constraints ->
-                    val p = measurable.measure(Constraints(minWidth = widthPx, maxWidth = widthPx))
+                    val p = measurable.measure(Constraints(minWidth = widthPx, maxWidth = widthPx, minHeight = minHeightPx))
                     layout(constraints.maxWidth, constraints.maxHeight) {
                         p.placeWithLayer((centerX() - p.width / 2f).roundToInt(), top().roundToInt()) {
                             alpha = visible()
@@ -137,7 +138,7 @@ fun IslandAttachmentSlot(
                 positionMs = positionMs,
                 modifier = Modifier.matchParentSize(),
             )
-            current.content(widthPx, settled)
+            current.content(widthPx, settled, cornerPx)
         }
     }
 }
