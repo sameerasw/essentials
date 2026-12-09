@@ -65,6 +65,8 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
+import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
 import com.sameerasw.essentials.ui.modifiers.whatsNewFeature
 import com.sameerasw.essentials.utils.ColorUtil
 import com.sameerasw.essentials.utils.HapticUtil
@@ -118,6 +120,8 @@ fun FeatureCard(
     val view = LocalView.current
     var showMenu by remember { mutableStateOf(false) }
     var translationSheetKey by remember { mutableStateOf<String?>(null) }
+    val taggedCopyLink = rememberCopyLinkAction(modifier)
+    val copyLinkAction = onCopyLink ?: taggedCopyLink
 
     val menuState = com.sameerasw.essentials.ui.state.LocalMenuStateManager.current
     androidx.compose.runtime.DisposableEffect(showMenu) {
@@ -468,22 +472,11 @@ fun FeatureCard(
                     )
                 }
 
-                if (onCopyLink != null) {
-                    SegmentedDropdownMenuItem(
-                        text = {
-                            TranslatableText(R.string.action_copy_link)
-                        },
-                        onClick = {
-                            showMenu = false
-                            onCopyLink()
-                        },
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(id = R.drawable.rounded_link_24),
-                                contentDescription = null,
-                            )
-                        },
-                    )
+                if (copyLinkAction != null) {
+                    CopyLinkMenuItem {
+                        showMenu = false
+                        copyLinkAction()
+                    }
                 }
 
                 if (onHelpClick != null) {

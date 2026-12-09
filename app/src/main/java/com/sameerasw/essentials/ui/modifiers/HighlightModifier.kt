@@ -33,7 +33,7 @@ fun Modifier.highlight(
     current: String?,
     color: Color = Color.Unspecified,
     shape: Shape = RectangleShape,
-): Modifier = whatsNewSetting(key).highlight(current == key, color, shape)
+): Modifier = linkKey(key).whatsNewSetting(key).highlight(current == key, color, shape)
 
 fun Modifier.highlight(
     enabled: Boolean,

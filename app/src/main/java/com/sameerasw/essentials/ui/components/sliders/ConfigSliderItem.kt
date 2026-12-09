@@ -53,6 +53,9 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.translation.TranslationManager
 import com.sameerasw.essentials.translation.ui.TranslationBottomSheet
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
+import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
+import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
 import com.sameerasw.essentials.utils.HapticUtil
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -87,6 +90,7 @@ fun ConfigSliderItem(
     var showMenu by remember { mutableStateOf(false) }
     var showValueEntry by remember { mutableStateOf(false) }
     var translationSheetKey by remember { mutableStateOf<String?>(null) }
+    val copyLinkAction = rememberCopyLinkAction(modifier)
 
     val decimals = allowDecimals
 
@@ -101,7 +105,7 @@ fun ConfigSliderItem(
                     onClick = {},
                     onLongClick =
                         when {
-                            isTranslationModeActive -> {
+                            isTranslationModeActive || copyLinkAction != null -> {
                                 {
                                     HapticUtil.performVirtualKeyHaptic(view)
                                     showMenu = true
@@ -183,14 +187,37 @@ fun ConfigSliderItem(
                     expanded = showMenu,
                     onDismissRequest = { showMenu = false },
                 ) {
-                    com.sameerasw.essentials.translation.ui.TranslationMenuItems(
-                        title = title,
-                        description = finalDescription,
-                        onSelectKey = { key ->
+                    if (enabled) {
+                        SegmentedDropdownMenuItem(
+                            text = { TranslatableText(R.string.action_set_value) },
+                            onClick = {
+                                showMenu = false
+                                showValueEntry = true
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.rounded_numbers_24),
+                                    contentDescription = null,
+                                )
+                            },
+                        )
+                    }
+                    if (copyLinkAction != null) {
+                        CopyLinkMenuItem {
                             showMenu = false
-                            translationSheetKey = key
-                        },
-                    )
+                            copyLinkAction()
+                        }
+                    }
+                    if (isTranslationModeActive) {
+                        com.sameerasw.essentials.translation.ui.TranslationMenuItems(
+                            title = title,
+                            description = finalDescription,
+                            onSelectKey = { key ->
+                                showMenu = false
+                                translationSheetKey = key
+                            },
+                        )
+                    }
                 }
             }
         }
