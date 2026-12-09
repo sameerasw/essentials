@@ -313,6 +313,24 @@
             android:excludeFromRecents="true" />
 
         <activity
+            android:name=".ui.activities.DeepLinkActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="essentials"
+                    android:host="open" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".FeatureSettingsActivity"
             android:exported="false"
             android:label="@string/label_feature_settings"

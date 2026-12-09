@@ -106,7 +106,7 @@ object SearchRegistry {
                     icon = icon.iconRes,
                     featureKey = "Statusbar icons",
                     parentFeature = context.getString(R.string.feat_statusbar_icons_title),
-                    targetSettingHighlightKey = title,
+                    targetSettingHighlightKey = icon.id,
                     keywords =
                         icon.blacklistNames +
                             listOf(

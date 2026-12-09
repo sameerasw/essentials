@@ -11,6 +11,7 @@ package com.sameerasw.essentials.ui.composables
 
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.navigation.LocalSelectedFeatureIds
 import com.sameerasw.essentials.ui.navigation.LocalListPaneWidth
 import androidx.compose.foundation.layout.width
@@ -71,16 +72,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.fragment.app.FragmentActivity
-import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.modes.ModesController
 import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.essentials.domain.registry.PermissionRegistry
 import com.sameerasw.essentials.domain.registry.QSTileRegistry
-import com.sameerasw.essentials.ui.activities.PixelSearchbarSettingsActivity
-import com.sameerasw.essentials.ui.activities.WallpaperActivity
-import com.sameerasw.essentials.ui.activities.YourAndroidActivity
 import com.sameerasw.essentials.ui.components.FavoriteCarousel
 import com.sameerasw.essentials.ui.components.buttons.ListExpandToggleButton
 import com.sameerasw.essentials.ui.core.cards.FeatureCard
@@ -1369,52 +1366,7 @@ private fun RecentSearchesSection(
                     onToggle = {},
                     onClick = {
                         viewModel.addRecentSearch(result)
-                        val feature = allFeatures.find { it.id == result.featureKey }
-                        if (feature != null) {
-                            val targetFeatureKey =
-                                if (feature.searchTargetFeatureId != null) {
-                                    feature.searchTargetFeatureId
-                                } else if (!feature.hasMoreSettings && feature.parentFeatureId != null) {
-                                    feature.parentFeatureId
-                                } else {
-                                    feature.id
-                                }
-                            val highlightKey =
-                                if (!feature.hasMoreSettings && feature.parentFeatureId != null) {
-                                    feature.id
-                                } else {
-                                    result.targetSettingHighlightKey
-                                }
-                            BiometricSecurityHelper.runWithAuth(
-                                activity = context as FragmentActivity,
-                                feature = feature,
-                                action = {
-                                    val intent =
-                                        if (targetFeatureKey == "LiveWallpaper" || targetFeatureKey == "Daily Wallpaper") {
-                                            Intent(
-                                                context,
-                                                com.sameerasw.essentials.ui.activities.WallpaperActivity::class.java,
-                                            ).apply {
-                                                putExtra(
-                                                    "tab",
-                                                    if (targetFeatureKey == "LiveWallpaper") "live" else "daily",
-                                                )
-                                            }
-                                        } else {
-                                            Intent(
-                                                context,
-                                                FeatureSettingsActivity::class.java,
-                                            ).apply {
-                                                putExtra("feature", targetFeatureKey)
-                                                highlightKey?.let {
-                                                    putExtra("highlight_setting", it)
-                                                }
-                                            }
-                                        }
-                                    context.startActivity(intent)
-                                },
-                            )
-                        }
+                        Destinations.openFeature(context, result.featureKey, result.targetSettingHighlightKey)
                     },
                     iconRes = result.icon ?: R.drawable.rounded_settings_24,
                     showToggle = false,
@@ -1518,93 +1470,7 @@ private fun SearchResultsSection(
                             onToggle = {},
                             onClick = {
                                 viewModel.addRecentSearch(result)
-                                val feature = allFeatures.find { it.id == result.featureKey }
-                                if (feature != null) {
-                                    val targetFeatureKey =
-                                        if (feature.searchTargetFeatureId != null) {
-                                            feature.searchTargetFeatureId
-                                        } else if (!feature.hasMoreSettings && feature.parentFeatureId != null) {
-                                            feature.parentFeatureId
-                                        } else {
-                                            feature.id
-                                        }
-                                    val highlightKey =
-                                        if (!feature.hasMoreSettings && feature.parentFeatureId != null) {
-                                            feature.id
-                                        } else {
-                                            result.targetSettingHighlightKey
-                                        }
-                                    BiometricSecurityHelper.runWithAuth(
-                                        activity = context as FragmentActivity,
-                                        feature = feature,
-                                        action = {
-                                            val intent =
-                                                if (targetFeatureKey == "Pixel Searchbar") {
-                                                    Intent(
-                                                        context,
-                                                        PixelSearchbarSettingsActivity::class.java,
-                                                    )
-                                                } else if (targetFeatureKey == "LiveWallpaper" || targetFeatureKey == "Daily Wallpaper") {
-                                                    Intent(
-                                                        context,
-                                                        WallpaperActivity::class.java,
-                                                    ).apply {
-                                                        putExtra(
-                                                            "tab",
-                                                            if (targetFeatureKey == "LiveWallpaper") "live" else "daily",
-                                                        )
-                                                    }
-                                                } else if (targetFeatureKey == "App updates") {
-                                                    Intent(
-                                                        context,
-                                                        YourAndroidActivity::class.java,
-                                                    )
-                                                } else {
-                                                    Intent(
-                                                        context,
-                                                        FeatureSettingsActivity::class.java,
-                                                    ).apply {
-                                                        putExtra("feature", targetFeatureKey)
-                                                        highlightKey?.let {
-                                                            putExtra("highlight_setting", it)
-                                                        }
-                                                    }
-                                                }
-                                            context.startActivity(intent)
-                                        },
-                                    )
-                                } else {
-                                    val intent =
-                                        if (result.featureKey == "Pixel Searchbar") {
-                                            Intent(
-                                                context,
-                                                PixelSearchbarSettingsActivity::class.java,
-                                            )
-                                        } else if (result.featureKey == "LiveWallpaper" || result.featureKey == "Daily Wallpaper") {
-                                            Intent(
-                                                context,
-                                                WallpaperActivity::class.java,
-                                            ).apply {
-                                                putExtra(
-                                                    "tab",
-                                                    if (result.featureKey == "LiveWallpaper") "live" else "daily",
-                                                )
-                                            }
-                                        } else if (result.featureKey == "App updates") {
-                                            Intent(
-                                                context,
-                                                YourAndroidActivity::class.java,
-                                            )
-                                        } else {
-                                            Intent(context, FeatureSettingsActivity::class.java).apply {
-                                                putExtra("feature", result.featureKey)
-                                                result.targetSettingHighlightKey?.let {
-                                                    putExtra("highlight_setting", it)
-                                                }
-                                            }
-                                        }
-                                    context.startActivity(intent)
-                                }
+                                Destinations.openFeature(context, result.featureKey, result.targetSettingHighlightKey)
                             },
                             iconRes = result.icon ?: R.drawable.rounded_settings_24,
                             modifier = Modifier.padding(horizontal = 0.dp, vertical = 0.dp),

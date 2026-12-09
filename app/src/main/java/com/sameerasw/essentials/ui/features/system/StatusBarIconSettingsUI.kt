@@ -253,10 +253,8 @@ fun StatusBarIconSettingsUI(
                                         ?.let { stringResource(it) },
                                 modifier =
                                     Modifier.highlight(
-                                        highlightSetting ==
-                                            context.getString(
-                                                icon.displayNameRes,
-                                            ),
+                                        highlightSetting == icon.id ||
+                                            highlightSetting == context.getString(icon.displayNameRes),
                                     ),
                             )
                         }
