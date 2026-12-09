@@ -290,6 +290,7 @@ class MainViewModel : ViewModel() {
     val isIslandNotifKeepProgress = mutableStateOf(true)
     val islandLandscapeTopSpacing = mutableFloatStateOf(0f)
     val isIslandDismissOnOutside = mutableStateOf(false)
+    val isIslandBriefAppSearch = mutableStateOf(false)
     val isIslandGestureHints = mutableStateOf(true)
     val isIslandHideLiveUpdates = mutableStateOf(false)
     val isIslandHideStatusBarInsets = mutableStateOf(false)
@@ -2722,6 +2723,7 @@ class MainViewModel : ViewModel() {
         isIslandNotifKeepProgress.value = settingsRepository.isIslandNotifKeepProgressEnabled()
         islandLandscapeTopSpacing.floatValue = settingsRepository.getIslandLandscapeTopSpacing()
         isIslandDismissOnOutside.value = settingsRepository.isIslandDismissOnOutsideEnabled()
+        isIslandBriefAppSearch.value = settingsRepository.isIslandBriefAppSearchEnabled()
         isIslandGestureHints.value = settingsRepository.isIslandGestureHintsEnabled()
         isIslandHideLiveUpdates.value = settingsRepository.isIslandHideLiveUpdatesEnabled()
         isIslandHideStatusBarInsets.value = settingsRepository.isIslandHideStatusBarInsetsEnabled()
@@ -6357,6 +6359,11 @@ class MainViewModel : ViewModel() {
     fun setIslandDismissOnOutside(enabled: Boolean) {
         isIslandDismissOnOutside.value = enabled
         settingsRepository.setIslandDismissOnOutsideEnabled(enabled)
+    }
+
+    fun setIslandBriefAppSearch(enabled: Boolean) {
+        isIslandBriefAppSearch.value = enabled
+        settingsRepository.setIslandBriefAppSearchEnabled(enabled)
     }
 
     fun setIslandGestureHints(enabled: Boolean) {

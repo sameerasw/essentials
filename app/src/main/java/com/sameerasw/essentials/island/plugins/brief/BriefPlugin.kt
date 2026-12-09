@@ -2,6 +2,11 @@ package com.sameerasw.essentials.island.plugins.brief
 
 import com.sameerasw.essentials.island.state.IslandStillness
 import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.essentials.island.plugins.brief.search.BRIEF_SEARCH_KEY
+import com.sameerasw.essentials.island.plugins.brief.search.BriefAppSearch
+import com.sameerasw.essentials.island.plugins.brief.search.BriefSearchChip
+import com.sameerasw.essentials.island.plugins.brief.search.PullToSearch
+import com.sameerasw.essentials.island.plugins.brief.search.claimDrag
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 
@@ -22,6 +27,11 @@ import com.sameerasw.essentials.island.ui.SurfaceBackdrop
 import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import kotlin.math.abs
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionScope
 import android.content.IntentFilter
 import android.os.PowerManager
 import androidx.compose.runtime.DisposableEffect
@@ -54,8 +64,6 @@ import com.sameerasw.essentials.island.ui.components.MarqueeText
 import android.provider.CalendarContract
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import com.sameerasw.essentials.island.ui.IslandMotion
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
@@ -65,10 +73,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.input.pointer.positionChange
-import androidx.compose.foundation.gestures.horizontalDrag
-import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.mutableStateOf
@@ -104,7 +108,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
@@ -171,6 +174,7 @@ class BriefPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
         SettingsRepository.KEY_ISLAND_BRIEF_EVENT_COUNT,
         SettingsRepository.KEY_ISLAND_ALARM_WINDOW_HOURS,
+        SettingsRepository.KEY_ISLAND_BRIEF_APP_SEARCH,
     )
 
     override fun refresh() {
@@ -190,6 +194,7 @@ class BriefPlugin : BaseIslandPlugin() {
             context.checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
         val twoLineHeader = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER, false)
         val showSeconds = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS, false)
+        val appSearch = settings.isIslandBriefAppSearchEnabled()
         ctx?.scope?.launch(Dispatchers.IO) {
             BriefDevicesCache.dateFormat()
             BriefDevicesCache.settings(context)
@@ -206,7 +211,7 @@ class BriefPlugin : BaseIslandPlugin() {
                 compact = listOf(CompactCell("brief.placeholder") {}),
                 expanded = ExpandedContent { scope ->
                     BriefExpanded(
-                        scope, iconStyle, devicesIconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, twoLineHeader, showSeconds,
+                        scope, iconStyle, devicesIconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, twoLineHeader, showSeconds, appSearch,
                         onOpenLivePlayer = { ctx?.request?.invoke(PluginRequest.Expand(MediaPlugin.ITEM_KEY)) },
                         onRequestExpand = { ctx?.request?.invoke(PluginRequest.Expand(it)) },
                     ) { open ->
@@ -224,6 +229,7 @@ class BriefPlugin : BaseIslandPlugin() {
     }
 }
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun BriefExpanded(
     scope: IslandExpandedScope,
@@ -238,6 +244,7 @@ private fun BriefExpanded(
     showGlow: Boolean,
     twoLineHeader: Boolean,
     showSeconds: Boolean,
+    appSearch: Boolean,
     onOpenLivePlayer: () -> Unit,
     onRequestExpand: (String) -> Unit,
     onPageOpenChanged: ((() -> Unit)?) -> Unit,
@@ -254,6 +261,7 @@ private fun BriefExpanded(
                 BriefPage.Player -> media?.open
                 is BriefPage.Event -> ({ openEvent(context, current.event) })
                 is BriefPage.Remote -> null
+                BriefPage.Search -> null
             },
         )
     }
@@ -262,7 +270,8 @@ private fun BriefExpanded(
     }
     
     val pageShape = RoundedCornerShape(scope.spec.expandedCorner)
-    Box(propagateMinConstraints = true) {
+    SharedTransitionScope { sharedModifier ->
+    Box(propagateMinConstraints = true, modifier = sharedModifier) {
         if (!SurfaceBackdrop { BriefBackground(page, media, showGlow, scope, Modifier.fillMaxSize()) }) {
             BriefBackground(page, media, showGlow, scope, Modifier.matchParentSize())
         }
@@ -270,15 +279,27 @@ private fun BriefExpanded(
             targetState = page,
             transitionSpec = {
                 val forward = targetState != BriefPage.Overview
-                (slideInHorizontally { if (forward) it / 3 else -it / 3 } + fadeIn()) togetherWith
-                    (slideOutHorizontally { if (forward) -it / 3 else it / 3 } + fadeOut()) using
+                val pulled = targetState == BriefPage.Search
+                val content = if (pulled || initialState == BriefPage.Search) {
+                    (slideInVertically { if (pulled) -it / 4 else it / 4 } + fadeIn()) togetherWith
+                        (slideOutVertically { if (pulled) it / 4 else -it / 4 } + fadeOut())
+                } else {
+                    (slideInHorizontally(initialOffsetX = { if (forward) it / 3 else -it / 3 }) + fadeIn()) togetherWith
+                        (slideOutHorizontally(targetOffsetX = { if (forward) -it / 3 else it / 3 }) + fadeOut())
+                }
+                content using
                     SizeTransform(clip = false) { _, _ -> motionSpring(stiffness = IslandMotion.STIFFNESS, dampingRatio = IslandMotion.DAMPING) }
             },
             label = "brief",
         ) { target ->
+            val searchMorph = Modifier.sharedBounds(
+                rememberSharedContentState(BRIEF_SEARCH_KEY),
+                animatedVisibilityScope = this@AnimatedContent,
+                clipInOverlayDuringTransition = OverlayClip(RoundedCornerShape(50)),
+            )
             Box(propagateMinConstraints = true, modifier = Modifier.clip(pageShape)) {
                 when (target) {
-                    BriefPage.Overview -> BriefOverview(
+                    BriefPage.Overview -> PullToSearch(appSearch, scope, searchMorph, leaving = transition.targetState == EnterExitState.PostExit, onOpen = { page = BriefPage.Search }) { BriefOverview(
                         scope = scope,
                         iconStyle = iconStyle,
                         devicesIconStyle = devicesIconStyle,
@@ -291,6 +312,7 @@ private fun BriefExpanded(
                         media = media,
                         twoLineHeader = twoLineHeader,
                         showSeconds = showSeconds,
+                        onSearchClick = if (appSearch) ({ page = BriefPage.Search }) else null,
                         onEventClick = { page = BriefPage.Event(it) },
                         onPlayerClick = { if (IslandMediaState.live.value) onOpenLivePlayer() else page = BriefPage.Player },
                         onCardClick = { page = BriefPage.Remote(it) },
@@ -298,7 +320,10 @@ private fun BriefExpanded(
                             val item = entry.item
                             if (item.expanded != null) onRequestExpand(item.key) else item.onOpen?.invoke()
                         },
-                    )
+                    ) }
+                    BriefPage.Search -> SwipeBackPage(scope, onBack = { page = BriefPage.Overview }) {
+                        BriefAppSearch(scope, searchMorph, onBack = { page = BriefPage.Overview })
+                    }
                     is BriefPage.Event -> SwipeBackPage(scope, onBack = { page = BriefPage.Overview }) {
                         BriefEventDetail(target.event, showGlow, scope)
                     }
@@ -331,6 +356,7 @@ private fun BriefExpanded(
             }
         }
     }
+    }
 }
 
 @Composable
@@ -348,6 +374,7 @@ private fun BriefBackground(
             BriefPage.Overview -> if (media?.playing == true) 1f else 0f
             is BriefPage.Event -> 0f
             is BriefPage.Remote -> 0f
+            BriefPage.Search -> 0f
         },
         motionTween(400),
         label = "briefArt",
@@ -375,6 +402,7 @@ private sealed interface BriefPage {
     data class Event(val event: UpcomingCalendarEvent) : BriefPage
     data object Player : BriefPage
     data class Remote(val cardKey: String) : BriefPage
+    data object Search : BriefPage
 }
 
 @Composable
@@ -394,20 +422,13 @@ private fun SwipeBackPage(scope: IslandExpandedScope, onBack: () -> Unit, conten
             }
             .pointerInput(Unit) {
                 awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
-                        if (over > 0f) {
-                            change.consume()
-                            coroutineScope.launch { offset.snapTo(over) }
-                        }
+                    val released = claimDrag(
+                        accept = { it.x > 0f && abs(it.x) >= abs(it.y) },
+                        onClaim = { scope.keepAlive() },
+                    ) { total ->
+                        coroutineScope.launch { offset.snapTo(total.x.coerceAtLeast(0f)) }
                     } ?: return@awaitEachGesture
-                    scope.keepAlive()
-                    val completed = horizontalDrag(start.id) { change ->
-                        val amount = change.positionChange().x
-                        change.consume()
-                        coroutineScope.launch { offset.snapTo((offset.value + amount).coerceAtLeast(0f)) }
-                    }
-                    if (completed && offset.value > backThreshold) {
+                    if (released && offset.value > backThreshold) {
                         IslandHaptics.commit(context)
                         onBack()
                     } else {
@@ -472,6 +493,7 @@ private fun BriefOverview(
     media: MediaSnapshot?,
     twoLineHeader: Boolean,
     showSeconds: Boolean,
+    onSearchClick: (() -> Unit)?,
     onEventClick: (UpcomingCalendarEvent) -> Unit,
     onPlayerClick: () -> Unit,
     onCardClick: (String) -> Unit,
@@ -568,6 +590,7 @@ private fun BriefOverview(
                     }
                 },
                 end = {
+                    onSearchClick?.let { BriefSearchChip(accent, it) }
                     if (!twoLineHeader) {
                         alarm?.let {
                             BriefAlarmChip(NextAlarm.format(context, it.triggerTime, withPeriod = false), accent)

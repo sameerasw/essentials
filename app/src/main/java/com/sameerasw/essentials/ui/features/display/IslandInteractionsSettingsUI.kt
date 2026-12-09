@@ -200,6 +200,18 @@ fun IslandInteractionsSettingsUI(
             )
 
             IconToggleItem(
+                iconRes = R.drawable.rounded_search_24,
+                title = stringResource(R.string.island_brief_app_search_title),
+                description = stringResource(R.string.island_brief_app_search_desc),
+                isChecked = viewModel.isIslandBriefAppSearch.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandBriefAppSearch(checked)
+                },
+                modifier = Modifier.highlight("island_brief_app_search", highlightSetting),
+            )
+
+            IconToggleItem(
                 iconRes = R.drawable.rounded_lightbulb_24,
                 title = stringResource(R.string.island_gesture_hints_title),
                 isChecked = viewModel.isIslandGestureHints.value,
