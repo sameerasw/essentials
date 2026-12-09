@@ -90,6 +90,7 @@ fun FeatureCard(
     isPinned: Boolean = false,
     onPinToggle: (() -> Unit)? = null,
     onHelpClick: (() -> Unit)? = null,
+    onCopyLink: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     additionalMenuItems: (@Composable (onDismiss: () -> Unit) -> Unit)? = null,
     customTrailingContent: (@Composable () -> Unit)? = null,
@@ -461,6 +462,24 @@ fun FeatureCard(
                                     painterResource(
                                         id = if (isPinned) R.drawable.rounded_bookmark_remove_24 else R.drawable.rounded_bookmark_24,
                                     ),
+                                contentDescription = null,
+                            )
+                        },
+                    )
+                }
+
+                if (onCopyLink != null) {
+                    SegmentedDropdownMenuItem(
+                        text = {
+                            TranslatableText(R.string.action_copy_link)
+                        },
+                        onClick = {
+                            showMenu = false
+                            onCopyLink()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_link_24),
                                 contentDescription = null,
                             )
                         },
