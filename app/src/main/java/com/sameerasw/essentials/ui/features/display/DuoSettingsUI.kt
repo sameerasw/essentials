@@ -578,6 +578,22 @@ fun DuoSettingsUI(
                 },
                 modifier = Modifier.highlight("duo_hide_on_shade", highlightSetting),
             )
+            AnimatedVisibility(
+                visible = viewModel.isIslandEnabled.value && viewModel.isIslandDismissible.value,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_visibility_24,
+                    title = stringResource(R.string.duo_show_when_island_dismissed_title),
+                    isChecked = viewModel.isDuoShowWhenIslandDismissed.value,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setDuoShowWhenIslandDismissed(checked)
+                    },
+                    modifier = Modifier.highlight("duo_show_when_island_dismissed", highlightSetting),
+                )
+            }
             IconToggleItem(
                 iconRes = R.drawable.rounded_fullscreen_portrait_24,
                 title = stringResource(R.string.keep_in_full_screen_title),

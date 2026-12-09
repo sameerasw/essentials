@@ -1129,6 +1129,11 @@ object FeatureRegistry {
                 searchableSettings =
                     listOf(
                         SearchSetting(
+                            R.string.island_dismissible_title,
+                            R.string.island_section_interactions,
+                            "island_dismissible",
+                        ),
+                        SearchSetting(
                             R.string.island_dismiss_direction_title,
                             R.string.island_section_interactions,
                             "island_dismiss_direction",

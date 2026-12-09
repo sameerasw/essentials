@@ -67,6 +67,8 @@ class IslandController(
     var onStageChanged: ((IslandStage) -> Unit)? = null
     var onStateChanged: ((IslandUiState) -> Unit)? = null
     var onAutoExpand: (() -> Unit)? = null
+    var isDismissed = false
+        private set
 
     var collapseAnimator: ((commit: () -> Unit) -> Unit)? = null
     private var collapsing = false
@@ -194,6 +196,20 @@ class IslandController(
 
     fun relayout() = recompute()
 
+    fun dismissIsland() {
+        if (isDismissed) return
+        isDismissed = true
+        clearFocus()
+        recompute()
+    }
+
+    fun restoreIsland(): Boolean {
+        if (!isDismissed) return false
+        isDismissed = false
+        recompute()
+        return _state.value.stage != IslandStage.Hidden
+    }
+
     fun setSuppressed(value: Boolean) {
         if (suppressed == value) return
         suppressed = value
@@ -275,7 +291,7 @@ class IslandController(
     fun collapse() {
         val animator = collapseAnimator
         val stage = _state.value.stage
-        if (animator == null || (stage != IslandStage.Expanded && stage != IslandStage.Line)) {
+        if (animator == null || isDismissed || (stage != IslandStage.Expanded && stage != IslandStage.Line)) {
             collapseNow()
             return
         }
@@ -461,14 +477,20 @@ class IslandController(
             items.isEmpty() -> IslandStage.Hidden
             expandedKey != null -> IslandStage.Expanded
             peekKey != null -> IslandStage.Line
+            isDismissed -> IslandStage.Hidden
             arrangement.visibleItems.isEmpty() && bubbleOwner == null && merged == null -> IslandStage.Hidden
             else -> IslandStage.Compact
         }
         val previous = _state.value.stage
-        val bubble = merged ?: bubbleOwner?.sideBubble
-        val bubbleKey = if (merged != null) MERGED_BUBBLE_KEY else bubbleOwner?.key
-        _state.value = IslandUiState(stage, items, arrangement, focusedKey, bubble, bubbleKey)
-        val shownKeys = arrangement.visibleItems + listOfNotNull(bubbleOwner?.key, mediaItem?.key.takeIf { mediaBubble != null }, focusedKey)
+        val shownArrangement = if (isDismissed) CompactArrangement.Empty else arrangement
+        val bubble = (merged ?: bubbleOwner?.sideBubble).takeUnless { isDismissed }
+        val bubbleKey = (if (merged != null) MERGED_BUBBLE_KEY else bubbleOwner?.key).takeUnless { isDismissed }
+        _state.value = IslandUiState(stage, items, shownArrangement, focusedKey, bubble, bubbleKey)
+        val shownKeys = if (isDismissed) {
+            listOfNotNull(focusedKey).toSet()
+        } else {
+            arrangement.visibleItems + listOfNotNull(bubbleOwner?.key, mediaItem?.key.takeIf { mediaBubble != null }, focusedKey)
+        }
         IslandItemsState.publish(items, shownKeys)
         IslandItemsState.publishPresence(itemsBySource, shownKeys)
         if (previous != stage) onStageChanged?.invoke(stage)

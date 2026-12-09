@@ -390,6 +390,8 @@ class ScreenOffAccessibilityService :
                 lockWallpaperAlbumArtHandler.updateState()
             } else if (key?.startsWith("duo_") == true ||
                 key == SettingsRepository.KEY_DUO_ENABLED ||
+                key == SettingsRepository.KEY_ISLAND_ENABLED ||
+                key == SettingsRepository.KEY_ISLAND_DISMISSIBLE ||
                 key == SettingsRepository.KEY_ENABLE_UNSUPPORTED_FEATURES
             ) {
                 duoOverlayHandler.updateState()
@@ -470,6 +472,8 @@ class ScreenOffAccessibilityService :
         }
         islandOverlayHandler.onCameraOccupiedChanged = { duoOverlayHandler.setIslandVisible(it) }
         duoOverlayHandler.openBrief = { islandOverlayHandler.openBrief() }
+        islandOverlayHandler.onDismissedChanged = { duoOverlayHandler.setIslandDismissed(it) }
+        duoOverlayHandler.showIsland = { islandOverlayHandler.showDismissed() }
         statusGlanceHandler = StatusGlanceHandler(this)
         statusBarSectionsDebugHandler = com.sameerasw.essentials.services.handlers.StatusBarSectionsDebugHandler(this)
         lockscreenShortcutsHandler = LockscreenShortcutsHandler(this, flashlightHandler)

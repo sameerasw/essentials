@@ -183,6 +183,7 @@ class MainViewModel : ViewModel() {
     val isDuoIslandCombined = mutableStateOf(false)
     val isDuoTapForBrief = mutableStateOf(false)
     val isDuoHideOnShade = mutableStateOf(false)
+    val isDuoShowWhenIslandDismissed = mutableStateOf(false)
     val isDuoKeepInFullscreen = mutableStateOf(false)
     val isDuoDisableInteractionsInFullscreen = mutableStateOf(false)
     val isDuoAutoDetect = mutableStateOf(true)
@@ -278,6 +279,7 @@ class MainViewModel : ViewModel() {
     val isIslandSecondaryBubble = mutableStateOf(true)
     val islandMaxItems = mutableStateOf(2)
     val isIslandAlwaysGestures = mutableStateOf(false)
+    val isIslandDismissible = mutableStateOf(true)
     val islandLandscapeTopSpacing = mutableFloatStateOf(0f)
     val isIslandDismissOnOutside = mutableStateOf(false)
     val isIslandGestureHints = mutableStateOf(true)
@@ -2683,6 +2685,7 @@ class MainViewModel : ViewModel() {
         isIslandSecondaryBubble.value = settingsRepository.isIslandSecondaryBubbleEnabled()
         islandMaxItems.value = settingsRepository.getIslandMaxItems()
         isIslandAlwaysGestures.value = settingsRepository.isIslandAlwaysGesturesEnabled()
+        isIslandDismissible.value = settingsRepository.isIslandDismissibleEnabled()
         islandLandscapeTopSpacing.floatValue = settingsRepository.getIslandLandscapeTopSpacing()
         isIslandDismissOnOutside.value = settingsRepository.isIslandDismissOnOutsideEnabled()
         isIslandGestureHints.value = settingsRepository.isIslandGestureHintsEnabled()
@@ -2704,6 +2707,7 @@ class MainViewModel : ViewModel() {
         isDuoIslandCombined.value = settingsRepository.isDuoIslandCombinedSetting()
         isDuoTapForBrief.value = settingsRepository.isDuoTapForBriefEnabled()
         isDuoHideOnShade.value = settingsRepository.isDuoHideOnShadeEnabled()
+        isDuoShowWhenIslandDismissed.value = settingsRepository.isDuoShowWhenIslandDismissedEnabled()
         isDuoKeepInFullscreen.value = settingsRepository.isDuoKeepInFullscreenEnabled()
         isDuoDisableInteractionsInFullscreen.value = settingsRepository.isDuoDisableInteractionsInFullscreenEnabled()
         isIslandShowCaffeinate.value = settingsRepository.isIslandShowCaffeinateEnabled()
@@ -6005,6 +6009,11 @@ class MainViewModel : ViewModel() {
         settingsRepository.setDuoHideOnShadeEnabled(enabled)
     }
 
+    fun setDuoShowWhenIslandDismissed(enabled: Boolean) {
+        isDuoShowWhenIslandDismissed.value = enabled
+        settingsRepository.setDuoShowWhenIslandDismissedEnabled(enabled)
+    }
+
     fun setDuoTapForBrief(enabled: Boolean) {
         isDuoTapForBrief.value = enabled
         settingsRepository.setDuoTapForBriefEnabled(enabled)
@@ -6301,6 +6310,11 @@ class MainViewModel : ViewModel() {
     fun setIslandLandscapeTopSpacing(value: Float) {
         islandLandscapeTopSpacing.floatValue = value
         settingsRepository.setIslandLandscapeTopSpacing(value)
+    }
+
+    fun setIslandDismissible(enabled: Boolean) {
+        isIslandDismissible.value = enabled
+        settingsRepository.setIslandDismissibleEnabled(enabled)
     }
 
     fun setIslandAlwaysGestures(enabled: Boolean) {

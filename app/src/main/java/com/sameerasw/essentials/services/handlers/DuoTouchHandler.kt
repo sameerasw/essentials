@@ -49,6 +49,7 @@ class DuoTouchHandler(
     var cameraRadiusPx: Float = 36f
     var ringRadiusScale: Float = 1.0f
     var openBrief: (() -> Unit)? = null
+    var showIsland: (() -> Unit)? = null
 
     private var downX: Float = 0f
     private var downY: Float = 0f
@@ -229,7 +230,12 @@ class DuoTouchHandler(
                     isSoundModeTriggered ||
                     isVolumeOrBrightnessAdjusted
 
-                if (!didPerformAnyGesture && totalDist < touchSlopPx && elapsed < 350L) {
+                val isTap = !didPerformAnyGesture && totalDist < touchSlopPx && elapsed < 350L
+                val islandTap = showIsland
+                if (isTap && islandTap != null) {
+                    HapticUtil.performHapticForService(service, HapticFeedbackType.CLICK)
+                    islandTap()
+                } else if (isTap) {
                     val doubleTapAction = settingsRepository.getDuoDoubleTapAction()
                     val tapAction = if (settingsRepository.isDuoTapForBriefActive() && openBrief != null) null else settingsRepository.getDuoTapAction()
                     val briefTap = openBrief?.takeIf { settingsRepository.isDuoTapForBriefActive() }

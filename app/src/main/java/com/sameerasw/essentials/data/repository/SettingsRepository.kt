@@ -575,6 +575,7 @@ class SettingsRepository(
         const val KEY_DUO_ISLAND_COMBINED = "duo_island_combined"
         const val KEY_DUO_TAP_FOR_BRIEF = "duo_tap_for_brief"
         const val KEY_DUO_HIDE_ON_SHADE = "duo_hide_on_shade"
+        const val KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED = "duo_show_when_island_dismissed"
         const val KEY_DUO_KEEP_IN_FULLSCREEN = "duo_keep_in_fullscreen"
         const val KEY_DUO_DISABLE_INTERACTIONS_IN_FULLSCREEN = "duo_disable_interactions_in_fullscreen"
         const val KEY_DUO_USE_AUTO_DETECT = "duo_use_auto_detect"
@@ -765,6 +766,7 @@ class SettingsRepository(
         const val KEY_ISLAND_SECONDARY_BUBBLE = "island_secondary_bubble"
         const val KEY_ISLAND_MAX_ITEMS = "island_max_items"
         const val KEY_ISLAND_ALWAYS_GESTURES = "island_always_gestures"
+        const val KEY_ISLAND_DISMISSIBLE = "island_dismissible"
         const val KEY_ISLAND_DISMISS_ON_OUTSIDE = "island_dismiss_on_outside"
         const val KEY_ISLAND_GESTURE_HINTS = "island_gesture_hints"
         const val KEY_ISLAND_HIDE_LIVE_UPDATES = "island_hide_live_updates"
@@ -4286,6 +4288,13 @@ class SettingsRepository(
 
     fun setDuoHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_ON_SHADE, enabled)
 
+    fun isDuoShowWhenIslandDismissedEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, false)
+
+    fun setDuoShowWhenIslandDismissedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, enabled)
+
+    fun isDuoOnlyWhenIslandDismissed(): Boolean =
+        isDuoEnabled() && isIslandEnabled() && isIslandDismissibleEnabled() && isDuoShowWhenIslandDismissedEnabled()
+
     fun isDuoKeepInFullscreenEnabled(): Boolean = getBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, false)
 
     fun setDuoKeepInFullscreenEnabled(enabled: Boolean) = putBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, enabled)
@@ -5047,6 +5056,10 @@ class SettingsRepository(
     fun isIslandAlwaysGesturesEnabled(): Boolean = getBoolean(KEY_ISLAND_ALWAYS_GESTURES, false)
 
     fun setIslandAlwaysGesturesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALWAYS_GESTURES, enabled)
+
+    fun isIslandDismissibleEnabled(): Boolean = getBoolean(KEY_ISLAND_DISMISSIBLE, true)
+
+    fun setIslandDismissibleEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DISMISSIBLE, enabled)
 
     fun getIslandMaxItems(): Int = getDisplayInt(KEY_ISLAND_MAX_ITEMS, 2).coerceIn(1, 6)
 

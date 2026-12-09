@@ -341,6 +341,7 @@ class DuoOverlayHandler(
         private set
 
     private var isIslandVisible = false
+    private var isIslandDismissed = false
     private var isShadeExpanded = false
 
     fun setShadeExpanded(expanded: Boolean) {
@@ -360,6 +361,15 @@ class DuoOverlayHandler(
         }
     }
 
+    fun setIslandDismissed(dismissed: Boolean) {
+        mainHandler.post {
+            if (isIslandDismissed == dismissed) return@post
+            isIslandDismissed = dismissed
+            overlayView?.isYieldingToIsland = shouldYieldToIsland()
+            if (settingsRepository.isDuoOnlyWhenIslandDismissed()) updateState()
+        }
+    }
+
     private fun matchedIslandColor(): Int? =
         if (isIslandVisible && settingsRepository.isDuoMatchIslandColorsEnabled()) {
             com.sameerasw.essentials.island.ui.IslandColorBridge.color
@@ -367,7 +377,9 @@ class DuoOverlayHandler(
             null
         }
 
-    private fun shouldYieldToIsland(): Boolean = isIslandVisible && settingsRepository.isDuoIslandCombined()
+    private fun shouldYieldToIsland(): Boolean =
+        (isIslandVisible && settingsRepository.isDuoIslandCombined()) ||
+            (settingsRepository.isDuoOnlyWhenIslandDismissed() && !isIslandDismissed)
 
     fun setFullscreen(fullscreen: Boolean) {
         if (isFullscreen != fullscreen) {
@@ -385,6 +397,7 @@ class DuoOverlayHandler(
             settingsRepository.isDuoDisableInteractionsInFullscreenEnabled()
 
     var openBrief: (() -> Unit)? = null
+    var showIsland: (() -> Unit)? = null
 
     fun init() {
         windowManager = service.getSystemService(AccessibilityService.WINDOW_SERVICE) as? WindowManager
@@ -990,13 +1003,16 @@ class DuoOverlayHandler(
                 unregisterTimeReceiver()
             }
 
-            val isTouchEnabled = !hideForOrientation && !shouldBlockTouchForFullscreen() && (settingsRepository.getDuoTapAction() != null ||
+            val onlyWhenDismissed = settingsRepository.isDuoOnlyWhenIslandDismissed()
+            val hasGestures = settingsRepository.getDuoTapAction() != null ||
                 settingsRepository.isDuoTapForBriefActive() ||
                 settingsRepository.getDuoDoubleTapAction() != null ||
                 settingsRepository.getDuoLongPressAction() != null ||
                 settingsRepository.getDuoSwipeDownAction() != null ||
                 settingsRepository.getDuoSlideMode() != "none" ||
-                settingsRepository.isDuoSlideTrackEnabled())
+                settingsRepository.isDuoSlideTrackEnabled()
+            val isTouchEnabled = !hideForOrientation && !shouldBlockTouchForFullscreen() &&
+                if (onlyWhenDismissed) isIslandDismissed else hasGestures
 
             if (isTouchEnabled) {
                 if (duoTouchHandler == null) {
@@ -1009,6 +1025,7 @@ class DuoOverlayHandler(
                     this.cameraRadiusPx = cameraRadiusPx
                     this.ringRadiusScale = settingsRepository.getDuoRingRadius()
                     this.openBrief = this@DuoOverlayHandler.openBrief
+                    this.showIsland = this@DuoOverlayHandler.showIsland.takeIf { onlyWhenDismissed }
                 }
 
                 if (touchAnchorView == null) {

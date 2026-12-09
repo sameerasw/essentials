@@ -208,13 +208,23 @@ class IslandCoordinator(
 
     private val hiddenGestures = HiddenGestureDetector(
         context = service,
-        gestures = { compactGestures },
-        onTap = { if (settings.isIslandBriefEnabled()) openBrief() },
+        gestures = { if (settings.isIslandAlwaysGesturesEnabled()) compactGestures else CompactGestures.None },
+        onTap = { showDismissed() },
         onFeedback = { controller.setFeedbackActive(it) },
     )
 
     private fun syncGestureHitbox() {
-        windowHost.setAlwaysGestures(running && settings.isIslandAlwaysGesturesEnabled() && !isContentSuppressed)
+        val duoTakesTap = settings.isDuoOnlyWhenIslandDismissed() &&
+            !(settings.isFoldableDevice() && settings.isDuoHiddenInCurrentOrientation())
+        val wanted = settings.isIslandAlwaysGesturesEnabled() || (controller.isDismissed && !duoTakesTap)
+        windowHost.setAlwaysGestures(running && wanted && !isContentSuppressed)
+    }
+
+    fun showDismissed() {
+        mainHandler.post {
+            if (isContentSuppressed) return@post
+            if (!controller.restoreIsland()) openBriefIfEnabled()
+        }
     }
 
     private val actions = object : IslandActions {
@@ -223,6 +233,7 @@ class IslandCoordinator(
         override fun onLongPress(itemKey: String?) = controller.onLongPress(itemKey)
         override fun onCollapse() = controller.collapse()
         override fun onDismiss(): Boolean = controller.dismissFocused()
+        override fun onDismissIsland() = controller.dismissIsland()
         override fun onInteraction() {
             pokeStillness()
             controller.onUserInteraction()
@@ -294,6 +305,7 @@ class IslandCoordinator(
         controller.onStateChanged = { state ->
             reportCameraOccupied(state.stage != IslandStage.Hidden && !(state.stage == IslandStage.Compact && state.arrangement.visibleItems.isEmpty()))
             publishSideLimits()
+            reportDismissed(controller.isDismissed && state.stage == IslandStage.Hidden)
         }
         settings.setIslandPreviewRingEnabled(false)
         settings.setIslandPreviewStage(SettingsRepository.ISLAND_PREVIEW_STAGE_AUTO)
@@ -311,6 +323,16 @@ class IslandCoordinator(
         if (occupied == lastCameraOccupied) return
         lastCameraOccupied = occupied
         onCameraOccupiedChanged?.invoke(occupied)
+    }
+
+    var onDismissedChanged: ((Boolean) -> Unit)? = null
+    private var lastDismissed = false
+
+    private fun reportDismissed(dismissed: Boolean) {
+        if (dismissed == lastDismissed) return
+        lastDismissed = dismissed
+        syncGestureHitbox()
+        onDismissedChanged?.invoke(dismissed)
     }
 
     private fun reportVisibility(visible: Boolean) {
@@ -340,6 +362,7 @@ class IslandCoordinator(
 
     fun updateState() {
         mainHandler.post {
+            if (!settings.isIslandEnabled()) controller.restoreIsland()
             val shouldRun = settings.isIslandEnabled() && !isWindowSuppressed
             if (shouldRun) start() else stop(animate = true)
             if (running) {
@@ -706,6 +729,7 @@ class IslandCoordinator(
     }
 
     private fun applyPreviewStage() {
+        if (settings.getIslandPreviewStage() != SettingsRepository.ISLAND_PREVIEW_STAGE_AUTO) controller.restoreIsland()
         mainHandler.post {
             if (!running) return@post
             val stage = settings.getIslandPreviewStage()
@@ -875,6 +899,7 @@ class IslandCoordinator(
             cameraPresence = if (geo.hasSlot) 1f else 0f,
             landscape = isLandscape,
             bondEdge = alwaysBond || (!geo.hasCamera && settings.isIslandBondEdgeEnabled()),
+            swipeDismiss = settings.isIslandDismissibleEnabled(),
             bondKeepGap = alwaysBond && geo.hasSlot && settings.isIslandBondKeepGapEnabled(),
             bondRemoveGap = alwaysBond && geo.hasSlot && !settings.isIslandBondKeepGapEnabled(),
             bondScale = settings.getIslandBondScale(),
@@ -1113,7 +1138,13 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_KEEP_IN_FULLSCREEN, SettingsRepository.KEY_ISLAND_DISABLE_INTERACTIONS_IN_FULLSCREEN -> updateState()
             SettingsRepository.KEY_ISLAND_HIDE_PORTRAIT,
             SettingsRepository.KEY_ISLAND_HIDE_LANDSCAPE -> updateState()
-            SettingsRepository.KEY_ISLAND_ALWAYS_GESTURES -> syncGestureHitbox()
+            SettingsRepository.KEY_ISLAND_ALWAYS_GESTURES, SettingsRepository.KEY_DUO_ENABLED,
+            SettingsRepository.KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED -> syncGestureHitbox()
+            SettingsRepository.KEY_ISLAND_DISMISSIBLE -> {
+                if (!settings.isIslandDismissibleEnabled()) controller.restoreIsland()
+                if (running) applyConfig()
+                syncGestureHitbox()
+            }
             SettingsRepository.KEY_ISLAND_PREFER_STILL -> pokeStillness()
             SettingsRepository.KEY_ISLAND_PRIORITY_ORDER, SettingsRepository.KEY_ISLAND_PROVIDERS -> if (running) reloadPriorities()
             SettingsRepository.KEY_ISLAND_DYNAMIC_HIDE_STATUS_BAR, SettingsRepository.KEY_ISLAND_COMPACT_HIDE_STATUS_BAR,

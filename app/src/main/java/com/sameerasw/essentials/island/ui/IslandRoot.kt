@@ -148,6 +148,7 @@ interface IslandActions {
     fun onLongPress(itemKey: String?)
     fun onCollapse()
     fun onDismiss(): Boolean
+    fun onDismissIsland() {}
     fun onOpenFocused()
     fun onInteraction()
     fun onHold(held: Boolean) {}
@@ -1558,7 +1559,7 @@ private fun IslandRootContent(
                         onLongPress = { handleLongPress(null) },
                     )
                 }
-                .pointerInput(stage) {
+                .pointerInput(stage, spec.swipeDismiss, spec.growDirection, cameraSlotPx) {
                     if (stage != IslandStage.Compact) return@pointerInput
                     detectCompactGestures(
                         gestures = { actions.compactGestures },
@@ -1566,6 +1567,15 @@ private fun IslandRootContent(
                         scope = scope,
                         context = context,
                         isBlocked = { compactLongPressed },
+                        cameraDirection = { startX ->
+                            val toCamera = windowWidth / 2f - surfaceLeft(size.width) - startX
+                            when {
+                                !spec.swipeDismiss || abs(toCamera) <= cameraSlotPx / 2f -> 0f
+                                toCamera > 0f -> 1f
+                                else -> -1f
+                            }
+                        },
+                        onDismiss = actions::onDismissIsland,
                     )
                 }
                 .pointerInput(stage) {
@@ -2019,7 +2029,8 @@ private fun IslandRootContent(
                     Box(
                         Modifier.layout { measurable, constraints ->
                             val p = measurable.measure(Constraints(maxHeight = constraints.maxHeight))
-                            previewCompactSize[0] = p.width.coerceAtLeast(minSurfaceWidth)
+                            val empty = state.arrangement.visibleItems.isEmpty() && state.sideBubble == null
+                            previewCompactSize[0] = if (empty) 0 else p.width.coerceAtLeast(minSurfaceWidth)
                             previewCompactSize[1] = p.height
                             layout(p.width, p.height) { p.place(0, 0) }
                         },
