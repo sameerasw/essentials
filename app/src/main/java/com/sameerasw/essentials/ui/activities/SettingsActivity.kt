@@ -14,6 +14,7 @@ import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.ui.navigation.AppRoutes
 import com.sameerasw.essentials.BuildConfig
@@ -168,7 +169,10 @@ import java.util.Locale
 private fun Modifier.settingRow(
     key: String,
     current: String?,
-): Modifier = whatsNewSetting(key, WhatsNewRegistry.SETTINGS).highlight(current == key)
+): Modifier =
+    linkKey(key, AppSettingsRegistry.FEATURE_KEY)
+        .whatsNewSetting(key, WhatsNewRegistry.SETTINGS)
+        .highlight(current == key)
 
 class SettingsActivity : android.app.Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -53,6 +53,8 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.translation.TranslationManager
 import com.sameerasw.essentials.translation.ui.TranslationBottomSheet
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
+import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
 import com.sameerasw.essentials.utils.HapticUtil
 
 val LocalIconToggleStatus = androidx.compose.runtime.compositionLocalOf<(@Composable () -> Unit)?> { null }
@@ -113,8 +115,9 @@ fun IconToggleItem(
         }
     }
 
+    val copyLinkAction = rememberCopyLinkAction(modifier)
     val onLongClickAction: (() -> Unit)? =
-        if (isTranslationModeActive) {
+        if (isTranslationModeActive || copyLinkAction != null) {
             {
                 HapticUtil.performVirtualKeyHaptic(view)
                 showMenu = true
@@ -128,14 +131,22 @@ fun IconToggleItem(
             expanded = showMenu,
             onDismissRequest = { showMenu = false },
         ) {
-            com.sameerasw.essentials.translation.ui.TranslationMenuItems(
-                title = title,
-                description = finalDescription,
-                onSelectKey = { key ->
+            if (isTranslationModeActive) {
+                com.sameerasw.essentials.translation.ui.TranslationMenuItems(
+                    title = title,
+                    description = finalDescription,
+                    onSelectKey = { key ->
+                        showMenu = false
+                        translationSheetKey = key
+                    },
+                )
+            }
+            if (copyLinkAction != null) {
+                CopyLinkMenuItem {
                     showMenu = false
-                    translationSheetKey = key
-                },
-            )
+                    copyLinkAction()
+                }
+            }
         }
     }
 
