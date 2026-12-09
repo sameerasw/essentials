@@ -21,6 +21,7 @@ import android.app.Activity
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
 import com.sameerasw.essentials.ui.navigation.BottomBarSpec
 import com.sameerasw.essentials.ui.navigation.AppRoutes
+import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.navigation.findFragmentActivity
 import com.sameerasw.essentials.ui.navigation.AppRoute
 import android.os.Build
@@ -1014,6 +1015,7 @@ private fun FeatureSettingsContent(
                                         },
                                         isPinned = pinnedFeatureKeys.contains(child.id),
                                         onPinToggle = { viewModel.togglePinFeature(child.id) },
+                                        onCopyLink = { Destinations.copyLink(context, child.id) },
                                         onHelpClick =
                                             if (child.aboutDescription != null) {
                                                 {

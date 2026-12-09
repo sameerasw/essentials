@@ -2426,4 +2426,5 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
+    <string name="action_copy_link">Copy link</string>
 </resources>

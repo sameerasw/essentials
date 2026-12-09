@@ -1171,6 +1171,7 @@ fun SetupFeatures(
                                             onPinToggle = {
                                                 viewModel.togglePinFeature(feature.id)
                                             },
+                                            onCopyLink = { Destinations.copyLink(context, feature.id) },
                                             onHelpClick =
                                                 if (feature.aboutDescription != null) {
                                                     {
@@ -1379,6 +1380,7 @@ private fun RecentSearchesSection(
                     onPinToggle = {
                         viewModel.togglePinFeature(result.featureKey)
                     },
+                    onCopyLink = { Destinations.copyLink(context, result.featureKey, result.targetSettingHighlightKey) },
                 )
             }
         }
@@ -1491,6 +1493,7 @@ private fun SearchResultsSection(
                             onPinToggle = {
                                 viewModel.togglePinFeature(result.featureKey)
                             },
+                            onCopyLink = { Destinations.copyLink(context, result.featureKey, result.targetSettingHighlightKey) },
                         )
                     }
                 }
