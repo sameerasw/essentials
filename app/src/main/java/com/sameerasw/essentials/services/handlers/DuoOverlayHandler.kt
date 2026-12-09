@@ -61,6 +61,7 @@ import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.utils.NetworkUtil
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.DuoOverlayView
+import com.sameerasw.essentials.utils.LauncherUtils
 import com.sameerasw.essentials.utils.FlashlightUtil
 import com.sameerasw.essentials.island.service.SharedOverlayWindow
 import com.sameerasw.essentials.utils.OverlayHelper
@@ -296,6 +297,25 @@ class DuoOverlayHandler(
     }
     private var isTimeReceiverRegistered = false
 
+    private var foregroundPackage: String? = null
+    private var isOnLauncher = false
+
+    fun onForegroundPackage(packageName: String?) {
+        if (packageName == null || packageName == foregroundPackage) return
+        foregroundPackage = packageName
+        val onLauncher = packageName == LauncherUtils.currentLauncher(service)
+        if (onLauncher == isOnLauncher) return
+        isOnLauncher = onLauncher
+        mainHandler.post { overlayView?.showTime = shouldShowTime() }
+    }
+
+    private fun shouldShowTime(): Boolean {
+        if (!settingsRepository.isDuoShowTimeEnabled()) return false
+        if (!isOnLauncher || !settingsRepository.isDuoHideTimeOnLauncherEnabled()) return true
+        val keyguard = service.getSystemService(Context.KEYGUARD_SERVICE) as? android.app.KeyguardManager
+        return isScreenOff || keyguard?.isKeyguardLocked == true
+    }
+
     private fun updateCurrentTime() {
         val is24Hour = DateFormat.is24HourFormat(service)
         val pattern = if (is24Hour) "H:mm" else "h:mm"
@@ -412,6 +432,7 @@ class DuoOverlayHandler(
 
     fun onUserPresent() {
         overlayView?.isLockedHidden = shouldHideForLock()
+        overlayView?.showTime = shouldShowTime()
     }
 
     private fun shouldHideForLock(): Boolean =
@@ -971,7 +992,7 @@ class DuoOverlayHandler(
                 this.isBatteryPercentageOnlyColored = settingsRepository.isDuoBatteryPercentageOnlyColoredEnabled()
                 this.showNetworks = settingsRepository.isDuoShowNetworksEnabled()
                 this.isDifferentiateWifi = settingsRepository.isDuoDifferentiateWifiEnabled()
-                this.showTime = settingsRepository.isDuoShowTimeEnabled()
+                this.showTime = shouldShowTime()
                 this.showMedia = settingsRepository.isDuoShowMediaEnabled()
                 this.isRotateAlbumArt = settingsRepository.isDuoRotateAlbumArtEnabled()
                 this.showProgress = settingsRepository.isDuoShowProgressEnabled()

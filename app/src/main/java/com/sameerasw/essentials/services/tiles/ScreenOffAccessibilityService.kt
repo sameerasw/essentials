@@ -837,6 +837,7 @@ class ScreenOffAccessibilityService :
     private fun applyDetectedPackage(detectedPackage: String) {
         appFlowHandler.onPackageChanged(detectedPackage)
         screenshotShareCleanupHandler.onForegroundPackage(appFlowHandler.currentPackage)
+        duoOverlayHandler.onForegroundPackage(appFlowHandler.currentPackage)
         islandOverlayHandler.onForegroundPackage(detectedPackage)
         islandOverlayHandler.updateConsciousGateState()
     }

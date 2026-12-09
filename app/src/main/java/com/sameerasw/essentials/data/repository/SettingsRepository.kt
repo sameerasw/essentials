@@ -612,6 +612,7 @@ class SettingsRepository(
         const val KEY_DUO_SHOW_NETWORKS = "duo_show_networks"
         const val KEY_DUO_DIFFERENTIATE_WIFI = "duo_differentiate_wifi"
         const val KEY_DUO_SHOW_TIME = "duo_show_time"
+        const val KEY_DUO_HIDE_TIME_ON_LAUNCHER = "duo_hide_time_on_launcher"
         const val KEY_DUO_SHOW_MEDIA = "duo_show_media"
         const val KEY_DUO_ROTATE_ALBUM_ART = "duo_rotate_album_art"
         const val KEY_DUO_SHOW_PROGRESS = "duo_show_progress"
@@ -4513,6 +4514,8 @@ class SettingsRepository(
 
     fun isDuoShowTimeEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_TIME, false)
     fun setDuoShowTimeEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_TIME, enabled)
+    fun isDuoHideTimeOnLauncherEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_TIME_ON_LAUNCHER, false)
+    fun setDuoHideTimeOnLauncherEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_TIME_ON_LAUNCHER, enabled)
 
     fun isDuoShowMediaEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_MEDIA, true)
     fun setDuoShowMediaEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_MEDIA, enabled)

@@ -220,6 +220,7 @@ class MainViewModel : ViewModel() {
     val isDuoShowNetworks = mutableStateOf(true)
     val isDuoDifferentiateWifi = mutableStateOf(true)
     val isDuoShowTime = mutableStateOf(false)
+    val isDuoHideTimeOnLauncher = mutableStateOf(false)
     val isDuoShowMedia = mutableStateOf(true)
     val isDuoRotateAlbumArt = mutableStateOf(false)
     val isDuoShowProgress = mutableStateOf(true)
@@ -2629,6 +2630,7 @@ class MainViewModel : ViewModel() {
         isDuoShowNetworks.value = settingsRepository.isDuoShowNetworksEnabled()
         isDuoDifferentiateWifi.value = settingsRepository.isDuoDifferentiateWifiEnabled()
         isDuoShowTime.value = settingsRepository.isDuoShowTimeEnabled()
+        isDuoHideTimeOnLauncher.value = settingsRepository.isDuoHideTimeOnLauncherEnabled()
         isDuoShowMedia.value = settingsRepository.isDuoShowMediaEnabled()
         isDuoRotateAlbumArt.value = settingsRepository.isDuoRotateAlbumArtEnabled()
         isDuoShowProgress.value = settingsRepository.isDuoShowProgressEnabled()
@@ -5944,6 +5946,11 @@ class MainViewModel : ViewModel() {
     fun setDuoDifferentiateWifi(enabled: Boolean) {
         isDuoDifferentiateWifi.value = enabled
         settingsRepository.setDuoDifferentiateWifiEnabled(enabled)
+    }
+
+    fun setDuoHideTimeOnLauncher(enabled: Boolean) {
+        isDuoHideTimeOnLauncher.value = enabled
+        settingsRepository.setDuoHideTimeOnLauncherEnabled(enabled)
     }
 
     fun setDuoShowTime(enabled: Boolean) {
