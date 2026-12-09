@@ -99,7 +99,9 @@ Leverage the rich design system components in `app/src/main/java/com/sameerasw/e
 
 ### 10. Universal Search Integration (`FeatureRegistry.kt`)
 - Register configurable settings in `FeatureRegistry.kt` using `SearchSetting(...)` entries.
-- Attach `Modifier.highlight(highlightSetting == "key")` to composables so universal search can smoothly navigate to and highlight target items.
+- Attach `Modifier.highlight(highlightSetting == "key")` to composables so universal search can smoothly navigate to and highlight target items. The highlighted item is scrolled into view automatically.
+- Route to features with `Destinations.openFeature` / `Destinations.featureRoute` instead of building intents by hand.
+- Deep links come for free: every feature gets `https://sameerasw.com/essentials/open/<feature-slug>/<setting-key>` (or `essentials://open/...`), handled by `DeepLinks` and `DeepLinkActivity`. Run `DeepLinksTest` to catch slug collisions (fix with `DeepLinks.slugOverrides`) and to regenerate `docs/DEEP_LINKS.md`. If a feature id is renamed, add the old slug to `DeepLinks.legacySlugs`.
 
 ---
 

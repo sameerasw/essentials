@@ -14,6 +14,8 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.repeatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -24,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
+import kotlinx.coroutines.delay
 
 fun Modifier.highlight(
     key: String,
@@ -48,9 +51,12 @@ fun Modifier.highlight(
             }
 
         val alpha = remember { Animatable(0f) }
+        val bringIntoViewRequester = remember { BringIntoViewRequester() }
 
         LaunchedEffect(enabled) {
             if (enabled) {
+                delay(300)
+                bringIntoViewRequester.bringIntoView()
                 alpha.animateTo(
                     targetValue = 0.7f,
                     animationSpec =
@@ -64,7 +70,7 @@ fun Modifier.highlight(
             }
         }
 
-        this.drawWithContent {
+        this.bringIntoViewRequester(bringIntoViewRequester).drawWithContent {
             drawContent()
             val outline = shape.createOutline(size, layoutDirection, this)
             drawOutline(
