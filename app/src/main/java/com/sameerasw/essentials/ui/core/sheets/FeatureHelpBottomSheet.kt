@@ -14,7 +14,8 @@ import android.widget.Toast
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
-import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.SplitButtonDefaults
+import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.BlendMode
@@ -80,6 +81,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.FeatureTagIcon
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.media.FeatureHelpMediaViewer
+import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.utils.ColorUtil
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -203,19 +205,38 @@ fun FeatureHelpBottomSheet(
                     )
                 }
 
-                FilledIconButton(
-                    onClick = {
-                        HapticUtil.performUIHaptic(view)
-                        showBugReport = true
+                SplitButtonLayout(
+                    leadingButton = {
+                        SplitButtonDefaults.OutlinedLeadingButton(
+                            onClick = {
+                                HapticUtil.performUIHaptic(view)
+                                Destinations.copyLink(context, feature.id)
+                            },
+                            modifier = Modifier.height(40.dp),
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_link_24),
+                                contentDescription = stringResource(R.string.action_copy_link),
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     },
-                    modifier = Modifier.size(width = 52.dp, height = 40.dp),
-                    shape = CircleShape,
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.rounded_bug_report_24),
-                        contentDescription = stringResource(R.string.action_report_bug),
-                    )
-                }
+                    trailingButton = {
+                        SplitButtonDefaults.TrailingButton(
+                            onClick = {
+                                HapticUtil.performUIHaptic(view)
+                                showBugReport = true
+                            },
+                            modifier = Modifier.height(40.dp),
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_bug_report_24),
+                                contentDescription = stringResource(R.string.action_report_bug),
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    },
+                )
             }
 
             // Online Help Media 
