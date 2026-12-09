@@ -790,8 +790,18 @@ private fun IslandRootContent(
         label = "unbalancedShift",
     )
     fun restingShiftPx(): Float = maxOf(sideBubbleProgress(), unbalancedShift) * slackAnim.value / 2f * balanceSign()
-    fun catchShiftPx(): Float = restingShiftPx() * (1f - dismissPull.value.coerceIn(0f, 1f))
     val lineShift = remember { Animatable(0f) }
+    val shiftHold = remember { FloatArray(1) }
+    fun widthProgress(): Float = ((squash.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
+    fun centering(): Float {
+        val collapsing = if (currentState.arrangement.visibleItems.isEmpty()) collapse.value else 0f
+        return 1f - maxOf(dismissPull.value, widthProgress(), collapsing).coerceIn(0f, 1f)
+    }
+    fun sideShiftPx(): Int {
+        if (currentState.stage == IslandStage.Hidden) return (shiftHold[0] * (1f - widthProgress())).roundToInt()
+        shiftHold[0] = (lineShift.value + restingShiftPx()) * centering()
+        return shiftHold[0].roundToInt()
+    }
     val liveSurfaceHeight = remember { mutableIntStateOf(0) }
     val liveSurfaceWidth = remember { mutableIntStateOf(0) }
     fun visibleWidth(): Int =
@@ -799,7 +809,7 @@ private fun IslandRootContent(
     fun surfaceShiftFor(width: Int): Int =
         (spec.growDirection * (width - cameraSlotPx) / 2f * (1f - dismissPull.value.coerceIn(0f, 1f))).roundToInt()
     fun surfaceLeft(width: Int): Int = windowWidth / 2 - width / 2 + surfaceShiftFor(width) +
-        lineShift.value.roundToInt() + catchShiftPx().roundToInt()
+        sideShiftPx()
     // Bonded to the edge, the bubble closes the gap and slightly overlaps, so the liquid neck merges both into one body
     fun bondedGapPx(): Int = (bubbleGapPx * (1f - bond) - compactHeightPx * 0.08f * bond).roundToInt()
     fun lerpSide(left: Int, right: Int): Int = (left + (right - left) * bubbleSide()).roundToInt()
@@ -1402,7 +1412,7 @@ private fun IslandRootContent(
                 .layout { measurable, constraints ->
                     val p = measurable.measure(constraints)
                     layout(p.width, p.height) {
-                        val dx = surfaceShiftFor(p.width) + lineShift.value.roundToInt() + catchShiftPx().roundToInt()
+                        val dx = surfaceShiftFor(p.width) + sideShiftPx()
                         p.place(dx, 0)
                     }
                 }
@@ -1514,7 +1524,7 @@ private fun IslandRootContent(
                     val baseW = if (hiding && holdSize[0] > 0) holdSize[0] else preW
                     val baseH = if (hiding && holdSize[1] > 0) holdSize[1] else preH
                     val heightProgress = (squash.value / 0.4f).coerceIn(0f, 1f)
-                    val widthProgress = ((squash.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
+                    val widthProgress = widthProgress()
                     val pulled = dismissPull.value.coerceIn(0f, 1f)
                     val w = lerp(lerp(baseW, minSurfaceHeight, widthProgress), minSurfaceHeight, pulled)
                     val h = lerp(baseH, minSurfaceHeight, heightProgress).coerceAtLeast(minSurfaceHeight)
