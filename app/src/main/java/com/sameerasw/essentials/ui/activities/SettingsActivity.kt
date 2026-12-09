@@ -10,8 +10,10 @@
 package com.sameerasw.essentials
 
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.ui.navigation.AppRoutes
 import com.sameerasw.essentials.BuildConfig
@@ -163,6 +165,11 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+private fun Modifier.settingRow(
+    key: String,
+    current: String?,
+): Modifier = whatsNewSetting(key, WhatsNewRegistry.SETTINGS).highlight(current == key)
+
 class SettingsActivity : android.app.Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -182,6 +189,7 @@ fun SettingsContent(
     onRippleToggleEnabledWithPosition: ((Offset) -> Unit)? = null,
     onAppColorSelectedWithPosition: ((Offset) -> Unit)? = null,
     tabNameInToolbar: Boolean = false,
+    highlightSetting: String? = null,
 ) {
     val isAccessibilityEnabled by viewModel.isAccessibilityEnabled
     val isWriteSecureSettingsEnabled by viewModel.isWriteSecureSettingsEnabled
@@ -204,6 +212,9 @@ fun SettingsContent(
     val context = LocalContext.current
     val hapticMode by HapticUtil.hapticMode
     var isPermissionsExpanded by remember { mutableStateOf(expandPermissionsInitial) }
+    LaunchedEffect(highlightSetting) {
+        if (highlightSetting == AppSettingsRegistry.PERMISSIONS) isPermissionsExpanded = true
+    }
     var showUpdateSheet by remember { mutableStateOf(false) }
     val updateInfo by viewModel.updateInfo
     val isUpdateAvailable by viewModel.isUpdateAvailable
@@ -543,6 +554,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_mobile_check_24,
                 title = stringResource(R.string.label_auto_check_updates),
+                modifier = Modifier.settingRow(AppSettingsRegistry.AUTO_CHECK_UPDATES, highlightSetting),
                 description = stringResource(R.string.desc_auto_check_updates),
                 isChecked = isAutoUpdateEnabled,
                 onCheckedChange = { viewModel.setAutoUpdateEnabled(it, context) },
@@ -550,6 +562,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_experiment_24,
                 title = context.getString(R.string.check_pre_releases_label),
+                modifier = Modifier.settingRow(AppSettingsRegistry.PRE_RELEASES, highlightSetting),
                 description = context.getString(R.string.check_pre_releases_desc),
                 isChecked = isPreReleaseCheckEnabled,
                 onCheckedChange = { targetState ->
@@ -560,6 +573,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_notifications_unread_24,
                 title = stringResource(R.string.label_notify_new_updates),
+                modifier = Modifier.settingRow(AppSettingsRegistry.UPDATE_NOTIFICATIONS, highlightSetting),
                 isChecked = isUpdateNotificationEnabled,
                 onCheckedChange = { viewModel.setUpdateNotificationEnabled(it, context) },
             )
@@ -631,7 +645,7 @@ fun SettingsContent(
                 selectedIcon = selectedAppIcon,
                 onIconSelected = { viewModel.setAppIcon(it, context) },
                 onIconSelectedWithPosition = onAppIconSelectedWithPosition,
-                modifier = Modifier.whatsNewSetting("app_icon", WhatsNewRegistry.SETTINGS),
+                modifier = Modifier.settingRow(AppSettingsRegistry.APP_ICON, highlightSetting),
             )
 
             val appColorSeed by viewModel.appColorSeed
@@ -644,7 +658,7 @@ fun SettingsContent(
                 onVariantSelected = { viewModel.setAppColorVariant(it) },
                 onSelected = { seed, style -> viewModel.setAppColor(seed, style) },
                 onSelectedWithPosition = onAppColorSelectedWithPosition,
-                modifier = Modifier.whatsNewSetting("app_color", WhatsNewRegistry.SETTINGS),
+                modifier = Modifier.settingRow(AppSettingsRegistry.APP_COLOR, highlightSetting),
             )
 
             val uiDesignLabels = mapOf(
@@ -657,7 +671,7 @@ fun SettingsContent(
                 iconRes = R.drawable.rounded_styler_24,
                 selectedValue = uiDesignLabels.getValue(UiDesignState.selected),
                 infoText = stringResource(R.string.ui_design_experimental_info),
-                modifier = Modifier.whatsNewSetting("ui_design", WhatsNewRegistry.SETTINGS),
+                modifier = Modifier.settingRow(AppSettingsRegistry.UI_DESIGN, highlightSetting),
             ) {
                 UiDesign.entries.forEach { design ->
                     SegmentedDropdownMenuItem(
@@ -675,12 +689,13 @@ fun SettingsContent(
                 title = stringResource(R.string.setting_use_system_font_title),
                 isChecked = viewModel.useSystemFont.value,
                 onCheckedChange = { viewModel.setUseSystemFont(it) },
-                modifier = Modifier.whatsNewSetting("system_font", WhatsNewRegistry.SETTINGS),
+                modifier = Modifier.settingRow(AppSettingsRegistry.SYSTEM_FONT, highlightSetting),
             )
 
             IconToggleItem(
                 iconRes = R.drawable.rounded_invert_colors_24,
                 title = stringResource(R.string.setting_pitch_black_theme_title),
+                modifier = Modifier.settingRow(AppSettingsRegistry.PITCH_BLACK_THEME, highlightSetting),
                 isChecked = viewModel.isPitchBlackThemeEnabled.value,
                 onCheckedChange = { viewModel.setPitchBlackThemeEnabled(it, context) },
             )
@@ -692,7 +707,7 @@ fun SettingsContent(
                 onClick = {
                     showToolbarConfigSheet = true
                 },
-                modifier = Modifier.whatsNewSetting("toolbar", WhatsNewRegistry.SETTINGS),
+                modifier = Modifier.settingRow(AppSettingsRegistry.TOOLBAR, highlightSetting),
             )
 
             val isBlurProblematic = remember { DeviceUtils.isBlurProblematicDevice() }
@@ -700,6 +715,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_blur_on_24,
                 title = stringResource(R.string.label_use_blur),
+                modifier = Modifier.settingRow(AppSettingsRegistry.BLUR, highlightSetting),
                 description =
                     if (isBlurProblematic) {
                         stringResource(R.string.msg_blur_compatibility_error)
@@ -714,6 +730,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_blur_linear_24,
                 title = stringResource(R.string.label_ripple_animation),
+                modifier = Modifier.settingRow(AppSettingsRegistry.RIPPLE_ANIMATION, highlightSetting),
                 isChecked = viewModel.isRippleSettingEnabled.value,
                 onCheckedChange = { viewModel.setRippleEnabled(it, context) },
                 onCheckedChangeWithPosition = { isChecked, pos ->
@@ -726,6 +743,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_settings_motion_mode_24,
                 title = stringResource(R.string.label_motion_blur),
+                modifier = Modifier.settingRow(AppSettingsRegistry.MOTION_BLUR, highlightSetting),
                 isChecked = viewModel.isMotionBlurSettingEnabled.value,
                 onCheckedChange = { viewModel.setMotionBlurEnabled(it, context) },
             )
@@ -758,6 +776,7 @@ fun SettingsContent(
             )
             Column(
                 modifier = Modifier
+                    .settingRow(AppSettingsRegistry.HAPTICS, highlightSetting)
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
                     .padding(top = 12.dp),
@@ -782,6 +801,7 @@ fun SettingsContent(
             LanguagePicker(
                 selectedLanguageCode = appLanguage,
                 onLanguageSelected = { viewModel.setAppLanguage(it) },
+                modifier = Modifier.settingRow(AppSettingsRegistry.LANGUAGE, highlightSetting),
             )
         }
 
@@ -799,6 +819,7 @@ fun SettingsContent(
             Row(
                 modifier =
                     Modifier
+                        .settingRow(AppSettingsRegistry.PERMISSIONS, highlightSetting)
                         .fillMaxWidth()
                         .height(72.dp)
                         .background(
@@ -1035,6 +1056,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_adb_24,
                 title = stringResource(R.string.setting_hidden_debugging_title),
+                modifier = Modifier.settingRow(AppSettingsRegistry.HIDDEN_DEBUGGING, highlightSetting),
                 isChecked = viewModel.isHiddenDebuggingSupport.value,
                 onCheckedChange = { checked ->
                     viewModel.setHiddenDebuggingSupport(checked)
@@ -1052,6 +1074,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_data_usage_24,
                 title = stringResource(R.string.setting_use_usage_access_title),
+                modifier = Modifier.settingRow(AppSettingsRegistry.USAGE_ACCESS, highlightSetting),
                 description = stringResource(R.string.setting_use_usage_access_desc),
                 isChecked = viewModel.isUseUsageAccess.value,
                 onCheckedChange = { viewModel.setUseUsageAccess(it, context) },
@@ -1082,6 +1105,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_music_video_24,
                 title = stringResource(R.string.label_online_help_media),
+                modifier = Modifier.settingRow(AppSettingsRegistry.ONLINE_HELP_MEDIA, highlightSetting),
                 isChecked = viewModel.isOnlineHelpMediaEnabled.value,
                 onCheckedChange = { viewModel.setOnlineHelpMediaEnabled(it, context) },
             )
@@ -1089,6 +1113,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_mobile_vibrate_24,
                 title = stringResource(R.string.label_shake_for_help),
+                modifier = Modifier.settingRow(AppSettingsRegistry.SHAKE_FOR_HELP, highlightSetting),
                 isChecked = viewModel.isShakeForHelpEnabled.value,
                 onCheckedChange = { viewModel.setShakeForHelpEnabled(it, context) },
             )
@@ -1101,6 +1126,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_release_alert_24,
                 title = stringResource(R.string.setting_enable_unsupported_features_title),
+                modifier = Modifier.settingRow(AppSettingsRegistry.UNSUPPORTED_FEATURES, highlightSetting),
                 description = stringResource(R.string.setting_enable_unsupported_features_desc),
                 isChecked = viewModel.isEnableUnsupportedFeatures.value,
                 onCheckedChange = { enabled ->
@@ -1125,6 +1151,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_archive_24,
                 title = stringResource(R.string.setting_show_legacy_features_title),
+                modifier = Modifier.settingRow(AppSettingsRegistry.LEGACY_FEATURES, highlightSetting),
                 description = stringResource(R.string.setting_show_legacy_features_desc),
                 isChecked = viewModel.isShowLegacyFeatures.value,
                 onCheckedChange = { enabled -> viewModel.setShowLegacyFeatures(enabled, context) },
@@ -1133,6 +1160,7 @@ fun SettingsContent(
             Row(
                 modifier =
                     Modifier
+                        .settingRow(AppSettingsRegistry.BACKUP, highlightSetting)
                         .fillMaxWidth()
                         .background(
                             color = MaterialTheme.colorScheme.surfaceBright,
@@ -1265,6 +1293,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_translate_24,
                 title = stringResource(R.string.settings_translate_mode),
+                modifier = Modifier.settingRow(AppSettingsRegistry.TRANSLATION_MODE, highlightSetting),
                 description =
                     if (isEnglishApp) {
                         stringResource(R.string.translation_english_app_desc)
@@ -1349,6 +1378,7 @@ fun SettingsContent(
         RoundedCardContainer {
             FeatureCard(
                 title = R.string.action_restart_systemui,
+                modifier = Modifier.settingRow(AppSettingsRegistry.RESTART_SYSTEMUI, highlightSetting),
                 description = R.string.desc_restart_systemui,
                 isEnabled = true,
                 onToggle = {},

@@ -180,6 +180,7 @@ import com.sameerasw.essentials.viewmodels.AppUpdatesViewModel
 import com.sameerasw.essentials.viewmodels.GitHubAuthViewModel
 import com.sameerasw.essentials.viewmodels.LocationReachedViewModel
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val SPLASH_LOGO_MIN_MS = 1450L
@@ -754,10 +755,18 @@ class MainActivity : AppCompatActivity() {
                             }
 
                             DIYTabs.SETTINGS -> {
+                                val settingsHighlight = navViewModel.settingsHighlight
+                                LaunchedEffect(settingsHighlight) {
+                                    if (settingsHighlight != null) {
+                                        delay(4000)
+                                        navViewModel.settingsHighlight = null
+                                    }
+                                }
                                 SettingsContent(
                                     viewModel = viewModel,
                                     contentPadding = contentPadding,
                                     expandPermissionsInitial = navViewModel.expandSettingsPermissions,
+                                    highlightSetting = settingsHighlight,
                                     onAppIconSelectedWithPosition = { _, pos -> AppRipple.fire(pos) },
                                     onAvatarLongClickWithPosition = AppRipple::fire,
                                     onRippleToggleEnabledWithPosition = AppRipple::fire,

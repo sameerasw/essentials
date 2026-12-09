@@ -19,7 +19,11 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.domain.deeplink.DeepLinks
+import com.sameerasw.essentials.domain.diy.DIYRepository
 import com.sameerasw.essentials.domain.model.Feature
+import com.sameerasw.essentials.domain.modes.ModesController
+import com.sameerasw.essentials.domain.modes.ModesRepository
+import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.essentials.utils.BiometricSecurityHelper
 
@@ -30,6 +34,9 @@ object Destinations {
         featureId: String,
         highlightKey: String? = null,
     ): AppRoute {
+        if (featureId == AppSettingsRegistry.FEATURE_KEY) {
+            return AppRoute.HomeTab(DIYTabs.SETTINGS, highlightSetting = highlightKey)
+        }
         val feature = feature(featureId)
         val isInlineChild = feature != null && !feature.hasMoreSettings && feature.parentFeatureId != null
         val targetId =
@@ -52,6 +59,22 @@ object Destinations {
         when (target) {
             is DeepLinkTarget.Feature -> featureRoute(target.featureId, target.settingKey)
             is DeepLinkTarget.Tab -> AppRoute.HomeTab(target.tab)
+            is DeepLinkTarget.Settings -> AppRoute.HomeTab(DIYTabs.SETTINGS, highlightSetting = target.key)
+            is DeepLinkTarget.Mode ->
+                when {
+                    !ModesController.isSupported -> AppRoute.HomeTab(DIYTabs.MODES)
+                    target.modeId == null -> AppRoute.ModeEditor()
+                    ModesRepository.getMode(target.modeId) != null -> AppRoute.ModeEditor(target.modeId)
+                    else -> AppRoute.HomeTab(DIYTabs.MODES)
+                }
+            is DeepLinkTarget.Automation ->
+                when {
+                    target.automationId != null && DIYRepository.getAutomation(target.automationId) != null ->
+                        AppRoute.AutomationEditor(automationId = target.automationId)
+                    target.automationId == null && target.type != null ->
+                        AppRoute.AutomationEditor(automationType = target.type.name)
+                    else -> AppRoute.HomeTab(DIYTabs.DIY)
+                }
         }
 
     fun openFeature(
@@ -74,6 +97,8 @@ object Destinations {
         target: DeepLinkTarget,
         navigate: (AppRoute) -> Unit,
     ) {
+        ModesRepository.init(activity.applicationContext)
+        DIYRepository.init(activity.applicationContext)
         val route = route(target)
         val guard = (target as? DeepLinkTarget.Feature)?.let { authGuard(it.featureId, route) }
         if (guard != null) {
@@ -87,8 +112,17 @@ object Destinations {
         context: Context,
         featureId: String,
         highlightKey: String? = null,
+    ) = copyToClipboard(context, DeepLinks.build(featureId, highlightKey))
+
+    fun copyLink(
+        context: Context,
+        target: DeepLinkTarget,
+    ) = copyToClipboard(context, DeepLinks.build(target))
+
+    private fun copyToClipboard(
+        context: Context,
+        link: String,
     ) {
-        val link = DeepLinks.build(featureId, highlightKey)
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("essentials_link", link))
         // Android 13+ shows its own clipboard confirmation
