@@ -28,6 +28,7 @@ sealed interface AppRoute {
     data class HomeTab(
         val tab: DIYTabs,
         val expandPermissions: Boolean = false,
+        val highlightSetting: String? = null,
     ) : AppRoute
 
     data class FeatureSettings(
@@ -59,6 +60,7 @@ class AppNavigationViewModel : ViewModel() {
     val backStack = mutableStateListOf<AppRoute>(AppRoute.Home)
     var pendingTab by mutableStateOf<DIYTabs?>(null)
     var expandSettingsPermissions by mutableStateOf(false)
+    var settingsHighlight by mutableStateOf<String?>(null)
     var lastNavWasPop by mutableStateOf(false)
     var isTwoPane = false
 
@@ -67,6 +69,7 @@ class AppNavigationViewModel : ViewModel() {
             if (backStack.size > 1) lastNavWasPop = true
             while (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
             if (route.expandPermissions) expandSettingsPermissions = true
+            route.highlightSetting?.let { settingsHighlight = it }
             pendingTab = route.tab
             return
         }
@@ -133,7 +136,11 @@ object AppRoutes {
             }
             YourAndroidActivity::class.java.name -> AppRoute.HomeTab(DIYTabs.YOUR_ANDROID)
             SettingsActivity::class.java.name ->
-                AppRoute.HomeTab(DIYTabs.SETTINGS, intent.getBooleanExtra("expand_permissions", false))
+                AppRoute.HomeTab(
+                    DIYTabs.SETTINGS,
+                    intent.getBooleanExtra("expand_permissions", false),
+                    intent.getStringExtra("highlight_setting"),
+                )
             else -> null
         }
     }
@@ -154,7 +161,10 @@ object AppRoutes {
                 when (route.tab) {
                     DIYTabs.YOUR_ANDROID -> Intent(context, YourAndroidActivity::class.java)
                     DIYTabs.SETTINGS ->
-                        Intent(context, SettingsActivity::class.java).putExtra("expand_permissions", route.expandPermissions)
+                        Intent(context, SettingsActivity::class.java).apply {
+                            putExtra("expand_permissions", route.expandPermissions)
+                            route.highlightSetting?.let { putExtra("highlight_setting", it) }
+                        }
                     else -> mainIntent(context).putExtra(EXTRA_NAV_TAB, route.tab.name)
                 }
             is AppRoute.TabPage -> mainIntent(context).putExtra(EXTRA_NAV_TAB, route.tab.name)

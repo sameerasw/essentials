@@ -11,6 +11,7 @@ package com.sameerasw.essentials.ui.composables
 
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.navigation.LocalSelectedFeatureIds
 import com.sameerasw.essentials.ui.navigation.LocalListPaneWidth
@@ -1344,7 +1345,7 @@ private fun RecentSearchesSection(
             remember(recentSearches, allFeatures) {
                 recentSearches.filter { item ->
                     item.title.isNotBlank() &&
-                        allFeatures.any { it.id == item.featureKey }
+                        (item.featureKey == AppSettingsRegistry.FEATURE_KEY || allFeatures.any { it.id == item.featureKey })
                 }
             }
 
@@ -1377,9 +1378,12 @@ private fun RecentSearchesSection(
                     isLegacy = result.isLegacy,
                     isUnsupported = result.isUnsupported,
                     isPinned = pinnedFeatureKeys.contains(result.featureKey),
-                    onPinToggle = {
-                        viewModel.togglePinFeature(result.featureKey)
-                    },
+                    onPinToggle =
+                        if (result.featureKey == AppSettingsRegistry.FEATURE_KEY) {
+                            null
+                        } else {
+                            { viewModel.togglePinFeature(result.featureKey) }
+                        },
                     onCopyLink = { Destinations.copyLink(context, result.featureKey, result.targetSettingHighlightKey) },
                 )
             }
@@ -1490,9 +1494,12 @@ private fun SearchResultsSection(
                                     result.description
                                 },
                             isPinned = pinnedFeatureKeys.contains(result.featureKey),
-                            onPinToggle = {
-                                viewModel.togglePinFeature(result.featureKey)
-                            },
+                            onPinToggle =
+                                if (result.featureKey == AppSettingsRegistry.FEATURE_KEY) {
+                                    null
+                                } else {
+                                    { viewModel.togglePinFeature(result.featureKey) }
+                                },
                             onCopyLink = { Destinations.copyLink(context, result.featureKey, result.targetSettingHighlightKey) },
                         )
                     }

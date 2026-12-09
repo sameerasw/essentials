@@ -11,6 +11,8 @@ package com.sameerasw.essentials.domain.deeplink
 
 import android.net.Uri
 import com.sameerasw.essentials.domain.DIYTabs
+import com.sameerasw.essentials.domain.diy.Automation as DiyAutomation
+import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
 
 sealed interface DeepLinkTarget {
@@ -22,6 +24,19 @@ sealed interface DeepLinkTarget {
     data class Tab(
         val tab: DIYTabs,
     ) : DeepLinkTarget
+
+    data class Settings(
+        val key: String? = null,
+    ) : DeepLinkTarget
+
+    data class Mode(
+        val modeId: String? = null,
+    ) : DeepLinkTarget
+
+    data class Automation(
+        val automationId: String? = null,
+        val type: DiyAutomation.Type? = null,
+    ) : DeepLinkTarget
 }
 
 object DeepLinks {
@@ -31,6 +46,12 @@ object DeepLinks {
     const val WEB_PATH_PREFIX = "essentials/open"
     const val EXTRA_URI = "deep_link_uri"
     const val TAB_SEGMENT = "tab"
+    const val SETTINGS_SEGMENT = "settings"
+    const val MODES_SEGMENT = "modes"
+    const val AUTOMATIONS_SEGMENT = "automations"
+    const val NEW_SEGMENT = "new"
+
+    val reservedSegments = setOf(TAB_SEGMENT, SETTINGS_SEGMENT, MODES_SEGMENT, AUTOMATIONS_SEGMENT)
 
     // Feature id -> slug, for ids that would otherwise collide
     val slugOverrides: Map<String, String> =
@@ -56,7 +77,12 @@ object DeepLinks {
     fun build(
         featureId: String,
         settingKey: String? = null,
-    ): String = webUrl(listOfNotNull(slug(featureId), settingKey))
+    ): String =
+        if (featureId == AppSettingsRegistry.FEATURE_KEY) {
+            build(DeepLinkTarget.Settings(settingKey))
+        } else {
+            webUrl(listOfNotNull(slug(featureId), settingKey))
+        }
 
     fun build(tab: DIYTabs): String = webUrl(listOf(TAB_SEGMENT, tabSlug(tab)))
 
@@ -64,6 +90,16 @@ object DeepLinks {
         when (target) {
             is DeepLinkTarget.Feature -> build(target.featureId, target.settingKey)
             is DeepLinkTarget.Tab -> build(target.tab)
+            is DeepLinkTarget.Settings -> webUrl(listOfNotNull(SETTINGS_SEGMENT, target.key))
+            is DeepLinkTarget.Mode -> webUrl(listOf(MODES_SEGMENT, target.modeId ?: NEW_SEGMENT))
+            is DeepLinkTarget.Automation ->
+                webUrl(
+                    when {
+                        target.automationId != null -> listOf(AUTOMATIONS_SEGMENT, target.automationId)
+                        target.type != null -> listOf(AUTOMATIONS_SEGMENT, NEW_SEGMENT, normalize(target.type.name))
+                        else -> listOf(AUTOMATIONS_SEGMENT)
+                    },
+                )
         }
 
     fun parse(uri: Uri): DeepLinkTarget? {
@@ -88,9 +124,27 @@ object DeepLinks {
         val first = path.firstOrNull() ?: return DeepLinkTarget.Tab(DIYTabs.ESSENTIALS)
         val second = path.getOrNull(1)
 
-        if (first.equals(TAB_SEGMENT, ignoreCase = true)) {
-            val tab = DIYTabs.entries.find { tabSlug(it) == normalize(second.orEmpty()) } ?: return null
-            return DeepLinkTarget.Tab(tab)
+        when (first.lowercase()) {
+            TAB_SEGMENT -> {
+                val tab = DIYTabs.entries.find { tabSlug(it) == normalize(second.orEmpty()) } ?: return null
+                return DeepLinkTarget.Tab(tab)
+            }
+            SETTINGS_SEGMENT -> return DeepLinkTarget.Settings(second)
+            MODES_SEGMENT ->
+                return when {
+                    second == null -> DeepLinkTarget.Tab(DIYTabs.MODES)
+                    second.equals(NEW_SEGMENT, ignoreCase = true) -> DeepLinkTarget.Mode()
+                    else -> DeepLinkTarget.Mode(second)
+                }
+            AUTOMATIONS_SEGMENT ->
+                return when {
+                    second == null -> DeepLinkTarget.Tab(DIYTabs.DIY)
+                    second.equals(NEW_SEGMENT, ignoreCase = true) -> {
+                        val type = DiyAutomation.Type.entries.find { normalize(it.name) == normalize(path.getOrNull(2).orEmpty()) }
+                        if (type == null) DeepLinkTarget.Tab(DIYTabs.DIY) else DeepLinkTarget.Automation(type = type)
+                    }
+                    else -> DeepLinkTarget.Automation(automationId = second)
+                }
         }
 
         val featureId = findFeatureId(first) ?: return null

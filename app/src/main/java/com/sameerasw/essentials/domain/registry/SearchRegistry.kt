@@ -95,6 +95,21 @@ object SearchRegistry {
                 }
             }
 
+        val settingsTitle = context.getString(R.string.label_settings)
+        AppSettingsRegistry.ALL.forEach { setting ->
+            allItems.add(
+                SearchableItem(
+                    title = context.getString(setting.title),
+                    description = setting.description?.let { context.getString(it) } ?: settingsTitle,
+                    category = settingsTitle,
+                    icon = setting.iconRes,
+                    featureKey = AppSettingsRegistry.FEATURE_KEY,
+                    parentFeature = settingsTitle,
+                    targetSettingHighlightKey = setting.key,
+                ),
+            )
+        }
+
         // --- Dynamic Status Bar Icons ---
         StatusBarIconRegistry.ALL_ICONS.forEach { icon ->
             val title = context.getString(icon.displayNameRes)

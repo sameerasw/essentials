@@ -83,6 +83,7 @@ fun AutomationItem(
     onToggle: () -> Unit = {},
     onTest: () -> Unit = {},
     onShare: () -> Unit = {},
+    onCopyLink: (() -> Unit)? = null,
     selectionMode: Boolean = false,
     selected: Boolean = false,
     onSelectedChange: (Boolean) -> Unit = {},
@@ -183,6 +184,21 @@ fun AutomationItem(
                         )
                     },
                 )
+                if (onCopyLink != null) {
+                    SegmentedDropdownMenuItem(
+                        text = { TranslatableText(R.string.action_copy_link) },
+                        onClick = {
+                            showMenu = false
+                            onCopyLink()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.rounded_link_24),
+                                contentDescription = null,
+                            )
+                        },
+                    )
+                }
                 SegmentedDropdownMenuItem(
                     text = { TranslatableText(R.string.action_select) },
                     onClick = {
