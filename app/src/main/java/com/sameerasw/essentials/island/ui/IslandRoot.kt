@@ -456,6 +456,7 @@ private fun IslandRootContent(
     // Hidden: the width shrinks to a circle first, then the circle shrinks to nothing, so it never turns oval.
     val squash = remember { Animatable(0f) }
     val dismissPull = remember { Animatable(0f) }
+    val vanish = remember { Animatable(0f) }
     val holdSize = remember { IntArray(2) }
     val previewCompactSize = remember { IntArray(2) }
     val dismissOffset = remember { Animatable(0f) }
@@ -706,14 +707,16 @@ private fun IslandRootContent(
     LaunchedEffect(stage == IslandStage.Hidden) {
         if (inspection) return@LaunchedEffect
         if (stage != IslandStage.Hidden) {
+            launch { vanish.animateTo(0f, motionTween(VANISH_MS)) }
             launch { dismissPull.animateTo(0f, IslandMotion.sizeFloat()) }
             squash.animateTo(0f, IslandMotion.sizeFloat())
             return@LaunchedEffect
         }
-        squash.animateTo(1f, IslandMotion.squash())
+        if (dismissPull.value >= DISMISS_TUCKED && !spec.landscape) squash.snapTo(1f) else squash.animateTo(1f, IslandMotion.squash())
         withTimeoutOrNull(IslandMotion.HIDE_BUBBLE_MS.toLong()) {
             snapshotFlow { catchUpAnim.value }.first { it <= 0.02f }
         }
+        if (visible) vanish.animateTo(1f, motionTween(VANISH_MS))
         visible = false
         dismissPull.snapTo(0f)
     }
@@ -793,7 +796,8 @@ private fun IslandRootContent(
     val liveSurfaceWidth = remember { mutableIntStateOf(0) }
     fun visibleWidth(): Int =
         if ((collapse.value > 0f || squash.value > 0f || dismissPull.value > 0f) && liveSurfaceWidth.intValue > 0) liveSurfaceWidth.intValue else surfaceSize.width
-    fun surfaceShiftFor(width: Int): Int = spec.growDirection * (width - cameraSlotPx) / 2
+    fun surfaceShiftFor(width: Int): Int =
+        (spec.growDirection * (width - cameraSlotPx) / 2f * (1f - dismissPull.value.coerceIn(0f, 1f))).roundToInt()
     fun surfaceLeft(width: Int): Int = windowWidth / 2 - width / 2 + surfaceShiftFor(width) +
         lineShift.value.roundToInt() + catchShiftPx().roundToInt()
     // Bonded to the edge, the bubble closes the gap and slightly overlaps, so the liquid neck merges both into one body
@@ -1405,6 +1409,10 @@ private fun IslandRootContent(
                 .offset { IntOffset(shake.value.roundToInt(), (-edgeShift.floatValue - surfaceTopPx * bond - hideLift()).roundToInt()) }
                 .compactJelly(jelly, jellyRangePx)
                 .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f)) { dismissPull.value <= 0f }
+                .graphicsLayer {
+                    scaleX = 1f - vanish.value
+                    scaleY = 1f - vanish.value
+                }
                 .drawBehind {
                     if (bond <= 0f) return@drawBehind
                     val f = compactHeightPx * 0.4f * bond
@@ -1508,7 +1516,7 @@ private fun IslandRootContent(
                     val heightProgress = (squash.value / 0.4f).coerceIn(0f, 1f)
                     val widthProgress = ((squash.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
                     val pulled = dismissPull.value.coerceIn(0f, 1f)
-                    val w = lerp(lerp(baseW, minSurfaceWidth, widthProgress), minSurfaceWidth, pulled)
+                    val w = lerp(lerp(baseW, minSurfaceHeight, widthProgress), minSurfaceHeight, pulled)
                     val h = lerp(baseH, minSurfaceHeight, heightProgress).coerceAtLeast(minSurfaceHeight)
                     if (!hiding) {
                         holdSize[0] = preW
@@ -1537,7 +1545,7 @@ private fun IslandRootContent(
                         spec.growDirection < 0 -> w - child.width
                         else -> (w - child.width) / 2
                     }
-                    val heldX = childX + (restingShiftPx() * pulled).roundToInt()
+                    val heldX = childX + ((restingShiftPx() + spec.growDirection * (w - cameraSlotPx) / 2f) * pulled).roundToInt()
                     layout(w, h) { child.place(heldX, 0) }
                 }
                 .onSizeChanged { surfaceSize = it }
@@ -2166,6 +2174,8 @@ private fun bondedShape(progress: Float, compactHeightPx: Float, expandedCornerP
         return Outline.Rounded(RoundRect(size.toRect(), top, top, bottom, bottom))
     }
 }
+
+private const val VANISH_MS = 220
 
 private fun lerp(a: Int, b: Int, t: Float): Int = (a + (b - a) * t).roundToInt()
 
