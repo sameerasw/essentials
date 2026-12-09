@@ -265,7 +265,8 @@ fun IslandStackOverlap(
     val liquid = rememberLiquidBody(LiquidSpec.Droplet, bond)
     val field = remember { LiquidField() }
     field.reach = with(LocalDensity.current) { size.toPx() } * 0.3f
-    Box(modifier.liquid(liquid).size(width, size)) {
+    val dismissPull = LocalDismissPull.current
+    Box(modifier.liquid(liquid) { dismissPull() <= 0f }.size(width, size)) {
         LiquidBridges(field)
         CompositionLocalProvider(LocalLiquidField provides field) {
             val order = shown.asReversed()
@@ -321,7 +322,7 @@ fun IslandStackOverlap(
                                 }
                                 IntOffset(px.roundToInt(), if (isDot) ((size - boxSize) / 2).roundToPx() else 0)
                             }
-                            .liquid(entryLiquid),
+                            .liquid(entryLiquid) { dismissPull() <= 0f },
                     ) {
                         val ringColor = islandAccent()
                         val ringAlpha by animateFloatAsState(if (entry.icon.highlight) 1f else 0f, IslandMotion.expressiveDefaultEffects(), label = "overlapRing")

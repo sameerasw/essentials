@@ -67,7 +67,8 @@ suspend fun PointerInputScope.detectCompactGestures(
     context: Context,
     isBlocked: () -> Boolean,
     cameraDirection: (startX: Float) -> Float = { 0f },
-    onDismiss: () -> Unit = {},
+    onDismissDrag: (pulled: Float) -> Boolean = { false },
+    onDismissRelease: (commit: Boolean, velocity: Float) -> Unit = { _, _ -> },
 ) {
     val commitThreshold = 56.dp.toPx()
     val slideStep = 18.dp.toPx()
@@ -85,8 +86,6 @@ suspend fun PointerInputScope.detectCompactGestures(
     var crossed = false
     var startX = 0f
     var towardCamera = 0f
-    val dismissThreshold = 40.dp.toPx()
-    val dismissFling = 600.dp.toPx()
 
     fun reset() {
         horizontal = null
@@ -125,8 +124,7 @@ suspend fun PointerInputScope.detectCompactGestures(
             }
 
             if (towardCamera != 0f) {
-                scope.launch { jelly.stretchX.snapTo(dx * 0.35f) }
-                val now = dx * towardCamera >= dismissThreshold
+                val now = onDismissDrag((dx * towardCamera).coerceAtLeast(0f))
                 if (now != crossed) {
                     crossed = now
                     if (now) IslandHaptics.thresholdReached(context) else IslandHaptics.thresholdLeft(context)
@@ -169,12 +167,8 @@ suspend fun PointerInputScope.detectCompactGestures(
         onDragEnd = {
             val v = tracker.calculateVelocity()
             if (towardCamera != 0f) {
-                val flung = dx * towardCamera > 0f && v.x * towardCamera > dismissFling
-                if (!isBlocked() && (crossed || flung)) {
-                    IslandHaptics.commit(context)
-                    onDismiss()
-                }
-                scope.launch { jelly.releaseStretch(v.x, v.y) }
+                val blocked = isBlocked()
+                onDismissRelease(!blocked && crossed, if (blocked) 0f else v.x * towardCamera)
                 reset()
                 return@detectDragGestures
             }
@@ -192,6 +186,7 @@ suspend fun PointerInputScope.detectCompactGestures(
             reset()
         },
         onDragCancel = {
+            if (towardCamera != 0f) onDismissRelease(false, 0f)
             IslandSlideFeedback.publish(null)
             scope.launch { jelly.releaseStretch(0f, 0f) }
             reset()

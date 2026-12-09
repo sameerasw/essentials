@@ -61,6 +61,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import com.sameerasw.essentials.island.state.CompactSideLimits
 import androidx.compose.ui.layout.Placeable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Constraints
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.state.IslandUiState
@@ -300,6 +301,15 @@ fun CompactTemplate(
         }
     }
 
+    val dismissPull = LocalDismissPull.current
+    fun Placeable.PlacementScope.tucked(cell: Placeable, x: Int, y: Int, camera: Float) {
+        cell.placeWithLayer(x, y) {
+            val pull = dismissPull().coerceIn(0f, 1f)
+            translationX = (camera - (x + cell.width / 2f)) * pull
+            alpha = if (pull >= DISMISS_TUCKED) 0f else 1f
+        }
+    }
+
     Layout(
         modifier = Modifier.height(spec.compactHeight),
         content = {
@@ -381,7 +391,7 @@ fun CompactTemplate(
             return@Layout layout(width, height) {
                 var x = pad + startInset
                 cells.forEachIndexed { index, it ->
-                    it.place(x, (height - it.height) / 2)
+                    tucked(it, x, (height - it.height) / 2, width / 2f)
                     x += it.width + gapAfter(cells, index)
                 }
             }
@@ -395,8 +405,9 @@ fun CompactTemplate(
             onNeedLeft(-1)
             return@Layout layout(width, height) {
                 var x = if (spec.growDirection > 0) cameraSlot else spacing + inset
+                val camera = if (spec.growDirection > 0) cameraSlot / 2f else width - cameraSlot / 2f
                 cells.forEachIndexed { index, it ->
-                    it.place(x, (height - it.height) / 2)
+                    tucked(it, x, (height - it.height) / 2, camera)
                     x += it.width + gapAfter(cells, index)
                 }
             }
@@ -422,14 +433,15 @@ fun CompactTemplate(
         onNeedLeft(if (bubbleOnRight) needRight else needLeft)
         val width = leftSide + rightSide + cameraSlot
         layout(width, height) {
+            val camera = leftSide + cameraSlot / 2f
             var x = spacing + leftInset
             left.forEachIndexed { index, it ->
-                it.place(x, (height - it.height) / 2)
+                tucked(it, x, (height - it.height) / 2, camera)
                 x += it.width + gapAfter(left, index)
             }
             x = width - spacing - rightInset - content(right)
             right.forEachIndexed { index, it ->
-                it.place(x, (height - it.height) / 2)
+                tucked(it, x, (height - it.height) / 2, camera)
                 x += it.width + gapAfter(right, index)
             }
         }
@@ -437,3 +449,7 @@ fun CompactTemplate(
 }
 
 internal const val OPTICAL_INSET_RATIO = 0.15f
+
+internal const val DISMISS_TUCKED = 0.97f
+
+internal val LocalDismissPull = staticCompositionLocalOf<() -> Float> { { 0f } }
