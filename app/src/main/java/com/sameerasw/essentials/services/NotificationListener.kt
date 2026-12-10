@@ -2173,11 +2173,18 @@ class NotificationListener : NotificationListenerService() {
         )
     }
 
-    // While unlocked, SystemUI announces a bubbled notification through the bubble itself (flyout and badge) instead of a heads-up, so the island would duplicate it
+    // While unlocked, SystemUI announces a bubbled notification through the bubble itself (flyout and badge) instead of a heads-up, so the island would duplicate it.
+    // Reads the live keyguard state: isScreenLocked is cleared by ACTION_USER_PRESENT, which SystemUI sends and a RECEIVER_NOT_EXPORTED receiver never gets
     private fun isBubbleAlert(sbn: StatusBarNotification): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            !isScreenLocked &&
-            (sbn.notification.flags and Notification.FLAG_BUBBLE) != 0
+            (sbn.notification.flags and Notification.FLAG_BUBBLE) != 0 &&
+            isUnlockedAndInteractive()
+
+    private fun isUnlockedAndInteractive(): Boolean {
+        val pm = getSystemService(POWER_SERVICE) as? PowerManager ?: return false
+        val keyguard = getSystemService(KEYGUARD_SERVICE) as? android.app.KeyguardManager ?: return false
+        return pm.isInteractive && !keyguard.isKeyguardLocked
+    }
 
     // Set by SystemUI once the user opens the bubble: the conversation is on screen and the notification is hidden from the shade
     private fun isSuppressedByBubble(sbn: StatusBarNotification): Boolean =
