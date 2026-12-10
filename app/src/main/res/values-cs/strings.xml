@@ -1850,4 +1850,5 @@
     <string name="setting_app_icon_title">Ikona aplikace</string>
     <string name="setting_app_icon_desc">Přizpůsobit ikonu na domovské obrazovce</string>
     <string name="settings_section_permissions">Oprávnění</string>
+    <string name="label_motion_blur">Rozostření pohybu</string>
 </resources>
