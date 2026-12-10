@@ -415,7 +415,7 @@ fun DuoSettingsUI(
                             HapticUtil.performUIHaptic(view)
                             viewModel.setDuoOutlineThickness(it)
                         },
-                        valueRange = 0.5f..4f,
+                        valueRange = 0.5f..6f,
                         increment = 0.5f,
                         iconRes = R.drawable.rounded_line_weight_24,
                         valueFormatter = { if (it % 1f == 0f) "${it.toInt()} dp" else "%.1f dp".format(it) },

@@ -378,7 +378,19 @@ class DuoOverlayHandler(
         mainHandler.post {
             overlayView?.isYieldingToIsland = shouldYieldToIsland()
             overlayView?.islandColor = matchedIslandColor()
+            overlayView?.let(::applyIslandOutline)
         }
+    }
+
+    private fun applyIslandOutline(view: DuoOverlayView) {
+        if (!isIslandVisible || !settingsRepository.isIslandBorderOutlineEnabled() || !settingsRepository.isDuoOutlineEnabled()) {
+            view.islandOutlineColor = null
+            return
+        }
+        view.islandOutlineColor = runCatching { Color.parseColor(settingsRepository.getIslandBorderOutlineColor()) }
+            .getOrElse { Color.parseColor(SettingsRepository.ISLAND_BORDER_OUTLINE_DEFAULT_COLOR) }
+        view.islandOutlineThicknessPx =
+            settingsRepository.getIslandBorderOutlineThickness().coerceIn(0.5f, 5f) * service.resources.displayMetrics.density
     }
 
     fun setIslandDismissed(dismissed: Boolean) {
@@ -932,6 +944,12 @@ class DuoOverlayHandler(
                 com.sameerasw.essentials.island.ui.IslandColorBridge.listener = { color ->
                     mainHandler.post { overlayView?.islandColor = matchedIslandColor() }
                 }
+                com.sameerasw.essentials.island.ui.IslandSurfaceBridge.listener = {
+                    mainHandler.post {
+                        overlayView?.isIslandExpanded = com.sameerasw.essentials.island.ui.IslandSurfaceBridge.expansion > 0f
+                        overlayView?.invalidate()
+                    }
+                }
             }
 
             overlayView?.apply {
@@ -946,6 +964,7 @@ class DuoOverlayHandler(
                 this.outlineThicknessPx = settingsRepository.getDuoOutlineThickness() * density
                 this.outlineOpacity = settingsRepository.getDuoOutlineOpacity()
                 this.outlineColorMode = settingsRepository.getDuoOutlineColorMode()
+                applyIslandOutline(this)
                 this.isDarkTheme = isNightMode
                 this.isScreenOff = this@DuoOverlayHandler.isScreenOff
                 this.isFullscreen = shouldHideForFullscreen()
