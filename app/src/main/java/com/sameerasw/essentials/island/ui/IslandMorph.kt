@@ -126,3 +126,8 @@ fun Modifier.morphTag(tag: String): Modifier = composed {
 object IslandLiveResize {
     var active by mutableStateOf(false)
 }
+
+object IslandExpandedQueue {
+    var hidden by mutableStateOf(false)
+    val lift = Animatable(0f)
+}

@@ -20,6 +20,9 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import com.sameerasw.essentials.island.ui.IslandExpandedQueue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -118,9 +121,11 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
     var results by remember { mutableStateOf(emptyList<BriefApp>()) }
     DisposableEffect(Unit) {
         scope.setTextInput(true)
+        IslandExpandedQueue.hidden = true
         onDispose {
             keyboard?.hide()
             scope.setTextInput(false)
+            IslandExpandedQueue.hidden = false
         }
     }
     LaunchedEffect(Unit) {
@@ -204,23 +209,26 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
                     },
             )
         }
-        results.forEach { app ->
+        results.forEachIndexed { index, app ->
             Spacer(Modifier.height(4.dp))
-            BriefAppRow(app, Modifier.padding(horizontal = sidePadding)) { launch(app) }
+            BriefAppRow(app, index == 0, accent, Modifier.padding(horizontal = sidePadding)) { launch(app) }
         }
     }
 }
 
 @Composable
-private fun BriefAppRow(app: BriefApp, modifier: Modifier, onClick: () -> Unit) {
+private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifier: Modifier, onClick: () -> Unit) {
     val context = LocalContext.current
     val icon by produceState<ImageBitmap?>(null, app.component.packageName) {
         value = withContext(Dispatchers.IO) { runCatching { AppUtil.getLowQualityImageBitmap(context, app.component.packageName) }.getOrNull() }
     }
+    val selection by animateFloatAsState(if (selected) 1f else 0f, label = "briefSearchSelection")
+    val selectedBackground = islandSectionBackground(accent)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
+            .background(selectedBackground.copy(alpha = selectedBackground.alpha * selection))
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -234,6 +242,10 @@ private fun BriefAppRow(app: BriefApp, modifier: Modifier, onClick: () -> Unit) 
             style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 15.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
         )
+        Box(Modifier.graphicsLayer { alpha = selection }) {
+            IslandIcon(R.drawable.rounded_keyboard_return_24, tint = accent, size = 18.dp)
+        }
     }
 }
