@@ -1115,9 +1115,10 @@ class NotificationListener : NotificationListenerService() {
             scheduleProgressRefresh()
         }
 
-        if (isHandledAsProgress(sbn)) {
+        if (isHandledAsProgress(sbn) || isSuppressedByBubble(sbn)) {
+            // Checked before the repost filter: opening a bubble only flips a flag, so the update looks like an unchanged repost
             notifyAlertRemoved(sbn.key)
-        } else if (!isRepost && isHeadsUpNotification(sbn, rankingMap, allowSilent = true)) {
+        } else if (!isRepost && !isBubbleAlert(sbn) && isHeadsUpNotification(sbn, rankingMap, allowSilent = true)) {
             runOffMain {
                 val alert = extractNotificationAlert(sbn)?.copy(
                     isSilent = isSilentNotification(sbn, rankingMap),
@@ -2159,7 +2160,7 @@ class NotificationListener : NotificationListenerService() {
 
     private fun hubAlertOf(sbn: StatusBarNotification, rankingMap: RankingMap?): ActiveNotificationAlert? {
         if (sbn.packageName == packageName || !hasReadableExtras(sbn) || isMediaNotification(sbn)) return null
-        if (isHandledAsProgress(sbn) || isShownByDedicatedFeature(sbn)) return null
+        if (isHandledAsProgress(sbn) || isShownByDedicatedFeature(sbn) || isSuppressedByBubble(sbn)) return null
         if ((sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0 && !isStandaloneSummary(sbn)) return null
         val silent = isSilentNotification(sbn, rankingMap)
         return extractNotificationAlert(sbn)?.copy(
@@ -2171,6 +2172,18 @@ class NotificationListener : NotificationListenerService() {
             timestamp = if (sbn.postTime > 0) sbn.postTime else System.currentTimeMillis(),
         )
     }
+
+    // While unlocked, SystemUI announces a bubbled notification through the bubble itself (flyout and badge) instead of a heads-up, so the island would duplicate it
+    private fun isBubbleAlert(sbn: StatusBarNotification): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            !isScreenLocked &&
+            (sbn.notification.flags and Notification.FLAG_BUBBLE) != 0
+
+    // Set by SystemUI once the user opens the bubble: the conversation is on screen and the notification is hidden from the shade
+    private fun isSuppressedByBubble(sbn: StatusBarNotification): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            (sbn.notification.flags and Notification.FLAG_BUBBLE) != 0 &&
+            sbn.notification.bubbleMetadata?.isNotificationSuppressed == true
 
     private fun isShownByDedicatedFeature(sbn: StatusBarNotification): Boolean {
         val settings = SettingsRepository(applicationContext)
