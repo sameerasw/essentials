@@ -203,8 +203,8 @@ fun MediaExpanded(
         }
         val buttonContainer = accent
         val openOutput: () -> Unit = {
-            scope.keepAlive()
-            MediaOutputSwitcher.open(context.applicationContext, packageName)
+            MediaOutputSwitcher.open(context.applicationContext)
+            scope.collapse()
         }
         val buttonInk = Color.Black
         val artOnEnd = spec.growDirection > 0

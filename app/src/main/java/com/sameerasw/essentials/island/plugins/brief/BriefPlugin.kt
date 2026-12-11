@@ -556,7 +556,25 @@ private fun BriefOverview(
                         IslandIcon(it.ringerIcon, tint = accent, size = 18.dp)
                     }
                     signal?.let {
-                        SignalIndicator(it.wifiLevel, it.mobileLevel, accent, it.label)
+                        SignalIndicator(
+                            it.wifiLevel,
+                            it.mobileLevel,
+                            accent,
+                            it.label,
+                            modifier =
+                                Modifier
+                                    .clip(CircleShape)
+                                    .clickable {
+                                        IslandHaptics.button(context)
+                                        scope.collapse()
+                                        runCatching {
+                                            context.startActivity(
+                                                Intent("android.settings.panel.action.INTERNET_CONNECTIVITY")
+                                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                            )
+                                        }
+                                    }.padding(horizontal = 4.dp, vertical = 2.dp),
+                        )
                     }
                     if (battery != null) {
                         if (iconStyle) {
