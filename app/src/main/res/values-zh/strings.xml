@@ -2355,4 +2355,6 @@
     <string name="duo_outline_color_auto">Auto</string>
     <string name="duo_outline_color_dark">Dark</string>
     <string name="duo_outline_color_light">Light</string>
+    <string name="media_output_this_phone">This phone</string>
+    <string name="media_output_wired">Wired</string>
 </resources>

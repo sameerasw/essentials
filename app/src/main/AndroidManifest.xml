@@ -113,6 +113,12 @@
         <intent>
             <action android:name="com.sameerasw.island.PROVIDER" />
         </intent>
+        <intent>
+            <action android:name="com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG" />
+        </intent>
+        <intent>
+            <action android:name="com.android.systemui.action.LAUNCH_SYSTEM_MEDIA_OUTPUT_DIALOG" />
+        </intent>
     </queries>
 
     <application

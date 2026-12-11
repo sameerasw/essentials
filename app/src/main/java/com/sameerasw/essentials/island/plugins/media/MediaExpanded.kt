@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -58,6 +59,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.utils.MediaOutputSwitcher
 import com.sameerasw.essentials.island.model.IslandExpandedScope
 import androidx.compose.ui.platform.LocalContext
 import com.sameerasw.essentials.island.ui.IslandHaptics
@@ -200,6 +202,10 @@ fun MediaExpanded(
             )
         }
         val buttonContainer = accent
+        val openOutput: () -> Unit = {
+            scope.keepAlive()
+            MediaOutputSwitcher.open(context.applicationContext, packageName)
+        }
         val buttonInk = Color.Black
         val artOnEnd = spec.growDirection > 0
         val appIcon = remember(packageName) { packageName?.let { MediaSessionSource.appIcon(context, it)?.asImageBitmap() } }
@@ -301,6 +307,15 @@ fun MediaExpanded(
                     .weight(1f)
                     .height(ART_SIZE),
             ) {
+                Row(Modifier.fillMaxWidth().height(28.dp)) {
+                    if (!artOnEnd) Spacer(Modifier.weight(1f))
+                    MediaOutputChip(
+                        accent = accent,
+                        onClick = openOutput,
+                        modifier = Modifier.widthIn(max = if (artOnEnd) 130.dp else 150.dp),
+                    )
+                    if (artOnEnd) Spacer(Modifier.weight(1f))
+                }
                 details()
                 Row(
                     modifier = Modifier
@@ -348,6 +363,9 @@ fun MediaExpanded(
                         },
                         ConnectedItem(actions.next, enabled = canSkipForward) {
                             ButtonGlyph(R.drawable.rounded_skip_next_24, accent.copy(alpha = if (canSkipForward) 1f else 0.38f), 24.dp)
+                        },
+                        ConnectedItem(openOutput) {
+                            ButtonGlyph(R.drawable.rounded_speaker_group_24, accent, 24.dp)
                         },
                     ),
                     container = accent.copy(alpha = 0.16f),
