@@ -71,6 +71,7 @@ import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.utils.FaceUnlockPillPosition
 import com.sameerasw.essentials.island.service.OverlayLifecycleOwner
 import com.sameerasw.essentials.ui.theme.AppFontFamily
 import com.sameerasw.essentials.utils.HapticUtil
@@ -410,7 +411,6 @@ class FaceUnlockBrightnessHandler(
     }
 
     private fun pillLayoutParams(): WindowManager.LayoutParams {
-        val density = service.resources.displayMetrics.density
         return WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -422,7 +422,7 @@ class FaceUnlockBrightnessHandler(
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-            y = (WINDOW_BOTTOM_MARGIN_DP * density).toInt()
+            y = FaceUnlockPillPosition.bottomPx(service, settings.getFaceUnlockPillPosition())
         }
     }
 
@@ -583,7 +583,6 @@ class FaceUnlockBrightnessHandler(
         private const val BUMP_DURATION_MS = 5_000L
         private const val TINT_ALPHA = 0.5f
         private const val TINT_FADE_MS = 200L
-        private const val WINDOW_BOTTOM_MARGIN_DP = 24f
         private const val PILL_LIFT_DP = 48f
         private const val PILL_TRAVEL_DP = 24f
         private const val ENTER_DURATION_MS = 350

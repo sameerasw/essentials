@@ -495,6 +495,7 @@ class MainViewModel : ViewModel() {
     val screenshotsCleanedBytes = mutableLongStateOf(0L)
     val faceUnlockMaxBrightness = mutableIntStateOf(100)
     val faceUnlockAmbientThreshold = mutableFloatStateOf(10f)
+    val faceUnlockPillPosition = mutableIntStateOf(-1)
     val isFaceUnlockTriggerUnlock = mutableStateOf(true)
     val isFaceUnlockAutoIlluminate = mutableStateOf(false)
     val isFaceUnlockLightTint = mutableStateOf(false)
@@ -1606,6 +1607,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_FACE_UNLOCK_MAX_BRIGHTNESS ->
                         faceUnlockMaxBrightness.intValue = settingsRepository.getFaceUnlockMaxBrightness()
+
+                    SettingsRepository.KEY_FACE_UNLOCK_PILL_POSITION ->
+                        faceUnlockPillPosition.intValue = settingsRepository.getFaceUnlockPillPosition()
 
                     SettingsRepository.KEY_FACE_UNLOCK_AMBIENT_THRESHOLD ->
                         faceUnlockAmbientThreshold.floatValue = settingsRepository.getFaceUnlockAmbientThreshold()
@@ -3156,6 +3160,7 @@ class MainViewModel : ViewModel() {
         screenshotsCleanedBytes.longValue = settingsRepository.getScreenshotsCleanedBytes()
         faceUnlockMaxBrightness.intValue = settingsRepository.getFaceUnlockMaxBrightness()
         faceUnlockAmbientThreshold.floatValue = settingsRepository.getFaceUnlockAmbientThreshold()
+        faceUnlockPillPosition.intValue = settingsRepository.getFaceUnlockPillPosition()
         isFaceUnlockTriggerUnlock.value = settingsRepository.isFaceUnlockTriggerUnlockEnabled()
         isFaceUnlockAutoIlluminate.value = settingsRepository.isFaceUnlockAutoIlluminateEnabled()
         isFaceUnlockLightTint.value = settingsRepository.isFaceUnlockLightTintEnabled()
@@ -10490,6 +10495,11 @@ class MainViewModel : ViewModel() {
     fun setScreenshotAutoCleanDays(days: Int) {
         settingsRepository.setScreenshotAutoCleanDays(days)
         screenshotAutoCleanDays.intValue = days
+    }
+
+    fun setFaceUnlockPillPosition(value: Int) {
+        settingsRepository.setFaceUnlockPillPosition(value)
+        faceUnlockPillPosition.intValue = value
     }
 
     fun setFaceUnlockAmbientThreshold(value: Float) {

@@ -2645,4 +2645,5 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
     <string name="action_copy_link">Copy link</string>
     <string name="action_set_value">Set value</string>
+    <string name="face_unlock_button_position_title">Button position</string>
 </resources>

@@ -2149,4 +2149,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
     <string name="action_copy_link">Copy link</string>
     <string name="action_set_value">Set value</string>
+    <string name="face_unlock_button_position_title">Button position</string>
 </resources>
