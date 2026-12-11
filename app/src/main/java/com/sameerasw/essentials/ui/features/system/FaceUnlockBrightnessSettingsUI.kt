@@ -54,6 +54,7 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.utils.FaceUnlockPillPosition
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.ShellUtils
@@ -201,6 +202,17 @@ fun FaceUnlockBrightnessSettingsUI(
                             { AmbientMatchChip(matches = lux < viewModel.faceUnlockAmbientThreshold.floatValue) }
                         },
                     modifier = Modifier.highlight("face_unlock_ambient_threshold", highlightSetting),
+                )
+
+                ConfigSliderItem(
+                    title = stringResource(R.string.face_unlock_button_position_title),
+                    value = FaceUnlockPillPosition.toPercent(context, viewModel.faceUnlockPillPosition.intValue),
+                    onValueChange = { viewModel.setFaceUnlockPillPosition(it.roundToInt()) },
+                    valueRange = 0f..100f,
+                    increment = 1f,
+                    valueFormatter = { "${it.roundToInt()}%" },
+                    iconRes = R.drawable.rounded_lightbulb_24,
+                    modifier = Modifier.highlight("face_unlock_button_position", highlightSetting),
                 )
 
                 IconToggleItem(

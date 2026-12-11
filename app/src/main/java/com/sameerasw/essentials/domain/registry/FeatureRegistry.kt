@@ -3137,6 +3137,11 @@ object FeatureRegistry {
                             "face_unlock_ambient_threshold",
                         ),
                         SearchSetting(
+                            R.string.face_unlock_button_position_title,
+                            R.string.feat_face_unlock_brightness_title,
+                            "face_unlock_button_position",
+                        ),
+                        SearchSetting(
                             R.string.face_unlock_auto_illuminate_title,
                             R.string.feat_face_unlock_brightness_title,
                             "face_unlock_auto_illuminate",
