@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Confira os pré-lançamentos</string>
     <string name="check_pre_releases_desc">Pode ser instável</string>
     <string name="label_default_tab">Aba Padrão </string>
-    <string name="label_toolbar">Customizar barra de navegação</string>
+    <string name="label_toolbar">Personalizar barra de ferramentas</string>
     <string name="toolbar_section_hidden">Escondido da barra de navegação</string>
     <string name="toolbar_hidden_hint">Arraste itens até aqui para escondê-los da barra de navegação. Eles aparecerão na aba Essentials.</string>
     <string name="toolbar_show_tab_names">Mostrar nome de abas</string>
@@ -95,9 +95,9 @@
     <string name="setting_pitch_black_theme_title">Tema preto como breu</string>
     <string name="setting_app_color_title">Cor do aplicativo</string>
     <string name="setting_use_system_font_title">Usar fonte do sistema</string>
-    <string name="app_color_variant_soft">Leve</string>
-    <string name="app_color_variant_bright">Brilhante</string>
-    <string name="app_color_variant_neutral">Nêutra</string>
+    <string name="app_color_variant_soft">Suave</string>
+    <string name="app_color_variant_bright">Claro</string>
+    <string name="app_color_variant_neutral">Neutro</string>
     <string name="setting_pitch_black_theme_desc">Use fundo preto puro no modo escuro</string>
     <string name="settings_section_haptic">Feedback tátil</string>
     <string name="button_remap_section_long_press">Remapear toque longo</string>
@@ -724,7 +724,7 @@
     <string name="action_report_bug">Reportar um bug</string>
     <!-- Sentry Crash Reporting -->
     <string name="sentry_report_mode_title">Relatório de falhas</string>
-    <string name="sentry_mode_off">Off</string>
+    <string name="sentry_mode_off">Desativado</string>
     <string name="sentry_mode_auto">Automático</string>
     <string name="sentry_crash_toast">O Essentials crashou, o relatório foi enviado</string>
     <string name="simulate_crash">Simulate crash</string>
@@ -743,7 +743,7 @@
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure algumas coisas básicas para começar.</string>
     <string name="label_app_settings">Configurações do aplicativo</string>
-    <string name="label_app_language">Linguagem</string>
+    <string name="label_app_language">Idioma</string>
     <string name="label_haptic_feedback">Feedback tátil</string>
     <string name="label_updates">Updates</string>
     <string name="label_auto_check_updates">Busca automática por atualizações</string>
@@ -895,8 +895,8 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="diy_effect_dim_wallpaper">Papel de parede escuro</string>
     <string name="diy_effect_night_mode">Modo noturno</string>
     <string name="diy_device_effects_android_15_warning">Este recurso requer Android 15 ou superior.</string>
-    <string name="diy_device_effects_enabled">Habilitado</string>
-    <string name="diy_device_effects_disabled">Desabilitado</string>
+    <string name="diy_device_effects_enabled">Ativado</string>
+    <string name="diy_device_effects_disabled">Desativado</string>
     <string name="diy_action_sound_mode">Modo de Som</string>
     <string name="diy_sound_mode_desc">Esta ação permite alternar entre os modos Som, Vibrar e Silencioso com base nos gatilhos. Requer acesso ao Não Perturbe.</string>
     <!-- About Section -->
@@ -1621,7 +1621,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="island_expanded_width_title">Largura expandido </string>
     <string name="island_cutout_gap_title">Distância da câmera </string>
     <string name="island_padding_around_title">Área vazia ao redor</string>
-    <string name="setting_show_legacy_features_title">mostrar funções legacy (nota: legacy no português é legado)</string>
+    <string name="setting_show_legacy_features_title">Mostrar funções legacy (nota: legacy no português é legado)</string>
     <string name="setting_show_legacy_features_desc">Essas funcionalidades não vão receber atualizações futuras devido a limitações técnicas ou por não serem consideradas essenciais.</string>
     <string name="setting_app_icon_title">ícone do aplicativo (nota deixa ele mais estiloso)</string>
     <string name="setting_app_icon_desc">Personalize o ícone do launcher da tela inicial</string>
@@ -1658,7 +1658,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="feat_aod_wallpaper_desc">Usando uma sobreposição</string>
     <string name="setting_location_reached_full_screen_alarm_title">Alarme em tela cheia</string>
     <string name="setting_location_reached_full_screen_alarm_desc">Reproduza o toque do alarme e mostre um alerta em tela cheia ao chegar</string>
-    <string name="label_motion_blur">desfoque de movimento </string>
+    <string name="label_motion_blur">Desfoque de movimento</string>
     <string name="label_seasonal_effects">Efeitos sazonais</string>
     <string name="label_motion_blur_amount">força</string>
     <string name="label_online_help_media">Mídia de ajuda online</string>
@@ -1961,7 +1961,7 @@ Ela também pode acionar o desbloqueio para você. É necessário fornecer a per
     <string name="duo_auto_detect_desc">localizar automaticamente o corte da câmera frontal</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
     <string name="duo_material_you_title">use cores do material you</string>
-    <string name="haptic_mode_stronger">Forçado</string>
+    <string name="haptic_mode_stronger">Mais forte.</string>
     <string name="label_ui_design">Design da IU</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
@@ -2252,7 +2252,7 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="watch_controls_reorder_title">Reordenar controles do relógio</string>
     <string name="watch_notif_sync_choose_apps">Escolher Aplicativos</string>
     <string name="watch_notif_sync_choose_apps_desc">Apenas os aplicativos selecionados serão sincronizados com o relógio</string>
-    <string name="settings_permissions_all">Todas as permissões </string>
+    <string name="settings_permissions_all">Todas as permissões</string>
     <string name="diy_no_automations">Nenhuma automação por enquanto</string>
     <string name="label_reset_battery_stats_title">Redefinir Estatísticas de Bateria</string>
     <string name="action_reset_battery_stats">Redefinir estatísticas</string>
@@ -2296,15 +2296,14 @@ Essa permissão apenas precisa ser liberada uma vez.</string>
     <string name="perm_bubbles_title">Balões flutuantes</string>
     <string name="perm_bubbles_desc">Permite que prévias da web abram em balões de conversa flutuantes sobre outros apps</string>
     <string name="perm_bubbles_instructions">Coloque em Todas as conversas podem gerar balões nas configurações, ou permita via Shizuku / Root.</string>
-    <string name="label_haptics_title">Táteis </string>
+    <string name="label_haptics_title">Resposta tátil (Vibração)</string>
     <string name="settings_section_permissions">Permissões </string>
     <string name="app_icon_legacy">Legacy (Legado)</string>
     <string name="app_icon_black">Dinâmico </string>
     <string name="app_icon_google">Espectro </string>
     <string name="shizuku_auth_token_title">Token de Autenticação do Shizuku</string>
-    <string name="shizuku_auth_token_help">No Shizuku, na aba \"Controlar Shizuku com aplicativos de automação\", Abra \"Ver intents\" e copie e cole o token de autenticação da seção \"Extras\".
-
-Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em funções como o Calado!</string>
+    <string name="shizuku_auth_token_help">Na seção \"Control Shizuku with automation apps\" (Controlar o Shizuku com aplicativos de automação), abra \"View intents\" (Visualizar intents) e copie e cole o token de autenticação da seção \"Extras\".
+Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em recursos como o Shut-Up (Silêncio).</string>
     <string name="freeze_tags_section_title">Etiquetas</string>
     <string name="freeze_tags_empty">Nenhuma etiqueta por enquanto</string>
     <string name="freeze_tag_color_picker_label">Escolha uma cor</string>
