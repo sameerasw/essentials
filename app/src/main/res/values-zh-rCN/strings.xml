@@ -2480,4 +2480,8 @@
     <string name="action_copy_link">Copy link</string>
     <string name="action_set_value">Set value</string>
     <string name="face_unlock_button_position_title">Button position</string>
+    <string name="duo_outline_color_title">Outline color</string>
+    <string name="duo_outline_color_auto">Auto</string>
+    <string name="duo_outline_color_dark">Dark</string>
+    <string name="duo_outline_color_light">Light</string>
 </resources>

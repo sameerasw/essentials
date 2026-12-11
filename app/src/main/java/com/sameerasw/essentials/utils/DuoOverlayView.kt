@@ -90,6 +90,7 @@ class DuoOverlayView(context: Context) : View(context) {
         }
 
     var outlineOpacity: Float = 1f
+    var outlineColorMode: Int = 0
         set(value) {
             if (field != value) {
                 field = value
@@ -1638,7 +1639,12 @@ class DuoOverlayView(context: Context) : View(context) {
         (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0 > 0.45
 
     private fun drawOutline(canvas: Canvas, content: Picture) {
-        val tone = if (isLightColor(currentProgressColor)) 0f else 255f
+        val tone =
+            when (outlineColorMode) {
+                1 -> 0f
+                2 -> 255f
+                else -> if (isLightColor(currentProgressColor)) 0f else 255f
+            }
         val solidify = ColorMatrixColorFilter(
             floatArrayOf(
                 0f, 0f, 0f, 0f, tone,
