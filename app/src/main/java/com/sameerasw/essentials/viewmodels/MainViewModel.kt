@@ -198,6 +198,7 @@ class MainViewModel : ViewModel() {
     val isDuoOutline = mutableStateOf(false)
     val duoOutlineThickness = mutableFloatStateOf(1.5f)
     val duoOutlineOpacity = mutableFloatStateOf(0.8f)
+    val duoOutlineColorMode = mutableIntStateOf(0)
     val duoDotSize = mutableFloatStateOf(4f)
     val duoRingRadius = mutableFloatStateOf(1.0f)
     val duoTimeTextScale = mutableFloatStateOf(1.0f)
@@ -885,6 +886,8 @@ class MainViewModel : ViewModel() {
                         isDuoOutline.value = settingsRepository.isDuoOutlineEnabled()
                     SettingsRepository.KEY_DUO_OUTLINE_THICKNESS ->
                         duoOutlineThickness.floatValue = settingsRepository.getDuoOutlineThickness()
+                    SettingsRepository.KEY_DUO_OUTLINE_COLOR_MODE ->
+                        duoOutlineColorMode.intValue = settingsRepository.getDuoOutlineColorMode()
                     SettingsRepository.KEY_DUO_OUTLINE_OPACITY ->
                         duoOutlineOpacity.floatValue = settingsRepository.getDuoOutlineOpacity()
                     SettingsRepository.KEY_DUO_ARC_THICKNESS ->
@@ -2612,6 +2615,7 @@ class MainViewModel : ViewModel() {
         isDuoOutline.value = settingsRepository.isDuoOutlineEnabled()
         duoOutlineThickness.floatValue = settingsRepository.getDuoOutlineThickness()
         duoOutlineOpacity.floatValue = settingsRepository.getDuoOutlineOpacity()
+        duoOutlineColorMode.intValue = settingsRepository.getDuoOutlineColorMode()
         duoDotSize.floatValue = settingsRepository.getDuoDotSize()
         duoRingRadius.floatValue = settingsRepository.getDuoRingRadius()
         duoTimeTextScale.floatValue = settingsRepository.getDuoTimeTextScale()
@@ -5818,6 +5822,11 @@ class MainViewModel : ViewModel() {
     fun setDuoOutlineThickness(value: Float) {
         duoOutlineThickness.floatValue = value
         settingsRepository.setDuoOutlineThickness(value)
+    }
+
+    fun setDuoOutlineColorMode(value: Int) {
+        duoOutlineColorMode.intValue = value
+        settingsRepository.setDuoOutlineColorMode(value)
     }
 
     fun setDuoOutlineOpacity(value: Float) {

@@ -591,6 +591,10 @@ class SettingsRepository(
         const val KEY_DUO_OUTLINE_ENABLED = "duo_outline_enabled"
         const val KEY_DUO_OUTLINE_THICKNESS = "duo_outline_thickness"
         const val KEY_DUO_OUTLINE_OPACITY = "duo_outline_opacity"
+        const val KEY_DUO_OUTLINE_COLOR_MODE = "duo_outline_color_mode"
+        const val DUO_OUTLINE_AUTO = 0
+        const val DUO_OUTLINE_DARK = 1
+        const val DUO_OUTLINE_LIGHT = 2
         const val KEY_DUO_RING_RADIUS = "duo_ring_radius"
         const val KEY_DUO_TIME_TEXT_SCALE = "duo_time_text_scale"
         const val KEY_DUO_SHOW_BATTERY = "duo_show_battery"
@@ -4543,6 +4547,9 @@ class SettingsRepository(
     fun setDuoOutlineEnabled(enabled: Boolean) = putBoolean(KEY_DUO_OUTLINE_ENABLED, enabled)
     fun getDuoOutlineThickness(): Float = getFloat(KEY_DUO_OUTLINE_THICKNESS, 1.5f)
     fun setDuoOutlineThickness(value: Float) = putFloat(KEY_DUO_OUTLINE_THICKNESS, value)
+    fun getDuoOutlineColorMode(): Int = getInt(KEY_DUO_OUTLINE_COLOR_MODE, DUO_OUTLINE_AUTO)
+    fun setDuoOutlineColorMode(value: Int) = putInt(KEY_DUO_OUTLINE_COLOR_MODE, value)
+
     fun getDuoOutlineOpacity(): Float = getFloat(KEY_DUO_OUTLINE_OPACITY, 0.8f)
     fun setDuoOutlineOpacity(value: Float) = putFloat(KEY_DUO_OUTLINE_OPACITY, value)
 
