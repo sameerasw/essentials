@@ -177,7 +177,7 @@ fun ConfigShareSheet(
                 FilledTonalButton(
                     onClick = {
                         HapticUtil.performUIHaptic(view)
-                        publishText = ConfigShareManager.export(context, descriptor, selected)
+                        publishText = ConfigShareManager.export(context, descriptor, selected, includeDevice = true)
                     },
                     enabled = selected.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth().height(58.dp),
@@ -266,7 +266,11 @@ fun ConfigImportSheet(
                 textAlign = TextAlign.Center,
             )
             Text(
-                text = stringResource(R.string.config_import_from_version, config.appVersionName),
+                text =
+                    listOfNotNull(
+                        stringResource(R.string.config_import_from_version, config.appVersionName),
+                        config.deviceName,
+                    ).joinToString(" • "),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

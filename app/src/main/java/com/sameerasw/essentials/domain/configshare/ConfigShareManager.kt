@@ -1,6 +1,7 @@
 package com.sameerasw.essentials.domain.configshare
 
 import android.content.Context
+import android.os.Build
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -38,6 +39,7 @@ object ConfigShareManager {
         context: Context,
         descriptor: ConfigShareDescriptor,
         selectedSections: Set<String>,
+        includeDevice: Boolean = false,
     ): String {
         val prefs = context.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
         val data = linkedMapOf<String, Map<String, Any>>()
@@ -60,6 +62,7 @@ object ConfigShareManager {
                 "sections" to descriptor.sections.map { it.id }.filter { it in included },
                 "data" to data,
             )
+        if (includeDevice) root["device"] = deviceDetails(context)
         return gson.newBuilder().setPrettyPrinting().create().toJson(root)
     }
 
@@ -144,6 +147,12 @@ object ConfigShareManager {
                 appVersionName = root.optString("appVersionName")?.take(32) ?: "?",
                 appVersionCode = root.optInt("appVersionCode") ?: 0,
                 createdAt = root.optString("createdAt")?.take(40) ?: "",
+                deviceName =
+                    (root.get("device") as? JsonObject)
+                        ?.let { listOfNotNull(it.optString("brand"), it.optString("model")) }
+                        ?.joinToString(" ")
+                        ?.take(80)
+                        ?.ifBlank { null },
                 entriesBySection = ordered,
             ),
         )
@@ -175,6 +184,14 @@ object ConfigShareManager {
         editor.apply()
         return count
     }
+
+    private fun deviceDetails(context: Context): Map<String, String> =
+        mapOf(
+            "brand" to Build.MANUFACTURER.replaceFirstChar { it.titlecase(Locale.US) },
+            "model" to Build.MODEL,
+            "android" to Build.VERSION.RELEASE,
+            "screen" to SettingsRepository(context).getDisplayProfileId(),
+        )
 
     private fun sanitize(
         key: String,

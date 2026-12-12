@@ -22,6 +22,7 @@ data class ParsedConfig(
     val appVersionName: String,
     val appVersionCode: Int,
     val createdAt: String,
+    val deviceName: String?,
     val entriesBySection: Map<String, Map<String, Any>>,
 ) {
     val sectionIds: Set<String> get() = entriesBySection.keys
