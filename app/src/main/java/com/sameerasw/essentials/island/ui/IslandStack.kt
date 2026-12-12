@@ -1,5 +1,9 @@
 package com.sameerasw.essentials.island.ui
 
+import androidx.compose.animation.EnterTransition
+import com.sameerasw.essentials.island.model.QueueRotation
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.coroutineScope
 import androidx.compose.runtime.MutableState
 import androidx.compose.animation.Crossfade
 import androidx.compose.ui.unit.lerp
@@ -119,7 +123,7 @@ private fun rememberQueueEntries(icons: List<StackIcon>): List<QueueEntry> {
     previous.clear()
     previous.addAll(icons + leaving.map { it.icon })
     SideEffect { settled[0] = true }
-    return leaving + current
+    return current + leaving
 }
 
 @Composable
@@ -132,7 +136,7 @@ private fun QueueExitWatcher(entry: QueueEntry) {
 }
 
 private val QueueEnter = scaleIn(IslandMotion.expressiveFastSpatial(), initialScale = 0.4f) + fadeIn(IslandMotion.expressiveFastEffects())
-private val QueueExit = scaleOut(IslandMotion.expressiveFastEffects(), targetScale = 0.6f) + fadeOut(IslandMotion.expressiveFastEffects())
+private val QueueExit = scaleOut(IslandMotion.expressiveSlowSpatial(), targetScale = 0.3f) + fadeOut(IslandMotion.expressiveSlowEffects())
 
 val LocalBubbleIconFraction = androidx.compose.runtime.compositionLocalOf { 0.72f }
 val LocalIslandCellSize = androidx.compose.runtime.compositionLocalOf { 24.dp }
@@ -258,7 +262,11 @@ fun IslandStackOverlap(
     side: (() -> Float)? = null,
     sideTarget: Boolean = false,
     travel: () -> Float = { 0f },
+    rotation: QueueRotation? = null,
 ) {
+    val seenRotation = remember { intArrayOf(rotation?.id ?: 0) }
+    val turn = rotation?.takeIf { it.id != seenRotation[0] }
+    SideEffect { seenRotation[0] = rotation?.id ?: 0 }
     val slots = overlapSlots(icons, maxIcons)
     val overflow = overlapOverflow(maxIcons, overflow)
     val shown = queueVisible(icons, slots, overflow)
@@ -293,20 +301,55 @@ fun IslandStackOverlap(
                     )
                     fun liveWidth() = lerp(boxWidth.coerceAtLeast(boxSize), boxSize, dismissPull().coerceIn(0f, 1f))
                     val widePrefix = if (present) order.take(index).fold(0.dp) { acc, icon -> acc + size * (icon.widthFactor - 1f).coerceAtLeast(0f) } else 0.dp
+                    val exitTo = remember { arrayOf<Dp?>(null) }
+                    if (present) exitTo[0] = null else if (turn != null) exitTo[0] = held[0] + step * turn.step
                     val target = if (present) {
                         ((if (dotMode) (if (isDot) 0.dp else dotBase(size) + step * (index - 1)) else step * index + counterGap) + widePrefix).also { held[0] = it }
                     } else {
-                        step * (order.size - 1) / 2
+                        exitTo[0] ?: held[0]
                     }
-                    val spawn = remember { if (entry.visibility.currentState) target else step * (index - 1).coerceAtLeast(0) }
+                    val spawn = remember {
+                        when {
+                            entry.visibility.currentState -> target
+                            turn != null -> target - step * turn.step
+                            else -> step * (index - 1).coerceAtLeast(0)
+                        }
+                    }
                     val x = remember { Animatable(spawn, Dp.VectorConverter) }
-                    LaunchedEffect(target) { x.animateTo(target, IslandMotion.expressiveSlowSpatial()) }
-                    val presence = animateFloatAsState(if (present) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "overlapPresence")
-                    val entryBond = remember { LiquidBond("overlap_${entry.icon.key}", presence = { presence.value }) }
+                    val wrap = remember { arrayOf<QueueRotation?>(null) }
+                    val wasPresent = remember { booleanArrayOf(entry.visibility.currentState) }
+                    val arrival = remember { arrayOf<QueueRotation?>(null) }
+                    if (!present) arrival[0] = null else if (turn != null && !wasPresent[0]) arrival[0] = turn
+                    if (turn != null && turn.key == entry.icon.key && present && wasPresent[0]) wrap[0] = turn
+                    wasPresent[0] = present
+                    val wrapped = remember { intArrayOf(0) }
+                    val arrived = remember { intArrayOf(0) }
+                    val wrapAlpha = remember { Animatable(if (arrival[0] != null) 0f else 1f) }
+                    LaunchedEffect(target, wrap[0]?.id, arrival[0]?.id) {
+                        val entering = arrival[0]?.takeIf { it.id != arrived[0] }
+                        if (entering != null) {
+                            arrived[0] = entering.id
+                            wrapAlpha.snapTo(0f)
+                            x.snapTo(target - step * entering.step)
+                        }
+                        val around = wrap[0]?.takeIf { it.id != wrapped[0] }
+                        if (around != null) {
+                            wrapped[0] = around.id
+                            coroutineScope {
+                                launch { wrapAlpha.animateTo(0f, IslandMotion.expressiveFastEffects()) }
+                                x.animateTo(x.value + step * around.step, IslandMotion.expressiveFastEffects())
+                            }
+                            x.snapTo(target - step * around.step)
+                        }
+                        launch { wrapAlpha.animateTo(1f, IslandMotion.expressiveDefaultEffects()) }
+                        x.animateTo(target, IslandMotion.expressiveSlowSpatial())
+                    }
+                    val presence = animateFloatAsState(if (present) 1f else 0f, IslandMotion.expressiveSlowEffects(), label = "overlapPresence")
+                    val entryBond = remember { LiquidBond("overlap_${entry.icon.key}", presence = { presence.value * wrapAlpha.value }) }
                     val entryLiquid = rememberLiquidBody(LiquidSpec.Droplet, entryBond)
                     AnimatedVisibility(
                         visibleState = entry.visibility,
-                        enter = QueueEnter,
+                        enter = if (arrival[0] != null) EnterTransition.None else QueueEnter,
                         exit = QueueExit,
                         modifier = Modifier
                             .offset {
@@ -333,6 +376,12 @@ fun IslandStackOverlap(
                                     anchor + (laid - anchor) * s + travel() * (local - global)
                                 }
                                 IntOffset(px.roundToInt(), if (isDot) ((size - boxSize) / 2).roundToPx() else 0)
+                            }
+                            .graphicsLayer {
+                                val shownAlpha = wrapAlpha.value.coerceIn(0f, 1f)
+                                alpha = shownAlpha
+                                scaleX = 0.6f + 0.4f * shownAlpha
+                                scaleY = 0.6f + 0.4f * shownAlpha
                             }
                             .liquid(entryLiquid) { dismissPull() <= 0f },
                     ) {
@@ -807,6 +856,7 @@ fun IslandSideBubble(
                         side = side,
                         sideTarget = sideTarget,
                         travel = travel,
+                        rotation = bubble.rotation,
                     )
                 }
             }

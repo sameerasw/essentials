@@ -6,6 +6,7 @@ import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.model.PluginRequest
 import com.sameerasw.essentials.island.model.QueueOverflow
+import com.sameerasw.essentials.island.model.QueueRotation
 import com.sameerasw.essentials.island.model.SideBubble
 import com.sameerasw.essentials.island.model.SideBubblePriority
 import com.sameerasw.essentials.island.model.StackIcon
@@ -64,6 +65,7 @@ class IslandController(
     private var bubbledSources: Set<String> = emptySet()
     private val liveOrder = mutableListOf<String>()
     private val liveUrgent = mutableSetOf<String>()
+    private var rotation: QueueRotation? = null
 
     fun setBubbledSources(sources: Set<String>) {
         if (bubbledSources == sources) return
@@ -73,7 +75,9 @@ class IslandController(
 
     fun cycleLive(step: Int) {
         if (liveOrder.size < 2) return
-        if (step > 0) liveOrder.add(liveOrder.removeAt(0)) else liveOrder.add(0, liveOrder.removeAt(liveOrder.lastIndex))
+        val moved = liveOrder.removeAt(if (step > 0) 0 else liveOrder.lastIndex)
+        if (step > 0) liveOrder.add(moved) else liveOrder.add(0, moved)
+        rotation = QueueRotation((rotation?.id ?: 0) + 1, moved, step)
         recompute()
     }
     private var feedbackActive = false
@@ -605,6 +609,7 @@ class IslandController(
             cells = cells,
             liveCount = liveIcons.size,
             onCycle = if (swipeSwitch && live.size > 1) ::cycleLive else null,
+            rotation = rotation,
         )
     }
 

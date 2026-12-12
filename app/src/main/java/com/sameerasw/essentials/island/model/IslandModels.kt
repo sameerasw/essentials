@@ -121,7 +121,10 @@ class SideBubble(
     val soloIcons: List<StackIcon>? = null,
     val liveCount: Int = 0,
     val onCycle: ((step: Int) -> Unit)? = null,
+    val rotation: QueueRotation? = null,
 )
+
+class QueueRotation(val id: Int, val key: String, val step: Int)
 
 object SideBubblePriority {
     const val NOTIFICATION = 0

@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.island.plugins.media
 
+import com.sameerasw.essentials.island.ui.BUBBLE_PILL_WIDTH
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.model.IslandStage
 import androidx.compose.ui.unit.Dp
@@ -327,7 +328,7 @@ class MediaPlugin : BaseIslandPlugin() {
         // Without the bars the wide pill has nothing next to the art
         val wide = if (settings.isIslandMediaBubbleWideEnabled() && (fillArt || !hideEqualizer())) {
             listOf(
-                StackIcon("media.bubble", onSelect = open, fill = true, widthFactor = MEDIA_PILL_WIDTH) { size ->
+                StackIcon("media.bubble", onSelect = open, fill = true, widthFactor = BUBBLE_PILL_WIDTH) { size ->
                     MediaBubblePill(art, playing, progress, mediaAccent(artAccent), size, fillArt)
                 },
             )

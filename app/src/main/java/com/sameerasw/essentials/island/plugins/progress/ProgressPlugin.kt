@@ -1,5 +1,7 @@
 package com.sameerasw.essentials.island.plugins.progress
 
+import com.sameerasw.essentials.island.ui.BUBBLE_PILL_WIDTH
+import com.sameerasw.essentials.island.ui.BubblePillContent
 import com.sameerasw.essentials.island.ui.components.rememberLoopValue
 import com.sameerasw.essentials.island.ui.components.islandStill
 import com.sameerasw.essentials.island.ui.components.islandAccent
@@ -11,27 +13,17 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.ColorFilter
 import com.sameerasw.essentials.utils.AppIconUtil
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.sizeIn
@@ -211,7 +203,7 @@ class ProgressPlugin : BaseIslandPlugin() {
                             all.map { entry ->
                                 val glyph = if (entry.iconIsGlyph) icons[entry.key]?.second else themed[entry.packageName]
                                 val ringIcon = glyph ?: icons[entry.key]?.second
-                                StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true, widthFactor = PILL_WIDTH) { size ->
+                                StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true, widthFactor = BUBBLE_PILL_WIDTH) { size ->
                                     ProgressPill(entry.progress / 100f, entry.isIndeterminate, ringIcon, pillLabel(entry), islandAccent(), size, tinted = glyph != null)
                                 }
                             }
@@ -238,12 +230,10 @@ class ProgressPlugin : BaseIslandPlugin() {
     }
 
     private fun pillLabel(entry: ProgressNotificationData): String =
-        (entry.shortText ?: if (entry.isIndeterminate) "" else "${entry.progress.toInt()}%").take(PILL_MAX_CHARS)
+        entry.shortText ?: if (entry.isIndeterminate) "" else "${entry.progress.toInt()}%"
 
     companion object {
         const val ITEM_KEY = "progress"
-        private const val PILL_WIDTH = 2.2f
-        private const val PILL_MAX_CHARS = 7
     }
 }
 
@@ -280,41 +270,22 @@ private fun ProgressPill(progress: Float, indeterminate: Boolean, icon: ImageBit
             }
             drawPath(segment, color, style = Stroke(stroke, cap = StrokeCap.Round))
         }
-        Row(
-            Modifier.fillMaxSize().padding(horizontal = height * 0.19f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(height * 0.12f),
-        ) {
-            if (icon != null) {
-                Image(
-                    bitmap = icon,
-                    contentDescription = null,
-                    contentScale = if (tinted) ContentScale.Fit else ContentScale.Crop,
-                    colorFilter = if (tinted) ColorFilter.tint(color) else null,
-                    modifier = Modifier.size(height * if (tinted) 0.8f else 0.62f).clip(CircleShape),
-                )
-            }
-            AnimatedContent(
-                targetState = if (label.endsWith("%")) "%" else label,
-                transitionSpec = { fadeIn(IslandMotion.expressiveFastEffects()) togetherWith fadeOut(IslandMotion.expressiveFastEffects()) },
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.weight(1f),
-                label = "pillLabel",
-            ) { kind ->
-                val shownLabel = if (kind == "%") label else kind
-                Text(
-                    text = shownLabel,
-                    color = color,
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Clip,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = with(LocalDensity.current) { (height * 0.36f).toSp() },
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
+        BubblePillContent(
+            label,
+            color,
+            height,
+            icon = icon?.let {
+                {
+                    Image(
+                        bitmap = it,
+                        contentDescription = null,
+                        contentScale = if (tinted) ContentScale.Fit else ContentScale.Crop,
+                        colorFilter = if (tinted) ColorFilter.tint(color) else null,
+                        modifier = Modifier.size(height * if (tinted) 0.8f else 0.62f).clip(CircleShape),
+                    )
+                }
+            },
+        )
     }
 }
 

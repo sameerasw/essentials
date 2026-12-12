@@ -1,11 +1,7 @@
 package com.sameerasw.essentials.island.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,9 +15,6 @@ import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.ui.components.islandAccent
@@ -38,33 +31,13 @@ internal fun activityBubbleIcons(item: IslandItem, onSelect: () -> Unit): Pair<S
         }
     }
     val label = item.chipLabel?.takeIf { it.isNotBlank() } ?: return round to null
-    val factor = (1.05f + 0.2f * label.length).coerceIn(1.6f, 3.2f)
-    val wide = StackIcon(item.key, onSelect = onSelect, fill = true, widthFactor = factor) { height ->
-        ActivityPill(label, progress, item.accent ?: islandAccent(), height) { glyph.content() }
+    val wide = StackIcon(item.key, onSelect = onSelect, fill = true, widthFactor = BUBBLE_PILL_WIDTH) { height ->
+        val accent = item.accent ?: islandAccent()
+        Box(Modifier.fillMaxSize().drawBehind { progress?.let { drawPillProgress(it, accent) } }) {
+            BubblePillContent(label, accent, height) { glyph.content() }
+        }
     }
     return round to wide
-}
-
-@Composable
-private fun ActivityPill(label: String, progress: Float?, accent: Color, height: Dp, glyph: @Composable () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxSize()
-            .drawBehind { progress?.let { drawPillProgress(it, accent) } }
-            .padding(horizontal = height * 0.19f),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(height * 0.12f, Alignment.CenterHorizontally),
-    ) {
-        glyph()
-        Text(
-            text = label,
-            color = accent,
-            maxLines = 1,
-            softWrap = false,
-            fontWeight = FontWeight.Bold,
-            fontSize = with(LocalDensity.current) { (height * 0.36f).toSp() },
-        )
-    }
 }
 
 private fun DrawScope.drawPillProgress(progress: Float, color: Color) {

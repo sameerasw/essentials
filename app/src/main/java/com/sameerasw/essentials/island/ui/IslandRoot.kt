@@ -1301,7 +1301,7 @@ private fun IslandRootContent(
                 LaunchedEffect(bubbleData) { if (dragX.value != 0f) dragX.snapTo(0f) }
                 val bubbleBond = remember(bubbleOnlyLayout) {
                     LiquidBond(slot.id, presence = {
-                        if (bubbleOnlyLayout || slot.tucking || currentState.stage == IslandStage.Hidden) slot.catchUp.value.coerceIn(0f, 1f) else 1f
+                        if (bubbleOnlyLayout || slot.tucking || !slot.shown || currentState.stage == IslandStage.Hidden) slot.catchUp.value.coerceIn(0f, 1f) else 1f
                     })
                 }
                 val bubbleLiquid = rememberLiquidBody(LiquidSpec.Droplet, bubbleBond, liquidField)
@@ -1362,7 +1362,7 @@ private fun IslandRootContent(
                             .liquid(bubbleLiquid) { dismissPull.value <= 0f }
                             .graphicsLayer {
                                 val absorbing = slot.tucking && slot.absorbing
-                                val fades = bubbleOnlyLayout || stage == IslandStage.Hidden || slot.tucking
+                                val fades = bubbleOnlyLayout || stage == IslandStage.Hidden || slot.tucking || !slot.shown
                                 val appear = when {
                                     absorbing -> ((slot.catchUp.value - 0.65f) / 0.35f).coerceIn(0f, 1f)
                                     fades -> slot.catchUp.value.coerceIn(0f, 1f)
