@@ -1,5 +1,8 @@
 package com.sameerasw.essentials.island.ui
 
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.animation.animateColorAsState
@@ -282,6 +285,8 @@ fun IslandStackOverlap(
                     val isDot = dotMode && entry.icon.key == OVERFLOW_KEY
                     val boxSize = if (isDot) dotBox(size) else size
                     val boxWidth = boxSize * entry.icon.widthFactor.coerceAtLeast(1f)
+                    // A wide pill narrows to a circle while the island is swiped away
+                    fun liveWidth() = lerp(boxWidth, boxSize, dismissPull().coerceIn(0f, 1f))
                     val widePrefix = if (present) order.take(index).fold(0.dp) { acc, icon -> acc + size * (icon.widthFactor - 1f).coerceAtLeast(0f) } else 0.dp
                     val target = if (present) {
                         ((if (dotMode) (if (isDot) 0.dp else dotBase(size) + step * (index - 1)) else step * index + counterGap) + widePrefix).also { held[0] = it }
@@ -302,9 +307,11 @@ fun IslandStackOverlap(
                             .offset {
                                 val s = spread().coerceIn(0f, 1f)
                                 val endAnchor = (width - boxWidth).toPx()
+                                val lost = (boxWidth - liveWidth()).toPx()
                                 val px = if (side == null) {
-                                    val anchor = if (gatherToEnd) endAnchor else 0f
-                                    anchor + (x.value.toPx() - anchor) * s
+                                    val anchor = if (gatherToEnd) endAnchor + lost else 0f
+                                    val laid = x.value.toPx() + if (gatherToEnd) lost else 0f
+                                    anchor + (laid - anchor) * s
                                 } else {
                                     val global = side()
                                     val rank = (order.size - 1 - index).coerceAtLeast(0)
@@ -315,9 +322,9 @@ fun IslandStackOverlap(
                                     } else {
                                         1f - ((1f - global) * span - lag).coerceIn(0f, 1f)
                                     }
-                                    val anchor = endAnchor * (1f - local)
+                                    val anchor = (endAnchor + lost) * (1f - local)
                                     val leftX = x.value.toPx()
-                                    val laid = leftX + (endAnchor - leftX - leftX) * local
+                                    val laid = leftX + (endAnchor - leftX - leftX) * local + lost * (1f - local)
                                     anchor + (laid - anchor) * s + travel() * (local - global)
                                 }
                                 IntOffset(px.roundToInt(), if (isDot) ((size - boxSize) / 2).roundToPx() else 0)
@@ -328,7 +335,12 @@ fun IslandStackOverlap(
                         val ringAlpha by animateFloatAsState(if (entry.icon.highlight) 1f else 0f, IslandMotion.expressiveDefaultEffects(), label = "overlapRing")
                         Box(
                             Modifier
-                                .size(boxWidth, boxSize)
+                                .layout { measurable, _ ->
+                                    val w = liveWidth().roundToPx()
+                                    val h = boxSize.roundToPx()
+                                    val placeable = measurable.measure(Constraints.fixed(w, h))
+                                    layout(w, h) { placeable.place(0, 0) }
+                                }
                                 .clip(CircleShape)
                                 .background(Color.Black)
                                 .islandOutline(outlineColor, outlineThickness, CircleShape)
@@ -356,7 +368,12 @@ fun IslandStackOverlap(
                         ) {
                             val iconSize = if (entry.icon.fill) boxSize else boxSize * LocalBubbleIconFraction.current
                             val contentWidth = if (entry.icon.fill) boxWidth else iconSize
-                            Box(Modifier.size(contentWidth, iconSize), contentAlignment = Alignment.Center) { entry.icon.content(iconSize) }
+                            val fade = if (boxWidth > boxSize) {
+                                Modifier.graphicsLayer { alpha = (1.2f - dismissPull() * 1.5f).coerceIn(0f, 1f) }
+                            } else {
+                                Modifier
+                            }
+                            Box(Modifier.size(contentWidth, iconSize).then(fade), contentAlignment = Alignment.Center) { entry.icon.content(iconSize) }
                         }
                     }
                 }
