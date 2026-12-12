@@ -1628,7 +1628,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Păstrează extins</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1867,4 +1866,6 @@
     <string name="island_show_in_bubble_title">Afișează într-un balon</string>
     <string name="island_brief_only_title">Afișează doar în rezumat</string>
     <string name="island_swipe_switch_bubbles_title">Glisează pentru a schimba balonul</string>
+    <string name="island_expanded_bubbles_title">Baloane secundare extinse</string>
+    <string name="island_expanded_bubbles_info">Afișează conținutul media, actualizările live și alte activități mai detaliat, într-un balon mai lat.</string>
 </resources>

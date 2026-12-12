@@ -1792,7 +1792,6 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Pozostaw rozwinięty</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2075,4 +2074,6 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_show_in_bubble_title">Pokaż w dymku</string>
     <string name="island_brief_only_title">Pokazuj tylko w podsumowaniu</string>
     <string name="island_swipe_switch_bubbles_title">Przesuń, aby zmienić dymek</string>
+    <string name="island_expanded_bubbles_title">Rozszerzone dodatkowe dymki</string>
+    <string name="island_expanded_bubbles_info">Pokazuje multimedia, aktualizacje na żywo i inne aktywności bardziej szczegółowo w szerszym dymku.</string>
 </resources>

@@ -1983,14 +1983,14 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_dismiss_on_outside_title">Bei externer Aktivität ausblenden</string>
     <string name="island_notif_keep_progress_title">Fortschrittsbenachrichtigungen beibehalten</string>
     <string name="island_live_updates_title">Live updates</string>
-    <string name="island_live_updates_count_title">Live updates count</string>
-    <string name="island_live_updates_expanded_title">Expanded live update</string>
     <string name="island_secondary_bubbles_count_title">Anzahl der sekundären Blasen</string>
     <string name="island_secondary_bubble_side_title">Platzierung der sekundären Blase</string>
     <string name="island_secondary_bubble_split_title">Seiten aufteilen</string>
     <string name="island_show_in_bubble_title">In einer Blase anzeigen</string>
     <string name="island_brief_only_title">Nur im Briefing anzeigen</string>
     <string name="island_swipe_switch_bubbles_title">Wischen zum Wechseln der Blasen</string>
+    <string name="island_expanded_bubbles_title">Erweiterte Zweitblasen</string>
+    <string name="island_expanded_bubbles_info">Zeigt Medien, Live-Updates und andere Aktivitäten detaillierter in einer breiteren Blase.</string>
     <string name="island_notif_queue_title">Benachrichtigungswarteschlange</string>
     <string name="island_catch_up_timeout_title">Nachholdauer</string>
     <string name="island_show_calls_title">Anrufe</string>
@@ -2268,7 +2268,6 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Erweitert lassen</string>
     <string name="island_transparency_title">Inseltransparenz</string>

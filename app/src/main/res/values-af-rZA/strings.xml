@@ -1882,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Hou uitgebrei</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2120,4 +2119,6 @@
     <string name="island_show_in_bubble_title">Wys in ’n borrel</string>
     <string name="island_brief_only_title">Wys slegs in opsomming</string>
     <string name="island_swipe_switch_bubbles_title">Swiep om borrels te wissel</string>
+    <string name="island_expanded_bubbles_title">Uitgebreide sekondêre borrels</string>
+    <string name="island_expanded_bubbles_info">Wys media, lewendige opdaterings en ander aktiwiteite in meer besonderhede in ’n breër borrel.</string>
 </resources>

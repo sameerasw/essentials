@@ -1882,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Panatilihing naka-expand</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2120,4 +2119,6 @@
     <string name="island_show_in_bubble_title">Ipakita sa bubble</string>
     <string name="island_brief_only_title">Ipakita lang sa brief</string>
     <string name="island_swipe_switch_bubbles_title">I-swipe para magpalit ng bubble</string>
+    <string name="island_expanded_bubbles_title">Pinalawak na mga pangalawang bubble</string>
+    <string name="island_expanded_bubbles_info">Ipinapakita ang media, live update, at iba pang aktibidad nang mas detalyado sa mas malapad na bubble.</string>
 </resources>

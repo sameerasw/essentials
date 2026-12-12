@@ -1950,7 +1950,6 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Turun</string>
     <string name="island_media_bubble_title">Tampilkan sebagai bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Tetap diperluas</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2226,8 +2225,6 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="duo_battery_power_save_color_title">Hemat daya</string>
     <string name="island_battery_idle_color_title">Warna diam</string>
     <string name="island_devices_battery_title">Baterai perangkat</string>
-    <string name="island_live_updates_count_title">Jumlah update langsung</string>
-    <string name="island_live_updates_expanded_title">Perbesar update langsung</string>
     <string name="island_navigation_options_title">Navigasi</string>
     <string name="island_navigation_on_new_title">Instruksi baru</string>
     <string name="island_navigation_on_new_desc">Apa yang harus dilakukan island saat arah baru muncul</string>
@@ -2263,6 +2260,8 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_show_in_bubble_title">Tampilkan dalam bubble</string>
     <string name="island_brief_only_title">Hanya tampilkan di ringkasan</string>
     <string name="island_swipe_switch_bubbles_title">Geser untuk ganti bubble</string>
+    <string name="island_expanded_bubbles_title">Bubble sekunder diperluas</string>
+    <string name="island_expanded_bubbles_info">Menampilkan media, info terbaru, dan aktivitas lain lebih detail dalam bubble yang lebih lebar.</string>
     <string name="island_secondary_bubbles_count_title">Jumlah bubble kedua</string>
     <string name="island_section_hiding">Sembunyikan </string>
     <string name="island_hide_in_owner_app_title">Sembunyikan bentrok dalam aplikasi </string>

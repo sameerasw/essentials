@@ -1117,6 +1117,11 @@ object FeatureRegistry {
                             R.string.island_secondary_bubble_title,
                             "island_swipe_switch_bubbles",
                         ),
+                        SearchSetting(
+                            R.string.island_expanded_bubbles_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_expanded_bubbles",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true

@@ -205,7 +205,6 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Tetap diperluas</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -627,4 +626,6 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_show_in_bubble_title">Tampilkan dalam bubble</string>
     <string name="island_brief_only_title">Hanya tampilkan di ringkasan</string>
     <string name="island_swipe_switch_bubbles_title">Geser untuk ganti bubble</string>
+    <string name="island_expanded_bubbles_title">Bubble sekunder diperluas</string>
+    <string name="island_expanded_bubbles_info">Menampilkan media, info terbaru, dan aktivitas lain lebih detail dalam bubble yang lebih lebar.</string>
 </resources>

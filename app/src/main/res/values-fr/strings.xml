@@ -1945,7 +1945,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Garder développé</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2177,4 +2176,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_show_in_bubble_title">Afficher dans une bulle</string>
     <string name="island_brief_only_title">Afficher uniquement dans le résumé</string>
     <string name="island_swipe_switch_bubbles_title">Balayer pour changer de bulle</string>
+    <string name="island_expanded_bubbles_title">Bulles secondaires étendues</string>
+    <string name="island_expanded_bubbles_info">Affiche les médias, les activités en direct et d’autres contenus avec plus de détails dans une bulle plus large.</string>
 </resources>

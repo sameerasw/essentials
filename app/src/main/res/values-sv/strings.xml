@@ -1628,7 +1628,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Håll expanderad</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1867,4 +1866,6 @@
     <string name="island_show_in_bubble_title">Visa i en bubbla</string>
     <string name="island_brief_only_title">Visa bara i översikten</string>
     <string name="island_swipe_switch_bubbles_title">Svep för att byta bubbla</string>
+    <string name="island_expanded_bubbles_title">Utökade sekundära bubblor</string>
+    <string name="island_expanded_bubbles_info">Visar media, liveuppdateringar och andra aktiviteter mer detaljerat i en bredare bubbla.</string>
 </resources>

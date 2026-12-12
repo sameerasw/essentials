@@ -2021,14 +2021,14 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_notif_conceal_locked_title">通知の内容を非表示</string>
     <string name="island_notif_keep_progress_title">進捗通知は維持する</string>
     <string name="island_live_updates_title">ライブアップデート</string>
-    <string name="island_live_updates_count_title">ライブアップデートの数</string>
-    <string name="island_live_updates_expanded_title">ライブアップデートを展開</string>
     <string name="island_secondary_bubbles_count_title">2つ目のバブルの数</string>
     <string name="island_secondary_bubble_side_title">2つ目のバブルの位置</string>
     <string name="island_secondary_bubble_split_title">左右に分割</string>
     <string name="island_show_in_bubble_title">バブルに表示</string>
     <string name="island_brief_only_title">ブリーフにのみ表示</string>
     <string name="island_swipe_switch_bubbles_title">スワイプでバブルを切り替え</string>
+    <string name="island_expanded_bubbles_title">拡張サブバブル</string>
+    <string name="island_expanded_bubbles_info">幅の広いバブルで、メディア、ライブアップデート、その他のアクティビティを詳しく表示します。</string>
     <string name="island_notif_queue_title">通知キュー</string>
     <string name="island_catch_up_timeout_title">取得遅延</string>
     <string name="island_battery_only_low_title">残量が低下しているときのみ表示</string>
@@ -2230,7 +2230,6 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_dismiss_direction_horizontal">横</string>
     <string name="island_dismiss_direction_down">下</string>
     <string name="island_media_bubble_title">バブルに表示</string>
-    <string name="island_media_bubble_wide_title">大きめのピル</string>
     <string name="island_media_bubble_fill_art_title">アルバムアートで塗りつぶす</string>
     <string name="island_media_keep_expanded_title">展開したままにする</string>
     <string name="island_transparency_title">Island の透明度</string>

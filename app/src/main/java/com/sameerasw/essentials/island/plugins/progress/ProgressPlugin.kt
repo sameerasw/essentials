@@ -66,11 +66,9 @@ class ProgressPlugin : BaseIslandPlugin() {
     override val id = "progress"
 
     override val settingKeys = setOf(
-        SettingsRepository.KEY_ISLAND_NOTIF_KEEP_PROGRESS,
         SettingsRepository.KEY_ISLAND_NOTIF_SKIP_SILENT,
         SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
-        SettingsRepository.KEY_ISLAND_LIVE_UPDATES_COUNT,
-        SettingsRepository.KEY_ISLAND_LIVE_UPDATES_EXPANDED,
+        SettingsRepository.KEY_ISLAND_NOTIF_KEEP_PROGRESS,
     )
 
     private var data: ProgressNotificationData? = null
@@ -155,7 +153,6 @@ class ProgressPlugin : BaseIslandPlugin() {
         val progress = d.progress / 100f
         val indeterminate = d.isIndeterminate
         val bubbles = bubblesMode()
-        val expandedLead = settings.isIslandLiveUpdatesExpandedEnabled()
         publish(
             IslandItem(
                 key = ITEM_KEY,
@@ -199,16 +196,12 @@ class ProgressPlugin : BaseIslandPlugin() {
                                 ProgressRing(entry.progress / 100f, entry.isIndeterminate, ringIcon, islandAccent(), size, tinted = glyph != null)
                             }
                         },
-                        soloIcons = if (expandedLead) {
-                            all.map { entry ->
-                                val glyph = if (entry.iconIsGlyph) icons[entry.key]?.second else themed[entry.packageName]
-                                val ringIcon = glyph ?: icons[entry.key]?.second
-                                StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true, widthFactor = BUBBLE_PILL_WIDTH) { size ->
-                                    ProgressPill(entry.progress / 100f, entry.isIndeterminate, ringIcon, pillLabel(entry), islandAccent(), size, tinted = glyph != null)
-                                }
+                        soloIcons = all.map { entry ->
+                            val glyph = if (entry.iconIsGlyph) icons[entry.key]?.second else themed[entry.packageName]
+                            val ringIcon = glyph ?: icons[entry.key]?.second
+                            StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true, widthFactor = BUBBLE_PILL_WIDTH) { size ->
+                                ProgressPill(entry.progress / 100f, entry.isIndeterminate, ringIcon, pillLabel(entry), islandAccent(), size, tinted = glyph != null)
                             }
-                        } else {
-                            null
                         },
                     )
                 } else {

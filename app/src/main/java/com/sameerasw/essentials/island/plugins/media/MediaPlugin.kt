@@ -59,7 +59,6 @@ class MediaPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_MEDIA_USE_ART_COLOR,
         SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE,
-        SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE_WIDE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE_FILL_ART,
         SettingsRepository.KEY_ISLAND_PREFER_STILL,
         SettingsRepository.KEY_ISLAND_STILL_HIDE_MEDIA_ICON,
@@ -326,7 +325,7 @@ class MediaPlugin : BaseIslandPlugin() {
             MediaBubbleRing(art, playing, progress, mediaAccent(artAccent), size)
         }
         // Without the bars the wide pill has nothing next to the art
-        val wide = if (settings.isIslandMediaBubbleWideEnabled() && (fillArt || !hideEqualizer())) {
+        val wide = if (fillArt || !hideEqualizer()) {
             listOf(
                 StackIcon("media.bubble", onSelect = open, fill = true, widthFactor = BUBBLE_PILL_WIDTH) { size ->
                     MediaBubblePill(art, playing, progress, mediaAccent(artAccent), size, fillArt)

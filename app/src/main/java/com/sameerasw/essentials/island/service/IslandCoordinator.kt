@@ -974,7 +974,7 @@ class IslandCoordinator(
         controller.chipsEnabled = settings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false)
         controller.secondaryBubbleEnabled = settings.isIslandSecondaryBubbleEnabled()
         controller.secondaryBubbleMax = settings.getIslandNotifHubIcons()
-        controller.liveBubbleMax = settings.getIslandLiveUpdatesCount()
+        controller.expandedBubbles = settings.isIslandLiveUpdatesExpandedEnabled()
         controller.bubbleOnRight = settings.getIslandSecondaryBubbleSide() == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT
         controller.splitBubbles = settings.isIslandSecondaryBubbleSplitEnabled()
         controller.swipeSwitch = settings.isIslandSwipeSwitchBubblesEnabled()
@@ -1214,7 +1214,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
             SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
-            SettingsRepository.KEY_ISLAND_LIVE_UPDATES_COUNT,
+            SettingsRepository.KEY_ISLAND_LIVE_UPDATES_EXPANDED,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
             SettingsRepository.KEY_ISLAND_USE_AUTO_DETECT,
             SettingsRepository.KEY_ISLAND_CAMERA_OFFSET_X,
@@ -1283,7 +1283,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
             SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
-            SettingsRepository.KEY_ISLAND_LIVE_UPDATES_COUNT,
+            SettingsRepository.KEY_ISLAND_LIVE_UPDATES_EXPANDED,
             SettingsRepository.KEY_ISLAND_MAX_ITEMS,
             SettingsRepository.KEY_ISLAND_STATUSBAR_AWARE_WIDTH,
             SettingsRepository.KEY_ISLAND_STATUSBAR_IGNORE_NOTIFICATIONS,

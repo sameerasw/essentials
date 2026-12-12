@@ -2272,7 +2272,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">保持展开</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2507,4 +2506,6 @@
     <string name="island_show_in_bubble_title">在气泡中显示</string>
     <string name="island_brief_only_title">仅在简报中显示</string>
     <string name="island_swipe_switch_bubbles_title">滑动切换气泡</string>
+    <string name="island_expanded_bubbles_title">展开次要气泡</string>
+    <string name="island_expanded_bubbles_info">在更宽的气泡中更详细地显示媒体、实时动态和其他活动。</string>
 </resources>

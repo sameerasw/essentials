@@ -1883,7 +1883,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Genişletilmiş tut</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2121,4 +2120,6 @@
     <string name="island_show_in_bubble_title">Baloncukta göster</string>
     <string name="island_brief_only_title">Yalnızca özette göster</string>
     <string name="island_swipe_switch_bubbles_title">Baloncuk değiştirmek için kaydır</string>
+    <string name="island_expanded_bubbles_title">Genişletilmiş ikincil baloncuklar</string>
+    <string name="island_expanded_bubbles_info">Medyayı, canlı güncellemeleri ve diğer etkinlikleri daha geniş bir baloncukta daha ayrıntılı gösterir.</string>
 </resources>

@@ -806,18 +806,8 @@ fun IslandSettingsUI(
                                 exit = shrinkVertically() + fadeOut(),
                             ) {
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    IconToggleItem(
-                                        iconRes = R.drawable.rounded_pill_24,
-                                        title = stringResource(R.string.island_media_bubble_wide_title),
-                                        isChecked = viewModel.isIslandMediaBubbleWide.value,
-                                        onCheckedChange = { checked ->
-                                            HapticUtil.performVirtualKeyHaptic(view)
-                                            viewModel.setIslandMediaBubbleWide(checked)
-                                        },
-                                        modifier = Modifier.highlight("island_media_bubble_wide", highlightSetting),
-                                    )
                                     AnimatedVisibility(
-                                        visible = viewModel.isIslandMediaBubbleWide.value,
+                                        visible = viewModel.isIslandExpandedBubbles.value,
                                         enter = expandVertically() + fadeIn(),
                                         exit = shrinkVertically() + fadeOut(),
                                     ) {

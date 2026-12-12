@@ -1628,7 +1628,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Задржи проширено</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1867,4 +1866,6 @@
     <string name="island_show_in_bubble_title">Прикажи у балончићу</string>
     <string name="island_brief_only_title">Прикажи само у прегледу</string>
     <string name="island_swipe_switch_bubbles_title">Превуците за промену балончића</string>
+    <string name="island_expanded_bubbles_title">Проширени секундарни балончићи</string>
+    <string name="island_expanded_bubbles_info">Приказује медије, ажурирања уживо и друге активности детаљније у ширем балончићу.</string>
 </resources>

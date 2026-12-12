@@ -1806,7 +1806,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Mantén expandit</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2029,4 +2028,6 @@
     <string name="island_show_in_bubble_title">Mostra en una bombolla</string>
     <string name="island_brief_only_title">Mostra només al resum</string>
     <string name="island_swipe_switch_bubbles_title">Llisca per canviar de bombolla</string>
+    <string name="island_expanded_bubbles_title">Bombolles secundàries ampliades</string>
+    <string name="island_expanded_bubbles_info">Mostra contingut multimèdia, actualitzacions en directe i altres activitats amb més detall en una bombolla més ampla.</string>
 </resources>

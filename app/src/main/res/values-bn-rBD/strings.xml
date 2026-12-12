@@ -1882,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">প্রসারিত রাখুন</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2120,4 +2119,6 @@
     <string name="island_show_in_bubble_title">বাবলে দেখান</string>
     <string name="island_brief_only_title">শুধু ব্রিফে দেখান</string>
     <string name="island_swipe_switch_bubbles_title">বাবল বদলাতে সোয়াইপ করুন</string>
+    <string name="island_expanded_bubbles_title">প্রসারিত সেকেন্ডারি বাবল</string>
+    <string name="island_expanded_bubbles_info">চওড়া বাবলে মিডিয়া, লাইভ আপডেট ও অন্যান্য কার্যকলাপ আরও বিস্তারিতভাবে দেখায়।</string>
 </resources>

@@ -1789,7 +1789,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">펼친 상태 유지</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2024,4 +2023,6 @@
     <string name="island_show_in_bubble_title">버블에 표시</string>
     <string name="island_brief_only_title">브리핑에만 표시</string>
     <string name="island_swipe_switch_bubbles_title">스와이프하여 버블 전환</string>
+    <string name="island_expanded_bubbles_title">확장된 보조 버블</string>
+    <string name="island_expanded_bubbles_info">더 넓은 버블에 미디어, 실시간 업데이트 및 기타 활동을 자세히 표시합니다.</string>
 </resources>

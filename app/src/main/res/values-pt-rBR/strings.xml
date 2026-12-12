@@ -1882,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Manter expandido</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2120,4 +2119,6 @@
     <string name="island_show_in_bubble_title">Mostrar em uma bolha</string>
     <string name="island_brief_only_title">Mostrar somente no resumo</string>
     <string name="island_swipe_switch_bubbles_title">Deslizar para alternar bolhas</string>
+    <string name="island_expanded_bubbles_title">Bolhas secundárias expandidas</string>
+    <string name="island_expanded_bubbles_info">Mostra mídia, atualizações ao vivo e outras atividades com mais detalhes em uma bolha mais larga.</string>
 </resources>

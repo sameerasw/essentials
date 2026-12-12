@@ -1882,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">השאר מורחב</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2120,4 +2119,6 @@
     <string name="island_show_in_bubble_title">הצגה בבועה</string>
     <string name="island_brief_only_title">הצגה רק בתקציר</string>
     <string name="island_swipe_switch_bubbles_title">החלקה להחלפת בועות</string>
+    <string name="island_expanded_bubbles_title">בועות משניות מורחבות</string>
+    <string name="island_expanded_bubbles_info">מציג מדיה, עדכונים בזמן אמת ופעילויות נוספות ביתר פירוט בבועה רחבה יותר.</string>
 </resources>

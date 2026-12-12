@@ -1838,14 +1838,14 @@
     <string name="island_notif_queue_title">Очередь уведомлений</string>
     <string name="island_notif_keep_progress_title">Сохраняйте уведомления о ходе выполнения</string>
     <string name="island_live_updates_title">Живые уведомления</string>
-    <string name="island_live_updates_count_title">Количество живых уведомлений</string>
-    <string name="island_live_updates_expanded_title">Развернутые живые уведомления</string>
     <string name="island_secondary_bubbles_count_title">Количество пузырьков</string>
     <string name="island_secondary_bubble_side_title">Размещение второго  пузырька</string>
     <string name="island_secondary_bubble_split_title">Разделить по сторонам</string>
     <string name="island_show_in_bubble_title">Показывать в пузырьке</string>
     <string name="island_brief_only_title">Показывать только в сводке</string>
     <string name="island_swipe_switch_bubbles_title">Смахивание для смены пузырьков</string>
+    <string name="island_expanded_bubbles_title">Расширенные дополнительные пузырьки</string>
+    <string name="island_expanded_bubbles_info">Показывает медиа, обновления в реальном времени и другие активности подробнее в более широком пузырьке.</string>
     <string name="island_catch_up_title">Удержание</string>
     <string name="island_catch_up_desc">Держать последнее уведомление в острове дольше</string>
     <string name="island_catch_up_timeout_title">Время удержания </string>
@@ -2266,7 +2266,6 @@
     <string name="island_dismiss_direction_horizontal">Горизонтально</string>
     <string name="island_dismiss_direction_down">Вниз</string>
     <string name="island_media_bubble_title">Показывать как пузырёк</string>
-    <string name="island_media_bubble_wide_title">Вид пилюли</string>
     <string name="island_media_bubble_fill_art_title">Заполнить обложкой песни</string>
     <string name="island_media_keep_expanded_title">Не сворачивать</string>
     <string name="island_transparency_title">Прозрачность острова </string>

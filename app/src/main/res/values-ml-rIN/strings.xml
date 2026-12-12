@@ -1882,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">വികസിപ്പിച്ച് നിലനിർത്തുക</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2120,4 +2119,6 @@
     <string name="island_show_in_bubble_title">ബബിളിൽ കാണിക്കുക</string>
     <string name="island_brief_only_title">ബ്രീഫിൽ മാത്രം കാണിക്കുക</string>
     <string name="island_swipe_switch_bubbles_title">ബബിൾ മാറ്റാൻ സ്വൈപ്പ് ചെയ്യുക</string>
+    <string name="island_expanded_bubbles_title">വികസിപ്പിച്ച സെക്കൻഡറി ബബിളുകൾ</string>
+    <string name="island_expanded_bubbles_info">വീതിയുള്ള ബബിളിൽ മീഡിയ, ലൈവ് അപ്‌ഡേറ്റുകൾ, മറ്റ് പ്രവർത്തനങ്ങൾ എന്നിവ കൂടുതൽ വിശദമായി കാണിക്കുന്നു.</string>
 </resources>

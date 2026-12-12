@@ -1863,7 +1863,6 @@ con il ❤️ da 🇱🇰</string>
     <string name="island_dismiss_direction_horizontal">Orizzontale</string>
     <string name="island_dismiss_direction_down">In basso</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Mantieni espanso</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2196,4 +2195,6 @@ con il ❤️ da 🇱🇰</string>
     <string name="island_show_in_bubble_title">Mostra in una bolla</string>
     <string name="island_brief_only_title">Mostra solo nel riepilogo</string>
     <string name="island_swipe_switch_bubbles_title">Scorri per cambiare bolla</string>
+    <string name="island_expanded_bubbles_title">Bolle secondarie estese</string>
+    <string name="island_expanded_bubbles_info">Mostra contenuti multimediali, aggiornamenti in tempo reale e altre attività con più dettagli in una bolla più larga.</string>
 </resources>

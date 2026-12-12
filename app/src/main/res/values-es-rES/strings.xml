@@ -1884,7 +1884,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Mantener expandido</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2122,4 +2121,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_show_in_bubble_title">Mostrar en una burbuja</string>
     <string name="island_brief_only_title">Mostrar solo en el resumen</string>
     <string name="island_swipe_switch_bubbles_title">Deslizar para cambiar de burbuja</string>
+    <string name="island_expanded_bubbles_title">Burbujas secundarias ampliadas</string>
+    <string name="island_expanded_bubbles_info">Muestra contenido multimedia, actualizaciones en directo y otras actividades con más detalle en una burbuja más ancha.</string>
 </resources>

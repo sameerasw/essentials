@@ -58,7 +58,7 @@ class IslandController(
     var chipsEnabled: Boolean = false
     var secondaryBubbleEnabled: Boolean = true
     var secondaryBubbleMax: Int = 0
-    var liveBubbleMax: Int = OVERLAP_MAX
+    var expandedBubbles: Boolean = false
     var bubbleOnRight: Boolean = false
     var splitBubbles: Boolean = false
     var swipeSwitch: Boolean = true
@@ -595,7 +595,7 @@ class IslandController(
         val live = ordered(entries)
         val notifications = owner?.sideBubble?.takeIf { it.priority != SideBubblePriority.PROGRESS }
         val front = live.first()
-        val liveIcons = listOf(front.wide ?: front.narrow) + live.drop(1).take(liveBubbleMax - 1).map { it.narrow }
+        val liveIcons = listOf(front.wide?.takeIf { expandedBubbles } ?: front.narrow) + live.drop(1).take(OVERLAP_MAX - 1).map { it.narrow }
         val icons = liveIcons + notifications?.icons.orEmpty()
         val notificationCount = notifications?.icons?.size ?: 0
         val liveSlots = liveIcons.size + liveIcons.count { it.widthFactor > 1f }
