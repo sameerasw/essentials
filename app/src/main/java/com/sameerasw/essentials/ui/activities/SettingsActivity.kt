@@ -141,6 +141,7 @@ import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.ui.theme.Shapes
+import com.sameerasw.essentials.utils.PlayServices
 import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.essentials.utils.AppResetHelper
 import com.sameerasw.essentials.ui.features.consciousgate.HoldToContinueButton
@@ -1160,6 +1161,38 @@ fun SettingsContent(
                 isChecked = viewModel.isShowLegacyFeatures.value,
                 onCheckedChange = { enabled -> viewModel.setShowLegacyFeatures(enabled, context) },
             )
+
+            val playServicesAvailable = remember { PlayServices.isAvailable(context) }
+            if (!playServicesAvailable) {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .background(
+                                color = MaterialTheme.colorScheme.surfaceBright,
+                                shape = Shapes.extraSmall,
+                            ).padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.rounded_release_alert_24),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        TranslatableText(
+                            stringResId = R.string.settings_play_services_missing_title,
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        TranslatableText(
+                            stringResId = R.string.settings_play_services_missing_list,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
 
             Row(
                 modifier =

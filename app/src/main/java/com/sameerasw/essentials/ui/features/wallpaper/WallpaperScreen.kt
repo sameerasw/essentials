@@ -183,6 +183,7 @@ import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.ui.navigation.AppRoute
 import com.sameerasw.essentials.ui.navigation.BottomBarSpec
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
+import com.sameerasw.essentials.utils.AnimatedWallpaper
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.WallpaperClockPlacement
@@ -316,19 +317,34 @@ fun WallpaperScreen(
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.PickVisualMedia(),
             onResult = { uri ->
-                uri?.let {
+                if (uri == null) return@rememberLauncherForActivityResult
+                coroutineScope.launch {
+                    if (withContext(Dispatchers.IO) { AnimatedWallpaper.isStill(context, uri) }) {
+                        val saved = withContext(Dispatchers.IO) { LiveWallpaperService.saveCustomImage(context, uri) }
+                        if (saved == null) {
+                            Toast.makeText(context, R.string.live_wallpaper_custom_image_failed, Toast.LENGTH_SHORT).show()
+                            return@launch
+                        }
+                        liveCustomImage = saved
+                        liveImageSource = SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM
+                        repository.setLiveWallpaperImageSource(SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM)
+                        repository.bumpLiveWallpaperCustomImageVersion()
+                        selectedVideo = SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE
+                        repository.saveLiveWallpaperSelectedVideo(SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE)
+                        return@launch
+                    }
                     try {
                         context.contentResolver.takePersistableUriPermission(
-                            it,
+                            uri,
                             Intent.FLAG_GRANT_READ_URI_PERMISSION,
                         )
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
-                    repository.addLiveWallpaperCustomVideo(it.toString())
+                    repository.addLiveWallpaperCustomVideo(uri.toString())
                     availableVideos = repository.getLiveWallpaperAvailableVideos()
-                    selectedVideo = it.toString()
-                    repository.saveLiveWallpaperSelectedVideo(it.toString())
+                    selectedVideo = uri.toString()
+                    repository.saveLiveWallpaperSelectedVideo(uri.toString())
                 }
             },
         )
@@ -669,7 +685,7 @@ fun WallpaperScreen(
                                 HapticUtil.performCustomHaptic(view, 0.5f)
                                 pickerLauncher.launch(
                                     PickVisualMediaRequest(
-                                        ActivityResultContracts.PickVisualMedia.VideoOnly,
+                                        ActivityResultContracts.PickVisualMedia.ImageAndVideo,
                                     ),
                                 )
                             })
@@ -1733,7 +1749,9 @@ fun ThumbnailItem(
         thumbnail =
             withContext(Dispatchers.IO) {
                 val resId = context.resources.getIdentifier(videoName, "raw", context.packageName)
-                if (resId != 0) {
+                if (AnimatedWallpaper.isImage(context, videoName)) {
+                    AnimatedWallpaper.thumbnail(context, videoName)
+                } else if (resId != 0) {
                     MediaMetadataRetriever().use { retriever ->
                         try {
                             val uri = Uri.parse("android.resource://${context.packageName}/$resId")

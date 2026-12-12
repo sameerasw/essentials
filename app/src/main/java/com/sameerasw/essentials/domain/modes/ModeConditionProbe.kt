@@ -25,6 +25,7 @@ import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.Tasks
 import com.sameerasw.essentials.utils.CarConnectionMonitor
 import java.util.concurrent.TimeUnit
+import com.sameerasw.essentials.utils.PlayServices
 
 object ModeConditionProbe {
     private const val TAG = "ModeConditionProbe"
@@ -91,6 +92,7 @@ object ModeConditionProbe {
         ) {
             return null
         }
+        if (!PlayServices.isAvailable(context)) return null
         val client = LocationServices.getFusedLocationProviderClient(context)
         return Tasks.await(client.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null), LOCATION_TIMEOUT_SECONDS, TimeUnit.SECONDS)
     }

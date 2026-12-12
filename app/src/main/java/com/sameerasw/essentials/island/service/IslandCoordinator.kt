@@ -488,11 +488,15 @@ class IslandCoordinator(
     }
 
     private fun applyOwnerAppHiding() {
-        when {
-            settings.isIslandHideInOwnerAppEnabled() -> controller.setHiddenPackage(foregroundPackage)
-            settings.isIslandHideMediaInOwnerAppEnabled() -> controller.setHiddenPackage(foregroundPackage, setOf(MediaPlugin.ID))
-            else -> controller.setHiddenPackage(null)
+        if (settings.isIslandHideInOwnerAppEnabled()) {
+            controller.setHiddenPackage(foregroundPackage)
+            return
         }
+        val sources = buildSet {
+            if (settings.isIslandHideMediaInOwnerAppEnabled()) add(MediaPlugin.ID)
+            if (settings.isIslandNavigationHideInAppEnabled()) add(NavigationPlugin.ID)
+        }
+        controller.setHiddenPackage(foregroundPackage.takeIf { sources.isNotEmpty() }, sources)
     }
 
     fun updateConsciousGateState() {
@@ -1150,7 +1154,8 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_DYNAMIC_HIDE_STATUS_BAR, SettingsRepository.KEY_ISLAND_COMPACT_HIDE_STATUS_BAR,
             SettingsRepository.KEY_ISLAND_HIDE_ICONS_ENABLED, SettingsRepository.KEY_ISLAND_HIDE_ICONS -> syncStatusBar()
             SettingsRepository.KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, SettingsRepository.KEY_ISLAND_SHOW_WHEN -> applySuppression()
-            SettingsRepository.KEY_ISLAND_HIDE_IN_OWNER_APP, SettingsRepository.KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP -> applyOwnerAppHiding()
+            SettingsRepository.KEY_ISLAND_HIDE_IN_OWNER_APP, SettingsRepository.KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP,
+            SettingsRepository.KEY_ISLAND_NAVIGATION_HIDE_IN_APP -> applyOwnerAppHiding()
             in LAUNCHER_ONLY_KEYS, SettingsRepository.KEY_ISLAND_PROVIDERS_LAUNCHER_ONLY -> applyVisibilityRules()
             SettingsRepository.KEY_ISLAND_PROVIDERS_ON_UPDATE, SettingsRepository.KEY_ISLAND_PEEK_DURATION_MS -> applyUpdateOnly()
             SettingsRepository.KEY_ISLAND_HIDE_ON_SHADE -> applySuppression()

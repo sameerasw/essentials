@@ -137,6 +137,16 @@ fun IslandNavigationOptionsBottomSheet(
                         viewModel.setIslandNavigationHideWhileDriving(it)
                     },
                 )
+
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_visibility_off_24,
+                    title = stringResource(R.string.island_navigation_hide_in_app_title),
+                    isChecked = viewModel.isIslandNavigationHideInApp.value,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandNavigationHideInApp(it)
+                    },
+                )
             }
             IslandVisibilityOptions("navigation")
         }

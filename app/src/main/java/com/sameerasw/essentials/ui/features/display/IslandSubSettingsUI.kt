@@ -1063,6 +1063,19 @@ fun IslandVisualsSettingsUI(
                     onInfoClick = { showPreferStillInfo = true },
                     modifier = Modifier.highlight("island_prefer_still", highlightSetting),
                 )
+                if (preferStill) {
+                    var hideMediaIcon by remember { mutableStateOf(stillSettings.isIslandStillHideMediaIconEnabled()) }
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_music_note_24,
+                        title = stringResource(R.string.island_still_hide_media_icon_title),
+                        isChecked = hideMediaIcon,
+                        onCheckedChange = { checked ->
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            hideMediaIcon = checked
+                            stillSettings.setIslandStillHideMediaIconEnabled(checked)
+                        },
+                    )
+                }
             }
         }
     }

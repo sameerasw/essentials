@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services
 
+import com.sameerasw.essentials.utils.PlayServices
 import com.sameerasw.essentials.utils.call.CallerLookup
 import android.content.Context
 import android.graphics.Bitmap
@@ -80,6 +81,7 @@ object WatchCallSyncManager {
         path: String,
         data: ByteArray,
     ) {
+        if (!PlayServices.isAvailable(context)) return
         try {
             Wearable.getNodeClient(context).connectedNodes.addOnSuccessListener { nodes ->
                 for (node in nodes) {

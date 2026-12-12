@@ -356,8 +356,10 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
     }
 
     private fun openClock() {
+        val samsungClock = SAMSUNG_CLOCK_PACKAGES.firstNotNullOfOrNull { context.packageManager.getLaunchIntentForPackage(it) }
         try {
-            context.startActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            val intent = samsungClock ?: Intent(AlarmClock.ACTION_SHOW_ALARMS)
+            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
         }
     }
@@ -369,5 +371,6 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
     private companion object {
         const val BATTERY_KEY = "battery"
         const val EFFECT_MIN_MS = 3400L
+        val SAMSUNG_CLOCK_PACKAGES = listOf("com.sec.android.app.clockpackage", "com.samsung.android.app.clockface")
     }
 }

@@ -899,6 +899,7 @@ class StatusGlanceHandler(
     fun onConfigurationChanged(newConfig: Configuration) {
         val isNightMode = (newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         glanceView?.isDarkTheme = isNightMode
+        glanceView?.refreshColors()
         isLandscape = newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE
         applyOrientationVisibility()
         if (settingsRepository.isStatusGlanceEnabled()) {

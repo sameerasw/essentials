@@ -268,15 +268,18 @@ class StatusGlanceView(context: Context) : View(context) {
         set(value) {
             if (field != value) {
                 field = value
-                resolveColors()
-                if (useAlbumArtColors && activeSlot == GlanceSlot.MEDIA && rawArtworkPaletteColor != null) {
-                    paletteMediaColor = getThemeAdjustedColor(rawArtworkPaletteColor!!)
-                    animateColorChange(paletteMediaColor!!)
-                } else {
-                    animateColorChange(defaultMaterialYouColor)
-                }
+                refreshColors()
             }
         }
+
+    fun refreshColors() {
+        val previousColor = currentPillColor
+        resolveColors()
+        currentPillColor = previousColor
+        rawArtworkPaletteColor?.let { paletteMediaColor = getThemeAdjustedColor(it) }
+        val mediaColor = paletteMediaColor?.takeIf { useAlbumArtColors && activeSlot == GlanceSlot.MEDIA }
+        animateColorChange(mediaColor ?: defaultMaterialYouColor)
+    }
 
     // State data
     var isFlashlightOn: Boolean = false

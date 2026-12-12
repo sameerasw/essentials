@@ -684,6 +684,7 @@ class SettingsRepository(
         const val KEY_ISLAND_EXPANDED_DARK_NOTICE_DISMISSED = "island_expanded_dark_notice_dismissed"
         const val ISLAND_GLOW_DEFAULT_COLOR = "#FFFFFF"
         const val KEY_ISLAND_PREFER_STILL = "island_prefer_still"
+        const val KEY_ISLAND_STILL_HIDE_MEDIA_ICON = "island_still_hide_media_icon"
         const val KEY_ISLAND_NOTIF_THEMED_BUBBLE = "island_notif_themed_bubble"
         const val KEY_ISLAND_EXPANDED_WIDTH = "island_expanded_width"
         const val KEY_ISLAND_EXPANDED_ROUNDNESS = "island_expanded_roundness"
@@ -851,6 +852,7 @@ class SettingsRepository(
         const val KEY_ISLAND_NAVIGATION_ON_NEW = "island_navigation_on_new"
         const val KEY_ISLAND_NAVIGATION_PEEK_AFTER_EXPAND = "island_navigation_peek_after_expand"
         const val KEY_ISLAND_NAVIGATION_HIDE_WHILE_DRIVING = "island_navigation_hide_while_driving"
+        const val KEY_ISLAND_NAVIGATION_HIDE_IN_APP = "island_navigation_hide_in_app"
         const val ISLAND_NAVIGATION_ON_NEW_EXPAND = "expand"
         const val ISLAND_NAVIGATION_ON_NEW_PEEK = "peek"
         const val ISLAND_NAVIGATION_ON_NEW_OFF = "off"
@@ -870,6 +872,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_ENABLED = "island_brief_enabled"
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
         const val KEY_ISLAND_BRIEF_TWO_LINE_HEADER = "island_brief_two_line_header"
+        const val KEY_ISLAND_BRIEF_SHOW_SECONDS = "island_brief_show_seconds"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
@@ -4317,8 +4320,8 @@ class SettingsRepository(
     fun setDuoTapForBriefEnabled(enabled: Boolean) = putBoolean(KEY_DUO_TAP_FOR_BRIEF, enabled)
     fun isDuoTapForBriefActive(): Boolean = isDuoTapForBriefEnabled() && isDuoIslandCombined() && isIslandBriefEnabled()
 
-    fun isDuoAutoDetectEnabled(): Boolean = getBoolean(KEY_DUO_USE_AUTO_DETECT, true)
-    fun setDuoAutoDetectEnabled(enabled: Boolean) = putBoolean(KEY_DUO_USE_AUTO_DETECT, enabled)
+    fun isDuoAutoDetectEnabled(): Boolean = getDisplayBoolean(KEY_DUO_USE_AUTO_DETECT, true)
+    fun setDuoAutoDetectEnabled(enabled: Boolean) = putDisplayBoolean(KEY_DUO_USE_AUTO_DETECT, enabled)
 
     fun getDisplayProfileId(): String {
         val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as? android.hardware.display.DisplayManager
@@ -4752,6 +4755,8 @@ class SettingsRepository(
     fun setIslandExpandedDarkNoticeDismissed(dismissed: Boolean) = putBoolean(KEY_ISLAND_EXPANDED_DARK_NOTICE_DISMISSED, dismissed)
     fun isIslandPreferStillEnabled(): Boolean = getBoolean(KEY_ISLAND_PREFER_STILL, false)
     fun setIslandPreferStillEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PREFER_STILL, enabled)
+    fun isIslandStillHideMediaIconEnabled(): Boolean = getBoolean(KEY_ISLAND_STILL_HIDE_MEDIA_ICON, false)
+    fun setIslandStillHideMediaIconEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_STILL_HIDE_MEDIA_ICON, enabled)
 
     fun isIslandNotifThemedBubbleEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_THEMED_BUBBLE, false)
     fun setIslandNotifThemedBubbleEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_THEMED_BUBBLE, enabled)
@@ -4958,6 +4963,8 @@ class SettingsRepository(
 
     fun isIslandNavigationHideWhileDrivingEnabled(): Boolean = getBoolean(KEY_ISLAND_NAVIGATION_HIDE_WHILE_DRIVING, false)
     fun setIslandNavigationHideWhileDrivingEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NAVIGATION_HIDE_WHILE_DRIVING, enabled)
+    fun isIslandNavigationHideInAppEnabled(): Boolean = getBoolean(KEY_ISLAND_NAVIGATION_HIDE_IN_APP, false)
+    fun setIslandNavigationHideInAppEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NAVIGATION_HIDE_IN_APP, enabled)
 
     fun getIslandNavigationExpandDistance(): Int = getInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, 200)
     fun setIslandNavigationExpandDistance(meters: Int) = putInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, meters)

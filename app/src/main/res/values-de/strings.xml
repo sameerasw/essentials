@@ -2711,4 +2711,9 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="feat_screenshot_share_cleanup_desc">Screenshots nach dem Teilen löschen</string>
     <string name="screenshot_auto_clean_title">Screenshots automatisch bereinigen</string>
     <string name="screenshot_auto_clean_note">Für jeden neuen Screenshot wird eine Benachrichtigung angezeigt, damit er gespeichert wird. Mit einem Stern markierte Screenshots bleiben immer erhalten.</string>
+    <string name="settings_play_services_missing_title">Google Play services unavailable</string>
+    <string name="settings_play_services_missing_list">These features may not work:\n• Watch sync\n• Location alarms and travel compass\n• Location automations and Modes conditions\n• eSIM QR code scanner\n• Wallpaper subject effects</string>
+    <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
+    <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
+    <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
 </resources>

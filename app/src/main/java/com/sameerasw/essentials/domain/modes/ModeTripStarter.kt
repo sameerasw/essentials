@@ -20,6 +20,7 @@ import com.sameerasw.essentials.data.repository.LocationReachedRepository
 import com.sameerasw.essentials.domain.model.AppPermission
 import com.sameerasw.essentials.services.LocationReachedService
 import java.util.concurrent.TimeUnit
+import com.sameerasw.essentials.utils.PlayServices
 
 object ModeTripStarter {
     private const val TAG = "ModeTripStarter"
@@ -61,6 +62,7 @@ object ModeTripStarter {
     @SuppressLint("MissingPermission")
     private fun currentLocation(context: Context): Location? =
         runCatching {
+            if (!PlayServices.isAvailable(context)) return@runCatching null
             Tasks.await(
                 LocationServices.getFusedLocationProviderClient(context).getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null),
                 LOCATION_TIMEOUT_SECONDS,

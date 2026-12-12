@@ -153,6 +153,8 @@ class MainViewModel : ViewModel() {
     val isButtonRemapPauseOnVolumeDialog = mutableStateOf(true)
     val shizukuDetectedDevicePath = mutableStateOf<String?>(null)
     val remapActions = mutableStateMapOf<RemapSlot, List<Action>>()
+    val remapIdleActions = mutableStateMapOf<RemapSlot, List<Action>>()
+    val remapIdleEnabled = mutableStateMapOf<RemapSlot, Boolean>()
     val powerChoices = mutableStateMapOf<RemapSlot, PowerChoice>()
     val isPowerCameraFlipEnabled = mutableStateOf(false)
     val isHilightNotificationsEnabled = mutableStateOf(false)
@@ -306,6 +308,7 @@ class MainViewModel : ViewModel() {
     val islandNavigationExpandDistance = mutableIntStateOf(200)
     val isIslandNavigationPeekAfterExpand = mutableStateOf(false)
     val isIslandNavigationHideWhileDriving = mutableStateOf(false)
+    val isIslandNavigationHideInApp = mutableStateOf(false)
     val isIslandShowHotspot = mutableStateOf(false)
     val isIslandShowDeviceState = mutableStateOf(false)
     val isIslandShowStarlink = mutableStateOf(false)
@@ -1137,6 +1140,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NAVIGATION_HIDE_WHILE_DRIVING ->
                         isIslandNavigationHideWhileDriving.value = settingsRepository.isIslandNavigationHideWhileDrivingEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NAVIGATION_HIDE_IN_APP ->
+                        isIslandNavigationHideInApp.value = settingsRepository.isIslandNavigationHideInAppEnabled()
 
                     SettingsRepository.KEY_ISLAND_CATCH_UP_ENABLED ->
                         isIslandCatchUpEnabled.value = settingsRepository.isIslandCatchUpEnabled()
@@ -2552,6 +2558,8 @@ class MainViewModel : ViewModel() {
 
         RemapSlot.ALL.forEach { slot ->
             remapActions[slot] = settingsRepository.getRemapActions(slot.prefKey)
+            remapIdleActions[slot] = settingsRepository.getRemapActions(slot.idlePrefKey)
+            remapIdleEnabled[slot] = settingsRepository.getBoolean(slot.idleEnabledPrefKey, false)
             if (slot.choicePrefKey != null) {
                 powerChoices[slot] = settingsRepository.getPowerChoice(slot)
             }
@@ -2726,6 +2734,7 @@ class MainViewModel : ViewModel() {
         islandNavigationExpandDistance.intValue = settingsRepository.getIslandNavigationExpandDistance()
         isIslandNavigationPeekAfterExpand.value = settingsRepository.isIslandNavigationPeekAfterExpandEnabled()
         isIslandNavigationHideWhileDriving.value = settingsRepository.isIslandNavigationHideWhileDrivingEnabled()
+        isIslandNavigationHideInApp.value = settingsRepository.isIslandNavigationHideInAppEnabled()
         isIslandShowHotspot.value = settingsRepository.isIslandShowHotspotEnabled()
         isIslandShowDeviceState.value = settingsRepository.isIslandShowDeviceStateEnabled()
         isIslandShowStarlink.value = settingsRepository.isIslandShowStarlinkEnabled()
@@ -5555,6 +5564,22 @@ class MainViewModel : ViewModel() {
         settingsRepository.setRemapActions(slot.prefKey, actions)
     }
 
+    fun setRemapIdleActions(
+        slot: RemapSlot,
+        actions: List<Action>,
+    ) {
+        remapIdleActions[slot] = actions
+        settingsRepository.setRemapActions(slot.idlePrefKey, actions)
+    }
+
+    fun setRemapIdleEnabled(
+        slot: RemapSlot,
+        enabled: Boolean,
+    ) {
+        remapIdleEnabled[slot] = enabled
+        settingsRepository.putBoolean(slot.idleEnabledPrefKey, enabled)
+    }
+
     fun setPowerChoice(
         slot: RemapSlot,
         choice: PowerChoice,
@@ -5758,6 +5783,7 @@ class MainViewModel : ViewModel() {
         duoCameraOffsetX.floatValue = settingsRepository.getDuoCameraOffsetX()
         duoCameraOffsetY.floatValue = settingsRepository.getDuoCameraOffsetY()
         duoCameraSize.floatValue = settingsRepository.getDuoCameraSize()
+        isDuoAutoDetect.value = settingsRepository.isDuoAutoDetectEnabled()
         hasMultipleDuoDisplays.value = settingsRepository.isFoldableDevice()
     }
 
@@ -6184,6 +6210,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNavigationHideWhileDriving(enabled: Boolean) {
         isIslandNavigationHideWhileDriving.value = enabled
         settingsRepository.setIslandNavigationHideWhileDrivingEnabled(enabled)
+    }
+
+    fun setIslandNavigationHideInApp(enabled: Boolean) {
+        isIslandNavigationHideInApp.value = enabled
+        settingsRepository.setIslandNavigationHideInAppEnabled(enabled)
     }
 
     fun setIslandShowStarlink(enabled: Boolean) {

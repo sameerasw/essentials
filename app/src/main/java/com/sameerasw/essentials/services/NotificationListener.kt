@@ -83,11 +83,13 @@ class NotificationListener : NotificationListenerService() {
     interface NotificationAlertListener {
         fun onNotificationAlertPosted(alert: ActiveNotificationAlert)
         fun onNotificationAlertRemoved(key: String)
+        fun onNotificationAlertsInvalidated() {}
     }
 
     companion object {
         private const val MAX_CONTENT_IMAGE_PX = 1080
         private const val PROGRESS_REFRESH_DEBOUNCE_MS = 250L
+        private const val DND_RERANK_DELAY_MS = 1000L
         const val FAKE_LIVE_UPDATE_TAG = "fake_live_update"
         private const val EXTRA_SHORT_CRITICAL_TEXT = "android.shortCriticalText"
         private val OTP_SKIPPED_CATEGORIES = setOf(
@@ -156,6 +158,11 @@ class NotificationListener : NotificationListenerService() {
         fun notifyAlertRemoved(key: String) {
             val listenersCopy = synchronized(alertListeners) { alertListeners.toList() }
             listenersCopy.forEach { it.onNotificationAlertRemoved(key) }
+        }
+
+        fun notifyAlertsInvalidated() {
+            val listenersCopy = synchronized(alertListeners) { alertListeners.toList() }
+            listenersCopy.forEach { it.onNotificationAlertsInvalidated() }
         }
 
         fun dismissSilentNotifications() {
@@ -1979,6 +1986,14 @@ class NotificationListener : NotificationListenerService() {
     @Volatile
     private var progressDestroyed = false
     private val alertHandler = Handler(Looper.getMainLooper())
+    private val dndRerankRunnable = Runnable { notifyAlertsInvalidated() }
+
+    // Rankings are recomputed shortly after the filter changes
+    override fun onInterruptionFilterChanged(interruptionFilter: Int) {
+        super.onInterruptionFilterChanged(interruptionFilter)
+        alertHandler.removeCallbacks(dndRerankRunnable)
+        alertHandler.postDelayed(dndRerankRunnable, DND_RERANK_DELAY_MS)
+    }
     private val alertExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     private val progressHandler = Handler(Looper.getMainLooper())
     private val progressExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()

@@ -30,6 +30,7 @@ import com.sameerasw.essentials.input.VolumeLongPressDetector
 import com.sameerasw.essentials.input.VolumePressEvent
 import com.sameerasw.essentials.shizuku.ShizukuPermissionHelper
 import com.sameerasw.essentials.utils.PowerButtonGestures
+import com.sameerasw.essentials.utils.getActiveRemapActions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -351,7 +352,7 @@ class InputEventListenerService : Service() {
                                     )
                                 val isMapped =
                                     SettingsRepository(this@InputEventListenerService)
-                                        .getRemapActions(slot.prefKey)
+                                        .getActiveRemapActions(this@InputEventListenerService, slot)
                                         .isNotEmpty()
                                 if (isMapped) {
                                     val am =
@@ -380,7 +381,7 @@ class InputEventListenerService : Service() {
                                 )
                             val isMapped =
                                 SettingsRepository(this@InputEventListenerService)
-                                    .getRemapActions(slot.prefKey)
+                                    .getActiveRemapActions(this@InputEventListenerService, slot)
                                     .isNotEmpty()
 
                             if (isMapped) {

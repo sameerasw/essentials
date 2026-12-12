@@ -18,6 +18,7 @@ import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.data.repository.CalendarRepository
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.utils.PlayServices
 
 object CalendarSyncManager {
     private const val TAG = "CalendarSyncManager"
@@ -220,6 +221,7 @@ object CalendarSyncManager {
         secondaryColor: Int?,
         tertiaryColor: Int?,
     ) {
+        if (!PlayServices.isAvailable(context)) return
         val putDataMapReq = PutDataMapRequest.create(SYNC_PATH)
         val dataMap = putDataMapReq.dataMap
 

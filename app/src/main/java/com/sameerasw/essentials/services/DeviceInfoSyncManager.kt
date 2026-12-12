@@ -19,6 +19,7 @@ import android.os.Looper
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.utils.FlashlightUtil
+import com.sameerasw.essentials.utils.PlayServices
 
 object DeviceInfoSyncManager {
     private const val TAG = "DeviceInfoSyncManager"
@@ -194,6 +195,7 @@ object DeviceInfoSyncManager {
     }
 
     private fun performSync(context: Context) {
+        if (!PlayServices.isAvailable(context)) return
         val batteryStatus: Intent? =
             IntentFilter(Intent.ACTION_BATTERY_CHANGED).let { ifilter ->
                 context.registerReceiver(null, ifilter)

@@ -35,6 +35,7 @@ import com.sameerasw.essentials.utils.CameraFlipButton
 import com.sameerasw.essentials.utils.CameraSession
 import com.sameerasw.essentials.utils.PowerButtonGestures
 import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.getActiveRemapActions
 import com.sameerasw.essentials.utils.lensInUseAt
 import com.sameerasw.essentials.utils.openLens
 import com.sameerasw.essentials.utils.performHapticFeedback
@@ -57,6 +58,7 @@ class ButtonRemapHandler(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var isLongPressTriggered: Boolean = false
     private var lastPressedKeyCode: Int = -1
+    private var heldKeyCode: Int = -1
     private var lastPendingActions: List<Action> = emptyList()
     private var sequenceJob: Job? = null
     private val longPressTimeout = 500L
@@ -117,7 +119,7 @@ class ButtonRemapHandler(
                 flashlightHandler.isTorchOn && (isAdjustEnabled || isGlobalEnabled) && flashlightHandler.canAdjustIntensity()
 
             val slot = RemapSlot.forKeyCode(keyCode, isScreenOn = false)
-            val isMapped = slot != null && settingsRepository.getRemapActions(slot.prefKey).isNotEmpty()
+            val isMapped = slot != null && settingsRepository.getActiveRemapActions(service, slot).isNotEmpty()
 
             if (isMapped || isTorchControl) {
                 return true
@@ -132,7 +134,7 @@ class ButtonRemapHandler(
             val mappedActions =
                 RemapSlot
                     .forKeyCode(keyCode, isScreenInteractive)
-                    ?.let { settingsRepository.getRemapActions(it.prefKey) }
+                    ?.let { settingsRepository.getActiveRemapActions(service, it) }
                     .orEmpty()
 
             val targetLongPressActions: List<Action> =
@@ -146,6 +148,7 @@ class ButtonRemapHandler(
                 if (event.repeatCount == 0) {
                     isLongPressTriggered = false
                     lastPressedKeyCode = keyCode
+                    heldKeyCode = keyCode
                     lastPendingActions = targetLongPressActions
                     handler.postDelayed(longPressRunnable, longPressTimeout)
                 }
@@ -162,7 +165,7 @@ class ButtonRemapHandler(
         if (!isButtonRemapEnabled) return false
 
         val slot = RemapSlot.forKeyCode(keyCode, isScreenInteractive) ?: return false
-        val actions = settingsRepository.getRemapActions(slot.prefKey)
+        val actions = settingsRepository.getActiveRemapActions(service, slot)
         val isAlwaysTurnOffEnabled = prefs.getBoolean("flashlight_always_turn_off_enabled", false)
 
         val finalActions =
@@ -172,7 +175,10 @@ class ButtonRemapHandler(
                 actions
             }
 
-        if (finalActions.isEmpty()) return false
+        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+            heldKeyCode = if (finalActions.isEmpty()) -1 else keyCode
+        }
+        if (heldKeyCode != keyCode) return false
 
         if (event.action == KeyEvent.ACTION_DOWN) {
             if (event.repeatCount == 0) {
@@ -213,7 +219,7 @@ class ButtonRemapHandler(
                     }
 
                 val slot = RemapSlot.forVolume(isUp = direction == "UP", isScreenOn = isScreenOn)
-                handleLongPress(settingsRepository.getRemapActions(slot.prefKey))
+                handleLongPress(settingsRepository.getActiveRemapActions(service, slot))
             }
         }
     }
@@ -257,7 +263,7 @@ class ButtonRemapHandler(
                         }
                         PowerChoice.ACTIONS -> {
                             sendKey(if (screenOn) "KEYCODE_WAKEUP" else "KEYCODE_SLEEP")
-                            handleLongPress(settingsRepository.getRemapActions(slot.prefKey))
+                            handleLongPress(settingsRepository.getActiveRemapActions(service, slot))
                         }
                     }
                 }
@@ -294,8 +300,9 @@ class ButtonRemapHandler(
         listOf(true, false).any { isScreenOn ->
             RemapSlot
                 .forKeyCode(keyCode, isScreenOn)
-                ?.let { settingsRepository.getRemapActions(it.prefKey) }
-                .orEmpty()
+                ?.let {
+                    settingsRepository.getRemapActions(it.prefKey) + settingsRepository.getRemapActions(it.idlePrefKey)
+                }.orEmpty()
                 .any { it is Action.ToggleFlashlight }
         }
 
