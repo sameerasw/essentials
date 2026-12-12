@@ -1122,7 +1122,8 @@
     <string name="feature_flashlight_brightness_title">Яркость фонарика</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Разработано %1$s\nс ❤\uFE0F из \uD83C\uDDF1\uD83C\uDDF0</string>
+    <string name="developed_by_format">Разработано Sameera
+с ❤️ из 🇱🇰</string>
     <string name="action_website">Веб-сайт</string>
     <string name="action_contact">Контакт</string>
     <string name="action_telegram">Телеграм</string>
@@ -2325,8 +2326,8 @@
     <string name="shizuku_auth_token_help">В сидзуку, в разделе «Контролирование Shizuku с приложениями автоматизации», откройте «Просмотр интенсивно», скопируйте и вставьте токен авторства из раздела «Дополнительные услуги». Это позволяет Essentials автоматизировать и перезапускать Сидзуку по требованию в таких функциях, как Shut-Up</string>
     <string name="shizuku_auth_token_title">Токен Shizuku</string>
     <string name="external_control_token_title">Токен внешнего управления</string>
-    <string name="btn_import_config">Импортировать Конфиг </string>
-    <string name="btn_export_config">Экспортировать Конфиг </string>
+    <string name="btn_import_config">Импорт Конфига</string>
+    <string name="btn_export_config">Экспорт Конфига</string>
     <string name="settings_translations_section">Переводы</string>
     <string name="translation_logged_in_as">Вход в систему как %1$s</string>
     <string name="subreddit_description">Это место для обсуждения Essentials и других моих приложений. Присоединяйтесь к сообществу, вносите свой вклад в проекты, получайте помощь и узнавайте что-нибудь новое. ( ´ ▽ ` )ﾉ</string>
