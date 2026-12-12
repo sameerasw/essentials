@@ -18,7 +18,7 @@
     <string name="screen_off_widget_label">Empty screen off widget</string>
     <string name="app_freezing_tile_label">App Freezing</string>
     <string name="flashlight_pulse_tile_label">Flashlight Pulse</string>
-    <string name="check_pre_releases_label">Check for pre-releases</string>
+    <string name="check_pre_releases_label">I-check ang mga pre-release</string>
     <string name="check_pre_releases_desc">Might be unstable</string>
     <string name="label_default_tab">Default tab</string>
     <string name="label_toolbar">Customize toolbar</string>
@@ -97,7 +97,7 @@
     <string name="flashlight_options_title">Flashlight options</string>
     <string name="flashlight_options_desc">Adjust fading and other settings</string>
     <string name="setting_pitch_black_theme_title">Pitch black theme</string>
-    <string name="setting_app_color_title">App color</string>
+    <string name="setting_app_color_title">Kulay ng App</string>
     <string name="setting_use_system_font_title">Use system font</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
@@ -1234,8 +1234,8 @@
     <string name="bug_report_email_subject">Essentials Bug Report</string>
     <string name="bug_report_send_via">Please enable crash reporting as it will automatically report details that would help resolving issues.</string>
     <!-- Location Reached -->
-    <string name="feat_location_reached_title">Are we there yet?</string>
-    <string name="feat_location_reached_desc">Destination nearby alerts</string>
+    <string name="feat_location_reached_title">Nandito Ba Tayo?</string>
+    <string name="feat_location_reached_desc">Mag-handa na Para Sa Destination Mo.</string>
     <string name="location_reached_how_to">Open Google Maps, pick a location, and share it to Essentials.</string>
     <string name="location_reached_radius_title">Alert Radius: %d m</string>
     <string name="perm_location_title">Location</string>
@@ -1316,7 +1316,7 @@
     <string name="action_profile">Profile</string>
     <!-- App Updates / Repos -->
     <string name="label_release_notes">Release Notes</string>
-    <string name="msg_no_repos_tracked">No repositories tracked yet</string>
+    <string name="msg_no_repos_tracked">Walang mga respository na-track</string>
     <string name="label_no_app_linked">No app linked</string>
     <string name="format_updated_relative">Updated %1$s</string>
     <!-- Relative Time -->
@@ -1565,7 +1565,7 @@
     <string name="msg_no_apps_frozen">No apps selected to freeze.</string>
     <string name="action_get_started">Get Started</string>
     <string name="action_new_automation">New Automation</string>
-    <string name="action_add_repository">Add Repository</string>
+    <string name="action_add_repository">I-add ang respository</string>
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Describe the issue or provide feedback…</string>
     <string name="bug_report_contact_email_label">Contact email</string>
@@ -2159,4 +2159,5 @@
     <string name="island_expanded_bubbles_title">Pinalawak na mga pangalawang bubble</string>
     <string name="island_expanded_bubbles_info">Ipinapakita ang media, live update, at iba pang aktibidad nang mas detalyado sa mas malapad na bubble.</string>
     <string name="setting_app_icon_desc">I-customize ang home screen launcher icon</string>
+    <string name="label_notify_new_updates">I-notify para sa mga bagong update</string>
 </resources>
