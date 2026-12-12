@@ -27,6 +27,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -140,6 +141,7 @@ fun IslandNavigationOptionsBottomSheet(
 
                 IconToggleItem(
                     iconRes = R.drawable.rounded_visibility_off_24,
+                    modifier = Modifier.whatsNewSetting("island_navigation_hide_in_app"),
                     title = stringResource(R.string.island_navigation_hide_in_app_title),
                     isChecked = viewModel.isIslandNavigationHideInApp.value,
                     onCheckedChange = {

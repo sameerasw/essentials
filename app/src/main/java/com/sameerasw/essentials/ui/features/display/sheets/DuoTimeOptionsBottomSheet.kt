@@ -26,6 +26,7 @@ import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -73,6 +74,7 @@ fun DuoTimeOptionsBottomSheet(
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_home_24,
+                    modifier = Modifier.whatsNewSetting("duo_hide_time_on_launcher"),
                     title = stringResource(R.string.hide_clock_on_launcher_title),
                     isChecked = viewModel.isDuoHideTimeOnLauncher.value,
                     onCheckedChange = { checked ->

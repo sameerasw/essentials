@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import kotlin.math.roundToInt
 import com.sameerasw.essentials.island.ui.IslandBackdropBlurSupport
 import com.sameerasw.essentials.FeatureSettingsActivity
@@ -1067,6 +1068,7 @@ fun IslandVisualsSettingsUI(
                     var hideMediaIcon by remember { mutableStateOf(stillSettings.isIslandStillHideMediaIconEnabled()) }
                     IconToggleItem(
                         iconRes = R.drawable.rounded_music_note_24,
+                        modifier = Modifier.whatsNewSetting("island_still_hide_media_icon"),
                         title = stringResource(R.string.island_still_hide_media_icon_title),
                         isChecked = hideMediaIcon,
                         onCheckedChange = { checked ->
