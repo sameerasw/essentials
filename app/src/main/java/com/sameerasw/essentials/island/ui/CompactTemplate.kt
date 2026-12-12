@@ -349,8 +349,11 @@ fun CompactTemplate(
         val reserveLeft = (if (bubbleOnRight) 0 else hubReserve) + (if (splitOnRight) 0 else activityReserve)
         val reserveRight = (if (bubbleOnRight) hubReserve else 0) + (if (splitOnRight) activityReserve else 0)
         fun bodyLimit(limit: Int, taken: Int) = if (limit == Int.MAX_VALUE) limit else (limit - taken).coerceAtLeast(0)
-        val bodyLimitLeft = bodyLimit(limitLeft, reserveLeft)
-        val bodyLimitRight = bodyLimit(limitRight, reserveRight)
+        val symmetric = spec.splitBubbles && centered
+        val roomLeft = bodyLimit(limitLeft, reserveLeft)
+        val roomRight = bodyLimit(limitRight, reserveRight)
+        val bodyLimitLeft = if (symmetric) minOf(roomLeft, roomRight) else roomLeft
+        val bodyLimitRight = if (symmetric) minOf(roomLeft, roomRight) else roomRight
         val measuredSlots = arrayOfNulls<Placeable>(measurables.size)
         fun measureBudgeted(order: List<Int>, limit: Int) {
             var budget = if (limit == Int.MAX_VALUE) Int.MAX_VALUE else (limit - reserve).coerceAtLeast(0)
@@ -440,10 +443,13 @@ fun CompactTemplate(
         val mirrored = maxOf(needLeft, needRight)
         val extent = if (spec.balanceCompact) bubble.extent().coerceAtLeast(0) else 0
         val splitProgress = splitBubble.progress().coerceIn(0f, 1f)
-        onSlack(if (spec.balanceCompact) extent else needRight - needLeft)
+        onSlack(if (symmetric) 0 else if (spec.balanceCompact) extent else needRight - needLeft)
         val leftSide: Int
         val rightSide: Int
-        if (spec.balanceCompact && (spec.splitBubbles || splitProgress > 0.001f)) {
+        if (symmetric) {
+            leftSide = mirrored.coerceAtMost(bodyLimitLeft)
+            rightSide = leftSide
+        } else if (spec.balanceCompact && splitProgress > 0.001f) {
             val main = extent * bubble.progress().coerceIn(0f, 1f)
             val activity = splitBubble.extent().coerceAtLeast(0) * splitProgress
             val onLeft = main * (1f - side) + activity * (1f - splitSide)
@@ -460,7 +466,10 @@ fun CompactTemplate(
             rightSide = (mirrored + (balancedRight - mirrored) * t).roundToInt().coerceAtMost(bodyLimitRight)
         }
         onBaseWidth(minOf(mirrored, bodyLimitLeft, bodyLimitRight) * 2 + cameraSlot)
-        onNeed(if (bubbleOnRight) needRight else needLeft, if (splitOnRight) needRight else needLeft)
+        onNeed(
+            if (symmetric) mirrored else if (bubbleOnRight) needRight else needLeft,
+            if (symmetric) mirrored else if (splitOnRight) needRight else needLeft,
+        )
         val width = leftSide + rightSide + cameraSlot
         layout(width, height) {
             val camera = leftSide + cameraSlot / 2f

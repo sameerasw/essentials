@@ -715,7 +715,7 @@ private fun IslandRootContent(
         val bubbleMaxIcons = data?.maxIcons?.let { chosen ->
             val gap = with(density) { spec.contentGap.toPx() }
             val needLeft = need
-            val sideRoom = if (windowWidth > 0 && !spec.balanceCompact) {
+            val sideRoom = if (windowWidth > 0 && (!spec.balanceCompact || splitSides)) {
                 (windowWidth - cameraSlotPx) / 2f - with(density) { HUB_SCREEN_MARGIN.toPx() }
             } else {
                 with(density) { spec.lineWidth.toPx() - cameraSlotPx } / 2f
@@ -813,7 +813,8 @@ private fun IslandRootContent(
         label = "unbalancedShift",
     )
     fun restingShiftPx(): Float {
-        if (spec.balanceCompact && spec.growDirection == 0 && (splitSides || slotProgress(splitSlot) > 0.001f)) {
+        if (splitSides) return 0f
+        if (spec.balanceCompact && spec.growDirection == 0 && slotProgress(splitSlot) > 0.001f) {
             val balance = slots.sumOf { ((bubbleGapPx + it.widthLive()) * slotProgress(it) * (1f - 2f * it.side()) / 2f).toDouble() }
             return balance.toFloat() * splitBlend
         }
@@ -986,8 +987,7 @@ private fun IslandRootContent(
         val shift = when {
             spec.growDirection != 0 || condensedLineActive -> 0
             lineInsetActive -> (queueWidthPx + bubbleGapPx) / 2
-            splitSides && spec.balanceCompact && hasCompactCells ->
-                slots.filter { it.shown }.sumOf { (bubbleGapPx + it.widthPx) * (if (it.right) -1 else 1) } / 2
+            splitSides -> 0
             (mainSlot.shown || (!spec.balanceCompact && stage == IslandStage.Compact)) && hasCompactCells -> if (bubbleRight && spec.balanceCompact) -slackTarget / 2 else slackTarget / 2
             else -> 0
         }

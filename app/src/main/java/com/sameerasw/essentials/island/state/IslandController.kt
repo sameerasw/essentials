@@ -491,7 +491,7 @@ class IslandController(
         val hubOnRight = bubbleOnRight && center
         val leftWidth = if (hubOnRight) activityWidth else hubWidth
         val rightWidth = if (hubOnRight) hubWidth else activityWidth
-        val mirrored = center && if (leftWidth != rightWidth) rightWidth > leftWidth else bubbleOnRight
+        val mirrored = center && if (!split && leftWidth != rightWidth) rightWidth > leftWidth else bubbleOnRight
         fun CompactArrangement.flipped() = if (mirrored) CompactArrangement(after, before, visibleItems) else this
         val bubbleCount = listOfNotNull(hub, activities).size
         val arrangement = CompactLayoutEngine.arrange(
@@ -510,13 +510,13 @@ class IslandController(
                 )
             },
             anchor,
-            maxCells = if (bubbleCount > 0) (maxCells - bubbleCount).coerceAtLeast(1) else maxCells,
-            leftExtra = abs(hubCells - activityCells),
-            balance = balanceCompact,
+            maxCells = maxCells,
+            leftExtra = if (split) 0 else abs(hubCells - activityCells),
+            balance = balanceCompact || split,
             persistentOrder = persistentOrder,
             highFirst = bubbleCount > 0 || mirrored,
             cellWidth = compactCellWidth,
-            leftExtraWidth = abs(leftWidth - rightWidth),
+            leftExtraWidth = if (split) 0f else abs(leftWidth - rightWidth),
             previous = _state.value.arrangement.flipped(),
             fits = compactFits?.let { fits ->
                 val leftHub = if (hubOnRight) activityFactor else hubFactor

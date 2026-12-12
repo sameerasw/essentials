@@ -1092,6 +1092,14 @@ class IslandCoordinator(
         val needLeft = need(before, leftHub)
         val needRight = need(after, rightHub)
         if (needLeft > left || needRight > right) return null
+        val symmetric = geo.anchor == CameraAnchor.Center && settings.isIslandSecondaryBubbleEnabled() &&
+            settings.isIslandSecondaryBubbleSplitEnabled()
+        if (symmetric) {
+            val bodyLeft = need(before, 0f)
+            val bodyRight = need(after, 0f)
+            val body = maxOf(bodyLeft, bodyRight)
+            if (body + (needLeft - bodyLeft) > left || body + (needRight - bodyRight) > right) return null
+        }
         val mirrored = geo.anchor == CameraAnchor.Center && leftHub <= 0f && rightHub <= 0f && settings.isIslandBalanceCompactEnabled()
         if (mirrored && maxOf(needLeft, needRight) > minOf(left, right)) return null
         return maxOf(needLeft, needRight)
