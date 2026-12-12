@@ -27,7 +27,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.diy.Automation
@@ -39,9 +38,9 @@ import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.utils.FreezeManager
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.OwnAppForeground
-import com.sameerasw.essentials.utils.ShizukuUtils.toggleShizuku
 import com.sameerasw.essentials.utils.LauncherUtils
 import com.sameerasw.essentials.utils.StatusBarManager
+import com.sameerasw.essentials.utils.ShutUpRestore
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -91,21 +90,9 @@ class AppFlowHandler(
                         cancelNotification(packageName)
                     }
 
-                    ACTION_RESTORE_NOW -> {
-                        cancelRestoreNotification()
-                        val autoPkg = intent.getStringExtra(EXTRA_AUTO_ARCHIVE_PACKAGE)
-                        val pkgName = intent.getStringExtra(EXTRA_PACKAGE_NAME)
-                        val settingsRepo =
-                            com.sameerasw.essentials.data.repository.SettingsRepository(
-                                context ?: return,
-                            )
-                        val config =
-                            if (pkgName != null) {
-                                settingsRepo.loadShutUpConfigs().find { it.packageName == pkgName }
-                            } else {
-                                null
-                            }
-                        restoreShutUpSettings(settingsRepo, config, autoPkg, forceRestore = true)
+                    ACTION_AUTO_ARCHIVE -> {
+                        val packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME) ?: return
+                        startAutoArchiveCountdown(packageName)
                     }
                 }
             }
@@ -116,7 +103,7 @@ class AppFlowHandler(
             IntentFilter().apply {
                 addAction(ACTION_FREEZE_NOW)
                 addAction(ACTION_ABORT_FREEZE)
-                addAction(ACTION_RESTORE_NOW)
+                addAction(ACTION_AUTO_ARCHIVE)
             }
         ContextCompat.registerReceiver(context, shutUpReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
         settingsRepository.registerOnSharedPreferenceChangeListener(backGestureConfigsListener)
@@ -923,215 +910,33 @@ class AppFlowHandler(
                         lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
                     }
             notificationManager.createNotificationChannel(alertChannel)
-
-            val restoreChannel =
-                android.app
-                    .NotificationChannel(
-                        "shutup_restore_channel",
-                        context.getString(com.sameerasw.essentials.R.string.shut_up_restore_channel_name),
-                        NotificationManager.IMPORTANCE_MAX,
-                    ).apply {
-                        description = context.getString(com.sameerasw.essentials.R.string.shut_up_restore_channel_desc)
-                        enableVibration(false)
-                        setSound(null, null)
-                        lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
-                    }
-            notificationManager.createNotificationChannel(restoreChannel)
         }
-    }
-
-    private fun showRestoreNotification(
-        wasShutUpConfig: com.sameerasw.essentials.domain.model.ShutUpAppConfig?,
-        autoArchivePackage: String?,
-    ) {
-        createNotificationChannel()
-        val notificationManager =
-            context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
-        val restoreIntent =
-            Intent(ACTION_RESTORE_NOW).apply {
-                `package` = context.packageName
-                if (autoArchivePackage != null) {
-                    putExtra(EXTRA_AUTO_ARCHIVE_PACKAGE, autoArchivePackage)
-                }
-                if (wasShutUpConfig != null) {
-                    putExtra(EXTRA_PACKAGE_NAME, wasShutUpConfig.packageName)
-                }
-            }
-        val restorePendingIntent =
-            PendingIntent.getBroadcast(
-                context,
-                12345,
-                restoreIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-
-        val title = context.getString(com.sameerasw.essentials.R.string.shut_up_active_title)
-        val text = context.getString(com.sameerasw.essentials.R.string.shut_up_restore_prompt)
-        val criticalText = context.getString(com.sameerasw.essentials.R.string.shut_up_restore_now)
-
-        val notification =
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-                val builder =
-                    android.app.Notification
-                        .Builder(context, "shutup_restore_channel")
-                        .setSmallIcon(com.sameerasw.essentials.R.drawable.rounded_code_24)
-                        .setContentTitle(title)
-                        .setContentText(text)
-                        .setCategory(android.app.Notification.CATEGORY_SERVICE)
-                        .setVisibility(android.app.Notification.VISIBILITY_PUBLIC)
-                        .setOnlyAlertOnce(true)
-                        .setOngoing(true)
-                        .addAction(
-                            android.app.Notification.Action
-                                .Builder(
-                                    android.graphics.drawable.Icon.createWithResource(
-                                        context,
-                                        com.sameerasw.essentials.R.drawable.rounded_code_24,
-                                    ),
-                                    criticalText,
-                                    restorePendingIntent,
-                                ).build(),
-                        )
-
-                try {
-                    val setShortCriticalText =
-                        builder.javaClass.getMethod(
-                            "setShortCriticalText",
-                            CharSequence::class.java,
-                        )
-                    setShortCriticalText.invoke(builder, criticalText)
-                } catch (_: Throwable) {
-                }
-
-                val extras = android.os.Bundle()
-                extras.putBoolean("android.requestPromotedOngoing", true)
-                extras.putString("android.shortCriticalText", criticalText)
-                builder.addExtras(extras)
-                builder.build()
-            } else {
-                NotificationCompat
-                    .Builder(context, "shutup_restore_channel")
-                    .setSmallIcon(com.sameerasw.essentials.R.drawable.rounded_code_24)
-                    .setContentTitle(title)
-                    .setContentText(text)
-                    .setPriority(NotificationCompat.PRIORITY_MAX)
-                    .setCategory(NotificationCompat.CATEGORY_SERVICE)
-                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                    .setOnlyAlertOnce(true)
-                    .setOngoing(true)
-                    .addAction(
-                        com.sameerasw.essentials.R.drawable.rounded_code_24,
-                        criticalText,
-                        restorePendingIntent,
-                    ).addExtras(
-                        android.os.Bundle().apply {
-                            putBoolean("android.requestPromotedOngoing", true)
-                            putString("android.shortCriticalText", criticalText)
-                        },
-                    ).build()
-            }
-
-        notificationManager.notify(NOTIFICATION_ID_SHUTUP_RESTORE, notification)
-    }
-
-    private fun cancelRestoreNotification() {
-        val notificationManager =
-            context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.cancel(NOTIFICATION_ID_SHUTUP_RESTORE)
     }
 
     private fun restoreShutUpSettings(
         repository: com.sameerasw.essentials.data.repository.SettingsRepository,
         wasShutUpConfig: com.sameerasw.essentials.domain.model.ShutUpAppConfig?,
         autoArchivePackage: String? = null,
-        forceRestore: Boolean = false,
     ) {
-        val originalSettings = repository.getShutUpOriginalSettings()
-        if (originalSettings.isEmpty()) {
+        if (repository.getShutUpOriginalSettings().isEmpty()) {
             if (autoArchivePackage != null) {
                 startAutoArchiveCountdown(autoArchivePackage)
             }
             return
         }
 
-        val mode = repository.getShutUpRestoreMode()
-        if (mode == "Notify" && !forceRestore) {
-            scope.launch {
-                val delaySeconds = repository.getShutUpRestoreDelay()
-                delay((delaySeconds * 1000L).milliseconds)
-                showRestoreNotification(wasShutUpConfig, autoArchivePackage)
-            }
-            return
-        }
-
         scope.launch {
-            if (!forceRestore) {
-                // Delay to ensure the app has fully settled before restoring system settings
-                val delaySeconds = repository.getShutUpRestoreDelay()
-                delay((delaySeconds * 1000L).milliseconds)
-            }
+            // Delay to ensure the app has fully settled before restoring system settings
+            delay((repository.getShutUpRestoreDelay() * 1000L).milliseconds)
 
-            val canWriteSecure =
-                com.sameerasw.essentials.utils.PermissionUtils
-                    .canWriteSecureSettings(context)
-            val canWriteSystem = Settings.System.canWrite(context)
-
-            val hiddenDebugging =
-                repository.getBoolean(
-                    com.sameerasw.essentials.data.repository.SettingsRepository.KEY_HIDDEN_DEBUGGING_SUPPORT,
-                    false,
-                )
-            val hiddenDebuggingKeys = setOf("global:development_settings_enabled", "global:adb_enabled")
-
-            originalSettings.forEach { (prefixedKey, value) ->
-                try {
-                    if (hiddenDebugging && prefixedKey in hiddenDebuggingKeys) return@forEach
-                    val parts = prefixedKey.split(":", limit = 2)
-                    if (parts.size < 2) return@forEach
-
-                    val table = parts[0]
-                    val key = parts[1]
-
-                    when (table) {
-                        "global" -> {
-                            if (canWriteSecure) {
-                                ShellUtils.putGlobalSetting(context, key, value)
-                            }
-                        }
-
-                        "secure" -> {
-                            if (canWriteSecure) {
-                                Settings.Secure.putString(context.contentResolver, key, value)
-                            }
-                        }
-
-                        "system" -> {
-                            if (canWriteSystem) {
-                                Settings.System.putString(context.contentResolver, key, value)
-                            }
-                        }
-                    }
-                } catch (e: Exception) {
-                    Log.e("AppFlowHandler", "Failed to restore setting $prefixedKey", e)
+            if (repository.getShutUpRestoreMode() == "Notify") {
+                if (repository.getShutUpOriginalSettings().isNotEmpty()) {
+                    ShutUpRestore.showNotification(context, wasShutUpConfig?.packageName, autoArchivePackage)
                 }
+                return@launch
             }
 
-            // Clear original settings after restoration
-            repository.saveShutUpOriginalSettings(emptyMap())
-
-            // Wait a bit and Restart Shizuku as ADB might have been toggled back on
-            if (wasShutUpConfig != null && wasShutUpConfig.disableWirelessDebugging && repository.isShutUpAttemptShizukuRestartEnabled()) {
-                delay(1000.milliseconds)
-                toggleShizuku(context, true)
-            }
-
-            android.widget.Toast
-                .makeText(
-                    context,
-                    context.getString(com.sameerasw.essentials.R.string.shut_up_toast_restored),
-                    android.widget.Toast.LENGTH_SHORT,
-                ).show()
+            ShutUpRestore.restore(context, wasShutUpConfig)
 
             // Start auto-archive countdown AFTER everything is restored and Shizuku is starting
             if (autoArchivePackage != null) {
@@ -1143,10 +948,8 @@ class AppFlowHandler(
     companion object {
         const val ACTION_FREEZE_NOW = "com.sameerasw.essentials.ACTION_FREEZE_NOW"
         const val ACTION_ABORT_FREEZE = "com.sameerasw.essentials.ACTION_ABORT_FREEZE"
-        const val ACTION_RESTORE_NOW = "com.sameerasw.essentials.ACTION_RESTORE_NOW"
+        const val ACTION_AUTO_ARCHIVE = "com.sameerasw.essentials.ACTION_AUTO_ARCHIVE"
         const val EXTRA_PACKAGE_NAME = "package_name"
-        const val EXTRA_AUTO_ARCHIVE_PACKAGE = "auto_archive_package"
-        const val NOTIFICATION_ID_SHUTUP_RESTORE = 9999
         private const val GATE_SHOWING_GRACE_MS = 30_000L
     }
 }

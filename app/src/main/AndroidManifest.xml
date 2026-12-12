@@ -1518,6 +1518,10 @@
         </service>
 
         <receiver
+            android:name=".services.receivers.ShutUpRestoreReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".services.receivers.FlashlightActionReceiver"
             android:exported="false">
             <intent-filter>
