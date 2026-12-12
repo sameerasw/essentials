@@ -32,6 +32,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.DuoBatteryLevels
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -259,6 +260,7 @@ fun DuoBatteryOptionsBottomSheet(
             ) {
                 IconToggleItem(
                     iconRes = R.drawable.rounded_battery_charging_60_24,
+                    modifier = Modifier.whatsNewSetting("duo_battery_charging_animation_loop"),
                     title = stringResource(R.string.duo_battery_charging_animation_loop_title),
                     isChecked = viewModel.isDuoBatteryChargingAnimationLoop.value,
                     onCheckedChange = { checked ->

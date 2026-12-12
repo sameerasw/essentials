@@ -115,7 +115,7 @@ android {
         applicationId = "com.sameerasw.essentials"
         minSdk = 26
         targetSdk = 37
-        versionCode = 77
+        versionCode = 78
         versionName = "22.1"
 
         val whatsNewCounter = 10

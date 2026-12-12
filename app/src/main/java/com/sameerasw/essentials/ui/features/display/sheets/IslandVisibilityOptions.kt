@@ -28,6 +28,7 @@ import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 
 @Composable
@@ -52,6 +53,7 @@ fun IslandVisibilityOptions(
         IslandModeDropdownItem(
             iconRes = R.drawable.rounded_lock_24,
             title = stringResource(R.string.island_lock_mode_title),
+            modifier = Modifier.whatsNewSetting("island_lock_mode", "Island"),
             selected = lockMode,
             options =
                 listOf(
@@ -162,12 +164,14 @@ private fun IslandModeDropdownItem(
     selected: String,
     options: List<Pair<String, String>>,
     onSelected: (String) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
     var expanded by remember { mutableStateOf(false) }
     IconToggleItem(
         iconRes = iconRes,
         title = title,
+        modifier = modifier,
         showToggle = false,
         onClick = {
             HapticUtil.performVirtualKeyHaptic(view)

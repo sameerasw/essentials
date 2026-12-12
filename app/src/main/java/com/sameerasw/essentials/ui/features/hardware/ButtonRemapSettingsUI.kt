@@ -67,6 +67,7 @@ import com.sameerasw.essentials.ui.core.pickers.HapticFeedbackPicker
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.PowerButtonGestures
@@ -627,6 +628,7 @@ private fun IdleActionsSection(
     RoundedCardContainer {
         IconToggleItem(
             iconRes = R.drawable.round_play_arrow_24,
+            modifier = Modifier.whatsNewSetting("button_remap_idle_actions"),
             title = stringResource(R.string.button_remap_idle_actions_title),
             isChecked = isEnabled,
             onCheckedChange = { viewModel.setRemapIdleEnabled(slot, it) },

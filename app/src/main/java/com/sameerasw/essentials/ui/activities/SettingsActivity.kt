@@ -768,6 +768,7 @@ fun SettingsContent(
             if (remember { com.sameerasw.essentials.ui.components.SeasonalEffects.isAvailable(context) }) {
                 IconToggleItem(
                     iconRes = R.drawable.rounded_snowflake_24,
+                    modifier = Modifier.whatsNewSetting("seasonal_effects", WhatsNewRegistry.SETTINGS),
                     title = stringResource(R.string.label_seasonal_effects),
                     isChecked = viewModel.isSeasonalEffectsEnabled.value,
                     onCheckedChange = { viewModel.setSeasonalEffectsEnabled(it) },

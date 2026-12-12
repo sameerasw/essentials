@@ -180,6 +180,7 @@ import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.ui.navigation.AppRoute
 import com.sameerasw.essentials.ui.navigation.BottomBarSpec
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
@@ -1197,6 +1198,7 @@ fun WallpaperScreen(
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 WallpaperSwitchRow(
                                     titleRes = R.string.live_wallpaper_strong_tint,
+                                    modifier = Modifier.whatsNewSetting("live_wallpaper_strong_tint", "LiveWallpaper"),
                                     checked = glassStrongTint,
                                     onCheckedChange = { checked ->
                                         HapticUtil.performUIHaptic(view)
@@ -1240,6 +1242,7 @@ fun WallpaperScreen(
                             if (isSubjectSupported) {
                                 WallpaperSwitchRow(
                                     titleRes = R.string.live_wallpaper_clock_behind_subject,
+                                    modifier = Modifier.whatsNewSetting("live_wallpaper_clock_behind_subject", "LiveWallpaper"),
                                     checked = clockBehindSubject,
                                     loading = isSubjectModelInstalling,
                                     onCheckedChange = { checked ->
@@ -1267,6 +1270,7 @@ fun WallpaperScreen(
                             if (isAutoPositionAvailable) {
                                 WallpaperSwitchRow(
                                     titleRes = R.string.live_wallpaper_clock_auto_position,
+                                    modifier = Modifier.whatsNewSetting("live_wallpaper_clock_auto_position", "LiveWallpaper"),
                                     checked = clockAutoPosition,
                                     onCheckedChange = { checked ->
                                         HapticUtil.performUIHaptic(view)
@@ -1436,6 +1440,7 @@ fun WallpaperScreen(
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 WallpaperSwitchRow(
                                     titleRes = R.string.live_wallpaper_strong_tint,
+                                    modifier = Modifier.whatsNewSetting("live_wallpaper_strong_tint", "LiveWallpaper"),
                                     checked = glassStrongTint,
                                     onCheckedChange = { checked ->
                                         HapticUtil.performUIHaptic(view)
@@ -2110,9 +2115,10 @@ private fun WallpaperSwitchRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     loading: Boolean = false,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {

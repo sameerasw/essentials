@@ -28,6 +28,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.features.display.ProviderAppIcon
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -78,6 +79,7 @@ fun IslandAppOptionsBottomSheet(
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     IconToggleItem(
                         iconRes = R.drawable.rounded_link_24,
+                        modifier = Modifier.whatsNewSetting("island_provider_attachments", "Island"),
                         title = stringResource(R.string.island_provider_attachments_title),
                         isChecked = attachments,
                         onCheckedChange = {
