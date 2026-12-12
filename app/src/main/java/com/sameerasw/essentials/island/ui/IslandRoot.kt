@@ -925,6 +925,9 @@ private fun IslandRootContent(
     val queueBelow = remember { Animatable(0f) }
     
     val pillReveal = remember { Animatable(0f) }
+    LaunchedEffect(IslandExpandedQueue.hidden) {
+        IslandExpandedQueue.lift.animateTo(if (IslandExpandedQueue.hidden) 1f else 0f, IslandMotion.float())
+    }
     LaunchedEffect(queueShown) {
         when {
             queueShown -> pillReveal.animateTo(1f, IslandMotion.collapseFloat())
@@ -1131,17 +1134,18 @@ private fun IslandRootContent(
                                 1f
                             }
                             val hiddenY = surfaceTopPx - edgeShift.floatValue + liveSurfaceHeight.intValue / 2f
-                            val y = if (slides) hiddenY + (cy - hiddenY) * reveal else cy
+                            val lift = if (slides) IslandExpandedQueue.lift.value else 0f
+                            val y = (if (slides) hiddenY + (cy - hiddenY) * reveal else cy) - lift * (p.height / 2f + pillGapPx)
                             val fit = if (slides && p.width > 0 && p.height > 0) {
                                 minOf(1f, w * 0.9f / p.width, liveSurfaceHeight.intValue * 0.9f / p.height)
                             } else {
                                 1f
                             }
                             p.placeWithLayer((cx - p.width / 2f).roundToInt(), (y - p.height / 2f).roundToInt()) {
-                                val s = (fromScale + (toScale - fromScale) * k) * (fit + (1f - fit) * reveal)
+                                val s = (fromScale + (toScale - fromScale) * k) * (fit + (1f - fit) * reveal) * (1f - 0.5f * lift)
                                 scaleX = s
                                 scaleY = s
-                                alpha = if (slides) alphaOf(k) else alphaOf(k) * (1f - collapse.value).coerceIn(0f, 1f)
+                                alpha = (if (slides) alphaOf(k) else alphaOf(k) * (1f - collapse.value).coerceIn(0f, 1f)) * (1f - lift)
                             }
                         }
                     }
@@ -1170,7 +1174,7 @@ private fun IslandRootContent(
                     icons = lastFullStack,
                     selectedKey = lastFullStack.firstOrNull { it.current }?.key,
                     iconSize = 30.dp,
-                    interactive = stage == IslandStage.Expanded,
+                    interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
                     outlineColor = outlineFor(1f),
                     outlineThickness = spec.outlineThickness,
                     accent = focusedItem?.queueAccent,

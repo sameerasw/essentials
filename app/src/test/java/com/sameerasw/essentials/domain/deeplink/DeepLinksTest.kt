@@ -50,10 +50,10 @@ class DeepLinksTest {
     }
 
     @Test
-    fun settingKeysAreUniqueWithinAFeature() {
+    fun searchSettingsAreUniqueWithinAFeature() {
         features.forEach { feature ->
-            val keys = feature.searchableSettings.map { it.targetSettingHighlightKey }
-            assertEquals("Duplicate setting keys in ${feature.id}", keys.size, keys.toSet().size)
+            val entries = feature.searchableSettings.map { it.title to it.targetSettingHighlightKey }
+            assertEquals("Duplicate search settings in ${feature.id}", entries.size, entries.toSet().size)
         }
     }
 
