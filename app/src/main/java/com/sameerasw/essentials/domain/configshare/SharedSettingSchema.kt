@@ -25,7 +25,7 @@ object SharedSettingSchema {
     private val islandEntries = IslandPriorityEntries.all.flatMap { it.pluginIds + it.id }.toSet()
 
     // Covers "key@1080x2400" and "key@1080x2400@portrait"
-    private val displaySuffix = Regex("^(default|[0-9]{2,5}x[0-9]{2,5})(@(portrait|landscape))?$")
+    internal val displaySuffix = Regex("^(default|[0-9]{2,5}x[0-9]{2,5})(@(portrait|landscape))?$")
     private val statusBarIconKey = Regex("^icon_[a-z0-9_]{1,60}_visible$")
 
     private val islandToggles =
@@ -205,7 +205,7 @@ object SharedSettingSchema {
             "hide_notification_icons" to Bool,
         )
 
-    private val specs: Map<String, SharedSettingSpec> =
+    internal val specs: Map<String, SharedSettingSpec> =
         island.mapKeys { "island_${it.key}" } + duo.mapKeys { "duo_${it.key}" } + statusBar
 
     fun specOf(key: String): SharedSettingSpec? {

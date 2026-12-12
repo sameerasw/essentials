@@ -4,7 +4,7 @@ import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.diy.ActionGsonAdapter
 
 object SharedActionPolicy {
-    private val allowed: List<Action> =
+    internal val allowed: List<Action> =
         listOf(
             Action.HapticVibration,
             Action.TurnOnFlashlight,
