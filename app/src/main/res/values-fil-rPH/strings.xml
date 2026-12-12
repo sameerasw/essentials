@@ -2160,4 +2160,6 @@
     <string name="island_expanded_bubbles_info">Ipinapakita ang media, live update, at iba pang aktibidad nang mas detalyado sa mas malapad na bubble.</string>
     <string name="setting_app_icon_desc">I-customize ang home screen launcher icon</string>
     <string name="label_notify_new_updates">I-notify para sa mga bagong update</string>
+    <string name="duo_desc">Hindi to nag-fofold</string>
+    <string name="duo_enable_desc">Hindi to nag-fofold, pero nag-gagawa ng mga cool stuff</string>
 </resources>
