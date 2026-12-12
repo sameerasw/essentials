@@ -46,6 +46,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,6 +61,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.services.LiveWallpaperService
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
@@ -69,6 +71,7 @@ import com.sameerasw.essentials.utils.AnimatedWallpaper
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -85,27 +88,37 @@ fun LiveWallpaperSettingsUI(
     var selectedVideo by remember { mutableStateOf(repository.getLiveWallpaperSelectedVideo()) }
     var playbackTrigger by remember { mutableStateOf(repository.getLiveWallpaperPlaybackTrigger()) }
 
+    val coroutineScope = rememberCoroutineScope()
     val pickerLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.PickVisualMedia(),
             onResult = { uri ->
-                uri?.takeIf { picked ->
-                    AnimatedWallpaper.isSupported(context, picked).also { supported ->
-                        if (!supported) Toast.makeText(context, R.string.live_wallpaper_unsupported_file, Toast.LENGTH_SHORT).show()
+                if (uri == null) return@rememberLauncherForActivityResult
+                coroutineScope.launch {
+                    if (withContext(Dispatchers.IO) { AnimatedWallpaper.isStill(context, uri) }) {
+                        val saved = withContext(Dispatchers.IO) { LiveWallpaperService.saveCustomImage(context, uri) }
+                        if (saved == null) {
+                            Toast.makeText(context, R.string.live_wallpaper_custom_image_failed, Toast.LENGTH_SHORT).show()
+                            return@launch
+                        }
+                        repository.setLiveWallpaperImageSource(SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM)
+                        repository.bumpLiveWallpaperCustomImageVersion()
+                        selectedVideo = SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE
+                        repository.saveLiveWallpaperSelectedVideo(SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE)
+                        return@launch
                     }
-                }?.let {
                     try {
                         context.contentResolver.takePersistableUriPermission(
-                            it,
+                            uri,
                             Intent.FLAG_GRANT_READ_URI_PERMISSION,
                         )
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
-                    repository.addLiveWallpaperCustomVideo(it.toString())
+                    repository.addLiveWallpaperCustomVideo(uri.toString())
                     availableVideos = repository.getLiveWallpaperAvailableVideos()
-                    selectedVideo = it.toString()
-                    repository.saveLiveWallpaperSelectedVideo(it.toString())
+                    selectedVideo = uri.toString()
+                    repository.saveLiveWallpaperSelectedVideo(uri.toString())
                 }
             },
         )
@@ -201,7 +214,7 @@ fun LiveWallpaperSettingsUI(
             item {
                 AddVideoItem(onClick = {
                     HapticUtil.performCustomHaptic(view, 0.5f)
-                    pickerLauncher.launch(PickVisualMediaRequest(AnimatedWallpaper.pickerType))
+                    pickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
                 })
             }
 

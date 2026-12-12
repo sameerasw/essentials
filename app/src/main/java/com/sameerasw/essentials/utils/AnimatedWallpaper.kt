@@ -24,7 +24,6 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.SurfaceHolder
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,14 +37,6 @@ object AnimatedWallpaper {
     private val IMAGE_TYPES = setOf("image/gif", "image/webp")
     private const val THUMBNAIL_SIZE = 480
 
-    val pickerType: ActivityResultContracts.PickVisualMedia.VisualMediaType
-        get() =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                ActivityResultContracts.PickVisualMedia.ImageAndVideo
-            } else {
-                ActivityResultContracts.PickVisualMedia.VideoOnly
-            }
-
     private fun typeOf(context: Context, uri: Uri): String? = runCatching { context.contentResolver.getType(uri) }.getOrNull()
 
     fun isImage(context: Context, value: String): Boolean =
@@ -53,9 +44,17 @@ object AnimatedWallpaper {
             value.startsWith("content://") &&
             typeOf(context, Uri.parse(value)) in IMAGE_TYPES
 
-    fun isSupported(context: Context, uri: Uri): Boolean {
-        val type = typeOf(context, uri) ?: return true
-        return !type.startsWith("image/") || type in IMAGE_TYPES
+    // Anything picked that doesn't move is used by the still image wallpaper instead
+    fun isStill(context: Context, uri: Uri): Boolean {
+        val type = typeOf(context, uri) ?: return false
+        if (!type.startsWith("image/")) return false
+        if (type !in IMAGE_TYPES || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return true
+        return runCatching {
+            ImageDecoder.decodeDrawable(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
+                val largest = max(info.size.width, info.size.height)
+                if (largest > THUMBNAIL_SIZE) decoder.setTargetSampleSize(largest / THUMBNAIL_SIZE + 1)
+            } !is AnimatedImageDrawable
+        }.getOrDefault(true)
     }
 
     fun thumbnail(context: Context, value: String): Bitmap? {

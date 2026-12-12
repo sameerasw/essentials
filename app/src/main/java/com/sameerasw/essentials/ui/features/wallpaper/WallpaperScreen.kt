@@ -317,23 +317,34 @@ fun WallpaperScreen(
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.PickVisualMedia(),
             onResult = { uri ->
-                uri?.takeIf { picked ->
-                    AnimatedWallpaper.isSupported(context, picked).also { supported ->
-                        if (!supported) Toast.makeText(context, R.string.live_wallpaper_unsupported_file, Toast.LENGTH_SHORT).show()
+                if (uri == null) return@rememberLauncherForActivityResult
+                coroutineScope.launch {
+                    if (withContext(Dispatchers.IO) { AnimatedWallpaper.isStill(context, uri) }) {
+                        val saved = withContext(Dispatchers.IO) { LiveWallpaperService.saveCustomImage(context, uri) }
+                        if (saved == null) {
+                            Toast.makeText(context, R.string.live_wallpaper_custom_image_failed, Toast.LENGTH_SHORT).show()
+                            return@launch
+                        }
+                        liveCustomImage = saved
+                        liveImageSource = SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM
+                        repository.setLiveWallpaperImageSource(SettingsRepository.LIVE_WALLPAPER_SOURCE_CUSTOM)
+                        repository.bumpLiveWallpaperCustomImageVersion()
+                        selectedVideo = SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE
+                        repository.saveLiveWallpaperSelectedVideo(SettingsRepository.LIVE_WALLPAPER_DAILY_IMAGE)
+                        return@launch
                     }
-                }?.let {
                     try {
                         context.contentResolver.takePersistableUriPermission(
-                            it,
+                            uri,
                             Intent.FLAG_GRANT_READ_URI_PERMISSION,
                         )
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
-                    repository.addLiveWallpaperCustomVideo(it.toString())
+                    repository.addLiveWallpaperCustomVideo(uri.toString())
                     availableVideos = repository.getLiveWallpaperAvailableVideos()
-                    selectedVideo = it.toString()
-                    repository.saveLiveWallpaperSelectedVideo(it.toString())
+                    selectedVideo = uri.toString()
+                    repository.saveLiveWallpaperSelectedVideo(uri.toString())
                 }
             },
         )
@@ -674,7 +685,7 @@ fun WallpaperScreen(
                                 HapticUtil.performCustomHaptic(view, 0.5f)
                                 pickerLauncher.launch(
                                     PickVisualMediaRequest(
-                                        AnimatedWallpaper.pickerType,
+                                        ActivityResultContracts.PickVisualMedia.ImageAndVideo,
                                     ),
                                 )
                             })
