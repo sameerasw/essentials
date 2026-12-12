@@ -65,6 +65,7 @@ import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
 import com.sameerasw.essentials.utils.CameraSession
 import com.sameerasw.essentials.utils.FreezeManager
 import com.sameerasw.essentials.utils.PowerButtonGestures
+import com.sameerasw.essentials.utils.BubbleWindowDetector
 import com.sameerasw.essentials.utils.VolumePanelDetector
 import com.sameerasw.essentials.utils.media.AppVolumeController
 import com.sameerasw.essentials.utils.performHapticFeedback
@@ -932,7 +933,8 @@ class ScreenOffAccessibilityService :
             if (VolumePanelDetector.isVolumePanel(window)) return@any false
             val titled = SHADE_WINDOW_TITLES.any { title.contains(it, ignoreCase = true) }
             window.getBoundsInScreen(bounds)
-            bounds.height() >= screenHeight * if (titled) 0.2f else 0.4f
+            bounds.height() >= screenHeight * (if (titled) 0.2f else 0.4f) &&
+                (titled || !BubbleWindowDetector.isBubbleWindow(window))
         }
     }
 
