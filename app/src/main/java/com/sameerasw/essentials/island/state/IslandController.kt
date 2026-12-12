@@ -12,6 +12,7 @@ import com.sameerasw.essentials.island.ui.OVERLAP_MAX
 import com.sameerasw.essentials.island.ui.inlineBubbleCell
 import com.sameerasw.essentials.island.ui.overlapMinFactor
 import com.sameerasw.essentials.island.ui.overlapSlots
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,8 @@ data class IslandUiState(
     val focusedKey: String? = null,
     val sideBubble: SideBubble? = null,
     val sideBubbleKey: String? = null,
+    val splitBubble: SideBubble? = null,
+    val splitBubbleKey: String? = null,
 ) {
     val focused: IslandItem? get() = focusedKey?.let { items[it] }
 }
@@ -44,15 +47,16 @@ class IslandController(
     val state: StateFlow<IslandUiState> = _state.asStateFlow()
 
     var maxCells: Int = CompactLayoutEngine.MAX_CELLS
-    var compactFits: ((before: List<String>, after: List<String>, leftExtra: Int, hubFactor: Float, growing: Boolean) -> Int?)? = null
+    var compactFits: ((before: List<String>, after: List<String>, leftHub: Float, rightHub: Float, growing: Boolean) -> Int?)? = null
     var compactCellWidth: (String) -> Float = { 1f }
-    var compactBubbleWidth: (Int) -> Float = { it.toFloat() }
+    var compactBubbleWidth: (cells: Int, split: Boolean) -> Float = { cells, _ -> cells.toFloat() }
     var balanceCompact: Boolean = true
     var persistentOrder: Boolean = false
     var chipsEnabled: Boolean = false
     var secondaryBubbleEnabled: Boolean = true
     var secondaryBubbleMax: Int = 0
     var bubbleOnRight: Boolean = false
+    var splitBubbles: Boolean = false
     private var feedbackActive = false
 
     fun setFeedbackActive(active: Boolean) {
@@ -416,10 +420,14 @@ class IslandController(
         val liveProgress = items.values.any { item ->
             item.sideBubble?.let { it.priority == SideBubblePriority.PROGRESS && !it.whenOccupiedOnly && it.icons.isNotEmpty() } == true
         }
+        val anchor = anchorProvider()
+        val center = anchor == CameraAnchor.Center
+        val split = splitBubbles && secondaryBubbleEnabled && center
         val mediaItem = items.values.firstOrNull { it.sideBubble?.priority == SideBubblePriority.MEDIA }
-        val mediaBubble = mediaItem?.sideBubble?.takeIf { secondaryBubbleEnabled && !liveProgress }
+        val mediaBubble = mediaItem?.sideBubble?.takeIf { secondaryBubbleEnabled && (split || !liveProgress) }
         val bubbleOwner = items.values
             .filter { secondaryBubbleEnabled && it.sideBubble != null && it.sideBubble.priority != SideBubblePriority.MEDIA }
+            .filter { !split || it.sideBubble!!.priority != SideBubblePriority.PROGRESS }
             .sortedBy { it.sideBubble!!.priority }
             .firstOrNull { candidate ->
                 !candidate.sideBubble!!.whenOccupiedOnly || items.values.any {
@@ -429,14 +437,23 @@ class IslandController(
                         it.sideBubble?.whenOccupiedOnly != true
                 }
             }
-        val merged = mergedBubble(items, bubbleOwner, mediaBubble)
-        val usesBubbleOnly = merged == null && bubbleOwner?.sideBubble?.whenOccupiedOnly == true
-        val anchor = anchorProvider()
-        val mirrored = bubbleOnRight && anchor == CameraAnchor.Center
-        fun CompactArrangement.flipped() = if (mirrored) CompactArrangement(after, before, visibleItems) else this
-        val hub = merged ?: bubbleOwner?.sideBubble
+        val merged = mergedBubble(items, bubbleOwner.takeUnless { split }, mediaBubble, split)
+        val usesBubbleOnly = (split || merged == null) && bubbleOwner?.sideBubble?.whenOccupiedOnly == true
+        val hub = if (split) bubbleOwner?.sideBubble else merged ?: bubbleOwner?.sideBubble
+        val activities = merged.takeIf { split }
         val hubFactor = hub?.let { overlapMinFactor(it.icons) } ?: 0f
+        val activityFactor = activities?.let { overlapMinFactor(it.icons) } ?: 0f
         val hubCells = if (hub != null) ceil(hubFactor).toInt() else 0
+        val activityCells = if (activities != null) ceil(activityFactor).toInt() else 0
+        val hubWidth = hub?.let { compactBubbleWidth(it.cells.coerceAtLeast(1), false) } ?: 0f
+        val activityWidth = activities?.let { compactBubbleWidth(it.cells.coerceAtLeast(1), true) } ?: 0f
+        val hubOnRight = bubbleOnRight && center
+        val leftWidth = if (hubOnRight) activityWidth else hubWidth
+        val rightWidth = if (hubOnRight) hubWidth else activityWidth
+        // The layout engine only weighs a bubble on the left, so mirror when the right one is wider
+        val mirrored = center && if (leftWidth != rightWidth) rightWidth > leftWidth else bubbleOnRight
+        fun CompactArrangement.flipped() = if (mirrored) CompactArrangement(after, before, visibleItems) else this
+        val bubbleCount = listOfNotNull(hub, activities).size
         val arrangement = CompactLayoutEngine.arrange(
             items.values.filter {
                 it.compactVisible && !(usesBubbleOnly && it.key == bubbleOwner?.key) && !(mediaBubble != null && it.key == mediaItem?.key)
@@ -453,20 +470,21 @@ class IslandController(
                 )
             },
             anchor,
-            maxCells = if (hub != null) (maxCells - 1).coerceAtLeast(1) else maxCells,
-            leftExtra = hubCells,
+            maxCells = if (bubbleCount > 0) (maxCells - bubbleCount).coerceAtLeast(1) else maxCells,
+            leftExtra = abs(hubCells - activityCells),
             balance = balanceCompact,
             persistentOrder = persistentOrder,
-            highFirst = hub != null || mirrored,
+            highFirst = bubbleCount > 0 || mirrored,
             cellWidth = compactCellWidth,
-            leftExtraWidth = hub?.cells?.coerceAtLeast(1)?.let(compactBubbleWidth) ?: 0f,
+            leftExtraWidth = abs(leftWidth - rightWidth),
             previous = _state.value.arrangement.flipped(),
             fits = compactFits?.let { fits ->
-                val extra = hubCells
+                val leftHub = if (hubOnRight) activityFactor else hubFactor
+                val rightHub = if (hubOnRight) hubFactor else activityFactor
                 val shown = (_state.value.arrangement.before + _state.value.arrangement.after).toSet()
                 val wrapped: (List<String>, List<String>) -> Int? = { before, after ->
                     val growing = (before + after).any { it !in shown }
-                    if (mirrored) fits(after, before, extra, hubFactor, growing) else fits(before, after, extra, hubFactor, growing)
+                    if (mirrored) fits(after, before, leftHub, rightHub, growing) else fits(before, after, leftHub, rightHub, growing)
                 }
                 wrapped
             },
@@ -483,9 +501,13 @@ class IslandController(
         }
         val previous = _state.value.stage
         val shownArrangement = if (isDismissed) CompactArrangement.Empty else arrangement
-        val bubble = (merged ?: bubbleOwner?.sideBubble).takeUnless { isDismissed }
-        val bubbleKey = (if (merged != null) MERGED_BUBBLE_KEY else bubbleOwner?.key).takeUnless { isDismissed }
-        _state.value = IslandUiState(stage, items, shownArrangement, focusedKey, bubble, bubbleKey)
+        val bubble = hub.takeUnless { isDismissed }
+        val bubbleKey = (if (merged != null && !split) MERGED_BUBBLE_KEY else bubbleOwner?.key).takeUnless { isDismissed }
+        val splitBubble = activities.takeUnless { isDismissed }
+        _state.value = IslandUiState(
+            stage, items, shownArrangement, focusedKey, bubble, bubbleKey,
+            splitBubble, ACTIVITY_BUBBLE_KEY.takeIf { splitBubble != null },
+        )
         val shownKeys = if (isDismissed) {
             listOfNotNull(focusedKey).toSet()
         } else {
@@ -497,15 +519,17 @@ class IslandController(
         onStateChanged?.invoke(_state.value)
     }
 
-    private fun mergedBubble(items: Map<String, IslandItem>, owner: IslandItem?, media: SideBubble?): SideBubble? {
+    private fun mergedBubble(items: Map<String, IslandItem>, owner: IslandItem?, media: SideBubble?, split: Boolean): SideBubble? {
         if (!secondaryBubbleEnabled) return null
         val progress = items.values
             .mapNotNull { it.sideBubble }
             .filter { it.priority == SideBubblePriority.PROGRESS && !it.whenOccupiedOnly && it.icons.isNotEmpty() }
         if (progress.isEmpty() && media == null) return null
         val notifications = owner?.sideBubble?.takeIf { it.priority != SideBubblePriority.PROGRESS }
-        val lead = media?.let { it.soloIcons ?: it.icons }.orEmpty()
-        val icons = lead + progress.flatMap { it.icons } + notifications?.icons.orEmpty()
+        val live = progress.flatMap { it.icons }
+        val trailingMedia = split && live.isNotEmpty()
+        val art = media?.let { if (trailingMedia) it.icons else it.soloIcons ?: it.icons }.orEmpty()
+        val icons = if (trailingMedia) live + art else art + live + notifications?.icons.orEmpty()
         val cap = overlapSlots(icons, secondaryBubbleMax.takeIf { it > 0 } ?: OVERLAP_MAX)
         val shown = icons.size.coerceIn(1, cap)
         val overflow = if (icons.size > cap && notifications?.overflow != QueueOverflow.None) 0.3f else 0f
@@ -524,5 +548,6 @@ class IslandController(
 
     companion object {
         const val MERGED_BUBBLE_KEY = "bubbles.merged"
+        const val ACTIVITY_BUBBLE_KEY = "bubbles.activities"
     }
 }

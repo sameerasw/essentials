@@ -2259,6 +2259,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_line_peek_desc">Tampilkan perubahan sesaat pada island, lalu kembali ke bentuk semula</string>
     <string name="island_secondary_bubble_title">Bubble kedua</string>
     <string name="island_secondary_bubble_side_title">Penempatan bubble kedua</string>
+    <string name="island_secondary_bubble_split_title">Pisahkan sisi</string>
     <string name="island_secondary_bubbles_count_title">Jumlah bubble kedua</string>
     <string name="island_section_hiding">Sembunyikan </string>
     <string name="island_hide_in_owner_app_title">Sembunyikan bentrok dalam aplikasi </string>

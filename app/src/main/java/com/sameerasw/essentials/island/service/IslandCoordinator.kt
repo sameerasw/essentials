@@ -851,7 +851,7 @@ class IslandCoordinator(
         controller.setUserHold(false)
         CompactCellWidths.onChange = null
         controller.compactCellWidth = { 1f }
-        controller.compactBubbleWidth = { it.toFloat() }
+        controller.compactBubbleWidth = { cells, _ -> cells.toFloat() }
         CompactSideLimits.set(Int.MAX_VALUE, Int.MAX_VALUE)
         windowHost.detach()
         reportVisibility(false)
@@ -942,6 +942,7 @@ class IslandCoordinator(
             pulseDurationMs = settings.getIslandPulseShadowDurationMs().coerceIn(300f, 4000f).toInt(),
             queueInline = !settings.isIslandSecondaryBubbleEnabled(),
             bubbleOnRight = settings.getIslandSecondaryBubbleSide() == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT,
+            splitBubbles = settings.isIslandSecondaryBubbleEnabled() && settings.isIslandSecondaryBubbleSplitEnabled(),
             iconColorCustom = if (iconCustomMode && !iconMaterialYou) {
                 runCatching {
                     Color(AndroidColor.parseColor(settings.getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM, null) ?: "#FFFFFF"))
@@ -966,6 +967,7 @@ class IslandCoordinator(
         controller.secondaryBubbleEnabled = settings.isIslandSecondaryBubbleEnabled()
         controller.secondaryBubbleMax = settings.getIslandNotifHubIcons()
         controller.bubbleOnRight = settings.getIslandSecondaryBubbleSide() == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT
+        controller.splitBubbles = settings.isIslandSecondaryBubbleSplitEnabled()
         controller.relayout()
         controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
         controller.keepExpanded = { it == MediaPlugin.ITEM_KEY && settings.isIslandMediaKeepExpandedEnabled() }
@@ -1003,8 +1005,9 @@ class IslandCoordinator(
         mainHandler.removeCallbacks(statusBarPoll)
         controller.compactFits = ::fitsCompactWidth
         controller.compactCellWidth = ::compactCellUnits
-        controller.compactBubbleWidth = { cells ->
-            maxOf(cells.toFloat(), ((CompactCellWidths.bubbleExtent / compactCellUnitPx().coerceAtLeast(1f)) * 4f).roundToInt() / 4f)
+        controller.compactBubbleWidth = { cells, split ->
+            val extent = if (split) CompactCellWidths.splitBubbleExtent else CompactCellWidths.bubbleExtent
+            maxOf(cells.toFloat(), ((extent / compactCellUnitPx().coerceAtLeast(1f)) * 4f).roundToInt() / 4f)
         }
         CompactCellWidths.onChange = {
             mainHandler.removeCallbacks(widthRelayout)
@@ -1043,7 +1046,7 @@ class IslandCoordinator(
 
     private fun publishSideLimits() {
         val (left, right) = sideRooms()
-        val mirrored = geometry?.anchor == CameraAnchor.Center && controller.state.value.sideBubble == null && settings.isIslandBalanceCompactEnabled()
+        val mirrored = geometry?.anchor == CameraAnchor.Center && controller.state.value.sideBubble == null && controller.state.value.splitBubble == null && settings.isIslandBalanceCompactEnabled()
         if (mirrored) {
             val both = minOf(left, right)
             CompactSideLimits.set(both, both)
@@ -1063,24 +1066,23 @@ class IslandCoordinator(
         return (((px + (geometry?.contentGap ?: 0f)) / unit) * 4f).roundToInt() / 4f
     }
 
-    private fun fitsCompactWidth(before: List<String>, after: List<String>, leftExtra: Int, hubFactor: Float, growing: Boolean): Int? {
+    private fun fitsCompactWidth(before: List<String>, after: List<String>, leftHub: Float, rightHub: Float, growing: Boolean): Int? {
         val geo = geometry ?: return 0
         val density = service.resources.displayMetrics.density
         val cell = geo.contentSize.toInt()
         val spacing = geo.contentGap.toInt()
         val inset = geo.edgeInset.toInt()
-        fun need(keys: List<String>, extra: Int): Int =
-            if (keys.isEmpty() && extra == 0) 0 else keys.sumOf { CompactCellWidths.get(it) ?: cell } + spacing * keys.size + inset +
-                if (extra > 0) (geo.compactHeight * hubFactor).roundToInt() + spacing else 0
+        fun need(keys: List<String>, hub: Float): Int =
+            if (keys.isEmpty() && hub <= 0f) 0 else keys.sumOf { CompactCellWidths.get(it) ?: cell } + spacing * keys.size + inset +
+                if (hub > 0f) (geo.compactHeight * hub).roundToInt() + spacing else 0
         val slack = if (growing) (GROW_SLACK_DP * density).toInt() else 0
         val (leftRoom, rightRoom) = sideRooms()
         val left = if (leftRoom == Int.MAX_VALUE) leftRoom else leftRoom - slack
         val right = if (rightRoom == Int.MAX_VALUE) rightRoom else rightRoom - slack
-        val extraRight = geo.anchor == CameraAnchor.Center && controller.bubbleOnRight
-        val needLeft = need(before, if (extraRight) 0 else leftExtra)
-        val needRight = need(after, if (extraRight) leftExtra else 0)
+        val needLeft = need(before, leftHub)
+        val needRight = need(after, rightHub)
         if (needLeft > left || needRight > right) return null
-        val mirrored = geo.anchor == CameraAnchor.Center && leftExtra == 0 && settings.isIslandBalanceCompactEnabled()
+        val mirrored = geo.anchor == CameraAnchor.Center && leftHub <= 0f && rightHub <= 0f && settings.isIslandBalanceCompactEnabled()
         if (mirrored && maxOf(needLeft, needRight) > minOf(left, right)) return null
         return maxOf(needLeft, needRight)
     }
@@ -1102,7 +1104,7 @@ class IslandCoordinator(
 
     private fun complicationCount(state: IslandUiState): Int =
         state.arrangement.visibleItems.count { state.items[it]?.placement == CompactPlacement.Dynamic } +
-            if (state.sideBubble != null) 1 else 0
+            listOfNotNull(state.sideBubble, state.splitBubble).size
 
     private fun syncStatusBar() {
         val dynamic = settings.getBoolean(SettingsRepository.KEY_ISLAND_DYNAMIC_HIDE_STATUS_BAR, false)
@@ -1197,6 +1199,7 @@ class IslandCoordinator(
         val CONFIG_KEYS = setOf(
             SettingsRepository.KEY_ISLAND_NOTIF_THEMED_BUBBLE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
+            SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
             SettingsRepository.KEY_ISLAND_USE_AUTO_DETECT,
             SettingsRepository.KEY_ISLAND_CAMERA_OFFSET_X,
@@ -1263,6 +1266,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
             SettingsRepository.KEY_ISLAND_NOTIF_HUB_ICONS,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
+            SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
             SettingsRepository.KEY_ISLAND_MAX_ITEMS,
             SettingsRepository.KEY_ISLAND_STATUSBAR_AWARE_WIDTH,
             SettingsRepository.KEY_ISLAND_STATUSBAR_IGNORE_NOTIFICATIONS,

@@ -45,7 +45,7 @@ object SharedSettingSchema {
             "keep_in_fullscreen", "disable_interactions_in_fullscreen", "bond_edge", "always_bond", "bond_keep_gap",
             "balance_compact", "persistent_order", "neural_expressive", "neural_expressive_always", "transparency",
             "backdrop_blur", "progressive_blur", "statusbar_aware_width_v2", "statusbar_ignore_notifications",
-            "secondary_bubble", "always_gestures", "dismissible", "dismiss_on_outside", "gesture_hints",
+            "secondary_bubble", "secondary_bubble_split", "always_gestures", "dismissible", "dismiss_on_outside", "gesture_hints",
             "hide_live_updates", "hide_status_bar_insets", "orientation_profiles", "hide_portrait", "hide_landscape",
             "preview_ring", "show_calls", "call_sticky", "call_ring_shake", "sound_mode_vibrate_shake",
             "battery_charging_anim", "battery_critical_anim", "show_timers", "timers_show_screen_recorder",

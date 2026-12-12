@@ -2153,6 +2153,7 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_live_updates_expanded_title">Genişletilmiş canlı güncelleme</string>
     <string name="island_secondary_bubbles_count_title">İkincil balon sayısı</string>
     <string name="island_secondary_bubble_side_title">İkincil baloncuk yerleşimi</string>
+    <string name="island_secondary_bubble_split_title">Yanlara ayır</string>
     <string name="island_notif_keep_progress_desc">İndirmeleri ve diğer devam eden işlemleri göster</string>
     <string name="island_otp_enabled_title">Doğrulama kodlarını algıla</string>
     <string name="island_otp_tap_to_copy_title">Dokunarak kopyala</string>

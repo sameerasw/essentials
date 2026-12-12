@@ -1267,6 +1267,18 @@ fun IslandBehaviorSettingsUI(
             )
 
             val sideEnabled = viewModel.islandCameraPosition.value == SettingsRepository.ISLAND_CAMERA_POSITION_CENTER
+            IconToggleItem(
+                iconRes = R.drawable.rounded_splitscreen_24,
+                title = stringResource(R.string.island_secondary_bubble_split_title),
+                isChecked = viewModel.isIslandSecondaryBubbleSplit.value,
+                enabled = sideEnabled && viewModel.isIslandSecondaryBubble.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandSecondaryBubbleSplit(checked)
+                },
+                modifier = Modifier.highlight("island_secondary_bubble_split", highlightSetting),
+            )
+
             val sideLeftLabel = stringResource(R.string.island_camera_position_left)
             val sideRightLabel = stringResource(R.string.island_camera_position_right)
             Column(

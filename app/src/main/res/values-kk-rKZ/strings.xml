@@ -3923,6 +3923,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_live_updates_expanded_title">Кеңейтілген тікелей жаңарту</string>
     <string name="island_secondary_bubbles_count_title">Қосымша көпіршіктер саны</string>
     <string name="island_secondary_bubble_side_title">Қосымша көпіршіктің орны</string>
+    <string name="island_secondary_bubble_split_title">Екі жаққа бөлу</string>
     <string name="island_progress_open">Ашық</string>
     <string name="island_travel_pause">Кідірту</string>
     <string name="island_travel_resume">Резюме</string>

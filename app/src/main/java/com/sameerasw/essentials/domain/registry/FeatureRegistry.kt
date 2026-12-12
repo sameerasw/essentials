@@ -1107,6 +1107,11 @@ object FeatureRegistry {
                             R.string.island_section_behavior,
                             "island_secondary_bubble",
                         ),
+                        SearchSetting(
+                            R.string.island_secondary_bubble_split_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_secondary_bubble_split",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true

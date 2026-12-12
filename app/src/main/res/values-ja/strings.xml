@@ -2025,6 +2025,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_live_updates_expanded_title">ライブアップデートを展開</string>
     <string name="island_secondary_bubbles_count_title">2つ目のバブルの数</string>
     <string name="island_secondary_bubble_side_title">2つ目のバブルの位置</string>
+    <string name="island_secondary_bubble_split_title">左右に分割</string>
     <string name="island_notif_queue_title">通知キュー</string>
     <string name="island_catch_up_timeout_title">取得遅延</string>
     <string name="island_battery_only_low_title">残量が低下しているときのみ表示</string>
