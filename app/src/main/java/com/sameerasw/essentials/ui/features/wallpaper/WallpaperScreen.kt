@@ -1116,7 +1116,7 @@ fun WallpaperScreen(
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_dock_padding_x,
                                 value = dockPaddingX,
-                                valueRange = 0f..32f,
+                                valueRange = -32f..48f,
                                 defaultValue = SettingsRepository.LIVE_WALLPAPER_DOCK_PADDING_DEFAULT,
                                 onValueChange = {
                                     dockPaddingX = it
@@ -1129,7 +1129,7 @@ fun WallpaperScreen(
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_dock_padding_y,
                                 value = dockPaddingY,
-                                valueRange = 0f..32f,
+                                valueRange = -32f..80f,
                                 defaultValue = SettingsRepository.LIVE_WALLPAPER_DOCK_PADDING_DEFAULT,
                                 onValueChange = {
                                     dockPaddingY = it
@@ -1979,6 +1979,7 @@ private fun PreviewDock(
             iconsRect.right + padXPx,
             iconsRect.bottom + padYPx,
         )
+    if (container.width <= 0f || container.height <= 0f) return
     val shape = RoundedCornerShape(with(density) { minOf(container.height / 2f, cornerRadiusDp.dp.toPx()).toDp() })
     val isNight = isSystemInDarkTheme()
     val tintColor =
@@ -2033,15 +2034,19 @@ private fun PreviewDock(
                 modifier =
                     Modifier
                         .matchParentSize()
-                        .padding(horizontal = paddingXDp.dp, vertical = paddingYDp.dp),
+                        .padding(
+                            horizontal = paddingXDp.coerceAtLeast(0f).dp,
+                            vertical = paddingYDp.coerceAtLeast(0f).dp,
+                        ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val previewIconPx = minOf(iconsRect.height * 0.8f, container.height * 0.8f).coerceAtLeast(8f)
                 repeat(iconCount) { index ->
                     Box(
                         modifier =
                             Modifier
-                                .size(with(density) { (iconsRect.height * 0.8f).toDp() })
+                                .size(with(density) { previewIconPx.toDp() })
                                 .background(iconColors[index % iconColors.size], CircleShape),
                     )
                 }
@@ -2140,7 +2145,7 @@ private fun WallpaperSliderRow(
                     },
         )
         Slider(
-            value = value,
+            value = value.coerceIn(valueRange.start, valueRange.endInclusive),
             onValueChange = onValueChange,
             onValueChangeFinished = onValueChangeFinished,
             valueRange = valueRange,
