@@ -31,9 +31,23 @@ class CompactGestureController(
 
     private val likeWhilePlaying get() = settings.isIslandLikeWhilePlayingEnabled() && musicPlaying
 
-    override val longPressOpensBrief get() = settings.isIslandBriefEnabled() && !likeWhilePlaying
+    override val hasTap get() = settings.getIslandTapAction() != null
+    override val tapOpensBrief get() = settings.getIslandTapAction() is Action.ShowIslandBrief
 
-    override val hasLongPress get() = settings.isIslandBriefEnabled() || settings.getIslandLongPressAction() != null || likeWhilePlaying
+    override val hasDoubleTap get() = settings.getIslandDoubleTapAction() != null
+    override val doubleTapOpensBrief get() = settings.getIslandDoubleTapAction() is Action.ShowIslandBrief
+
+    override val hasTripleTap get() = settings.getIslandTripleTapAction() != null
+    override val tripleTapOpensBrief get() = settings.getIslandTripleTapAction() is Action.ShowIslandBrief
+
+    override val longPressOpensBrief get() =
+        !likeWhilePlaying && (
+            settings.isIslandLegacyBriefGestureFallback() ||
+                settings.getIslandLongPressAction() is Action.ShowIslandBrief
+            )
+
+    override val hasLongPress get() =
+        likeWhilePlaying || settings.getIslandLongPressAction() != null || settings.isIslandLegacyBriefGestureFallback()
 
     override val slideMode: SlideMode
         get() {
@@ -46,17 +60,37 @@ class CompactGestureController(
             }
         }
 
+    override fun tap() {
+        settings.getIslandTapAction()?.let(::runConfiguredAction)
+    }
+
+    override fun doubleTap() {
+        settings.getIslandDoubleTapAction()?.let(::runConfiguredAction)
+    }
+
+    override fun tripleTap() {
+        settings.getIslandTripleTapAction()?.let(::runConfiguredAction)
+    }
+
     override fun longPress() {
         if (likeWhilePlaying) {
             scope()?.let(IslandMediaCue::flashLiked)
             execute(Action.LikeCurrentSong)
             return
         }
-        if (settings.isIslandBriefEnabled()) {
+        if (settings.isIslandLegacyBriefGestureFallback()) {
             openBrief()
             return
         }
-        settings.getIslandLongPressAction()?.let(::execute)
+        settings.getIslandLongPressAction()?.let(::runConfiguredAction)
+    }
+
+    private fun runConfiguredAction(action: Action) {
+        if (action is Action.ShowIslandBrief) {
+            openBrief()
+        } else {
+            execute(action)
+        }
     }
 
     override fun slideStep(forward: Boolean) {

@@ -554,6 +554,13 @@ sealed interface Action {
     }
 
     @Keep
+    data object ShowIslandBrief : Action {
+        override val title: Int = R.string.diy_action_island_brief
+        override val icon: Int = R.drawable.rounded_calendar_today_24
+        override val permissions: List<String> = listOf("ACCESSIBILITY")
+    }
+
+    @Keep
     data object TurnOnStatusGlance : Action {
         override val title: Int = R.string.diy_action_statusglance_turnon
         override val icon: Int = R.drawable.rounded_ad_units_24

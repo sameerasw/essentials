@@ -152,7 +152,7 @@ fun GestureActionPickerSheet(
                 }
 
                 val actionCategories = remember {
-                    ActionRegistry.getCategories()
+                    ActionRegistry.getCategories(includeIslandBrief = true)
                 }
 
                 var expandedActionCategory by remember {

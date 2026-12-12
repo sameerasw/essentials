@@ -1153,6 +1153,26 @@ object FeatureRegistry {
                             R.string.island_section_interactions,
                             "island_gesture_hints",
                         ),
+                        SearchSetting(
+                            R.string.island_action_single_tap_title,
+                            R.string.island_section_gestures,
+                            "island_tap_action",
+                        ),
+                        SearchSetting(
+                            R.string.duo_action_double_tap_title,
+                            R.string.island_section_gestures,
+                            "island_double_tap_action",
+                        ),
+                        SearchSetting(
+                            R.string.island_action_triple_tap_title,
+                            R.string.island_section_gestures,
+                            "island_triple_tap_action",
+                        ),
+                        SearchSetting(
+                            R.string.duo_action_long_press_title,
+                            R.string.island_section_gestures,
+                            "island_long_press_action",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
@@ -3135,6 +3155,11 @@ object FeatureRegistry {
                             R.string.face_unlock_ambient_threshold_title,
                             R.string.feat_face_unlock_brightness_title,
                             "face_unlock_ambient_threshold",
+                        ),
+                        SearchSetting(
+                            R.string.face_unlock_button_position_title,
+                            R.string.feat_face_unlock_brightness_title,
+                            "face_unlock_button_position",
                         ),
                         SearchSetting(
                             R.string.face_unlock_auto_illuminate_title,

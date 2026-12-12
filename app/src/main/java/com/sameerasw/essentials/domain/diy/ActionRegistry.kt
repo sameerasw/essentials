@@ -25,10 +25,12 @@ object ActionRegistry {
      * @param sdkInt Current SDK level, used to gate Android-version-specific actions.
      * @param screenOnOnly When true, actions that only make sense with the screen on (e.g. screenshot) are included;
      *                     when false they are excluded. Used by Button Remap screen-off tab.
+     * @param includeIslandBrief When true, includes the Island-only Show Island Brief action (for Island gesture pickers).
      */
     fun getCategories(
         sdkInt: Int = Build.VERSION.SDK_INT,
         screenOnOnly: Boolean? = null,
+        includeIslandBrief: Boolean = false,
     ): List<ActionCategory> {
         val connectivityActions =
             listOf(
@@ -120,12 +122,13 @@ object ActionRegistry {
             }
 
         val essentialsActions =
-            listOf(
-                Action.SometimesEssentials(),
-                Action.TriggerNotificationLighting(),
-                Action.OverlayControl(),
-                Action.EssentialSearch,
-            )
+            buildList {
+                add(Action.SometimesEssentials())
+                add(Action.TriggerNotificationLighting())
+                add(Action.OverlayControl())
+                if (includeIslandBrief) add(Action.ShowIslandBrief)
+                add(Action.EssentialSearch)
+            }
 
         return listOf(
             ActionCategory(R.string.diy_category_connectivity, connectivityActions),

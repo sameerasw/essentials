@@ -35,8 +35,10 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.input.pointer.PointerEventPass
+import android.view.ViewConfiguration
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.border
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
@@ -110,6 +112,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.collectAsState
 import com.sameerasw.essentials.island.gestures.CompactGestures
+import com.sameerasw.essentials.island.gestures.MultiTapTracker
 import com.sameerasw.essentials.island.gestures.IslandSlideFeedback
 import com.sameerasw.essentials.island.gestures.SlideFeedback
 import com.sameerasw.essentials.island.ui.components.SlideFeedbackCompact
@@ -131,6 +134,7 @@ import com.sameerasw.essentials.island.model.SideBubble
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.state.IslandUiState
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -435,6 +439,7 @@ private fun IslandRootContent(
     val backdropSink = remember { IslandBackdropSlot() }
     val layeredSurface = stage == IslandStage.Expanded && focusedLayered
     var visualRootCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    var surfaceCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var visualBounds by remember { mutableStateOf(Rect.Zero) }
     var visualExpandedSize by remember { mutableStateOf(IntSize.Zero) }
     val contentAlpha = remember { Animatable(1f) }
@@ -614,6 +619,18 @@ private fun IslandRootContent(
         }
         IslandHaptics.longPress(context)
         actions.onLongPress(itemKey)
+    }
+
+    fun isOnCameraDot(localOffset: Offset): Boolean {
+        val geo = cameraGeometry ?: return false
+        val host = visualRootCoordinates ?: return false
+        val surface = surfaceCoordinates ?: return false
+        if (!host.isAttached || !surface.isAttached) return false
+        val rootPos = host.localPositionOf(surface, localOffset)
+        val center = Offset(geo.centerX - islandDrawViewport(geo).left, geo.centerY)
+        val hitHalfW = maxOf(geo.cameraSlotWidth / 2f, with(density) { 24.dp.toPx() })
+        val hitHalfH = maxOf(geo.compactHeight / 2f, with(density) { 24.dp.toPx() })
+        return abs(rootPos.x - center.x) <= hitHalfW && abs(rootPos.y - center.y) <= hitHalfH
     }
 
     // Non-gesture collapses replay the swipe path: scrub progress to 1, then hand over to compact.
@@ -1592,6 +1609,7 @@ private fun IslandRootContent(
                     growTarget[1] = p.height.coerceAtLeast(minSurfaceHeight)
                     layout(p.width, p.height) { p.place(0, 0) }
                 }
+                .onGloballyPositioned { surfaceCoordinates = it }
                 .pointerInput(Unit) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -1637,10 +1655,83 @@ private fun IslandRootContent(
                 }
                 .pointerInput(stage) {
                     if (stage == IslandStage.Hidden) return@pointerInput
-                    detectTapGestures(
-                        onTap = { handleTap(null) },
-                        onLongPress = { handleLongPress(null) },
-                    )
+                    if (stage != IslandStage.Compact) {
+                        detectTapGestures(
+                            onTap = { handleTap(null) },
+                            onLongPress = { handleLongPress(null) },
+                        )
+                        return@pointerInput
+                    }
+                    coroutineScope {
+                        val gestureScope = this
+                        val multiTap = MultiTapTracker()
+                        var pendingTapJob: Job? = null
+                        val doubleTapSlop = ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat()
+                        val multiTapTimeoutMs = viewConfiguration.doubleTapTimeoutMillis
+
+                        fun dispatchDotTap(count: Int) {
+                            val g = actions.compactGestures
+                            when (count) {
+                                1 -> if (g.hasTap) {
+                                    if (g.tapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.tap(context)
+                                    g.tap()
+                                } else {
+                                    handleTap(null)
+                                }
+                                2 -> if (g.hasDoubleTap) {
+                                    if (g.doubleTapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.commit(context)
+                                    g.doubleTap()
+                                }
+                                3 -> if (g.hasTripleTap) {
+                                    if (g.tripleTapOpensBrief) IslandHaptics.openClick(context) else IslandHaptics.commit(context)
+                                    g.tripleTap()
+                                }
+                            }
+                        }
+
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = true)
+                            val onDot = isOnCameraDot(down.position)
+                            val hadPending = pendingTapJob != null
+                            pendingTapJob?.cancel()
+                            pendingTapJob = null
+                            if (onDot) {
+                                multiTap.onDown(down.position.x, down.position.y, doubleTapSlop, hadPending)
+                            } else {
+                                multiTap.reset()
+                            }
+
+                            var longPressFired = false
+                            val longPressJob = gestureScope.launch {
+                                delay(viewConfiguration.longPressTimeoutMillis)
+                                longPressFired = true
+                                multiTap.reset()
+                                handleLongPress(null)
+                            }
+                            val up = waitForUpOrCancellation()
+                            longPressJob.cancel()
+                            if (longPressFired || up == null) {
+                                multiTap.reset()
+                                return@awaitEachGesture
+                            }
+                            up.consume()
+                            if (!onDot) {
+                                handleTap(null)
+                                return@awaitEachGesture
+                            }
+                            val g = actions.compactGestures
+                            when (val res = multiTap.onUp(up.position.x, up.position.y, g.hasDoubleTap, g.hasTripleTap)) {
+                                is MultiTapTracker.Resolution.Commit -> dispatchDotTap(res.count)
+                                is MultiTapTracker.Resolution.Wait -> {
+                                    pendingTapJob = gestureScope.launch {
+                                        delay(multiTapTimeoutMs)
+                                        pendingTapJob = null
+                                        dispatchDotTap(multiTap.onTimeout())
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
                 .pointerInput(stage, spec.swipeDismiss, spec.growDirection, cameraSlotPx) {
                     if (stage != IslandStage.Compact) return@pointerInput

@@ -1665,6 +1665,7 @@
     <string name="diy_action_island_turnon">Turn On Island</string>
     <string name="diy_action_island_turnoff">Turn Off Island</string>
     <string name="diy_action_island_toggle">Toggle Island</string>
+    <string name="diy_action_island_brief">Show Island Brief</string>
     <string name="diy_action_overlay_control">Overlays</string>
     <string name="overlay_mode_skip">Skip</string>
     <string name="overlay_mode_off">Off</string>
@@ -3393,6 +3394,9 @@
     <string name="island_section_behavior">Behavior</string>
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
+    <string name="island_action_single_tap_title">Single tap</string>
+    <string name="island_action_triple_tap_title">Triple tap</string>
+    <string name="island_gestures_notch_hint">Tap gestures trigger on the notch camera dot. Long press triggers anywhere on the compact island.</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Attachments</string>
@@ -4305,4 +4309,11 @@
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
     <string name="action_copy_link">Copy link</string>
     <string name="action_set_value">Set value</string>
+    <string name="face_unlock_button_position_title">Button position</string>
+    <string name="duo_outline_color_title">Outline color</string>
+    <string name="duo_outline_color_auto">Auto</string>
+    <string name="duo_outline_color_dark">Dark</string>
+    <string name="duo_outline_color_light">Light</string>
+    <string name="media_output_this_phone">This phone</string>
+    <string name="media_output_wired">Wired</string>
 </resources>

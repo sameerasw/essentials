@@ -945,6 +945,7 @@ class DuoOverlayHandler(
                 this.isOutlineEnabled = settingsRepository.isDuoOutlineEnabled()
                 this.outlineThicknessPx = settingsRepository.getDuoOutlineThickness() * density
                 this.outlineOpacity = settingsRepository.getDuoOutlineOpacity()
+                this.outlineColorMode = settingsRepository.getDuoOutlineColorMode()
                 this.isDarkTheme = isNightMode
                 this.isScreenOff = this@DuoOverlayHandler.isScreenOff
                 this.isFullscreen = shouldHideForFullscreen()
