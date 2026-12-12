@@ -61,6 +61,8 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.data.repository.WallpaperRepository
 import com.sameerasw.essentials.services.handlers.WallpaperDockBridge
+import com.sameerasw.essentials.utils.AnimatedWallpaper
+import com.sameerasw.essentials.utils.AnimatedWallpaperPlayer
 import com.sameerasw.essentials.utils.WallpaperClockPlacement
 import com.sameerasw.essentials.utils.WallpaperSubjectUtil
 import kotlinx.coroutines.CoroutineScope
@@ -78,6 +80,7 @@ class LiveWallpaperService : WallpaperService() {
 
     inner class VideoEngine : Engine() {
         private var exoPlayer: ExoPlayer? = null
+        private var animatedPlayer: AnimatedWallpaperPlayer? = null
         private lateinit var repository: SettingsRepository
         private val executor = Handler(Looper.getMainLooper())
         private val keyguardManager by lazy { getSystemService(KEYGUARD_SERVICE) as KeyguardManager }
@@ -160,6 +163,22 @@ class LiveWallpaperService : WallpaperService() {
         private var clockEnterAnimator: ValueAnimator? = null
         private val clockEasing = PathInterpolator(0.2f, 0f, 0f, 1f)
 
+        private fun play() {
+            exoPlayer?.play()
+            animatedPlayer?.play()
+        }
+
+        private fun pause() {
+            exoPlayer?.pause()
+            animatedPlayer?.pause()
+        }
+
+        private fun rewind() {
+            exoPlayer?.pause()
+            exoPlayer?.seekTo(0)
+            animatedPlayer?.rewind()
+        }
+
         private val livePrefsListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
                 when (key) {
@@ -179,11 +198,11 @@ class LiveWallpaperService : WallpaperService() {
                     }
                     SettingsRepository.KEY_LIVE_WALLPAPER_PLAYBACK_TRIGGER -> {
                         if (isVisible && !keyguardManager.isKeyguardLocked) {
-                            exoPlayer?.play()
+                            play()
                         } else if (isVisible &&
                             repository.getLiveWallpaperPlaybackTrigger() == SettingsRepository.LIVE_WALLPAPER_TRIGGER_SCREEN_ON
                         ) {
-                            exoPlayer?.play()
+                            play()
                         }
                     }
                     SettingsRepository.KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR,
@@ -232,7 +251,7 @@ class LiveWallpaperService : WallpaperService() {
                 ) {
                     when (intent?.action) {
                         Intent.ACTION_USER_PRESENT -> {
-                            exoPlayer?.play()
+                            play()
                             // keyguard can still report locked while USER_PRESENT is delivered
                             playClockEntrance()
                             animateRevealTo(if (revealAllowed()) 1f else 0f)
@@ -248,8 +267,7 @@ class LiveWallpaperService : WallpaperService() {
                             discardBlurNode()
                             executor.removeCallbacksAndMessages(null)
                             executor.postDelayed({
-                                exoPlayer?.pause()
-                                exoPlayer?.seekTo(0)
+                                rewind()
                             }, 500)
                         }
 
@@ -278,12 +296,11 @@ class LiveWallpaperService : WallpaperService() {
 
                             if (shouldPlay) {
                                 executor.removeCallbacksAndMessages(null)
-                                exoPlayer?.play()
+                                play()
                             } else {
                                 executor.removeCallbacksAndMessages(null)
                                 executor.postDelayed({
-                                    exoPlayer?.pause()
-                                    exoPlayer?.seekTo(0)
+                                    rewind()
                                 }, 500)
                             }
                         }
@@ -489,9 +506,9 @@ class LiveWallpaperService : WallpaperService() {
                     isPreview ||
                         !keyguardManager.isKeyguardLocked ||
                         repository.getLiveWallpaperPlaybackTrigger() == SettingsRepository.LIVE_WALLPAPER_TRIGGER_SCREEN_ON
-                if (shouldPlay) exoPlayer?.play()
+                if (shouldPlay) play() else animatedPlayer?.draw()
             } else {
-                exoPlayer?.pause()
+                pause()
             }
         }
 
@@ -506,8 +523,30 @@ class LiveWallpaperService : WallpaperService() {
             }
         }
 
+        private fun selectedIsImage() =
+            AnimatedWallpaper.isImage(applicationContext, repository.getLiveWallpaperSelectedVideo())
+
+        private fun shouldPlayNow() =
+            isPreview ||
+                !keyguardManager.isKeyguardLocked ||
+                repository.getLiveWallpaperPlaybackTrigger() == SettingsRepository.LIVE_WALLPAPER_TRIGGER_SCREEN_ON
+
+        private fun createAnimatedPlayer(holder: SurfaceHolder) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
+            releasePlayer()
+            val uri = Uri.parse(repository.getLiveWallpaperSelectedVideo())
+            val player = AnimatedWallpaperPlayer(applicationContext, scope, uri, holder) { isVisible }
+            animatedPlayer = player
+            player.load()
+            if (shouldPlayNow()) player.play()
+        }
+
         @OptIn(UnstableApi::class)
         private fun createPlayer(holder: SurfaceHolder) {
+            if (selectedIsImage()) {
+                createAnimatedPlayer(holder)
+                return
+            }
             val renderersFactory = DefaultRenderersFactory(applicationContext)
             val player = ExoPlayer.Builder(applicationContext, renderersFactory).build()
             exoPlayer = player
@@ -518,17 +557,15 @@ class LiveWallpaperService : WallpaperService() {
                 volume = 0f
                 videoScalingMode = C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
                 loadSelectedVideo()
-                val shouldPlay =
-                    isPreview ||
-                        !keyguardManager.isKeyguardLocked ||
-                        repository.getLiveWallpaperPlaybackTrigger() == SettingsRepository.LIVE_WALLPAPER_TRIGGER_SCREEN_ON
-                playWhenReady = shouldPlay
+                playWhenReady = shouldPlayNow()
             }
         }
 
         private fun releasePlayer() {
             exoPlayer?.release()
             exoPlayer = null
+            animatedPlayer?.release()
+            animatedPlayer = null
         }
 
         private fun applyMode() {
@@ -554,7 +591,7 @@ class LiveWallpaperService : WallpaperService() {
                 artProgress = 0f
                 clearImageState()
                 val player = exoPlayer
-                if (player != null) {
+                if (player != null && !selectedIsImage()) {
                     loadSelectedVideo()
                 } else if (surfaceReady) {
                     createPlayer(surfaceHolder)
@@ -1378,6 +1415,7 @@ class LiveWallpaperService : WallpaperService() {
         override fun onSurfaceRedrawNeeded(holder: SurfaceHolder) {
             super.onSurfaceRedrawNeeded(holder)
             drawImage()
+            animatedPlayer?.draw()
         }
 
         override fun onSurfaceDestroyed(holder: SurfaceHolder) {
@@ -1392,6 +1430,8 @@ class LiveWallpaperService : WallpaperService() {
             Choreographer.getInstance().removeFrameCallback(frameCallback)
             drawScheduled = false
             discardBlurNode()
+            animatedPlayer?.release()
+            animatedPlayer = null
             super.onSurfaceDestroyed(holder)
         }
 

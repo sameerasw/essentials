@@ -13,6 +13,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,6 +65,7 @@ import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.utils.AnimatedWallpaper
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.Dispatchers
@@ -87,7 +89,11 @@ fun LiveWallpaperSettingsUI(
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.PickVisualMedia(),
             onResult = { uri ->
-                uri?.let {
+                uri?.takeIf { picked ->
+                    AnimatedWallpaper.isSupported(context, picked).also { supported ->
+                        if (!supported) Toast.makeText(context, R.string.live_wallpaper_unsupported_file, Toast.LENGTH_SHORT).show()
+                    }
+                }?.let {
                     try {
                         context.contentResolver.takePersistableUriPermission(
                             it,
@@ -195,7 +201,7 @@ fun LiveWallpaperSettingsUI(
             item {
                 AddVideoItem(onClick = {
                     HapticUtil.performCustomHaptic(view, 0.5f)
-                    pickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                    pickerLauncher.launch(PickVisualMediaRequest(AnimatedWallpaper.pickerType))
                 })
             }
 
@@ -243,7 +249,9 @@ fun ThumbnailItem(
         thumbnail =
             withContext(Dispatchers.IO) {
                 val resId = context.resources.getIdentifier(videoName, "raw", context.packageName)
-                if (resId != 0) {
+                if (AnimatedWallpaper.isImage(context, videoName)) {
+                    AnimatedWallpaper.thumbnail(context, videoName)
+                } else if (resId != 0) {
                     MediaMetadataRetriever().use { retriever ->
                         try {
                             val uri = Uri.parse("android.resource://${context.packageName}/$resId")

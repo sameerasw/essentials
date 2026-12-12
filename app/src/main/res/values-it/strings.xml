@@ -2177,4 +2177,5 @@ con il ❤️ da 🇱🇰</string>
     <string name="media_output_wired">Wired</string>
     <string name="settings_play_services_missing_title">Google Play services unavailable</string>
     <string name="settings_play_services_missing_list">These features may not work:\n• Watch sync\n• Location alarms and travel compass\n• Location automations and Modes conditions\n• eSIM QR code scanner\n• Wallpaper subject effects</string>
+    <string name="live_wallpaper_unsupported_file">Choose a video, GIF or animated WebP</string>
 </resources>

@@ -183,6 +183,7 @@ import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.ui.navigation.AppRoute
 import com.sameerasw.essentials.ui.navigation.BottomBarSpec
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
+import com.sameerasw.essentials.utils.AnimatedWallpaper
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.WallpaperClockPlacement
@@ -316,7 +317,11 @@ fun WallpaperScreen(
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.PickVisualMedia(),
             onResult = { uri ->
-                uri?.let {
+                uri?.takeIf { picked ->
+                    AnimatedWallpaper.isSupported(context, picked).also { supported ->
+                        if (!supported) Toast.makeText(context, R.string.live_wallpaper_unsupported_file, Toast.LENGTH_SHORT).show()
+                    }
+                }?.let {
                     try {
                         context.contentResolver.takePersistableUriPermission(
                             it,
@@ -669,7 +674,7 @@ fun WallpaperScreen(
                                 HapticUtil.performCustomHaptic(view, 0.5f)
                                 pickerLauncher.launch(
                                     PickVisualMediaRequest(
-                                        ActivityResultContracts.PickVisualMedia.VideoOnly,
+                                        AnimatedWallpaper.pickerType,
                                     ),
                                 )
                             })
@@ -1733,7 +1738,9 @@ fun ThumbnailItem(
         thumbnail =
             withContext(Dispatchers.IO) {
                 val resId = context.resources.getIdentifier(videoName, "raw", context.packageName)
-                if (resId != 0) {
+                if (AnimatedWallpaper.isImage(context, videoName)) {
+                    AnimatedWallpaper.thumbnail(context, videoName)
+                } else if (resId != 0) {
                     MediaMetadataRetriever().use { retriever ->
                         try {
                             val uri = Uri.parse("android.resource://${context.packageName}/$resId")

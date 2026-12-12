@@ -2533,4 +2533,5 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="watch_notif_sync_desc">Somente para o launcher</string>
     <string name="settings_play_services_missing_title">Google Play services unavailable</string>
     <string name="settings_play_services_missing_list">These features may not work:\n• Watch sync\n• Location alarms and travel compass\n• Location automations and Modes conditions\n• eSIM QR code scanner\n• Wallpaper subject effects</string>
+    <string name="live_wallpaper_unsupported_file">Choose a video, GIF or animated WebP</string>
 </resources>
