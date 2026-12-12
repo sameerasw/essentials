@@ -80,6 +80,12 @@ fun IslandBriefOptionsBottomSheet(
                     title = stringResource(R.string.island_brief_two_line_header_title),
                 )
 
+                IslandPrefToggle(
+                    settingKey = SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
+                    iconRes = R.drawable.rounded_schedule_24,
+                    title = stringResource(R.string.island_time_show_seconds_title),
+                )
+
                 ConfigSliderItem(
                     title = stringResource(R.string.island_brief_event_count_title),
                     value = viewModel.islandBriefEventCount.intValue.toFloat(),

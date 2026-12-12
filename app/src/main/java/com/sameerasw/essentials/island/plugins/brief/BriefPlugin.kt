@@ -1,5 +1,7 @@
 package com.sameerasw.essentials.island.plugins.brief
 
+import com.sameerasw.essentials.island.state.IslandStillness
+import com.sameerasw.essentials.island.ui.components.RollingText
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 
@@ -166,6 +168,7 @@ class BriefPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_SHOW_CALENDAR,
         SettingsRepository.KEY_ISLAND_BRIEF_SHOW_ALARM,
         SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER,
+        SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
         SettingsRepository.KEY_ISLAND_BRIEF_EVENT_COUNT,
         SettingsRepository.KEY_ISLAND_ALARM_WINDOW_HOURS,
     )
@@ -186,6 +189,7 @@ class BriefPlugin : BaseIslandPlugin() {
         val calendarEnabled = settings.isIslandShowCalendarEnabled() &&
             context.checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
         val twoLineHeader = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER, false)
+        val showSeconds = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS, false)
         ctx?.scope?.launch(Dispatchers.IO) {
             BriefDevicesCache.dateFormat()
             BriefDevicesCache.settings(context)
@@ -202,7 +206,7 @@ class BriefPlugin : BaseIslandPlugin() {
                 compact = listOf(CompactCell("brief.placeholder") {}),
                 expanded = ExpandedContent { scope ->
                     BriefExpanded(
-                        scope, iconStyle, devicesIconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, twoLineHeader,
+                        scope, iconStyle, devicesIconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, twoLineHeader, showSeconds,
                         onOpenLivePlayer = { ctx?.request?.invoke(PluginRequest.Expand(MediaPlugin.ITEM_KEY)) },
                         onRequestExpand = { ctx?.request?.invoke(PluginRequest.Expand(it)) },
                     ) { open ->
@@ -233,6 +237,7 @@ private fun BriefExpanded(
     eventCount: Int,
     showGlow: Boolean,
     twoLineHeader: Boolean,
+    showSeconds: Boolean,
     onOpenLivePlayer: () -> Unit,
     onRequestExpand: (String) -> Unit,
     onPageOpenChanged: ((() -> Unit)?) -> Unit,
@@ -285,6 +290,7 @@ private fun BriefExpanded(
                         eventCount = eventCount,
                         media = media,
                         twoLineHeader = twoLineHeader,
+                        showSeconds = showSeconds,
                         onEventClick = { page = BriefPage.Event(it) },
                         onPlayerClick = { if (IslandMediaState.live.value) onOpenLivePlayer() else page = BriefPage.Player },
                         onCardClick = { page = BriefPage.Remote(it) },
@@ -465,6 +471,7 @@ private fun BriefOverview(
     eventCount: Int,
     media: MediaSnapshot?,
     twoLineHeader: Boolean,
+    showSeconds: Boolean,
     onEventClick: (UpcomingCalendarEvent) -> Unit,
     onPlayerClick: () -> Unit,
     onCardClick: (String) -> Unit,
@@ -528,7 +535,21 @@ private fun BriefOverview(
 
     val battery = batteryState
     val timeSettings = remember { BriefDevicesCache.settings(context) }
-    val time = remember(now) { IslandTimeFormat.format(context, timeSettings, now) }
+    val still by IslandStillness.still.collectAsState()
+    val tickSeconds = showSeconds && !still
+    // Separate from now so the alarm and device lookups stay on the minute
+    var clock by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(tickSeconds) {
+        while (tickSeconds) {
+            clock = System.currentTimeMillis()
+            delay(1000L - clock % 1000L)
+        }
+    }
+    val time = if (tickSeconds) {
+        remember(clock) { IslandTimeFormat.format(context, timeSettings, clock, seconds = true) }
+    } else {
+        remember(now) { IslandTimeFormat.format(context, timeSettings, now) }
+    }
     val batteryColor = remember(battery, accent) { battery?.let { batteryStateColor(timeSettings, it) ?: batteryIdleColor(timeSettings) } ?: accent }
     val date = remember(now) { BriefDevicesCache.dateFormat().format(Date(now)) }
 
@@ -540,7 +561,7 @@ private fun BriefOverview(
             val headerPadding = spec.expandedPadding + spec.expandedCorner * 0.35f
             scope.CameraRow(
                 start = {
-                    Text(time, style = IslandTextStyles.title.copy(fontSize = 20.sp))
+                    RollingText(time, style = IslandTextStyles.title.copy(fontSize = 20.sp))
                     if (!twoLineHeader) {
                         Spacer(Modifier.width(8.dp))
                         Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))

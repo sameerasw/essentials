@@ -870,6 +870,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_ENABLED = "island_brief_enabled"
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
         const val KEY_ISLAND_BRIEF_TWO_LINE_HEADER = "island_brief_two_line_header"
+        const val KEY_ISLAND_BRIEF_SHOW_SECONDS = "island_brief_show_seconds"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
