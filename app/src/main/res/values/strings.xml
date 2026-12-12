@@ -4316,4 +4316,5 @@
     <string name="settings_play_services_missing_list">These features may not work:\n• Watch sync\n• Location alarms and travel compass\n• Location automations and Modes conditions\n• eSIM QR code scanner\n• Wallpaper subject effects</string>
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
+    <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
 </resources>

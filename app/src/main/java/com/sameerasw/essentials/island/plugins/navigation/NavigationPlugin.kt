@@ -30,7 +30,7 @@ import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.CarConnectionMonitor
 
 class NavigationPlugin : BaseIslandPlugin() {
-    override val id = "navigation"
+    override val id = ID
 
     override val settingKeys = setOf(
         SettingsRepository.KEY_ISLAND_SHOW_NAVIGATION,
@@ -196,6 +196,7 @@ class NavigationPlugin : BaseIslandPlugin() {
     }
 
     companion object {
+        const val ID = "navigation"
         const val ITEM_KEY = "navigation"
 
         private const val EXPANDED_MS = 6_000L

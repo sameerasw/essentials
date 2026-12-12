@@ -308,6 +308,7 @@ class MainViewModel : ViewModel() {
     val islandNavigationExpandDistance = mutableIntStateOf(200)
     val isIslandNavigationPeekAfterExpand = mutableStateOf(false)
     val isIslandNavigationHideWhileDriving = mutableStateOf(false)
+    val isIslandNavigationHideInApp = mutableStateOf(false)
     val isIslandShowHotspot = mutableStateOf(false)
     val isIslandShowDeviceState = mutableStateOf(false)
     val isIslandShowStarlink = mutableStateOf(false)
@@ -1139,6 +1140,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NAVIGATION_HIDE_WHILE_DRIVING ->
                         isIslandNavigationHideWhileDriving.value = settingsRepository.isIslandNavigationHideWhileDrivingEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NAVIGATION_HIDE_IN_APP ->
+                        isIslandNavigationHideInApp.value = settingsRepository.isIslandNavigationHideInAppEnabled()
 
                     SettingsRepository.KEY_ISLAND_CATCH_UP_ENABLED ->
                         isIslandCatchUpEnabled.value = settingsRepository.isIslandCatchUpEnabled()
@@ -2730,6 +2734,7 @@ class MainViewModel : ViewModel() {
         islandNavigationExpandDistance.intValue = settingsRepository.getIslandNavigationExpandDistance()
         isIslandNavigationPeekAfterExpand.value = settingsRepository.isIslandNavigationPeekAfterExpandEnabled()
         isIslandNavigationHideWhileDriving.value = settingsRepository.isIslandNavigationHideWhileDrivingEnabled()
+        isIslandNavigationHideInApp.value = settingsRepository.isIslandNavigationHideInAppEnabled()
         isIslandShowHotspot.value = settingsRepository.isIslandShowHotspotEnabled()
         isIslandShowDeviceState.value = settingsRepository.isIslandShowDeviceStateEnabled()
         isIslandShowStarlink.value = settingsRepository.isIslandShowStarlinkEnabled()
@@ -6205,6 +6210,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNavigationHideWhileDriving(enabled: Boolean) {
         isIslandNavigationHideWhileDriving.value = enabled
         settingsRepository.setIslandNavigationHideWhileDrivingEnabled(enabled)
+    }
+
+    fun setIslandNavigationHideInApp(enabled: Boolean) {
+        isIslandNavigationHideInApp.value = enabled
+        settingsRepository.setIslandNavigationHideInAppEnabled(enabled)
     }
 
     fun setIslandShowStarlink(enabled: Boolean) {
