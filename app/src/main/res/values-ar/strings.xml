@@ -2449,6 +2449,9 @@
     <string name="config_import_error_wrong_feature">هذه التهيئة لميزة مختلفة</string>
     <string name="config_import_error_newer_schema">تحتاج هذه التهيئة إلى إصدار أحدث من التطبيق</string>
     <string name="config_import_error_empty">لا يوجد في هذا الملف ما يمكن استيراده</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">Your config is saved as a file first, then a GitHub form opens in your browser. Attach the file there and add a screenshot if you like. You need a GitHub account, and your username is shown with the config.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">الأيقونات</string>
     <string name="config_share_section_smart">التبديل الذكي</string>
     <string name="config_share_section_clock_battery">الساعة والبطارية</string>

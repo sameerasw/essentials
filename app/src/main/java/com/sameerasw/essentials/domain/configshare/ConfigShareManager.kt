@@ -89,6 +89,22 @@ object ConfigShareManager {
 
     fun parse(
         context: Context,
+        text: String,
+    ): ConfigParseResult {
+        val featureId =
+            try {
+                (JsonParser.parseString(text) as? JsonObject)?.optString("feature")
+            } catch (e: Exception) {
+                null
+            } ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        val descriptor =
+            ConfigShareRegistry.descriptorFor(featureId)
+                ?: return ConfigParseResult.Failure(ConfigParseError.NEWER_SCHEMA)
+        return parse(context, descriptor, text)
+    }
+
+    fun parse(
+        context: Context,
         descriptor: ConfigShareDescriptor,
         text: String?,
     ): ConfigParseResult {

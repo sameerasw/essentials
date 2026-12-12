@@ -401,17 +401,7 @@ fun FeatureHelpBottomSheet(
             ConfigShareRegistry.descriptorFor(feature.id)?.let { descriptor ->
                 ConfigShareRow(
                     descriptor = descriptor,
-                    onApplied = {
-                        SettingsRepository(context).syncSystemSettingsWithSaved()
-                        viewModel.check(context)
-                        if (feature.id == "Statusbar icons") {
-                            statusBarIconViewModel.check(context)
-                            statusBarIconViewModel.setBatteryPercentageMode(
-                                statusBarIconViewModel.batteryPercentageMode.value,
-                                context,
-                            )
-                        }
-                    },
+                    onApplied = { onConfigApplied(context, feature.id, viewModel, statusBarIconViewModel) },
                 )
             }
             if (feature.id == "Lock screen clock") {

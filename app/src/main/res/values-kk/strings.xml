@@ -2474,6 +2474,9 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="config_import_error_wrong_feature">Бұл файл басқа мүмкіндікке арналған</string>
     <string name="config_import_error_newer_schema">Бұл баптауларға қолданбаның жаңа нұсқасы қажет</string>
     <string name="config_import_error_empty">Бұл файлда импорттауға болатын баптаулар жоқ</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">Your config is saved as a file first, then a GitHub form opens in your browser. Attach the file there and add a screenshot if you like. You need a GitHub account, and your username is shown with the config.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Белгішелер</string>
     <string name="config_share_section_smart">Ақылды ауыстыру</string>
     <string name="config_share_section_clock_battery">Сағат және батарея</string>

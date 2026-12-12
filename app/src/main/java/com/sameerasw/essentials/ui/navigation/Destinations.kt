@@ -75,6 +75,7 @@ object Destinations {
                         AppRoute.AutomationEditor(automationType = target.type.name)
                     else -> AppRoute.HomeTab(DIYTabs.DIY)
                 }
+            is DeepLinkTarget.Config -> AppRoute.Home
         }
 
     fun openFeature(

@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModel
 import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.SettingsActivity
 import com.sameerasw.essentials.domain.DIYTabs
+import com.sameerasw.essentials.domain.configshare.ParsedConfig
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.essentials.ui.activities.AutomationEditorActivity
 import com.sameerasw.essentials.ui.activities.ModeEditorActivity
@@ -62,6 +63,8 @@ class AppNavigationViewModel : ViewModel() {
     var expandSettingsPermissions by mutableStateOf(false)
     var settingsHighlight by mutableStateOf<String?>(null)
     var lastNavWasPop by mutableStateOf(false)
+    var galleryConfigId by mutableStateOf<String?>(null)
+    var pendingConfig by mutableStateOf<ParsedConfig?>(null)
     var isTwoPane = false
 
     fun navigate(route: AppRoute) {

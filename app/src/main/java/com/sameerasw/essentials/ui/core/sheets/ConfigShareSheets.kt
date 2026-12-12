@@ -64,6 +64,8 @@ fun ConfigShareSheet(
         }
     var selected by remember { mutableStateOf(sections.filter { it.defaultSelected }.map { it.id }.toSet()) }
     var pendingText by remember { mutableStateOf<String?>(null) }
+    var publishAfterSave by remember { mutableStateOf(false) }
+    var showPublish by remember { mutableStateOf(false) }
 
     val saveLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -75,14 +77,31 @@ fun ConfigShareSheet(
                     } catch (e: Exception) {
                         false
                     }
+                val done = ok && (!publishAfterSave || openSubmitForm(context))
                 Toast.makeText(
                     context,
-                    if (ok) R.string.config_share_saved else R.string.config_share_failed,
+                    if (done) R.string.config_share_saved else R.string.config_share_failed,
                     Toast.LENGTH_SHORT,
                 ).show()
-                if (ok) onDismissRequest()
+                if (done) onDismissRequest()
             }
         }
+
+    fun save(publish: Boolean) {
+        publishAfterSave = publish
+        pendingText = ConfigShareManager.export(context, descriptor, selected)
+        saveLauncher.launch(ConfigShareManager.fileName(descriptor))
+    }
+
+    if (showPublish) {
+        ConfigPublishSheet(
+            onDismissRequest = { showPublish = false },
+            onContinue = {
+                showPublish = false
+                save(publish = true)
+            },
+        )
+    }
 
     EssentialsBottomSheet(onDismissRequest = onDismissRequest, scrollState = rememberScrollState()) {
         Column(
@@ -121,47 +140,65 @@ fun ConfigShareSheet(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    FilledTonalButton(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            save(publish = false)
+                        },
+                        enabled = selected.isNotEmpty(),
+                        modifier = Modifier.weight(1f).height(58.dp),
+                        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 4.dp, bottomStart = 4.dp, bottomEnd = 4.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.rounded_save_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        TranslatableText(R.string.config_share_save_file)
+                    }
+                    Button(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            val text = ConfigShareManager.export(context, descriptor, selected)
+                            if (!shareConfigText(context, descriptor, text)) {
+                                Toast.makeText(context, R.string.config_share_failed, Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        enabled = selected.isNotEmpty(),
+                        modifier = Modifier.weight(1f).height(58.dp),
+                        shape = RoundedCornerShape(topStart = 4.dp, topEnd = 24.dp, bottomStart = 4.dp, bottomEnd = 4.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.rounded_share_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        TranslatableText(R.string.config_share_action_share)
+                    }
+                }
                 FilledTonalButton(
                     onClick = {
                         HapticUtil.performUIHaptic(view)
-                        pendingText = ConfigShareManager.export(context, descriptor, selected)
-                        saveLauncher.launch(ConfigShareManager.fileName(descriptor))
+                        showPublish = true
                     },
                     enabled = selected.isNotEmpty(),
-                    modifier = Modifier.weight(1f).height(58.dp),
-                    shape = RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp, topEnd = 4.dp, bottomEnd = 4.dp),
+                    modifier = Modifier.fillMaxWidth().height(58.dp),
+                    shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 24.dp, bottomEnd = 24.dp),
                 ) {
                     Icon(
-                        painter = painterResource(id = R.drawable.rounded_save_24),
+                        painter = painterResource(id = R.drawable.rounded_public_24),
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    TranslatableText(R.string.config_share_save_file)
-                }
-                Button(
-                    onClick = {
-                        HapticUtil.performUIHaptic(view)
-                        val text = ConfigShareManager.export(context, descriptor, selected)
-                        if (!shareConfigText(context, descriptor, text)) {
-                            Toast.makeText(context, R.string.config_share_failed, Toast.LENGTH_SHORT).show()
-                        }
-                    },
-                    enabled = selected.isNotEmpty(),
-                    modifier = Modifier.weight(1f).height(58.dp),
-                    shape = RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 24.dp, bottomEnd = 24.dp),
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.rounded_share_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    TranslatableText(R.string.config_share_action_share)
+                    TranslatableText(R.string.config_publish_title)
                 }
             }
         }
