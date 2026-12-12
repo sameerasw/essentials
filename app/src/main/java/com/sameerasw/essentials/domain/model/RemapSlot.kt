@@ -58,6 +58,12 @@ data class RemapSlot(
                     }
             }
 
+    val idlePrefKey: String
+        get() = "${prefKey}_idle"
+
+    val idleEnabledPrefKey: String
+        get() = "${prefKey}_idle_enabled"
+
     val choicePrefKey: String?
         get() =
             when (input) {

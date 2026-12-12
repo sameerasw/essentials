@@ -153,6 +153,8 @@ class MainViewModel : ViewModel() {
     val isButtonRemapPauseOnVolumeDialog = mutableStateOf(true)
     val shizukuDetectedDevicePath = mutableStateOf<String?>(null)
     val remapActions = mutableStateMapOf<RemapSlot, List<Action>>()
+    val remapIdleActions = mutableStateMapOf<RemapSlot, List<Action>>()
+    val remapIdleEnabled = mutableStateMapOf<RemapSlot, Boolean>()
     val powerChoices = mutableStateMapOf<RemapSlot, PowerChoice>()
     val isPowerCameraFlipEnabled = mutableStateOf(false)
     val isHilightNotificationsEnabled = mutableStateOf(false)
@@ -2552,6 +2554,8 @@ class MainViewModel : ViewModel() {
 
         RemapSlot.ALL.forEach { slot ->
             remapActions[slot] = settingsRepository.getRemapActions(slot.prefKey)
+            remapIdleActions[slot] = settingsRepository.getRemapActions(slot.idlePrefKey)
+            remapIdleEnabled[slot] = settingsRepository.getBoolean(slot.idleEnabledPrefKey, false)
             if (slot.choicePrefKey != null) {
                 powerChoices[slot] = settingsRepository.getPowerChoice(slot)
             }
@@ -5553,6 +5557,22 @@ class MainViewModel : ViewModel() {
     ) {
         remapActions[slot] = actions
         settingsRepository.setRemapActions(slot.prefKey, actions)
+    }
+
+    fun setRemapIdleActions(
+        slot: RemapSlot,
+        actions: List<Action>,
+    ) {
+        remapIdleActions[slot] = actions
+        settingsRepository.setRemapActions(slot.idlePrefKey, actions)
+    }
+
+    fun setRemapIdleEnabled(
+        slot: RemapSlot,
+        enabled: Boolean,
+    ) {
+        remapIdleEnabled[slot] = enabled
+        settingsRepository.putBoolean(slot.idleEnabledPrefKey, enabled)
     }
 
     fun setPowerChoice(

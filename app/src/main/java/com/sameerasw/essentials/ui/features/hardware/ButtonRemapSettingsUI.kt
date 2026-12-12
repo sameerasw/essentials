@@ -388,6 +388,7 @@ fun ButtonRemapSettingsUI(
                         listKey = currentSlot,
                         emptyText = stringResource(R.string.button_remap_no_actions),
                     )
+                    IdleActionsSection(viewModel, currentSlot, stringResource(R.string.button_remap_no_actions))
                 } else {
                     val screenState =
                         if (selectedScreenTab == 0) RemapScreenState.OFF else RemapScreenState.ON
@@ -593,6 +594,7 @@ private fun PowerGestureSection(
                 listKey = slot,
                 emptyText = stringResource(R.string.button_remap_power_no_actions),
             )
+            IdleActionsSection(viewModel, slot, stringResource(R.string.button_remap_power_no_actions))
         }
 
         if (PowerButtonGestures.isHandledByEssentials(offChoice, onChoice)) {
@@ -606,6 +608,39 @@ private fun PowerGestureSection(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun IdleActionsSection(
+    viewModel: MainViewModel,
+    slot: RemapSlot,
+    emptyText: String,
+) {
+    val isEnabled = viewModel.remapIdleEnabled[slot] == true
+    val hasMediaAction =
+        viewModel.remapActions[slot].orEmpty().any {
+            it is Action.MediaPlayPause || it is Action.MediaNext || it is Action.MediaPrevious
+        }
+    if (!isEnabled && !hasMediaAction) return
+
+    RoundedCardContainer {
+        IconToggleItem(
+            iconRes = R.drawable.round_play_arrow_24,
+            title = stringResource(R.string.button_remap_idle_actions_title),
+            isChecked = isEnabled,
+            onCheckedChange = { viewModel.setRemapIdleEnabled(slot, it) },
+        )
+    }
+    if (isEnabled) {
+        ActionSequenceEditor(
+            viewModel = viewModel,
+            actions = viewModel.remapIdleActions[slot].orEmpty(),
+            onActionsChange = { viewModel.setRemapIdleActions(slot, it) },
+            screenOnOnly = slot.screenState == RemapScreenState.ON,
+            listKey = slot to "idle",
+            emptyText = emptyText,
+        )
     }
 }
 
