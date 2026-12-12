@@ -35,6 +35,7 @@ object WhatsNewRegistry {
             SETTINGS to tabId(DIYTabs.SETTINGS),
             MODES to tabId(DIYTabs.MODES),
             DIY to tabId(DIYTabs.DIY),
+            "LiveWallpaper" to "Daily Wallpaper",
         )
 
     val releases: Map<String, List<WhatsNewItem>> =
@@ -46,9 +47,8 @@ object WhatsNewRegistry {
                     WhatsNewItem(LiveUpdatesNotifier.FEATURE_ID, SettingsRepository.KEY_LIVE_UPDATES_MARQUEE),
                     WhatsNewItem(LiveUpdatesNotifier.FEATURE_ID, SettingsRepository.KEY_LIVE_UPDATES_TEMPORARY_SECONDS),
                     WhatsNewItem("LiveWallpaper"),
-                    WhatsNewItem("LiveWallpaper", "live_wallpaper_clock_behind_subject"),
-                    WhatsNewItem("LiveWallpaper", "live_wallpaper_clock_auto_position"),
-                    WhatsNewItem("LiveWallpaper", "live_wallpaper_strong_tint"),
+                    WhatsNewItem("LiveWallpaper", "live_wallpaper_clock"),
+                    WhatsNewItem("LiveWallpaper", "live_wallpaper_dock"),
                     WhatsNewItem("Island", "island_show_device_state"),
                     WhatsNewItem("Island", "island_media_keep_expanded"),
                     WhatsNewItem("Island", "island_lock_mode"),
