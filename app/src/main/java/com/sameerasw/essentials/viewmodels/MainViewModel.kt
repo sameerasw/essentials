@@ -5758,6 +5758,7 @@ class MainViewModel : ViewModel() {
         duoCameraOffsetX.floatValue = settingsRepository.getDuoCameraOffsetX()
         duoCameraOffsetY.floatValue = settingsRepository.getDuoCameraOffsetY()
         duoCameraSize.floatValue = settingsRepository.getDuoCameraSize()
+        isDuoAutoDetect.value = settingsRepository.isDuoAutoDetectEnabled()
         hasMultipleDuoDisplays.value = settingsRepository.isFoldableDevice()
     }
 
