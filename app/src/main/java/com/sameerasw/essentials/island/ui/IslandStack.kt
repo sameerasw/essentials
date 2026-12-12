@@ -83,6 +83,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.constrain
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.model.QueueOverflow
@@ -279,7 +281,15 @@ fun IslandStackOverlap(
     val field = remember { LiquidField() }
     field.reach = with(LocalDensity.current) { size.toPx() } * 0.3f
     val dismissPull = LocalDismissPull.current
-    Box(modifier.liquid(liquid) { dismissPull() <= 0f }.size(width, size)) {
+    Box(
+        modifier
+            .liquid(liquid) { dismissPull() <= 0f }
+            .layout { measurable, constraints ->
+                val bounds = constraints.constrain(IntSize(width.roundToPx(), size.roundToPx()))
+                val placeable = measurable.measure(Constraints.fixed(bounds.width, bounds.height))
+                layout(bounds.width, bounds.height) { placeable.place(0, 0) }
+            },
+    ) {
         LiquidBridges(field)
         CompositionLocalProvider(LocalLiquidField provides field) {
             val order = shown.asReversed()

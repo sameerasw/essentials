@@ -20,6 +20,7 @@ import androidx.compose.animation.EnterTransition
 import com.sameerasw.essentials.translation.TranslatableText
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.snapshotFlow
 import kotlin.math.hypot
 import androidx.compose.ui.platform.LocalContext
@@ -276,7 +277,8 @@ private fun IslandRootContent(
     val collapse = remember { Animatable(0f) }
     val collapsingStage = stage == IslandStage.Expanded || stage == IslandStage.Line
     val collapseMix = if (collapsingStage) collapse.value.coerceIn(0f, 1f) else 0f
-    val justCollapsed = !collapsingStage && collapse.value >= 0.5f
+    val collapsedPastHalf by remember { derivedStateOf { collapse.value >= 0.5f } }
+    val justCollapsed = !collapsingStage && collapsedPastHalf
 
     val iconAnim = remember { androidx.compose.animation.Animatable(iconTarget) }
     LaunchedEffect(iconTarget) {
@@ -422,8 +424,10 @@ private fun IslandRootContent(
     val growKey = remember { arrayOfNulls<ContentKey>(1) }
     if (growKey[0] != key) {
         growKey[0] = key
-        growFrom[0] = surfaceSize.width
-        growFrom[1] = surfaceSize.height
+        Snapshot.withoutReadObservation {
+            growFrom[0] = surfaceSize.width
+            growFrom[1] = surfaceSize.height
+        }
         growFlags[0] = false
         growFlags[1] = false
     }
@@ -793,11 +797,17 @@ private fun IslandRootContent(
     val bubbleGapPx = with(density) { (spec.contentGap + 4.dp).roundToPx() }
     fun slotProgress(slot: IslandBubbleSlot): Float =
         if (spec.growDirection == 0 && (hasCompactCells || stage == IslandStage.Hidden)) slot.catchUp.value.coerceIn(0f, 1f) else 0f
-    fun compactBubble(slot: IslandBubbleSlot) = CompactBubble(
-        progress = { slotProgress(slot) },
-        side = slot::side,
-        extent = { bubbleGapPx + slot.widthLive() },
-    )
+    val bubblesBesideCells = spec.growDirection == 0 && (hasCompactCells || stage == IslandStage.Hidden)
+    @Composable
+    fun rememberCompactBubble(slot: IslandBubbleSlot): CompactBubble = remember(slot, bubblesBesideCells, bubbleGapPx) {
+        CompactBubble(
+            progress = { if (bubblesBesideCells) slot.catchUp.value.coerceIn(0f, 1f) else 0f },
+            side = slot::side,
+            extent = { bubbleGapPx + slot.widthLive() },
+        )
+    }
+    val mainCompact = rememberCompactBubble(mainSlot)
+    val splitCompact = rememberCompactBubble(splitSlot)
     val splitBlend by animateFloatAsState(
         if (feedbackTakeover && stage == IslandStage.Compact) 0f else 1f,
         motionSpring(Spring.DampingRatioNoBouncy, 300f),
@@ -955,6 +965,7 @@ private fun IslandRootContent(
         if (inspection) lineShift.snapTo(shift) else lineShift.animateTo(shift, IslandMotion.smoothSpatial())
     }
     val queueBelow = remember { Animatable(0f) }
+    val queueMostlyBelow by remember { derivedStateOf { queueBelow.value > 0.5f } }
     
     val pillReveal = remember { Animatable(0f) }
     LaunchedEffect(queueShown) {
@@ -1148,7 +1159,7 @@ private fun IslandRootContent(
         AnimatedVisibility(
             visible = queueShown,
             enter = if (stage == IslandStage.Expanded) EnterTransition.None else fadeIn(IslandMotion.contentIn()),
-            exit = if (stage == IslandStage.Expanded || queueBelow.value > 0.5f) {
+            exit = if (stage == IslandStage.Expanded || queueMostlyBelow) {
                 fadeOut(motionTween(1, delayMillis = 460))
             } else {
                 fadeOut(IslandMotion.contentOut())
@@ -1248,7 +1259,7 @@ private fun IslandRootContent(
             active = focusedItem?.attachmentActive ?: false,
             positionMs = focusedItem?.attachmentPositionMs,
         )
-        val bondedSlots = slots.filter { it.data != null && it.catchUp.value > 0.5f }
+        val bondedSlots = slots.filter { it.data != null && it.mostlyShown }
         if (bond > 0.001f && bondedSlots.isNotEmpty() && !bubbleOnlyLayout) {
             Box(
                 Modifier
@@ -1295,7 +1306,7 @@ private fun IslandRootContent(
         @Composable
         fun BubbleLayer(slot: IslandBubbleSlot) {
             val bubbleData = slot.data
-            if (bubbleData != null && slot.catchUp.value > 0.001f) {
+            if (bubbleData != null && slot.present) {
                 val dragX = remember { Animatable(0f) }
                 val liveBubble by rememberUpdatedState(bubbleData)
                 LaunchedEffect(bubbleData) { if (dragX.value != 0f) dragX.snapTo(0f) }
@@ -2169,8 +2180,8 @@ private fun IslandRootContent(
                             layerKey.stage, layerItem, state, spec, actions, interactive = current,
                             onCellTap = ::handleTap,
                             onCellLongPress = ::handleLongPress,
-                            bubble = compactBubble(mainSlot),
-                            splitBubble = compactBubble(splitSlot),
+                            bubble = mainCompact,
+                            splitBubble = splitCompact,
                             onSlack = { if (current) compactSlack.intValue = it },
                             onBaseWidth = { if (current) compactBaseWidth.intValue = it },
                             onNeed = { main, split ->
@@ -2230,8 +2241,8 @@ private fun IslandRootContent(
                             spec = spec,
                             onCellTap = {},
                             onCellLongPress = {},
-                            bubble = compactBubble(mainSlot),
-                            splitBubble = compactBubble(splitSlot),
+                            bubble = mainCompact,
+                            splitBubble = splitCompact,
                             onSlack = { compactSlack.intValue = it },
                             onBaseWidth = { compactBaseWidth.intValue = it },
                             onNeed = { main, split ->

@@ -2,6 +2,7 @@ package com.sameerasw.essentials.island.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -16,6 +17,8 @@ internal class IslandBubbleSlot(val id: String, initialRight: Boolean, initialWi
     val catchUp = Animatable(0f)
     val sideAnim = Animatable(if (initialRight) 1f else 0f)
     val widthAnim = Animatable(initialWidthPx.toFloat())
+    val present by derivedStateOf { catchUp.value > 0.001f }
+    val mostlyShown by derivedStateOf { catchUp.value > 0.5f }
     var tucking by mutableStateOf(false)
     var absorbing by mutableStateOf(false)
     var anchorWidth = 0
