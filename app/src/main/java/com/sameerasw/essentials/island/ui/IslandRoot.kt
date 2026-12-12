@@ -765,7 +765,9 @@ private fun IslandRootContent(
         LiquidBond(
             id = "surface",
             radius = { surfaceCornerPx(it.height, compactHeightPx, expandedCornerPx) },
-            presence = { if (!visible) 0f else if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f },
+            presence = {
+                if (!visible || (bubbleOnlyLayout && bubblesProgress() > 0.02f)) 0f else (1f - vanish.value).coerceIn(0f, 1f)
+            },
         )
     }
     val surfaceLiquid = rememberLiquidBody(bond = surfaceBond, field = liquidField)
@@ -1319,7 +1321,7 @@ private fun IslandRootContent(
                 val maxDrag = with(density) { 56.dp.toPx() }
                 val threshold = with(density) { 28.dp.toPx() }
                 Box(Modifier.fillMaxSize()) {
-                    if (slot.tucking && slot.absorbing) {
+                    if (slot.tucking && slot.absorbing && !bubbleOnlyLayout) {
                         Box(
                             Modifier
                                 .fillMaxSize()
