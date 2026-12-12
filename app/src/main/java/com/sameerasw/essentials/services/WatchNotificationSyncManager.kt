@@ -22,6 +22,7 @@ import com.google.android.gms.wearable.Wearable
 import com.google.gson.Gson
 import org.json.JSONArray
 import org.json.JSONObject
+import com.sameerasw.essentials.utils.PlayServices
 
 object WatchNotificationSyncManager {
     private const val TAG = "WatchNotifSyncManager"
@@ -402,6 +403,7 @@ object WatchNotificationSyncManager {
         path: String,
         data: ByteArray,
     ) {
+        if (!PlayServices.isAvailable(context)) return
         val nodeClient = Wearable.getNodeClient(context)
         nodeClient.connectedNodes
             .addOnSuccessListener { nodes ->

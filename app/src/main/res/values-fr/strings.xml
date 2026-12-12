@@ -2156,4 +2156,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="duo_outline_color_light">Light</string>
     <string name="media_output_this_phone">This phone</string>
     <string name="media_output_wired">Wired</string>
+    <string name="settings_play_services_missing_title">Google Play services unavailable</string>
+    <string name="settings_play_services_missing_list">These features may not work:\n• Watch sync\n• Location alarms and travel compass\n• Location automations and Modes conditions\n• eSIM QR code scanner\n• Wallpaper subject effects</string>
 </resources>

@@ -2531,4 +2531,6 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="duo_show_progress_title">Notificações de progresso</string>
     <string name="watch_notif_sync_title">Notificações</string>
     <string name="watch_notif_sync_desc">Somente para o launcher</string>
+    <string name="settings_play_services_missing_title">Google Play services unavailable</string>
+    <string name="settings_play_services_missing_list">These features may not work:\n• Watch sync\n• Location alarms and travel compass\n• Location automations and Modes conditions\n• eSIM QR code scanner\n• Wallpaper subject effects</string>
 </resources>

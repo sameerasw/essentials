@@ -52,6 +52,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.PlayServices
 import com.sameerasw.essentials.utils.WatchEsimHandoff
 import androidx.compose.foundation.rememberScrollState
 
@@ -86,6 +87,10 @@ fun WatchEsimInstallSheet(onDismissRequest: () -> Unit) {
 
     fun scan() {
         HapticUtil.performUIHaptic(view)
+        if (!PlayServices.isAvailable(context)) {
+            Toast.makeText(context, R.string.watch_esim_scan_unavailable, Toast.LENGTH_SHORT).show()
+            return
+        }
         val options =
             GmsBarcodeScannerOptions.Builder()
                 .setBarcodeFormats(Barcode.FORMAT_QR_CODE)

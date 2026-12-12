@@ -37,6 +37,7 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
+import com.sameerasw.essentials.utils.PlayServices
 
 class LocationReachedService : Service() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -243,6 +244,7 @@ class LocationReachedService : Service() {
             updateNotification(null)
             return
         }
+        if (!PlayServices.isAvailable(this)) return
 
         fusedLocationClient
             .getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)

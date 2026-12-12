@@ -33,6 +33,7 @@ import kotlin.math.cos
 import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
+import com.sameerasw.essentials.utils.PlayServices
 
 @androidx.annotation.Keep
 class LocationReachedViewModel(
@@ -180,21 +181,23 @@ class LocationReachedViewModel(
         repository.updateLastTravelled(alarmId, now)
 
         // Refreshed start distance logic
-        fusedLocationClient
-            .getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)
-            .addOnSuccessListener { location ->
-                location?.let {
-                    val dist =
-                        calculateDistance(
-                            it.latitude,
-                            it.longitude,
-                            alarm.latitude,
-                            alarm.longitude,
-                        )
-                    startDistance.value = dist
-                    repository.saveStartDistance(dist)
+        if (PlayServices.isAvailable(getApplication())) {
+            fusedLocationClient
+                .getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)
+                .addOnSuccessListener { location ->
+                    location?.let {
+                        val dist =
+                            calculateDistance(
+                                it.latitude,
+                                it.longitude,
+                                alarm.latitude,
+                                alarm.longitude,
+                            )
+                        startDistance.value = dist
+                        repository.saveStartDistance(dist)
+                    }
                 }
-            }
+        }
 
         // Clear last trip when starting new
         lastTrip.value = null
@@ -295,6 +298,7 @@ class LocationReachedViewModel(
         val activeAlarm = savedAlarms.value.find { it.id == id } ?: tempAlarm.value ?: return
 
         if (activeAlarm.isPaused) return
+        if (!PlayServices.isAvailable(getApplication())) return
 
         fusedLocationClient
             .getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)

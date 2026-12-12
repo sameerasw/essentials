@@ -1851,4 +1851,6 @@
     <string name="setting_app_icon_desc">Přizpůsobit ikonu na domovské obrazovce</string>
     <string name="settings_section_permissions">Oprávnění</string>
     <string name="label_motion_blur">Rozostření pohybu</string>
+    <string name="settings_play_services_missing_title">Google Play services unavailable</string>
+    <string name="settings_play_services_missing_list">These features may not work:\n• Watch sync\n• Location alarms and travel compass\n• Location automations and Modes conditions\n• eSIM QR code scanner\n• Wallpaper subject effects</string>
 </resources>

@@ -26,6 +26,7 @@ import com.google.android.gms.location.LocationServices
 import com.sameerasw.essentials.domain.diy.Automation
 import com.sameerasw.essentials.domain.diy.Trigger
 import com.sameerasw.essentials.services.automation.receivers.GeofenceReceiver
+import com.sameerasw.essentials.utils.PlayServices
 
 class LocationModule : AutomationModule {
     companion object {
@@ -58,7 +59,9 @@ class LocationModule : AutomationModule {
 
     override fun stop(context: Context) {
         runCatching { context.applicationContext.unregisterReceiver(locationToggleReceiver) }
-        LocationServices.getGeofencingClient(context).removeGeofences(pendingIntent(context))
+        if (PlayServices.isAvailable(context)) {
+            LocationServices.getGeofencingClient(context).removeGeofences(pendingIntent(context))
+        }
         wanted = emptySet()
         registered = emptySet()
         appContext = null
@@ -72,6 +75,10 @@ class LocationModule : AutomationModule {
     private fun sync(context: Context) {
         val triggers = wanted
         if (triggers == registered && triggers.isNotEmpty()) return
+        if (!PlayServices.isAvailable(context)) {
+            registered = emptySet()
+            return
+        }
         LocationServices.getGeofencingClient(context).removeGeofences(pendingIntent(context))
         registered = emptySet()
         if (triggers.isEmpty()) return

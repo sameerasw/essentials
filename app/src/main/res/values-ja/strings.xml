@@ -3020,4 +3020,6 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_border_outline_hide_expanded_desc">コンパクトとピークのときのみアウトラインを表示</string>
     <string name="island_brief_options_title">概要のオプション</string>
     <string name="island_signal_types_title">この電波のとき表示</string>
+    <string name="settings_play_services_missing_title">Google Play services unavailable</string>
+    <string name="settings_play_services_missing_list">These features may not work:\n• Watch sync\n• Location alarms and travel compass\n• Location automations and Modes conditions\n• eSIM QR code scanner\n• Wallpaper subject effects</string>
 </resources>

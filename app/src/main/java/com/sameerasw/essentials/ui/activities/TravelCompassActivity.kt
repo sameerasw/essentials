@@ -76,6 +76,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.LocationReachedRepository
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.PlayServices
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.delay
 import java.util.Calendar
@@ -219,7 +220,7 @@ private fun CompassScreen(
             val alarm = repository.getAlarms().find { it.id == activeId }
             destinationName = alarm?.name ?: ""
             @Suppress("MissingPermission")
-            alarm?.let { dest ->
+            alarm?.takeIf { PlayServices.isAvailable(context) }?.let { dest ->
                 fusedLocation
                     .getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)
                     .addOnSuccessListener { loc ->

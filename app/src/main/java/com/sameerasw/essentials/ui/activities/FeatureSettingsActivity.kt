@@ -166,6 +166,7 @@ import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.utils.BiometricSecurityHelper
 import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.PlayServices
 import com.sameerasw.essentials.viewmodels.CaffeinateViewModel
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import com.sameerasw.essentials.viewmodels.StatusBarIconViewModel
@@ -339,7 +340,7 @@ private fun FeatureSettingsContent(
                     delay(3000)
                     fabExpanded = false
                 }
-                if (featureId == "Watch") {
+                if (featureId == "Watch" && PlayServices.isAvailable(context)) {
                     val messageClient =
                         com.google.android.gms.wearable.Wearable
                             .getMessageClient(context)
