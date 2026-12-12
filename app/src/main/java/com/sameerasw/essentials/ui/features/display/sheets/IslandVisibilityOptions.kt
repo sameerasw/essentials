@@ -98,6 +98,21 @@ fun IslandVisibilityOptions(
                 settings.setIslandRotationMode(entryId, it)
             },
         )
+        val bubbleSource = entryChipGroup(entryId)
+        if (bubbleSource in IslandChips.bubbleable) {
+            var bubbled by remember(entryId) { mutableStateOf(settings.isIslandShowInBubble(bubbleSource)) }
+            IconToggleItem(
+                iconRes = R.drawable.rounded_bubble_24,
+                title = stringResource(R.string.island_show_in_bubble_title),
+                isChecked = bubbled,
+                enabled = settings.isIslandSecondaryBubbleEnabled(),
+                onCheckedChange = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    bubbled = it
+                    settings.setIslandShowInBubble(bubbleSource, it)
+                },
+            )
+        }
         if (showChip && chipsAvailable) {
             IconToggleItem(
                 iconRes = R.drawable.rounded_palette_24,

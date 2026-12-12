@@ -1958,6 +1958,8 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_secondary_bubbles_count_title">Số lượng bong bóng thứ hai</string>
     <string name="island_secondary_bubble_side_title">Vị trí đặt bong bóng thứ hai</string>
     <string name="island_secondary_bubble_split_title">Chia hai bên</string>
+    <string name="island_show_in_bubble_title">Hiện trong bong bóng</string>
+    <string name="island_swipe_switch_bubbles_title">Vuốt để chuyển bong bóng</string>
     <string name="island_notif_queue_title">Hàng đợi thông báo</string>
     <string name="island_catch_up_title">Bắt kịp</string>
     <string name="island_catch_up_desc">Giữ thông báo cuối cùng trên island lâu hơn</string>

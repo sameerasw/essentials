@@ -1396,14 +1396,35 @@ private fun IslandRootContent(
                                 var islandSwipe: Boolean? = null
                                 var travelled = 0f
                                 var crossed = false
+                                var onLive = false
+                                var cycling: Boolean? = null
                                 detectHorizontalDragGestures(
-                                    onDragStart = {
+                                    onDragStart = { start ->
+                                        val icons = liveBubble.icons
+                                        val fromCamera = if (slot.right) start.x else size.width - start.x
+                                        val liveWidth = (icons.firstOrNull()?.widthFactor ?: 1f) + 0.55f * (liveBubble.liveCount - 1)
+                                        onLive = liveBubble.onCycle != null && fromCamera <= liveWidth * size.height
+                                        cycling = null
                                         tracker.resetTracking()
                                         islandSwipe = null
                                         travelled = 0f
                                         crossed = false
                                     },
                                     onHorizontalDrag = { change, amount ->
+                                        val swapping = cycling ?: (onLive && amount * towardCamera < 0f)
+                                        cycling = swapping
+                                        if (swapping) {
+                                            change.consume()
+                                            travelled -= amount * towardCamera
+                                            val now = travelled > threshold
+                                            if (now != crossed) {
+                                                crossed = now
+                                                if (now) IslandHaptics.thresholdReached(context) else IslandHaptics.thresholdLeft(context)
+                                            }
+                                            val give = (travelled * 0.3f).coerceIn(0f, 10.dp.toPx())
+                                            scope.launch { dragX.snapTo(-towardCamera * give) }
+                                            return@detectHorizontalDragGestures
+                                        }
                                         val toIsland = islandSwipe ?: (spec.swipeDismiss && stage == IslandStage.Compact && amount * towardCamera > 0f)
                                         islandSwipe = toIsland
                                         if (toIsland) {
@@ -1425,6 +1446,11 @@ private fun IslandRootContent(
                                         scope.launch { dragX.snapTo(next.coerceIn(lo, hi)) }
                                     },
                                     onDragEnd = {
+                                        if (cycling == true) {
+                                            if (travelled > threshold) liveBubble.onCycle?.invoke()
+                                            scope.launch { dragX.animateTo(0f, IslandMotion.float()) }
+                                            return@detectHorizontalDragGestures
+                                        }
                                         if (islandSwipe == true) {
                                             releaseDismiss(crossed, tracker.calculateVelocity().x, collapseRange)
                                             return@detectHorizontalDragGestures

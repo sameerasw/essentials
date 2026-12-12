@@ -2127,6 +2127,8 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_secondary_bubbles_count_title">Numero de burbujas secundarias</string>
     <string name="island_secondary_bubble_side_title">Espacio de la burbuja secundaria</string>
     <string name="island_secondary_bubble_split_title">Dividir en lados</string>
+    <string name="island_show_in_bubble_title">Mostrar en una burbuja</string>
+    <string name="island_swipe_switch_bubbles_title">Deslizar para cambiar de burbuja</string>
     <string name="island_live_updates_expanded_title">Expandir las actualizaciones en vivo</string>
     <string name="island_live_updates_title">Actualizaciones en vivo</string>
     <string name="island_live_updates_count_title">Conteo de actualizaciones en vivo</string>

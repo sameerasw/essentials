@@ -1693,6 +1693,8 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="island_secondary_bubbles_count_title">Secondary bubbles count</string>
     <string name="island_secondary_bubble_side_title">Secondary bubble placement</string>
     <string name="island_secondary_bubble_split_title">Dividir pelos lados</string>
+    <string name="island_show_in_bubble_title">Mostrar numa bolha</string>
+    <string name="island_swipe_switch_bubbles_title">Deslizar para trocar de bolha</string>
     <string name="button_remap_pause_on_volume_dialog_title">Desativa remapeamento de tecla temporáriamente quando a caixa de diálogo do volume é aberta</string>
     <string name="screen_locked_disable_notification_interactions_title">desativar interações de notificações </string>
     <string name="screen_locked_disable_notification_interactions_desc">Impeça que a barra de notificações e as Configurações Rápidas sejam exibidas enquanto o dispositivo estiver bloqueado.</string>

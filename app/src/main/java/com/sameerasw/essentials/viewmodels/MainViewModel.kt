@@ -285,6 +285,7 @@ class MainViewModel : ViewModel() {
     val islandMaxItems = mutableStateOf(2)
     val isIslandAlwaysGestures = mutableStateOf(false)
     val isIslandDismissible = mutableStateOf(true)
+    val isIslandSwipeSwitchBubbles = mutableStateOf(true)
     val islandLandscapeTopSpacing = mutableFloatStateOf(0f)
     val isIslandDismissOnOutside = mutableStateOf(false)
     val isIslandGestureHints = mutableStateOf(true)
@@ -1092,6 +1093,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE ->
                         islandSecondaryBubbleSide.value = settingsRepository.getIslandSecondaryBubbleSide()
+
+                    SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES ->
+                        isIslandSwipeSwitchBubbles.value = settingsRepository.isIslandSwipeSwitchBubblesEnabled()
 
                     SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT ->
                         isIslandSecondaryBubbleSplit.value = settingsRepository.isIslandSecondaryBubbleSplitEnabled()
@@ -2713,6 +2717,7 @@ class MainViewModel : ViewModel() {
         islandMaxItems.value = settingsRepository.getIslandMaxItems()
         isIslandAlwaysGestures.value = settingsRepository.isIslandAlwaysGesturesEnabled()
         isIslandDismissible.value = settingsRepository.isIslandDismissibleEnabled()
+        isIslandSwipeSwitchBubbles.value = settingsRepository.isIslandSwipeSwitchBubblesEnabled()
         islandLandscapeTopSpacing.floatValue = settingsRepository.getIslandLandscapeTopSpacing()
         isIslandDismissOnOutside.value = settingsRepository.isIslandDismissOnOutsideEnabled()
         isIslandGestureHints.value = settingsRepository.isIslandGestureHintsEnabled()
@@ -6372,6 +6377,11 @@ class MainViewModel : ViewModel() {
     fun setIslandLandscapeTopSpacing(value: Float) {
         islandLandscapeTopSpacing.floatValue = value
         settingsRepository.setIslandLandscapeTopSpacing(value)
+    }
+
+    fun setIslandSwipeSwitchBubbles(enabled: Boolean) {
+        isIslandSwipeSwitchBubbles.value = enabled
+        settingsRepository.setIslandSwipeSwitchBubblesEnabled(enabled)
     }
 
     fun setIslandDismissible(enabled: Boolean) {

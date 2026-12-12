@@ -130,6 +130,7 @@ class AlarmPlugin : BaseIslandPlugin() {
         publish(
             IslandItem(
                 key = ITEM_KEY,
+                chipLabel = compactText,
                 priority = IslandPriority.ALARM,
                 placement = CompactPlacement.Dynamic,
                 compact = buildList {

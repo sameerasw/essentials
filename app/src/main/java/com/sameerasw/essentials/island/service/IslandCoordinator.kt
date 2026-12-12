@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandChips
 import com.sameerasw.essentials.island.gestures.CompactGestureController
 import com.sameerasw.essentials.island.gestures.CompactGestures
 import com.sameerasw.essentials.island.gestures.HiddenGestureDetector
@@ -469,6 +470,7 @@ class IslandCoordinator(
                 if (chip != null) chipOverrides[group] = chip
             }
         }
+        controller.setBubbledSources(IslandChips.bubbleable.filterTo(HashSet()) { settings.isIslandShowInBubble(it) })
         val keyguardLocked = keyguardManager?.isKeyguardLocked == true
         controller.setVisibilityRules(
             onLauncher, isLandscape, launcherModes, rotationModes, chipOverrides,
@@ -968,6 +970,7 @@ class IslandCoordinator(
         controller.secondaryBubbleMax = settings.getIslandNotifHubIcons()
         controller.bubbleOnRight = settings.getIslandSecondaryBubbleSide() == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT
         controller.splitBubbles = settings.isIslandSecondaryBubbleSplitEnabled()
+        controller.swipeSwitch = settings.isIslandSwipeSwitchBubblesEnabled()
         controller.relayout()
         controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
         controller.keepExpanded = { it == MediaPlugin.ITEM_KEY && settings.isIslandMediaKeepExpandedEnabled() }
@@ -1195,11 +1198,13 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_ROTATION_MODE_PREFIX,
             SettingsRepository.KEY_ISLAND_LOCK_MODE_PREFIX,
             SettingsRepository.KEY_ISLAND_CHIP_PREFIX,
+            SettingsRepository.KEY_ISLAND_BUBBLE_PREFIX,
         )
         val CONFIG_KEYS = setOf(
             SettingsRepository.KEY_ISLAND_NOTIF_THEMED_BUBBLE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
+            SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
             SettingsRepository.KEY_ISLAND_USE_AUTO_DETECT,
             SettingsRepository.KEY_ISLAND_CAMERA_OFFSET_X,
@@ -1267,6 +1272,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_NOTIF_HUB_ICONS,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
+            SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
             SettingsRepository.KEY_ISLAND_MAX_ITEMS,
             SettingsRepository.KEY_ISLAND_STATUSBAR_AWARE_WIDTH,
             SettingsRepository.KEY_ISLAND_STATUSBAR_IGNORE_NOTIFICATIONS,

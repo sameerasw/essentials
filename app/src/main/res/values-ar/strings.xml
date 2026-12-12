@@ -3719,6 +3719,8 @@
     <string name="island_secondary_bubbles_count_title">عدد الفقاعات الثانوية</string>
     <string name="island_secondary_bubble_side_title">موضع الفقاعة الثانوية</string>
     <string name="island_secondary_bubble_split_title">تقسيم على الجانبين</string>
+    <string name="island_show_in_bubble_title">العرض في فقاعة</string>
+    <string name="island_swipe_switch_bubbles_title">اسحب للتبديل بين الفقاعات</string>
     <string name="island_progress_open">فتح</string>
     <string name="island_travel_pause">إيقاف مؤقت</string>
     <string name="island_travel_resume">استئناف</string>

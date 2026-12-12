@@ -201,17 +201,23 @@ class ProgressPlugin : BaseIslandPlugin() {
                     SideBubble(
                         priority = SideBubblePriority.PROGRESS,
                         onOpen = { select(d.key) },
-                        icons = shown.mapIndexed { index, entry ->
+                        icons = shown.map { entry ->
                             val glyph = if (entry.iconIsGlyph) icons[entry.key]?.second else themed[entry.packageName]
                             val ringIcon = glyph ?: icons[entry.key]?.second
-                            val pill = expandedLead && index == 0
-                            StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true, widthFactor = if (pill) PILL_WIDTH else 1f) { size ->
-                                if (pill) {
+                            StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true) { size ->
+                                ProgressRing(entry.progress / 100f, entry.isIndeterminate, ringIcon, islandAccent(), size, tinted = glyph != null)
+                            }
+                        },
+                        soloIcons = if (expandedLead) {
+                            shown.map { entry ->
+                                val glyph = if (entry.iconIsGlyph) icons[entry.key]?.second else themed[entry.packageName]
+                                val ringIcon = glyph ?: icons[entry.key]?.second
+                                StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true, widthFactor = PILL_WIDTH) { size ->
                                     ProgressPill(entry.progress / 100f, entry.isIndeterminate, ringIcon, pillLabel(entry), islandAccent(), size, tinted = glyph != null)
-                                } else {
-                                    ProgressRing(entry.progress / 100f, entry.isIndeterminate, ringIcon, islandAccent(), size, tinted = glyph != null)
                                 }
                             }
+                        } else {
+                            null
                         },
                     )
                 } else {

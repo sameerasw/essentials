@@ -836,6 +836,8 @@ class SettingsRepository(
         const val ISLAND_LOCK_UNLOCKED_KEYGUARD = "unlocked_keyguard"
         const val ISLAND_LOCK_LOCKED = "locked"
         const val KEY_ISLAND_CHIP_PREFIX = "island_chip_"
+        const val KEY_ISLAND_BUBBLE_PREFIX = "island_bubble_"
+        const val KEY_ISLAND_SWIPE_SWITCH_BUBBLES = "island_swipe_switch_bubbles"
         const val ISLAND_LAUNCHER_DEFAULT = "default"
         const val ISLAND_LAUNCHER_HIDE = "hide"
         const val ISLAND_LAUNCHER_ONLY = "only"
@@ -4686,6 +4688,12 @@ class SettingsRepository(
 
     fun getIslandChipOverride(entryId: String): Boolean? =
         if (contains(KEY_ISLAND_CHIP_PREFIX + entryId)) getBoolean(KEY_ISLAND_CHIP_PREFIX + entryId, false) else null
+
+    fun isIslandShowInBubble(source: String): Boolean = getBoolean(KEY_ISLAND_BUBBLE_PREFIX + source, false)
+    fun setIslandShowInBubble(source: String, enabled: Boolean) = putBoolean(KEY_ISLAND_BUBBLE_PREFIX + source, enabled)
+
+    fun isIslandSwipeSwitchBubblesEnabled(): Boolean = getBoolean(KEY_ISLAND_SWIPE_SWITCH_BUBBLES, true)
+    fun setIslandSwipeSwitchBubblesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SWIPE_SWITCH_BUBBLES, enabled)
 
     fun setIslandChip(
         entryId: String,

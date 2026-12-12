@@ -137,6 +137,7 @@ class CalendarPlugin : BaseIslandPlugin() {
         val key = "$ITEM_KEY:${eventKey(e)}"
         return IslandItem(
             key = key,
+            chipLabel = short.takeUnless { hideNow },
             priority = IslandPriority.CALENDAR,
             priorityOverride = IslandPriority.CALENDAR_OVERRIDE.takeIf { urgent },
             bypassLauncherOnly = urgent,

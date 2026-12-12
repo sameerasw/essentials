@@ -1,5 +1,7 @@
 package com.sameerasw.essentials.island.ui
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.animation.Crossfade
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.layout.layout
@@ -284,8 +286,12 @@ fun IslandStackOverlap(
                     val dotMode = icons.size > slots && overflow == QueueOverflow.Dot
                     val isDot = dotMode && entry.icon.key == OVERFLOW_KEY
                     val boxSize = if (isDot) dotBox(size) else size
-                    val boxWidth = boxSize * entry.icon.widthFactor.coerceAtLeast(1f)
-                    fun liveWidth() = lerp(boxWidth, boxSize, dismissPull().coerceIn(0f, 1f))
+                    val boxWidth by animateDpAsState(
+                        boxSize * entry.icon.widthFactor.coerceAtLeast(1f),
+                        IslandMotion.expressiveSlowSpatial(),
+                        label = "overlapEntryWidth",
+                    )
+                    fun liveWidth() = lerp(boxWidth.coerceAtLeast(boxSize), boxSize, dismissPull().coerceIn(0f, 1f))
                     val widePrefix = if (present) order.take(index).fold(0.dp) { acc, icon -> acc + size * (icon.widthFactor - 1f).coerceAtLeast(0f) } else 0.dp
                     val target = if (present) {
                         ((if (dotMode) (if (isDot) 0.dp else dotBase(size) + step * (index - 1)) else step * index + counterGap) + widePrefix).also { held[0] = it }
@@ -367,12 +373,19 @@ fun IslandStackOverlap(
                         ) {
                             val iconSize = if (entry.icon.fill) boxSize else boxSize * LocalBubbleIconFraction.current
                             val contentWidth = if (entry.icon.fill) boxWidth else iconSize
-                            val fade = if (boxWidth > boxSize) {
+                            val wide = entry.icon.widthFactor > 1f
+                            val variants = remember { HashMap<Boolean, MutableState<StackIcon>>() }
+                            variants.getOrPut(wide) { mutableStateOf(entry.icon) }.value = entry.icon
+                            val fade = if (wide) {
                                 Modifier.graphicsLayer { alpha = (1.2f - dismissPull() * 1.5f).coerceIn(0f, 1f) }
                             } else {
                                 Modifier
                             }
-                            Box(Modifier.size(contentWidth, iconSize).then(fade), contentAlignment = Alignment.Center) { entry.icon.content(iconSize) }
+                            Box(Modifier.size(contentWidth, iconSize).then(fade), contentAlignment = Alignment.Center) {
+                                Crossfade(wide, animationSpec = IslandMotion.expressiveDefaultEffects(), label = "overlapVariant") { shownWide ->
+                                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { variants[shownWide]?.value?.content?.invoke(iconSize) }
+                                }
+                            }
                         }
                     }
                 }
