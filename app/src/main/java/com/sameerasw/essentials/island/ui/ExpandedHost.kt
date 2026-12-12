@@ -19,7 +19,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.sameerasw.essentials.island.model.IslandAttachment
+import com.sameerasw.essentials.island.model.IslandAttachments
 import com.sameerasw.essentials.island.model.IslandExpandedScope
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.sameerasw.essentials.island.model.IslandItem
 
 @Composable
@@ -50,11 +54,14 @@ fun ExpandedHost(
     }
     
     val capped = spec.maxExpandedHeight != Dp.Unspecified
+    val attachments by IslandAttachments.all.collectAsState()
+    val attached = item.attachmentAnchor?.let { IslandAttachments.resolve(attachments, it, item.attachmentTitle) } != null
+    val bottomCorner = if (attached) IslandAttachment.SEAM_CORNER else spec.expandedCorner
     Box(
         Modifier
             .width(spec.expandedWidth + spec.expandedOutset * 2)
             .then(if (capped) Modifier.heightIn(max = spec.maxExpandedHeight) else Modifier)
-            .heightIn(min = spec.expandedCorner * 2 + spec.compactHeight + spec.expandedOutset * 2),
+            .heightIn(min = spec.expandedCorner + bottomCorner + spec.expandedOutset * 2),
         contentAlignment = Alignment.TopStart,
         propagateMinConstraints = true,
     ) {

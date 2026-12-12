@@ -2,63 +2,115 @@ package com.sameerasw.essentials.utils
 
 import android.content.Context
 import android.hardware.display.DisplayManager
+import android.os.IBinder
 import android.provider.Settings
 import android.view.Display
+import rikka.shizuku.ShizukuBinderWrapper
+import rikka.shizuku.SystemServiceHelper
+import java.lang.reflect.Method
+import java.util.Locale
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 class LinearBrightness(private val context: Context) {
+    private val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+    private val worker = Executors.newSingleThreadExecutor { Thread(it, "brightness-write") }
+    private val latest = AtomicReference<Float?>(null)
     private var baseGamma = 0f
+    private var service: Any? = null
+    private var setBrightness: Method? = null
 
     fun begin() {
         baseGamma = gammaOf(read())
     }
 
-    private fun range(): Pair<Float, Float> {
-        val info = runCatching {
-            val dm = context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
-            val display = dm.getDisplay(Display.DEFAULT_DISPLAY)
-            Display::class.java.getMethod("getBrightnessInfo").invoke(display)
-        }.getOrNull()
-        val min = info?.let { runCatching { it.javaClass.getField("brightnessMinimum").getFloat(it) }.getOrNull() } ?: 0f
-        val max = info?.let { runCatching { it.javaClass.getField("brightnessMaximum").getFloat(it) }.getOrNull() } ?: 1f
-        return if (max > min) min to max else 0f to 1f
-    }
-
     fun slide(dx: Float, rangePx: Float): Int {
         val gamma = (baseGamma + dx / rangePx.coerceAtLeast(1f)).coerceIn(0f, 1f)
         val (min, max) = range()
-        val target = (min + linearOf(gamma) * (max - min)).coerceIn(MIN_LINEAR, 1f)
-        if (kotlin.math.abs(target - readRaw()) > 1e-5f) write(target)
+        submit((min + linearOf(gamma) * (max - min)).coerceIn(maxOf(min, MIN_LINEAR), max))
         return (gamma * 100f).roundToInt()
     }
 
     fun percent(): Int = (gammaOf(read()) * 100f).roundToInt()
 
+    private fun info(): Any? =
+        runCatching {
+            val display = displayManager.getDisplay(Display.DEFAULT_DISPLAY)
+            Display::class.java.getMethod("getBrightnessInfo").invoke(display)
+        }.getOrNull()
+
+    private fun field(info: Any?, name: String): Float? =
+        info?.let { runCatching { it.javaClass.getField(name).getFloat(it) }.getOrNull() }
+
+    private fun range(): Pair<Float, Float> {
+        val info = info()
+        val min = field(info, "brightnessMinimum") ?: 0f
+        val max = field(info, "brightnessMaximum") ?: 1f
+        return if (max > min) min to max else 0f to 1f
+    }
+
     private fun read(): Float {
         val (min, max) = range()
-        return ((readRaw().coerceIn(min, max) - min) / (max - min)).coerceIn(0f, 1f)
+        val current = field(info(), "brightness") ?: legacyLevel()
+        return ((current - min) / (max - min)).coerceIn(0f, 1f)
     }
 
-    private fun readRaw(): Float {
-        val resolver = context.contentResolver
-        val float = runCatching { Settings.System.getFloat(resolver, FLOAT_KEY, -1f) }.getOrDefault(-1f)
-        if (float >= 0f) return float.coerceIn(0f, 1f)
-        val int = runCatching { Settings.System.getInt(resolver, Settings.System.SCREEN_BRIGHTNESS, 128) }.getOrDefault(128)
-        return (int / 255f).coerceIn(0f, 1f)
-    }
-
-    private fun write(linear: Float) {
-        val resolver = context.contentResolver
-        val hasFloat = runCatching { Settings.System.getFloat(resolver, FLOAT_KEY, -1f) >= 0f }.getOrDefault(false)
+    private fun legacyLevel(): Float =
         runCatching {
-            if (hasFloat) {
-                Settings.System.putFloat(resolver, FLOAT_KEY, linear)
-            } else {
-                Settings.System.putInt(resolver, Settings.System.SCREEN_BRIGHTNESS, (linear * 255f).roundToInt().coerceIn(1, 255))
+            Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS, 128) / 255f
+        }.getOrDefault(0.5f)
+
+    private fun submit(value: Float) {
+        if (latest.getAndSet(value) != null) return
+        worker.execute {
+            while (true) {
+                val next = latest.getAndSet(null) ?: break
+                write(next)
             }
+        }
+    }
+
+    private fun write(value: Float) {
+        if (writeBinder(value)) return
+        if (ShellUtils.isAvailable(context) && ShellUtils.hasPermission(context)) {
+            ShellUtils.runCommand(
+                context,
+                String.format(Locale.US, "cmd display set-brightness %.6f", value),
+                notifyOnError = false,
+            )
+            return
+        }
+        runCatching {
+            Settings.System.putInt(
+                context.contentResolver,
+                Settings.System.SCREEN_BRIGHTNESS,
+                (value * 255f).roundToInt().coerceIn(1, 255),
+            )
+        }
+    }
+
+    private fun writeBinder(value: Float): Boolean {
+        if (!ShellUtils.usesShizukuBinder(context)) return false
+        return runCatching {
+            if (service == null) {
+                if (!ShizukuUtils.isShizukuAvailable() || !ShizukuUtils.hasPermission()) return false
+                val binder = SystemServiceHelper.getSystemService(Context.DISPLAY_SERVICE) ?: return false
+                val iface = Class.forName(DISPLAY_MANAGER)
+                service = Class.forName("$DISPLAY_MANAGER\$Stub")
+                    .getMethod("asInterface", IBinder::class.java)
+                    .invoke(null, ShizukuBinderWrapper(binder))
+                setBrightness = iface.getMethod("setBrightness", Int::class.javaPrimitiveType, Float::class.javaPrimitiveType)
+            }
+            setBrightness!!.invoke(service, Display.DEFAULT_DISPLAY, value)
+            true
+        }.getOrElse {
+            service = null
+            setBrightness = null
+            false
         }
     }
 
@@ -74,8 +126,8 @@ class LinearBrightness(private val context: Context) {
     }
 
     companion object {
-        private const val FLOAT_KEY = "screen_brightness_float"
-        private const val MIN_LINEAR = 0.0015f
+        private const val DISPLAY_MANAGER = "android.hardware.display.IDisplayManager"
+        private const val MIN_LINEAR = 0.0001f
         private const val R = 0.5f
         private const val A = 0.17883277f
         private const val B = 0.28466892f

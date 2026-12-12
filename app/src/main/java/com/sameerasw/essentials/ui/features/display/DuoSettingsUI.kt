@@ -16,6 +16,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -372,6 +374,40 @@ fun DuoSettingsUI(
                 exit = shrinkVertically() + fadeOut(),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Column(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
+                                .padding(top = 12.dp),
+                    ) {
+                        TranslatableText(
+                            stringResId = R.string.duo_outline_color_title,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                        val autoLabel = stringResource(R.string.duo_outline_color_auto)
+                        val darkLabel = stringResource(R.string.duo_outline_color_dark)
+                        val lightLabel = stringResource(R.string.duo_outline_color_light)
+                        SegmentedPicker(
+                            items = listOf(0, 1, 2),
+                            selectedItem = viewModel.duoOutlineColorMode.intValue,
+                            onItemSelected = {
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.setDuoOutlineColorMode(it)
+                            },
+                            labelProvider = {
+                                when (it) {
+                                    1 -> darkLabel
+                                    2 -> lightLabel
+                                    else -> autoLabel
+                                }
+                            },
+                            title = R.string.duo_outline_color_title,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
                     ConfigSliderItem(
                         title = stringResource(R.string.duo_outline_thickness_title),
                         value = viewModel.duoOutlineThickness.floatValue,
@@ -379,7 +415,7 @@ fun DuoSettingsUI(
                             HapticUtil.performUIHaptic(view)
                             viewModel.setDuoOutlineThickness(it)
                         },
-                        valueRange = 0.5f..4f,
+                        valueRange = 0.5f..6f,
                         increment = 0.5f,
                         iconRes = R.drawable.rounded_line_weight_24,
                         valueFormatter = { if (it % 1f == 0f) "${it.toInt()} dp" else "%.1f dp".format(it) },

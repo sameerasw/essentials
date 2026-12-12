@@ -15,13 +15,10 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.Picture
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
-import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.os.Build
@@ -90,6 +87,7 @@ class DuoOverlayView(context: Context) : View(context) {
         }
 
     var outlineOpacity: Float = 1f
+    var outlineColorMode: Int = 0
         set(value) {
             if (field != value) {
                 field = value
@@ -97,11 +95,50 @@ class DuoOverlayView(context: Context) : View(context) {
             }
         }
 
-    private val outlinePicture by lazy { Picture() }
-    private val outlineBounds = RectF()
-    private val outlineLayerPaint = Paint()
-    private val outlineSilhouettePaint = Paint()
-    private val outlinePunchPaint = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_OUT) }
+    var islandOutlineColor: Int? = null
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
+    var islandOutlineThicknessPx: Float = 0f
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
+    private val islandDiscPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val islandStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private val islandClipPath = Path()
+    private val islandSurfacePath = Path()
+    private val islandBorderPath = Path()
+    private val islandInterior = RectF()
+    private val windowOffset = IntArray(2)
+
+    private val outlineBandPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+
+    private var outlineCutFraction = 0f
+    private var outlineCutAnimator: ValueAnimator? = null
+
+    var isIslandExpanded: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            outlineCutAnimator?.cancel()
+            outlineCutAnimator = ValueAnimator.ofFloat(outlineCutFraction, if (value) 1f else 0f).apply {
+                duration = 300
+                interpolator = PathInterpolator(0.4f, 0.0f, 0.2f, 1.0f)
+                addUpdateListener {
+                    outlineCutFraction = it.animatedValue as Float
+                    invalidate()
+                }
+                start()
+            }
+        }
 
     var arcThicknessPx: Float = 10f
         set(value) {
@@ -573,7 +610,6 @@ class DuoOverlayView(context: Context) : View(context) {
         }
 
     companion object {
-        private const val OUTLINE_ALPHA_BOOST = 4f
         private const val DEFAULT_BOTTOM_GAP = 116f
         private const val TRACER_LOOP_DELAY_MS = 2200L
         private const val MIN_TIME_GAP = 60f
@@ -1624,54 +1660,121 @@ class DuoOverlayView(context: Context) : View(context) {
         if (cameraCenterX <= 0 && cameraCenterY <= 0) return
         if (animatedVisibilityAlpha <= 0.005f) return
 
-        if (!isOutlineEnabled || outlineThicknessPx <= 0f || outlineOpacity <= 0f) {
-            drawIndicator(canvas)
-            return
+        val islandColor = islandOutlineColor
+        val hasOutline = isOutlineEnabled && outlineThicknessPx > 0f && outlineOpacity > 0f
+        if (islandColor != null || hasOutline) {
+            val cut = minOf(outlineCutFraction, com.sameerasw.essentials.island.ui.IslandSurfaceBridge.expansion)
+            if (cut <= 0f || !buildIslandPath(islandSurfacePath, if (islandColor != null) islandOutlineThicknessPx else 0f)) {
+                drawDuoOutline(canvas, islandColor != null)
+            } else {
+                canvas.save()
+                clipOut(canvas, islandSurfacePath)
+                drawDuoOutline(canvas, islandColor != null)
+                canvas.restore()
+                if (cut < 1f) {
+                    canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), (255 * (1f - cut)).toInt())
+                    canvas.clipPath(islandSurfacePath)
+                    drawDuoOutline(canvas, islandColor != null)
+                    canvas.restore()
+                }
+            }
         }
-        drawIndicator(outlinePicture.beginRecording(width, height))
-        outlinePicture.endRecording()
-        drawOutline(canvas, outlinePicture)
-        canvas.drawPicture(outlinePicture)
+        drawIndicator(canvas)
+    }
+
+    private fun drawDuoOutline(canvas: Canvas, matchIsland: Boolean) {
+        if (matchIsland) drawIslandDisc(canvas) else drawRingOutline(canvas)
+    }
+
+    private fun drawIslandDisc(canvas: Canvas) {
+        val ringRadius = (cameraRadiusPx + 14f * density) * ringRadiusScale * animatedScaleBounce * tapBounceScale
+        val radius = ringRadius + arcThicknessPx / 2f + outlineThicknessPx
+        islandDiscPaint.color = Color.BLACK
+        val islandFade = com.sameerasw.essentials.island.ui.IslandSurfaceBridge.outlineFade
+        val fullAlpha = 255 * animatedVisibilityAlpha * islandFade
+        if (buildIslandPath(islandBorderPath, 0f)) {
+            canvas.save()
+            clipOut(canvas, islandBorderPath)
+            drawDisc(canvas, radius, fullAlpha * outlineOpacity)
+            canvas.restore()
+            canvas.save()
+            canvas.clipPath(islandBorderPath)
+            drawDisc(canvas, radius, fullAlpha)
+            canvas.restore()
+        } else {
+            drawDisc(canvas, radius, fullAlpha * outlineOpacity)
+        }
+        val liveColor = com.sameerasw.essentials.island.ui.IslandSurfaceBridge.outlineColor ?: return
+        if (islandOutlineThicknessPx > 0f && Color.alpha(liveColor) > 0) {
+            canvas.save()
+            clipOutIslandInterior(canvas)
+            canvas.translate(cameraCenterX, cameraCenterY + pullDownOffsetY)
+            canvas.scale(animatedVisibilityScale, animatedVisibilityScale * pullDownStretchY)
+            islandStrokePaint.color = liveColor
+            islandStrokePaint.alpha = (Color.alpha(liveColor) * animatedVisibilityAlpha).toInt().coerceIn(0, 255)
+            islandStrokePaint.strokeWidth = islandOutlineThicknessPx
+            canvas.drawCircle(0f, 0f, radius - islandOutlineThicknessPx / 2f, islandStrokePaint)
+            canvas.restore()
+        }
+    }
+
+    private fun drawDisc(canvas: Canvas, radius: Float, alpha: Float) {
+        islandDiscPaint.alpha = alpha.toInt().coerceIn(0, 255)
+        canvas.save()
+        canvas.translate(cameraCenterX, cameraCenterY + pullDownOffsetY)
+        canvas.scale(animatedVisibilityScale, animatedVisibilityScale * pullDownStretchY)
+        canvas.drawCircle(0f, 0f, radius, islandDiscPaint)
+        canvas.restore()
+    }
+
+    private fun clipOutIslandInterior(canvas: Canvas) {
+        if (buildIslandPath(islandClipPath, islandOutlineThicknessPx)) clipOut(canvas, islandClipPath)
+    }
+
+    private fun buildIslandPath(path: Path, inset: Float): Boolean {
+        val island = com.sameerasw.essentials.island.ui.IslandSurfaceBridge.bounds ?: return false
+        if (island.isEmpty) return false
+        getLocationInWindow(windowOffset)
+        islandInterior.set(
+            island.left - windowOffset[0] + inset,
+            island.top - windowOffset[1] + inset,
+            island.right - windowOffset[0] - inset,
+            island.bottom - windowOffset[1] - inset,
+        )
+        if (islandInterior.isEmpty) return false
+        val r = (com.sameerasw.essentials.island.ui.IslandSurfaceBridge.corner - inset).coerceAtLeast(0f)
+        path.rewind()
+        path.addRoundRect(islandInterior, r, r, Path.Direction.CW)
+        return true
+    }
+
+    private fun clipOut(canvas: Canvas, path: Path) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            canvas.clipOutPath(path)
+        } else {
+            @Suppress("DEPRECATION")
+            canvas.clipPath(path, android.graphics.Region.Op.DIFFERENCE)
+        }
     }
 
     private fun isLightColor(color: Int): Boolean =
         (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0 > 0.45
 
-    private fun drawOutline(canvas: Canvas, content: Picture) {
-        val tone = if (isLightColor(currentProgressColor)) 0f else 255f
-        val solidify = ColorMatrixColorFilter(
-            floatArrayOf(
-                0f, 0f, 0f, 0f, tone,
-                0f, 0f, 0f, 0f, tone,
-                0f, 0f, 0f, 0f, tone,
-                0f, 0f, 0f, OUTLINE_ALPHA_BOOST, 0f
-            )
-        )
-        outlineSilhouettePaint.colorFilter = solidify
-        outlinePunchPaint.colorFilter = solidify
-        outlineLayerPaint.alpha = (255 * outlineOpacity * animatedVisibilityAlpha).toInt().coerceIn(0, 255)
-
-        val ringReach = (cameraRadiusPx + 14f * density) * ringRadiusScale * 2f + 48f * density
-        val reach = ringReach * maxOf(1f, pullDownStretchY) + abs(pullDownOffsetY) + outlineThicknessPx
-        outlineBounds.set(cameraCenterX - reach, cameraCenterY - reach, cameraCenterX + reach, cameraCenterY + reach)
-
-        val layer = canvas.saveLayer(outlineBounds, outlineLayerPaint)
-        canvas.saveLayer(outlineBounds, outlineSilhouettePaint)
-        for (ring in 1..2) {
-            val distance = outlineThicknessPx * ring / 2f
-            val steps = 8 * ring
-            for (step in 0 until steps) {
-                val angle = 2.0 * Math.PI * step / steps
-                canvas.save()
-                canvas.translate((distance * cos(angle)).toFloat(), (distance * sin(angle)).toFloat())
-                canvas.drawPicture(content)
-                canvas.restore()
+    private fun drawRingOutline(canvas: Canvas) {
+        val ringRadius = (cameraRadiusPx + 14f * density) * ringRadiusScale * animatedScaleBounce * tapBounceScale
+        outlineBandPaint.color =
+            when (outlineColorMode) {
+                1 -> Color.BLACK
+                2 -> Color.WHITE
+                else -> if (isLightColor(currentProgressColor)) Color.BLACK else Color.WHITE
             }
-        }
+        outlineBandPaint.alpha = (255 * outlineOpacity * animatedVisibilityAlpha).toInt().coerceIn(0, 255)
+        outlineBandPaint.strokeWidth = arcThicknessPx + outlineThicknessPx * 2f
+        canvas.save()
+        canvas.translate(cameraCenterX, cameraCenterY + pullDownOffsetY)
+        canvas.scale(animatedVisibilityScale, animatedVisibilityScale * pullDownStretchY)
+        canvas.drawCircle(0f, 0f, ringRadius, outlineBandPaint)
         canvas.restore()
-        canvas.saveLayer(outlineBounds, outlinePunchPaint)
-        canvas.drawPicture(content)
-        canvas.restoreToCount(layer)
     }
 
     private fun drawIndicator(canvas: Canvas) {

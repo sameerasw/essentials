@@ -2,6 +2,7 @@ package com.sameerasw.essentials.island.ui
 
 import androidx.compose.animation.core.snap
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import com.sameerasw.essentials.island.service.islandDrawViewport
 import com.sameerasw.essentials.island.state.CameraGeometry
@@ -1038,7 +1039,7 @@ private fun IslandRootContent(
         } ?: Offset(windowWidth / 2f, with(density) { (targetSpec.surfaceTop + targetSpec.compactHeight / 2).toPx() })
         val cameraRadius = cameraGeometry?.let { if (it.hasCamera) it.radius else 0f }
             ?: with(density) { targetSpec.cameraDiameter.toPx() / 2f }
-        val corner = surfaceCornerPx(bounds.height, compactHeightPx, expandedCornerPx)
+        val corner = surfaceCornerPx(bounds.height, compactHeightPx, expandedCornerPx, attachmentSeam(), seamCornerPx)
         return IslandVisualFrame(
             bounds,
             corner,
@@ -1403,6 +1404,15 @@ private fun IslandRootContent(
             else -> fallbackCompact
         }
         val collapseEnd by animateIntSizeAsState(collapseEndTarget, IslandMotion.compactSize, label = "collapseEnd")
+        val outlineFade = (1f - bond) * (1f - sweepAlpha.value)
+        val liveOutline = outlineFor(outlineFade)
+        SideEffect {
+            IslandSurfaceBridge.publishOutline(
+                liveOutline?.toArgb(),
+                outlineFade,
+                if (stage == IslandStage.Expanded) 1f - collapseMix else 0f,
+            )
+        }
         fun compactFloorWidth(): Int =
             if (collapse.value > 0f && previewCompactSize[0] > 0) previewCompactSize[0] else collapseEnd.width
         Box(
@@ -1484,9 +1494,16 @@ private fun IslandRootContent(
                             visualBounds = Rect(points.minOf { it.x }, points.minOf { it.y }, points.maxOf { it.x }, points.maxOf { it.y })
                         }
                     }
+                    if (coordinates.isAttached) {
+                        val b = coordinates.boundsInWindow()
+                        IslandSurfaceBridge.publish(
+                            b.left, b.top, b.right, b.bottom,
+                            surfaceCornerPx(coordinates.size.height.toFloat(), compactHeightPx, expandedCornerPx),
+                        )
+                    }
                 }
                 .then(
-                    outlineFor((1f - bond) * (1f - sweepAlpha.value))
+                    liveOutline
                         // The stroke draws in from hairline to full width as it fades in
                         ?.let { Modifier.border(spec.outlineThickness * (0.35f + 0.65f * outlineAlpha), it, surfaceShape) }
                         ?: Modifier,
@@ -2156,15 +2173,16 @@ private fun IslandRootContent(
 
 private const val BOND_DELAY_MS = 3000L
 
-private fun surfaceCornerPx(height: Float, compactHeightPx: Float, expandedCornerPx: Float): Float {
+private fun surfaceCornerPx(height: Float, compactHeightPx: Float, expandedCornerPx: Float, seam: Float = 0f, seamCornerPx: Float = 0f): Float {
     val t = ((height - compactHeightPx) / compactHeightPx).coerceIn(0f, 1f)
-    return (compactHeightPx / 2f + (expandedCornerPx - compactHeightPx / 2f) * t).coerceAtMost(height / 2f)
+    val cap = height / 2f + (height / 2f - seamCornerPx).coerceAtLeast(0f) * seam.coerceIn(0f, 1f)
+    return (compactHeightPx / 2f + (expandedCornerPx - compactHeightPx / 2f) * t).coerceAtMost(cap)
 }
 
 private fun seamCorner(corner: Float, seamCornerPx: Float, seam: Float): Float = corner + (minOf(seamCornerPx, corner) - corner) * seam
 
 private fun seamedSurfaceOutline(size: Size, compactHeightPx: Float, expandedCornerPx: Float, seamCornerPx: Float, seam: Float): Outline {
-    val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx)
+    val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx, seam, seamCornerPx)
     val top = CornerRadius(r)
     val bottom = CornerRadius(seamCorner(r, seamCornerPx, seam.coerceIn(0f, 1f)))
     return Outline.Rounded(RoundRect(size.toRect(), top, top, bottom, bottom))

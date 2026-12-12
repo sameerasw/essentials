@@ -198,6 +198,7 @@ class MainViewModel : ViewModel() {
     val isDuoOutline = mutableStateOf(false)
     val duoOutlineThickness = mutableFloatStateOf(1.5f)
     val duoOutlineOpacity = mutableFloatStateOf(0.8f)
+    val duoOutlineColorMode = mutableIntStateOf(0)
     val duoDotSize = mutableFloatStateOf(4f)
     val duoRingRadius = mutableFloatStateOf(1.0f)
     val duoTimeTextScale = mutableFloatStateOf(1.0f)
@@ -495,6 +496,7 @@ class MainViewModel : ViewModel() {
     val screenshotsCleanedBytes = mutableLongStateOf(0L)
     val faceUnlockMaxBrightness = mutableIntStateOf(100)
     val faceUnlockAmbientThreshold = mutableFloatStateOf(10f)
+    val faceUnlockPillPosition = mutableIntStateOf(-1)
     val isFaceUnlockTriggerUnlock = mutableStateOf(true)
     val isFaceUnlockAutoIlluminate = mutableStateOf(false)
     val isFaceUnlockLightTint = mutableStateOf(false)
@@ -884,6 +886,8 @@ class MainViewModel : ViewModel() {
                         isDuoOutline.value = settingsRepository.isDuoOutlineEnabled()
                     SettingsRepository.KEY_DUO_OUTLINE_THICKNESS ->
                         duoOutlineThickness.floatValue = settingsRepository.getDuoOutlineThickness()
+                    SettingsRepository.KEY_DUO_OUTLINE_COLOR_MODE ->
+                        duoOutlineColorMode.intValue = settingsRepository.getDuoOutlineColorMode()
                     SettingsRepository.KEY_DUO_OUTLINE_OPACITY ->
                         duoOutlineOpacity.floatValue = settingsRepository.getDuoOutlineOpacity()
                     SettingsRepository.KEY_DUO_ARC_THICKNESS ->
@@ -1606,6 +1610,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_FACE_UNLOCK_MAX_BRIGHTNESS ->
                         faceUnlockMaxBrightness.intValue = settingsRepository.getFaceUnlockMaxBrightness()
+
+                    SettingsRepository.KEY_FACE_UNLOCK_PILL_POSITION ->
+                        faceUnlockPillPosition.intValue = settingsRepository.getFaceUnlockPillPosition()
 
                     SettingsRepository.KEY_FACE_UNLOCK_AMBIENT_THRESHOLD ->
                         faceUnlockAmbientThreshold.floatValue = settingsRepository.getFaceUnlockAmbientThreshold()
@@ -2608,6 +2615,7 @@ class MainViewModel : ViewModel() {
         isDuoOutline.value = settingsRepository.isDuoOutlineEnabled()
         duoOutlineThickness.floatValue = settingsRepository.getDuoOutlineThickness()
         duoOutlineOpacity.floatValue = settingsRepository.getDuoOutlineOpacity()
+        duoOutlineColorMode.intValue = settingsRepository.getDuoOutlineColorMode()
         duoDotSize.floatValue = settingsRepository.getDuoDotSize()
         duoRingRadius.floatValue = settingsRepository.getDuoRingRadius()
         duoTimeTextScale.floatValue = settingsRepository.getDuoTimeTextScale()
@@ -3156,6 +3164,7 @@ class MainViewModel : ViewModel() {
         screenshotsCleanedBytes.longValue = settingsRepository.getScreenshotsCleanedBytes()
         faceUnlockMaxBrightness.intValue = settingsRepository.getFaceUnlockMaxBrightness()
         faceUnlockAmbientThreshold.floatValue = settingsRepository.getFaceUnlockAmbientThreshold()
+        faceUnlockPillPosition.intValue = settingsRepository.getFaceUnlockPillPosition()
         isFaceUnlockTriggerUnlock.value = settingsRepository.isFaceUnlockTriggerUnlockEnabled()
         isFaceUnlockAutoIlluminate.value = settingsRepository.isFaceUnlockAutoIlluminateEnabled()
         isFaceUnlockLightTint.value = settingsRepository.isFaceUnlockLightTintEnabled()
@@ -5813,6 +5822,11 @@ class MainViewModel : ViewModel() {
     fun setDuoOutlineThickness(value: Float) {
         duoOutlineThickness.floatValue = value
         settingsRepository.setDuoOutlineThickness(value)
+    }
+
+    fun setDuoOutlineColorMode(value: Int) {
+        duoOutlineColorMode.intValue = value
+        settingsRepository.setDuoOutlineColorMode(value)
     }
 
     fun setDuoOutlineOpacity(value: Float) {
@@ -10490,6 +10504,11 @@ class MainViewModel : ViewModel() {
     fun setScreenshotAutoCleanDays(days: Int) {
         settingsRepository.setScreenshotAutoCleanDays(days)
         screenshotAutoCleanDays.intValue = days
+    }
+
+    fun setFaceUnlockPillPosition(value: Int) {
+        settingsRepository.setFaceUnlockPillPosition(value)
+        faceUnlockPillPosition.intValue = value
     }
 
     fun setFaceUnlockAmbientThreshold(value: Float) {
