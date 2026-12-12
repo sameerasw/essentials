@@ -2396,6 +2396,11 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_backdrop_blur_available_title">Жүйе бұл құрылғыда бұлыңғырлауға қолдау барын хабарлайды</string>
     <string name="island_backdrop_blur_available_note">Кейбір құрылғыларда бұлыңғырлау жұмыс істемеуі мүмкін. Оны қуат үнемдеу режимі, әзірлеуші баптауларындағы «Терезелерді бұлыңғырлауды өшіру» параметрі немесе өндірушінің шектеулері кез келген уақытта өшіре алады.</string>
     <string name="island_backdrop_blur_radius_title">Бұлыңғырлау деңгейі</string>
+    <string name="island_blur_check_os">Android 12 немесе одан жаңа</string>
+    <string name="island_blur_check_api">Жүйенің бұлыңғырлау мүмкіндігі қолжетімді</string>
+    <string name="island_blur_check_window">Жүйелік терезе бұлыңғырлығы қосулы</string>
+    <string name="island_blur_check_power">Батареяны үнемдеу режимі өшірулі</string>
+    <string name="island_blur_check_layer">Аралдың бұлыңғырлау қабаты салынып тұр</string>
     <string name="what_is_this">Бұл не?</string>
     <string name="label_feature_designed_by">Дизайн авторы</string>
     <string name="label_how_to_use">Пайдалану жолы</string>

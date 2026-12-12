@@ -1962,6 +1962,11 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 atau lebih baru</string>
+    <string name="island_blur_check_api">Fitur blur sistem tersedia</string>
+    <string name="island_blur_check_window">Blur jendela sistem aktif</string>
+    <string name="island_blur_check_power">Penghemat Baterai nonaktif</string>
+    <string name="island_blur_check_layer">Lapisan blur Island tergambar</string>
     <string name="what_is_this">Apa ini?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>

@@ -1894,6 +1894,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 o versioni successive</string>
+    <string name="island_blur_check_api">Funzione di sfocatura di sistema disponibile</string>
+    <string name="island_blur_check_window">Sfocatura delle finestre di sistema attiva</string>
+    <string name="island_blur_check_power">Risparmio energetico disattivato</string>
+    <string name="island_blur_check_layer">Il livello di sfocatura dell\'isola viene disegnato</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>

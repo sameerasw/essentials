@@ -2242,6 +2242,11 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">ぼかす量</string>
+    <string name="island_blur_check_os">Android 12 以降</string>
+    <string name="island_blur_check_api">システムのぼかし機能が利用可能</string>
+    <string name="island_blur_check_window">システムのウィンドウぼかしがオン</string>
+    <string name="island_blur_check_power">バッテリーセーバーがオフ</string>
+    <string name="island_blur_check_layer">アイランドのぼかしレイヤーが描画されている</string>
     <string name="what_is_this">これは何？</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">使い方</string>

@@ -1894,6 +1894,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 वा नयाँ</string>
+    <string name="island_blur_check_api">प्रणालीको ब्लर सुविधा उपलब्ध</string>
+    <string name="island_blur_check_window">प्रणालीको विन्डो ब्लर अन</string>
+    <string name="island_blur_check_power">ब्याट्री सेभर अफ</string>
+    <string name="island_blur_check_layer">आइल्यान्ड ब्लर तह कोरिँदैछ</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
