@@ -166,8 +166,6 @@ private data class ContentKey(val stage: IslandStage, val itemKey: String?)
 
 private const val COLLAPSE_COMMIT = 0.2f
 
-private val HUB_SCREEN_MARGIN = 8.dp
-
 private enum class SwipeIntent { Hide, Dismiss }
 
 // The window never moves; the surface is always horizontally centred in it (= on the camera).
@@ -719,11 +717,7 @@ private fun IslandRootContent(
         val bubbleMaxIcons = data?.maxIcons?.let { chosen ->
             val gap = with(density) { spec.contentGap.toPx() }
             val needLeft = need
-            val sideRoom = if (windowWidth > 0 && (!spec.balanceCompact || splitSides)) {
-                (windowWidth - cameraSlotPx) / 2f - with(density) { HUB_SCREEN_MARGIN.toPx() }
-            } else {
-                with(density) { spec.lineWidth.toPx() - cameraSlotPx } / 2f
-            }
+            val sideRoom = with(density) { spec.lineWidth.toPx() - cameraSlotPx } / 2f
             val room = if (needLeft >= 0) {
                 sideRoom - needLeft - gap
             } else {
