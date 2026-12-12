@@ -79,6 +79,7 @@ import com.sameerasw.essentials.domain.configshare.ConfigShareRegistry
 import com.sameerasw.essentials.domain.configshare.ParsedConfig
 import com.sameerasw.essentials.domain.model.Snippet
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
+import com.sameerasw.essentials.ui.components.ConfigGalleryChip
 import com.sameerasw.essentials.ui.components.EssentialsFloatingToolbar
 import com.sameerasw.essentials.ui.components.animations.LottieFeatureAnimation
 import com.sameerasw.essentials.ui.components.linkActions.LinkPickerScreen
@@ -684,6 +685,14 @@ private fun FeatureSettingsContent(
                             resId = featureObj.animationRes,
                             height = headerHeight,
                             modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                    }
+
+                    if (ConfigShareRegistry.descriptorFor(featureId) != null) {
+                        val hasHeader = featureObj != null && featureObj.animationRes != 0
+                        ConfigGalleryChip(
+                            featureId = featureId,
+                            visible = if (hasHeader) headerHeight == maxHeaderHeight else headerHeight > minHeaderHeight,
                         )
                     }
 

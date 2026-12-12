@@ -2474,6 +2474,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="config_import_error_wrong_feature">Бұл файл басқа мүмкіндікке арналған</string>
     <string name="config_import_error_newer_schema">Бұл баптауларға қолданбаның жаңа нұсқасы қажет</string>
     <string name="config_import_error_empty">Бұл файлда импорттауға болатын баптаулар жоқ</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
     <string name="config_publish_title">Publish to gallery</string>
     <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
     <string name="config_publish_description_label">Description (optional)</string>
