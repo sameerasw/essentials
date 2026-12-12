@@ -35,8 +35,6 @@ import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.island.ui.components.EqualizerBars
 import kotlinx.coroutines.delay
 
-const val MEDIA_PILL_WIDTH = 2.2f
-
 private const val STILL_PROGRESS_POLL_MS = 30_000L
 
 @Composable

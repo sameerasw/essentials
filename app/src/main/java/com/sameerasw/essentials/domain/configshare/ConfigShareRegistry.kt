@@ -33,7 +33,7 @@ object ConfigShareRegistry {
             "use_auto_detect", "camera_offset_x", "camera_offset_y", "camera_size", "max_width",
             "cutout_gap", "padding_around", "landscape_top_spacing", "camera_position",
             "orientation_profiles", "hide_portrait", "hide_landscape", "keep_on_landscape",
-            "bond_edge", "bond_scale", "always_bond", "bond_keep_gap", "balance_compact", "secondary_bubble", "secondary_bubble_side",
+            "bond_edge", "bond_scale", "always_bond", "bond_keep_gap", "balance_compact", "secondary_bubble", "secondary_bubble_side", "secondary_bubble_split",
             "statusbar_aware_width", "statusbar_ignore_notifications", "max_items",
             "hide_status_bar_insets", "persistent_order",
         )
@@ -41,7 +41,7 @@ object ConfigShareRegistry {
     private val islandInteractions =
         setOf(
             "long_press_action", "slide_mode", "slide_track", "slide_invert_direction",
-            "always_gestures", "dismiss_on_outside", "gesture_hints", "dismiss_direction",
+            "always_gestures", "swipe_switch_bubbles", "dismiss_on_outside", "gesture_hints", "dismiss_direction",
             "notif_tap_to_open", "tap_to_open_expanded", "time_tap_opens_clock",
             "otp_tap_to_copy", "otp_dismiss_after_copy", "disable_interactions_in_fullscreen",
             "hide_in_owner_app", "hide_media_in_owner_app", "hide_on_shade", "keep_in_fullscreen",

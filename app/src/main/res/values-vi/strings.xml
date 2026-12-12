@@ -1953,10 +1953,14 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_dismiss_on_outside_title">Bỏ qua khi chạm bên ngoài</string>
     <string name="island_notif_keep_progress_title">Giữ lại thông báo tiến độ</string>
     <string name="island_live_updates_title">Cập nhật trực tiếp</string>
-    <string name="island_live_updates_count_title">Số lượng cập nhật trực tiếp</string>
-    <string name="island_live_updates_expanded_title">Bản cập nhật trực tiếp mở rộng</string>
     <string name="island_secondary_bubbles_count_title">Số lượng bong bóng thứ hai</string>
     <string name="island_secondary_bubble_side_title">Vị trí đặt bong bóng thứ hai</string>
+    <string name="island_secondary_bubble_split_title">Chia hai bên</string>
+    <string name="island_show_in_bubble_title">Hiện trong bong bóng</string>
+    <string name="island_brief_only_title">Chỉ hiện trong bản tóm tắt</string>
+    <string name="island_swipe_switch_bubbles_title">Vuốt để chuyển bong bóng</string>
+    <string name="island_expanded_bubbles_title">Bong bóng phụ mở rộng</string>
+    <string name="island_expanded_bubbles_info">Hiển thị nội dung nghe nhìn, thông tin cập nhật trực tiếp và hoạt động khác chi tiết hơn trong bong bóng rộng hơn.</string>
     <string name="island_notif_queue_title">Hàng đợi thông báo</string>
     <string name="island_catch_up_title">Bắt kịp</string>
     <string name="island_catch_up_desc">Giữ thông báo cuối cùng trên island lâu hơn</string>
@@ -2394,7 +2398,6 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_dismiss_direction_horizontal">Nằm ngang</string>
     <string name="island_dismiss_direction_down">Xuống</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Luôn mở rộng</string>
     <string name="island_transparency_title">Nền trong suốt Island</string>
@@ -2407,6 +2410,11 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Mức độ làm mờ</string>
+    <string name="island_blur_check_os">Android 12 trở lên</string>
+    <string name="island_blur_check_api">Có tính năng làm mờ của hệ thống</string>
+    <string name="island_blur_check_window">Đã bật làm mờ cửa sổ hệ thống</string>
+    <string name="island_blur_check_power">Đã tắt Trình tiết kiệm pin</string>
+    <string name="island_blur_check_layer">Lớp làm mờ của Island đang được vẽ</string>
     <string name="what_is_this">Đây là cái gì vậy?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>

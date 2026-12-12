@@ -2384,7 +2384,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_dismiss_direction_horizontal">Көлденең</string>
     <string name="island_dismiss_direction_down">Төмен</string>
     <string name="island_media_bubble_title">Көпіршік түрінде көрсету</string>
-    <string name="island_media_bubble_wide_title">Сопақшаны кеңейту</string>
     <string name="island_media_bubble_fill_art_title">Альбом мұқабасымен толтыру</string>
     <string name="island_media_keep_expanded_title">Жайылған күйде қалдыру</string>
     <string name="island_transparency_title">Аралдың мөлдірлігі</string>
@@ -2397,6 +2396,11 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_backdrop_blur_available_title">Жүйе бұл құрылғыда бұлыңғырлауға қолдау барын хабарлайды</string>
     <string name="island_backdrop_blur_available_note">Кейбір құрылғыларда бұлыңғырлау жұмыс істемеуі мүмкін. Оны қуат үнемдеу режимі, әзірлеуші баптауларындағы «Терезелерді бұлыңғырлауды өшіру» параметрі немесе өндірушінің шектеулері кез келген уақытта өшіре алады.</string>
     <string name="island_backdrop_blur_radius_title">Бұлыңғырлау деңгейі</string>
+    <string name="island_blur_check_os">Android 12 немесе одан жаңа</string>
+    <string name="island_blur_check_api">Жүйенің бұлыңғырлау мүмкіндігі қолжетімді</string>
+    <string name="island_blur_check_window">Жүйелік терезе бұлыңғырлығы қосулы</string>
+    <string name="island_blur_check_power">Батареяны үнемдеу режимі өшірулі</string>
+    <string name="island_blur_check_layer">Аралдың бұлыңғырлау қабаты салынып тұр</string>
     <string name="what_is_this">Бұл не?</string>
     <string name="label_feature_designed_by">Дизайн авторы</string>
     <string name="label_how_to_use">Пайдалану жолы</string>
@@ -3919,10 +3923,14 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_battery_charging">Зарядталуда</string>
     <string name="island_notif_keep_progress_title">Орындалу туралы хабарландыруларды сақтаңыз</string>
     <string name="island_live_updates_title">Тікелей жаңартулар</string>
-    <string name="island_live_updates_count_title">Тікелей жаңартулар саны</string>
-    <string name="island_live_updates_expanded_title">Кеңейтілген тікелей жаңарту</string>
     <string name="island_secondary_bubbles_count_title">Қосымша көпіршіктер саны</string>
     <string name="island_secondary_bubble_side_title">Қосымша көпіршіктің орны</string>
+    <string name="island_secondary_bubble_split_title">Екі жаққа бөлу</string>
+    <string name="island_show_in_bubble_title">Көпіршікте көрсету</string>
+    <string name="island_brief_only_title">Тек шолуда көрсету</string>
+    <string name="island_swipe_switch_bubbles_title">Көпіршіктерді сырғытып ауыстыру</string>
+    <string name="island_expanded_bubbles_title">Кеңейтілген қосымша көпіршіктер</string>
+    <string name="island_expanded_bubbles_info">Медиа, тікелей жаңартулар және басқа әрекеттерді кеңірек көпіршікте толығырақ көрсетеді.</string>
     <string name="island_progress_open">Ашық</string>
     <string name="island_travel_pause">Кідірту</string>
     <string name="island_travel_resume">Резюме</string>

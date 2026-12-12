@@ -45,7 +45,8 @@ object SharedSettingSchema {
             "keep_in_fullscreen", "disable_interactions_in_fullscreen", "bond_edge", "always_bond", "bond_keep_gap",
             "balance_compact", "persistent_order", "neural_expressive", "neural_expressive_always", "transparency",
             "backdrop_blur", "progressive_blur", "statusbar_aware_width_v2", "statusbar_ignore_notifications",
-            "secondary_bubble", "always_gestures", "dismissible", "dismiss_on_outside", "gesture_hints",
+            "secondary_bubble", "secondary_bubble_split", "swipe_switch_bubbles", "bubble_calendar", "bubble_timer", "bubble_alarm", "bubble_caffeinate",
+            "bubble_flashlight", "bubble_sound_mode", "bubble_devices", "bubble_travel", "bubble_navigation", "bubble_call", "always_gestures", "dismissible", "dismiss_on_outside", "gesture_hints",
             "hide_live_updates", "hide_status_bar_insets", "orientation_profiles", "hide_portrait", "hide_landscape",
             "preview_ring", "show_calls", "call_sticky", "call_ring_shake", "sound_mode_vibrate_shake",
             "battery_charging_anim", "battery_critical_anim", "show_timers", "timers_show_screen_recorder",
@@ -58,9 +59,9 @@ object SharedSettingSchema {
             "show_starlink", "starlink_compact", "starlink_speeds", "starlink_hide_unit", "starlink_hide_arrow",
             "starlink_chip", "starlink_status_color", "brief_enabled", "brief_show_alarm", "brief_two_line_header",
             "brief_show_seconds", "line_stage_enabled", "media_peek_song_change", "media_keep_when_paused",
-            "media_show_previous", "media_use_art_color", "media_bubble", "attachments", "media_bubble_wide",
+            "media_show_previous", "media_use_art_color", "media_bubble", "attachments",
             "media_bubble_fill_art", "media_keep_expanded", "media_show_like", "notif_condensed_info",
-            "notif_keep_progress", "live_updates_expanded", "notif_queue", "notif_skip_silent", "notif_follow_dnd",
+            "live_updates_expanded", "notif_keep_progress", "notif_queue", "notif_skip_silent", "notif_follow_dnd",
             "notif_filter_apps", "show_notifications", "notif_hub", "notif_hub_chat_pictures", "notif_hub_silent",
             "notif_hub_group", "notif_force_dismiss_on_open", "notif_tap_to_open", "tap_to_open_expanded",
             "otp_enabled", "otp_tap_to_copy", "otp_dismiss_after_copy", "otp_bypass_filter",
@@ -116,7 +117,6 @@ object SharedSettingSchema {
                 "calendar_priority_minutes" to IntRange(0, 120),
                 "navigation_expand_distance" to IntRange(0, 500),
                 "brief_event_count" to IntRange(1, 5),
-                "live_updates_count" to IntRange(1, 3),
                 "notif_hub_icons" to IntRange(0, 8),
                 "glow_intensity" to FloatRange(0.1f, 2f),
                 "glow_size" to FloatRange(0.25f, 2f),
@@ -161,6 +161,7 @@ object SharedSettingSchema {
                     "rotation_mode_$id" to choice("default", "portrait", "landscape"),
                     "lock_mode_$id" to choice("always", "unlocked", "unlocked_keyguard", "locked"),
                     "chip_$id" to Bool,
+                    "brief_only_$id" to Bool,
                 )
             }
 

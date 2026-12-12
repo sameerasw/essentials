@@ -2359,7 +2359,6 @@
     <string name="island_dismiss_direction_horizontal">أفقي</string>
     <string name="island_dismiss_direction_down">لأسفل</string>
     <string name="island_media_bubble_title">الإظهار كفقاعة</string>
-    <string name="island_media_bubble_wide_title">شريط أوسع</string>
     <string name="island_media_bubble_fill_art_title">ملء غلاف الألبوم</string>
     <string name="island_media_keep_expanded_title">إبقاء موسّعًا</string>
     <string name="island_transparency_title">شفافية الجزيرة</string>
@@ -2372,6 +2371,11 @@
     <string name="island_backdrop_blur_available_title">يُبلّغ النظام عن دعم الضباب على هذا الجهاز</string>
     <string name="island_backdrop_blur_available_note">قد لا يعمل مع ذلك على بعض الأجهزة. يمكن لموفّر البطارية وإعدادات النظام مثل «تعطيل ضباب النوافذ» في خيارات المطوّر وقيود الشركة المصنّعة إيقاف ضباب النوافذ في أي وقت.</string>
     <string name="island_backdrop_blur_radius_title">مقدار الضباب</string>
+    <string name="island_blur_check_os">Android 12 أو أحدث</string>
+    <string name="island_blur_check_api">ميزة التمويه في النظام متاحة</string>
+    <string name="island_blur_check_window">تمويه نوافذ النظام مفعّل</string>
+    <string name="island_blur_check_power">توفير شحن البطارية متوقف</string>
+    <string name="island_blur_check_layer">طبقة تمويه الجزيرة تعمل</string>
     <string name="what_is_this">ما هذا؟</string>
     <string name="label_feature_designed_by">صمّمه</string>
     <string name="label_how_to_use">كيفية الاستخدام</string>
@@ -3714,10 +3718,14 @@
     <string name="island_battery_charging">قيد الشحن</string>
     <string name="island_notif_keep_progress_title">الإبقاء على إشعارات التقدم</string>
     <string name="island_live_updates_title">التحديثات المباشرة</string>
-    <string name="island_live_updates_count_title">عدد التحديثات المباشرة</string>
-    <string name="island_live_updates_expanded_title">تحديث مباشر موسّع</string>
     <string name="island_secondary_bubbles_count_title">عدد الفقاعات الثانوية</string>
     <string name="island_secondary_bubble_side_title">موضع الفقاعة الثانوية</string>
+    <string name="island_secondary_bubble_split_title">تقسيم على الجانبين</string>
+    <string name="island_show_in_bubble_title">العرض في فقاعة</string>
+    <string name="island_brief_only_title">العرض في الملخص فقط</string>
+    <string name="island_swipe_switch_bubbles_title">اسحب للتبديل بين الفقاعات</string>
+    <string name="island_expanded_bubbles_title">فقاعات ثانوية موسّعة</string>
+    <string name="island_expanded_bubbles_info">تعرض الوسائط والتحديثات المباشرة والأنشطة الأخرى بتفاصيل أكثر في فقاعة أعرض.</string>
     <string name="island_progress_open">فتح</string>
     <string name="island_travel_pause">إيقاف مؤقت</string>
     <string name="island_travel_resume">استئناف</string>

@@ -1882,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Mantén expandit</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1895,6 +1894,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 o posterior</string>
+    <string name="island_blur_check_api">Funció de desenfocament del sistema disponible</string>
+    <string name="island_blur_check_window">Desenfocament de finestres del sistema activat</string>
+    <string name="island_blur_check_power">Estalvi de bateria desactivat</string>
+    <string name="island_blur_check_layer">La capa de desenfocament de l\'illa es dibuixa</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -2116,4 +2120,10 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">Divideix als costats</string>
+    <string name="island_show_in_bubble_title">Mostra en una bombolla</string>
+    <string name="island_brief_only_title">Mostra només al resum</string>
+    <string name="island_swipe_switch_bubbles_title">Llisca per canviar de bombolla</string>
+    <string name="island_expanded_bubbles_title">Bombolles secundàries ampliades</string>
+    <string name="island_expanded_bubbles_info">Mostra contingut multimèdia, actualitzacions en directe i altres activitats amb més detall en una bombolla més ampla.</string>
 </resources>

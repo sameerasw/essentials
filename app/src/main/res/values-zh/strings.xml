@@ -1806,6 +1806,12 @@
     <string name="island_line_peek_title">短暂显示</string>
     <string name="island_line_peek_desc">短暂在灵动岛显示更新，然后恢复紧凑状态</string>
     <string name="island_secondary_bubble_title">次级气泡（消息环）</string>
+    <string name="island_secondary_bubble_split_title">分列两侧</string>
+    <string name="island_show_in_bubble_title">在气泡中显示</string>
+    <string name="island_brief_only_title">仅在简报中显示</string>
+    <string name="island_swipe_switch_bubbles_title">滑动切换气泡</string>
+    <string name="island_expanded_bubbles_title">展开次要气泡</string>
+    <string name="island_expanded_bubbles_info">在更宽的气泡中更详细地显示媒体、实时动态和其他活动。</string>
     <string name="island_balance_compact_title">视觉上居中对齐</string>
     <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
@@ -1964,7 +1970,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">保持展开</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1977,6 +1982,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 or newer</string>
+    <string name="island_blur_check_api">System blur feature available</string>
+    <string name="island_blur_check_window">System window blur on</string>
+    <string name="island_blur_check_power">Battery Saver off</string>
+    <string name="island_blur_check_layer">Island blur layer drawing</string>
     <string name="what_is_this">这是什么？</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>

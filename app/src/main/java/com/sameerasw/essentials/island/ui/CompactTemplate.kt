@@ -1,5 +1,7 @@
 package com.sameerasw.essentials.island.ui
 
+import com.sameerasw.essentials.island.state.CompactCellWidths
+import com.sameerasw.essentials.island.model.SideBubble
 import kotlin.math.roundToInt
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
@@ -138,18 +140,23 @@ private class SlotUnit(
     val sideKeys: List<String>,
 )
 
+class CompactBubble(
+    val progress: () -> Float = { 0f },
+    val side: () -> Float = { 0f },
+    val extent: () -> Int = { 0 },
+)
+
 @Composable
 fun CompactTemplate(
     state: IslandUiState,
     spec: IslandLayoutSpec,
     onCellTap: (String) -> Unit,
     onCellLongPress: (String) -> Unit,
-    sideBubble: () -> Float = { 0f },
-    bubbleSide: () -> Float = { 0f },
-    bubbleExtent: () -> Int = { 0 },
+    bubble: CompactBubble = CompactBubble(),
+    splitBubble: CompactBubble = CompactBubble(),
     onSlack: (Int) -> Unit = {},
     onBaseWidth: (Int) -> Unit = {},
-    onNeedLeft: (Int) -> Unit = {},
+    onNeed: (bubbleSide: Int, splitSide: Int) -> Unit = { _, _ -> },
 ) {
     val cellScale = spec.fontScale.coerceIn(0.8f, 1.3f)
     val iconColor = LocalIslandIconColor.current
@@ -323,17 +330,30 @@ fun CompactTemplate(
         val limitLeft = CompactSideLimits.left.intValue
         val limitRight = CompactSideLimits.right.intValue
         val reserve = spacing + spec.edgeInset.roundToPx()
-        val bubbleNow = if (state.sideBubble != null) bubbleExtent().coerceAtLeast(0) else 0
-        com.sameerasw.essentials.island.state.CompactCellWidths.bubbleExtent =
-            if (state.sideBubble != null) maxOf(bubbleNow, com.sameerasw.essentials.island.state.CompactCellWidths.bubbleExtent) else 0
-        val side = if (spec.growDirection == 0) bubbleSide().coerceIn(0f, 1f) else 0f
+        val bubbleNow = if (state.sideBubble != null) bubble.extent().coerceAtLeast(0) else 0
+        CompactCellWidths.bubbleExtent =
+            if (state.sideBubble != null) maxOf(bubbleNow, CompactCellWidths.bubbleExtent) else 0
+        val splitNow = if (state.splitBubble != null) splitBubble.extent().coerceAtLeast(0) else 0
+        CompactCellWidths.splitBubbleExtent =
+            if (state.splitBubble != null) maxOf(splitNow, CompactCellWidths.splitBubbleExtent) else 0
+        val centered = spec.growDirection == 0
+        val side = if (centered) bubble.side().coerceIn(0f, 1f) else 0f
         val bubbleOnRight = side >= 0.5f
-        val hubReserve = state.sideBubble?.let { hub ->
-            minOf(bubbleNow, (spec.compactHeight.toPx() * overlapMinFactor(hub.icons)).roundToInt() + spec.contentGap.roundToPx())
-        } ?: (bubbleExtent().coerceAtLeast(0) * sideBubble().coerceIn(0f, 1f)).roundToInt()
-        fun bodyLimit(limit: Int) = if (limit == Int.MAX_VALUE) limit else (limit - hubReserve).coerceAtLeast(0)
-        val bodyLimitLeft = if (bubbleOnRight) limitLeft else bodyLimit(limitLeft)
-        val bodyLimitRight = if (bubbleOnRight) bodyLimit(limitRight) else limitRight
+        val splitSide = if (centered) splitBubble.side().coerceIn(0f, 1f) else 0f
+        val splitOnRight = splitSide >= 0.5f
+        fun reserveOf(hub: SideBubble?, now: Int, slot: CompactBubble): Int = hub?.let {
+            minOf(now, (spec.compactHeight.toPx() * overlapMinFactor(it.icons)).roundToInt() + spec.contentGap.roundToPx())
+        } ?: (slot.extent().coerceAtLeast(0) * slot.progress().coerceIn(0f, 1f)).roundToInt()
+        val hubReserve = reserveOf(state.sideBubble, bubbleNow, bubble)
+        val activityReserve = if (centered) reserveOf(state.splitBubble, splitNow, splitBubble) else 0
+        val reserveLeft = (if (bubbleOnRight) 0 else hubReserve) + (if (splitOnRight) 0 else activityReserve)
+        val reserveRight = (if (bubbleOnRight) hubReserve else 0) + (if (splitOnRight) activityReserve else 0)
+        fun bodyLimit(limit: Int, taken: Int) = if (limit == Int.MAX_VALUE) limit else (limit - taken).coerceAtLeast(0)
+        val symmetric = spec.splitBubbles && centered && state.splitBubble != null
+        val roomLeft = bodyLimit(limitLeft, reserveLeft)
+        val roomRight = bodyLimit(limitRight, reserveRight)
+        val bodyLimitLeft = if (symmetric) minOf(roomLeft, roomRight) else roomLeft
+        val bodyLimitRight = if (symmetric) minOf(roomLeft, roomRight) else roomRight
         val measuredSlots = arrayOfNulls<Placeable>(measurables.size)
         fun measureBudgeted(order: List<Int>, limit: Int) {
             var budget = if (limit == Int.MAX_VALUE) Int.MAX_VALUE else (limit - reserve).coerceAtLeast(0)
@@ -380,14 +400,14 @@ fun CompactTemplate(
             if (outer != null && outer !in chipPlaceables && (outer.width > squareCell || itemOf[outer] in multiPart)) opticalInset else 0
         if (cameraSlot == 0) {
             val cells = left + right
-            onSlack(if (spec.balanceCompact) bubbleExtent().coerceAtLeast(0) else 0)
+            onSlack(if (spec.balanceCompact) bubble.extent().coerceAtLeast(0) else 0)
             if (cells.isEmpty()) return@Layout layout(0, height) {}
             val pad = ((height - squareCell) / 2).coerceAtLeast(0)
             val startInset = edgeInset(cells.first())
             val endInset = edgeInset(cells.last())
             val width = pad * 2 + startInset + endInset + content(cells)
             onBaseWidth(width)
-            onNeedLeft(-1)
+            onNeed(-1, -1)
             return@Layout layout(width, height) {
                 var x = pad + startInset
                 cells.forEachIndexed { index, it ->
@@ -402,7 +422,7 @@ fun CompactTemplate(
             val body = content(cells) + if (cells.isEmpty()) 0 else spacing + inset
             val width = cameraSlot + body
             onBaseWidth(width)
-            onNeedLeft(-1)
+            onNeed(-1, -1)
             return@Layout layout(width, height) {
                 var x = if (spec.growDirection > 0) cameraSlot else spacing + inset
                 val camera = if (spec.growDirection > 0) cameraSlot / 2f else width - cameraSlot / 2f
@@ -419,18 +439,37 @@ fun CompactTemplate(
         val edge = if (hasCells) spacing else 0
         val needLeft = content(left) + leftInset + edge
         val needRight = content(right) + rightInset + edge
-        val t = if (!hasCells) 0f else if (spec.balanceCompact) sideBubble().coerceIn(0f, 1f) else 1f
+        val t = if (!hasCells) 0f else if (spec.balanceCompact) bubble.progress().coerceIn(0f, 1f) else 1f
         val mirrored = maxOf(needLeft, needRight)
-        val extent = if (spec.balanceCompact) bubbleExtent().coerceAtLeast(0) else 0
-        val leftNear = maxOf(needLeft, needRight - extent)
-        val rightNear = maxOf(needRight, needLeft - extent)
-        val balancedLeft = if (spec.balanceCompact) leftNear + (rightNear + extent - leftNear) * side else needLeft.toFloat()
-        val balancedRight = if (spec.balanceCompact) leftNear + extent + (rightNear - leftNear - extent) * side else needRight.toFloat()
-        onSlack(if (spec.balanceCompact) extent else needRight - needLeft)
-        val leftSide = (mirrored + (balancedLeft - mirrored) * t).roundToInt().coerceAtMost(bodyLimitLeft)
-        val rightSide = (mirrored + (balancedRight - mirrored) * t).roundToInt().coerceAtMost(bodyLimitRight)
+        val extent = if (spec.balanceCompact) bubble.extent().coerceAtLeast(0) else 0
+        val splitProgress = splitBubble.progress().coerceIn(0f, 1f)
+        onSlack(if (symmetric) 0 else if (spec.balanceCompact) extent else needRight - needLeft)
+        val leftSide: Int
+        val rightSide: Int
+        if (symmetric) {
+            leftSide = mirrored.coerceAtMost(bodyLimitLeft)
+            rightSide = leftSide
+        } else if (spec.balanceCompact && splitProgress > 0.001f) {
+            val main = extent * bubble.progress().coerceIn(0f, 1f)
+            val activity = splitBubble.extent().coerceAtLeast(0) * splitProgress
+            val onLeft = main * (1f - side) + activity * (1f - splitSide)
+            val onRight = main * side + activity * splitSide
+            val total = if (hasCells) maxOf(needLeft + onLeft, needRight + onRight) else 0f
+            leftSide = (total - onLeft).roundToInt().coerceIn(0, bodyLimitLeft)
+            rightSide = (total - onRight).roundToInt().coerceIn(0, bodyLimitRight)
+        } else {
+            val leftNear = maxOf(needLeft, needRight - extent)
+            val rightNear = maxOf(needRight, needLeft - extent)
+            val balancedLeft = if (spec.balanceCompact) leftNear + (rightNear + extent - leftNear) * side else needLeft.toFloat()
+            val balancedRight = if (spec.balanceCompact) leftNear + extent + (rightNear - leftNear - extent) * side else needRight.toFloat()
+            leftSide = (mirrored + (balancedLeft - mirrored) * t).roundToInt().coerceAtMost(bodyLimitLeft)
+            rightSide = (mirrored + (balancedRight - mirrored) * t).roundToInt().coerceAtMost(bodyLimitRight)
+        }
         onBaseWidth(minOf(mirrored, bodyLimitLeft, bodyLimitRight) * 2 + cameraSlot)
-        onNeedLeft(if (bubbleOnRight) needRight else needLeft)
+        onNeed(
+            if (symmetric) mirrored else if (bubbleOnRight) needRight else needLeft,
+            if (symmetric) mirrored else if (splitOnRight) needRight else needLeft,
+        )
         val width = leftSide + rightSide + cameraSlot
         layout(width, height) {
             val camera = leftSide + cameraSlot / 2f

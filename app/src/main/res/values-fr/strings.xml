@@ -1945,7 +1945,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Garder développé</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1958,6 +1957,11 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 ou version ultérieure</string>
+    <string name="island_blur_check_api">Fonction de flou du système disponible</string>
+    <string name="island_blur_check_window">Flou des fenêtres du système activé</string>
+    <string name="island_blur_check_power">Économiseur de batterie désactivé</string>
+    <string name="island_blur_check_layer">Le calque de flou de l\'île s\'affiche</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -2173,4 +2177,10 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">Répartir des deux côtés</string>
+    <string name="island_show_in_bubble_title">Afficher dans une bulle</string>
+    <string name="island_brief_only_title">Afficher uniquement dans le résumé</string>
+    <string name="island_swipe_switch_bubbles_title">Balayer pour changer de bulle</string>
+    <string name="island_expanded_bubbles_title">Bulles secondaires étendues</string>
+    <string name="island_expanded_bubbles_info">Affiche les médias, les activités en direct et d’autres contenus avec plus de détails dans une bulle plus large.</string>
 </resources>

@@ -3638,10 +3638,14 @@
     <string name="island_battery_charging">Charging</string>
     <string name="island_notif_keep_progress_title">Keep progress notifications</string>
     <string name="island_live_updates_title">Live updates</string>
-    <string name="island_live_updates_count_title">Live updates count</string>
-    <string name="island_live_updates_expanded_title">Expanded live update</string>
     <string name="island_secondary_bubbles_count_title">Secondary bubbles count</string>
     <string name="island_secondary_bubble_side_title">Secondary bubble placement</string>
+    <string name="island_secondary_bubble_split_title">Split sides</string>
+    <string name="island_show_in_bubble_title">Show in a bubble</string>
+    <string name="island_brief_only_title">Only show in brief</string>
+    <string name="island_swipe_switch_bubbles_title">Swipe to switch bubbles</string>
+    <string name="island_expanded_bubbles_title">Expanded secondary bubbles</string>
+    <string name="island_expanded_bubbles_info">Shows media, live updates and other activities in more detail in a wider bubble.</string>
     <string name="island_progress_open">Open</string>
     <string name="island_travel_pause">Pause</string>
     <string name="island_travel_resume">Resume</string>
@@ -3935,7 +3939,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Keep expanded</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -3948,6 +3951,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 or newer</string>
+    <string name="island_blur_check_api">System blur feature available</string>
+    <string name="island_blur_check_window">System window blur on</string>
+    <string name="island_blur_check_power">Battery Saver off</string>
+    <string name="island_blur_check_layer">Island blur layer drawing</string>
     <string name="island_progressive_blur_title">Progressive blur animation</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>

@@ -2149,10 +2149,14 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_notif_follow_dnd_desc">“Rahatsız Etmeyin” modunun sessize aldığı bildirimleri gizle</string>
     <string name="island_notif_keep_progress_title">İlerleme bildirimlerini tut</string>
     <string name="island_live_updates_title">Canlı güncellemeler</string>
-    <string name="island_live_updates_count_title">Canlı güncelleme sayısı</string>
-    <string name="island_live_updates_expanded_title">Genişletilmiş canlı güncelleme</string>
     <string name="island_secondary_bubbles_count_title">İkincil balon sayısı</string>
     <string name="island_secondary_bubble_side_title">İkincil baloncuk yerleşimi</string>
+    <string name="island_secondary_bubble_split_title">Yanlara ayır</string>
+    <string name="island_show_in_bubble_title">Baloncukta göster</string>
+    <string name="island_brief_only_title">Yalnızca özette göster</string>
+    <string name="island_swipe_switch_bubbles_title">Baloncuk değiştirmek için kaydır</string>
+    <string name="island_expanded_bubbles_title">Genişletilmiş ikincil baloncuklar</string>
+    <string name="island_expanded_bubbles_info">Medyayı, canlı güncellemeleri ve diğer etkinlikleri daha geniş bir baloncukta daha ayrıntılı gösterir.</string>
     <string name="island_notif_keep_progress_desc">İndirmeleri ve diğer devam eden işlemleri göster</string>
     <string name="island_otp_enabled_title">Doğrulama kodlarını algıla</string>
     <string name="island_otp_tap_to_copy_title">Dokunarak kopyala</string>
@@ -2204,7 +2208,6 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_dismiss_direction_horizontal">Yatay</string>
     <string name="island_dismiss_direction_down">Aşşağa</string>
     <string name="island_media_bubble_title">Balon olarak göster</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Genişletilmiş tut</string>
     <string name="island_transparency_title">Ada arkaplan opaklığı</string>
@@ -2217,6 +2220,11 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 veya üstü</string>
+    <string name="island_blur_check_api">Sistem bulanıklaştırma özelliği kullanılabilir</string>
+    <string name="island_blur_check_window">Sistem pencere bulanıklığı açık</string>
+    <string name="island_blur_check_power">Pil Tasarrufu kapalı</string>
+    <string name="island_blur_check_layer">Ada bulanıklık katmanı çiziliyor</string>
     <string name="what_is_this">Bu nedir?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">Nasıl kullanılır</string>

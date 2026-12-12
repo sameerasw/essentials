@@ -355,6 +355,17 @@ fun IslandInteractionsSettingsUI(
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_touch_app_24,
+                title = stringResource(R.string.island_swipe_switch_bubbles_title),
+                isChecked = viewModel.isIslandSwipeSwitchBubbles.value,
+                enabled = viewModel.isIslandSecondaryBubble.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandSwipeSwitchBubbles(checked)
+                },
+                modifier = Modifier.highlight("island_swipe_switch_bubbles", highlightSetting),
+            )
+            IconToggleItem(
+                iconRes = R.drawable.rounded_touch_app_24,
                 title = stringResource(R.string.island_always_gestures_title),
                 description = stringResource(R.string.island_always_gestures_desc),
                 isChecked = viewModel.isIslandAlwaysGestures.value,

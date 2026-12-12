@@ -2272,7 +2272,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">保持展开</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -2285,6 +2284,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 或更高版本</string>
+    <string name="island_blur_check_api">系统模糊功能可用</string>
+    <string name="island_blur_check_window">系统窗口模糊已开启</string>
+    <string name="island_blur_check_power">省电模式已关闭</string>
+    <string name="island_blur_check_layer">灵动岛模糊图层正在绘制</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -2503,4 +2507,10 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">分列两侧</string>
+    <string name="island_show_in_bubble_title">在气泡中显示</string>
+    <string name="island_brief_only_title">仅在简报中显示</string>
+    <string name="island_swipe_switch_bubbles_title">滑动切换气泡</string>
+    <string name="island_expanded_bubbles_title">展开次要气泡</string>
+    <string name="island_expanded_bubbles_info">在更宽的气泡中更详细地显示媒体、实时动态和其他活动。</string>
 </resources>

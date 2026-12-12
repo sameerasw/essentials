@@ -20,7 +20,10 @@ internal object IslandBackdropBlurSupport {
 
     val available: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-    private val apiPresent: Boolean by lazy {
+    @Volatile
+    var layerWorked: Boolean? = null
+
+    val apiPresent: Boolean by lazy {
         try {
             Class.forName("android.view.ViewRootImpl").getMethod("createBackgroundBlurDrawable")
             true
@@ -64,6 +67,7 @@ private class BackdropBlurView(context: Context) : View(context) {
             failed = true
             null
         }
+        IslandBackdropBlurSupport.layerWorked = blur != null
         return blur
     }
 
@@ -80,6 +84,9 @@ private class BackdropBlurView(context: Context) : View(context) {
                 setCorner?.invoke(d, frame.cornerRadius)
             }
         } catch (_: Throwable) {
+            IslandBackdropBlurSupport.layerWorked = false
+            blur = null
+            return
         }
         d.alpha = if (visible) 255 else 0
         d.setBounds(b.left.roundToInt(), b.top.roundToInt(), b.right.roundToInt(), b.bottom.roundToInt())

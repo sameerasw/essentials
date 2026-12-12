@@ -1884,7 +1884,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Mantener expandido</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1897,6 +1896,11 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 o posterior</string>
+    <string name="island_blur_check_api">Función de desenfoque del sistema disponible</string>
+    <string name="island_blur_check_window">Desenfoque de ventanas del sistema activado</string>
+    <string name="island_blur_check_power">Ahorro de batería desactivado</string>
+    <string name="island_blur_check_layer">La capa de desenfoque de la isla se dibuja</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -2118,4 +2122,10 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">Dividir en lados</string>
+    <string name="island_show_in_bubble_title">Mostrar en una burbuja</string>
+    <string name="island_brief_only_title">Mostrar solo en el resumen</string>
+    <string name="island_swipe_switch_bubbles_title">Deslizar para cambiar de burbuja</string>
+    <string name="island_expanded_bubbles_title">Burbujas secundarias ampliadas</string>
+    <string name="island_expanded_bubbles_info">Muestra contenido multimedia, actualizaciones en directo y otras actividades con más detalle en una burbuja más ancha.</string>
 </resources>

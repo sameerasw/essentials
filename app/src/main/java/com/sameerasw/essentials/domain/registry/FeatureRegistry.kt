@@ -1107,6 +1107,21 @@ object FeatureRegistry {
                             R.string.island_section_behavior,
                             "island_secondary_bubble",
                         ),
+                        SearchSetting(
+                            R.string.island_secondary_bubble_split_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_secondary_bubble_split",
+                        ),
+                        SearchSetting(
+                            R.string.island_swipe_switch_bubbles_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_swipe_switch_bubbles",
+                        ),
+                        SearchSetting(
+                            R.string.island_expanded_bubbles_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_expanded_bubbles",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
@@ -1246,19 +1261,21 @@ object FeatureRegistry {
                 category = R.string.cat_interface,
                 description = R.string.feat_maps_power_saving_desc,
                 aboutDescription = R.string.about_desc_maps_power_saving,
-                permissionKeys =
-                    if (ShellUtils.isRootEnabled(EssentialsApp.context)) {
-                        listOf(
-                            "ROOT",
-                            "NOTIFICATION_LISTENER",
-                        )
-                    } else {
-                        listOf("SHIZUKU", "NOTIFICATION_LISTENER")
-                    },
                 parentFeatureId = "Display",
                 isVisibleInMain = false,
                 hasMoreSettings = false,
             ) {
+                override val permissionKeys: List<String>
+                    get() =
+                        if (ShellUtils.isRootEnabled(EssentialsApp.context)) {
+                            listOf(
+                                "ROOT",
+                                "NOTIFICATION_LISTENER",
+                            )
+                        } else {
+                            listOf("SHIZUKU", "NOTIFICATION_LISTENER")
+                        }
+
                 override fun isEnabled(viewModel: MainViewModel) = viewModel.isMapsPowerSavingEnabled.value
 
                 override fun isToggleEnabled(
@@ -1914,15 +1931,6 @@ object FeatureRegistry {
                 category = R.string.cat_interaction,
                 description = R.string.feat_button_remap_desc,
                 aboutDescription = R.string.about_desc_button_remap,
-                permissionKeys =
-                    if (ShellUtils.isRootEnabled(EssentialsApp.context)) {
-                        listOf(
-                            "ACCESSIBILITY",
-                            "ROOT",
-                        )
-                    } else {
-                        listOf("ACCESSIBILITY", "SHIZUKU")
-                    },
                 showToggle = true,
                 searchableSettings =
                     listOf(
@@ -1966,6 +1974,17 @@ object FeatureRegistry {
                 parentFeatureId = "Input",
                 animationRes = R.raw.button_animation,
             ) {
+                override val permissionKeys: List<String>
+                    get() =
+                        if (ShellUtils.isRootEnabled(EssentialsApp.context)) {
+                            listOf(
+                                "ACCESSIBILITY",
+                                "ROOT",
+                            )
+                        } else {
+                            listOf("ACCESSIBILITY", "SHIZUKU")
+                        }
+
                 override fun isEnabled(viewModel: MainViewModel) = viewModel.isButtonRemapEnabled.value
 
                 override fun isToggleEnabled(
@@ -2480,16 +2499,6 @@ object FeatureRegistry {
                 category = R.string.cat_tools,
                 description = R.string.feat_freeze_desc,
                 aboutDescription = R.string.about_desc_freeze,
-                permissionKeys =
-                    if (ShellUtils.isRootEnabled(EssentialsApp.context)) {
-                        listOf(
-                            "ROOT",
-                            "USAGE_STATS",
-                            "NOTIFICATION_LISTENER",
-                        )
-                    } else {
-                        listOf("SHIZUKU", "USAGE_STATS", "NOTIFICATION_LISTENER")
-                    },
                 searchableSettings =
                     listOf(
                         SearchSetting(
@@ -2520,6 +2529,18 @@ object FeatureRegistry {
                 showToggle = false,
                 isVisibleInMain = false,
             ) {
+                override val permissionKeys: List<String>
+                    get() =
+                        if (ShellUtils.isRootEnabled(EssentialsApp.context)) {
+                            listOf(
+                                "ROOT",
+                                "USAGE_STATS",
+                                "NOTIFICATION_LISTENER",
+                            )
+                        } else {
+                            listOf("SHIZUKU", "USAGE_STATS", "NOTIFICATION_LISTENER")
+                        }
+
                 override fun isEnabled(viewModel: MainViewModel) = true
 
                 override fun isToggleEnabled(
@@ -2998,17 +3019,19 @@ object FeatureRegistry {
                 description = R.string.feat_qs_tiles_desc,
                 aboutDescription = R.string.about_desc_mono_audio_tile,
                 searchTargetFeatureId = "Quick settings tiles",
-                permissionKeys =
-                    if (ShellUtils.isRootEnabled(EssentialsApp.context)) {
-                        listOf("ROOT")
-                    } else {
-                        listOf(
-                            "SHIZUKU",
-                        )
-                    },
                 showToggle = false,
                 isVisibleInMain = false,
             ) {
+                override val permissionKeys: List<String>
+                    get() =
+                        if (ShellUtils.isRootEnabled(EssentialsApp.context)) {
+                            listOf("ROOT")
+                        } else {
+                            listOf(
+                                "SHIZUKU",
+                            )
+                        }
+
                 override fun isEnabled(viewModel: MainViewModel) = false
 
                 override fun onToggle(

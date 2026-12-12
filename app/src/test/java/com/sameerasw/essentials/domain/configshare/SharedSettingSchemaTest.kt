@@ -31,6 +31,8 @@ class SharedSettingSchemaTest {
             "island_rotation_mode_",
             "island_lock_mode_",
             "island_chip_",
+            "island_brief_only_",
+            "island_bubble_",
         )
 
     private fun clean(

@@ -1753,7 +1753,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Hold utvidet</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1766,6 +1765,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 eller nyere</string>
+    <string name="island_blur_check_api">Systemets uskarphetsfunksjon er tilgjengelig</string>
+    <string name="island_blur_check_window">Systemets vindususkarphet er på</string>
+    <string name="island_blur_check_power">Batterisparing er av</string>
+    <string name="island_blur_check_layer">Øyas uskarphetslag tegnes</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -1988,4 +1992,10 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">Del på begge sider</string>
+    <string name="island_show_in_bubble_title">Vis i en boble</string>
+    <string name="island_brief_only_title">Vis bare i oversikten</string>
+    <string name="island_swipe_switch_bubbles_title">Sveip for å bytte boble</string>
+    <string name="island_expanded_bubbles_title">Utvidede sekundære bobler</string>
+    <string name="island_expanded_bubbles_info">Viser medier, direkteoppdateringer og andre aktiviteter mer detaljert i en bredere boble.</string>
 </resources>

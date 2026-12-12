@@ -148,6 +148,8 @@ class CaffeinatePlugin : BaseIslandPlugin() {
                 expanded = ExpandedContent { scope ->
                     CaffeinateExpanded(title, value, subtitle, progress, starting, scope)
                 },
+                chipLabel = value.takeIf { showTime },
+                chipProgress = progress,
                 onOpen = ::open,
             ),
         )

@@ -119,7 +119,12 @@ class SideBubble(
     // Compact cells' worth of room the bubble takes beside the camera
     val cells: Int = 1,
     val soloIcons: List<StackIcon>? = null,
+    val liveCount: Int = 0,
+    val onCycle: ((step: Int) -> Unit)? = null,
+    val rotation: QueueRotation? = null,
 )
+
+class QueueRotation(val id: Int, val key: String, val step: Int)
 
 object SideBubblePriority {
     const val NOTIFICATION = 0
@@ -131,6 +136,8 @@ object IslandChips {
     val items = setOf(
         "media", "calendar", "timer", "alarm", "caffeinate", "flashlight", "sound_mode", "devices", "travel", "navigation", "call",
     )
+
+    val bubbleable = items - "media"
 }
 
 data class OutlineEffect(val color: Color, val style: Style, val shadow: Boolean = false) {
@@ -199,6 +206,8 @@ class IslandItem(
     val chip: Boolean = key in IslandChips.items,
     val expandedSurfaceStyle: ExpandedSurfaceStyle = ExpandedSurfaceStyle.Layered,
     val expandedParticles: Boolean = false,
+    val chipLabel: String? = null,
+    val chipProgress: Float? = null,
 ) {
     var userPriority: Int? = null
 
@@ -242,6 +251,8 @@ class IslandItem(
         chip = chip,
         expandedSurfaceStyle = expandedSurfaceStyle,
         expandedParticles = expandedParticles,
+        chipLabel = chipLabel,
+        chipProgress = chipProgress,
     ).also { it.userPriority = userPriority }
 
     fun withChip(value: Boolean) = IslandItem(
@@ -284,6 +295,8 @@ class IslandItem(
         chip = value,
         expandedSurfaceStyle = expandedSurfaceStyle,
         expandedParticles = expandedParticles,
+        chipLabel = chipLabel,
+        chipProgress = chipProgress,
     ).also { it.userPriority = userPriority }
 
     val effectivePriority: Int get() = priorityOverride ?: userPriority ?: priority
