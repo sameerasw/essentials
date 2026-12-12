@@ -1593,6 +1593,8 @@
     <string name="duo_show_progress_title">Notificacions de progres</string>
     <string name="duo_show_flashlight_title">Llanterna </string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contrast adaptatiu</string>
+    <string name="duo_adaptive_contrast_info">L\'anell Duo segueix normalment el tema clar o fosc del sistema, així que es pot confondre amb l\'aplicació del darrere. El contrast adaptatiu tria clar o fosc segons el que hi ha realment darrere l\'anell.\n\nAndroid només mesura la brillantor mitjana d\'aquesta zona, com fa amb la barra de navegació. No es fa cap captura de pantalla i cap contingut arriba a l\'aplicació.\n\nCal Android 12 o posterior amb Shizuku, Porter o root (no Dhizuku). S\'actualitza com a màxim un cop per segon, s\'atura amb la pantalla apagada i no té efecte amb un contorn Duo actiu.</string>
     <string name="duo_material_you_title">Utilitzar colors Material You</string>
     <string name="island_hide_on_shade_title">Amagar quan la barra d\'estat estigui desplegada</string>
     <string name="duo_hide_when_locked_title">Amagar quan està bloquejat </string>

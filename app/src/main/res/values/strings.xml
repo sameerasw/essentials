@@ -3253,6 +3253,8 @@
     <string name="duo_show_flashlight_title">Flashlight</string>
     <string name="duo_section_behavior">Behavior</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Adaptive contrast</string>
+    <string name="duo_adaptive_contrast_info">The Duo ring normally follows the system light or dark theme, so it can blend into the app behind it. Adaptive contrast picks light or dark from what is actually behind the ring.\n\nAndroid measures only the average brightness of that area, as it does for the navigation bar. No screenshot is taken and no screen content reaches the app.\n\nNeeds Android 12 or newer with Shizuku, Porter or root (not Dhizuku). Updates at most once a second, pauses while the screen is off and has no effect while a Duo outline is on.</string>
     <string name="duo_material_you_title">Use Material You colors</string>
     <string name="duo_hide_when_screen_off_title">Hide when screen off</string>
     <string name="duo_hide_when_screen_off_only_idle_title">Only hide on AOD while idle</string>

@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Adaptiv kontrast</string>
+    <string name="duo_adaptive_contrast_info">Duo-ringen följer normalt systemets ljusa eller mörka tema och kan därför smälta in i appen bakom. Adaptiv kontrast väljer ljust eller mörkt utifrån vad som faktiskt finns bakom ringen.\n\nAndroid mäter bara den genomsnittliga ljusstyrkan i området, som för navigeringsfältet. Ingen skärmbild tas och inget skärminnehåll når appen.\n\nKräver Android 12 eller senare med Shizuku, Porter eller root (inte Dhizuku). Uppdateras högst en gång i sekunden, pausar när skärmen är av och har ingen effekt när en Duo-kontur är på.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

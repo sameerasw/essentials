@@ -19,6 +19,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.os.Build
@@ -31,6 +32,7 @@ import androidx.core.content.ContextCompat
 import androidx.palette.graphics.Palette
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.services.dreams.AmbientDreamService
+import com.sameerasw.essentials.utils.backdrop.ViewBackdropContrast
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -98,7 +100,9 @@ class DuoOverlayView(context: Context) : View(context) {
     var islandOutlineColor: Int? = null
         set(value) {
             if (field != value) {
+                val previous = isDarkTheme
                 field = value
+                if (previous != isDarkTheme) applyTheme()
                 invalidate()
             }
         }
@@ -175,17 +179,41 @@ class DuoOverlayView(context: Context) : View(context) {
         }
 
     var isDarkTheme: Boolean = true
+        get() = if (hasOwnBackdrop()) field else backdropLight?.not() ?: field
         set(value) {
-            if (field != value) {
-                field = value
-                mediaAppIcon?.let {
-                    if (isMediaPlaying) {
-                        mediaPaletteColors = extractMediaColors(it)
-                    }
-                }
-                animateThemeChange()
+            val previous = isDarkTheme
+            field = value
+            if (previous != isDarkTheme) applyTheme()
+        }
+
+    private var backdropLight: Boolean? = null
+        set(value) {
+            val previous = isDarkTheme
+            field = value
+            if (previous != isDarkTheme) applyTheme()
+        }
+
+    private val backdropContrast by lazy {
+        ViewBackdropContrast(this, ::getBackdropArea) { backdropLight = it }
+    }
+
+    var isAdaptiveContrast: Boolean
+        get() = backdropContrast.isEnabled
+        set(value) {
+            backdropContrast.isEnabled = value
+        }
+
+    private fun hasOwnBackdrop(): Boolean =
+        islandOutlineColor != null || (isOutlineEnabled && outlineThicknessPx > 0f && outlineOpacity > 0f)
+
+    private fun applyTheme() {
+        mediaAppIcon?.let {
+            if (isMediaPlaying) {
+                mediaPaletteColors = extractMediaColors(it)
             }
         }
+        animateThemeChange()
+    }
 
     var isScreenOff: Boolean = false
         set(value) {
@@ -1653,6 +1681,17 @@ class DuoOverlayView(context: Context) : View(context) {
             strokeJoin = Paint.Join.ROUND
             strokeCap = Paint.Cap.ROUND
         }
+    }
+
+    private fun getBackdropArea(out: Rect): Boolean {
+        if (hasOwnBackdrop() || isScreenOff || shouldHideOverlay() || (cameraCenterX <= 0 && cameraCenterY <= 0)) return false
+        val radius = (cameraRadiusPx + 14f * density) * ringRadiusScale + arcThicknessPx / 2f
+        val location = IntArray(2)
+        getLocationOnScreen(location)
+        val x = location[0] + cameraCenterX
+        val y = location[1] + cameraCenterY + pullDownOffsetY
+        out.set((x - radius).toInt(), (y - radius).toInt(), (x + radius).toInt(), (y + radius).toInt())
+        return true
     }
 
     override fun onDraw(canvas: Canvas) {

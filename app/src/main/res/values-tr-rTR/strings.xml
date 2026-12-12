@@ -1867,6 +1867,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Uyarlanabilir kontrast</string>
+    <string name="duo_adaptive_contrast_info">Duo halkası normalde sistemin açık veya koyu temasını izler, bu yüzden arkasındaki uygulamaya karışabilir. Uyarlanabilir kontrast, halkanın arkasında gerçekte ne olduğuna göre açık veya koyu seçer.\n\nAndroid, gezinme çubuğunda olduğu gibi yalnızca o alanın ortalama parlaklığını ölçer. Ekran görüntüsü alınmaz ve ekran içeriği uygulamaya ulaşmaz.\n\nAndroid 12 veya üstü ile Shizuku, Porter ya da root gerekir (Dhizuku olmaz). En fazla saniyede bir güncellenir, ekran kapalıyken durur ve Duo çerçevesi açıkken etkisi olmaz.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

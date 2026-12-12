@@ -35,6 +35,7 @@ reorderable = "3.1.0"
 shizuku = "13.1.5"
 appcompat = "1.7.1"
 hiddenapibypass = "6.1"
+libsu = "6.0.0"
 foundationLayout = "1.13.0-alpha03"
 symspellkt = "3.4.0"
 ui = "1.13.0-alpha03"
@@ -108,6 +109,7 @@ reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reo
 shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
 shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+libsu-service = { group = "com.github.topjohnwu.libsu", name = "service", version.ref = "libsu" }
 hiddenapibypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypass", version.ref = "hiddenapibypass" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout", version.ref = "foundationLayout" }
 androidx-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "ui" }

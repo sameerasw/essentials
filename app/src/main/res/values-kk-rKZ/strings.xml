@@ -2368,6 +2368,8 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_glow_size_title">Жарқыл өлшемі</string>
     <string name="island_glow_rim_title">Жиек жарығы</string>
     <string name="duo_match_island_colors_title">Арал түстеріне сәйкестендіру</string>
+    <string name="duo_adaptive_contrast_title">Бейімделгіш контраст</string>
+    <string name="duo_adaptive_contrast_info">Duo сақинасы әдетте жүйенің ашық немесе қараңғы тақырыбына сәйкес болады, сондықтан артындағы қолданбаға сіңіп кетуі мүмкін. Бейімделгіш контраст сақинаның артында нақты не тұрғанына қарай ашық не қараны таңдайды.\n\nAndroid навигация жолағындағыдай сол аймақтың орташа жарықтығын ғана өлшейді. Скриншот түсірілмейді және экран мазмұны қолданбаға жетпейді.\n\nAndroid 12 немесе жаңарақ және Shizuku, Porter не root қажет (Dhizuku емес). Секундына ең көбі бір рет жаңарады, экран өшкенде тоқтайды, Duo контуры қосулы кезде әсер етпейді.</string>
     <string name="island_expanded_dark_theme_warning">Қою тақырыптың кеңейтілген режимі қосулы. Арал мәтіні немесе түстері дұрыс көрсетілмесе, экран баптауларында Essentials қолданбасын осы режимнен алып тастаңыз.</string>
     <string name="island_expanded_dark_theme_action">Экран баптауларын ашу</string>
     <string name="settings_reset_all_hold">Деректерді тазарту үшін басып тұрыңыз</string>

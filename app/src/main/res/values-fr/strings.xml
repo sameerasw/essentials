@@ -1698,6 +1698,8 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="duo_show_progress_title">Notification de chargement</string>
     <string name="duo_show_flashlight_title">Lampe torche</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contraste adaptatif</string>
+    <string name="duo_adaptive_contrast_info">L’anneau Duo suit normalement le thème clair ou sombre du système et peut donc se fondre dans l’appli derrière lui. Le contraste adaptatif choisit clair ou sombre selon ce qui se trouve réellement derrière l’anneau.\n\nAndroid mesure uniquement la luminosité moyenne de cette zone, comme pour la barre de navigation. Aucune capture n’est prise et aucun contenu de l’écran n’atteint l’appli.\n\nNécessite Android 12 ou plus avec Shizuku, Porter ou root (pas Dhizuku). Actualisé au plus une fois par seconde, en pause écran éteint et sans effet lorsqu’un contour Duo est activé.</string>
     <string name="duo_material_you_title">Utiliser les couleurs Material You</string>
     <string name="duo_hide_when_screen_off_title">Cacher quand l\'écran est éteint</string>
     <string name="duo_hide_when_screen_off_only_idle_title">Seulement cacher quand l\'AOD est éteint</string>

@@ -1838,6 +1838,8 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="duo_show_progress_title">進捗通知</string>
     <string name="duo_show_flashlight_title">フラッシュライト</string>
     <string name="duo_match_island_colors_title">Island の色と一致させる</string>
+    <string name="duo_adaptive_contrast_title">アダプティブコントラスト</string>
+    <string name="duo_adaptive_contrast_info">Duoリングは通常、システムのライト/ダークテーマに従うため、背後のアプリに紛れることがあります。アダプティブコントラストは、リングの背後に実際にあるものに合わせて明暗を選びます。\n\nAndroidはナビゲーションバーと同様に、その領域の平均の明るさだけを測定します。スクリーンショットは撮らず、画面の内容がアプリに渡ることもありません。\n\nAndroid 12以降と、Shizuku、Porter、またはroot(Dhizukuは不可)が必要です。更新は最大1秒に1回で、画面オフ中は停止し、Duoの輪郭線がオンの間は効果がありません。</string>
     <string name="duo_material_you_title">Material You の色を使用する</string>
     <string name="duo_action_tap_title">タップ</string>
     <string name="duo_action_double_tap_title">ダブルタップ</string>

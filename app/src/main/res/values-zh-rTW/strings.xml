@@ -1651,6 +1651,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">自適應對比</string>
+    <string name="duo_adaptive_contrast_info">Duo 圓環通常跟隨系統的淺色或深色主題,因此可能與後方應用程式融在一起。自適應對比會依圓環後方的實際內容選擇淺色或深色。\n\nAndroid 只測量該區域的平均亮度,與導覽列的做法相同。不會擷取螢幕畫面,螢幕內容也不會傳給應用程式。\n\n需要 Android 12 以上版本,以及 Shizuku、Porter 或 Root(不支援 Dhizuku)。每秒最多更新一次,螢幕關閉時暫停,開啟 Duo 輪廓時不生效。</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

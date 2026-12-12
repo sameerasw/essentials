@@ -1708,6 +1708,8 @@
     <string name="duo_show_progress_title">진행 알림</string>
     <string name="duo_show_flashlight_title">손전등</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">적응형 대비</string>
+    <string name="duo_adaptive_contrast_info">Duo 링은 보통 시스템의 라이트/다크 테마를 따르므로 뒤에 있는 앱에 묻힐 수 있습니다. 적응형 대비는 링 뒤에 실제로 있는 화면에 맞춰 밝거나 어둡게 선택합니다.\n\nAndroid는 내비게이션 바처럼 해당 영역의 평균 밝기만 측정합니다. 스크린샷을 찍지 않으며 화면 내용은 앱에 전달되지 않습니다.\n\nAndroid 12 이상과 Shizuku, Porter 또는 루트가 필요합니다(Dhizuku 미지원). 최대 1초에 한 번 갱신되고, 화면이 꺼지면 멈추며, Duo 윤곽선이 켜져 있으면 적용되지 않습니다.</string>
     <string name="duo_material_you_title">Material You 색 사용</string>
     <string name="island_hide_on_shade_title">빠른 설정 확장 시 숨기기</string>
     <string name="duo_hide_when_locked_title">짐김 시 숨기기</string>

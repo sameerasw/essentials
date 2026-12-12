@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Прилагодљиви контраст</string>
+    <string name="duo_adaptive_contrast_info">Duo прстен обично прати светлу или тамну тему система, па може да се стопи са апликацијом иза њега. Прилагодљиви контраст бира светло или тамно према ономе што је заиста иза прстена.\n\nAndroid мери само просечну осветљеност те области, као за траку за навигацију. Не прави се снимак екрана и никакав садржај не стиже до апликације.\n\nПотребан је Android 12 или новији уз Shizuku, Porter или root (не Dhizuku). Ажурира се највише једном у секунди, паузира се док је екран искључен и нема ефекта док је укључена Duo контура.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Адаптивный контраст</string>
+    <string name="duo_adaptive_contrast_info">Кольцо Duo обычно следует светлой или тёмной теме системы, поэтому может сливаться с приложением за ним. Адаптивный контраст выбирает светлый или тёмный цвет по тому, что действительно находится за кольцом.\n\nAndroid измеряет только среднюю яркость этой области, как для панели навигации. Снимок экрана не делается, и содержимое экрана не попадает в приложение.\n\nНужен Android 12 или новее и Shizuku, Porter или root (не Dhizuku). Обновляется не чаще раза в секунду, приостанавливается при выключенном экране и не действует, когда включён контур Duo.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

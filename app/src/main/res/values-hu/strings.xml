@@ -1709,6 +1709,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Adaptív kontraszt</string>
+    <string name="duo_adaptive_contrast_info">A Duo gyűrű általában a rendszer világos vagy sötét témáját követi, így beleolvadhat a mögötte lévő alkalmazásba. Az adaptív kontraszt aszerint választ világosat vagy sötétet, ami valóban a gyűrű mögött van.\n\nAz Android csak a terület átlagos fényerejét méri, ahogy a navigációs sávnál is. Nem készül képernyőkép, és a képernyő tartalma nem jut el az alkalmazáshoz.\n\nAndroid 12 vagy újabb, valamint Shizuku, Porter vagy root szükséges (Dhizuku nem). Legfeljebb másodpercenként egyszer frissül, kikapcsolt képernyőnél szünetel, és bekapcsolt Duo körvonal mellett nincs hatása.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

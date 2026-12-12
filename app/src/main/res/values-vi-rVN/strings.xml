@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Độ tương phản thích ứng</string>
+    <string name="duo_adaptive_contrast_info">Vòng Duo thường theo giao diện sáng hoặc tối của hệ thống nên có thể bị chìm vào ứng dụng phía sau. Độ tương phản thích ứng chọn sáng hoặc tối dựa trên những gì thực sự ở sau vòng.\n\nAndroid chỉ đo độ sáng trung bình của vùng đó, giống như với thanh điều hướng. Không chụp ảnh màn hình và không có nội dung nào đến ứng dụng.\n\nCần Android 12 trở lên cùng Shizuku, Porter hoặc root (không hỗ trợ Dhizuku). Cập nhật tối đa một lần mỗi giây, tạm dừng khi tắt màn hình và không có tác dụng khi bật viền Duo.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

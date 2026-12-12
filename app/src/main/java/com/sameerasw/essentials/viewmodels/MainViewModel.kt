@@ -233,6 +233,7 @@ class MainViewModel : ViewModel() {
     val isDuoHideWhenLocked = mutableStateOf(false)
     val isDuoUseMaterialYou = mutableStateOf(true)
     val isDuoMatchIslandColors = mutableStateOf(false)
+    val isDuoAdaptiveContrast = mutableStateOf(false)
     val duoCustomColor = mutableStateOf("#FFFFFF")
     val duoTapAction = mutableStateOf<Action?>(null)
     val duoDoubleTapAction = mutableStateOf<Action?>(null)
@@ -985,6 +986,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_DUO_MATCH_ISLAND_COLORS ->
                         isDuoMatchIslandColors.value = settingsRepository.isDuoMatchIslandColorsEnabled()
+
+                    SettingsRepository.KEY_DUO_ADAPTIVE_CONTRAST ->
+                        isDuoAdaptiveContrast.value = settingsRepository.isDuoAdaptiveContrastEnabled()
 
                     SettingsRepository.KEY_DUO_CUSTOM_COLOR ->
                         duoCustomColor.value = settingsRepository.getDuoCustomColor()
@@ -2656,6 +2660,7 @@ class MainViewModel : ViewModel() {
         isDuoHideWhenLocked.value = settingsRepository.isDuoHideWhenLockedEnabled()
         isDuoUseMaterialYou.value = settingsRepository.isDuoUseMaterialYouEnabled()
         isDuoMatchIslandColors.value = settingsRepository.isDuoMatchIslandColorsEnabled()
+        isDuoAdaptiveContrast.value = settingsRepository.isDuoAdaptiveContrastEnabled()
         duoCustomColor.value = settingsRepository.getDuoCustomColor()
         duoTapAction.value = settingsRepository.getDuoTapAction()
         duoDoubleTapAction.value = settingsRepository.getDuoDoubleTapAction()
@@ -6984,6 +6989,11 @@ class MainViewModel : ViewModel() {
     fun setDuoHideWhenLocked(enabled: Boolean) {
         isDuoHideWhenLocked.value = enabled
         settingsRepository.setDuoHideWhenLockedEnabled(enabled)
+    }
+
+    fun setDuoAdaptiveContrast(enabled: Boolean) {
+        isDuoAdaptiveContrast.value = enabled
+        settingsRepository.setDuoAdaptiveContrastEnabled(enabled)
     }
 
     fun setDuoMatchIslandColors(enabled: Boolean) {

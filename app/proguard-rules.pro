@@ -64,3 +64,6 @@
 -keep class com.sameerasw.essentials.appfunctions.** { *; }
 -keep class androidx.appfunctions.** { *; }
 
+-keep class com.sameerasw.essentials.utils.backdrop.LumaSamplerService { <init>(); }
+-keep class com.sameerasw.essentials.utils.backdrop.LumaRootService { <init>(); }
+-dontwarn android.view.CompositionSamplingListener

@@ -55,6 +55,7 @@ import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.CustomSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.DeviceEffectsSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.DimWallpaperSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.DuoAdaptiveContrastInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.FreezeTagSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.HilightEffectSettingsSheet
@@ -77,6 +78,7 @@ import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.backdrop.BackdropLumaSampler
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import androidx.compose.foundation.rememberScrollState
 import kotlin.math.roundToInt
@@ -106,6 +108,7 @@ fun DuoSettingsUI(
     var pickingActionForGesture by remember { mutableStateOf<String?>(null) }
     var activeConfigGesture by remember { mutableStateOf<String?>(null) }
     var showSlideModeSheet by remember { mutableStateOf(false) }
+    var showContrastInfo by remember { mutableStateOf(false) }
 
     var showFlashlightOptions by remember { mutableStateOf(false) }
     val showLikeSongOptions = remember { mutableStateOf(false) }
@@ -179,6 +182,10 @@ fun DuoSettingsUI(
             featureTitle = featureTitle,
             permissions = permissionItems,
         )
+    }
+
+    if (showContrastInfo) {
+        DuoAdaptiveContrastInfoBottomSheet(onDismissRequest = { showContrastInfo = false })
     }
 
     Column(
@@ -582,6 +589,35 @@ fun DuoSettingsUI(
                 },
                 modifier = Modifier.highlight("duo_match_island_colors", highlightSetting),
             )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val isContrastSupported = BackdropLumaSampler.isSupported(context)
+                val hasShellPermission =
+                    if (ShellUtils.isRootEnabled(context)) {
+                        viewModel.isRootPermissionGranted.value
+                    } else {
+                        viewModel.isShizukuPermissionGranted.value
+                    }
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_invert_colors_24,
+                    title = stringResource(R.string.duo_adaptive_contrast_title),
+                    isChecked = viewModel.isDuoAdaptiveContrast.value && isContrastSupported && hasShellPermission,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        when {
+                            !isContrastSupported -> showContrastInfo = true
+                            checked && !hasShellPermission ->
+                                requestingPermissionsFor =
+                                    Pair(
+                                        R.string.duo_adaptive_contrast_title,
+                                        listOf(if (ShellUtils.isRootEnabled(context)) "ROOT" else "SHIZUKU"),
+                                    )
+                            else -> viewModel.setDuoAdaptiveContrast(checked)
+                        }
+                    },
+                    onInfoClick = { showContrastInfo = true },
+                    modifier = Modifier.highlight("duo_adaptive_contrast", highlightSetting),
+                )
+            }
             IconToggleItem(
                 iconRes = R.drawable.rounded_palette_24,
                 title = stringResource(R.string.duo_material_you_title),

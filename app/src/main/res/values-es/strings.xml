@@ -1742,6 +1742,8 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="duo_show_progress_title">Progreso de notificaciones</string>
     <string name="duo_show_flashlight_title">Linterna</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contraste adaptativo</string>
+    <string name="duo_adaptive_contrast_info">El anillo Duo normalmente sigue el tema claro u oscuro del sistema, así que puede confundirse con la app que hay detrás. El contraste adaptativo elige claro u oscuro según lo que realmente hay detrás del anillo.\n\nAndroid solo mide el brillo medio de esa zona, como hace con la barra de navegación. No se toma ninguna captura y ningún contenido de la pantalla llega a la app.\n\nRequiere Android 12 o posterior con Shizuku, Porter o root (no Dhizuku). Se actualiza como máximo una vez por segundo, se pausa con la pantalla apagada y no tiene efecto con un contorno Duo activado.</string>
     <string name="duo_material_you_title">Usar colores Material You</string>
     <string name="duo_hide_when_screen_off_title">Ocultar si la pantalla esta apgada</string>
     <string name="duo_action_tap_title">Toque</string>

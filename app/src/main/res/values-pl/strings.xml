@@ -1776,6 +1776,8 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Adaptacyjny kontrast</string>
+    <string name="duo_adaptive_contrast_info">Pierścień Duo zwykle stosuje jasny lub ciemny motyw systemu, więc może zlewać się z aplikacją w tle. Adaptacyjny kontrast wybiera jasny lub ciemny na podstawie tego, co faktycznie jest za pierścieniem.\n\nAndroid mierzy tylko średnią jasność tego obszaru, tak jak dla paska nawigacji. Nie jest wykonywany zrzut ekranu i żadna treść ekranu nie trafia do aplikacji.\n\nWymaga Androida 12 lub nowszego oraz Shizuku, Porter lub roota (nie Dhizuku). Aktualizuje się najwyżej raz na sekundę, wstrzymuje się przy wyłączonym ekranie i nie działa przy włączonym obrysie Duo.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

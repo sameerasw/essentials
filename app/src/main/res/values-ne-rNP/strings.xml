@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">अनुकूली कन्ट्रास्ट</string>
+    <string name="duo_adaptive_contrast_info">Duo रिङले सामान्यतया प्रणालीको लाइट वा डार्क थिम पछ्याउँछ, त्यसैले पछाडिको एपमा मिसिन सक्छ। अनुकूली कन्ट्रास्टले रिङ पछाडि वास्तवमै के छ त्यसअनुसार लाइट वा डार्क छान्छ।\n\nAndroid ले नेभिगेसन बारमा जस्तै त्यस भागको औसत चमक मात्र नाप्छ। कुनै स्क्रिनसट लिइँदैन र स्क्रिनको कुनै सामग्री एपसम्म पुग्दैन।\n\nAndroid 12 वा नयाँ र Shizuku, Porter वा रुट चाहिन्छ (Dhizuku होइन)। बढीमा प्रति सेकेन्ड एक पटक अद्यावधिक हुन्छ, स्क्रिन बन्द हुँदा रोकिन्छ र Duo आउटलाइन सक्रिय हुँदा असर गर्दैन।</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

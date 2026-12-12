@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Adaptívny kontrast</string>
+    <string name="duo_adaptive_contrast_info">Krúžok Duo sa bežne riadi svetlým alebo tmavým motívom systému, takže môže splynúť s aplikáciou za ním. Adaptívny kontrast volí svetlú alebo tmavú podľa toho, čo je naozaj za krúžkom.\n\nAndroid meria iba priemerný jas tejto oblasti, rovnako ako pri navigačnej lište. Nevytvára sa žiadna snímka obrazovky a do aplikácie sa nedostane žiadny obsah.\n\nVyžaduje Android 12 alebo novší a Shizuku, Porter alebo root (nie Dhizuku). Aktualizuje sa najviac raz za sekundu, pri vypnutej obrazovke sa pozastaví a so zapnutým obrysom Duo nemá vplyv.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

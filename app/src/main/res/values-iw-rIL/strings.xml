@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">ניגודיות מסתגלת</string>
+    <string name="duo_adaptive_contrast_info">טבעת Duo עוקבת בדרך כלל אחרי ערכת הנושא הבהירה או הכהה של המערכת, ולכן היא עלולה להיטמע באפליקציה שמאחוריה. ניגודיות מסתגלת בוחרת בהיר או כהה לפי מה שנמצא בפועל מאחורי הטבעת.\n\nAndroid מודד רק את הבהירות הממוצעת של האזור, כמו בסרגל הניווט. לא מצולם צילום מסך ושום תוכן מהמסך לא מגיע לאפליקציה.\n\nדורש Android 12 ומעלה עם Shizuku,‏ Porter או root (לא Dhizuku). מתעדכן לכל היותר פעם בשנייה, מושהה כשהמסך כבוי ואינו משפיע כשקו המתאר של Duo פעיל.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

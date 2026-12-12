@@ -215,6 +215,7 @@ dependencies {
 
     // Hidden API Bypass
     implementation(libs.hiddenapibypass)
+    implementation(libs.libsu.service)
 
     // Gson for JSON serialization
     implementation(libs.gson.v2140)

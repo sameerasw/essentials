@@ -1651,6 +1651,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Προσαρμοστική αντίθεση</string>
+    <string name="duo_adaptive_contrast_info">Ο δακτύλιος Duo ακολουθεί συνήθως το φωτεινό ή σκοτεινό θέμα του συστήματος, οπότε μπορεί να χάνεται μέσα στην εφαρμογή από πίσω. Η προσαρμοστική αντίθεση επιλέγει φωτεινό ή σκούρο ανάλογα με αυτό που υπάρχει πραγματικά πίσω του.\n\nΤο Android μετρά μόνο τη μέση φωτεινότητα της περιοχής, όπως για τη γραμμή πλοήγησης. Δεν λαμβάνεται στιγμιότυπο και κανένα περιεχόμενο της οθόνης δεν φτάνει στην εφαρμογή.\n\nΑπαιτεί Android 12 ή νεότερο με Shizuku, Porter ή root (όχι Dhizuku). Ενημερώνεται το πολύ μία φορά το δευτερόλεπτο, σταματά με σβηστή οθόνη και δεν έχει αποτέλεσμα όσο είναι ενεργό ένα περίγραμμα Duo.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

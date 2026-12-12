@@ -1868,6 +1868,8 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contraste adaptativo</string>
+    <string name="duo_adaptive_contrast_info">El anillo Duo normalmente sigue el tema claro u oscuro del sistema, así que puede confundirse con la app que hay detrás. El contraste adaptativo elige claro u oscuro según lo que realmente hay detrás del anillo.\n\nAndroid solo mide el brillo medio de esa zona, como hace con la barra de navegación. No se toma ninguna captura y ningún contenido de la pantalla llega a la app.\n\nRequiere Android 12 o posterior con Shizuku, Porter o root (no Dhizuku). Se actualiza como máximo una vez por segundo, se pausa con la pantalla apagada y no tiene efecto con un contorno Duo activado.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

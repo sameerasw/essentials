@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">අනුවර්තී වර්ණ ප්‍රතිවිරෝධය</string>
+    <string name="duo_adaptive_contrast_info">Duo වළල්ල සාමාන්‍යයෙන් පද්ධතියේ ලා හෝ අඳුරු තේමාව අනුගමනය කරන නිසා පිටුපස ඇති යෙදුම සමඟ මිශ්‍ර විය හැක. අනුවර්තී ප්‍රතිවිරෝධය වළල්ල පිටුපස සැබවින්ම ඇති දේ අනුව ලා හෝ අඳුරු වර්ණය තෝරයි.\n\nසංචාලන තීරුවට මෙන් Android එම ප්‍රදේශයේ සාමාන්‍ය දීප්තිය පමණක් මනියි. තිර රුවක් නොගන්නා අතර තිරයේ කිසිදු අන්තර්ගතයක් යෙදුම වෙත නොලැබේ.\n\nAndroid 12 හෝ නවතම සහ Shizuku, Porter හෝ root අවශ්‍යයි (Dhizuku නොවේ). උපරිම තත්පරයකට වරක් යාවත්කාලීන වේ, තිරය අක්‍රිය විට නවතී, Duo දාර රේඛාවක් සක්‍රිය විට බලපෑමක් නැත.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

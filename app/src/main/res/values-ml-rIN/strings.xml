@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">അഡാപ്റ്റീവ് കോൺട്രാസ്റ്റ്</string>
+    <string name="duo_adaptive_contrast_info">Duo റിംഗ് സാധാരണയായി സിസ്റ്റത്തിന്റെ ലൈറ്റ് അല്ലെങ്കിൽ ഡാർക്ക് തീം പിന്തുടരുന്നതിനാൽ പിന്നിലെ ആപ്പിൽ ലയിച്ചുപോകാം. അഡാപ്റ്റീവ് കോൺട്രാസ്റ്റ് റിംഗിന് പിന്നിൽ യഥാർത്ഥത്തിൽ ഉള്ളത് നോക്കി ലൈറ്റോ ഡാർക്കോ തിരഞ്ഞെടുക്കുന്നു.\n\nനാവിഗേഷൻ ബാറിലെന്നപോലെ Android ആ ഭാഗത്തിന്റെ ശരാശരി തെളിച്ചം മാത്രം അളക്കുന്നു. സ്ക്രീൻഷോട്ട് എടുക്കുന്നില്ല, സ്ക്രീനിലെ ഉള്ളടക്കം ആപ്പിലെത്തുന്നില്ല.\n\nAndroid 12 അല്ലെങ്കിൽ പുതിയതും Shizuku, Porter അല്ലെങ്കിൽ റൂട്ടും ആവശ്യമാണ് (Dhizuku അല്ല). സെക്കൻഡിൽ പരമാവധി ഒരിക്കൽ പുതുക്കും, സ്ക്രീൻ ഓഫായാൽ നിർത്തും, Duo ഔട്ട്‌ലൈൻ ഓണായിരിക്കുമ്പോൾ ഫലമില്ല.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

@@ -77,7 +77,7 @@ object SharedSettingSchema {
             "battery_power_save_color_enabled", "battery_low_color_enabled", "battery_critical_color_enabled",
             "show_networks", "differentiate_wifi", "show_time", "hide_time_on_launcher", "show_media",
             "rotate_album_art", "show_progress", "show_flashlight", "hide_when_screen_off",
-            "hide_when_screen_off_only_idle", "hide_when_locked", "use_material_you", "match_island_colors",
+            "hide_when_screen_off_only_idle", "hide_when_locked", "use_material_you", "match_island_colors", "adaptive_contrast",
             "slide_track", "slide_invert_direction",
         )
 

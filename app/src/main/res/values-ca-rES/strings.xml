@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contrast adaptatiu</string>
+    <string name="duo_adaptive_contrast_info">L\'anell Duo segueix normalment el tema clar o fosc del sistema, així que es pot confondre amb l\'aplicació del darrere. El contrast adaptatiu tria clar o fosc segons el que hi ha realment darrere l\'anell.\n\nAndroid només mesura la brillantor mitjana d\'aquesta zona, com fa amb la barra de navegació. No es fa cap captura de pantalla i cap contingut arriba a l\'aplicació.\n\nCal Android 12 o posterior amb Shizuku, Porter o root (no Dhizuku). S\'actualitza com a màxim un cop per segon, s\'atura amb la pantalla apagada i no té efecte amb un contorn Duo actiu.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

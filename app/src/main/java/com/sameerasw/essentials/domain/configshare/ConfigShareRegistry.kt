@@ -101,7 +101,7 @@ object ConfigShareRegistry {
         setOf(
             "outline_enabled", "outline_thickness", "outline_opacity",
             "arc_thickness", "dot_size", "ring_radius", "time_text_scale", "use_material_you",
-            "match_island_colors", "custom_color", "rotate_album_art", "differentiate_wifi",
+            "match_island_colors", "adaptive_contrast", "custom_color", "rotate_album_art", "differentiate_wifi",
         )
 
     private fun duoSectionOf(key: String): String? {

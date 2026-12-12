@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">தகவமைப்பு மாறுபாடு</string>
+    <string name="duo_adaptive_contrast_info">Duo வளையம் பொதுவாக சிஸ்டத்தின் ஒளி அல்லது இருள் தீமைப் பின்பற்றுவதால், பின்னால் உள்ள ஆப்ஸுடன் கலந்துவிடலாம். தகவமைப்பு மாறுபாடு வளையத்தின் பின்னால் உண்மையில் உள்ளதைப் பொறுத்து ஒளி அல்லது இருளைத் தேர்ந்தெடுக்கும்.\n\nவழிசெலுத்தல் பட்டிக்குச் செய்வது போல Android அந்தப் பகுதியின் சராசரி பிரகாசத்தை மட்டுமே அளவிடுகிறது. ஸ்கிரீன்ஷாட் எடுக்கப்படாது, திரை உள்ளடக்கம் எதுவும் ஆப்ஸை அடையாது.\n\nAndroid 12 அல்லது புதியது மற்றும் Shizuku, Porter அல்லது ரூட் தேவை (Dhizuku அல்ல). வினாடிக்கு அதிகபட்சம் ஒருமுறை புதுப்பிக்கும், திரை அணைந்தால் நிற்கும், Duo அவுட்லைன் இயக்கத்தில் இருந்தால் விளைவில்லை.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">تباين تكيّفي</string>
+    <string name="duo_adaptive_contrast_info">تتبع حلقة Duo عادةً سمة النظام الفاتحة أو الداكنة، لذا قد تختفي وسط التطبيق خلفها. يختار التباين التكيّفي اللون الفاتح أو الداكن حسب ما يوجد فعلاً خلف الحلقة.\n\nيقيس Android متوسط سطوع تلك المنطقة فقط، كما يفعل مع شريط التنقل. لا تُلتقط أي لقطة شاشة ولا يصل أي من محتوى الشاشة إلى التطبيق.\n\nيتطلب Android 12 أو أحدث مع Shizuku أو Porter أو صلاحيات الروت (وليس Dhizuku). يُحدَّث مرة في الثانية على الأكثر، ويتوقف أثناء إطفاء الشاشة، ولا يؤثر عند تفعيل إطار Duo.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

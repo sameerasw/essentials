@@ -1867,6 +1867,8 @@ Zudem muss die Einstellung unter Umständen mehrfach angewendet werden, damit si
     <string name="duo_battery_power_save_color_title">Energiesparmodus</string>
     <string name="duo_show_progress_title">Fortschrittsbenachrichtigungen</string>
     <string name="duo_match_island_colors_title">Farben der Insel anpassen</string>
+    <string name="duo_adaptive_contrast_title">Adaptiver Kontrast</string>
+    <string name="duo_adaptive_contrast_info">Der Duo-Ring folgt normalerweise dem hellen oder dunklen Systemdesign und kann so in der App dahinter untergehen. Der adaptive Kontrast wählt hell oder dunkel danach, was tatsächlich hinter dem Ring liegt.\n\nAndroid misst nur die durchschnittliche Helligkeit dieses Bereichs, wie bei der Navigationsleiste. Es wird kein Screenshot erstellt und kein Bildschirminhalt erreicht die App.\n\nBenötigt Android 12 oder neuer mit Shizuku, Porter oder Root (nicht Dhizuku). Aktualisiert höchstens einmal pro Sekunde, pausiert bei ausgeschaltetem Bildschirm und wirkt nicht, solange eine Duo-Kontur aktiv ist.</string>
     <string name="duo_material_you_title">Material-You Farben</string>
     <string name="duo_action_tap_title">Tippen</string>
     <string name="duo_action_swipe_down_title">Nach unten wischen</string>

@@ -1612,6 +1612,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Mukautuva kontrasti</string>
+    <string name="duo_adaptive_contrast_info">Duo-rengas seuraa yleensä järjestelmän vaaleaa tai tummaa teemaa, joten se voi hukkua takana olevaan sovellukseen. Mukautuva kontrasti valitsee vaalean tai tumman sen mukaan, mitä renkaan takana oikeasti on.\n\nAndroid mittaa vain alueen keskimääräisen kirkkauden, kuten navigointipalkille. Kuvakaappausta ei oteta eikä näytön sisältö päädy sovellukselle.\n\nVaatii Android 12:n tai uudemman sekä Shizukun, Porterin tai rootin (ei Dhizuku). Päivittyy enintään kerran sekunnissa, tauoaa näytön ollessa pois eikä vaikuta, kun Duo-ääriviiva on käytössä.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

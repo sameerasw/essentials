@@ -1606,6 +1606,8 @@
     <string name="duo_camera_size_title">Розмір камери</string>
     <string name="duo_ring_radius_title">Радіус кільця</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Адаптивний контраст</string>
+    <string name="duo_adaptive_contrast_info">Кільце Duo зазвичай наслідує світлу або темну тему системи, тому може зливатися із застосунком за ним. Адаптивний контраст обирає світлий чи темний колір за тим, що насправді є за кільцем.\n\nAndroid вимірює лише середню яскравість цієї ділянки, як для панелі навігації. Знімок екрана не робиться, і вміст екрана не потрапляє до застосунку.\n\nПотрібен Android 12 або новіший і Shizuku, Porter чи root (не Dhizuku). Оновлюється не частіше ніж раз на секунду, призупиняється з вимкненим екраном і не діє, коли ввімкнено контур Duo.</string>
     <string name="duo_material_you_title">Використовувати кольора Material You</string>
     <string name="feat_allow_overlays_in_settings_title">Дозволити накладання в налаштуваннях </string>
     <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>

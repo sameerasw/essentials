@@ -1612,6 +1612,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contrast adaptiv</string>
+    <string name="duo_adaptive_contrast_info">Inelul Duo urmează de obicei tema luminoasă sau întunecată a sistemului, așa că se poate pierde în aplicația din spate. Contrastul adaptiv alege deschis sau închis după ce se află de fapt în spatele inelului.\n\nAndroid măsoară doar luminozitatea medie a zonei, ca pentru bara de navigare. Nu se face nicio captură de ecran și niciun conținut nu ajunge la aplicație.\n\nNecesită Android 12 sau mai nou cu Shizuku, Porter sau root (nu Dhizuku). Se actualizează cel mult o dată pe secundă, se oprește cu ecranul stins și nu are efect când un contur Duo este activ.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>

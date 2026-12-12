@@ -19,6 +19,7 @@ dependencyResolutionManagement {
             content {
                 includeGroup("com.github.d4rken-org.porter-api")
                 includeGroup("com.github.CSAbhiOnline")
+                includeGroup("com.github.topjohnwu.libsu")
             }
         }
     }

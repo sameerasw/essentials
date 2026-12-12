@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contraste adaptatif</string>
+    <string name="duo_adaptive_contrast_info">L’anneau Duo suit normalement le thème clair ou sombre du système et peut donc se fondre dans l’appli derrière lui. Le contraste adaptatif choisit clair ou sombre selon ce qui se trouve réellement derrière l’anneau.\n\nAndroid mesure uniquement la luminosité moyenne de cette zone, comme pour la barre de navigation. Aucune capture n’est prise et aucun contenu de l’écran n’atteint l’appli.\n\nNécessite Android 12 ou plus avec Shizuku, Porter ou root (pas Dhizuku). Actualisé au plus une fois par seconde, en pause écran éteint et sans effet lorsqu’un contour Duo est activé.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
