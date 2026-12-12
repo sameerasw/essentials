@@ -198,6 +198,10 @@ class NotificationsPlugin : BaseIslandPlugin() {
         override fun onNotificationAlertRemoved(key: String) {
             ctx?.mainHandler?.post { onRemoved(key) }
         }
+
+        override fun onNotificationAlertsInvalidated() {
+            ctx?.mainHandler?.post { if (hub()) syncHub() }
+        }
     }
 
     override fun onStart() {
@@ -370,14 +374,19 @@ class NotificationsPlugin : BaseIslandPlugin() {
             return
         }
         val existing = alerts.indexOfFirst { it.key == alert.key }
-        if (existing >= 0) {
+        if (existing >= 0 && !alerts[existing].hubOnly) {
             alerts[existing] = alert
             render()
             return
         }
         val now = System.currentTimeMillis()
         replied.values.removeAll { now - it > REPLY_REPOST_WINDOW_MS }
-        if (replied.containsKey(alert.key)) return
+        if (replied.containsKey(alert.key)) {
+            if (existing >= 0) addSilently(alert.copy(hubOnly = true))
+            return
+        }
+        // A quiet hub entry that alerts again pops up like a new one
+        if (existing >= 0) removeQuietly(alert.key)
         if (copiedKey != null) {
             alerts.addLast(alert)
             while (alerts.size > MAX_QUEUE) alerts.removeFirst()
