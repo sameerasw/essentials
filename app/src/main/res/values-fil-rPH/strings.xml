@@ -802,8 +802,8 @@
     <string name="label_app_language">Language</string>
     <string name="label_haptic_feedback">Haptic Feedback</string>
     <string name="label_updates">Updates</string>
-    <string name="label_auto_check_updates">Auto check for updates</string>
-    <string name="desc_auto_check_updates">Check for updates at app launch</string>
+    <string name="label_auto_check_updates">Auto check para sa mga update</string>
+    <string name="desc_auto_check_updates">I-check ang mga update sa app launch</string>
     <string name="action_all_set">All Set</string>
     <string name="action_check_whats_new">Check What\'s New?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
@@ -1552,7 +1552,7 @@
     <string name="feat_aod_force_turn_off_desc">Force turn off the AOD when no notifications. Requires accessibility permission.</string>
     <string name="feat_auto_accessibility_title">Auto accessibility</string>
     <string name="feat_auto_accessibility_desc">Automatically grants the accessibility permission on app launch if missing using WRITE_SECURE_SETTINGS.</string>
-    <string name="label_help_guide">Help and Guides</string>
+    <string name="label_help_guide">Tulong at Mga Gabay </string>
     <string name="tab_your_android">Your Android</string>
     <string name="label_device_storage">Storage</string>
     <string name="label_device_ram">Memory</string>
@@ -1861,7 +1861,7 @@
     <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Pulse for alerts</string>
+    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
     <string name="island_dismiss_direction_title">Dismiss swipe</string>
@@ -1892,7 +1892,7 @@
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape and Notch</string>
+    <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -2141,4 +2141,22 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="app_developer_name">Sameera Wijerathna</string>
+    <string name="app_description">The all-in-one toolbox for your Pixel and Androids</string>
+    <string name="developed_by_format">Developed by %1$s\nwith ❤\uFE0F from \uD83C\uDDF1\uD83C\uDDF0</string>
+    <string name="action_website">Website</string>
+    <string name="action_contact">Contact</string>
+    <string name="action_telegram">Telegram</string>
+    <string name="action_support">Support</string>
+    <string name="label_other_apps">Other Apps</string>
+    <string name="app_airsync">AirSync</string>
+    <string name="app_zenzero">ZenZero</string>
+    <string name="app_canvas">Canvas</string>
+    <string name="app_tasks">Tasks</string>
+    <string name="app_zero">Zero</string>
+    <string name="island_chips_title">Island chips</string>
+    <string name="island_secondary_bubble_split_title">Hatiin sa magkabilang panig</string>
+    <string name="island_expanded_bubbles_title">Pinalawak na mga pangalawang bubble</string>
+    <string name="island_expanded_bubbles_info">Ipinapakita ang media, live update, at iba pang aktibidad nang mas detalyado sa mas malapad na bubble.</string>
+    <string name="setting_app_icon_desc">I-customize ang home screen launcher icon</string>
 </resources>
