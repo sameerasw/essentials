@@ -64,8 +64,7 @@ fun ConfigShareSheet(
         }
     var selected by remember { mutableStateOf(sections.filter { it.defaultSelected }.map { it.id }.toSet()) }
     var pendingText by remember { mutableStateOf<String?>(null) }
-    var publishAfterSave by remember { mutableStateOf(false) }
-    var showPublish by remember { mutableStateOf(false) }
+    var publishText by remember { mutableStateOf<String?>(null) }
 
     val saveLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -77,29 +76,20 @@ fun ConfigShareSheet(
                     } catch (e: Exception) {
                         false
                     }
-                val done = ok && (!publishAfterSave || openSubmitForm(context))
                 Toast.makeText(
                     context,
-                    if (done) R.string.config_share_saved else R.string.config_share_failed,
+                    if (ok) R.string.config_share_saved else R.string.config_share_failed,
                     Toast.LENGTH_SHORT,
                 ).show()
-                if (done) onDismissRequest()
+                if (ok) onDismissRequest()
             }
         }
 
-    fun save(publish: Boolean) {
-        publishAfterSave = publish
-        pendingText = ConfigShareManager.export(context, descriptor, selected)
-        saveLauncher.launch(ConfigShareManager.fileName(descriptor))
-    }
-
-    if (showPublish) {
+    publishText?.let { text ->
         ConfigPublishSheet(
-            onDismissRequest = { showPublish = false },
-            onContinue = {
-                showPublish = false
-                save(publish = true)
-            },
+            configText = text,
+            onDismissRequest = { publishText = null },
+            onFinished = onDismissRequest,
         )
     }
 
@@ -148,7 +138,8 @@ fun ConfigShareSheet(
                     FilledTonalButton(
                         onClick = {
                             HapticUtil.performUIHaptic(view)
-                            save(publish = false)
+                            pendingText = ConfigShareManager.export(context, descriptor, selected)
+                            saveLauncher.launch(ConfigShareManager.fileName(descriptor))
                         },
                         enabled = selected.isNotEmpty(),
                         modifier = Modifier.weight(1f).height(58.dp),
@@ -186,7 +177,7 @@ fun ConfigShareSheet(
                 FilledTonalButton(
                     onClick = {
                         HapticUtil.performUIHaptic(view)
-                        showPublish = true
+                        publishText = ConfigShareManager.export(context, descriptor, selected)
                     },
                     enabled = selected.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth().height(58.dp),

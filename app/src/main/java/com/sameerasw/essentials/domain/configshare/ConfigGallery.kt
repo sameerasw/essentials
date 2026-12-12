@@ -8,7 +8,6 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 object ConfigGallery {
-    const val SUBMIT_URL = "https://github.com/sameerasw/essentials-configs/issues/new?template=submit-config.yml"
     private const val MAX_ID_LENGTH = 64
     private const val TIMEOUT_MS = 15_000
     private val idPattern = Regex("[a-z0-9]+(?:-[a-z0-9]+)*")
