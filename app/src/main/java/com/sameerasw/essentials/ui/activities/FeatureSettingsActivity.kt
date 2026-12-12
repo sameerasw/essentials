@@ -55,6 +55,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -74,15 +75,20 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sameerasw.essentials.domain.HapticFeedbackType
+import com.sameerasw.essentials.domain.configshare.ConfigShareRegistry
+import com.sameerasw.essentials.domain.configshare.ParsedConfig
 import com.sameerasw.essentials.domain.model.Snippet
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
+import com.sameerasw.essentials.ui.components.ConfigGalleryChip
 import com.sameerasw.essentials.ui.components.EssentialsFloatingToolbar
 import com.sameerasw.essentials.ui.components.animations.LottieFeatureAnimation
 import com.sameerasw.essentials.ui.components.linkActions.LinkPickerScreen
 import com.sameerasw.essentials.ui.core.cards.FeatureCard
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.sheets.ConfigImportSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.ShakeForHelp
+import com.sameerasw.essentials.ui.core.sheets.onConfigApplied
 import com.sameerasw.essentials.ui.features.battery.BatteriesSettingsUI
 import com.sameerasw.essentials.ui.features.consciousgate.CONSCIOUS_GATE_FEATURE_ID
 import com.sameerasw.essentials.ui.features.security.AppLockSettingsUI
@@ -178,9 +184,11 @@ import kotlinx.coroutines.delay
 fun FeatureSettingsScreen(
     route: AppRoute.FeatureSettings,
     onBack: () -> Unit,
+    importConfig: ParsedConfig? = null,
+    onImportClosed: () -> Unit = {},
 ) {
     CompositionLocalProvider(LocalWhatsNewScope provides route.featureId) {
-        FeatureSettingsContent(route, onBack)
+        FeatureSettingsContent(route, onBack, importConfig, onImportClosed)
     }
 }
 
@@ -188,6 +196,8 @@ fun FeatureSettingsScreen(
 private fun FeatureSettingsContent(
     route: AppRoute.FeatureSettings,
     onBack: () -> Unit,
+    importConfig: ParsedConfig?,
+    onImportClosed: () -> Unit,
 ) {
     val featureId = route.featureId
     val featureObj = remember(featureId) { FeatureRegistry.ALL_FEATURES.find { it.id == featureId } }
@@ -516,6 +526,18 @@ private fun FeatureSettingsContent(
                 )
             }
 
+            val importDescriptor = importConfig?.let { ConfigShareRegistry.descriptorFor(it.featureId) }
+            if (importConfig != null && importDescriptor != null) {
+                key(importConfig) {
+                    ConfigImportSheet(
+                        descriptor = importDescriptor,
+                        config = importConfig,
+                        onDismissRequest = onImportClosed,
+                        onApplied = { onConfigApplied(context, featureId, viewModel, statusBarViewModel) },
+                    )
+                }
+            }
+
             if (showInstructionsSheet) {
                 com.sameerasw.essentials.ui.core.sheets.InstructionsBottomSheet(
                     onDismissRequest = { showInstructionsSheet = false },
@@ -663,6 +685,14 @@ private fun FeatureSettingsContent(
                             resId = featureObj.animationRes,
                             height = headerHeight,
                             modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                    }
+
+                    if (ConfigShareRegistry.descriptorFor(featureId) != null) {
+                        val hasHeader = featureObj != null && featureObj.animationRes != 0
+                        ConfigGalleryChip(
+                            featureId = featureId,
+                            visible = if (hasHeader) headerHeight == maxHeaderHeight else headerHeight > minHeaderHeight,
                         )
                     }
 

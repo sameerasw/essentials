@@ -160,9 +160,10 @@ object ShellUtils {
         } catch (e: SecurityException) {
             if (!hasPermission(context)) return false
         }
-        val quoted = "'" + value.replace("'", "'\\''") + "'"
-        return runCommandWithOutput(context, "settings put global $key $quoted", notifyOnError = false) != null
+        return runCommandWithOutput(context, "settings put global $key ${quoteArg(value)}", notifyOnError = false) != null
     }
+
+    fun quoteArg(value: String): String = "'" + value.replace("'", "'\\''") + "'"
 
     fun runCommandWithOutput(
         context: Context,

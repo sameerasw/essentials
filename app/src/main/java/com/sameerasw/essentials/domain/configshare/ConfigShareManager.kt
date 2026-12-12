@@ -1,8 +1,8 @@
 package com.sameerasw.essentials.domain.configshare
 
 import android.content.Context
+import android.os.Build
 import com.google.gson.Gson
-import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -19,13 +19,7 @@ object ConfigShareManager {
     const val SCHEMA = 1
     const val MAX_BYTES = 256 * 1024
     private const val MAX_KEYS = 600
-    private const val MAX_STRING = 16_000
-    private const val MAX_SET_SIZE = 200
-    private const val MAX_NUMBER = 1_000_000.0
 
-    private val keyRegex = Regex("^[a-z0-9_@x]{1,120}$")
-    private val colorRegex = Regex("^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
-    private val colorTokenRegex = Regex("^[a-z_]{1,32}$")
     private val gson = Gson()
 
     fun fileName(descriptor: ConfigShareDescriptor): String {
@@ -45,6 +39,7 @@ object ConfigShareManager {
         context: Context,
         descriptor: ConfigShareDescriptor,
         selectedSections: Set<String>,
+        includeDevice: Boolean = false,
     ): String {
         val prefs = context.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
         val data = linkedMapOf<String, Map<String, Any>>()
@@ -52,18 +47,8 @@ object ConfigShareManager {
         prefs.all.toSortedMap().forEach { (key, value) ->
             val section = descriptor.sectionOf(key) ?: return@forEach
             if (section !in selectedSections || value == null) return@forEach
-            val type =
-                when (value) {
-                    is Boolean -> "Boolean"
-                    is Int -> "Int"
-                    is Long -> "Long"
-                    is Float -> "Float"
-                    is String -> "String"
-                    is Set<*> -> "StringSet"
-                    else -> return@forEach
-                }
-            val clean = sanitize(key, type, gson.toJsonTree(value), prefs.all[key]) ?: return@forEach
-            data[key] = mapOf("type" to type, "value" to clean)
+            val clean = sanitize(key, gson.toJsonTree(value), value) ?: return@forEach
+            data[key] = mapOf("type" to (typeName(clean) ?: return@forEach), "value" to clean)
             included += section
         }
         val root =
@@ -77,6 +62,7 @@ object ConfigShareManager {
                 "sections" to descriptor.sections.map { it.id }.filter { it in included },
                 "data" to data,
             )
+        if (includeDevice) root["device"] = deviceDetails(context)
         return gson.newBuilder().setPrettyPrinting().create().toJson(root)
     }
 
@@ -106,6 +92,22 @@ object ConfigShareManager {
 
     fun parse(
         context: Context,
+        text: String,
+    ): ConfigParseResult {
+        val featureId =
+            try {
+                (JsonParser.parseString(text) as? JsonObject)?.optString("feature")
+            } catch (e: Exception) {
+                null
+            } ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        val descriptor =
+            ConfigShareRegistry.descriptorFor(featureId)
+                ?: return ConfigParseResult.Failure(ConfigParseError.NEWER_SCHEMA)
+        return parse(context, descriptor, text)
+    }
+
+    fun parse(
+        context: Context,
         descriptor: ConfigShareDescriptor,
         text: String?,
     ): ConfigParseResult {
@@ -118,8 +120,7 @@ object ConfigShareManager {
             } ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
 
         if (root.optString("format") != FORMAT) return ConfigParseResult.Failure(ConfigParseError.INVALID)
-        val schema = root.get("schema")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt
-            ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        val schema = root.optInt("schema") ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
         if (schema > SCHEMA) return ConfigParseResult.Failure(ConfigParseError.NEWER_SCHEMA)
         if (root.optString("feature") != descriptor.featureId) return ConfigParseResult.Failure(ConfigParseError.WRONG_FEATURE)
         val data = root.get("data") as? JsonObject ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
@@ -132,9 +133,8 @@ object ConfigShareManager {
             if (descriptor.prefixes.none { key.startsWith(it) }) return@forEach
             val section = descriptor.sectionOf(key) ?: return@forEach
             val obj = element as? JsonObject ?: return@forEach
-            val type = obj.optString("type") ?: return@forEach
             val value = obj.get("value") ?: return@forEach
-            val clean = sanitize(key, type, value, local[key]) ?: return@forEach
+            val clean = sanitize(key, value, local[key]) ?: return@forEach
             bySection.getOrPut(section) { linkedMapOf() }[key] = clean
         }
         if (bySection.isEmpty()) return ConfigParseResult.Failure(ConfigParseError.EMPTY)
@@ -145,8 +145,14 @@ object ConfigShareManager {
             ParsedConfig(
                 featureId = descriptor.featureId,
                 appVersionName = root.optString("appVersionName")?.take(32) ?: "?",
-                appVersionCode = root.get("appVersionCode")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt ?: 0,
+                appVersionCode = root.optInt("appVersionCode") ?: 0,
                 createdAt = root.optString("createdAt")?.take(40) ?: "",
+                deviceName =
+                    (root.get("device") as? JsonObject)
+                        ?.let { listOfNotNull(it.optString("brand"), it.optString("model")) }
+                        ?.joinToString(" ")
+                        ?.take(80)
+                        ?.ifBlank { null },
                 entriesBySection = ordered,
             ),
         )
@@ -179,64 +185,37 @@ object ConfigShareManager {
         return count
     }
 
+    private fun deviceDetails(context: Context): Map<String, String> =
+        mapOf(
+            "brand" to Build.MANUFACTURER.replaceFirstChar { it.titlecase(Locale.US) },
+            "model" to Build.MODEL,
+            "android" to Build.VERSION.RELEASE,
+            "screen" to SettingsRepository(context).getDisplayProfileId(),
+        )
+
     private fun sanitize(
         key: String,
-        type: String,
         value: JsonElement,
         localValue: Any?,
     ): Any? {
-        if (!keyRegex.matches(key)) return null
-        val target =
-            when (localValue) {
-                null -> type
-                is Boolean -> "Boolean"
-                is Int -> "Int"
-                is Long -> "Long"
-                is Float -> "Float"
-                is String -> "String"
-                is Set<*> -> "StringSet"
-                else -> return null
-            }
-        val isNumeric = { t: String -> t == "Int" || t == "Long" || t == "Float" }
-        if (target != type && !(isNumeric(target) && isNumeric(type))) return null
-
-        return when (target) {
-            "Boolean" ->
-                if (value.isJsonPrimitive && value.asJsonPrimitive.isBoolean) value.asBoolean else null
-            "Int", "Long", "Float" -> {
-                if (!value.isJsonPrimitive || !value.asJsonPrimitive.isNumber) return null
-                val d = value.asDouble
-                if (d.isNaN() || d.isInfinite() || kotlin.math.abs(d) > MAX_NUMBER) return null
-                when (target) {
-                    "Int" -> d.toInt()
-                    "Long" -> d.toLong()
-                    else -> d.toFloat()
-                }
-            }
-            "String" -> {
-                if (!value.isJsonPrimitive || !value.asJsonPrimitive.isString) return null
-                val s = value.asString
-                if (!cleanString(s)) return null
-                if (key.contains("color") && s.isNotEmpty() && !colorRegex.matches(s) && !colorTokenRegex.matches(s)) return null
-                s
-            }
-            "StringSet" -> {
-                val arr = value as? JsonArray ?: return null
-                if (arr.size() > MAX_SET_SIZE) return null
-                val out = linkedSetOf<String>()
-                for (item in arr) {
-                    if (!item.isJsonPrimitive || !item.asJsonPrimitive.isString) return null
-                    val s = item.asString
-                    if (!cleanString(s)) return null
-                    out += s
-                }
-                out
-            }
-            else -> null
-        }
+        val clean = SharedSettingSchema.clean(key, value) ?: return null
+        // Another feature can own the same key with a different type, so never change a stored type
+        return clean.takeIf { localValue == null || typeName(localValue) == typeName(clean) }
     }
 
-    private fun cleanString(s: String): Boolean = s.length <= MAX_STRING && s.none { it < ' ' }
+    private fun typeName(value: Any): String? =
+        when (value) {
+            is Boolean -> "Boolean"
+            is Int -> "Int"
+            is Long -> "Long"
+            is Float -> "Float"
+            is String -> "String"
+            is Set<*> -> "StringSet"
+            else -> null
+        }
+
+    private fun JsonObject.optInt(name: String): Int? =
+        get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asDouble?.toInt()
 
     private fun JsonObject.optString(name: String): String? =
         get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString

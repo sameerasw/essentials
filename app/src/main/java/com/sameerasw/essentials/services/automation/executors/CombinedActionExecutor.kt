@@ -1040,10 +1040,9 @@ object CombinedActionExecutor {
                                     Action.SettingsTable.SECURE -> "secure"
                                     Action.SettingsTable.GLOBAL -> "global"
                                 }
-                            val safeValue = if (entry.value.contains(" ")) "\"${entry.value}\"" else entry.value
                             ShellUtils.runCommand(
                                 context,
-                                "settings put $tableArg ${entry.key} $safeValue",
+                                "settings put $tableArg ${ShellUtils.quoteArg(entry.key)} ${ShellUtils.quoteArg(entry.value)}",
                                 featureName = context.getString(action.title),
                             )
                         }
