@@ -1893,7 +1893,7 @@
     <string name="island_section_interactions">Взаимодействия</string>
     <string name="island_section_gestures">Жесты</string>
     <string name="island_section_expanded">Расширенный остров</string>
-    <string name="island_section_landscape">Альбомная ориентация и вырез</string>
+    <string name="island_section_landscape">Пейзаж</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Разрешить вложение файлов приложения</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1955,7 +1955,7 @@
     <string name="island_expanded_bottom_padding_title">Отступ снизу в развёрнутом виде</string>
     <string name="island_border_outline_title">Контур границы</string>
     <string name="island_border_outline_desc">Рисует тонкую обводку вокруг острова</string>
-    <string name="island_pulse_shadow_title">Пульсация при оповещениях</string>
+    <string name="island_pulse_shadow_title">Пульсация при уведомлении</string>
     <string name="island_pulse_shadow_desc">Кратковременно светится за островом в цвет приложения</string>
     <string name="island_show_when_title">Показывать когда</string>
     <string name="island_show_when_unlocked">Разблокировано</string>
@@ -2132,7 +2132,7 @@
     <string name="island_landscape_top_spacing_title">Расстояние от верха</string>
     <string name="island_bond_edge_title">Режим чёлки когда неактивен</string>
     <string name="island_bond_scale_title">Размер чёлки</string>
-    <string name="island_always_bond_title">Вырез в портретной ориентации</string>
+    <string name="island_always_bond_title">Режим чёлки по умолчанию</string>
     <string name="island_bond_keep_gap_title">Расстояние между камерой</string>
     <string name="island_hide_status_bar_title">Скрыть строку состояния</string>
     <string name="island_themed_text_title">Тематический цвет текста</string>
@@ -2327,8 +2327,8 @@
     <string name="shizuku_auth_token_help">В сидзуку, в разделе «Контролирование Shizuku с приложениями автоматизации», откройте «Просмотр интенсивно», скопируйте и вставьте токен авторства из раздела «Дополнительные услуги». Это позволяет Essentials автоматизировать и перезапускать Сидзуку по требованию в таких функциях, как Shut-Up</string>
     <string name="shizuku_auth_token_title">Токен Shizuku</string>
     <string name="external_control_token_title">Токен внешнего управления</string>
-    <string name="btn_import_config">Импортировать Конфиг </string>
-    <string name="btn_export_config">Экспортировать Конфиг </string>
+    <string name="btn_import_config">Импорт Конфига</string>
+    <string name="btn_export_config">Экспорт Конфига</string>
     <string name="settings_translations_section">Переводы</string>
     <string name="translation_logged_in_as">Вход в систему как %1$s</string>
     <string name="label_notify_new_updates">Уведомлять о новых обновлениях </string>
@@ -2756,4 +2756,28 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="app_developer_name">Sameera Wijerathna</string>
+    <string name="app_description">Универсальный набор инструментов для вашего Pixel и Android</string>
+    <string name="developed_by_format">Разработано Sameera
+с ❤️ из 🇱🇰</string>
+    <string name="action_website">Веб-сайт</string>
+    <string name="action_contact">Контакт</string>
+    <string name="action_telegram">Телеграм</string>
+    <string name="action_support">Поддерживать</string>
+    <string name="label_other_apps">Другие приложения</string>
+    <string name="app_airsync">AirSync</string>
+    <string name="app_zenzero">ZenZero</string>
+    <string name="app_canvas">Canvas</string>
+    <string name="app_tasks">Tasks</string>
+    <string name="app_zero">Zero</string>
+    <string name="island_live_updates_count_title">Количество живых уведомлений</string>
+    <string name="island_live_updates_expanded_title">Развернутые живые уведомления</string>
+    <string name="island_line_peek_desc">Уведомления отображаются в свёрнутом виде, затем остров возвращается в компактный вид</string>
+    <string name="island_line_peek_title">Уведомления в свёрнутом виде</string>
+    <string name="island_chips_title">Чипы островка</string>
+    <string name="app_overcast">Overcast</string>
+    <string name="island_media_bubble_wide_title">Вид пилюли</string>
+    <string name="subreddit_description">Это место для обсуждения Essentials и других моих приложений. Присоединяйтесь к сообществу, вносите свой вклад в проекты, получайте помощь и узнавайте что-нибудь новое. ( ´ ▽ ` )ﾉ</string>
+    <string name="label_top_contributors">Лучшие авторы</string>
+    <string name="action_licenses_and_credits">Лицензии</string>
 </resources>
