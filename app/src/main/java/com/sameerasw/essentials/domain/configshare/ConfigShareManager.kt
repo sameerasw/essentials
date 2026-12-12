@@ -200,6 +200,8 @@ object ConfigShareManager {
         val isNumeric = { t: String -> t == "Int" || t == "Long" || t == "Float" }
         if (target != type && !(isNumeric(target) && isNumeric(type))) return null
 
+        if (isActionKey(key) && target != "String") return null
+
         return when (target) {
             "Boolean" ->
                 if (value.isJsonPrimitive && value.asJsonPrimitive.isBoolean) value.asBoolean else null
@@ -217,6 +219,7 @@ object ConfigShareManager {
                 if (!value.isJsonPrimitive || !value.asJsonPrimitive.isString) return null
                 val s = value.asString
                 if (!cleanString(s)) return null
+                if (isActionKey(key)) return SharedActionPolicy.sanitize(s)
                 if (key.contains("color") && s.isNotEmpty() && !colorRegex.matches(s) && !colorTokenRegex.matches(s)) return null
                 s
             }
@@ -235,6 +238,8 @@ object ConfigShareManager {
             else -> null
         }
     }
+
+    private fun isActionKey(key: String): Boolean = key.substringBefore('@').endsWith("_action")
 
     private fun cleanString(s: String): Boolean = s.length <= MAX_STRING && s.none { it < ' ' }
 
