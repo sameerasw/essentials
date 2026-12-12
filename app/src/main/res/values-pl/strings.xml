@@ -2052,4 +2052,6 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="duo_outline_color_light">Light</string>
     <string name="media_output_this_phone">This phone</string>
     <string name="media_output_wired">Wired</string>
+    <string name="btn_import_config">Wczytaj konfigurację</string>
+    <string name="btn_export_config">Eksportuj konfigurację</string>
 </resources>
