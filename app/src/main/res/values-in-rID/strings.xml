@@ -2261,6 +2261,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_secondary_bubble_side_title">Penempatan bubble kedua</string>
     <string name="island_secondary_bubble_split_title">Pisahkan sisi</string>
     <string name="island_show_in_bubble_title">Tampilkan dalam bubble</string>
+    <string name="island_brief_only_title">Hanya tampilkan di ringkasan</string>
     <string name="island_swipe_switch_bubbles_title">Geser untuk ganti bubble</string>
     <string name="island_secondary_bubbles_count_title">Jumlah bubble kedua</string>
     <string name="island_section_hiding">Sembunyikan </string>

@@ -1903,5 +1903,6 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">分列兩側</string>
     <string name="island_show_in_bubble_title">在泡泡中顯示</string>
+    <string name="island_brief_only_title">僅在簡報中顯示</string>
     <string name="island_swipe_switch_bubbles_title">滑動切換泡泡</string>
 </resources>

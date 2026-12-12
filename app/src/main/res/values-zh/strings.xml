@@ -1808,6 +1808,7 @@
     <string name="island_secondary_bubble_title">次级气泡（消息环）</string>
     <string name="island_secondary_bubble_split_title">分列两侧</string>
     <string name="island_show_in_bubble_title">在气泡中显示</string>
+    <string name="island_brief_only_title">仅在简报中显示</string>
     <string name="island_swipe_switch_bubbles_title">滑动切换气泡</string>
     <string name="island_balance_compact_title">视觉上居中对齐</string>
     <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>

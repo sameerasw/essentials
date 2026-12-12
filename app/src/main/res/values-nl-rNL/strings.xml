@@ -2118,5 +2118,6 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">Over beide zijden verdelen</string>
     <string name="island_show_in_bubble_title">In een bubbel tonen</string>
+    <string name="island_brief_only_title">Alleen in overzicht tonen</string>
     <string name="island_swipe_switch_bubbles_title">Vegen om van bubbel te wisselen</string>
 </resources>

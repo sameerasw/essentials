@@ -3925,6 +3925,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_secondary_bubble_side_title">Қосымша көпіршіктің орны</string>
     <string name="island_secondary_bubble_split_title">Екі жаққа бөлу</string>
     <string name="island_show_in_bubble_title">Көпіршікте көрсету</string>
+    <string name="island_brief_only_title">Тек шолуда көрсету</string>
     <string name="island_swipe_switch_bubbles_title">Көпіршіктерді сырғытып ауыстыру</string>
     <string name="island_progress_open">Ашық</string>
     <string name="island_travel_pause">Кідірту</string>

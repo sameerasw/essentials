@@ -3644,6 +3644,7 @@
     <string name="island_secondary_bubble_side_title">Secondary bubble placement</string>
     <string name="island_secondary_bubble_split_title">Split sides</string>
     <string name="island_show_in_bubble_title">Show in a bubble</string>
+    <string name="island_brief_only_title">Only show in brief</string>
     <string name="island_swipe_switch_bubbles_title">Swipe to switch bubbles</string>
     <string name="island_progress_open">Open</string>
     <string name="island_travel_pause">Pause</string>

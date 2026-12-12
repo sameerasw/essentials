@@ -1989,6 +1989,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_secondary_bubble_side_title">Platzierung der sekundären Blase</string>
     <string name="island_secondary_bubble_split_title">Seiten aufteilen</string>
     <string name="island_show_in_bubble_title">In einer Blase anzeigen</string>
+    <string name="island_brief_only_title">Nur im Briefing anzeigen</string>
     <string name="island_swipe_switch_bubbles_title">Wischen zum Wechseln der Blasen</string>
     <string name="island_notif_queue_title">Benachrichtigungswarteschlange</string>
     <string name="island_catch_up_timeout_title">Nachholdauer</string>

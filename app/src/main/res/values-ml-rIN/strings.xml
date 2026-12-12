@@ -2118,5 +2118,6 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">ഇരുവശത്തായി വിഭജിക്കുക</string>
     <string name="island_show_in_bubble_title">ബബിളിൽ കാണിക്കുക</string>
+    <string name="island_brief_only_title">ബ്രീഫിൽ മാത്രം കാണിക്കുക</string>
     <string name="island_swipe_switch_bubbles_title">ബബിൾ മാറ്റാൻ സ്വൈപ്പ് ചെയ്യുക</string>
 </resources>

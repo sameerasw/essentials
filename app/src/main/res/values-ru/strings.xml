@@ -1844,6 +1844,7 @@
     <string name="island_secondary_bubble_side_title">Размещение второго  пузырька</string>
     <string name="island_secondary_bubble_split_title">Разделить по сторонам</string>
     <string name="island_show_in_bubble_title">Показывать в пузырьке</string>
+    <string name="island_brief_only_title">Показывать только в сводке</string>
     <string name="island_swipe_switch_bubbles_title">Смахивание для смены пузырьков</string>
     <string name="island_catch_up_title">Удержание</string>
     <string name="island_catch_up_desc">Держать последнее уведомление в острове дольше</string>

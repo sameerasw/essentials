@@ -2118,5 +2118,6 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">இரு பக்கமாகப் பிரி</string>
     <string name="island_show_in_bubble_title">குமிழில் காட்டு</string>
+    <string name="island_brief_only_title">சுருக்கத்தில் மட்டும் காட்டு</string>
     <string name="island_swipe_switch_bubbles_title">குமிழ்களை மாற்ற ஸ்வைப் செய்க</string>
 </resources>

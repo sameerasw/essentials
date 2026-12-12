@@ -2118,5 +2118,6 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">Répartir des deux côtés</string>
     <string name="island_show_in_bubble_title">Afficher dans une bulle</string>
+    <string name="island_brief_only_title">Afficher uniquement dans le résumé</string>
     <string name="island_swipe_switch_bubbles_title">Balayer pour changer de bulle</string>
 </resources>

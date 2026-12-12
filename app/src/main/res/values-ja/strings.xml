@@ -2027,6 +2027,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_secondary_bubble_side_title">2つ目のバブルの位置</string>
     <string name="island_secondary_bubble_split_title">左右に分割</string>
     <string name="island_show_in_bubble_title">バブルに表示</string>
+    <string name="island_brief_only_title">ブリーフにのみ表示</string>
     <string name="island_swipe_switch_bubbles_title">スワイプでバブルを切り替え</string>
     <string name="island_notif_queue_title">通知キュー</string>
     <string name="island_catch_up_timeout_title">取得遅延</string>

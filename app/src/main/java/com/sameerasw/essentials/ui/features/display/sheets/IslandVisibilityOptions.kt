@@ -98,6 +98,18 @@ fun IslandVisibilityOptions(
                 settings.setIslandRotationMode(entryId, it)
             },
         )
+        var briefOnly by remember(entryId) { mutableStateOf(settings.isIslandBriefOnly(entryId)) }
+        IconToggleItem(
+            iconRes = R.drawable.rounded_calendar_today_24,
+            title = stringResource(R.string.island_brief_only_title),
+            isChecked = briefOnly,
+            enabled = settings.isIslandBriefEnabled(),
+            onCheckedChange = {
+                HapticUtil.performVirtualKeyHaptic(view)
+                briefOnly = it
+                settings.setIslandBriefOnly(entryId, it)
+            },
+        )
         val bubbleSource = entryChipGroup(entryId)
         if (bubbleSource in IslandChips.bubbleable) {
             var bubbled by remember(entryId) { mutableStateOf(settings.isIslandShowInBubble(bubbleSource)) }

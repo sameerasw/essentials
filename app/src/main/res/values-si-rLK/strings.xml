@@ -2118,5 +2118,6 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">දෙපසට බෙදන්න</string>
     <string name="island_show_in_bubble_title">බුබුලක පෙන්වන්න</string>
+    <string name="island_brief_only_title">සාරාංශයේ පමණක් පෙන්වන්න</string>
     <string name="island_swipe_switch_bubbles_title">බුබුලු මාරු කිරීමට ස්වයිප් කරන්න</string>
 </resources>

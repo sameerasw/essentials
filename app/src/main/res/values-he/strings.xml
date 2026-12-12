@@ -1865,5 +1865,6 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">פיצול לשני הצדדים</string>
     <string name="island_show_in_bubble_title">הצגה בבועה</string>
+    <string name="island_brief_only_title">הצגה רק בתקציר</string>
     <string name="island_swipe_switch_bubbles_title">החלקה להחלפת בועות</string>
 </resources>

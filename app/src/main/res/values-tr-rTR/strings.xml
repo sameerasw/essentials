@@ -2119,5 +2119,6 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">Yanlara ayır</string>
     <string name="island_show_in_bubble_title">Baloncukta göster</string>
+    <string name="island_brief_only_title">Yalnızca özette göster</string>
     <string name="island_swipe_switch_bubbles_title">Baloncuk değiştirmek için kaydır</string>
 </resources>

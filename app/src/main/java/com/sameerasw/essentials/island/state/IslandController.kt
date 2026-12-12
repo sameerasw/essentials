@@ -73,6 +73,14 @@ class IslandController(
         recompute()
     }
 
+    private var briefOnlySources: Set<String> = emptySet()
+
+    fun setBriefOnlySources(sources: Set<String>) {
+        if (briefOnlySources == sources) return
+        briefOnlySources = sources
+        recompute()
+    }
+
     fun cycleLive(step: Int) {
         if (liveOrder.size < 2) return
         val moved = liveOrder.removeAt(if (step > 0) 0 else liveOrder.lastIndex)
@@ -338,7 +346,7 @@ class IslandController(
     }
 
     fun expand(itemKey: String, sticky: Boolean = false) {
-        val item = allItems()[itemKey] ?: return
+        val item = allItems(includeBriefOnly = true)[itemKey] ?: return
         if (item.expanded == null || suppressed) return
         cancelPeek()
         expandedKey = itemKey
@@ -413,13 +421,14 @@ class IslandController(
         expandedKey = null
     }
 
-    private fun allItems(): Map<String, IslandItem> =
+    private fun allItems(includeBriefOnly: Boolean = false): Map<String, IslandItem> =
         itemsBySource
             .flatMap { (source, items) ->
                 val visible = items
                     .filter { allowedByVisibilityRules(it.priorityGroup ?: source, it) }
                     .map { item -> chipOverrides[item.priorityGroup ?: source]?.takeIf { it != item.chip }?.let(item::withChip) ?: item }
                     .filter { !isUpdateOnly(source, it) || it.key in revealTimers }
+                    .filter { includeBriefOnly || it.key == expandedKey || (it.priorityGroup ?: source) !in briefOnlySources }
                 val hideHere = hiddenPackage != null && hiddenSources?.contains(source) != false
                 if (hideHere) visible.filter { it.sourcePackage != hiddenPackage } else visible
             }
@@ -544,7 +553,8 @@ class IslandController(
         } else {
             arrangement.visibleItems + listOfNotNull(bubbleOwner?.key, mediaItem?.key.takeIf { mediaBubble != null }, focusedKey) + chipKeys
         }
-        IslandItemsState.publish(items, shownKeys)
+        val briefOnly = if (suppressed || briefOnlySources.isEmpty()) emptyMap() else allItems(includeBriefOnly = true) - items.keys
+        IslandItemsState.publish(items + briefOnly, shownKeys, briefOnly.keys)
         IslandItemsState.publishPresence(itemsBySource, shownKeys)
         if (previous != stage) onStageChanged?.invoke(stage)
         onStateChanged?.invoke(_state.value)

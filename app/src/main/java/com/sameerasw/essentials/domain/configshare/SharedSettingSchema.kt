@@ -162,6 +162,7 @@ object SharedSettingSchema {
                     "rotation_mode_$id" to choice("default", "portrait", "landscape"),
                     "lock_mode_$id" to choice("always", "unlocked", "unlocked_keyguard", "locked"),
                     "chip_$id" to Bool,
+                    "brief_only_$id" to Bool,
                 )
             }
 

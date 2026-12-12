@@ -471,6 +471,12 @@ class IslandCoordinator(
             }
         }
         controller.setBubbledSources(IslandChips.bubbleable.filterTo(HashSet()) { settings.isIslandShowInBubble(it) })
+        val briefOnly = if (settings.isIslandBriefEnabled()) {
+            entries.filter { (entryId, _) -> settings.isIslandBriefOnly(entryId) }.flatMapTo(HashSet()) { it.second }
+        } else {
+            HashSet()
+        }
+        controller.setBriefOnlySources(briefOnly)
         val keyguardLocked = keyguardManager?.isKeyguardLocked == true
         controller.setVisibilityRules(
             onLauncher, isLandscape, launcherModes, rotationModes, chipOverrides,
@@ -1199,6 +1205,8 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_ROTATION_MODE_PREFIX,
             SettingsRepository.KEY_ISLAND_LOCK_MODE_PREFIX,
             SettingsRepository.KEY_ISLAND_CHIP_PREFIX,
+            SettingsRepository.KEY_ISLAND_BRIEF_ONLY_PREFIX,
+            SettingsRepository.KEY_ISLAND_BRIEF_ENABLED,
             SettingsRepository.KEY_ISLAND_BUBBLE_PREFIX,
         )
         val CONFIG_KEYS = setOf(

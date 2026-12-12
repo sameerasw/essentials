@@ -2120,5 +2120,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_secondary_bubble_split_title">Dividir en lados</string>
     <string name="island_show_in_bubble_title">Mostrar en una burbuja</string>
+    <string name="island_brief_only_title">Mostrar solo en el resumen</string>
     <string name="island_swipe_switch_bubbles_title">Deslizar para cambiar de burbuja</string>
 </resources>

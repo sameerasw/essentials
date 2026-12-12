@@ -24,8 +24,8 @@ object IslandItemsState {
         if (presence.value != result) presence.value = result
     }
 
-    fun publish(items: Map<String, IslandItem>, shownKeys: Set<String>) {
-        val candidates = items.values.filter { it.key !in EXCLUDED && (it.compactVisible || it.line != null) }
+    fun publish(items: Map<String, IslandItem>, shownKeys: Set<String>, briefOnlyKeys: Set<String> = emptySet()) {
+        val candidates = items.values.filter { it.key !in EXCLUDED && (it.compactVisible || it.line != null || it.key in briefOnlyKeys) }
         val shown = candidates.filter { it.key in shownKeys }.sortedBy { it.effectivePriority }
         val hidden = candidates.filter { it.key !in shownKeys }.sortedBy { it.effectivePriority }
         entries.value = shown.map { IslandItemEntry(it, true) } + hidden.map { IslandItemEntry(it, false) }
