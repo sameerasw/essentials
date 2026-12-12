@@ -285,7 +285,6 @@ fun IslandStackOverlap(
                     val isDot = dotMode && entry.icon.key == OVERFLOW_KEY
                     val boxSize = if (isDot) dotBox(size) else size
                     val boxWidth = boxSize * entry.icon.widthFactor.coerceAtLeast(1f)
-                    // A wide pill narrows to a circle while the island is swiped away
                     fun liveWidth() = lerp(boxWidth, boxSize, dismissPull().coerceIn(0f, 1f))
                     val widePrefix = if (present) order.take(index).fold(0.dp) { acc, icon -> acc + size * (icon.widthFactor - 1f).coerceAtLeast(0f) } else 0.dp
                     val target = if (present) {

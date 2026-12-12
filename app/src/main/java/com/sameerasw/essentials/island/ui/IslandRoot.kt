@@ -774,7 +774,7 @@ private fun IslandRootContent(
     LaunchedEffect(stage == IslandStage.Hidden) {
         if (inspection) return@LaunchedEffect
         if (stage != IslandStage.Hidden) {
-            launch { vanish.animateTo(0f, motionTween(VANISH_MS)) }
+            vanish.snapTo(0f)
             launch { dismissPull.animateTo(0f, IslandMotion.sizeFloat()) }
             squash.animateTo(0f, IslandMotion.sizeFloat())
             return@LaunchedEffect
@@ -863,7 +863,6 @@ private fun IslandRootContent(
         }
     }
     fun pulledBubbleX(slot: IslandBubbleSlot, x: Int): Int = lerp(x, cameraBubbleX(slot), dismissPull.value.coerceIn(0f, 1f))
-    // With no pill to sit beside, two bubbles share the center instead of stacking on it
     fun bubbleOnlyX(slot: IslandBubbleSlot): Float {
         val partner = if (slot === mainSlot) splitSlot else mainSlot
         val centered = windowWidth / 2f - slot.widthLive() / 2f
@@ -1483,7 +1482,9 @@ private fun IslandRootContent(
                 }
                 .offset { IntOffset(shake.value.roundToInt(), (-edgeShift.floatValue - surfaceTopPx * bond - hideLift()).roundToInt()) }
                 .compactJelly(jelly, jellyRangePx)
-                .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f)) { dismissPull.value <= 0f }
+                .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f)) {
+                    dismissPull.value <= 0f && (squash.value <= 0f || currentState.stage == IslandStage.Hidden)
+                }
                 .graphicsLayer {
                     scaleX = 1f - vanish.value
                     scaleY = 1f - vanish.value

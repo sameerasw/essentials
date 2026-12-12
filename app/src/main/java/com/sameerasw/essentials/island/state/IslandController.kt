@@ -450,7 +450,6 @@ class IslandController(
         val hubOnRight = bubbleOnRight && center
         val leftWidth = if (hubOnRight) activityWidth else hubWidth
         val rightWidth = if (hubOnRight) hubWidth else activityWidth
-        // The layout engine only weighs a bubble on the left, so mirror when the right one is wider
         val mirrored = center && if (leftWidth != rightWidth) rightWidth > leftWidth else bubbleOnRight
         fun CompactArrangement.flipped() = if (mirrored) CompactArrangement(after, before, visibleItems) else this
         val bubbleCount = listOfNotNull(hub, activities).size
