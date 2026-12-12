@@ -57,6 +57,7 @@ class IslandController(
     var chipsEnabled: Boolean = false
     var secondaryBubbleEnabled: Boolean = true
     var secondaryBubbleMax: Int = 0
+    var liveBubbleMax: Int = OVERLAP_MAX
     var bubbleOnRight: Boolean = false
     var splitBubbles: Boolean = false
     var swipeSwitch: Boolean = true
@@ -70,9 +71,9 @@ class IslandController(
         recompute()
     }
 
-    fun cycleLive() {
+    fun cycleLive(step: Int) {
         if (liveOrder.size < 2) return
-        liveOrder.add(liveOrder.removeAt(0))
+        if (step > 0) liveOrder.add(liveOrder.removeAt(0)) else liveOrder.add(0, liveOrder.removeAt(liveOrder.lastIndex))
         recompute()
     }
     private var feedbackActive = false
@@ -580,8 +581,16 @@ class IslandController(
         val live = ordered(entries)
         val notifications = owner?.sideBubble?.takeIf { it.priority != SideBubblePriority.PROGRESS }
         val front = live.first()
-        val icons = listOf(front.wide ?: front.narrow) + live.drop(1).map { it.narrow } + notifications?.icons.orEmpty()
-        val cap = overlapSlots(icons, secondaryBubbleMax.takeIf { it > 0 } ?: OVERLAP_MAX)
+        val liveIcons = listOf(front.wide ?: front.narrow) + live.drop(1).take(liveBubbleMax - 1).map { it.narrow }
+        val icons = liveIcons + notifications?.icons.orEmpty()
+        val notificationCount = notifications?.icons?.size ?: 0
+        val liveSlots = liveIcons.size + liveIcons.count { it.widthFactor > 1f }
+        val maxIcons = when {
+            notificationCount == 0 -> liveSlots
+            secondaryBubbleMax > 0 -> liveSlots + minOf(notificationCount, secondaryBubbleMax)
+            else -> 0
+        }
+        val cap = overlapSlots(icons, maxIcons.takeIf { it > 0 } ?: (liveSlots + OVERLAP_MAX))
         val shown = icons.size.coerceIn(1, cap)
         val overflow = if (icons.size > cap && notifications?.overflow != QueueOverflow.None) 0.3f else 0f
         val wide = icons.take(shown).sumOf { (it.widthFactor - 1f).coerceAtLeast(0f).toDouble() }.toFloat()
@@ -591,11 +600,11 @@ class IslandController(
             onOpen = notifications?.onOpen ?: front.narrow.onSelect ?: {},
             icons = icons,
             onDismiss = notifications?.onDismiss,
-            maxIcons = secondaryBubbleMax,
+            maxIcons = maxIcons,
             overflow = notifications?.overflow ?: QueueOverflow.Number,
             cells = cells,
-            liveCount = live.size,
-            onCycle = if (swipeSwitch && live.size > 1) ({ cycleLive() }) else null,
+            liveCount = liveIcons.size,
+            onCycle = if (swipeSwitch && live.size > 1) ::cycleLive else null,
         )
     }
 

@@ -164,7 +164,6 @@ class ProgressPlugin : BaseIslandPlugin() {
         val indeterminate = d.isIndeterminate
         val bubbles = bubblesMode()
         val expandedLead = settings.isIslandLiveUpdatesExpandedEnabled()
-        val shown = all.take(settings.getIslandLiveUpdatesCount())
         publish(
             IslandItem(
                 key = ITEM_KEY,
@@ -201,7 +200,7 @@ class ProgressPlugin : BaseIslandPlugin() {
                     SideBubble(
                         priority = SideBubblePriority.PROGRESS,
                         onOpen = { select(d.key) },
-                        icons = shown.map { entry ->
+                        icons = all.map { entry ->
                             val glyph = if (entry.iconIsGlyph) icons[entry.key]?.second else themed[entry.packageName]
                             val ringIcon = glyph ?: icons[entry.key]?.second
                             StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true) { size ->
@@ -209,7 +208,7 @@ class ProgressPlugin : BaseIslandPlugin() {
                             }
                         },
                         soloIcons = if (expandedLead) {
-                            shown.map { entry ->
+                            all.map { entry ->
                                 val glyph = if (entry.iconIsGlyph) icons[entry.key]?.second else themed[entry.packageName]
                                 val ringIcon = glyph ?: icons[entry.key]?.second
                                 StackIcon(entry.key, onSelect = { select(entry.key) }, fill = true, widthFactor = PILL_WIDTH) { size ->

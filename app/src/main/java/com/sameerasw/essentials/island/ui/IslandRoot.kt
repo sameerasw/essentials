@@ -1397,12 +1397,15 @@ private fun IslandRootContent(
                                 var travelled = 0f
                                 var crossed = false
                                 var onLive = false
+                                var onWide = false
                                 var cycling: Boolean? = null
                                 detectHorizontalDragGestures(
                                     onDragStart = { start ->
                                         val icons = liveBubble.icons
                                         val fromCamera = if (slot.right) start.x else size.width - start.x
-                                        val liveWidth = (icons.firstOrNull()?.widthFactor ?: 1f) + 0.55f * (liveBubble.liveCount - 1)
+                                        val frontFactor = icons.firstOrNull()?.widthFactor ?: 1f
+                                        val liveWidth = frontFactor + 0.55f * (liveBubble.liveCount - 1)
+                                        onWide = frontFactor > 1f && fromCamera <= frontFactor * size.height
                                         onLive = liveBubble.onCycle != null && fromCamera <= liveWidth * size.height
                                         cycling = null
                                         tracker.resetTracking()
@@ -1411,21 +1414,20 @@ private fun IslandRootContent(
                                         crossed = false
                                     },
                                     onHorizontalDrag = { change, amount ->
-                                        val swapping = cycling ?: (onLive && amount * towardCamera < 0f)
-                                        cycling = swapping
-                                        if (swapping) {
+                                        if (onLive) {
+                                            cycling = true
                                             change.consume()
                                             travelled -= amount * towardCamera
-                                            val now = travelled > threshold
+                                            val now = abs(travelled) > threshold
                                             if (now != crossed) {
                                                 crossed = now
                                                 if (now) IslandHaptics.thresholdReached(context) else IslandHaptics.thresholdLeft(context)
                                             }
-                                            val give = (travelled * 0.3f).coerceIn(0f, 10.dp.toPx())
+                                            val give = (travelled * 0.3f).coerceIn(-10.dp.toPx(), 10.dp.toPx())
                                             scope.launch { dragX.snapTo(-towardCamera * give) }
                                             return@detectHorizontalDragGestures
                                         }
-                                        val toIsland = islandSwipe ?: (spec.swipeDismiss && stage == IslandStage.Compact && amount * towardCamera > 0f)
+                                        val toIsland = islandSwipe ?: (!onWide && spec.swipeDismiss && stage == IslandStage.Compact && amount * towardCamera > 0f)
                                         islandSwipe = toIsland
                                         if (toIsland) {
                                             change.consume()
@@ -1447,7 +1449,7 @@ private fun IslandRootContent(
                                     },
                                     onDragEnd = {
                                         if (cycling == true) {
-                                            if (travelled > threshold) liveBubble.onCycle?.invoke()
+                                            if (abs(travelled) > threshold) liveBubble.onCycle?.invoke(if (travelled > 0f) -1 else 1)
                                             scope.launch { dragX.animateTo(0f, IslandMotion.float()) }
                                             return@detectHorizontalDragGestures
                                         }

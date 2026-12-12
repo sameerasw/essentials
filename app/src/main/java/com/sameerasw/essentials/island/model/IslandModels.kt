@@ -120,7 +120,7 @@ class SideBubble(
     val cells: Int = 1,
     val soloIcons: List<StackIcon>? = null,
     val liveCount: Int = 0,
-    val onCycle: (() -> Unit)? = null,
+    val onCycle: ((step: Int) -> Unit)? = null,
 )
 
 object SideBubblePriority {
