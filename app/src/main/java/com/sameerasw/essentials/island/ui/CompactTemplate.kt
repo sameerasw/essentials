@@ -349,7 +349,7 @@ fun CompactTemplate(
         val reserveLeft = (if (bubbleOnRight) 0 else hubReserve) + (if (splitOnRight) 0 else activityReserve)
         val reserveRight = (if (bubbleOnRight) hubReserve else 0) + (if (splitOnRight) activityReserve else 0)
         fun bodyLimit(limit: Int, taken: Int) = if (limit == Int.MAX_VALUE) limit else (limit - taken).coerceAtLeast(0)
-        val symmetric = spec.splitBubbles && centered
+        val symmetric = spec.splitBubbles && centered && state.splitBubble != null
         val roomLeft = bodyLimit(limitLeft, reserveLeft)
         val roomRight = bodyLimit(limitRight, reserveRight)
         val bodyLimitLeft = if (symmetric) minOf(roomLeft, roomRight) else roomLeft

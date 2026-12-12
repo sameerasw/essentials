@@ -454,10 +454,16 @@ class IslandController(
         }
         val anchor = anchorProvider()
         val center = anchor == CameraAnchor.Center
-        val split = splitBubbles && secondaryBubbleEnabled && center
         val mediaItem = items.values.firstOrNull { it.sideBubble?.priority == SideBubblePriority.MEDIA }
-        val mediaBubble = mediaItem?.sideBubble?.takeIf { secondaryBubbleEnabled && (split || !liveProgress) }
-        val bubbleOwner = items.values
+        val chips = if (secondaryBubbleEnabled) {
+            bubbledSources.flatMap { itemsBySource[it].orEmpty() }
+                .mapNotNull { items[it.key] }
+                .filter { it.compactVisible && it.compact.isNotEmpty() && it.sideBubble == null }
+                .sortedBy { it.effectivePriority }
+        } else {
+            emptyList()
+        }
+        fun ownerFor(split: Boolean): IslandItem? = items.values
             .filter { secondaryBubbleEnabled && it.sideBubble != null && it.sideBubble.priority != SideBubblePriority.MEDIA }
             .filter { !split || it.sideBubble!!.priority != SideBubblePriority.PROGRESS }
             .sortedBy { it.sideBubble!!.priority }
@@ -469,14 +475,11 @@ class IslandController(
                         it.sideBubble?.whenOccupiedOnly != true
                 }
             }
-        val chips = if (secondaryBubbleEnabled) {
-            bubbledSources.flatMap { itemsBySource[it].orEmpty() }
-                .mapNotNull { items[it.key] }
-                .filter { it.compactVisible && it.compact.isNotEmpty() && it.sideBubble == null }
-                .sortedBy { it.effectivePriority }
-        } else {
-            emptyList()
-        }
+        val hasLive = liveProgress || mediaItem?.sideBubble?.icons?.isNotEmpty() == true || chips.isNotEmpty()
+        val notificationOwner = if (splitBubbles && secondaryBubbleEnabled && center && hasLive) ownerFor(true) else null
+        val split = notificationOwner != null
+        val mediaBubble = mediaItem?.sideBubble?.takeIf { secondaryBubbleEnabled && (split || !liveProgress) }
+        val bubbleOwner = notificationOwner ?: ownerFor(false)
         val chipKeys = chips.mapTo(HashSet()) { it.key }
         val merged = mergedBubble(items, bubbleOwner.takeUnless { split }, mediaBubble, chips)
         val usesBubbleOnly = (split || merged == null) && bubbleOwner?.sideBubble?.whenOccupiedOnly == true

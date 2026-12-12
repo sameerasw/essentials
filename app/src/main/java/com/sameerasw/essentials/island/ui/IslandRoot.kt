@@ -655,7 +655,7 @@ private fun IslandRootContent(
     val hasCompactCells = state.arrangement.before.isNotEmpty() || state.arrangement.after.isNotEmpty()
     val bubbleOnlyLayout = !hasCompactCells && spec.cameraPresence <= 0f
     val bubbleRight = spec.growDirection > 0 || (spec.growDirection == 0 && spec.bubbleOnRight)
-    val splitSides = spec.splitBubbles && spec.growDirection == 0
+    val splitSides = spec.splitBubbles && spec.growDirection == 0 && state.splitBubble != null
 
     @Composable
     fun rememberBubbleSlot(
@@ -813,6 +813,11 @@ private fun IslandRootContent(
         motionSpring(Spring.DampingRatioNoBouncy, 300f),
         label = "splitBlend",
     )
+    val splitAmount by animateFloatAsState(
+        if (splitSides) 1f else 0f,
+        motionSpring(Spring.DampingRatioNoBouncy, 300f),
+        label = "splitAmount",
+    )
     val slackAnim = remember { Animatable(slackTarget.toFloat()) }
     LaunchedEffect(slackTarget) {
         if (inspection) slackAnim.snapTo(slackTarget.toFloat()) else slackAnim.animateTo(slackTarget.toFloat(), IslandMotion.smoothSpatial())
@@ -822,14 +827,14 @@ private fun IslandRootContent(
         motionSpring(Spring.DampingRatioNoBouncy, 300f),
         label = "unbalancedShift",
     )
-    fun restingShiftPx(): Float {
-        if (splitSides) return 0f
+    fun unsplitShiftPx(): Float {
         if (spec.balanceCompact && spec.growDirection == 0 && slotProgress(splitSlot) > 0.001f) {
             val balance = slots.sumOf { ((bubbleGapPx + it.widthLive()) * slotProgress(it) * (1f - 2f * it.side()) / 2f).toDouble() }
             return balance.toFloat() * splitBlend
         }
         return maxOf(slotProgress(mainSlot), unbalancedShift) * slackAnim.value / 2f * balanceSign()
     }
+    fun restingShiftPx(): Float = unsplitShiftPx() * (1f - splitAmount.coerceIn(0f, 1f))
     val lineShift = remember { Animatable(0f) }
     val shiftHold = remember { FloatArray(1) }
     fun widthProgress(): Float = ((squash.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
