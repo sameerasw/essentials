@@ -34,6 +34,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.sameerasw.essentials.island.gestures.IslandSlideFeedback
 import com.sameerasw.essentials.island.gestures.SlideFeedback
+import com.sameerasw.essentials.island.state.IslandStillness
 import com.sameerasw.essentials.island.ui.components.EqualizerBars
 import com.sameerasw.essentials.island.ui.components.MediaArtCue
 import com.sameerasw.essentials.island.ui.components.TrackSkipPill
@@ -59,6 +60,8 @@ class MediaPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE_WIDE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE_FILL_ART,
+        SettingsRepository.KEY_ISLAND_PREFER_STILL,
+        SettingsRepository.KEY_ISLAND_STILL_HIDE_MEDIA_ICON,
     )
 
     private val ART_RETRY_DELAYS_MS = longArrayOf(1500L, 3000L)
@@ -222,6 +225,9 @@ class MediaPlugin : BaseIslandPlugin() {
         }
     }
 
+    private fun hideEqualizer() =
+        IslandStillness.isStill && settings.isIslandPreferStillEnabled() && settings.isIslandStillHideMediaIconEnabled()
+
     private fun artAccent(t: Track): Color? =
         if (settings.isIslandMediaUseArtColorEnabled()) t.accent?.let { Color(it) } else null
 
@@ -249,6 +255,7 @@ class MediaPlugin : BaseIslandPlugin() {
         val canSkipBack = supportsAction(controller, PlaybackState.ACTION_SKIP_TO_PREVIOUS)
         val canSkipForward = supportsAction(controller, PlaybackState.ACTION_SKIP_TO_NEXT)
         val stack = sessionStack(controller)
+        val hideEqualizer = hideEqualizer()
         val actions = MediaActions(
             playPause = { togglePlay() },
             next = { active?.transportControls?.skipToNext() },
@@ -272,7 +279,7 @@ class MediaPlugin : BaseIslandPlugin() {
                 expandedParticles = true,
                 priority = IslandPriority.MEDIA,
                 placement = CompactPlacement.Dynamic,
-                compact = listOf(
+                compact = listOfNotNull(
                     CompactCell("media.art") { MediaArtCue(t.artwork, mediaAccent(artAccent), 22.dp) },
                     CompactCell("media.eq") {
                         val slide by IslandSlideFeedback.state.collectAsState()
@@ -282,13 +289,13 @@ class MediaPlugin : BaseIslandPlugin() {
                         } else {
                             EqualizerBars(isPlaying, mediaAccent(artAccent))
                         }
-                    },
+                    }.takeUnless { hideEqualizer },
                 ),
                 line = LineContent(
                     icon = { IslandBitmap(t.artwork, 24.dp, circle = true) },
                     start = t.artist,
                     end = t.title,
-                    endSlot = { EqualizerBars(isPlaying, mediaAccent(artAccent)) },
+                    endSlot = if (hideEqualizer) null else ({ EqualizerBars(isPlaying, mediaAccent(artAccent)) }),
                 ),
                 expanded = ExpandedContent { scope ->
                     MediaExpanded(t.title, t.artist, t.artwork, mediaAccent(t.accent?.let { Color(it) }), isPlaying, isLiked, actions, scope, canSkipBack = canSkipBack, canSkipForward = canSkipForward, packageName = t.packageName, style = playerStyle)
@@ -317,7 +324,8 @@ class MediaPlugin : BaseIslandPlugin() {
         val round = StackIcon("media.bubble", onSelect = open, fill = true) { size ->
             MediaBubbleRing(art, playing, progress, mediaAccent(artAccent), size)
         }
-        val wide = if (settings.isIslandMediaBubbleWideEnabled()) {
+        // Without the bars the wide pill has nothing next to the art
+        val wide = if (settings.isIslandMediaBubbleWideEnabled() && (fillArt || !hideEqualizer())) {
             listOf(
                 StackIcon("media.bubble", onSelect = open, fill = true, widthFactor = MEDIA_PILL_WIDTH) { size ->
                     MediaBubblePill(art, playing, progress, mediaAccent(artAccent), size, fillArt)
