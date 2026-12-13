@@ -1799,14 +1799,25 @@ class DuoOverlayView(context: Context) : View(context) {
     private fun isLightColor(color: Int): Boolean =
         (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0 > 0.45
 
+    private val hasElementStroke: Boolean
+        get() = isOutlineEnabled && outlineThicknessPx > 0f && outlineOpacity > 0f
+
+    private fun outlineTone(): Int =
+        when (outlineColorMode) {
+            1 -> Color.BLACK
+            2 -> Color.WHITE
+            else -> if (isLightColor(currentProgressColor)) Color.BLACK else Color.WHITE
+        }
+
+    private fun elementStrokeColor(fraction: Float): Int {
+        val tone = outlineTone()
+        val alpha = (255 * outlineOpacity * animatedVisibilityAlpha * fraction).toInt().coerceIn(0, 255)
+        return Color.argb(alpha, Color.red(tone), Color.green(tone), Color.blue(tone))
+    }
+
     private fun drawRingOutline(canvas: Canvas) {
         val ringRadius = (cameraRadiusPx + 14f * density) * ringRadiusScale * animatedScaleBounce * tapBounceScale
-        outlineBandPaint.color =
-            when (outlineColorMode) {
-                1 -> Color.BLACK
-                2 -> Color.WHITE
-                else -> if (isLightColor(currentProgressColor)) Color.BLACK else Color.WHITE
-            }
+        outlineBandPaint.color = outlineTone()
         outlineBandPaint.alpha = (255 * outlineOpacity * animatedVisibilityAlpha).toInt().coerceIn(0, 255)
         outlineBandPaint.strokeWidth = arcThicknessPx + outlineThicknessPx * 2f
         canvas.save()
@@ -1954,7 +1965,13 @@ class DuoOverlayView(context: Context) : View(context) {
                 val saveText = canvas.save()
                 canvas.scale(textScale, textScale, cameraCenterX, actualCenterY)
 
-                if (useUniversalContrast && contrastAlpha > 0) {
+                if (hasElementStroke) {
+                    contrastBatteryTextPaint.color = elementStrokeColor(textAlpha)
+                    contrastBatteryTextPaint.style = Paint.Style.STROKE
+                    contrastBatteryTextPaint.strokeJoin = Paint.Join.ROUND
+                    contrastBatteryTextPaint.strokeWidth = outlineThicknessPx * 2f
+                    canvas.drawText(batteryText, cameraCenterX, baselineY, contrastBatteryTextPaint)
+                } else if (useUniversalContrast && contrastAlpha > 0) {
                     contrastBatteryTextPaint.color = Color.argb(
                         (contrastAlpha * textAlpha).toInt().coerceIn(0, 255),
                         Color.red(contrastColor),
@@ -2083,7 +2100,10 @@ class DuoOverlayView(context: Context) : View(context) {
                 val dotOpacity = (0.22f + 0.78f * dotActiveFraction) * effectiveDotAlpha * animatedVisibilityAlpha
                 dotPaint.color = Color.argb((baseAlpha * dotOpacity).toInt(), red, green, blue)
 
-                if (useUniversalContrast && contrastAlpha > 0) {
+                if (hasElementStroke) {
+                    contrastDotPaint.color = elementStrokeColor(effectiveDotAlpha)
+                    canvas.drawCircle(dotX, dotY, (dotRadiusPx + outlineThicknessPx) * effectiveDotAlpha, contrastDotPaint)
+                } else if (useUniversalContrast && contrastAlpha > 0) {
                     val shadowAlpha = (contrastAlpha * effectiveDotAlpha).toInt().coerceIn(0, 255)
                     contrastDotPaint.color = Color.argb(
                         shadowAlpha,
@@ -2178,7 +2198,11 @@ class DuoOverlayView(context: Context) : View(context) {
             timePath.reset()
             timePath.addArc(timeArcBounds, 90f + timeGap / 2f, -timeGap)
 
-            if (useUniversalContrast && contrastAlpha > 0) {
+            if (hasElementStroke) {
+                contrastTimePaint.color = elementStrokeColor(effectiveTimeAlpha)
+                contrastTimePaint.strokeWidth = outlineThicknessPx * 2f
+                canvas.drawTextOnPath(currentTimeText, timePath, 0f, 0f, contrastTimePaint)
+            } else if (useUniversalContrast && contrastAlpha > 0) {
                 val shadowAlpha = (contrastAlpha * effectiveTimeAlpha).toInt().coerceIn(0, 255)
                 contrastTimePaint.color = Color.argb(
                     shadowAlpha,
@@ -2204,7 +2228,10 @@ class DuoOverlayView(context: Context) : View(context) {
                 val iconCenterY = (cameraCenterY + (baseRadius + downwardOffset) * sin(angleRad)).toFloat()
 
                 if (iconRadius > 1f) {
-                    if (useUniversalContrast && contrastAlpha > 0) {
+                    if (hasElementStroke) {
+                        contrastIconPaint.color = elementStrokeColor(animatedCustomFraction)
+                        canvas.drawCircle(iconCenterX, iconCenterY, iconRadius + outlineThicknessPx, contrastIconPaint)
+                    } else if (useUniversalContrast && contrastAlpha > 0) {
                         val iconShadowAlpha = (contrastAlpha * animatedCustomFraction).toInt().coerceIn(0, 255)
                         contrastIconPaint.color = Color.argb(
                             iconShadowAlpha,
