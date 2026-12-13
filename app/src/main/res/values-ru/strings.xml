@@ -1702,7 +1702,7 @@
     <string name="duo_ring_radius_title">Радиус кольца</string>
     <string name="duo_arc_thickness_title">Толщина кольца</string>
     <string name="duo_dot_size_title">Размер индикатора статуса</string>
-    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_title">Контур </string>
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_show_battery_title">Батарея</string>
@@ -1712,7 +1712,7 @@
     <string name="duo_show_media_title">Воспроизведение медиа</string>
     <string name="duo_show_progress_title">Индикация прогресса </string>
     <string name="duo_show_flashlight_title">Фонарик</string>
-    <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_match_island_colors_title">Повторять цвета островка</string>
     <string name="duo_adaptive_contrast_title">Адаптивный контраст</string>
     <string name="duo_adaptive_contrast_info">Кольцо Duo обычно следует светлой или тёмной теме системы, поэтому может сливаться с приложением за ним. Адаптивный контраст выбирает светлый или тёмный цвет по тому, что действительно находится за кольцом.\n\nAndroid измеряет только среднюю яркость этой области, как для панели навигации. Снимок экрана не делается, и содержимое экрана не попадает в приложение.\n\nНужен Android 12 или новее и Shizuku, Porter или root (не Dhizuku). Обновляется не чаще раза в секунду, приостанавливается при выключенном экране и не действует, когда включён контур Duo.</string>
     <string name="duo_material_you_title">Использовать цвета  Material You</string>
@@ -2719,7 +2719,7 @@
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
     <string name="live_updates_marquee_title">Scroll long chip text</string>
     <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
-    <string name="island_dismissible_title">Dismissible island</string>
+    <string name="island_dismissible_title">Разводимый остров</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
     <string name="action_copy_link">Copy link</string>
