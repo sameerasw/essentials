@@ -12,7 +12,6 @@ package com.sameerasw.essentials.utils.media
 import android.content.Context
 import android.media.AudioPlaybackConfiguration
 import android.os.Binder
-import android.os.Build
 import android.os.Handler
 import android.os.SystemClock
 import android.os.IBinder
@@ -25,7 +24,6 @@ import com.sameerasw.essentials.utils.ShizukuUtils
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuBinderWrapper
 import rikka.shizuku.SystemServiceHelper
@@ -46,7 +44,6 @@ object AppVolumeController {
     private var enabled = false
     private var appContext: Context? = null
     private var dispatcher: Any? = null
-    private var exemptionsApplied = false
     private var waitingForShizuku = false
 
     private val _playingPackages = MutableStateFlow<List<String>>(emptyList())
@@ -109,7 +106,6 @@ object AppVolumeController {
     private fun register(): Boolean {
         if (!ShizukuUtils.hasPermission()) return false
         return try {
-            applyHiddenApiExemptions()
             val service = audioService()
             val callback =
                 Class
@@ -185,13 +181,6 @@ object AppVolumeController {
             .forName("$AUDIO_SERVICE\$Stub")
             .getMethod("asInterface", IBinder::class.java)
             .invoke(null, ShizukuBinderWrapper(binder))!!
-    }
-
-    private fun applyHiddenApiExemptions() {
-        if (Build.VERSION.SDK_INT >= 28 && !exemptionsApplied) {
-            exemptionsApplied = HiddenApiBypass.addHiddenApiExemptions("Landroid/media/")
-            if (!exemptionsApplied) Log.w(TAG, "Hidden API exemptions were not applied")
-        }
     }
 
     private class PlaybackDispatcher : Binder() {

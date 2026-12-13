@@ -63,7 +63,7 @@ class EssentialsApp : Application() {
         }
 
         try {
-            HiddenApiBypass.setHiddenApiExemptions("")
+            HiddenApiBypass.addHiddenApiExemptions("")
         } catch (_: Throwable) {
         }
 
