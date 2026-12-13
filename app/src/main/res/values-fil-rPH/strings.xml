@@ -779,7 +779,7 @@
     <string name="label_settings">Settings</string>
     <string name="action_report_bug">Report a Bug</string>
     <!-- Sentry Crash Reporting -->
-    <string name="sentry_report_mode_title">Crash reporting</string>
+    <string name="sentry_report_mode_title">Pag-uulat ng pag-crash </string>
     <string name="sentry_mode_off">Off</string>
     <string name="sentry_mode_auto">Auto</string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
@@ -1770,7 +1770,7 @@
     <!-- In-App Translation Mode -->
     <string name="settings_translations_section">Translations</string>
     <string name="settings_translate_mode">Translation Mode</string>
-    <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
+    <string name="settings_translate_mode_desc">Pindutin nang matagal ang anumang teksto upang isalin at mag-ambag sa komunidad</string>
     <string name="settings_translated_texts">Translated</string>
     <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>
     <string name="translation_submit">Submit</string>
@@ -2162,4 +2162,8 @@
     <string name="label_notify_new_updates">I-notify para sa mga bagong update</string>
     <string name="duo_desc">Hindi to nag-fofold</string>
     <string name="duo_enable_desc">Hindi to nag-fofold, pero nag-gagawa ng mga cool stuff</string>
+    <string name="translation_logged_in_as">Naka-log in sa %1$s</string>
+    <string name="setting_show_legacy_features_title">Ipakita ang mga lumang tampok</string>
+    <string name="setting_show_legacy_features_desc">Maaaring hindi makatanggap ng mga update sa hinaharap ang mga feature na ito dahil sa mga limitasyong teknikal o dahil hindi ito mahalaga. </string>
+    <string name="label_online_help_media">Media ng tulong online</string>
 </resources>
