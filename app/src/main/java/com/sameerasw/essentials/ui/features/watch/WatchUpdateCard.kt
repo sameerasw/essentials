@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
@@ -157,5 +158,17 @@ fun WearUpdateActions(update: UpdateInfo) {
                     )
                 }
             }
+    }
+
+    if (phase != WearUpdatePhase.Idle && phase != WearUpdatePhase.Done) {
+        FilledTonalButton(
+            onClick = {
+                HapticUtil.performUIHaptic(view)
+                WearUpdateManager.cancel(context)
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.action_cancel))
+        }
     }
 }
