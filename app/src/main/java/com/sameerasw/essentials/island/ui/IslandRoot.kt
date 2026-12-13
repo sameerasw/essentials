@@ -18,6 +18,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import com.sameerasw.essentials.translation.TranslatableText
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.snapshots.Snapshot
@@ -147,6 +149,7 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import kotlin.math.roundToInt
 
 interface IslandActions {
+    val rejections: Flow<Unit> get() = emptyFlow()
     fun onTap(itemKey: String?): Boolean
     fun onLongPress(itemKey: String?)
     fun onCollapse()
@@ -614,6 +617,8 @@ private fun IslandRootContent(
             }
         }
     }
+
+    LaunchedEffect(actions) { actions.rejections.collect { rejectTap() } }
 
     fun handleTap(itemKey: String?) {
         if (actions.onTap(itemKey)) IslandHaptics.tap(context) else rejectTap()

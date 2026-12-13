@@ -4435,4 +4435,5 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_brief_app_search_title">Қолданбаларды іздеу үшін шолуды төмен сырғытыңыз</string>
     <string name="island_brief_app_search_hint">Қолданбаларды іздеу</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

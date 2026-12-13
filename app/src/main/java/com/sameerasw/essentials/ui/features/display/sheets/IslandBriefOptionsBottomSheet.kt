@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
@@ -44,6 +46,7 @@ fun IslandBriefOptionsBottomSheet(
 
     EssentialsBottomSheet(
         onDismissRequest = onDismissRequest,
+        scrollState = rememberScrollState(),
     ) {
         Column(
             modifier =
@@ -104,6 +107,13 @@ fun IslandBriefOptionsBottomSheet(
                     iconRes = R.drawable.rounded_calendar_today_24,
                 )
             }
+
+            IslandVisibilityOptions(
+                entryId = BriefPlugin.ITEM_KEY,
+                showChip = false,
+                showBriefOnly = false,
+                lockTitleRes = R.string.island_available_when_title,
+            )
         }
     }
 }

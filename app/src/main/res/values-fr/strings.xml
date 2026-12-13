@@ -2186,4 +2186,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_expanded_bubbles_info">Affiche les médias, les activités en direct et d’autres contenus avec plus de détails dans une bulle plus large.</string>
     <string name="island_brief_app_search_title">Balayer le résumé vers le bas pour rechercher des applis</string>
     <string name="island_brief_app_search_hint">Rechercher des applis</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

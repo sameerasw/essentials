@@ -2463,4 +2463,5 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_brief_app_search_title">Geser ke bawah pada ringkasan untuk mencari aplikasi</string>
     <string name="island_brief_app_search_hint">Cari aplikasi</string>
     <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

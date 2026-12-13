@@ -345,6 +345,8 @@ class IslandController(
         recompute()
     }
 
+    fun canExpand(itemKey: String): Boolean = !suppressed && allItems(includeBriefOnly = true)[itemKey]?.expanded != null
+
     fun expand(itemKey: String, sticky: Boolean = false) {
         val item = allItems(includeBriefOnly = true)[itemKey] ?: return
         if (item.expanded == null || suppressed) return

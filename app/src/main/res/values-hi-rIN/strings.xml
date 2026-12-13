@@ -2129,4 +2129,5 @@
     <string name="island_brief_app_search_title">ऐप खोजने के लिए ब्रीफ़ पर नीचे स्वाइप करें</string>
     <string name="island_brief_app_search_hint">ऐप खोजें</string>
     <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

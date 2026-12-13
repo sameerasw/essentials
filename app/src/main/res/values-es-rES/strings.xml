@@ -2131,4 +2131,5 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_brief_app_search_title">Desliza hacia abajo en el resumen para buscar apps</string>
     <string name="island_brief_app_search_hint">Buscar apps</string>
     <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

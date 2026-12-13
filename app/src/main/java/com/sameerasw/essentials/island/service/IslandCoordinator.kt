@@ -103,6 +103,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -228,7 +230,10 @@ class IslandCoordinator(
         }
     }
 
+    private val rejections = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     private val actions = object : IslandActions {
+        override val rejections: Flow<Unit> get() = this@IslandCoordinator.rejections
         override val compactGestures: CompactGestures get() = this@IslandCoordinator.compactGestures
         override fun onTap(itemKey: String?) = controller.onTap(itemKey)
         override fun onLongPress(itemKey: String?) = controller.onLongPress(itemKey)
@@ -343,7 +348,11 @@ class IslandCoordinator(
     }
 
     fun openBrief() {
-        mainHandler.post { controller.expand(BriefPlugin.ITEM_KEY) }
+        mainHandler.post { expandBrief() }
+    }
+
+    private fun expandBrief() {
+        if (controller.canExpand(BriefPlugin.ITEM_KEY)) controller.expand(BriefPlugin.ITEM_KEY) else rejections.tryEmit(Unit)
     }
 
     fun openBriefIfEnabled() {
@@ -356,7 +365,7 @@ class IslandCoordinator(
             val hub = state.items[NotificationsPlugin.ITEM_KEY]?.takeIf { it.expanded != null }
             when {
                 hub != null -> controller.expand(hub.key)
-                settings.isIslandBriefEnabled() -> controller.expand(BriefPlugin.ITEM_KEY)
+                settings.isIslandBriefEnabled() -> expandBrief()
             }
         }
     }
@@ -453,7 +462,8 @@ class IslandCoordinator(
 
     private fun applyVisibilityRules() {
         val entries = IslandPriorityEntries.entries(ProviderPriorities.entries(service, settings)).map { it.id to it.pluginIds } +
-            (CALLS_ENTRY to setOf("call"))
+            (CALLS_ENTRY to setOf("call")) +
+            (BriefPlugin.ITEM_KEY to setOf(BriefPlugin.ITEM_KEY))
         val launcherModes = HashMap<String, String>()
         val rotationModes = HashMap<String, String>()
         val lockModes = HashMap<String, String>()
