@@ -2130,4 +2130,15 @@
     <string name="island_brief_app_search_hint">ऐप खोजें</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">वॉच ऐप अपडेट</string>
+    <string name="wear_update_action">वॉच अपडेट करें</string>
+    <string name="wear_update_release_notes">रिलीज़ नोट्स</string>
+    <string name="wear_update_manual">इस वर्शन को अपनी वॉच पर मैन्युअली इंस्टॉल करें। आगे के अपडेट यहाँ से भेजे जा सकेंगे।</string>
+    <string name="wear_update_downloading">डाउनलोड हो रहा है…</string>
+    <string name="wear_update_sending">वॉच पर भेजा जा रहा है…</string>
+    <string name="wear_update_waiting">अपनी वॉच पर जारी रखें</string>
+    <string name="wear_update_permission">अपनी वॉच पर Essentials को ऐप इंस्टॉल करने की अनुमति दें</string>
+    <string name="wear_update_installing">वॉच पर इंस्टॉल हो रहा है…</string>
+    <string name="wear_update_done">वॉच अपडेट हो गई</string>
+    <string name="wear_update_failed">वॉच अपडेट नहीं हो सकी</string>
 </resources>

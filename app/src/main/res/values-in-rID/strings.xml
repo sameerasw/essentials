@@ -2464,4 +2464,15 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_brief_app_search_hint">Cari aplikasi</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Pembaruan aplikasi jam</string>
+    <string name="wear_update_action">Perbarui jam</string>
+    <string name="wear_update_release_notes">Catatan rilis</string>
+    <string name="wear_update_manual">Instal versi ini di jam secara manual. Pembaruan berikutnya bisa dikirim dari sini.</string>
+    <string name="wear_update_downloading">Mengunduh…</string>
+    <string name="wear_update_sending">Mengirim ke jam…</string>
+    <string name="wear_update_waiting">Lanjutkan di jam</string>
+    <string name="wear_update_permission">Di jam, izinkan Essentials menginstal aplikasi</string>
+    <string name="wear_update_installing">Menginstal di jam…</string>
+    <string name="wear_update_done">Jam diperbarui</string>
+    <string name="wear_update_failed">Pembaruan jam gagal</string>
 </resources>

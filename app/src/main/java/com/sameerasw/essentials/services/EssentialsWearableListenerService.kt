@@ -13,6 +13,7 @@ import android.content.Context
 import androidx.core.content.edit
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
+import com.sameerasw.essentials.utils.WearUpdateManager
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.ScreenOffMethod
@@ -202,6 +203,11 @@ class EssentialsWearableListenerService : WearableListenerService() {
                                 putInt("watch_version_code", version)
                             }
                         }
+                        WearUpdateManager.onWatchStatus(
+                            this,
+                            jsonObj.optString("version_name"),
+                            jsonObj.optBoolean("in_app_update", false),
+                        )
                     } catch (_: Exception) {
                         if (data.size >= 2) {
                             val secureSettingsGranted = data[1].toInt() == 1
@@ -215,6 +221,10 @@ class EssentialsWearableListenerService : WearableListenerService() {
                         }
                     }
                 }
+            }
+
+            "/watch_update_state" -> {
+                WearUpdateManager.onWatchState(String(messageEvent.data, Charsets.UTF_8))
             }
 
             "/set_sync_sound_mode" -> {

@@ -2130,4 +2130,15 @@
     <string name="island_brief_app_search_hint">Hledat aplikace</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Aktualizace aplikace v hodinkách</string>
+    <string name="wear_update_action">Aktualizovat hodinky</string>
+    <string name="wear_update_release_notes">Poznámky k verzi</string>
+    <string name="wear_update_manual">Tuto verzi nainstalujte do hodinek ručně. Další aktualizace půjde odeslat odsud.</string>
+    <string name="wear_update_downloading">Stahování…</string>
+    <string name="wear_update_sending">Odesílání do hodinek…</string>
+    <string name="wear_update_waiting">Pokračujte na hodinkách</string>
+    <string name="wear_update_permission">V hodinkách povolte aplikaci Essentials instalovat aplikace</string>
+    <string name="wear_update_installing">Instalace do hodinek…</string>
+    <string name="wear_update_done">Hodinky aktualizovány</string>
+    <string name="wear_update_failed">Aktualizace hodinek se nezdařila</string>
 </resources>

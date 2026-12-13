@@ -2130,4 +2130,15 @@
     <string name="island_brief_app_search_hint">Szukaj aplikacji</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Aktualizacja aplikacji na zegarku</string>
+    <string name="wear_update_action">Zaktualizuj zegarek</string>
+    <string name="wear_update_release_notes">Informacje o wersji</string>
+    <string name="wear_update_manual">Zainstaluj tę wersję na zegarku ręcznie. Kolejne aktualizacje można wysyłać stąd.</string>
+    <string name="wear_update_downloading">Pobieranie…</string>
+    <string name="wear_update_sending">Wysyłanie do zegarka…</string>
+    <string name="wear_update_waiting">Kontynuuj na zegarku</string>
+    <string name="wear_update_permission">Na zegarku zezwól Essentials na instalowanie aplikacji</string>
+    <string name="wear_update_installing">Instalowanie na zegarku…</string>
+    <string name="wear_update_done">Zegarek zaktualizowany</string>
+    <string name="wear_update_failed">Nie udało się zaktualizować zegarka</string>
 </resources>

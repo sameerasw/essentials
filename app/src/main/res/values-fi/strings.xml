@@ -1877,4 +1877,15 @@
     <string name="island_brief_app_search_hint">Etsi sovelluksia</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Kellosovelluksen päivitys</string>
+    <string name="wear_update_action">Päivitä kello</string>
+    <string name="wear_update_release_notes">Julkaisutiedot</string>
+    <string name="wear_update_manual">Asenna tämä versio kelloosi käsin. Myöhemmät päivitykset voi lähettää täältä.</string>
+    <string name="wear_update_downloading">Ladataan…</string>
+    <string name="wear_update_sending">Lähetetään kelloon…</string>
+    <string name="wear_update_waiting">Jatka kellossa</string>
+    <string name="wear_update_permission">Salli kellossa Essentialsin asentaa sovelluksia</string>
+    <string name="wear_update_installing">Asennetaan kelloon…</string>
+    <string name="wear_update_done">Kello päivitetty</string>
+    <string name="wear_update_failed">Kellon päivitys epäonnistui</string>
 </resources>

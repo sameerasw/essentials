@@ -2130,4 +2130,15 @@
     <string name="island_brief_app_search_hint">অ্যাপ খুঁজুন</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">ঘড়ির অ্যাপ আপডেট</string>
+    <string name="wear_update_action">ঘড়ি আপডেট করুন</string>
+    <string name="wear_update_release_notes">রিলিজ নোট</string>
+    <string name="wear_update_manual">এই সংস্করণটি আপনার ঘড়িতে ম্যানুয়ালি ইনস্টল করুন। পরের আপডেটগুলো এখান থেকে পাঠানো যাবে।</string>
+    <string name="wear_update_downloading">ডাউনলোড হচ্ছে…</string>
+    <string name="wear_update_sending">ঘড়িতে পাঠানো হচ্ছে…</string>
+    <string name="wear_update_waiting">আপনার ঘড়িতে চালিয়ে যান</string>
+    <string name="wear_update_permission">আপনার ঘড়িতে Essentials-কে অ্যাপ ইনস্টল করার অনুমতি দিন</string>
+    <string name="wear_update_installing">ঘড়িতে ইনস্টল হচ্ছে…</string>
+    <string name="wear_update_done">ঘড়ি আপডেট হয়েছে</string>
+    <string name="wear_update_failed">ঘড়ি আপডেট ব্যর্থ হয়েছে</string>
 </resources>

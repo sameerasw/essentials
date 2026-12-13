@@ -1877,4 +1877,15 @@
     <string name="island_brief_app_search_hint">חיפוש אפליקציות</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">עדכון אפליקציית השעון</string>
+    <string name="wear_update_action">עדכון השעון</string>
+    <string name="wear_update_release_notes">הערות גרסה</string>
+    <string name="wear_update_manual">יש להתקין גרסה זו בשעון באופן ידני. עדכונים הבאים אפשר יהיה לשלוח מכאן.</string>
+    <string name="wear_update_downloading">מתבצעת הורדה…</string>
+    <string name="wear_update_sending">שליחה לשעון…</string>
+    <string name="wear_update_waiting">המשיכו בשעון</string>
+    <string name="wear_update_permission">בשעון, אפשרו ל-Essentials להתקין אפליקציות</string>
+    <string name="wear_update_installing">מתבצעת התקנה בשעון…</string>
+    <string name="wear_update_done">השעון עודכן</string>
+    <string name="wear_update_failed">עדכון השעון נכשל</string>
 </resources>

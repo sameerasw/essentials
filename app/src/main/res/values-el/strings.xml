@@ -1915,4 +1915,15 @@
     <string name="island_brief_app_search_hint">Αναζήτηση εφαρμογών</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Ενημέρωση εφαρμογής ρολογιού</string>
+    <string name="wear_update_action">Ενημέρωση ρολογιού</string>
+    <string name="wear_update_release_notes">Σημειώσεις έκδοσης</string>
+    <string name="wear_update_manual">Εγκαταστήστε αυτήν την έκδοση στο ρολόι σας χειροκίνητα. Οι επόμενες ενημερώσεις μπορούν να σταλούν από εδώ.</string>
+    <string name="wear_update_downloading">Γίνεται λήψη…</string>
+    <string name="wear_update_sending">Αποστολή στο ρολόι…</string>
+    <string name="wear_update_waiting">Συνεχίστε στο ρολόι σας</string>
+    <string name="wear_update_permission">Στο ρολόι σας, επιτρέψτε στο Essentials να εγκαθιστά εφαρμογές</string>
+    <string name="wear_update_installing">Εγκατάσταση στο ρολόι…</string>
+    <string name="wear_update_done">Το ρολόι ενημερώθηκε</string>
+    <string name="wear_update_failed">Η ενημέρωση του ρολογιού απέτυχε</string>
 </resources>

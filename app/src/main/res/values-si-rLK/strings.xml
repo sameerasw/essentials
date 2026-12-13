@@ -2130,4 +2130,15 @@
     <string name="island_brief_app_search_hint">යෙදුම් සොයන්න</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">ඔරලෝසු යෙදුම් යාවත්කාලීනය</string>
+    <string name="wear_update_action">ඔරලෝසුව යාවත්කාලීන කරන්න</string>
+    <string name="wear_update_release_notes">නිකුතු සටහන්</string>
+    <string name="wear_update_manual">මෙම අනුවාදය ඔබේ ඔරලෝසුවේ අතින් ස්ථාපනය කරන්න. ඉදිරි යාවත්කාලීන මෙතැනින් යැවිය හැක.</string>
+    <string name="wear_update_downloading">බාගනිමින්…</string>
+    <string name="wear_update_sending">ඔරලෝසුවට යවමින්…</string>
+    <string name="wear_update_waiting">ඔබේ ඔරලෝසුවේ ඉදිරියට යන්න</string>
+    <string name="wear_update_permission">ඔබේ ඔරලෝසුවේ Essentials හට යෙදුම් ස්ථාපනය කිරීමට ඉඩ දෙන්න</string>
+    <string name="wear_update_installing">ඔරලෝසුවේ ස්ථාපනය කරමින්…</string>
+    <string name="wear_update_done">ඔරලෝසුව යාවත්කාලීන විය</string>
+    <string name="wear_update_failed">ඔරලෝසු යාවත්කාලීනය අසාර්ථක විය</string>
 </resources>

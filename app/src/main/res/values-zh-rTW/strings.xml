@@ -1915,4 +1915,15 @@
     <string name="island_brief_app_search_hint">搜尋應用程式</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">手錶應用程式更新</string>
+    <string name="wear_update_action">更新手錶</string>
+    <string name="wear_update_release_notes">版本資訊</string>
+    <string name="wear_update_manual">請在手錶上手動安裝此版本。之後的更新可從這裡傳送。</string>
+    <string name="wear_update_downloading">下載中…</string>
+    <string name="wear_update_sending">正在傳送到手錶…</string>
+    <string name="wear_update_waiting">請在手錶上繼續</string>
+    <string name="wear_update_permission">請在手錶上允許 Essentials 安裝應用程式</string>
+    <string name="wear_update_installing">正在手錶上安裝…</string>
+    <string name="wear_update_done">手錶已更新</string>
+    <string name="wear_update_failed">手錶更新失敗</string>
 </resources>
