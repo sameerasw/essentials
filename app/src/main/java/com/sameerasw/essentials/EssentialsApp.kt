@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials
 
+import com.sameerasw.essentials.ui.state.MarqueeSpeed
 import com.sameerasw.essentials.ui.theme.UiDesignState
 import android.app.Application
 import android.content.BroadcastReceiver
@@ -54,6 +55,7 @@ class EssentialsApp : Application() {
         context = applicationContext
         UiDesignState.applyFirstRunDefaults(this)
         com.sameerasw.essentials.ui.theme.SystemFontState.init(this)
+        MarqueeSpeed.init(this)
         com.sameerasw.essentials.ui.state.WhatsNewState.init(this)
         com.sameerasw.essentials.utils.HapticUtil.initialize(this)
 

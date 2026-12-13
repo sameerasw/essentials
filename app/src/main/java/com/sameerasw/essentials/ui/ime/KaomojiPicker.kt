@@ -10,7 +10,6 @@
 package com.sameerasw.essentials.ui.ime
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -60,6 +59,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sameerasw.essentials.ui.modifiers.appMarquee
 import com.sameerasw.essentials.utils.HapticUtil
 import kotlinx.coroutines.launch
 
@@ -309,7 +309,7 @@ fun KaomojiPicker(
                         modifier =
                             Modifier
                                 .padding(horizontal = 4.dp)
-                                .basicMarquee(),
+                                .appMarquee(),
                     )
                 }
             }

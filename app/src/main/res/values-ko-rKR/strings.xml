@@ -2128,4 +2128,5 @@
     <string name="island_expanded_bubbles_info">더 넓은 버블에 미디어, 실시간 업데이트 및 기타 활동을 자세히 표시합니다.</string>
     <string name="island_brief_app_search_title">브리프를 아래로 스와이프하여 앱 검색</string>
     <string name="island_brief_app_search_hint">앱 검색</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
 </resources>

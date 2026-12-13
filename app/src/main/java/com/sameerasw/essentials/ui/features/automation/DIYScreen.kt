@@ -12,6 +12,7 @@ package com.sameerasw.essentials.ui.composables
 import com.sameerasw.essentials.ui.core.sheets.WhatIsThisButton
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
+import com.sameerasw.essentials.ui.modifiers.appMarquee
 import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.navigation.LocalOpenAutomationId
 import androidx.compose.ui.graphics.graphicsLayer
@@ -26,7 +27,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -427,7 +427,7 @@ private fun SelectionActionButton(
         Text(
             text = text,
             maxLines = 1,
-            modifier = Modifier.basicMarquee(),
+            modifier = Modifier.appMarquee(),
         )
     }
     if (outlined) {

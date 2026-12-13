@@ -6,7 +6,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -38,6 +37,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.modifiers.appMarquee
 import com.sameerasw.essentials.utils.HapticUtil
 
 @Stable
@@ -158,7 +158,7 @@ fun PullTitleHeader(
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
             maxLines = 1,
-            modifier = Modifier.basicMarquee(),
+            modifier = Modifier.appMarquee(),
         )
         if (caption != null) {
             TranslatableText(
@@ -169,7 +169,7 @@ fun PullTitleHeader(
                 maxLines = 1,
                 modifier =
                     Modifier
-                        .basicMarquee()
+                        .appMarquee()
                         .graphicsLayer { alpha = fraction },
             )
         }

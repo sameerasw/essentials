@@ -1679,6 +1679,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="setting_location_reached_full_screen_alarm_title">Pełnoekranowy alarm</string>
     <string name="setting_location_reached_full_screen_alarm_desc">Odtwórz dźwięk alarmu i pokaż pełnoekranowy alert gdy dotrzesz na miejsce</string>
     <string name="label_motion_blur_amount">Ilość</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="haptic_mode_stronger">Mocniejsze</string>
     <string name="label_ui_design">UI design</string>
     <string name="ui_design_expressive">Material Expressive</string>

@@ -3845,6 +3845,10 @@ class MainViewModel : ViewModel() {
         settingsRepository.putFloat(SettingsRepository.KEY_MOTION_BLUR_SCALE, scale)
     }
 
+    fun setMarqueeSpeed(multiplier: Float) {
+        settingsRepository.putFloat(SettingsRepository.KEY_MARQUEE_SPEED, multiplier)
+    }
+
     fun setOnlineHelpMediaEnabled(
         enabled: Boolean,
         context: Context? = null,

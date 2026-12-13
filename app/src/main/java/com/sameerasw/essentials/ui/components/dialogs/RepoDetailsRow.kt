@@ -10,7 +10,6 @@
 package com.sameerasw.essentials.ui.components.dialogs
 
 import android.content.Intent
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -44,6 +43,7 @@ import androidx.core.net.toUri
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.ProjectDetailsRepository
 import com.sameerasw.essentials.domain.model.github.ProjectDetails
+import com.sameerasw.essentials.ui.modifiers.appMarquee
 import com.sameerasw.essentials.ui.theme.AppFontFamily
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -105,7 +105,7 @@ fun RepoDetailsRow(
                         ),
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
-                    modifier = Modifier.basicMarquee(),
+                    modifier = Modifier.appMarquee(),
                 )
             }
 

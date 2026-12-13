@@ -2380,6 +2380,7 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="about_desc_island_tile">Bật hoặc tắt lớp phủ thông báo Island từ Cài đặt nhanh.</string>
     <string name="about_desc_data_sim">Chuyển dữ liệu di động sang SIM đang hoạt động tiếp theo. Cần quyền Đọc trạng thái điện thoại và Shizuku hoặc quyền root; SIM được chọn cũng sẽ được bật dữ liệu di động.</string>
     <string name="label_motion_blur_amount">Số lượng</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="batteries_notification_title">Thông báo pin</string>
     <string name="battery_show_percentage_title">Hiển thị phần trăm</string>
     <string name="battery_separate_channels_title">Các kênh pin riêng biệt</string>

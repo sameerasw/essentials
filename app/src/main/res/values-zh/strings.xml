@@ -2035,6 +2035,7 @@
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="label_haptics_title">触控震动</string>
     <string name="label_motion_blur_amount">強度</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="settings_permissions_all">所有权限</string>
     <string name="settings_section_permissions">权限</string>
     <string name="setting_privileged_mode_title">特殊权限</string>

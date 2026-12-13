@@ -2128,4 +2128,5 @@
     <string name="island_expanded_bubbles_info">Mostra mídia, atualizações ao vivo e outras atividades com mais detalhes em uma bolha mais larga.</string>
     <string name="island_brief_app_search_title">Deslize para baixo no resumo para buscar apps</string>
     <string name="island_brief_app_search_hint">Buscar apps</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
 </resources>

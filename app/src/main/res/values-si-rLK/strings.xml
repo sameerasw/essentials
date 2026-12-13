@@ -2128,4 +2128,5 @@
     <string name="island_expanded_bubbles_info">පළල් බුබුලක මාධ්‍ය, සජීවී යාවත්කාලීන සහ වෙනත් ක්‍රියාකාරකම් වඩා විස්තරාත්මකව පෙන්වයි.</string>
     <string name="island_brief_app_search_title">යෙදුම් සෙවීමට සාරාංශය මත පහළට ස්වයිප් කරන්න</string>
     <string name="island_brief_app_search_hint">යෙදුම් සොයන්න</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
 </resources>

@@ -1962,4 +1962,5 @@
     <string name="island_expanded_bubbles_info">A médiát, az élő frissítéseket és más tevékenységeket részletesebben, szélesebb buborékban jeleníti meg.</string>
     <string name="island_brief_app_search_title">Húzza lefelé az összefoglalót az alkalmazások kereséséhez</string>
     <string name="island_brief_app_search_hint">Alkalmazások keresése</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
 </resources>

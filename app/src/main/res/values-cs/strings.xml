@@ -1880,4 +1880,5 @@
     <string name="island_expanded_bubbles_info">Zobrazuje média, živé aktualizace a další aktivity podrobněji v širší bublině.</string>
     <string name="island_brief_app_search_title">Přejetím dolů po přehledu vyhledáte aplikace</string>
     <string name="island_brief_app_search_hint">Hledat aplikace</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
 </resources>

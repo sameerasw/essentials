@@ -139,6 +139,7 @@ import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.liquidRipple
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
+import com.sameerasw.essentials.ui.state.MarqueeSpeed
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.ui.theme.Shapes
 import com.sameerasw.essentials.utils.PlayServices
@@ -764,6 +765,18 @@ fun SettingsContent(
                     showValue = false,
                 )
             }
+
+            ConfigSliderItem(
+                iconRes = R.drawable.rounded_speed_24,
+                title = stringResource(R.string.label_marquee_speed),
+                modifier = Modifier.settingRow(AppSettingsRegistry.MARQUEE_SPEED, highlightSetting),
+                value = MarqueeSpeed.multiplier,
+                onValueChange = { viewModel.setMarqueeSpeed(it) },
+                valueRange = MarqueeSpeed.RANGE,
+                steps = 10,
+                increment = 0.25f,
+                valueFormatter = { "%.2fx".format(it) },
+            )
 
             if (remember { com.sameerasw.essentials.ui.components.SeasonalEffects.isAvailable(context) }) {
                 IconToggleItem(

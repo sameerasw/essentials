@@ -1681,6 +1681,7 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="setting_enable_unsupported_features_title">Activer les fonctionnalités non-supportées</string>
     <string name="setting_enable_unsupported_features_desc">Afficher les fonctionnalités réservées à une surcouche ou redondantes cachées par défaut</string>
     <string name="label_motion_blur_amount">Intensité</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="duo_auto_detect_title">Détecter automatiquement la caméra</string>
     <string name="duo_enable_title">Activer Duo</string>
     <string name="duo_camera_offset_x_title">Position horizontale</string>

@@ -1681,6 +1681,7 @@
     <string name="label_seasonal_effects">계절 효과</string>
     <string name="label_online_help_media">온라인 도움말</string>
     <string name="label_motion_blur_amount">강도</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="duo_enable_title">Duo 활성화</string>
     <string name="duo_auto_detect_title">카메라 자동 감지</string>
     <string name="duo_auto_detect_desc">카메라를 자동으로 감지하여 위치를 정합니다</string>

@@ -549,6 +549,7 @@ class SettingsRepository(
         const val KEY_USE_RIPPLE = "use_ripple"
         const val KEY_MOTION_BLUR = "motion_blur"
         const val KEY_MOTION_BLUR_SCALE = "motion_blur_scale"
+        const val KEY_MARQUEE_SPEED = "marquee_speed"
         const val KEY_SEASONAL_EFFECTS = "seasonal_effects"
         const val KEY_ONLINE_HELP_MEDIA = "online_help_media"
         const val KEY_SHAKE_FOR_HELP = "shake_for_help"
