@@ -3049,4 +3049,14 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_brief_app_search_hint">アプリを検索</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">ウォッチアプリの更新</string>
+    <string name="wear_update_action">ウォッチを更新</string>
+    <string name="wear_update_manual">このバージョンはウォッチに手動でインストールしてください。以降の更新はここから送信できます。</string>
+    <string name="wear_update_downloading">ダウンロード中…</string>
+    <string name="wear_update_sending">ウォッチに送信中…</string>
+    <string name="wear_update_waiting">ウォッチで操作を続けてください</string>
+    <string name="wear_update_permission">ウォッチで Essentials にアプリのインストールを許可してください</string>
+    <string name="wear_update_installing">ウォッチにインストール中…</string>
+    <string name="wear_update_done">ウォッチを更新しました</string>
+    <string name="wear_update_failed">ウォッチの更新に失敗しました</string>
 </resources>

@@ -2130,4 +2130,14 @@
     <string name="island_brief_app_search_hint">Пошук застосунків</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Оновлення застосунку годинника</string>
+    <string name="wear_update_action">Оновити годинник</string>
+    <string name="wear_update_manual">Установіть цю версію на годинник вручну. Наступні оновлення можна надсилати звідси.</string>
+    <string name="wear_update_downloading">Завантаження…</string>
+    <string name="wear_update_sending">Надсилання на годинник…</string>
+    <string name="wear_update_waiting">Продовжте на годиннику</string>
+    <string name="wear_update_permission">На годиннику дозвольте Essentials установлювати застосунки</string>
+    <string name="wear_update_installing">Установлення на годинник…</string>
+    <string name="wear_update_done">Годинник оновлено</string>
+    <string name="wear_update_failed">Не вдалося оновити годинник</string>
 </resources>

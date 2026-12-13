@@ -1877,4 +1877,14 @@
     <string name="island_brief_app_search_hint">Претрага апликација</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Ажурирање апликације за сат</string>
+    <string name="wear_update_action">Ажурирај сат</string>
+    <string name="wear_update_manual">Инсталирајте ову верзију на сат ручно. Каснија ажурирања могу да се шаљу одавде.</string>
+    <string name="wear_update_downloading">Преузимање…</string>
+    <string name="wear_update_sending">Слање на сат…</string>
+    <string name="wear_update_waiting">Наставите на сату</string>
+    <string name="wear_update_permission">На сату дозволите да Essentials инсталира апликације</string>
+    <string name="wear_update_installing">Инсталирање на сат…</string>
+    <string name="wear_update_done">Сат је ажуриран</string>
+    <string name="wear_update_failed">Ажурирање сата није успело</string>
 </resources>

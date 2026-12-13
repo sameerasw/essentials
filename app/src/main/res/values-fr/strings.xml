@@ -2187,4 +2187,14 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_brief_app_search_title">Balayer le résumé vers le bas pour rechercher des applis</string>
     <string name="island_brief_app_search_hint">Rechercher des applis</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Mise à jour de l\'appli montre</string>
+    <string name="wear_update_action">Mettre à jour la montre</string>
+    <string name="wear_update_manual">Installez cette version manuellement sur votre montre. Les prochaines mises à jour pourront être envoyées d\'ici.</string>
+    <string name="wear_update_downloading">Téléchargement…</string>
+    <string name="wear_update_sending">Envoi vers la montre…</string>
+    <string name="wear_update_waiting">Continuez sur votre montre</string>
+    <string name="wear_update_permission">Sur votre montre, autorisez Essentials à installer des applications</string>
+    <string name="wear_update_installing">Installation sur la montre…</string>
+    <string name="wear_update_done">Montre mise à jour</string>
+    <string name="wear_update_failed">Échec de la mise à jour de la montre</string>
 </resources>

@@ -2130,4 +2130,14 @@
     <string name="island_brief_app_search_hint">Alkalmazások keresése</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Óraalkalmazás frissítése</string>
+    <string name="wear_update_action">Óra frissítése</string>
+    <string name="wear_update_manual">Ezt a verziót kézzel telepítsd az órádra. A későbbi frissítések innen küldhetők.</string>
+    <string name="wear_update_downloading">Letöltés…</string>
+    <string name="wear_update_sending">Küldés az órára…</string>
+    <string name="wear_update_waiting">Folytasd az órádon</string>
+    <string name="wear_update_permission">Az órádon engedélyezd, hogy az Essentials alkalmazásokat telepítsen</string>
+    <string name="wear_update_installing">Telepítés az órára…</string>
+    <string name="wear_update_done">Óra frissítve</string>
+    <string name="wear_update_failed">Az óra frissítése sikertelen</string>
 </resources>

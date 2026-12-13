@@ -2560,4 +2560,14 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="island_brief_app_search_title">Deslize para baixo no resumo para pesquisar aplicações</string>
     <string name="island_brief_app_search_hint">Pesquisar aplicações</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Atualização da app do relógio</string>
+    <string name="wear_update_action">Atualizar relógio</string>
+    <string name="wear_update_manual">Instale esta versão no relógio manualmente. As próximas atualizações podem ser enviadas daqui.</string>
+    <string name="wear_update_downloading">A transferir…</string>
+    <string name="wear_update_sending">A enviar para o relógio…</string>
+    <string name="wear_update_waiting">Continue no relógio</string>
+    <string name="wear_update_permission">No relógio, permita que o Essentials instale apps</string>
+    <string name="wear_update_installing">A instalar no relógio…</string>
+    <string name="wear_update_done">Relógio atualizado</string>
+    <string name="wear_update_failed">Falha ao atualizar o relógio</string>
 </resources>

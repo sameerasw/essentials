@@ -4219,4 +4219,14 @@
     <string name="island_brief_app_search_title">اسحب للأسفل على الموجز للبحث عن التطبيقات</string>
     <string name="island_brief_app_search_hint">البحث عن التطبيقات</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">تحديث تطبيق الساعة</string>
+    <string name="wear_update_action">تحديث الساعة</string>
+    <string name="wear_update_manual">ثبّت هذا الإصدار على ساعتك يدويًا. يمكن إرسال التحديثات اللاحقة من هنا.</string>
+    <string name="wear_update_downloading">جارٍ التنزيل…</string>
+    <string name="wear_update_sending">جارٍ الإرسال إلى الساعة…</string>
+    <string name="wear_update_waiting">تابع على ساعتك</string>
+    <string name="wear_update_permission">على ساعتك، اسمح لتطبيق Essentials بتثبيت التطبيقات</string>
+    <string name="wear_update_installing">جارٍ التثبيت على الساعة…</string>
+    <string name="wear_update_done">تم تحديث الساعة</string>
+    <string name="wear_update_failed">تعذّر تحديث الساعة</string>
 </resources>

@@ -13,9 +13,12 @@ package com.sameerasw.essentials.viewmodels
 import android.content.Context
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.PlayServices
+import com.sameerasw.essentials.utils.WearUpdateManager
+import kotlinx.coroutines.launch
 
 class WatchViewModel : ViewModel() {
     val isWatchDetected = mutableStateOf(false)
@@ -41,6 +44,8 @@ class WatchViewModel : ViewModel() {
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         val storedVersion = prefs.getInt("watch_version_code", 0)
         watchVersionCode.value = storedVersion
+        val appContext = context.applicationContext
+        viewModelScope.launch { WearUpdateManager.refresh(appContext) }
         if (!PlayServices.isAvailable(context)) return
 
         val nodeClient = Wearable.getNodeClient(context)

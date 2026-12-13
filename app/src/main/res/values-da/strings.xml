@@ -1877,4 +1877,14 @@
     <string name="island_brief_app_search_hint">Søg efter apps</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Opdatering af urapp</string>
+    <string name="wear_update_action">Opdater ur</string>
+    <string name="wear_update_manual">Installer denne version manuelt på dit ur. Senere opdateringer kan sendes herfra.</string>
+    <string name="wear_update_downloading">Downloader…</string>
+    <string name="wear_update_sending">Sender til ur…</string>
+    <string name="wear_update_waiting">Fortsæt på dit ur</string>
+    <string name="wear_update_permission">Tillad på dit ur, at Essentials installerer apps</string>
+    <string name="wear_update_installing">Installerer på ur…</string>
+    <string name="wear_update_done">Uret er opdateret</string>
+    <string name="wear_update_failed">Opdatering af ur mislykkedes</string>
 </resources>

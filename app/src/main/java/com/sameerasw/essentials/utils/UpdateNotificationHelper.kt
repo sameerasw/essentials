@@ -16,6 +16,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.MainActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.services.receivers.DownloadUpdateReceiver
@@ -23,6 +24,7 @@ import com.sameerasw.essentials.services.receivers.DownloadUpdateReceiver
 object UpdateNotificationHelper {
     private const val CHANNEL_ID = "app_updates"
     private const val NOTIFICATION_ID = 1001
+    private const val WEAR_NOTIFICATION_ID = 1002
 
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -92,6 +94,39 @@ object UpdateNotificationHelper {
         val notificationManager: NotificationManager =
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.notify(NOTIFICATION_ID, builder.build())
+    }
+
+    fun showWearUpdateNotification(
+        context: Context,
+        version: String,
+    ) {
+        createNotificationChannel(context)
+
+        val contentPendingIntent =
+            PendingIntent.getActivity(
+                context,
+                2,
+                Intent(context, FeatureSettingsActivity::class.java).apply {
+                    putExtra("feature", "Watch")
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+
+        val notification =
+            NotificationCompat
+                .Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_stat_name)
+                .setContentTitle(context.getString(R.string.wear_update_title))
+                .setContentText(context.getString(R.string.notification_update_subtext, version))
+                .setContentIntent(contentPendingIntent)
+                .setOnlyAlertOnce(true)
+                .setAutoCancel(true)
+                .build()
+
+        context
+            .getSystemService(NotificationManager::class.java)
+            .notify(WEAR_NOTIFICATION_ID, notification)
     }
 
     fun showDownloadProgressNotification(

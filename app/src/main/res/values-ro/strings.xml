@@ -1877,4 +1877,14 @@
     <string name="island_brief_app_search_hint">Căutați aplicații</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Actualizare aplicație ceas</string>
+    <string name="wear_update_action">Actualizează ceasul</string>
+    <string name="wear_update_manual">Instalează manual această versiune pe ceas. Actualizările următoare pot fi trimise de aici.</string>
+    <string name="wear_update_downloading">Se descarcă…</string>
+    <string name="wear_update_sending">Se trimite la ceas…</string>
+    <string name="wear_update_waiting">Continuă pe ceas</string>
+    <string name="wear_update_permission">Pe ceas, permite aplicației Essentials să instaleze aplicații</string>
+    <string name="wear_update_installing">Se instalează pe ceas…</string>
+    <string name="wear_update_done">Ceas actualizat</string>
+    <string name="wear_update_failed">Actualizarea ceasului a eșuat</string>
 </resources>

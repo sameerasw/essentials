@@ -28,6 +28,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -40,6 +42,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.WearUpdateManager
 import com.sameerasw.essentials.viewmodels.WatchViewModel
 
 @Composable
@@ -54,6 +57,7 @@ fun WatchSettingsUI(
     val connectedWatchName = viewModel.connectedWatchName.value
 
     val isWearUpdateRequired = viewModel.isWearUpdateRequired.value
+    val wearUpdate by WearUpdateManager.available.collectAsState()
 
     Column(
         modifier =
@@ -62,6 +66,8 @@ fun WatchSettingsUI(
                 .padding(horizontal = 16.dp),
     ) {
         if (isWatchDetected) {
+            WatchUpdateCard(modifier = Modifier.padding(bottom = 18.dp))
+
             RoundedCardContainer(
                 modifier =
                     Modifier
@@ -123,7 +129,7 @@ fun WatchSettingsUI(
                         color = MaterialTheme.colorScheme.primary,
                     )
 
-                    if (isWearUpdateRequired) {
+                    if (isWearUpdateRequired && wearUpdate?.isUpdateAvailable != true) {
                         Spacer(modifier = Modifier.height(16.dp))
                         RoundedCardContainer(
                             modifier =

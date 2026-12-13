@@ -2130,4 +2130,14 @@
     <string name="island_brief_app_search_hint">Search apps</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Watch app update</string>
+    <string name="wear_update_action">Update watch</string>
+    <string name="wear_update_manual">Install this version on your watch manually. Later updates can be sent from here.</string>
+    <string name="wear_update_downloading">Downloading…</string>
+    <string name="wear_update_sending">Sending to watch…</string>
+    <string name="wear_update_waiting">Continue on your watch</string>
+    <string name="wear_update_permission">On your watch, allow Essentials to install apps</string>
+    <string name="wear_update_installing">Installing on watch…</string>
+    <string name="wear_update_done">Watch updated</string>
+    <string name="wear_update_failed">Watch update failed</string>
 </resources>

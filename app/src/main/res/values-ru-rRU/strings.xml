@@ -2130,4 +2130,14 @@
     <string name="island_brief_app_search_hint">Поиск приложений</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Обновление приложения для часов</string>
+    <string name="wear_update_action">Обновить часы</string>
+    <string name="wear_update_manual">Установите эту версию на часы вручную. Следующие обновления можно будет отправлять отсюда.</string>
+    <string name="wear_update_downloading">Скачивание…</string>
+    <string name="wear_update_sending">Отправка на часы…</string>
+    <string name="wear_update_waiting">Продолжите на часах</string>
+    <string name="wear_update_permission">На часах разрешите Essentials устанавливать приложения</string>
+    <string name="wear_update_installing">Установка на часы…</string>
+    <string name="wear_update_done">Часы обновлены</string>
+    <string name="wear_update_failed">Не удалось обновить часы</string>
 </resources>

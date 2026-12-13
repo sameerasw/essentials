@@ -2034,4 +2034,14 @@
     <string name="island_brief_app_search_title">브리프를 아래로 스와이프하여 앱 검색</string>
     <string name="island_brief_app_search_hint">앱 검색</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">워치 앱 업데이트</string>
+    <string name="wear_update_action">워치 업데이트</string>
+    <string name="wear_update_manual">이 버전은 워치에 직접 설치하세요. 이후 업데이트는 여기에서 보낼 수 있습니다.</string>
+    <string name="wear_update_downloading">다운로드 중…</string>
+    <string name="wear_update_sending">워치로 보내는 중…</string>
+    <string name="wear_update_waiting">워치에서 계속하세요</string>
+    <string name="wear_update_permission">워치에서 Essentials의 앱 설치를 허용하세요</string>
+    <string name="wear_update_installing">워치에 설치 중…</string>
+    <string name="wear_update_done">워치가 업데이트됨</string>
+    <string name="wear_update_failed">워치 업데이트 실패</string>
 </resources>

@@ -2744,4 +2744,14 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_brief_app_search_title">Vuốt xuống trên bản tóm tắt để tìm ứng dụng</string>
     <string name="island_brief_app_search_hint">Tìm ứng dụng</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Cập nhật ứng dụng đồng hồ</string>
+    <string name="wear_update_action">Cập nhật đồng hồ</string>
+    <string name="wear_update_manual">Cài đặt thủ công phiên bản này trên đồng hồ. Các bản cập nhật sau có thể gửi từ đây.</string>
+    <string name="wear_update_downloading">Đang tải xuống…</string>
+    <string name="wear_update_sending">Đang gửi đến đồng hồ…</string>
+    <string name="wear_update_waiting">Tiếp tục trên đồng hồ</string>
+    <string name="wear_update_permission">Trên đồng hồ, cho phép Essentials cài đặt ứng dụng</string>
+    <string name="wear_update_installing">Đang cài đặt trên đồng hồ…</string>
+    <string name="wear_update_done">Đã cập nhật đồng hồ</string>
+    <string name="wear_update_failed">Không cập nhật được đồng hồ</string>
 </resources>

@@ -2130,4 +2130,14 @@
     <string name="island_brief_app_search_hint">Maghanap ng app</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Update ng app sa relo</string>
+    <string name="wear_update_action">I-update ang relo</string>
+    <string name="wear_update_manual">I-install nang mano-mano ang bersyong ito sa relo mo. Maipapadala mula rito ang mga susunod na update.</string>
+    <string name="wear_update_downloading">Nagda-download…</string>
+    <string name="wear_update_sending">Ipinapadala sa relo…</string>
+    <string name="wear_update_waiting">Magpatuloy sa relo mo</string>
+    <string name="wear_update_permission">Sa relo mo, payagan ang Essentials na mag-install ng mga app</string>
+    <string name="wear_update_installing">Ini-install sa relo…</string>
+    <string name="wear_update_done">Na-update ang relo</string>
+    <string name="wear_update_failed">Hindi na-update ang relo</string>
 </resources>

@@ -19,4 +19,5 @@ data class UpdateInfo(
     @SerializedName("downloadUrl") val downloadUrl: String,
     @SerializedName("releaseUrl") val releaseUrl: String = "",
     @SerializedName("isUpdateAvailable") val isUpdateAvailable: Boolean = false,
+    @SerializedName("sha256") val sha256: String? = null,
 )
