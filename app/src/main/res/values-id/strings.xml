@@ -639,7 +639,6 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Pembaruan aplikasi jam</string>
     <string name="wear_update_action">Perbarui jam</string>
-    <string name="wear_update_release_notes">Catatan rilis</string>
     <string name="wear_update_manual">Instal versi ini di jam secara manual. Pembaruan berikutnya bisa dikirim dari sini.</string>
     <string name="wear_update_downloading">Mengunduh…</string>
     <string name="wear_update_sending">Mengirim ke jam…</string>

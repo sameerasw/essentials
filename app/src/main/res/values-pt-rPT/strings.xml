@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Atualização da app do relógio</string>
     <string name="wear_update_action">Atualizar relógio</string>
-    <string name="wear_update_release_notes">Notas de versão</string>
     <string name="wear_update_manual">Instale esta versão no relógio manualmente. As próximas atualizações podem ser enviadas daqui.</string>
     <string name="wear_update_downloading">A transferir…</string>
     <string name="wear_update_sending">A enviar para o relógio…</string>

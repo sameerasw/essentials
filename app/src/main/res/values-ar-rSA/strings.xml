@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">تحديث تطبيق الساعة</string>
     <string name="wear_update_action">تحديث الساعة</string>
-    <string name="wear_update_release_notes">ملاحظات الإصدار</string>
     <string name="wear_update_manual">ثبّت هذا الإصدار على ساعتك يدويًا. يمكن إرسال التحديثات اللاحقة من هنا.</string>
     <string name="wear_update_downloading">جارٍ التنزيل…</string>
     <string name="wear_update_sending">جارٍ الإرسال إلى الساعة…</string>

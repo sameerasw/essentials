@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Oppdatering av klokkeapp</string>
     <string name="wear_update_action">Oppdater klokken</string>
-    <string name="wear_update_release_notes">Utgivelsesmerknader</string>
     <string name="wear_update_manual">Installer denne versjonen manuelt på klokken. Senere oppdateringer kan sendes herfra.</string>
     <string name="wear_update_downloading">Laster ned…</string>
     <string name="wear_update_sending">Sender til klokken…</string>

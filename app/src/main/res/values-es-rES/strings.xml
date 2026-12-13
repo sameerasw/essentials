@@ -2134,7 +2134,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Actualización de la app del reloj</string>
     <string name="wear_update_action">Actualizar reloj</string>
-    <string name="wear_update_release_notes">Notas de la versión</string>
     <string name="wear_update_manual">Instala esta versión en tu reloj manualmente. Las siguientes actualizaciones se podrán enviar desde aquí.</string>
     <string name="wear_update_downloading">Descargando…</string>
     <string name="wear_update_sending">Enviando al reloj…</string>

@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">घडी एप अपडेट</string>
     <string name="wear_update_action">घडी अपडेट गर्नुहोस्</string>
-    <string name="wear_update_release_notes">रिलिज नोटहरू</string>
     <string name="wear_update_manual">यो संस्करण आफ्नो घडीमा म्यानुअल रूपमा इन्स्टल गर्नुहोस्। पछिका अपडेट यहाँबाट पठाउन सकिन्छ।</string>
     <string name="wear_update_downloading">डाउनलोड हुँदैछ…</string>
     <string name="wear_update_sending">घडीमा पठाउँदै…</string>

@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Actualització de l\'app del rellotge</string>
     <string name="wear_update_action">Actualitza el rellotge</string>
-    <string name="wear_update_release_notes">Notes de la versió</string>
     <string name="wear_update_manual">Instal·la aquesta versió al rellotge manualment. Les actualitzacions posteriors es podran enviar des d\'aquí.</string>
     <string name="wear_update_downloading">S\'està baixant…</string>
     <string name="wear_update_sending">S\'està enviant al rellotge…</string>

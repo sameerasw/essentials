@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Update ng app sa relo</string>
     <string name="wear_update_action">I-update ang relo</string>
-    <string name="wear_update_release_notes">Mga tala sa release</string>
     <string name="wear_update_manual">I-install nang mano-mano ang bersyong ito sa relo mo. Maipapadala mula rito ang mga susunod na update.</string>
     <string name="wear_update_downloading">Nagda-download…</string>
     <string name="wear_update_sending">Ipinapadala sa relo…</string>

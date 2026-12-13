@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">വാച്ച് ആപ്പ് അപ്‌ഡേറ്റ്</string>
     <string name="wear_update_action">വാച്ച് അപ്‌ഡേറ്റ് ചെയ്യുക</string>
-    <string name="wear_update_release_notes">റിലീസ് കുറിപ്പുകൾ</string>
     <string name="wear_update_manual">ഈ പതിപ്പ് വാച്ചിൽ നേരിട്ട് ഇൻസ്റ്റാൾ ചെയ്യുക. പിന്നീടുള്ള അപ്‌ഡേറ്റുകൾ ഇവിടെ നിന്ന് അയയ്ക്കാം.</string>
     <string name="wear_update_downloading">ഡൗൺലോഡ് ചെയ്യുന്നു…</string>
     <string name="wear_update_sending">വാച്ചിലേക്ക് അയയ്ക്കുന്നു…</string>

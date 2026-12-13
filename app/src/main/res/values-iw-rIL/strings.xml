@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">עדכון אפליקציית השעון</string>
     <string name="wear_update_action">עדכון השעון</string>
-    <string name="wear_update_release_notes">הערות גרסה</string>
     <string name="wear_update_manual">יש להתקין גרסה זו בשעון באופן ידני. עדכונים הבאים אפשר יהיה לשלוח מכאן.</string>
     <string name="wear_update_downloading">מתבצעת הורדה…</string>
     <string name="wear_update_sending">שליחה לשעון…</string>

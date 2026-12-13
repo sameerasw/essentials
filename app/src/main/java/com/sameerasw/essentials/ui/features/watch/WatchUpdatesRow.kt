@@ -66,7 +66,7 @@ fun WatchUpdatesRow(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun WatchUpdateSheet(onDismissRequest: () -> Unit) {
+fun WatchUpdateSheet(onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val available by WearUpdateManager.available.collectAsState()
     var fetched by remember { mutableStateOf<UpdateInfo?>(null) }

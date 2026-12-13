@@ -1917,7 +1917,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">手錶應用程式更新</string>
     <string name="wear_update_action">更新手錶</string>
-    <string name="wear_update_release_notes">版本資訊</string>
     <string name="wear_update_manual">請在手錶上手動安裝此版本。之後的更新可從這裡傳送。</string>
     <string name="wear_update_downloading">下載中…</string>
     <string name="wear_update_sending">正在傳送到手錶…</string>
