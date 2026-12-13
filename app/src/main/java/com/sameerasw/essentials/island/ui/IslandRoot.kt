@@ -82,6 +82,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntSizeAsState
@@ -274,7 +275,9 @@ private fun IslandRootContent(
 
     val collapse = remember { Animatable(0f) }
     val collapsingStage = stage == IslandStage.Expanded || stage == IslandStage.Line
-    val collapseMix = if (collapsingStage) collapse.value.coerceIn(0f, 1f) else 0f
+    // Stepped, and only read where a colour depends on it, so a collapse does not recompose the island every frame
+    val collapseStep by rememberStepped { collapse.value }
+    fun collapseMix(): Float = if (collapsingStage) collapseStep else 0f
     val collapsedPastHalf by remember { derivedStateOf { collapse.value >= 0.5f } }
     val justCollapsed = !collapsingStage && collapsedPastHalf
 
@@ -282,7 +285,11 @@ private fun IslandRootContent(
     LaunchedEffect(iconTarget) {
         if (justCollapsed) iconAnim.snapTo(iconTarget) else iconAnim.animateTo(iconTarget)
     }
-    val iconColor = if (justCollapsed) iconTarget else lerp(iconAnim.value, collapsedIconTarget, collapseMix)
+    val iconColor = when {
+        justCollapsed -> iconTarget
+        iconAnim.value == collapsedIconTarget -> collapsedIconTarget
+        else -> lerp(iconAnim.value, collapsedIconTarget, collapseMix())
+    }
 
     val outlineHidden = spec.outlineHiddenWhenExpanded && stage == IslandStage.Expanded
     val outlineAlphaTarget = if (outlineHidden) 0f else 1f
@@ -294,12 +301,13 @@ private fun IslandRootContent(
             outlineAlphaAnim.animateTo(outlineAlphaTarget, if (outlineHidden) IslandMotion.contentOut() else IslandMotion.contentIn())
         }
     }
-    // While collapsing from expanded, the outline draws back in over the second half of the shrink.
-    val outlineReveal = ((collapseMix - 0.5f) / 0.5f).coerceIn(0f, 1f)
+    val outlineShown by rememberStepped { outlineAlphaAnim.value }
     val outlineAlpha = when {
         justCollapsed -> outlineAlphaTarget
-        stage == IslandStage.Expanded -> outlineAlphaAnim.value + (1f - outlineAlphaAnim.value) * outlineReveal
-        else -> outlineAlphaAnim.value
+        // While collapsing from expanded, the outline draws back in over the second half of the shrink
+        stage == IslandStage.Expanded && outlineShown < 1f ->
+            outlineShown + (1f - outlineShown) * ((collapseMix() - 0.5f) / 0.5f).coerceIn(0f, 1f)
+        else -> outlineShown
     }
 
     val pulseAccent = state.items[state.focusedKey]?.accent
@@ -321,7 +329,11 @@ private fun IslandRootContent(
         LaunchedEffect(target) {
             if (justCollapsed) outlineAnim.snapTo(target) else outlineAnim.animateTo(target)
         }
-        if (justCollapsed) target else lerp(outlineAnim.value, collapsedTarget, collapseMix)
+        when {
+            justCollapsed -> target
+            outlineAnim.value == collapsedTarget -> collapsedTarget
+            else -> lerp(outlineAnim.value, collapsedTarget, collapseMix())
+        }
     }
     fun outlineFor(fade: Float): Color? = animatedOutlineColor
         ?.takeIf { outlineAlpha > 0f && fade > 0f }
@@ -1502,13 +1514,14 @@ private fun IslandRootContent(
             else -> fallbackCompact
         }
         val collapseEnd by animateIntSizeAsState(collapseEndTarget, IslandMotion.compactSize, label = "collapseEnd")
-        val outlineFade = (1f - bond) * (1f - sweepAlpha.value)
+        val sweepStep by rememberStepped { sweepAlpha.value }
+        val outlineFade = (1f - bond) * (1f - sweepStep)
         val liveOutline = outlineFor(outlineFade)
         SideEffect {
             IslandSurfaceBridge.publishOutline(
                 liveOutline?.toArgb(),
                 outlineFade,
-                if (stage == IslandStage.Expanded) 1f - collapseMix else 0f,
+                if (stage == IslandStage.Expanded) 1f - collapseMix() else 0f,
             )
         }
         fun compactFloorWidth(): Int =
@@ -2278,6 +2291,11 @@ private fun IslandRootContent(
 }
 
 private const val BOND_DELAY_MS = 3000L
+private const val ANIMATION_STEPS = 12
+
+@Composable
+private fun rememberStepped(read: () -> Float): State<Float> =
+    remember { derivedStateOf { (read().coerceIn(0f, 1f) * ANIMATION_STEPS).roundToInt() / ANIMATION_STEPS.toFloat() } }
 
 private fun surfaceCornerPx(height: Float, compactHeightPx: Float, expandedCornerPx: Float, seam: Float = 0f, seamCornerPx: Float = 0f): Float {
     val t = ((height - compactHeightPx) / compactHeightPx).coerceIn(0f, 1f)

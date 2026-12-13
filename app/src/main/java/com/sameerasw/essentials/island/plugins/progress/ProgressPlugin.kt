@@ -21,9 +21,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import com.sameerasw.essentials.utils.AppIconUtil
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.sizeIn
@@ -61,6 +58,8 @@ import com.sameerasw.essentials.island.plugins.sendPendingIntent
 import com.sameerasw.essentials.island.ui.IslandHaptics
 import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.services.NotificationListener
+import androidx.compose.foundation.layout.Spacer
+import com.sameerasw.essentials.island.ui.components.pillProgressOutline
 
 class ProgressPlugin : BaseIslandPlugin() {
     override val id = "progress"
@@ -233,36 +232,21 @@ class ProgressPlugin : BaseIslandPlugin() {
 @Composable
 private fun ProgressPill(progress: Float, indeterminate: Boolean, icon: ImageBitmap?, label: String, color: Color, height: Dp, tinted: Boolean = false) {
     val fraction by animateFloatAsState(progress.coerceIn(0f, 1f), IslandMotion.float(), label = "pillProgress")
-    val phase = rememberLoopValue(indeterminate && !islandStill(), 1f, 1600)
+    val phase by rememberLoopValue(indeterminate && !islandStill(), 1f, 1600)
     Box(Modifier.fillMaxSize()) {
-        Canvas(Modifier.fillMaxSize()) {
-            val stroke = this.size.height * 0.1f
-            val inset = stroke / 2f
-            val w = this.size.width - stroke
-            val h = this.size.height - stroke
-            val r = h / 2f
-            val path = Path().apply {
-                moveTo(inset + w / 2f, inset)
-                lineTo(inset + w - r, inset)
-                arcTo(Rect(inset + w - 2 * r, inset, inset + w, inset + h), -90f, 180f, false)
-                lineTo(inset + r, inset + h)
-                arcTo(Rect(inset, inset, inset + 2 * r, inset + h), 90f, 180f, false)
-                close()
-            }
-            drawPath(path, color.copy(alpha = 0.25f), style = Stroke(stroke))
-            val measure = PathMeasure().apply { setPath(path, false) }
-            val length = measure.length
-            val segment = Path()
-            if (indeterminate) {
-                val start = phase * length
-                val end = start + length * 0.25f
-                measure.getSegment(start, minOf(end, length), segment, true)
-                if (end > length) measure.getSegment(0f, end - length, segment, true)
-            } else {
-                measure.getSegment(0f, length * fraction, segment, true)
-            }
-            drawPath(segment, color, style = Stroke(stroke, cap = StrokeCap.Round))
-        }
+        Spacer(
+            Modifier.fillMaxSize().pillProgressOutline(color) { measure, segment ->
+                val length = measure.length
+                if (indeterminate) {
+                    val start = phase * length
+                    val end = start + length * 0.25f
+                    measure.getSegment(start, minOf(end, length), segment, true)
+                    if (end > length) measure.getSegment(0f, end - length, segment, true)
+                } else {
+                    measure.getSegment(0f, length * fraction, segment, true)
+                }
+            },
+        )
         BubblePillContent(
             label,
             color,
@@ -285,7 +269,7 @@ private fun ProgressPill(progress: Float, indeterminate: Boolean, icon: ImageBit
 @Composable
 internal fun ProgressRing(progress: Float, indeterminate: Boolean, icon: ImageBitmap?, color: Color, size: Dp = 24.dp, tinted: Boolean = false) {
     val sweep by animateFloatAsState(360f * progress.coerceIn(0f, 1f), IslandMotion.float(), label = "progressSweep")
-    val rotation = rememberLoopValue(indeterminate && !islandStill(), 360f, 1200)
+    val rotation by rememberLoopValue(indeterminate && !islandStill(), 360f, 1200)
     Box(
         Modifier
             .sizeIn(maxWidth = size, maxHeight = size)
