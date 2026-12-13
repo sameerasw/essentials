@@ -8,6 +8,7 @@ import androidx.core.content.edit
 import androidx.wear.remote.interactions.RemoteActivityHelper
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
+import com.google.android.gms.wearable.ChannelClient
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.data.repository.UpdateRepository
@@ -17,7 +18,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -62,6 +65,7 @@ object WearUpdateManager {
     private const val KEY_CAN_INSTALL = "watch_can_install"
     private const val OPEN_PATH = "/open_update"
     private const val DOWNLOAD_PATH = "/update_download"
+    private const val CANCEL_PATH = "/update_cancel"
     private const val WATCH_START_TIMEOUT_MS = 10_000L
     private const val STATUS_PATH = "/request_watch_status"
     private const val SCREEN_DELAY_MS = 1500L
@@ -82,6 +86,12 @@ object WearUpdateManager {
 
     @Volatile
     private var watchSignalAt = 0L
+
+    @Volatile
+    private var isCancelled = false
+
+    @Volatile
+    private var openChannel: ChannelClient.Channel? = null
 
     @Volatile
     private var watchDownloadResult: Boolean? = null
@@ -151,6 +161,7 @@ object WearUpdateManager {
         if (job?.isActive == true) return
         val appContext = context.applicationContext
         timeout?.cancel()
+        isCancelled = false
         job =
             scope.launch {
                 try {
@@ -170,10 +181,27 @@ object WearUpdateManager {
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
+                    ensureActive()
                     Log.e(TAG, "Watch update failed", e)
                     setPhase(WearUpdatePhase.Failed)
                 }
             }
+    }
+
+    fun cancel(context: Context) {
+        val appContext = context.applicationContext
+        isCancelled = true
+        job?.cancel()
+        timeout?.cancel()
+        phase.value = WearUpdatePhase.Idle
+        val channel = openChannel
+        openChannel = null
+        scope.launch {
+            runCatching {
+                await(Wearable.getMessageClient(appContext).sendMessage(findNode(appContext), CANCEL_PATH, byteArrayOf()))
+                channel?.let { await(Wearable.getChannelClient(appContext).close(it)) }
+            }.onFailure { Log.w(TAG, "Could not cancel on the watch", it) }
+        }
     }
 
     private suspend fun downloadOnWatch(
@@ -204,6 +232,7 @@ object WearUpdateManager {
     }
 
     fun onWatchState(message: String) {
+        if (isCancelled && message != "installed") return
         if (message == "download_failed") {
             watchDownloadResult = false
             return
@@ -238,7 +267,7 @@ object WearUpdateManager {
         phase.value = newPhase
     }
 
-    private fun download(
+    private suspend fun download(
         context: Context,
         info: UpdateInfo,
     ): File {
@@ -255,6 +284,7 @@ object WearUpdateManager {
                     while (true) {
                         val read = input.read(buffer)
                         if (read < 0) break
+                        currentCoroutineContext().ensureActive()
                         output.write(buffer, 0, read)
                         copied += read
                         if (total > 0) phase.value = WearUpdatePhase.Downloading(copied.toFloat() / total)
@@ -311,6 +341,7 @@ object WearUpdateManager {
         val channels = Wearable.getChannelClient(context)
         Log.i(TAG, "Opening channel to $nodeId")
         val channel = await(channels.openChannel(nodeId, "/app_update/${apk.length()}/${sha256(apk)}"))
+        openChannel = channel
         Log.i(TAG, "Sending ${apk.length()} bytes")
 
         var lastProgressAt = System.currentTimeMillis()
@@ -330,6 +361,7 @@ object WearUpdateManager {
                 while (true) {
                     val read = input.read(buffer)
                     if (read < 0) break
+                    currentCoroutineContext().ensureActive()
                     output.write(buffer, 0, read)
                     sent += read
                     lastProgressAt = System.currentTimeMillis()
