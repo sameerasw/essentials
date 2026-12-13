@@ -93,9 +93,14 @@ fun WearUpdateActions(update: UpdateInfo) {
     val status =
         when (phase) {
             WearUpdatePhase.Idle ->
-                if (canDownload && !watchApp.supportsInAppUpdate) R.string.wear_update_manual else null
+                when {
+                    !canDownload -> null
+                    !watchApp.supportsInAppUpdate -> R.string.wear_update_manual
+                    !watchApp.canInstall -> R.string.wear_update_permission
+                    else -> null
+                }
             is WearUpdatePhase.Downloading -> R.string.wear_update_downloading
-            WearUpdatePhase.Sending -> R.string.wear_update_sending
+            is WearUpdatePhase.Sending -> R.string.wear_update_sending
             WearUpdatePhase.Waiting -> R.string.wear_update_waiting
             WearUpdatePhase.NeedsPermission -> R.string.wear_update_permission
             WearUpdatePhase.Installing -> R.string.wear_update_installing
@@ -119,7 +124,13 @@ fun WearUpdateActions(update: UpdateInfo) {
                 modifier = Modifier.fillMaxWidth(),
             )
 
-        WearUpdatePhase.Sending, WearUpdatePhase.Installing -> LoadingIndicator()
+        is WearUpdatePhase.Sending ->
+            LinearWavyProgressIndicator(
+                progress = { current.progress },
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+        WearUpdatePhase.Installing -> LoadingIndicator()
 
         else ->
             if (canDownload) {
