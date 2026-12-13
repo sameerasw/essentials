@@ -161,6 +161,7 @@ import com.sameerasw.essentials.ui.features.watch.WatchControlsSettingsUI
 import com.sameerasw.essentials.ui.features.watch.WatchEsimInstallSheet
 import com.sameerasw.essentials.ui.features.watch.WatchNotificationSettingsUI
 import com.sameerasw.essentials.ui.features.watch.WatchSettingsUI
+import com.sameerasw.essentials.ui.features.watch.WatchUpdatesRow
 import com.sameerasw.essentials.ui.features.watch.WatchfaceSettingsUI
 import com.sameerasw.essentials.ui.features.widgets.WidgetStackSettingsUI
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
@@ -1065,6 +1066,12 @@ private fun FeatureSettingsContent(
                             HilightSettingsUI(
                                 viewModel = viewModel,
                                 highlightSetting = highlightSetting,
+                            )
+                        }
+
+                        if (featureId == "Watch") {
+                            WatchUpdatesRow(
+                                modifier = Modifier.padding(horizontal = 16.dp).padding(top = 16.dp),
                             )
                         }
                     } else {

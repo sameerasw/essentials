@@ -2130,4 +2130,15 @@
     <string name="island_brief_app_search_hint">Sök appar</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Uppdatering av klockappen</string>
+    <string name="wear_update_action">Uppdatera klockan</string>
+    <string name="wear_update_release_notes">Versionsinformation</string>
+    <string name="wear_update_manual">Installera den här versionen manuellt på klockan. Senare uppdateringar kan skickas härifrån.</string>
+    <string name="wear_update_downloading">Laddar ned…</string>
+    <string name="wear_update_sending">Skickar till klockan…</string>
+    <string name="wear_update_waiting">Fortsätt på klockan</string>
+    <string name="wear_update_permission">Tillåt på klockan att Essentials installerar appar</string>
+    <string name="wear_update_installing">Installerar på klockan…</string>
+    <string name="wear_update_done">Klockan har uppdaterats</string>
+    <string name="wear_update_failed">Det gick inte att uppdatera klockan</string>
 </resources>

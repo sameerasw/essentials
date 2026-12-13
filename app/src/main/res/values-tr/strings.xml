@@ -2703,4 +2703,15 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_brief_app_search_title">Uygulama aramak için özette aşağı kaydır</string>
     <string name="island_brief_app_search_hint">Uygulama ara</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Saat uygulaması güncellemesi</string>
+    <string name="wear_update_action">Saati güncelle</string>
+    <string name="wear_update_release_notes">Sürüm notları</string>
+    <string name="wear_update_manual">Bu sürümü saatinize elle yükleyin. Sonraki güncellemeler buradan gönderilebilir.</string>
+    <string name="wear_update_downloading">İndiriliyor…</string>
+    <string name="wear_update_sending">Saate gönderiliyor…</string>
+    <string name="wear_update_waiting">Saatinizde devam edin</string>
+    <string name="wear_update_permission">Saatinizde Essentials\'ın uygulama yüklemesine izin verin</string>
+    <string name="wear_update_installing">Saate yükleniyor…</string>
+    <string name="wear_update_done">Saat güncellendi</string>
+    <string name="wear_update_failed">Saat güncellenemedi</string>
 </resources>

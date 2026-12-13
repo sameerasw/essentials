@@ -2130,4 +2130,15 @@
     <string name="island_brief_app_search_hint">एपहरू खोज्नुहोस्</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">घडी एप अपडेट</string>
+    <string name="wear_update_action">घडी अपडेट गर्नुहोस्</string>
+    <string name="wear_update_release_notes">रिलिज नोटहरू</string>
+    <string name="wear_update_manual">यो संस्करण आफ्नो घडीमा म्यानुअल रूपमा इन्स्टल गर्नुहोस्। पछिका अपडेट यहाँबाट पठाउन सकिन्छ।</string>
+    <string name="wear_update_downloading">डाउनलोड हुँदैछ…</string>
+    <string name="wear_update_sending">घडीमा पठाउँदै…</string>
+    <string name="wear_update_waiting">आफ्नो घडीमा जारी राख्नुहोस्</string>
+    <string name="wear_update_permission">आफ्नो घडीमा Essentials लाई एप इन्स्टल गर्न अनुमति दिनुहोस्</string>
+    <string name="wear_update_installing">घडीमा इन्स्टल हुँदैछ…</string>
+    <string name="wear_update_done">घडी अपडेट भयो</string>
+    <string name="wear_update_failed">घडी अपडेट असफल भयो</string>
 </resources>

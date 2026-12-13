@@ -4436,4 +4436,15 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_brief_app_search_title">Қолданбаларды іздеу үшін шолуды төмен сырғытыңыз</string>
     <string name="island_brief_app_search_hint">Қолданбаларды іздеу</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Сағат қолданбасының жаңартуы</string>
+    <string name="wear_update_action">Сағатты жаңарту</string>
+    <string name="wear_update_release_notes">Шығарылым ескертпелері</string>
+    <string name="wear_update_manual">Бұл нұсқаны сағатқа қолмен орнатыңыз. Келесі жаңартуларды осы жерден жіберуге болады.</string>
+    <string name="wear_update_downloading">Жүктеп алынуда…</string>
+    <string name="wear_update_sending">Сағатқа жіберілуде…</string>
+    <string name="wear_update_waiting">Сағатта жалғастырыңыз</string>
+    <string name="wear_update_permission">Сағатта Essentials қолданбасына қолданба орнатуға рұқсат беріңіз</string>
+    <string name="wear_update_installing">Сағатқа орнатылуда…</string>
+    <string name="wear_update_done">Сағат жаңартылды</string>
+    <string name="wear_update_failed">Сағатты жаңарту сәтсіз аяқталды</string>
 </resources>

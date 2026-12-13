@@ -1877,4 +1877,15 @@
     <string name="island_brief_app_search_hint">Soek programme</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Opdatering van horlosie-app</string>
+    <string name="wear_update_action">Dateer horlosie op</string>
+    <string name="wear_update_release_notes">Vrystellingsnotas</string>
+    <string name="wear_update_manual">Installeer hierdie weergawe met die hand op jou horlosie. Latere opdaterings kan van hier gestuur word.</string>
+    <string name="wear_update_downloading">Laai tans af…</string>
+    <string name="wear_update_sending">Stuur tans na horlosie…</string>
+    <string name="wear_update_waiting">Gaan voort op jou horlosie</string>
+    <string name="wear_update_permission">Laat Essentials op jou horlosie toe om apps te installeer</string>
+    <string name="wear_update_installing">Installeer tans op horlosie…</string>
+    <string name="wear_update_done">Horlosie opgedateer</string>
+    <string name="wear_update_failed">Horlosie-opdatering het misluk</string>
 </resources>

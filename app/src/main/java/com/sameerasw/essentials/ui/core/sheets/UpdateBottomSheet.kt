@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.ui.core.sheets
 
 import android.content.Intent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,7 +45,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -58,6 +63,7 @@ import com.sameerasw.essentials.domain.model.UpdateInfo
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.text.SimpleMarkdown
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.utils.AppVersion
 import com.sameerasw.essentials.utils.AutoUpdateManagerHelper
 import com.sameerasw.essentials.utils.HapticUtil
 import kotlinx.coroutines.Dispatchers
@@ -72,14 +78,11 @@ fun UpdateBottomSheet(
     updateInfo: UpdateInfo?,
     isChecking: Boolean,
     onDismissRequest: () -> Unit,
+    footer: (@Composable () -> Unit)? = null,
 ) {
-    val sheetState = rememberModalBottomSheetState()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val context = LocalContext.current
     val view = LocalView.current
-    val coroutineScope = rememberCoroutineScope()
-
-    var isDownloading by remember { mutableStateOf(false) }
-    var downloadProgress by remember { mutableIntStateOf(0) }
 
     var fetchedNotes by remember(updateInfo?.releaseNotes) { mutableStateOf<String?>(null) }
     var isFetchingNotes by remember(updateInfo?.releaseNotes) { mutableStateOf(false) }
@@ -106,7 +109,8 @@ fun UpdateBottomSheet(
         androidx.compose.foundation.layout.Box(
             modifier =
                 Modifier
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .weight(1f, fill = false),
             contentAlignment = Alignment.TopCenter,
         ) {
             if (isChecking || updateInfo == null) {
@@ -120,12 +124,16 @@ fun UpdateBottomSheet(
                     LoadingIndicator()
                 }
             } else {
+                var actionHeight by remember { mutableIntStateOf(0) }
+                val actionPadding = with(LocalDensity.current) { actionHeight.toDp() }
+
                 Column(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(16.dp)
-                            .verticalScroll(rememberScrollState()),
+                            .padding(top = 16.dp)
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
@@ -256,64 +264,86 @@ fun UpdateBottomSheet(
                         }
                     }
 
-                    if (updateInfo.isUpdateAvailable && updateInfo.downloadUrl.isNotEmpty()) {
-                        if (isDownloading) {
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                LinearWavyProgressIndicator(
-                                    progress = { downloadProgress / 100f },
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                TranslatableText(
-                                    stringResId = R.string.downloading_update_progress,
-                                    formatArgs = listOf(downloadProgress),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        } else {
-                            Button(
-                                onClick = {
-                                    HapticUtil.performUIHaptic(view)
-                                    isDownloading = true
-                                    val helper = AutoUpdateManagerHelper(context)
-                                    coroutineScope.launch {
-                                        val cleanVersion =
-                                            updateInfo.versionName.replace(
-                                                Regex("[^a-zA-Z0-9]"),
-                                                "_",
-                                            )
-                                        helper.downloadAndInstallApk(
-                                            apkUrl = updateInfo.downloadUrl,
-                                            apkName = "Essentials_$cleanVersion",
-                                            onProgressUpdate = { progress ->
-                                                downloadProgress = progress
-                                                if (progress >= 100) {
-                                                    isDownloading = false
-                                                }
-                                            },
-                                        )
-                                    }
-                                },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Icon(
-                                    painter = painterResource(id = R.drawable.rounded_mobile_arrow_down_24),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp),
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                TranslatableText(R.string.action_install_update)
-                            }
-                        }
-                    }
+                    Spacer(modifier = Modifier.height(maxOf(actionPadding, 16.dp)))
+                }
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                Column(
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .onSizeChanged { actionHeight = it.height }
+                            .background(
+                                Brush.verticalGradient(
+                                    0f to Color.Transparent,
+                                    0.5f to MaterialTheme.colorScheme.surfaceContainerHigh,
+                                ),
+                            ).padding(horizontal = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (footer != null) {
+                        footer()
+                    } else {
+                        AppDownloadAction(updateInfo)
+                    }
                 }
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun AppDownloadAction(updateInfo: UpdateInfo) {
+    val context = LocalContext.current
+    val view = LocalView.current
+    val coroutineScope = rememberCoroutineScope()
+    var isDownloading by remember { mutableStateOf(false) }
+    var downloadProgress by remember { mutableIntStateOf(0) }
+
+    if (!(updateInfo.isUpdateAvailable || AppVersion.alwaysOfferDownload) || updateInfo.downloadUrl.isEmpty()) return
+
+    if (isDownloading) {
+        LinearWavyProgressIndicator(
+            progress = { downloadProgress / 100f },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        TranslatableText(
+            stringResId = R.string.downloading_update_progress,
+            formatArgs = listOf(downloadProgress),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else {
+        Button(
+            onClick = {
+                HapticUtil.performUIHaptic(view)
+                isDownloading = true
+                val helper = AutoUpdateManagerHelper(context)
+                coroutineScope.launch {
+                    val cleanVersion = updateInfo.versionName.replace(Regex("[^a-zA-Z0-9]"), "_")
+                    helper.downloadAndInstallApk(
+                        apkUrl = updateInfo.downloadUrl,
+                        apkName = "Essentials_$cleanVersion",
+                        onProgressUpdate = { progress ->
+                            downloadProgress = progress
+                            if (progress >= 100) {
+                                isDownloading = false
+                            }
+                        },
+                    )
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.rounded_mobile_arrow_down_24),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            TranslatableText(R.string.action_install_update)
         }
     }
 }

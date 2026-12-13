@@ -2740,4 +2740,15 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="island_brief_app_search_title">Auf der Kurzübersicht nach unten wischen, um Apps zu suchen</string>
     <string name="island_brief_app_search_hint">Apps suchen</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Update der Uhr-App</string>
+    <string name="wear_update_action">Uhr aktualisieren</string>
+    <string name="wear_update_release_notes">Versionshinweise</string>
+    <string name="wear_update_manual">Installiere diese Version manuell auf deiner Uhr. Spätere Updates können von hier gesendet werden.</string>
+    <string name="wear_update_downloading">Wird heruntergeladen…</string>
+    <string name="wear_update_sending">Wird an die Uhr gesendet…</string>
+    <string name="wear_update_waiting">Fahre auf deiner Uhr fort</string>
+    <string name="wear_update_permission">Erlaube Essentials auf deiner Uhr, Apps zu installieren</string>
+    <string name="wear_update_installing">Wird auf der Uhr installiert…</string>
+    <string name="wear_update_done">Uhr aktualisiert</string>
+    <string name="wear_update_failed">Uhr-Update fehlgeschlagen</string>
 </resources>

@@ -2130,4 +2130,15 @@
     <string name="island_brief_app_search_hint">Apps zoeken</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Update van horloge-app</string>
+    <string name="wear_update_action">Horloge bijwerken</string>
+    <string name="wear_update_release_notes">Release-opmerkingen</string>
+    <string name="wear_update_manual">Installeer deze versie handmatig op je horloge. Latere updates kun je vanaf hier sturen.</string>
+    <string name="wear_update_downloading">Downloaden…</string>
+    <string name="wear_update_sending">Naar horloge sturen…</string>
+    <string name="wear_update_waiting">Ga verder op je horloge</string>
+    <string name="wear_update_permission">Sta op je horloge toe dat Essentials apps installeert</string>
+    <string name="wear_update_installing">Installeren op horloge…</string>
+    <string name="wear_update_done">Horloge bijgewerkt</string>
+    <string name="wear_update_failed">Bijwerken van horloge mislukt</string>
 </resources>
