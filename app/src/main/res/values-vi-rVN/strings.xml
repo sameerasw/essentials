@@ -2126,4 +2126,7 @@
     <string name="island_swipe_switch_bubbles_title">Vuốt để chuyển bong bóng</string>
     <string name="island_expanded_bubbles_title">Bong bóng phụ mở rộng</string>
     <string name="island_expanded_bubbles_info">Hiển thị nội dung nghe nhìn, thông tin cập nhật trực tiếp và hoạt động khác chi tiết hơn trong bong bóng rộng hơn.</string>
+    <string name="island_brief_app_search_title">Vuốt xuống trên bản tóm tắt để tìm ứng dụng</string>
+    <string name="island_brief_app_search_hint">Tìm ứng dụng</string>
+    <string name="island_brief_app_search_field">Nhập tên ứng dụng</string>
 </resources>

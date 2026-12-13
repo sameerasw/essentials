@@ -1911,4 +1911,7 @@
     <string name="island_swipe_switch_bubbles_title">滑動切換泡泡</string>
     <string name="island_expanded_bubbles_title">展開次要泡泡</string>
     <string name="island_expanded_bubbles_info">在較寬的泡泡中更詳細地顯示媒體、即時動態和其他活動。</string>
+    <string name="island_brief_app_search_title">在簡報上向下滑動以搜尋應用程式</string>
+    <string name="island_brief_app_search_hint">搜尋應用程式</string>
+    <string name="island_brief_app_search_field">輸入應用程式名稱</string>
 </resources>

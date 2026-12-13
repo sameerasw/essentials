@@ -2126,4 +2126,7 @@
     <string name="island_swipe_switch_bubbles_title">Llisca per canviar de bombolla</string>
     <string name="island_expanded_bubbles_title">Bombolles secundàries ampliades</string>
     <string name="island_expanded_bubbles_info">Mostra contingut multimèdia, actualitzacions en directe i altres activitats amb més detall en una bombolla més ampla.</string>
+    <string name="island_brief_app_search_title">Llisca cap avall al resum per cercar aplicacions</string>
+    <string name="island_brief_app_search_hint">Cerca aplicacions</string>
+    <string name="island_brief_app_search_field">Escriu el nom d’una aplicació</string>
 </resources>

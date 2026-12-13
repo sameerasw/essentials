@@ -2126,4 +2126,7 @@
     <string name="island_swipe_switch_bubbles_title">اسحب للتبديل بين الفقاعات</string>
     <string name="island_expanded_bubbles_title">فقاعات ثانوية موسّعة</string>
     <string name="island_expanded_bubbles_info">تعرض الوسائط والتحديثات المباشرة والأنشطة الأخرى بتفاصيل أكثر في فقاعة أعرض.</string>
+    <string name="island_brief_app_search_title">اسحب للأسفل على الموجز للبحث عن التطبيقات</string>
+    <string name="island_brief_app_search_hint">البحث عن التطبيقات</string>
+    <string name="island_brief_app_search_field">اكتب اسم تطبيق</string>
 </resources>

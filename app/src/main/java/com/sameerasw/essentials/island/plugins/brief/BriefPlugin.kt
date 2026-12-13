@@ -7,6 +7,7 @@ import com.sameerasw.essentials.island.plugins.brief.search.BriefAppSearch
 import com.sameerasw.essentials.island.plugins.brief.search.BriefSearchChip
 import com.sameerasw.essentials.island.plugins.brief.search.PullToSearch
 import com.sameerasw.essentials.island.plugins.brief.search.claimDrag
+import com.sameerasw.essentials.island.plugins.brief.search.rememberKeyguardLocked
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 
@@ -253,6 +254,10 @@ private fun BriefExpanded(
     val coroutineScope = rememberCoroutineScope()
     var page by remember { mutableStateOf<BriefPage>(BriefPage.Overview) }
     val media by IslandMediaState.current.collectAsState()
+    val searchAllowed = appSearch && !rememberKeyguardLocked()
+    LaunchedEffect(searchAllowed) {
+        if (!searchAllowed && page == BriefPage.Search) page = BriefPage.Overview
+    }
     val current = page
     SideEffect {
         onPageOpenChanged(
@@ -299,7 +304,7 @@ private fun BriefExpanded(
             )
             Box(propagateMinConstraints = true, modifier = Modifier.clip(pageShape)) {
                 when (target) {
-                    BriefPage.Overview -> PullToSearch(appSearch, scope, searchMorph, leaving = transition.targetState == EnterExitState.PostExit, onOpen = { page = BriefPage.Search }) { BriefOverview(
+                    BriefPage.Overview -> PullToSearch(searchAllowed, scope, searchMorph, leaving = transition.targetState == EnterExitState.PostExit, onOpen = { page = BriefPage.Search }) { BriefOverview(
                         scope = scope,
                         iconStyle = iconStyle,
                         devicesIconStyle = devicesIconStyle,
@@ -312,7 +317,7 @@ private fun BriefExpanded(
                         media = media,
                         twoLineHeader = twoLineHeader,
                         showSeconds = showSeconds,
-                        onSearchClick = if (appSearch) ({ page = BriefPage.Search }) else null,
+                        onSearchClick = if (searchAllowed) ({ page = BriefPage.Search }) else null,
                         onEventClick = { page = BriefPage.Event(it) },
                         onPlayerClick = { if (IslandMediaState.live.value) onOpenLivePlayer() else page = BriefPage.Player },
                         onCardClick = { page = BriefPage.Remote(it) },

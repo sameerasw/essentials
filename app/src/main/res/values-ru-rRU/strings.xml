@@ -2126,4 +2126,7 @@
     <string name="island_swipe_switch_bubbles_title">Смахивание для смены пузырьков</string>
     <string name="island_expanded_bubbles_title">Расширенные дополнительные пузырьки</string>
     <string name="island_expanded_bubbles_info">Показывает медиа, обновления в реальном времени и другие активности подробнее в более широком пузырьке.</string>
+    <string name="island_brief_app_search_title">Проведите вниз по сводке для поиска приложений</string>
+    <string name="island_brief_app_search_hint">Поиск приложений</string>
+    <string name="island_brief_app_search_field">Введите название приложения</string>
 </resources>

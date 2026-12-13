@@ -2081,4 +2081,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_swipe_switch_bubbles_title">Przesuń, aby zmienić dymek</string>
     <string name="island_expanded_bubbles_title">Rozszerzone dodatkowe dymki</string>
     <string name="island_expanded_bubbles_info">Pokazuje multimedia, aktualizacje na żywo i inne aktywności bardziej szczegółowo w szerszym dymku.</string>
+    <string name="island_brief_app_search_title">Przesuń w dół na skrócie, aby wyszukać aplikacje</string>
+    <string name="island_brief_app_search_hint">Szukaj aplikacji</string>
+    <string name="island_brief_app_search_field">Wpisz nazwę aplikacji</string>
 </resources>

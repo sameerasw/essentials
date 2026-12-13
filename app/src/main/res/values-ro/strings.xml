@@ -1873,4 +1873,7 @@
     <string name="island_swipe_switch_bubbles_title">Glisează pentru a schimba balonul</string>
     <string name="island_expanded_bubbles_title">Baloane secundare extinse</string>
     <string name="island_expanded_bubbles_info">Afișează conținutul media, actualizările live și alte activități mai detaliat, într-un balon mai lat.</string>
+    <string name="island_brief_app_search_title">Glisați în jos pe rezumat pentru a căuta aplicații</string>
+    <string name="island_brief_app_search_hint">Căutați aplicații</string>
+    <string name="island_brief_app_search_field">Introduceți numele unei aplicații</string>
 </resources>

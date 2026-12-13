@@ -1960,4 +1960,7 @@
     <string name="island_swipe_switch_bubbles_title">Húzás a buborékok váltásához</string>
     <string name="island_expanded_bubbles_title">Kibővített másodlagos buborékok</string>
     <string name="island_expanded_bubbles_info">A médiát, az élő frissítéseket és más tevékenységeket részletesebben, szélesebb buborékban jeleníti meg.</string>
+    <string name="island_brief_app_search_title">Húzza lefelé az összefoglalót az alkalmazások kereséséhez</string>
+    <string name="island_brief_app_search_hint">Alkalmazások keresése</string>
+    <string name="island_brief_app_search_field">Írja be egy alkalmazás nevét</string>
 </resources>

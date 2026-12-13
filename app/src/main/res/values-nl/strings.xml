@@ -2207,4 +2207,7 @@
     <string name="island_swipe_switch_bubbles_title">Vegen om van bubbel te wisselen</string>
     <string name="island_expanded_bubbles_title">Uitgebreide secundaire bubbels</string>
     <string name="island_expanded_bubbles_info">Toont media, live-updates en andere activiteiten gedetailleerder in een bredere bubbel.</string>
+    <string name="island_brief_app_search_title">Veeg omlaag op het overzicht om apps te zoeken</string>
+    <string name="island_brief_app_search_hint">Apps zoeken</string>
+    <string name="island_brief_app_search_field">Typ de naam van een app</string>
 </resources>

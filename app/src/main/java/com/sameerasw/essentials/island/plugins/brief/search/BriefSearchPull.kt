@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
-import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalContext
@@ -210,11 +209,11 @@ internal suspend fun AwaitPointerEventScope.claimDrag(
     onClaim: () -> Unit,
     onMove: (Offset) -> Unit,
 ): Boolean? {
-    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+    val down = awaitFirstDown(requireUnconsumed = false)
     var total = Offset.Zero
     var claimed = false
     while (true) {
-        val event = awaitPointerEvent(PointerEventPass.Initial)
+        val event = awaitPointerEvent()
         val change = event.changes.firstOrNull { it.id == down.id }
             ?: return if (claimed) false else null
         if (change.isConsumed) {
@@ -227,7 +226,7 @@ internal suspend fun AwaitPointerEventScope.claimDrag(
         }
         total += change.positionChange()
         if (!claimed) {
-            if (total.getDistance() <= viewConfiguration.touchSlop) continue
+            if (maxOf(abs(total.x), abs(total.y)) <= viewConfiguration.touchSlop) continue
             if (!accept(total)) return null
             claimed = true
             onClaim()

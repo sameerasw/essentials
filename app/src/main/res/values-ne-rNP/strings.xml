@@ -2126,4 +2126,7 @@
     <string name="island_swipe_switch_bubbles_title">बबल बदल्न स्वाइप गर्नुहोस्</string>
     <string name="island_expanded_bubbles_title">विस्तारित सेकेन्डरी बबल</string>
     <string name="island_expanded_bubbles_info">फराकिलो बबलमा मिडिया, लाइभ अपडेट र अन्य गतिविधि थप विस्तारमा देखाउँछ।</string>
+    <string name="island_brief_app_search_title">एपहरू खोज्न ब्रिफमा तल स्वाइप गर्नुहोस्</string>
+    <string name="island_brief_app_search_hint">एपहरू खोज्नुहोस्</string>
+    <string name="island_brief_app_search_field">एपको नाम टाइप गर्नुहोस्</string>
 </resources>

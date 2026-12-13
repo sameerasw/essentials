@@ -1170,7 +1170,7 @@ object FeatureRegistry {
                         ),
                         SearchSetting(
                             R.string.island_brief_app_search_title,
-                            R.string.island_brief_app_search_desc,
+                            R.string.island_section_interactions,
                             "island_brief_app_search",
                         ),
                     ),

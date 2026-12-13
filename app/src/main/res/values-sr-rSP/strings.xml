@@ -2126,4 +2126,7 @@
     <string name="island_swipe_switch_bubbles_title">Превуците за промену балончића</string>
     <string name="island_expanded_bubbles_title">Проширени секундарни балончићи</string>
     <string name="island_expanded_bubbles_info">Приказује медије, ажурирања уживо и друге активности детаљније у ширем балончићу.</string>
+    <string name="island_brief_app_search_title">Превуците надоле на прегледу да претражите апликације</string>
+    <string name="island_brief_app_search_hint">Претрага апликација</string>
+    <string name="island_brief_app_search_field">Унесите назив апликације</string>
 </resources>

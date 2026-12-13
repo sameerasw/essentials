@@ -2126,4 +2126,7 @@
     <string name="island_swipe_switch_bubbles_title">Balayer pour changer de bulle</string>
     <string name="island_expanded_bubbles_title">Bulles secondaires étendues</string>
     <string name="island_expanded_bubbles_info">Affiche les médias, les activités en direct et d’autres contenus avec plus de détails dans une bulle plus large.</string>
+    <string name="island_brief_app_search_title">Balayer le résumé vers le bas pour rechercher des applis</string>
+    <string name="island_brief_app_search_hint">Rechercher des applis</string>
+    <string name="island_brief_app_search_field">Saisissez le nom d’une appli</string>
 </resources>
