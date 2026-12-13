@@ -35,6 +35,7 @@ import com.sameerasw.essentials.domain.model.ShutUpAppConfig
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.ShizukuUtils.toggleShizuku
+import com.sameerasw.essentials.utils.ShutUpRestore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -248,15 +249,12 @@ class ShutUpShortcutActivity : ComponentActivity() {
                         )
                     if (!current.isNullOrEmpty()) {
                         originalSettings["secure:$key"] = current
-                        Settings.Secure.putString(
-                            contentResolver,
-                            key,
-                            "",
-                        )
+                        Settings.Secure.putString(contentResolver, key, null)
                     }
                 }
                 if (accessibilityWasEnabled) {
                     originalSettings["secure:${Settings.Secure.ACCESSIBILITY_ENABLED}"] = "1"
+                    Settings.Secure.putString(contentResolver, Settings.Secure.ACCESSIBILITY_ENABLED, "0")
                 }
             }
 
@@ -277,7 +275,17 @@ class ShutUpShortcutActivity : ComponentActivity() {
             }
 
             if (originalSettings.isNotEmpty()) {
-                repository.saveShutUpOriginalSettings(originalSettings)
+                // Unrestored values from an earlier launch are the real originals
+                repository.saveShutUpOriginalSettings(originalSettings + repository.getShutUpOriginalSettings())
+            }
+
+            // The service that normally restores may be the one just switched off
+            if ("secure:${Settings.Secure.ACCESSIBILITY_ENABLED}" in repository.getShutUpOriginalSettings()) {
+                ShutUpRestore.showNotification(
+                    this@ShutUpShortcutActivity,
+                    config.packageName,
+                    config.packageName.takeIf { config.autoArchive },
+                )
             }
         }
     }

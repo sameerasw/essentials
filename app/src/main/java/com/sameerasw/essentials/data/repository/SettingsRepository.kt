@@ -549,6 +549,7 @@ class SettingsRepository(
         const val KEY_USE_RIPPLE = "use_ripple"
         const val KEY_MOTION_BLUR = "motion_blur"
         const val KEY_MOTION_BLUR_SCALE = "motion_blur_scale"
+        const val KEY_MARQUEE_SPEED = "marquee_speed"
         const val KEY_SEASONAL_EFFECTS = "seasonal_effects"
         const val KEY_ONLINE_HELP_MEDIA = "online_help_media"
         const val KEY_SHAKE_FOR_HELP = "shake_for_help"
@@ -626,6 +627,7 @@ class SettingsRepository(
         const val KEY_DUO_HIDE_WHEN_LOCKED = "duo_hide_when_locked"
         const val KEY_DUO_USE_MATERIAL_YOU = "duo_use_material_you"
         const val KEY_DUO_MATCH_ISLAND_COLORS = "duo_match_island_colors"
+        const val KEY_DUO_ADAPTIVE_CONTRAST = "duo_adaptive_contrast"
         const val KEY_DUO_CUSTOM_COLOR = "duo_custom_color"
         const val KEY_DUO_TAP_ACTION = "duo_tap_action"
         const val KEY_DUO_DOUBLE_TAP_ACTION = "duo_double_tap_action"
@@ -774,6 +776,7 @@ class SettingsRepository(
         const val KEY_ISLAND_ALWAYS_GESTURES = "island_always_gestures"
         const val KEY_ISLAND_DISMISSIBLE = "island_dismissible"
         const val KEY_ISLAND_DISMISS_ON_OUTSIDE = "island_dismiss_on_outside"
+        const val KEY_ISLAND_BRIEF_APP_SEARCH = "island_brief_app_search"
         const val KEY_ISLAND_GESTURE_HINTS = "island_gesture_hints"
         const val KEY_ISLAND_HIDE_LIVE_UPDATES = "island_hide_live_updates"
         const val KEY_ISLAND_HIDE_STATUS_BAR_INSETS = "island_hide_status_bar_insets"
@@ -835,6 +838,9 @@ class SettingsRepository(
         const val ISLAND_LOCK_UNLOCKED_KEYGUARD = "unlocked_keyguard"
         const val ISLAND_LOCK_LOCKED = "locked"
         const val KEY_ISLAND_CHIP_PREFIX = "island_chip_"
+        const val KEY_ISLAND_BRIEF_ONLY_PREFIX = "island_brief_only_"
+        const val KEY_ISLAND_BUBBLE_PREFIX = "island_bubble_"
+        const val KEY_ISLAND_SWIPE_SWITCH_BUBBLES = "island_swipe_switch_bubbles"
         const val ISLAND_LAUNCHER_DEFAULT = "default"
         const val ISLAND_LAUNCHER_HIDE = "hide"
         const val ISLAND_LAUNCHER_ONLY = "only"
@@ -913,7 +919,6 @@ class SettingsRepository(
         const val KEY_ISLAND_MEDIA_USE_ART_COLOR = "island_media_use_art_color"
         const val KEY_ISLAND_MEDIA_BUBBLE = "island_media_bubble"
         const val KEY_ISLAND_ATTACHMENTS = "island_attachments"
-        const val KEY_ISLAND_MEDIA_BUBBLE_WIDE = "island_media_bubble_wide"
         const val KEY_ISLAND_MEDIA_BUBBLE_FILL_ART = "island_media_bubble_fill_art"
         const val KEY_ISLAND_MEDIA_KEEP_EXPANDED = "island_media_keep_expanded"
         const val KEY_ISLAND_MEDIA_PLAYER_STYLE = "island_media_player_style"
@@ -925,10 +930,10 @@ class SettingsRepository(
         const val ISLAND_NOTIF_PEEK_STYLE_MINIMAL = "minimal"
         const val ISLAND_NOTIF_PEEK_STYLE_EXPANDED = "expanded"
         const val KEY_ISLAND_NOTIF_KEEP_PROGRESS = "island_notif_keep_progress"
-        const val KEY_ISLAND_LIVE_UPDATES_COUNT = "island_live_updates_count"
         const val KEY_ISLAND_LIVE_UPDATES_EXPANDED = "island_live_updates_expanded"
         const val KEY_ISLAND_NOTIF_QUEUE = "island_notif_queue"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SIDE = "island_secondary_bubble_side"
+        const val KEY_ISLAND_SECONDARY_BUBBLE_SPLIT = "island_secondary_bubble_split"
         const val KEY_ISLAND_NOTIF_SKIP_SILENT = "island_notif_skip_silent"
         const val KEY_ISLAND_NOTIF_FOLLOW_DND = "island_notif_follow_dnd"
         const val KEY_ISLAND_NOTIF_FILTER_APPS = "island_notif_filter_apps"
@@ -4561,6 +4566,9 @@ class SettingsRepository(
     fun isDuoMatchIslandColorsEnabled(): Boolean = getBoolean(KEY_DUO_MATCH_ISLAND_COLORS, false)
     fun setDuoMatchIslandColorsEnabled(enabled: Boolean) = putBoolean(KEY_DUO_MATCH_ISLAND_COLORS, enabled)
 
+    fun isDuoAdaptiveContrastEnabled(): Boolean = getBoolean(KEY_DUO_ADAPTIVE_CONTRAST, false)
+    fun setDuoAdaptiveContrastEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ADAPTIVE_CONTRAST, enabled)
+
     fun getDuoCustomColor(): String = getString(KEY_DUO_CUSTOM_COLOR, "#FFFFFF") ?: "#FFFFFF"
     fun setDuoCustomColor(colorHex: String) = putString(KEY_DUO_CUSTOM_COLOR, colorHex)
 
@@ -4681,6 +4689,15 @@ class SettingsRepository(
 
     fun getIslandChipOverride(entryId: String): Boolean? =
         if (contains(KEY_ISLAND_CHIP_PREFIX + entryId)) getBoolean(KEY_ISLAND_CHIP_PREFIX + entryId, false) else null
+
+    fun isIslandShowInBubble(source: String): Boolean = getBoolean(KEY_ISLAND_BUBBLE_PREFIX + source, false)
+    fun setIslandShowInBubble(source: String, enabled: Boolean) = putBoolean(KEY_ISLAND_BUBBLE_PREFIX + source, enabled)
+
+    fun isIslandSwipeSwitchBubblesEnabled(): Boolean = getBoolean(KEY_ISLAND_SWIPE_SWITCH_BUBBLES, true)
+    fun setIslandSwipeSwitchBubblesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SWIPE_SWITCH_BUBBLES, enabled)
+
+    fun isIslandBriefOnly(entryId: String): Boolean = getBoolean(KEY_ISLAND_BRIEF_ONLY_PREFIX + entryId, false)
+    fun setIslandBriefOnly(entryId: String, enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_ONLY_PREFIX + entryId, enabled)
 
     fun setIslandChip(
         entryId: String,
@@ -5048,6 +5065,8 @@ class SettingsRepository(
     fun setIslandHideStatusBarInsetsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_STATUS_BAR_INSETS, enabled)
     fun isIslandDismissOnOutsideEnabled(): Boolean = getBoolean(KEY_ISLAND_DISMISS_ON_OUTSIDE, false)
     fun setIslandDismissOnOutsideEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DISMISS_ON_OUTSIDE, enabled)
+    fun isIslandBriefAppSearchEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_APP_SEARCH, false)
+    fun setIslandBriefAppSearchEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_APP_SEARCH, enabled)
 
     fun isIslandGestureHintsEnabled(): Boolean = getBoolean(KEY_ISLAND_GESTURE_HINTS, true)
     fun setIslandGestureHintsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_GESTURE_HINTS, enabled)
@@ -5204,10 +5223,6 @@ class SettingsRepository(
 
     fun setIslandMediaBubbleEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_BUBBLE, enabled)
 
-    fun isIslandMediaBubbleWideEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_BUBBLE_WIDE, false)
-
-    fun setIslandMediaBubbleWideEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_BUBBLE_WIDE, enabled)
-
     fun isIslandMediaBubbleFillArtEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_BUBBLE_FILL_ART, false)
 
     fun setIslandMediaBubbleFillArtEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_BUBBLE_FILL_ART, enabled)
@@ -5265,6 +5280,9 @@ class SettingsRepository(
         if (getString(KEY_ISLAND_SECONDARY_BUBBLE_SIDE, null) == ISLAND_CAMERA_POSITION_RIGHT) ISLAND_CAMERA_POSITION_RIGHT
         else ISLAND_CAMERA_POSITION_LEFT
     fun setIslandSecondaryBubbleSide(side: String) = putString(KEY_ISLAND_SECONDARY_BUBBLE_SIDE, side)
+
+    fun isIslandSecondaryBubbleSplitEnabled(): Boolean = getBoolean(KEY_ISLAND_SECONDARY_BUBBLE_SPLIT, false)
+    fun setIslandSecondaryBubbleSplitEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SECONDARY_BUBBLE_SPLIT, enabled)
 
 
     fun isFaceUnlockBrightnessEnabled(): Boolean = getBoolean(KEY_FACE_UNLOCK_BRIGHTNESS_ENABLED, false)
@@ -5347,11 +5365,9 @@ class SettingsRepository(
         }
     fun setIslandNotifPeekStyle(style: String) = putString(KEY_ISLAND_NOTIF_PEEK_STYLE, style)
 
+
     fun isIslandNotifKeepProgressEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_KEEP_PROGRESS, true)
     fun setIslandNotifKeepProgressEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_KEEP_PROGRESS, enabled)
-
-    fun getIslandLiveUpdatesCount(): Int = getInt(KEY_ISLAND_LIVE_UPDATES_COUNT, 3).coerceIn(1, 3)
-    fun setIslandLiveUpdatesCount(count: Int) = putInt(KEY_ISLAND_LIVE_UPDATES_COUNT, count.coerceIn(1, 3))
 
     fun isIslandLiveUpdatesExpandedEnabled(): Boolean = getBoolean(KEY_ISLAND_LIVE_UPDATES_EXPANDED, false)
     fun setIslandLiveUpdatesExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_LIVE_UPDATES_EXPANDED, enabled)

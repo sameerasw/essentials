@@ -122,6 +122,8 @@ class FlashlightPlugin : BaseIslandPlugin() {
         publish(
             IslandItem(
                 key = ITEM_KEY,
+                chipLabel = percentText.takeIf { levels },
+                chipProgress = (value / 100f).takeIf { levels },
                 priority = IslandPriority.FLASHLIGHT,
                 placement = CompactPlacement.Dynamic,
                 compact = if (levels) {

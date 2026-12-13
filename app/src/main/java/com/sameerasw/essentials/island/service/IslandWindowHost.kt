@@ -54,6 +54,7 @@ class IslandWindowHost(
     var onOutsideTouch: (() -> Unit)? = null
 
     private val density get() = context.resources.displayMetrics.density
+    private val settleTouchWindow = Runnable { layoutTouchWindow() }
     private val touchPad get() = (8 * density).roundToInt()
 
     fun attach(geometry: CameraGeometry, content: @Composable () -> Unit): Boolean {
@@ -126,11 +127,15 @@ class IslandWindowHost(
     }
 
     fun onTargetBoundsChanged(bounds: IntRect) {
+        if (targetBounds == bounds) return
         targetBounds = bounds
-        layoutTouchWindow()
+        val host = composeView
+        host?.removeCallbacks(settleTouchWindow)
+        if (host == null || !touchAdded) layoutTouchWindow() else host.postDelayed(settleTouchWindow, TOUCH_SETTLE_MS)
     }
 
     fun detach() {
+        composeView?.removeCallbacks(settleTouchWindow)
         if (textInput) SharedOverlayWindow.setWindowRect(null, focusable = false)
         textInput = false
         removeTouchWindow()
@@ -191,10 +196,13 @@ class IslandWindowHost(
         }
         val lp = gestureParams ?: baseParams(touchable = true).also { gestureParams = it }
         val width = maxOf(geo.cameraSlotWidth + 48 * density, 96 * density).roundToInt()
-        lp.width = width
-        lp.height = (geo.compactHeight + 8 * density).roundToInt()
-        lp.x = (geo.centerX - width / 2f).roundToInt()
-        lp.y = geo.surfaceTop.roundToInt()
+        val moved = lp.moveTo(
+            x = (geo.centerX - width / 2f).roundToInt(),
+            y = geo.surfaceTop.roundToInt(),
+            width = width,
+            height = (geo.compactHeight + 8 * density).roundToInt(),
+        )
+        if (!moved && gestureAdded && gestureView?.isAttachedToWindow == true) return
         val view = gestureView ?: View(context).also { v ->
             v.setOnTouchListener { _, event ->
                 when (event.actionMasked) {
@@ -230,10 +238,13 @@ class IslandWindowHost(
             return
         }
         val lp = touchParams ?: baseParams(touchable = true).also { touchParams = it }
-        lp.x = draw.left + bounds.left - touchPad
-        lp.y = draw.top + bounds.top - touchPad
-        lp.width = bounds.width + touchPad * 2
-        lp.height = bounds.height + touchPad * 2
+        val moved = lp.moveTo(
+            x = draw.left + bounds.left - touchPad,
+            y = draw.top + bounds.top - touchPad,
+            width = bounds.width + touchPad * 2,
+            height = bounds.height + touchPad * 2,
+        )
+        if (!moved && touchAdded && touchView?.isAttachedToWindow == true) return
         val view = touchView ?: View(context).also { v ->
             v.setOnTouchListener { _, event -> forward(event) }
             touchView = v
@@ -253,6 +264,15 @@ class IslandWindowHost(
         copy.offsetLocation((touch.x - draw.left).toFloat(), (touch.y - draw.top).toFloat())
         target.dispatchTouchEvent(copy)
         copy.recycle()
+        return true
+    }
+
+    private fun WindowManager.LayoutParams.moveTo(x: Int, y: Int, width: Int, height: Int): Boolean {
+        if (this.x == x && this.y == y && this.width == width && this.height == height) return false
+        this.x = x
+        this.y = y
+        this.width = width
+        this.height = height
         return true
     }
 
@@ -292,5 +312,6 @@ class IslandWindowHost(
 
     private companion object {
         const val TAG = "IslandWindowHost"
+        const val TOUCH_SETTLE_MS = 80L
     }
 }

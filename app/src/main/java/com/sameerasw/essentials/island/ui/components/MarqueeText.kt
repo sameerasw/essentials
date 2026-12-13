@@ -24,6 +24,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.sameerasw.essentials.ui.state.MarqueeSpeed
 
 private const val MARQUEE_INITIAL_DELAY_MS = 1200L
 private const val MARQUEE_VELOCITY_DP_PER_S = 30f
@@ -62,12 +63,13 @@ fun MarqueeText(
         } else if (islandStill()) {
             Text(text, style = resolved.copy(textAlign = textAlign), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
         } else {
+            val velocity = MARQUEE_VELOCITY_DP_PER_S * MarqueeSpeed.multiplier
             if (reportProgress) {
                 val density = LocalDensity.current
                 val owner = remember { Any() }
-                DisposableEffect(text, textWidth) {
+                DisposableEffect(text, textWidth, velocity) {
                     val travelDp = with(density) { textWidth.toDp() } + MARQUEE_SPACING
-                    MarqueeProgress.start(owner, MARQUEE_INITIAL_DELAY_MS + (travelDp.value / MARQUEE_VELOCITY_DP_PER_S * 1000).toLong())
+                    MarqueeProgress.start(owner, MARQUEE_INITIAL_DELAY_MS + (travelDp.value / velocity * 1000).toLong())
                     onDispose { MarqueeProgress.clear(owner) }
                 }
             }
@@ -96,7 +98,7 @@ fun MarqueeText(
                         iterations = Int.MAX_VALUE,
                         initialDelayMillis = MARQUEE_INITIAL_DELAY_MS.toInt(),
                         repeatDelayMillis = 1200,
-                        velocity = MARQUEE_VELOCITY_DP_PER_S.dp,
+                        velocity = velocity.dp,
                         spacing = MarqueeSpacing(MARQUEE_SPACING),
                     ),
             )

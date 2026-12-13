@@ -35,6 +35,7 @@ object AppSettingsRegistry {
     const val BLUR = "blur"
     const val RIPPLE_ANIMATION = "ripple_animation"
     const val MOTION_BLUR = "motion_blur"
+    const val MARQUEE_SPEED = "marquee_speed"
     const val HAPTICS = "haptics"
     const val LANGUAGE = "language"
     const val PERMISSIONS = "permissions"
@@ -62,6 +63,7 @@ object AppSettingsRegistry {
             AppSetting(BLUR, R.string.label_use_blur, R.drawable.rounded_blur_on_24),
             AppSetting(RIPPLE_ANIMATION, R.string.label_ripple_animation, R.drawable.rounded_blur_linear_24),
             AppSetting(MOTION_BLUR, R.string.label_motion_blur, R.drawable.rounded_settings_motion_mode_24),
+            AppSetting(MARQUEE_SPEED, R.string.label_marquee_speed, R.drawable.rounded_speed_24),
             AppSetting(HAPTICS, R.string.label_haptics_title, R.drawable.rounded_mobile_vibrate_24),
             AppSetting(LANGUAGE, R.string.label_app_language, R.drawable.rounded_language_24),
             AppSetting(PERMISSIONS, R.string.settings_section_permissions, R.drawable.rounded_shield_24),

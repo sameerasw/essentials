@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">적응형 대비</string>
+    <string name="duo_adaptive_contrast_info">Duo 링은 보통 시스템의 라이트/다크 테마를 따르므로 뒤에 있는 앱에 묻힐 수 있습니다. 적응형 대비는 링 뒤에 실제로 있는 화면에 맞춰 밝거나 어둡게 선택합니다.\n\nAndroid는 내비게이션 바처럼 해당 영역의 평균 밝기만 측정합니다. 스크린샷을 찍지 않으며 화면 내용은 앱에 전달되지 않습니다.\n\nAndroid 12 이상과 Shizuku, Porter 또는 루트가 필요합니다(Dhizuku 미지원). 최대 1초에 한 번 갱신되고, 화면이 꺼지면 멈추며, Duo 윤곽선이 켜져 있으면 적용되지 않습니다.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
@@ -1880,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">펼친 상태 유지</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1893,6 +1894,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 이상</string>
+    <string name="island_blur_check_api">시스템 흐림 기능 사용 가능</string>
+    <string name="island_blur_check_window">시스템 창 흐림 켜짐</string>
+    <string name="island_blur_check_power">절전 모드 꺼짐</string>
+    <string name="island_blur_check_layer">아일랜드 흐림 레이어가 그려짐</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -1975,6 +1981,16 @@
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -2104,4 +2120,14 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">양쪽으로 분리</string>
+    <string name="island_show_in_bubble_title">버블에 표시</string>
+    <string name="island_brief_only_title">브리핑에만 표시</string>
+    <string name="island_swipe_switch_bubbles_title">스와이프하여 버블 전환</string>
+    <string name="island_expanded_bubbles_title">확장된 보조 버블</string>
+    <string name="island_expanded_bubbles_info">더 넓은 버블에 미디어, 실시간 업데이트 및 기타 활동을 자세히 표시합니다.</string>
+    <string name="island_brief_app_search_title">브리프를 아래로 스와이프하여 앱 검색</string>
+    <string name="island_brief_app_search_hint">앱 검색</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

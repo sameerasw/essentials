@@ -20,7 +20,6 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.appMarquee
 import com.sameerasw.essentials.utils.HapticUtil
 
 @Composable
@@ -140,7 +140,7 @@ fun ModeEditorHeader(
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Clip,
-                        modifier = Modifier.weight(1f, fill = false).basicMarquee(),
+                        modifier = Modifier.weight(1f, fill = false).appMarquee(),
                     )
                     if (onOpenSystemSettings != null) {
                         Icon(

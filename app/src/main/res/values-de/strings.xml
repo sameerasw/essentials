@@ -1867,6 +1867,8 @@ Zudem muss die Einstellung unter Umständen mehrfach angewendet werden, damit si
     <string name="duo_battery_power_save_color_title">Energiesparmodus</string>
     <string name="duo_show_progress_title">Fortschrittsbenachrichtigungen</string>
     <string name="duo_match_island_colors_title">Farben der Insel anpassen</string>
+    <string name="duo_adaptive_contrast_title">Adaptiver Kontrast</string>
+    <string name="duo_adaptive_contrast_info">Der Duo-Ring folgt normalerweise dem hellen oder dunklen Systemdesign und kann so in der App dahinter untergehen. Der adaptive Kontrast wählt hell oder dunkel danach, was tatsächlich hinter dem Ring liegt.\n\nAndroid misst nur die durchschnittliche Helligkeit dieses Bereichs, wie bei der Navigationsleiste. Es wird kein Screenshot erstellt und kein Bildschirminhalt erreicht die App.\n\nBenötigt Android 12 oder neuer mit Shizuku, Porter oder Root (nicht Dhizuku). Aktualisiert höchstens einmal pro Sekunde, pausiert bei ausgeschaltetem Bildschirm und wirkt nicht, solange eine Duo-Kontur aktiv ist.</string>
     <string name="duo_material_you_title">Material-You Farben</string>
     <string name="duo_action_tap_title">Tippen</string>
     <string name="duo_action_swipe_down_title">Nach unten wischen</string>
@@ -1981,10 +1983,14 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_dismiss_on_outside_title">Bei externer Aktivität ausblenden</string>
     <string name="island_notif_keep_progress_title">Fortschrittsbenachrichtigungen beibehalten</string>
     <string name="island_live_updates_title">Live updates</string>
-    <string name="island_live_updates_count_title">Live updates count</string>
-    <string name="island_live_updates_expanded_title">Expanded live update</string>
     <string name="island_secondary_bubbles_count_title">Anzahl der sekundären Blasen</string>
     <string name="island_secondary_bubble_side_title">Platzierung der sekundären Blase</string>
+    <string name="island_secondary_bubble_split_title">Seiten aufteilen</string>
+    <string name="island_show_in_bubble_title">In einer Blase anzeigen</string>
+    <string name="island_brief_only_title">Nur im Briefing anzeigen</string>
+    <string name="island_swipe_switch_bubbles_title">Wischen zum Wechseln der Blasen</string>
+    <string name="island_expanded_bubbles_title">Erweiterte Zweitblasen</string>
+    <string name="island_expanded_bubbles_info">Zeigt Medien, Live-Updates und andere Aktivitäten detaillierter in einer breiteren Blase.</string>
     <string name="island_notif_queue_title">Benachrichtigungswarteschlange</string>
     <string name="island_catch_up_timeout_title">Nachholdauer</string>
     <string name="island_show_calls_title">Anrufe</string>
@@ -1997,6 +2003,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="duo_action_horizontal_slide_track_desc">Nur aktiv, während Medien wiedergegeben werden</string>
     <string name="duo_action_horizontal_slide_track">Titel wechseln</string>
     <string name="label_motion_blur_amount">Menge</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="setting_show_legacy_features_title">Legacy-Funktionen anzeigen</string>
     <string name="setting_show_legacy_features_desc">Diese Funktionen erhalten möglicherweise keine zukünftigen Updates aufgrund technischer Einschränkungen oder weil sie nicht essentiell sind.</string>
     <string name="duo_action_horizontal_slide_sound_mode">Tonmodus</string>
@@ -2262,7 +2269,6 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Erweitert lassen</string>
     <string name="island_transparency_title">Inseltransparenz</string>
@@ -2275,6 +2281,11 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 oder neuer</string>
+    <string name="island_blur_check_api">Unschärfefunktion des Systems verfügbar</string>
+    <string name="island_blur_check_window">Fensterunschärfe des Systems aktiviert</string>
+    <string name="island_blur_check_power">Energiesparmodus aus</string>
+    <string name="island_blur_check_layer">Unschärfeebene der Insel wird gezeichnet</string>
     <string name="what_is_this">Was ist das?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">Anleitung</string>
@@ -2346,6 +2357,16 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -2716,4 +2737,7 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_brief_app_search_title">Auf der Kurzübersicht nach unten wischen, um Apps zu suchen</string>
+    <string name="island_brief_app_search_hint">Apps suchen</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

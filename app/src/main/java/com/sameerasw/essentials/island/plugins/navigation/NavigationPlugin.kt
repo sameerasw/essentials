@@ -158,6 +158,7 @@ class NavigationPlugin : BaseIslandPlugin() {
         publish(
             IslandItem(
                 key = ITEM_KEY,
+                chipLabel = d.distance,
                 priority = IslandPriority.NAVIGATION,
                 placement = CompactPlacement.Dynamic,
                 compact = listOfNotNull(

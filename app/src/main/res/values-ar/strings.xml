@@ -2232,6 +2232,8 @@
     <string name="duo_differentiate_wifi_desc">أظهر مقاطع قوس منحنية مميزة بدلا من النقاط عند الاتصال بالواي فاي</string>
     <string name="duo_show_progress_title">إشعارات التقدم</string>
     <string name="duo_match_island_colors_title">مطابقة ألوان الجزيرة</string>
+    <string name="duo_adaptive_contrast_title">تباين تكيّفي</string>
+    <string name="duo_adaptive_contrast_info">تتبع حلقة Duo عادةً سمة النظام الفاتحة أو الداكنة، لذا قد تختفي وسط التطبيق خلفها. يختار التباين التكيّفي اللون الفاتح أو الداكن حسب ما يوجد فعلاً خلف الحلقة.\n\nيقيس Android متوسط سطوع تلك المنطقة فقط، كما يفعل مع شريط التنقل. لا تُلتقط أي لقطة شاشة ولا يصل أي من محتوى الشاشة إلى التطبيق.\n\nيتطلب Android 12 أو أحدث مع Shizuku أو Porter أو صلاحيات الروت (وليس Dhizuku). يُحدَّث مرة في الثانية على الأكثر، ويتوقف أثناء إطفاء الشاشة، ولا يؤثر عند تفعيل إطار Duo.</string>
     <string name="duo_material_you_title">استخدم ألوان الماتيريال</string>
     <string name="duo_hide_when_screen_off_title">إخفاء عندما تكون الشاشة مطفأة</string>
     <string name="duo_hide_when_screen_off_only_idle_title">إخفاء فقط على AOD أثناء الخمول</string>
@@ -2357,7 +2359,6 @@
     <string name="island_dismiss_direction_horizontal">أفقي</string>
     <string name="island_dismiss_direction_down">لأسفل</string>
     <string name="island_media_bubble_title">الإظهار كفقاعة</string>
-    <string name="island_media_bubble_wide_title">شريط أوسع</string>
     <string name="island_media_bubble_fill_art_title">ملء غلاف الألبوم</string>
     <string name="island_media_keep_expanded_title">إبقاء موسّعًا</string>
     <string name="island_transparency_title">شفافية الجزيرة</string>
@@ -2370,6 +2371,11 @@
     <string name="island_backdrop_blur_available_title">يُبلّغ النظام عن دعم الضباب على هذا الجهاز</string>
     <string name="island_backdrop_blur_available_note">قد لا يعمل مع ذلك على بعض الأجهزة. يمكن لموفّر البطارية وإعدادات النظام مثل «تعطيل ضباب النوافذ» في خيارات المطوّر وقيود الشركة المصنّعة إيقاف ضباب النوافذ في أي وقت.</string>
     <string name="island_backdrop_blur_radius_title">مقدار الضباب</string>
+    <string name="island_blur_check_os">Android 12 أو أحدث</string>
+    <string name="island_blur_check_api">ميزة التمويه في النظام متاحة</string>
+    <string name="island_blur_check_window">تمويه نوافذ النظام مفعّل</string>
+    <string name="island_blur_check_power">توفير شحن البطارية متوقف</string>
+    <string name="island_blur_check_layer">طبقة تمويه الجزيرة تعمل</string>
     <string name="what_is_this">ما هذا؟</string>
     <string name="label_feature_designed_by">صمّمه</string>
     <string name="label_how_to_use">كيفية الاستخدام</string>
@@ -2449,6 +2455,16 @@
     <string name="config_import_error_wrong_feature">هذه التهيئة لميزة مختلفة</string>
     <string name="config_import_error_newer_schema">تحتاج هذه التهيئة إلى إصدار أحدث من التطبيق</string>
     <string name="config_import_error_empty">لا يوجد في هذا الملف ما يمكن استيراده</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">الأيقونات</string>
     <string name="config_share_section_smart">التبديل الذكي</string>
     <string name="config_share_section_clock_battery">الساعة والبطارية</string>
@@ -3174,6 +3190,7 @@
     <string name="cat_sync">المزامنة</string>
     <string name="desc_ripple_animation">تفعيل رسوم التموّج السائل في جميع أنحاء الواجهة</string>
     <string name="label_motion_blur_amount">المقدار</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="bug_report_issue_details">تفاصيل المشكلة</string>
     <string name="bug_report_field_severity">الخطورة</string>
     <string name="bug_report_field_area">المجال (اختياري)</string>
@@ -3702,10 +3719,14 @@
     <string name="island_battery_charging">قيد الشحن</string>
     <string name="island_notif_keep_progress_title">الإبقاء على إشعارات التقدم</string>
     <string name="island_live_updates_title">التحديثات المباشرة</string>
-    <string name="island_live_updates_count_title">عدد التحديثات المباشرة</string>
-    <string name="island_live_updates_expanded_title">تحديث مباشر موسّع</string>
     <string name="island_secondary_bubbles_count_title">عدد الفقاعات الثانوية</string>
     <string name="island_secondary_bubble_side_title">موضع الفقاعة الثانوية</string>
+    <string name="island_secondary_bubble_split_title">تقسيم على الجانبين</string>
+    <string name="island_show_in_bubble_title">العرض في فقاعة</string>
+    <string name="island_brief_only_title">العرض في الملخص فقط</string>
+    <string name="island_swipe_switch_bubbles_title">اسحب للتبديل بين الفقاعات</string>
+    <string name="island_expanded_bubbles_title">فقاعات ثانوية موسّعة</string>
+    <string name="island_expanded_bubbles_info">تعرض الوسائط والتحديثات المباشرة والأنشطة الأخرى بتفاصيل أكثر في فقاعة أعرض.</string>
     <string name="island_progress_open">فتح</string>
     <string name="island_travel_pause">إيقاف مؤقت</string>
     <string name="island_travel_resume">استئناف</string>
@@ -4195,4 +4216,7 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_brief_app_search_title">اسحب للأسفل على الموجز للبحث عن التطبيقات</string>
+    <string name="island_brief_app_search_hint">البحث عن التطبيقات</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

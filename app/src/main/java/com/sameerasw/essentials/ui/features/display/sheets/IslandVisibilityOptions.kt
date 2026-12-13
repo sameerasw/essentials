@@ -36,6 +36,8 @@ fun IslandVisibilityOptions(
     entryId: String,
     modifier: Modifier = Modifier,
     showChip: Boolean = true,
+    showBriefOnly: Boolean = true,
+    lockTitleRes: Int = R.string.island_lock_mode_title,
     onLockModeChanged: ((String) -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -52,7 +54,7 @@ fun IslandVisibilityOptions(
     RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp, modifier = modifier) {
         IslandModeDropdownItem(
             iconRes = R.drawable.rounded_lock_24,
-            title = stringResource(R.string.island_lock_mode_title),
+            title = stringResource(lockTitleRes),
             modifier = Modifier.whatsNewSetting("island_lock_mode", "Island"),
             selected = lockMode,
             options =
@@ -98,6 +100,35 @@ fun IslandVisibilityOptions(
                 settings.setIslandRotationMode(entryId, it)
             },
         )
+        if (showBriefOnly) {
+            var briefOnly by remember(entryId) { mutableStateOf(settings.isIslandBriefOnly(entryId)) }
+            IconToggleItem(
+                iconRes = R.drawable.rounded_calendar_today_24,
+                title = stringResource(R.string.island_brief_only_title),
+                isChecked = briefOnly,
+                enabled = settings.isIslandBriefEnabled(),
+                onCheckedChange = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    briefOnly = it
+                    settings.setIslandBriefOnly(entryId, it)
+                },
+            )
+        }
+        val bubbleSource = entryChipGroup(entryId)
+        if (bubbleSource in IslandChips.bubbleable) {
+            var bubbled by remember(entryId) { mutableStateOf(settings.isIslandShowInBubble(bubbleSource)) }
+            IconToggleItem(
+                iconRes = R.drawable.rounded_bubble_24,
+                title = stringResource(R.string.island_show_in_bubble_title),
+                isChecked = bubbled,
+                enabled = settings.isIslandSecondaryBubbleEnabled(),
+                onCheckedChange = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    bubbled = it
+                    settings.setIslandShowInBubble(bubbleSource, it)
+                },
+            )
+        }
         if (showChip && chipsAvailable) {
             IconToggleItem(
                 iconRes = R.drawable.rounded_palette_24,

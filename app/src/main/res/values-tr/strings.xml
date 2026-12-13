@@ -1904,6 +1904,7 @@ Gizlendiğinde, bildirimler ekranınızın üzerinde belirmek yerine bildirim pa
     <string name="feat_activity_launcher_desc">Herhangi bir uygulama ekranını açın veya sabitleyin</string>
     <string name="about_desc_activity_launcher">Herhangi bir uygulamadaki ekranlara (etkinliklere) göz atın, bunları doğrudan açın ve ana ekranınıza sabitleyin. Uygulamanın gizli tuttuğu ekranlar Yalnızca Root olarak işaretlenmiştir ve açılmaları için root yetkisi gerekir.</string>
     <string name="label_motion_blur_amount">Miktar</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="screen_locked_keep_qs_on_extended_unlock_title">QS\'i genişletilmiş kilit açma modunda görüntüleyin</string>
     <string name="label_battery_charging_policy">Şarj Politikası</string>
     <string name="label_battery_max_current">Maksimum Şarj Akımı</string>
@@ -1915,6 +1916,8 @@ Gizlendiğinde, bildirimler ekranınızın üzerinde belirmek yerine bildirim pa
     <string name="duo_hide_when_screen_off_title">Ekran kapalıyken gizle</string>
     <string name="island_hide_on_shade_title">Durum çubuğu genişletildiğinde gizle</string>
     <string name="duo_match_island_colors_title">Ada rengiyle eşleş</string>
+    <string name="duo_adaptive_contrast_title">Uyarlanabilir kontrast</string>
+    <string name="duo_adaptive_contrast_info">Duo halkası normalde sistemin açık veya koyu temasını izler, bu yüzden arkasındaki uygulamaya karışabilir. Uyarlanabilir kontrast, halkanın arkasında gerçekte ne olduğuna göre açık veya koyu seçer.\n\nAndroid, gezinme çubuğunda olduğu gibi yalnızca o alanın ortalama parlaklığını ölçer. Ekran görüntüsü alınmaz ve ekran içeriği uygulamaya ulaşmaz.\n\nAndroid 12 veya üstü ile Shizuku, Porter ya da root gerekir (Dhizuku olmaz). En fazla saniyede bir güncellenir, ekran kapalıyken durur ve Duo çerçevesi açıkken etkisi olmaz.</string>
     <string name="duo_material_you_title">Material You renkleri kullan</string>
     <string name="duo_action_tap_title">Dokun</string>
     <string name="island_show_network_title">Ağ</string>
@@ -2147,10 +2150,14 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_notif_follow_dnd_desc">“Rahatsız Etmeyin” modunun sessize aldığı bildirimleri gizle</string>
     <string name="island_notif_keep_progress_title">İlerleme bildirimlerini tut</string>
     <string name="island_live_updates_title">Canlı güncellemeler</string>
-    <string name="island_live_updates_count_title">Canlı güncelleme sayısı</string>
-    <string name="island_live_updates_expanded_title">Genişletilmiş canlı güncelleme</string>
     <string name="island_secondary_bubbles_count_title">İkincil balon sayısı</string>
     <string name="island_secondary_bubble_side_title">İkincil baloncuk yerleşimi</string>
+    <string name="island_secondary_bubble_split_title">Yanlara ayır</string>
+    <string name="island_show_in_bubble_title">Baloncukta göster</string>
+    <string name="island_brief_only_title">Yalnızca özette göster</string>
+    <string name="island_swipe_switch_bubbles_title">Baloncuk değiştirmek için kaydır</string>
+    <string name="island_expanded_bubbles_title">Genişletilmiş ikincil baloncuklar</string>
+    <string name="island_expanded_bubbles_info">Medyayı, canlı güncellemeleri ve diğer etkinlikleri daha geniş bir baloncukta daha ayrıntılı gösterir.</string>
     <string name="island_notif_keep_progress_desc">İndirmeleri ve diğer devam eden işlemleri göster</string>
     <string name="island_otp_enabled_title">Doğrulama kodlarını algıla</string>
     <string name="island_otp_tap_to_copy_title">Dokunarak kopyala</string>
@@ -2202,7 +2209,6 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_dismiss_direction_horizontal">Yatay</string>
     <string name="island_dismiss_direction_down">Aşşağa</string>
     <string name="island_media_bubble_title">Balon olarak göster</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Genişletilmiş tut</string>
     <string name="island_transparency_title">Ada arkaplan opaklığı</string>
@@ -2215,6 +2221,11 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 veya üstü</string>
+    <string name="island_blur_check_api">Sistem bulanıklaştırma özelliği kullanılabilir</string>
+    <string name="island_blur_check_window">Sistem pencere bulanıklığı açık</string>
+    <string name="island_blur_check_power">Pil Tasarrufu kapalı</string>
+    <string name="island_blur_check_layer">Ada bulanıklık katmanı çiziliyor</string>
     <string name="what_is_this">Bu nedir?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">Nasıl kullanılır</string>
@@ -2396,6 +2407,16 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -2679,4 +2700,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_brief_app_search_title">Uygulama aramak için özette aşağı kaydır</string>
+    <string name="island_brief_app_search_hint">Uygulama ara</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

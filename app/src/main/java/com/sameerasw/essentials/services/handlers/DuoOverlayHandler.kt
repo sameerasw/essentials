@@ -978,6 +978,7 @@ class DuoOverlayHandler(
                 val matchIsland = settingsRepository.isDuoMatchIslandColorsEnabled()
                 com.sameerasw.essentials.island.ui.IslandColorBridge.enabled = matchIsland
                 this.matchIslandColors = matchIsland
+                this.isAdaptiveContrast = settingsRepository.isDuoAdaptiveContrastEnabled()
                 this.islandColor = matchedIslandColor()
                 try {
                     this.customColor = Color.parseColor(settingsRepository.getDuoCustomColor())

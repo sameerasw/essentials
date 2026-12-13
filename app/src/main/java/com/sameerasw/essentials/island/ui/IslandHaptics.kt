@@ -8,6 +8,7 @@ object IslandHaptics {
     fun tap(context: Context) = HapticUtil.performHapticForService(context, HapticFeedbackType.CLICK)
     fun touchDown(context: Context) = HapticUtil.performCustomHaptic(context, 0.25f)
     fun dragStep(context: Context) = HapticUtil.performCustomHaptic(context, 0.20f)
+    fun pullStep(context: Context, fraction: Float) = HapticUtil.performCustomHaptic(context, 0.22f + 0.5f * fraction)
     fun thresholdReached(context: Context) = HapticUtil.performCustomHaptic(context, 0.85f)
     fun thresholdLeft(context: Context) = HapticUtil.performCustomHaptic(context, 0.12f)
     fun longPressRamp(context: Context, step: Int) = HapticUtil.performCustomHaptic(context, RAMP[step])

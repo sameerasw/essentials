@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -21,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import kotlinx.coroutines.channels.Channel
@@ -51,6 +53,8 @@ class LiquidField {
     private val wake = Channel<Unit>(Channel.CONFLATED)
 
     fun report(bounds: Rect, bond: LiquidBond) {
+        val known = Snapshot.withoutReadObservation { nodes[bond.id] }
+        if (known != null && known.bond === bond && known.bounds == bounds) return
         nodes[bond.id] = Node(bounds, bond)
         wake.trySend(Unit)
     }
@@ -203,6 +207,7 @@ fun LiquidBridges(field: LiquidField, color: Color = Color.Black, modifier: Modi
         modifier
             .fillMaxSize()
             .onGloballyPositioned { origin = it.positionInRoot() }
+            .graphicsLayer()
             .drawBehind { field.draw(this, origin, color) },
     )
 }

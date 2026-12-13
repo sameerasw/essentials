@@ -52,8 +52,8 @@ class DeepLinksTest {
     @Test
     fun settingKeysAreUniqueWithinAFeature() {
         features.forEach { feature ->
-            val keys = feature.searchableSettings.map { it.targetSettingHighlightKey }
-            assertEquals("Duplicate setting keys in ${feature.id}", keys.size, keys.toSet().size)
+            val entries = feature.searchableSettings.map { it.title to it.targetSettingHighlightKey }
+            assertEquals("Duplicate search entries in ${feature.id}", entries.size, entries.toSet().size)
         }
     }
 
@@ -117,6 +117,19 @@ class DeepLinksTest {
     }
 
     @Test
+    fun configLinks() {
+        val url = "https://sameerasw.com/essentials/open/config/calm-island-12"
+        assertEquals(url, DeepLinks.build(DeepLinkTarget.Config("calm-island-12")))
+        assertEquals(
+            DeepLinkTarget.Config("calm-island-12"),
+            DeepLinks.parseSegments(listOf(DeepLinks.HOST, "config", "calm-island-12")),
+        )
+        listOf("", "..", "../data", "a/b", "A", "a.json", "a?b", "a--b", "a".repeat(65)).forEach {
+            assertNull(it, DeepLinks.parseSegments(listOf(DeepLinks.HOST, "config", it)))
+        }
+    }
+
+    @Test
     fun unknownLinksAreRejected() {
         assertNull(DeepLinks.parseSegments(listOf(DeepLinks.HOST, "definitely-not-a-feature")))
         assertNull(DeepLinks.parseSegments(listOf(DeepLinks.HOST, DeepLinks.TAB_SEGMENT, "nope")))
@@ -166,14 +179,18 @@ class DeepLinksTest {
                 }
                 appendLine("- `https://sameerasw.com/essentials/open/automations/<automation-id>` opens an automation on this device")
                 appendLine()
+                appendLine("## Shared configs")
+                appendLine()
+                appendLine("- `https://sameerasw.com/essentials/open/config/<config-id>` imports a config from the gallery")
+                appendLine()
                 appendLine("## Features")
                 features.sortedBy { DeepLinks.slug(it.id) }.forEach { feature ->
                     appendLine()
                     appendLine("### ${feature.id}")
                     appendLine()
                     appendLine("- `${DeepLinks.build(feature.id)}`")
-                    feature.searchableSettings.forEach {
-                        appendLine("- `${DeepLinks.build(feature.id, it.targetSettingHighlightKey)}`")
+                    feature.searchableSettings.map { it.targetSettingHighlightKey }.distinct().forEach {
+                        appendLine("- `${DeepLinks.build(feature.id, it)}`")
                     }
                 }
             }

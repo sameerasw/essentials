@@ -37,6 +37,14 @@ object CompactCellWidths {
             if (changed) onChange?.invoke()
         }
 
+    @Volatile
+    var splitBubbleExtent: Int = 0
+        set(value) {
+            val changed = kotlin.math.abs(field - value) > JITTER_PX
+            field = value
+            if (changed) onChange?.invoke()
+        }
+
     private const val JITTER_PX = 4
 }
 

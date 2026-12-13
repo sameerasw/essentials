@@ -19,7 +19,7 @@ enum class DIYTabs(
 ) {
     ESSENTIALS(
         R.string.app_name,
-        if (com.sameerasw.essentials.BuildConfig.DEBUG) "=^._.^= ∫ Debug" else "=^..^=",
+        if (com.sameerasw.essentials.BuildConfig.DEV_BUILD) "=^._.^= ∫ Debug" else "=^..^=",
         R.drawable.ic_stat_name,
     ),
     FREEZE(R.string.tab_freeze, R.string.tab_freeze_subtitle, R.drawable.rounded_mode_cool_24),

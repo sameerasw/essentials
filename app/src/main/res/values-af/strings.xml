@@ -1612,6 +1612,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Aanpasbare kontras</string>
+    <string name="duo_adaptive_contrast_info">Die Duo-ring volg gewoonlik die stelsel se ligte of donker tema, dus kan dit in die app daaragter wegraak. Aanpasbare kontras kies lig of donker volgens wat werklik agter die ring is.\n\nAndroid meet slegs die gemiddelde helderheid van daardie area, soos vir die navigasiebalk. Geen skermskoot word geneem nie en geen skerminhoud bereik die app nie.\n\nVereis Android 12 of nuwer met Shizuku, Porter of root (nie Dhizuku nie). Werk hoogstens een keer per sekonde by, wag terwyl die skerm af is en het geen effek terwyl ’n Duo-buitelyn aan is nie.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
@@ -1626,7 +1628,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Hou uitgebrei</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1639,6 +1640,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 of nuwer</string>
+    <string name="island_blur_check_api">Stelsel-vervaagfunksie beskikbaar</string>
+    <string name="island_blur_check_window">Stelselvenstervervaging aan</string>
+    <string name="island_blur_check_power">Batterybespaarder af</string>
+    <string name="island_blur_check_layer">Eiland-vervaaglaag teken</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -1721,6 +1727,16 @@
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -1851,4 +1867,14 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">Verdeel na albei kante</string>
+    <string name="island_show_in_bubble_title">Wys in ’n borrel</string>
+    <string name="island_brief_only_title">Wys slegs in opsomming</string>
+    <string name="island_swipe_switch_bubbles_title">Swiep om borrels te wissel</string>
+    <string name="island_expanded_bubbles_title">Uitgebreide sekondêre borrels</string>
+    <string name="island_expanded_bubbles_info">Wys media, lewendige opdaterings en ander aktiwiteite in meer besonderhede in ’n breër borrel.</string>
+    <string name="island_brief_app_search_title">Swiep af op die opsomming om programme te soek</string>
+    <string name="island_brief_app_search_hint">Soek programme</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

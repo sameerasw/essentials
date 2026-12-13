@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.ui.core.sheets
 
+import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.configshare.ConfigParseError
 import com.sameerasw.essentials.domain.configshare.ConfigParseResult
 import com.sameerasw.essentials.domain.configshare.ConfigShareDescriptor
@@ -39,6 +41,31 @@ import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.viewmodels.MainViewModel
+import com.sameerasw.essentials.viewmodels.StatusBarIconViewModel
+
+internal fun ConfigParseError.messageRes(): Int =
+    when (this) {
+        ConfigParseError.TOO_LARGE -> R.string.config_import_error_too_large
+        ConfigParseError.WRONG_FEATURE -> R.string.config_import_error_wrong_feature
+        ConfigParseError.NEWER_SCHEMA -> R.string.config_import_error_newer_schema
+        ConfigParseError.EMPTY -> R.string.config_import_error_empty
+        ConfigParseError.INVALID -> R.string.config_import_error_invalid
+    }
+
+internal fun onConfigApplied(
+    context: Context,
+    featureId: String,
+    viewModel: MainViewModel,
+    statusBarViewModel: StatusBarIconViewModel,
+) {
+    SettingsRepository(context).syncSystemSettingsWithSaved()
+    viewModel.check(context)
+    if (featureId == "Statusbar icons") {
+        statusBarViewModel.check(context)
+        statusBarViewModel.setBatteryPercentageMode(statusBarViewModel.batteryPercentageMode.value, context)
+    }
+}
 
 @Composable
 fun ConfigShareRow(
@@ -63,18 +90,7 @@ fun ConfigShareRow(
             when (val result = ConfigShareManager.parse(context, descriptor, text)) {
                 is ConfigParseResult.Success -> parsed = result.config
                 is ConfigParseResult.Failure ->
-                    Toast
-                        .makeText(
-                            context,
-                            when (result.error) {
-                                ConfigParseError.TOO_LARGE -> R.string.config_import_error_too_large
-                                ConfigParseError.WRONG_FEATURE -> R.string.config_import_error_wrong_feature
-                                ConfigParseError.NEWER_SCHEMA -> R.string.config_import_error_newer_schema
-                                ConfigParseError.EMPTY -> R.string.config_import_error_empty
-                                ConfigParseError.INVALID -> R.string.config_import_error_invalid
-                            },
-                            Toast.LENGTH_LONG,
-                        ).show()
+                    Toast.makeText(context, result.error.messageRes(), Toast.LENGTH_LONG).show()
             }
         }
 

@@ -36,6 +36,7 @@ import android.view.animation.OvershootInterpolator
 import androidx.core.content.ContextCompat
 import androidx.palette.graphics.Palette
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.state.MarqueeSpeed
 
 class StatusGlanceView(context: Context) : View(context) {
     private val density = resources.displayMetrics.density
@@ -432,6 +433,7 @@ class StatusGlanceView(context: Context) : View(context) {
     private var marqueeAnimator: ValueAnimator? = null
     private var isMarqueeNeeded: Boolean = false
     private var lastMarqueeText: String = ""
+    private var lastMarqueeSpeed = 1f
     private var lastMaxTextWidth: Float = 0f
 
     // Gesture animations
@@ -749,19 +751,21 @@ class StatusGlanceView(context: Context) : View(context) {
 
         val textWidth = textPaint.measureText(text)
         val needed = textWidth > maxTextWidth && maxTextWidth > 0f
+        val speed = MarqueeSpeed.multiplier
 
         if (needed) {
-            if (!isMarqueeNeeded || text != lastMarqueeText || kotlin.math.abs(maxTextWidth - lastMaxTextWidth) > 1f) {
+            if (!isMarqueeNeeded || text != lastMarqueeText || kotlin.math.abs(maxTextWidth - lastMaxTextWidth) > 1f || speed != lastMarqueeSpeed) {
                 isMarqueeNeeded = true
                 lastMarqueeText = text
                 lastMaxTextWidth = maxTextWidth
+                lastMarqueeSpeed = speed
                 marqueeAnimator?.cancel()
                 marqueeOffset = 0f
 
                 val marqueeGap = 28f * density
                 val totalDistance = textWidth + marqueeGap
-                val speedDpPerSec = 30f
-                val durationMs = ((totalDistance / density) / speedDpPerSec * 1000L).toLong().coerceAtLeast(2000L)
+                val speedDpPerSec = 30f * speed
+                val durationMs = ((totalDistance / density) / speedDpPerSec * 1000L).toLong().coerceAtLeast((2000L / speed).toLong())
 
                 marqueeAnimator = ValueAnimator.ofFloat(0f, totalDistance).apply {
                     duration = durationMs

@@ -200,6 +200,17 @@ fun IslandInteractionsSettingsUI(
             )
 
             IconToggleItem(
+                iconRes = R.drawable.rounded_search_24,
+                title = stringResource(R.string.island_brief_app_search_title),
+                isChecked = viewModel.isIslandBriefAppSearch.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandBriefAppSearch(checked)
+                },
+                modifier = Modifier.highlight("island_brief_app_search", highlightSetting),
+            )
+
+            IconToggleItem(
                 iconRes = R.drawable.rounded_lightbulb_24,
                 title = stringResource(R.string.island_gesture_hints_title),
                 isChecked = viewModel.isIslandGestureHints.value,
@@ -352,6 +363,17 @@ fun IslandInteractionsSettingsUI(
                     viewModel.setIslandDismissible(checked)
                 },
                 modifier = Modifier.highlight("island_dismissible", highlightSetting),
+            )
+            IconToggleItem(
+                iconRes = R.drawable.rounded_touch_app_24,
+                title = stringResource(R.string.island_swipe_switch_bubbles_title),
+                isChecked = viewModel.isIslandSwipeSwitchBubbles.value,
+                enabled = viewModel.isIslandSecondaryBubble.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandSwipeSwitchBubbles(checked)
+                },
+                modifier = Modifier.highlight("island_swipe_switch_bubbles", highlightSetting),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_touch_app_24,

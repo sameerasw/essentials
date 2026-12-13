@@ -2368,6 +2368,8 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_glow_size_title">Жарқыл өлшемі</string>
     <string name="island_glow_rim_title">Жиек жарығы</string>
     <string name="duo_match_island_colors_title">Арал түстеріне сәйкестендіру</string>
+    <string name="duo_adaptive_contrast_title">Бейімделгіш контраст</string>
+    <string name="duo_adaptive_contrast_info">Duo сақинасы әдетте жүйенің ашық немесе қараңғы тақырыбына сәйкес болады, сондықтан артындағы қолданбаға сіңіп кетуі мүмкін. Бейімделгіш контраст сақинаның артында нақты не тұрғанына қарай ашық не қараны таңдайды.\n\nAndroid навигация жолағындағыдай сол аймақтың орташа жарықтығын ғана өлшейді. Скриншот түсірілмейді және экран мазмұны қолданбаға жетпейді.\n\nAndroid 12 немесе жаңарақ және Shizuku, Porter не root қажет (Dhizuku емес). Секундына ең көбі бір рет жаңарады, экран өшкенде тоқтайды, Duo контуры қосулы кезде әсер етпейді.</string>
     <string name="island_expanded_dark_theme_warning">Қою тақырыптың кеңейтілген режимі қосулы. Арал мәтіні немесе түстері дұрыс көрсетілмесе, экран баптауларында Essentials қолданбасын осы режимнен алып тастаңыз.</string>
     <string name="island_expanded_dark_theme_action">Экран баптауларын ашу</string>
     <string name="settings_reset_all_hold">Деректерді тазарту үшін басып тұрыңыз</string>
@@ -2382,7 +2384,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_dismiss_direction_horizontal">Көлденең</string>
     <string name="island_dismiss_direction_down">Төмен</string>
     <string name="island_media_bubble_title">Көпіршік түрінде көрсету</string>
-    <string name="island_media_bubble_wide_title">Сопақшаны кеңейту</string>
     <string name="island_media_bubble_fill_art_title">Альбом мұқабасымен толтыру</string>
     <string name="island_media_keep_expanded_title">Жайылған күйде қалдыру</string>
     <string name="island_transparency_title">Аралдың мөлдірлігі</string>
@@ -2395,6 +2396,11 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_backdrop_blur_available_title">Жүйе бұл құрылғыда бұлыңғырлауға қолдау барын хабарлайды</string>
     <string name="island_backdrop_blur_available_note">Кейбір құрылғыларда бұлыңғырлау жұмыс істемеуі мүмкін. Оны қуат үнемдеу режимі, әзірлеуші баптауларындағы «Терезелерді бұлыңғырлауды өшіру» параметрі немесе өндірушінің шектеулері кез келген уақытта өшіре алады.</string>
     <string name="island_backdrop_blur_radius_title">Бұлыңғырлау деңгейі</string>
+    <string name="island_blur_check_os">Android 12 немесе одан жаңа</string>
+    <string name="island_blur_check_api">Жүйенің бұлыңғырлау мүмкіндігі қолжетімді</string>
+    <string name="island_blur_check_window">Жүйелік терезе бұлыңғырлығы қосулы</string>
+    <string name="island_blur_check_power">Батареяны үнемдеу режимі өшірулі</string>
+    <string name="island_blur_check_layer">Аралдың бұлыңғырлау қабаты салынып тұр</string>
     <string name="what_is_this">Бұл не?</string>
     <string name="label_feature_designed_by">Дизайн авторы</string>
     <string name="label_how_to_use">Пайдалану жолы</string>
@@ -2474,6 +2480,16 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="config_import_error_wrong_feature">Бұл файл басқа мүмкіндікке арналған</string>
     <string name="config_import_error_newer_schema">Бұл баптауларға қолданбаның жаңа нұсқасы қажет</string>
     <string name="config_import_error_empty">Бұл файлда импорттауға болатын баптаулар жоқ</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Белгішелер</string>
     <string name="config_share_section_smart">Ақылды ауыстыру</string>
     <string name="config_share_section_clock_battery">Сағат және батарея</string>
@@ -3259,6 +3275,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="label_motion_blur">Айналдыру кезінде бұлыңғыр</string>
     <string name="label_seasonal_effects">Маусымдық әсерлер</string>
     <string name="label_motion_blur_amount">Мағынасы</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="label_online_help_media">Онлайн анықтамалық медиа</string>
     <string name="bug_report_issue_details">Мәселе туралы мәлімет</string>
     <string name="bug_report_field_severity">Маңыздылығы</string>
@@ -3907,10 +3924,14 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_battery_charging">Зарядталуда</string>
     <string name="island_notif_keep_progress_title">Орындалу туралы хабарландыруларды сақтаңыз</string>
     <string name="island_live_updates_title">Тікелей жаңартулар</string>
-    <string name="island_live_updates_count_title">Тікелей жаңартулар саны</string>
-    <string name="island_live_updates_expanded_title">Кеңейтілген тікелей жаңарту</string>
     <string name="island_secondary_bubbles_count_title">Қосымша көпіршіктер саны</string>
     <string name="island_secondary_bubble_side_title">Қосымша көпіршіктің орны</string>
+    <string name="island_secondary_bubble_split_title">Екі жаққа бөлу</string>
+    <string name="island_show_in_bubble_title">Көпіршікте көрсету</string>
+    <string name="island_brief_only_title">Тек шолуда көрсету</string>
+    <string name="island_swipe_switch_bubbles_title">Көпіршіктерді сырғытып ауыстыру</string>
+    <string name="island_expanded_bubbles_title">Кеңейтілген қосымша көпіршіктер</string>
+    <string name="island_expanded_bubbles_info">Медиа, тікелей жаңартулар және басқа әрекеттерді кеңірек көпіршікте толығырақ көрсетеді.</string>
     <string name="island_progress_open">Ашық</string>
     <string name="island_travel_pause">Кідірту</string>
     <string name="island_travel_resume">Резюме</string>
@@ -4412,4 +4433,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_brief_app_search_title">Қолданбаларды іздеу үшін шолуды төмен сырғытыңыз</string>
+    <string name="island_brief_app_search_hint">Қолданбаларды іздеу</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

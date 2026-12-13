@@ -28,13 +28,13 @@ lifecycleViewmodelNavigation3 = "2.11.0"
 composeBom = "2026.06.01"
 lottieCompose = "6.7.1"
 material3Version = "1.5.0-alpha24"
-materialIconsExtended = "1.7.8"
 palette = "1.0.0"
 playServicesWearableVersion = "20.0.1"
 reorderable = "3.1.0"
 shizuku = "13.1.5"
 appcompat = "1.7.1"
 hiddenapibypass = "6.1"
+libsu = "6.0.0"
 foundationLayout = "1.13.0-alpha03"
 symspellkt = "3.4.0"
 ui = "1.13.0-alpha03"
@@ -69,7 +69,6 @@ androidx-appfunctions-compiler = { module = "androidx.appfunctions:appfunctions-
 mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "mlkitGenaiPrompt" }
 mlkit-genai-schema-compiler = { module = "com.google.mlkit:genai-schema-compiler", version.ref = "mlkitGenaiSchemaCompiler" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
-androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
 androidx-compose-material3-v150alpha24 = { module = "androidx.compose.material3:material3", version.ref = "material3Version" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
@@ -108,6 +107,7 @@ reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reo
 shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
 shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+libsu-service = { group = "com.github.topjohnwu.libsu", name = "service", version.ref = "libsu" }
 hiddenapibypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypass", version.ref = "hiddenapibypass" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout", version.ref = "foundationLayout" }
 androidx-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "ui" }

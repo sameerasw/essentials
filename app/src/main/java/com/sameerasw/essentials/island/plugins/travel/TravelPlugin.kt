@@ -76,6 +76,8 @@ class TravelPlugin : BaseIslandPlugin() {
         publish(
             IslandItem(
                 key = ITEM_KEY,
+                chipLabel = trip.distance,
+                chipProgress = trip.progress,
                 priority = IslandPriority.TRAVEL,
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(

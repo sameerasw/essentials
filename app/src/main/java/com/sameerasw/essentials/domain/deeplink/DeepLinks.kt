@@ -11,6 +11,7 @@ package com.sameerasw.essentials.domain.deeplink
 
 import android.net.Uri
 import com.sameerasw.essentials.domain.DIYTabs
+import com.sameerasw.essentials.domain.configshare.ConfigGallery
 import com.sameerasw.essentials.domain.diy.Automation as DiyAutomation
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
@@ -37,6 +38,10 @@ sealed interface DeepLinkTarget {
         val automationId: String? = null,
         val type: DiyAutomation.Type? = null,
     ) : DeepLinkTarget
+
+    data class Config(
+        val configId: String,
+    ) : DeepLinkTarget
 }
 
 object DeepLinks {
@@ -49,9 +54,10 @@ object DeepLinks {
     const val SETTINGS_SEGMENT = "settings"
     const val MODES_SEGMENT = "modes"
     const val AUTOMATIONS_SEGMENT = "automations"
+    const val CONFIG_SEGMENT = "config"
     const val NEW_SEGMENT = "new"
 
-    val reservedSegments = setOf(TAB_SEGMENT, SETTINGS_SEGMENT, MODES_SEGMENT, AUTOMATIONS_SEGMENT)
+    val reservedSegments = setOf(TAB_SEGMENT, SETTINGS_SEGMENT, MODES_SEGMENT, AUTOMATIONS_SEGMENT, CONFIG_SEGMENT)
 
     // Feature id -> slug, for ids that would otherwise collide
     val slugOverrides: Map<String, String> =
@@ -100,6 +106,7 @@ object DeepLinks {
                         else -> listOf(AUTOMATIONS_SEGMENT)
                     },
                 )
+            is DeepLinkTarget.Config -> webUrl(listOf(CONFIG_SEGMENT, target.configId))
         }
 
     fun parse(uri: Uri): DeepLinkTarget? {
@@ -145,6 +152,7 @@ object DeepLinks {
                     }
                     else -> DeepLinkTarget.Automation(automationId = second)
                 }
+            CONFIG_SEGMENT -> return second?.takeIf(ConfigGallery::isValidId)?.let { DeepLinkTarget.Config(it) }
         }
 
         val featureId = findFeatureId(first) ?: return null

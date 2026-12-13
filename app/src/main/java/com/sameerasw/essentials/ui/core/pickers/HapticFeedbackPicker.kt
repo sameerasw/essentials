@@ -10,7 +10,6 @@
 package com.sameerasw.essentials.ui.core.pickers
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -30,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.modifiers.appMarquee
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -78,7 +78,7 @@ fun HapticFeedbackPicker(
                 TranslatableText(
                     label,
                     fontSize = dimensionResource(R.dimen.font_small).value.sp,
-                    modifier = Modifier.basicMarquee(),
+                    modifier = Modifier.appMarquee(),
                     maxLines = 1,
                 )
             }

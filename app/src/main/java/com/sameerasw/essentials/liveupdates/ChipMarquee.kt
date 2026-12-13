@@ -2,6 +2,7 @@ package com.sameerasw.essentials.liveupdates
 
 import android.icu.text.BreakIterator
 import android.os.Handler
+import com.sameerasw.essentials.ui.state.MarqueeSpeed
 
 // The chip can't scroll, so long text is faked by reposting a sliding window of it, one pass per appearance
 class ChipMarquee(private val handler: Handler, private val onStep: () -> Unit) {
@@ -38,7 +39,7 @@ class ChipMarquee(private val handler: Handler, private val onStep: () -> Unit) 
         val delay = when (index) {
             0 -> START_HOLD_MS
             frames.lastIndex - 1 -> END_HOLD_MS
-            else -> STEP_MS
+            else -> (STEP_MS / MarqueeSpeed.multiplier).toLong()
         }
         handler.postDelayed(step, delay)
     }

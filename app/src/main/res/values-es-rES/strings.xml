@@ -1868,6 +1868,8 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contraste adaptativo</string>
+    <string name="duo_adaptive_contrast_info">El anillo Duo normalmente sigue el tema claro u oscuro del sistema, así que puede confundirse con la app que hay detrás. El contraste adaptativo elige claro u oscuro según lo que realmente hay detrás del anillo.\n\nAndroid solo mide el brillo medio de esa zona, como hace con la barra de navegación. No se toma ninguna captura y ningún contenido de la pantalla llega a la app.\n\nRequiere Android 12 o posterior con Shizuku, Porter o root (no Dhizuku). Se actualiza como máximo una vez por segundo, se pausa con la pantalla apagada y no tiene efecto con un contorno Duo activado.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
@@ -1882,7 +1884,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Mantener expandido</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1895,6 +1896,11 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 o posterior</string>
+    <string name="island_blur_check_api">Función de desenfoque del sistema disponible</string>
+    <string name="island_blur_check_window">Desenfoque de ventanas del sistema activado</string>
+    <string name="island_blur_check_power">Ahorro de batería desactivado</string>
+    <string name="island_blur_check_layer">La capa de desenfoque de la isla se dibuja</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -1977,6 +1983,16 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -2106,4 +2122,14 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">Dividir en lados</string>
+    <string name="island_show_in_bubble_title">Mostrar en una burbuja</string>
+    <string name="island_brief_only_title">Mostrar solo en el resumen</string>
+    <string name="island_swipe_switch_bubbles_title">Deslizar para cambiar de burbuja</string>
+    <string name="island_expanded_bubbles_title">Burbujas secundarias ampliadas</string>
+    <string name="island_expanded_bubbles_info">Muestra contenido multimedia, actualizaciones en directo y otras actividades con más detalle en una burbuja más ancha.</string>
+    <string name="island_brief_app_search_title">Desliza hacia abajo en el resumen para buscar apps</string>
+    <string name="island_brief_app_search_hint">Buscar apps</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

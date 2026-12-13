@@ -110,6 +110,7 @@ import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
+import com.sameerasw.essentials.utils.ShortcutServiceVisibility
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
@@ -856,6 +857,7 @@ fun AutomationEditorScreen(
                                                             3 -> R.string.diy_enable_accessibility_shortcut_3_prompt
                                                             else -> R.string.diy_enable_accessibility_shortcut_1_prompt
                                                         }
+                                                        ShortcutServiceVisibility.showSlot(context, slot)
                                                         Toast.makeText(context, context.getString(promptRes), Toast.LENGTH_LONG).show()
                                                         val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
                                                             flags = Intent.FLAG_ACTIVITY_NEW_TASK

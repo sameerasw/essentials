@@ -1742,6 +1742,8 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="duo_show_progress_title">Progreso de notificaciones</string>
     <string name="duo_show_flashlight_title">Linterna</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contraste adaptativo</string>
+    <string name="duo_adaptive_contrast_info">El anillo Duo normalmente sigue el tema claro u oscuro del sistema, así que puede confundirse con la app que hay detrás. El contraste adaptativo elige claro u oscuro según lo que realmente hay detrás del anillo.\n\nAndroid solo mide el brillo medio de esa zona, como hace con la barra de navegación. No se toma ninguna captura y ningún contenido de la pantalla llega a la app.\n\nRequiere Android 12 o posterior con Shizuku, Porter o root (no Dhizuku). Se actualiza como máximo una vez por segundo, se pausa con la pantalla apagada y no tiene efecto con un contorno Duo activado.</string>
     <string name="duo_material_you_title">Usar colores Material You</string>
     <string name="duo_hide_when_screen_off_title">Ocultar si la pantalla esta apgada</string>
     <string name="duo_action_tap_title">Toque</string>
@@ -1841,6 +1843,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="perm_files_media_desc">Para mostrar fotos, videos, audio y documentos en los resultados de Pixel Search (Busqueda de Pixel), Essentiasls necesita el permiso para acceder a archivos y media.</string>
     <string name="perm_contacts_desc">Para mostrar contactos en Pixel Search (Busqueda de Pixel), Essential necesita permiso para leer tus contactos.</string>
     <string name="label_motion_blur_amount">Intensidad</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="label_charging_mode_title">Modo de carga</string>
     <string name="conscious_gate_reappear_off">Apagado (Normal)</string>
     <string name="label_charging_mode_limited">Limitado</string>
@@ -2105,7 +2108,6 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Abajo</string>
     <string name="island_media_bubble_title">Mostrar como burbuja</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Mantener expandido</string>
     <string name="island_transparency_title">Transparencia de la isla </string>
@@ -2118,15 +2120,24 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Intensidad </string>
+    <string name="island_blur_check_os">Android 12 o posterior</string>
+    <string name="island_blur_check_api">Función de desenfoque del sistema disponible</string>
+    <string name="island_blur_check_window">Desenfoque de ventanas del sistema activado</string>
+    <string name="island_blur_check_power">Ahorro de batería desactivado</string>
+    <string name="island_blur_check_layer">La capa de desenfoque de la isla se dibuja</string>
     <string name="what_is_this">¿Qué es esto?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">Cómo usarlo</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
     <string name="island_secondary_bubbles_count_title">Numero de burbujas secundarias</string>
     <string name="island_secondary_bubble_side_title">Espacio de la burbuja secundaria</string>
-    <string name="island_live_updates_expanded_title">Expandir las actualizaciones en vivo</string>
+    <string name="island_secondary_bubble_split_title">Dividir en lados</string>
+    <string name="island_show_in_bubble_title">Mostrar en una burbuja</string>
+    <string name="island_brief_only_title">Mostrar solo en el resumen</string>
+    <string name="island_swipe_switch_bubbles_title">Deslizar para cambiar de burbuja</string>
+    <string name="island_expanded_bubbles_title">Burbujas secundarias ampliadas</string>
+    <string name="island_expanded_bubbles_info">Muestra contenido multimedia, actualizaciones en directo y otras actividades con más detalle en una burbuja más ancha.</string>
     <string name="island_live_updates_title">Actualizaciones en vivo</string>
-    <string name="island_live_updates_count_title">Conteo de actualizaciones en vivo</string>
     <string name="island_notif_hub_title">Hub de notificaciones</string>
     <string name="island_notif_hub_group_apps">Agrupar por aplicaciones</string>
     <string name="island_notif_hub_include_silent">Incluir notificaciones silenciosas</string>
@@ -2259,6 +2270,16 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -2571,4 +2592,7 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_brief_app_search_title">Desliza hacia abajo en el resumen para buscar apps</string>
+    <string name="island_brief_app_search_hint">Buscar apps</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

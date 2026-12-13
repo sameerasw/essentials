@@ -160,6 +160,7 @@ class CallPlugin : BaseIslandPlugin() {
         publish(
             IslandItem(
                 key = ITEM_KEY,
+                chipLabel = status.takeUnless { ringing },
                 priority = IslandPriority.CALL,
                 placement = CompactPlacement.Dynamic,
                 shake = IslandShake.Ringing.takeIf { ringing && settings.getBoolean(SettingsRepository.KEY_ISLAND_CALL_RING_SHAKE, false) },

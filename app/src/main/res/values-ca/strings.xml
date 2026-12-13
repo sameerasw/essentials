@@ -1593,6 +1593,8 @@
     <string name="duo_show_progress_title">Notificacions de progres</string>
     <string name="duo_show_flashlight_title">Llanterna </string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contrast adaptatiu</string>
+    <string name="duo_adaptive_contrast_info">L\'anell Duo segueix normalment el tema clar o fosc del sistema, així que es pot confondre amb l\'aplicació del darrere. El contrast adaptatiu tria clar o fosc segons el que hi ha realment darrere l\'anell.\n\nAndroid només mesura la brillantor mitjana d\'aquesta zona, com fa amb la barra de navegació. No es fa cap captura de pantalla i cap contingut arriba a l\'aplicació.\n\nCal Android 12 o posterior amb Shizuku, Porter o root (no Dhizuku). S\'actualitza com a màxim un cop per segon, s\'atura amb la pantalla apagada i no té efecte amb un contorn Duo actiu.</string>
     <string name="duo_material_you_title">Utilitzar colors Material You</string>
     <string name="island_hide_on_shade_title">Amagar quan la barra d\'estat estigui desplegada</string>
     <string name="duo_hide_when_locked_title">Amagar quan està bloquejat </string>
@@ -1804,7 +1806,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Mantén expandit</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1817,6 +1818,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 o posterior</string>
+    <string name="island_blur_check_api">Funció de desenfocament del sistema disponible</string>
+    <string name="island_blur_check_window">Desenfocament de finestres del sistema activat</string>
+    <string name="island_blur_check_power">Estalvi de bateria desactivat</string>
+    <string name="island_blur_check_layer">La capa de desenfocament de l\'illa es dibuixa</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -1890,6 +1896,16 @@
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -2013,4 +2029,14 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">Divideix als costats</string>
+    <string name="island_show_in_bubble_title">Mostra en una bombolla</string>
+    <string name="island_brief_only_title">Mostra només al resum</string>
+    <string name="island_swipe_switch_bubbles_title">Llisca per canviar de bombolla</string>
+    <string name="island_expanded_bubbles_title">Bombolles secundàries ampliades</string>
+    <string name="island_expanded_bubbles_info">Mostra contingut multimèdia, actualitzacions en directe i altres activitats amb més detall en una bombolla més ampla.</string>
+    <string name="island_brief_app_search_title">Llisca cap avall al resum per cercar aplicacions</string>
+    <string name="island_brief_app_search_hint">Cerca aplicacions</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

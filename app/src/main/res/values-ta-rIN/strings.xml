@@ -1866,6 +1866,8 @@
     <string name="island_glow_size_title">Glow size</string>
     <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">தகவமைப்பு மாறுபாடு</string>
+    <string name="duo_adaptive_contrast_info">Duo வளையம் பொதுவாக சிஸ்டத்தின் ஒளி அல்லது இருள் தீமைப் பின்பற்றுவதால், பின்னால் உள்ள ஆப்ஸுடன் கலந்துவிடலாம். தகவமைப்பு மாறுபாடு வளையத்தின் பின்னால் உண்மையில் உள்ளதைப் பொறுத்து ஒளி அல்லது இருளைத் தேர்ந்தெடுக்கும்.\n\nவழிசெலுத்தல் பட்டிக்குச் செய்வது போல Android அந்தப் பகுதியின் சராசரி பிரகாசத்தை மட்டுமே அளவிடுகிறது. ஸ்கிரீன்ஷாட் எடுக்கப்படாது, திரை உள்ளடக்கம் எதுவும் ஆப்ஸை அடையாது.\n\nAndroid 12 அல்லது புதியது மற்றும் Shizuku, Porter அல்லது ரூட் தேவை (Dhizuku அல்ல). வினாடிக்கு அதிகபட்சம் ஒருமுறை புதுப்பிக்கும், திரை அணைந்தால் நிற்கும், Duo அவுட்லைன் இயக்கத்தில் இருந்தால் விளைவில்லை.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
@@ -1880,7 +1882,6 @@
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">விரிவாக்கியே வைத்திரு</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1893,6 +1894,11 @@
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 அல்லது புதியது</string>
+    <string name="island_blur_check_api">சிஸ்டம் மங்கல் அம்சம் உள்ளது</string>
+    <string name="island_blur_check_window">சிஸ்டம் விண்டோ மங்கல் இயக்கத்தில்</string>
+    <string name="island_blur_check_power">பேட்டரி சேமிப்பான் முடக்கத்தில்</string>
+    <string name="island_blur_check_layer">ஐலண்ட் மங்கல் அடுக்கு வரையப்படுகிறது</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -1975,6 +1981,16 @@
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -2104,4 +2120,14 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">இரு பக்கமாகப் பிரி</string>
+    <string name="island_show_in_bubble_title">குமிழில் காட்டு</string>
+    <string name="island_brief_only_title">சுருக்கத்தில் மட்டும் காட்டு</string>
+    <string name="island_swipe_switch_bubbles_title">குமிழ்களை மாற்ற ஸ்வைப் செய்க</string>
+    <string name="island_expanded_bubbles_title">விரிவாக்கப்பட்ட இரண்டாம்நிலை குமிழ்கள்</string>
+    <string name="island_expanded_bubbles_info">அகலமான குமிழில் மீடியா, நேரடிப் புதுப்பிப்புகள், பிற செயல்பாடுகளை விரிவாகக் காட்டும்.</string>
+    <string name="island_brief_app_search_title">ஆப்ஸைத் தேட ப்ரீஃபில் கீழே ஸ்வைப் செய்யவும்</string>
+    <string name="island_brief_app_search_hint">ஆப்ஸைத் தேடுக</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

@@ -17,7 +17,6 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +33,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import com.sameerasw.essentials.ui.modifiers.appMarquee
 import com.sameerasw.essentials.ui.theme.LocalUiDesign
 import com.sameerasw.essentials.ui.theme.UiDesign
 import androidx.compose.material3.Text
@@ -255,7 +255,7 @@ private fun FavoriteTile(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .basicMarquee(),
+                        .appMarquee(),
             )
         }
 

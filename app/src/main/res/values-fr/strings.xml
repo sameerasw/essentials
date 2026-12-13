@@ -1681,6 +1681,7 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="setting_enable_unsupported_features_title">Activer les fonctionnalités non-supportées</string>
     <string name="setting_enable_unsupported_features_desc">Afficher les fonctionnalités réservées à une surcouche ou redondantes cachées par défaut</string>
     <string name="label_motion_blur_amount">Intensité</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="duo_auto_detect_title">Détecter automatiquement la caméra</string>
     <string name="duo_enable_title">Activer Duo</string>
     <string name="duo_camera_offset_x_title">Position horizontale</string>
@@ -1698,6 +1699,8 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="duo_show_progress_title">Notification de chargement</string>
     <string name="duo_show_flashlight_title">Lampe torche</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_adaptive_contrast_title">Contraste adaptatif</string>
+    <string name="duo_adaptive_contrast_info">L’anneau Duo suit normalement le thème clair ou sombre du système et peut donc se fondre dans l’appli derrière lui. Le contraste adaptatif choisit clair ou sombre selon ce qui se trouve réellement derrière l’anneau.\n\nAndroid mesure uniquement la luminosité moyenne de cette zone, comme pour la barre de navigation. Aucune capture n’est prise et aucun contenu de l’écran n’atteint l’appli.\n\nNécessite Android 12 ou plus avec Shizuku, Porter ou root (pas Dhizuku). Actualisé au plus une fois par seconde, en pause écran éteint et sans effet lorsqu’un contour Duo est activé.</string>
     <string name="duo_material_you_title">Utiliser les couleurs Material You</string>
     <string name="duo_hide_when_screen_off_title">Cacher quand l\'écran est éteint</string>
     <string name="duo_hide_when_screen_off_only_idle_title">Seulement cacher quand l\'AOD est éteint</string>
@@ -1943,7 +1946,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
     <string name="island_dismiss_direction_down">Down</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Garder développé</string>
     <string name="island_transparency_title">Island transparency</string>
@@ -1956,6 +1958,11 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
     <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 ou version ultérieure</string>
+    <string name="island_blur_check_api">Fonction de flou du système disponible</string>
+    <string name="island_blur_check_window">Flou des fenêtres du système activé</string>
+    <string name="island_blur_check_power">Économiseur de batterie désactivé</string>
+    <string name="island_blur_check_layer">Le calque de flou de l\'île s\'affiche</string>
     <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
@@ -2033,6 +2040,16 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
+    <string name="config_publish_title">Publish to gallery</string>
+    <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
+    <string name="config_publish_description_label">Description (optional)</string>
+    <string name="config_publish_screenshot">Screenshot</string>
+    <string name="config_publish_action">Publish</string>
+    <string name="config_publish_failed">Couldn\'t publish this config. Check your connection and try again.</string>
+    <string name="config_publish_done_title">Submitted</string>
+    <string name="config_publish_done_desc">It\'s added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>
     <string name="config_share_section_clock_battery">Clock and battery</string>
@@ -2161,4 +2178,13 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
+    <string name="island_secondary_bubble_split_title">Répartir des deux côtés</string>
+    <string name="island_show_in_bubble_title">Afficher dans une bulle</string>
+    <string name="island_brief_only_title">Afficher uniquement dans le résumé</string>
+    <string name="island_swipe_switch_bubbles_title">Balayer pour changer de bulle</string>
+    <string name="island_expanded_bubbles_title">Bulles secondaires étendues</string>
+    <string name="island_expanded_bubbles_info">Affiche les médias, les activités en direct et d’autres contenus avec plus de détails dans une bulle plus large.</string>
+    <string name="island_brief_app_search_title">Balayer le résumé vers le bas pour rechercher des applis</string>
+    <string name="island_brief_app_search_hint">Rechercher des applis</string>
+    <string name="island_available_when_title">Available when</string>
 </resources>

@@ -325,7 +325,7 @@ object FreezeManager {
         return try {
             ShellUtils.runCommand(
                 context,
-                "pm suspend --user 0 $packageName",
+                "pm suspend --user 0 ${ShellUtils.quoteArg(packageName)}",
                 featureName = context.getString(R.string.feat_freeze_title),
             )
             true
@@ -347,7 +347,7 @@ object FreezeManager {
         return try {
             ShellUtils.runCommand(
                 context,
-                "pm unsuspend --user 0 $packageName",
+                "pm unsuspend --user 0 ${ShellUtils.quoteArg(packageName)}",
                 featureName = context.getString(R.string.feat_freeze_title),
             )
             true
@@ -596,8 +596,8 @@ object FreezeManager {
 
         val cmd =
             when (newState) {
-                COMPONENT_ENABLED_STATE_DISABLED_USER -> "pm disable-user --user 0 $packageName"
-                COMPONENT_ENABLED_STATE_ENABLED -> "pm enable $packageName"
+                COMPONENT_ENABLED_STATE_DISABLED_USER -> "pm disable-user --user 0 ${ShellUtils.quoteArg(packageName)}"
+                COMPONENT_ENABLED_STATE_ENABLED -> "pm enable ${ShellUtils.quoteArg(packageName)}"
                 else -> return false
             }
 

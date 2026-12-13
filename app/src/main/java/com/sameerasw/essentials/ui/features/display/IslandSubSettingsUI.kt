@@ -1267,6 +1267,31 @@ fun IslandBehaviorSettingsUI(
             )
 
             val sideEnabled = viewModel.islandCameraPosition.value == SettingsRepository.ISLAND_CAMERA_POSITION_CENTER
+            IconToggleItem(
+                iconRes = R.drawable.rounded_splitscreen_24,
+                title = stringResource(R.string.island_secondary_bubble_split_title),
+                isChecked = viewModel.isIslandSecondaryBubbleSplit.value,
+                enabled = sideEnabled && viewModel.isIslandSecondaryBubble.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandSecondaryBubbleSplit(checked)
+                },
+                modifier = Modifier.highlight("island_secondary_bubble_split", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_pill_24,
+                title = stringResource(R.string.island_expanded_bubbles_title),
+                infoText = stringResource(R.string.island_expanded_bubbles_info),
+                isChecked = viewModel.isIslandExpandedBubbles.value,
+                enabled = viewModel.isIslandSecondaryBubble.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandExpandedBubbles(checked)
+                },
+                modifier = Modifier.highlight("island_expanded_bubbles", highlightSetting),
+            )
+
             val sideLeftLabel = stringResource(R.string.island_camera_position_left)
             val sideRightLabel = stringResource(R.string.island_camera_position_right)
             Column(
@@ -1310,7 +1335,6 @@ fun IslandBehaviorSettingsUI(
                 valueFormatter = { if (it.toInt() == 0) autoLabel else it.toInt().toString() },
                 modifier = Modifier.highlight("island_secondary_bubbles_count", highlightSetting),
             )
-
         }
 
         IslandSettingsSection(R.string.island_section_hiding) {

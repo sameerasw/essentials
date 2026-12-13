@@ -11,6 +11,7 @@ package com.sameerasw.essentials.utils
 
 import android.content.ComponentName
 import android.content.Context
+import android.os.SystemClock
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.services.SplitScreenShortcutService
 
@@ -40,6 +41,7 @@ object SplitScreenUtil {
         context: Context,
         enabled: Boolean,
     ) {
+        if (enabled && ShortcutServiceVisibility.showSplitScreen(context)) SystemClock.sleep(500)
         val component = gestureComponent(context)
         val services = readSecure(context, ENABLED_SERVICES).withComponent(component, enabled)
         val targets = readSecure(context, GESTURE_TARGETS).withComponent(component, enabled)
@@ -50,6 +52,7 @@ object SplitScreenUtil {
                 if (enabled) add("settings put secure accessibility_enabled 1")
             }
         ShellUtils.runCommand(context, commands.joinToString("; "), context.getString(R.string.feat_split_screen_gesture_title))
+        if (!enabled) ShortcutServiceVisibility.sync(context)
     }
 
     private fun gestureComponent(context: Context) =

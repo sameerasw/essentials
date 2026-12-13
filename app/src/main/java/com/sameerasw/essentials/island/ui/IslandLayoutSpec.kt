@@ -60,6 +60,7 @@ data class IslandLayoutSpec(
     val pulseDurationMs: Int = 1450,
     val queueInline: Boolean = false,
     val bubbleOnRight: Boolean = false,
+    val splitBubbles: Boolean = false,
     val iconColorCustom: Color? = null,
     val iconDynamic: Boolean = true,
     val themedText: Boolean = false,

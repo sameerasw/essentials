@@ -281,6 +281,8 @@ class DevicesPlugin : BaseIslandPlugin() {
                 key = BATTERY_KEY,
                 priority = IslandPriority.DEVICES,
                 placement = CompactPlacement.Dynamic,
+                chipLabel = "${d.level}%".takeIf { showLevel },
+                chipProgress = d.level / 100f,
                 outlineAccent = color ?: idleColor(),
                 compact = listOf(
                     CompactCell("devices.battery.level") { DeviceBattery(d.level, iconStyle, showLevel, color ?: idleColor()) },

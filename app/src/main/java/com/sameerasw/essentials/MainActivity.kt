@@ -145,6 +145,7 @@ import com.airbnb.lottie.compose.rememberLottieDynamicProperties
 import com.airbnb.lottie.compose.rememberLottieDynamicProperty
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.DIYTabs
+import com.sameerasw.essentials.domain.configshare.ParsedConfig
 import com.sameerasw.essentials.ui.activities.ModeEditorScreen
 import com.sameerasw.essentials.ui.activities.YourAndroidContent
 import com.sameerasw.essentials.domain.registry.initPermissionRegistry
@@ -161,6 +162,7 @@ import com.sameerasw.essentials.ui.features.modes.ModesScreen
 import com.sameerasw.essentials.ui.core.sheets.FeatureHelpSheet
 import com.sameerasw.essentials.domain.registry.TabHelpFeatures
 import com.sameerasw.essentials.ui.core.sheets.AddRepoBottomSheet
+import com.sameerasw.essentials.ui.core.sheets.ConfigGalleryLoadSheet
 import com.sameerasw.essentials.ui.core.sheets.GitHubAuthSheet
 import com.sameerasw.essentials.ui.core.sheets.InstructionsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PrankBottomSheet
@@ -516,6 +518,14 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     ShakeForHelp(viewModel = viewModel)
+
+                    navViewModel.galleryConfigId?.let { configId ->
+                        ConfigGalleryLoadSheet(
+                            configId = configId,
+                            onDismissRequest = { navViewModel.galleryConfigId = null },
+                            onLoaded = { openGalleryConfig(it) },
+                        )
+                    }
 
                     if (showGitHubAuthSheet) {
                         GitHubAuthSheet(
@@ -1434,6 +1444,11 @@ class MainActivity : AppCompatActivity() {
                                                             FeatureSettingsScreen(
                                                                 route = route,
                                                                 onBack = { navViewModel.pop() },
+                                                                importConfig =
+                                                                    navViewModel.pendingConfig?.takeIf {
+                                                                        it.featureId == route.featureId && backStack.lastOrNull() == route
+                                                                    },
+                                                                onImportClosed = { navViewModel.pendingConfig = null },
                                                             )
                                                         }
                                                     }
@@ -1484,7 +1499,19 @@ class MainActivity : AppCompatActivity() {
         viewModel.check(this)
         pendingDeepLink?.let { target ->
             pendingDeepLink = null
-            Destinations.openDeepLink(this, target) { navViewModel.navigate(it) }
+            if (target is DeepLinkTarget.Config) {
+                navViewModel.galleryConfigId = target.configId
+            } else {
+                Destinations.openDeepLink(this, target) { navViewModel.navigate(it) }
+            }
+        }
+    }
+
+    private fun openGalleryConfig(config: ParsedConfig) {
+        navViewModel.galleryConfigId = null
+        Destinations.openDeepLink(this, DeepLinkTarget.Feature(config.featureId)) {
+            navViewModel.navigate(it)
+            navViewModel.pendingConfig = config
         }
     }
 

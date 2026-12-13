@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.components
 
+import com.sameerasw.essentials.ui.modifiers.appMarquee
 import com.sameerasw.essentials.ui.state.TourStep
 import com.sameerasw.essentials.ui.theme.fabContentColor
 import com.sameerasw.essentials.ui.theme.fabContainerColor
@@ -87,7 +88,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -459,7 +459,7 @@ fun EssentialsFloatingToolbar(
                                             textAlign = TextAlign.Center,
                                             modifier =
                                                 Modifier
-                                                    .basicMarquee()
+                                                    .appMarquee()
                                                     .padding(start = TITLE_BLEED_START - TITLE_BLEED_END),
                                         )
                                     }
@@ -712,7 +712,7 @@ fun EssentialsFloatingToolbar(
                                                                         softWrap = false,
                                                                         modifier =
                                                                             Modifier
-                                                                                .basicMarquee(iterations = Int.MAX_VALUE)
+                                                                                .appMarquee(iterations = Int.MAX_VALUE)
                                                                                 .padding(horizontal = LABEL_FADE),
                                                                     )
                                                                 }
