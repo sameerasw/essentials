@@ -773,12 +773,13 @@ private fun IslandRootContent(
     fun bubblesProgress(): Float = slots.maxOf { it.catchUp.value }.coerceIn(0f, 1f)
     val liquidField = remember { LiquidField() }
     liquidField.reach = with(density) { spec.contentGap.toPx() } * 0.8f
-    val surfaceBond = remember(compactHeightPx, expandedCornerPx, bubbleOnlyLayout) {
+    val bubbleOnlyLive by rememberUpdatedState(bubbleOnlyLayout)
+    val surfaceBond = remember(compactHeightPx, expandedCornerPx) {
         LiquidBond(
             id = "surface",
             radius = { surfaceCornerPx(it.height, compactHeightPx, expandedCornerPx) },
             presence = {
-                if (!visible || (bubbleOnlyLayout && bubblesProgress() > 0.02f)) 0f else (1f - vanish.value).coerceIn(0f, 1f)
+                if (!visible || (bubbleOnlyLive && bubblesProgress() > 0.02f)) 0f else (1f - vanish.value).coerceIn(0f, 1f)
             },
         )
     }
@@ -1277,16 +1278,19 @@ private fun IslandRootContent(
             positionMs = focusedItem?.attachmentPositionMs,
         )
         val bondedSlots = slots.filter { it.data != null && it.mostlyShown }
-        if (bond > 0.001f && bondedSlots.isNotEmpty() && !bubbleOnlyLayout) {
+        if (bond > 0.001f && bondedSlots.isNotEmpty()) {
             Box(
                 Modifier
                     .layout { measurable, constraints ->
                         val w = visibleWidth()
                         val surfaceStart = surfaceLeft(w)
-                        var left = surfaceStart
-                        var right = surfaceStart + w
+                        var left = if (bubbleOnlyLayout) Int.MAX_VALUE else surfaceStart
+                        var right = if (bubbleOnlyLayout) Int.MIN_VALUE else surfaceStart + w
                         bondedSlots.forEach {
-                            val bubbleStart = pulledBubbleX(it, if (it.tucking) liveBubbleX(it, w) else bubbleX(it, w))
+                            val bubbleStart = when {
+                                bubbleOnlyLayout -> bubbleOnlyX(it).roundToInt()
+                                else -> pulledBubbleX(it, if (it.tucking) liveBubbleX(it, w) else bubbleX(it, w))
+                            }
                             left = minOf(left, bubbleStart)
                             right = maxOf(right, bubbleStart + it.widthLive())
                         }
@@ -1327,9 +1331,9 @@ private fun IslandRootContent(
                 val dragX = remember { Animatable(0f) }
                 val liveBubble by rememberUpdatedState(bubbleData)
                 LaunchedEffect(bubbleData) { if (dragX.value != 0f) dragX.snapTo(0f) }
-                val bubbleBond = remember(bubbleOnlyLayout) {
+                val bubbleBond = remember {
                     LiquidBond(slot.id, presence = {
-                        if (bubbleOnlyLayout || slot.tucking || !slot.shown || currentState.stage == IslandStage.Hidden) slot.catchUp.value.coerceIn(0f, 1f) else 1f
+                        if (bubbleOnlyLive || slot.tucking || !slot.shown || currentState.stage == IslandStage.Hidden) slot.catchUp.value.coerceIn(0f, 1f) else 1f
                     })
                 }
                 val bubbleLiquid = rememberLiquidBody(LiquidSpec.Droplet, bubbleBond, liquidField)
@@ -1382,7 +1386,7 @@ private fun IslandRootContent(
                         modifier = Modifier
                             .offset {
                                 if (bubbleOnlyLayout) {
-                                    IntOffset((bubbleOnlyX(slot) + dragX.value).roundToInt(), surfaceTopPx - hideLift().roundToInt())
+                                    IntOffset((bubbleOnlyX(slot) + dragX.value).roundToInt(), surfaceTopPx - (surfaceTopPx * bond + hideLift()).roundToInt())
                                 } else {
                                     IntOffset(pulledBubbleX(slot, liveBubbleX(slot, visibleWidth())) + dragX.value.roundToInt(), surfaceTopPx - (surfaceTopPx * bond + hideLift()).roundToInt())
                                 }
@@ -1547,8 +1551,9 @@ private fun IslandRootContent(
                     scaleY = 1f - vanish.value
                 }
                 .drawBehind {
-                    if (bond <= 0f) return@drawBehind
-                    val f = compactHeightPx * 0.4f * bond
+                    val surfaceShown = if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f
+                    val f = compactHeightPx * 0.4f * bond * surfaceShown
+                    if (f <= 0f) return@drawBehind
                     val left = Path().apply {
                         moveTo(-f, 0f)
                         lineTo(0f, 0f)
