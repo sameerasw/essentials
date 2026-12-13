@@ -41,6 +41,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
@@ -238,6 +240,8 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
     }
 }
 
+private val grayscale = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
+
 @Composable
 private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifier: Modifier, onClick: () -> Unit) {
     val context = LocalContext.current
@@ -246,6 +250,10 @@ private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifie
     }
     val selection by animateFloatAsState(if (selected) 1f else 0f, label = "briefSearchSelection")
     val selectedBackground = islandSectionBackground(accent)
+    val frozen by produceState(false, app.component.packageName, app.user) {
+        value = app.user == Process.myUserHandle() &&
+            withContext(Dispatchers.IO) { FreezeManager.isAppFrozen(context, app.component.packageName) }
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -256,7 +264,7 @@ private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifie
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(32.dp)) {
-            icon?.let { Image(it, null, modifier = Modifier.matchParentSize()) }
+            icon?.let { Image(it, null, modifier = Modifier.matchParentSize(), colorFilter = if (frozen) grayscale else null) }
         }
         Spacer(Modifier.width(12.dp))
         Text(
