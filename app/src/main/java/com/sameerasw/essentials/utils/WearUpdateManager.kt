@@ -6,6 +6,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.core.content.edit
 import androidx.wear.remote.interactions.RemoteActivityHelper
+import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -19,14 +20,18 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
 
 data class WatchApp(
     val versionName: String? = null,
     val supportsInAppUpdate: Boolean = false,
+    val canInstall: Boolean = true,
 )
 
 sealed interface WearUpdatePhase {
@@ -34,7 +39,7 @@ sealed interface WearUpdatePhase {
 
     data class Downloading(val progress: Float) : WearUpdatePhase
 
-    data object Sending : WearUpdatePhase
+    data class Sending(val progress: Float) : WearUpdatePhase
 
     data object Waiting : WearUpdatePhase
 
@@ -54,8 +59,16 @@ object WearUpdateManager {
     private const val KEY_VERSION_NAME = "watch_version_name"
     private const val KEY_IN_APP_UPDATE = "watch_in_app_update"
     private const val SCREEN_URI = "essentialswear://update"
+    private const val KEY_CAN_INSTALL = "watch_can_install"
+    private const val OPEN_PATH = "/open_update"
+    private const val DOWNLOAD_PATH = "/update_download"
+    private const val WATCH_START_TIMEOUT_MS = 10_000L
+    private const val STATUS_PATH = "/request_watch_status"
     private const val SCREEN_DELAY_MS = 1500L
-    private const val TRANSFER_TIMEOUT_MS = 5 * 60 * 1000L
+    private const val STATUS_TIMEOUT_MS = 3000L
+    private const val TASK_TIMEOUT_SECONDS = 20L
+    private const val STALL_TIMEOUT_MS = 45 * 1000L
+    private const val RESPONSE_TIMEOUT_MS = 90 * 1000L
     private const val CHECK_INTERVAL_MS = 15 * 60 * 1000L
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -63,6 +76,15 @@ object WearUpdateManager {
     private var timeout: Job? = null
     private var lastCheckKey: String? = null
     private var lastCheckTime = 0L
+
+    @Volatile
+    private var statusReceivedAt = 0L
+
+    @Volatile
+    private var watchSignalAt = 0L
+
+    @Volatile
+    private var watchDownloadResult: Boolean? = null
 
     val watchApp = MutableStateFlow(WatchApp())
     val available = MutableStateFlow<UpdateInfo?>(null)
@@ -72,19 +94,27 @@ object WearUpdateManager {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val code = prefs.getInt(KEY_VERSION_CODE, 0)
         val versionName = prefs.getString(KEY_VERSION_NAME, null) ?: code.takeIf { it > 0 }?.let { "$it.0" }
-        return WatchApp(versionName, prefs.getBoolean(KEY_IN_APP_UPDATE, false)).also { watchApp.value = it }
+        return WatchApp(
+            versionName = versionName,
+            supportsInAppUpdate = prefs.getBoolean(KEY_IN_APP_UPDATE, false),
+            canInstall = prefs.getBoolean(KEY_CAN_INSTALL, true),
+        ).also { watchApp.value = it }
     }
 
     fun onWatchStatus(
         context: Context,
         versionName: String,
         supportsInAppUpdate: Boolean,
+        canInstall: Boolean,
     ) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
             if (versionName.isNotEmpty()) putString(KEY_VERSION_NAME, versionName) else remove(KEY_VERSION_NAME)
             putBoolean(KEY_IN_APP_UPDATE, supportsInAppUpdate)
+            putBoolean(KEY_CAN_INSTALL, canInstall)
         }
+        statusReceivedAt = System.currentTimeMillis()
         loadWatchApp(context)
+        if (canInstall && phase.value == WearUpdatePhase.NeedsPermission) phase.value = WearUpdatePhase.Idle
         val appContext = context.applicationContext
         scope.launch { refresh(appContext) }
     }
@@ -124,9 +154,19 @@ object WearUpdateManager {
         job =
             scope.launch {
                 try {
+                    val nodeId = findNode(appContext)
+                    if (!canWatchInstall(appContext, nodeId)) {
+                        openWatchScreen(appContext, nodeId)
+                        setPhase(WearUpdatePhase.NeedsPermission)
+                        return@launch
+                    }
                     phase.value = WearUpdatePhase.Downloading(0f)
-                    val apk = download(appContext, info)
-                    send(appContext, apk)
+                    if (!downloadOnWatch(appContext, nodeId, info)) {
+                        Log.i(TAG, "Watch could not download, sending from the phone")
+                        phase.value = WearUpdatePhase.Downloading(0f)
+                        val apk = download(appContext, info)
+                        send(appContext, nodeId, apk)
+                    }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -136,10 +176,53 @@ object WearUpdateManager {
             }
     }
 
+    private suspend fun downloadOnWatch(
+        context: Context,
+        nodeId: String,
+        info: UpdateInfo,
+    ): Boolean {
+        openWatchScreen(context, nodeId)
+        delay(SCREEN_DELAY_MS)
+
+        watchSignalAt = 0L
+        watchDownloadResult = null
+        val payload =
+            JSONObject()
+                .put("url", info.downloadUrl)
+                .put("sha256", info.sha256 ?: "-")
+                .toString()
+                .toByteArray()
+        val startedAt = System.currentTimeMillis()
+        await(Wearable.getMessageClient(context).sendMessage(nodeId, DOWNLOAD_PATH, payload))
+
+        while (true) {
+            watchDownloadResult?.let { return it }
+            val limit = if (watchSignalAt == 0L) WATCH_START_TIMEOUT_MS else STALL_TIMEOUT_MS
+            if (System.currentTimeMillis() - maxOf(watchSignalAt, startedAt) > limit) return false
+            delay(200)
+        }
+    }
+
     fun onWatchState(message: String) {
+        if (message == "download_failed") {
+            watchDownloadResult = false
+            return
+        }
+        if (message.startsWith("downloading:")) {
+            watchSignalAt = System.currentTimeMillis()
+            val percent = message.substringAfter(":").toIntOrNull() ?: 0
+            phase.value = WearUpdatePhase.Downloading(percent / 100f)
+            return
+        }
+        if (message in listOf("ready", "needs_permission", "confirm", "installing", "installed")) {
+            watchDownloadResult = true
+        }
         val newPhase =
             when {
-                message == "receiving" -> WearUpdatePhase.Sending
+                message == "receiving" ->
+                    phase.value as? WearUpdatePhase.Downloading
+                        ?: phase.value as? WearUpdatePhase.Sending
+                        ?: WearUpdatePhase.Sending(0f)
                 message == "ready" || message == "confirm" -> WearUpdatePhase.Waiting
                 message == "needs_permission" -> WearUpdatePhase.NeedsPermission
                 message == "installing" -> WearUpdatePhase.Installing
@@ -151,7 +234,7 @@ object WearUpdateManager {
     }
 
     private fun setPhase(newPhase: WearUpdatePhase) {
-        if (newPhase != WearUpdatePhase.Sending) timeout?.cancel()
+        if (newPhase !is WearUpdatePhase.Sending) timeout?.cancel()
         phase.value = newPhase
     }
 
@@ -186,27 +269,84 @@ object WearUpdateManager {
         return target
     }
 
+    private fun <T> await(task: Task<T>): T = Tasks.await(task, TASK_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+
+    private fun findNode(context: Context): String {
+        val nodes = await(Wearable.getNodeClient(context).connectedNodes)
+        return checkNotNull(nodes.firstOrNull { it.isNearby } ?: nodes.firstOrNull()) { "No watch connected" }.id
+    }
+
+    private suspend fun canWatchInstall(
+        context: Context,
+        nodeId: String,
+    ): Boolean {
+        val requestedAt = System.currentTimeMillis()
+        await(Wearable.getMessageClient(context).sendMessage(nodeId, STATUS_PATH, byteArrayOf()))
+        withTimeoutOrNull(STATUS_TIMEOUT_MS) {
+            while (statusReceivedAt < requestedAt) delay(100)
+        }
+        return loadWatchApp(context).canInstall
+    }
+
+    private fun openWatchScreen(
+        context: Context,
+        nodeId: String,
+    ) {
+        Wearable.getMessageClient(context).sendMessage(nodeId, OPEN_PATH, byteArrayOf())
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(SCREEN_URI)).addCategory(Intent.CATEGORY_BROWSABLE)
+        // Never await this: on a phone the reply depends on the companion app and may never arrive
+        runCatching { RemoteActivityHelper(context).startRemoteActivity(intent, nodeId) }
+            .onFailure { Log.w(TAG, "Could not open the watch screen", it) }
+    }
+
     private suspend fun send(
         context: Context,
+        nodeId: String,
         apk: File,
     ) {
-        phase.value = WearUpdatePhase.Sending
-        val nodes = Tasks.await(Wearable.getNodeClient(context).connectedNodes)
-        val node = checkNotNull(nodes.firstOrNull { it.isNearby } ?: nodes.firstOrNull()) { "No watch connected" }
-
-        val openScreen =
-            Intent(Intent.ACTION_VIEW, Uri.parse(SCREEN_URI)).addCategory(Intent.CATEGORY_BROWSABLE)
-        RemoteActivityHelper(context).startRemoteActivity(openScreen, node.id).get()
+        phase.value = WearUpdatePhase.Sending(0f)
+        openWatchScreen(context, nodeId)
         delay(SCREEN_DELAY_MS)
 
         val channels = Wearable.getChannelClient(context)
-        val channel = Tasks.await(channels.openChannel(node.id, "/app_update/${apk.length()}/${sha256(apk)}"))
+        Log.i(TAG, "Opening channel to $nodeId")
+        val channel = await(channels.openChannel(nodeId, "/app_update/${apk.length()}/${sha256(apk)}"))
+        Log.i(TAG, "Sending ${apk.length()} bytes")
+
+        var lastProgressAt = System.currentTimeMillis()
         timeout =
             scope.launch {
-                delay(TRANSFER_TIMEOUT_MS)
+                while (System.currentTimeMillis() - lastProgressAt < STALL_TIMEOUT_MS) delay(1000)
+                Log.e(TAG, "Transfer stalled")
                 phase.value = WearUpdatePhase.Failed
+                channels.close(channel)
             }
-        Tasks.await(channels.sendFile(channel, Uri.fromFile(apk)))
+
+        val total = apk.length()
+        var sent = 0L
+        await(channels.getOutputStream(channel)).use { output ->
+            apk.inputStream().use { input ->
+                val buffer = ByteArray(16 * 1024)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    output.write(buffer, 0, read)
+                    sent += read
+                    lastProgressAt = System.currentTimeMillis()
+                    if (phase.value is WearUpdatePhase.Sending) {
+                        phase.value = WearUpdatePhase.Sending(sent.toFloat() / total)
+                    }
+                }
+            }
+        }
+        Log.i(TAG, "Transfer written")
+
+        timeout?.cancel()
+        timeout =
+            scope.launch {
+                delay(RESPONSE_TIMEOUT_MS)
+                if (phase.value is WearUpdatePhase.Sending) phase.value = WearUpdatePhase.Failed
+            }
     }
 
     private fun sha256(file: File): String {

@@ -207,6 +207,7 @@ class EssentialsWearableListenerService : WearableListenerService() {
                             this,
                             jsonObj.optString("version_name"),
                             jsonObj.optBoolean("in_app_update", false),
+                            jsonObj.optBoolean("can_install", true),
                         )
                     } catch (_: Exception) {
                         if (data.size >= 2) {
