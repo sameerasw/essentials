@@ -2126,4 +2126,6 @@
     <string name="island_swipe_switch_bubbles_title">বাবল বদলাতে সোয়াইপ করুন</string>
     <string name="island_expanded_bubbles_title">প্রসারিত সেকেন্ডারি বাবল</string>
     <string name="island_expanded_bubbles_info">চওড়া বাবলে মিডিয়া, লাইভ আপডেট ও অন্যান্য কার্যকলাপ আরও বিস্তারিতভাবে দেখায়।</string>
+    <string name="island_brief_app_search_title">অ্যাপ খুঁজতে ব্রিফে নিচের দিকে সোয়াইপ করুন</string>
+    <string name="island_brief_app_search_hint">অ্যাপ খুঁজুন</string>
 </resources>

@@ -1911,4 +1911,6 @@
     <string name="island_swipe_switch_bubbles_title">Σάρωση για εναλλαγή φυσαλίδων</string>
     <string name="island_expanded_bubbles_title">Διευρυμένες δευτερεύουσες φυσαλίδες</string>
     <string name="island_expanded_bubbles_info">Εμφανίζει πολυμέσα, ζωντανές ενημερώσεις και άλλες δραστηριότητες με περισσότερες λεπτομέρειες σε πιο φαρδιά φυσαλίδα.</string>
+    <string name="island_brief_app_search_title">Σύρετε προς τα κάτω στη σύνοψη για αναζήτηση εφαρμογών</string>
+    <string name="island_brief_app_search_hint">Αναζήτηση εφαρμογών</string>
 </resources>

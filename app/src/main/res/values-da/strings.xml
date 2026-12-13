@@ -1873,4 +1873,6 @@
     <string name="island_swipe_switch_bubbles_title">Stryg for at skifte boble</string>
     <string name="island_expanded_bubbles_title">Udvidede sekundære bobler</string>
     <string name="island_expanded_bubbles_info">Viser medier, liveopdateringer og andre aktiviteter mere detaljeret i en bredere boble.</string>
+    <string name="island_brief_app_search_title">Stryg ned på oversigten for at søge efter apps</string>
+    <string name="island_brief_app_search_hint">Søg efter apps</string>
 </resources>

@@ -2126,4 +2126,6 @@
     <string name="island_swipe_switch_bubbles_title">Wischen zum Wechseln der Blasen</string>
     <string name="island_expanded_bubbles_title">Erweiterte Zweitblasen</string>
     <string name="island_expanded_bubbles_info">Zeigt Medien, Live-Updates und andere Aktivitäten detaillierter in einer breiteren Blase.</string>
+    <string name="island_brief_app_search_title">Auf der Kurzübersicht nach unten wischen, um Apps zu suchen</string>
+    <string name="island_brief_app_search_hint">Apps suchen</string>
 </resources>

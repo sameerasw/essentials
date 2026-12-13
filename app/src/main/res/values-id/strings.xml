@@ -633,4 +633,6 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_swipe_switch_bubbles_title">Geser untuk ganti bubble</string>
     <string name="island_expanded_bubbles_title">Bubble sekunder diperluas</string>
     <string name="island_expanded_bubbles_info">Menampilkan media, info terbaru, dan aktivitas lain lebih detail dalam bubble yang lebih lebar.</string>
+    <string name="island_brief_app_search_title">Geser ke bawah pada ringkasan untuk mencari aplikasi</string>
+    <string name="island_brief_app_search_hint">Cari aplikasi</string>
 </resources>

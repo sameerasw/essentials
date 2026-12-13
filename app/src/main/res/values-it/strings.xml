@@ -2202,4 +2202,6 @@ con il ❤️ da 🇱🇰</string>
     <string name="island_swipe_switch_bubbles_title">Scorri per cambiare bolla</string>
     <string name="island_expanded_bubbles_title">Bolle secondarie estese</string>
     <string name="island_expanded_bubbles_info">Mostra contenuti multimediali, aggiornamenti in tempo reale e altre attività con più dettagli in una bolla più larga.</string>
+    <string name="island_brief_app_search_title">Scorri verso il basso sul riepilogo per cercare le app</string>
+    <string name="island_brief_app_search_hint">Cerca app</string>
 </resources>

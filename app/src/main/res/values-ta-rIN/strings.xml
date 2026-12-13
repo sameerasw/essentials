@@ -2126,4 +2126,6 @@
     <string name="island_swipe_switch_bubbles_title">குமிழ்களை மாற்ற ஸ்வைப் செய்க</string>
     <string name="island_expanded_bubbles_title">விரிவாக்கப்பட்ட இரண்டாம்நிலை குமிழ்கள்</string>
     <string name="island_expanded_bubbles_info">அகலமான குமிழில் மீடியா, நேரடிப் புதுப்பிப்புகள், பிற செயல்பாடுகளை விரிவாகக் காட்டும்.</string>
+    <string name="island_brief_app_search_title">ஆப்ஸைத் தேட ப்ரீஃபில் கீழே ஸ்வைப் செய்யவும்</string>
+    <string name="island_brief_app_search_hint">ஆப்ஸைத் தேடுக</string>
 </resources>

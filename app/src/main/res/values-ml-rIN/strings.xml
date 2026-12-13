@@ -2126,4 +2126,6 @@
     <string name="island_swipe_switch_bubbles_title">ബബിൾ മാറ്റാൻ സ്വൈപ്പ് ചെയ്യുക</string>
     <string name="island_expanded_bubbles_title">വികസിപ്പിച്ച സെക്കൻഡറി ബബിളുകൾ</string>
     <string name="island_expanded_bubbles_info">വീതിയുള്ള ബബിളിൽ മീഡിയ, ലൈവ് അപ്‌ഡേറ്റുകൾ, മറ്റ് പ്രവർത്തനങ്ങൾ എന്നിവ കൂടുതൽ വിശദമായി കാണിക്കുന്നു.</string>
+    <string name="island_brief_app_search_title">ആപ്പുകൾ തിരയാൻ ബ്രീഫിൽ താഴേക്ക് സ്വൈപ്പ് ചെയ്യുക</string>
+    <string name="island_brief_app_search_hint">ആപ്പുകൾ തിരയുക</string>
 </resources>
