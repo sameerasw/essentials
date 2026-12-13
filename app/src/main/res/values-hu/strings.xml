@@ -1966,7 +1966,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Óraalkalmazás frissítése</string>
     <string name="wear_update_action">Óra frissítése</string>
-    <string name="wear_update_release_notes">Kiadási megjegyzések</string>
     <string name="wear_update_manual">Ezt a verziót kézzel telepítsd az órádra. A későbbi frissítések innen küldhetők.</string>
     <string name="wear_update_downloading">Letöltés…</string>
     <string name="wear_update_sending">Küldés az órára…</string>

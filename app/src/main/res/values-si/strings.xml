@@ -1897,7 +1897,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">ඔරලෝසු යෙදුම් යාවත්කාලීනය</string>
     <string name="wear_update_action">ඔරලෝසුව යාවත්කාලීන කරන්න</string>
-    <string name="wear_update_release_notes">නිකුතු සටහන්</string>
     <string name="wear_update_manual">මෙම අනුවාදය ඔබේ ඔරලෝසුවේ අතින් ස්ථාපනය කරන්න. ඉදිරි යාවත්කාලීන මෙතැනින් යැවිය හැක.</string>
     <string name="wear_update_downloading">බාගනිමින්…</string>
     <string name="wear_update_sending">ඔරලෝසුවට යවමින්…</string>

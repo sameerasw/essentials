@@ -1879,7 +1879,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Ажурирање апликације за сат</string>
     <string name="wear_update_action">Ажурирај сат</string>
-    <string name="wear_update_release_notes">Напомене о издању</string>
     <string name="wear_update_manual">Инсталирајте ову верзију на сат ручно. Каснија ажурирања могу да се шаљу одавде.</string>
     <string name="wear_update_downloading">Преузимање…</string>
     <string name="wear_update_sending">Слање на сат…</string>

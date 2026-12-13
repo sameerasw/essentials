@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">கடிகார செயலி புதுப்பிப்பு</string>
     <string name="wear_update_action">கடிகாரத்தைப் புதுப்பி</string>
-    <string name="wear_update_release_notes">வெளியீட்டுக் குறிப்புகள்</string>
     <string name="wear_update_manual">இந்தப் பதிப்பை உங்கள் கடிகாரத்தில் கைமுறையாக நிறுவவும். அடுத்த புதுப்பிப்புகளை இங்கிருந்து அனுப்பலாம்.</string>
     <string name="wear_update_downloading">பதிவிறக்குகிறது…</string>
     <string name="wear_update_sending">கடிகாரத்திற்கு அனுப்புகிறது…</string>

@@ -2036,7 +2036,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">워치 앱 업데이트</string>
     <string name="wear_update_action">워치 업데이트</string>
-    <string name="wear_update_release_notes">출시 노트</string>
     <string name="wear_update_manual">이 버전은 워치에 직접 설치하세요. 이후 업데이트는 여기에서 보낼 수 있습니다.</string>
     <string name="wear_update_downloading">다운로드 중…</string>
     <string name="wear_update_sending">워치로 보내는 중…</string>

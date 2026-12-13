@@ -1,26 +1,30 @@
 package com.sameerasw.essentials.ui.features.watch
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -36,49 +40,63 @@ import com.sameerasw.essentials.utils.WearUpdatePhase
 @Composable
 fun WatchUpdateCard(modifier: Modifier = Modifier) {
     val view = LocalView.current
-    val uriHandler = LocalUriHandler.current
     val info by WearUpdateManager.available.collectAsState()
     val watchApp by WearUpdateManager.watchApp.collectAsState()
     val phase by WearUpdateManager.phase.collectAsState()
+    var showSheet by remember { mutableStateOf(false) }
 
     val update = info ?: return
-    if (!update.isUpdateAvailable && phase != WearUpdatePhase.Done) return
+    val isInProgress = phase != WearUpdatePhase.Idle && phase != WearUpdatePhase.Done
 
-    RoundedCardContainer(modifier = modifier.fillMaxWidth(), cornerRadius = 24.dp) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceBright)
-                    .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.wear_update_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = listOfNotNull(watchApp.versionName, update.versionName).distinct().joinToString(" → "),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            WearUpdateActions(update)
+    if (update.isUpdateAvailable || isInProgress) {
+        val status = wearUpdateStatus(phase)
+        val versions = listOfNotNull(watchApp.versionName, update.versionName).distinct().joinToString(" → ")
 
-            if (update.releaseUrl.isNotEmpty()) {
-                TextButton(
-                    onClick = {
-                        HapticUtil.performUIHaptic(view)
-                        uriHandler.openUri(update.releaseUrl)
-                    },
-                ) {
-                    Text(stringResource(R.string.wear_update_release_notes))
-                }
-            }
+        RoundedCardContainer(modifier = modifier.fillMaxWidth()) {
+            ListItem(
+                onClick = {
+                    HapticUtil.performUIHaptic(view)
+                    showSheet = true
+                },
+                modifier = Modifier.fillMaxWidth(),
+                leadingContent = {
+                    Icon(
+                        painter = painterResource(id = R.drawable.rounded_mobile_arrow_down_24),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                    )
+                },
+                supportingContent = { Text(status?.let { stringResource(it) } ?: versions) },
+                contentPadding = PaddingValues(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                colors =
+                    ListItemDefaults.colors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        leadingContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        supportingContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    ),
+                content = { Text(stringResource(R.string.wear_update_title)) },
+            )
         }
     }
+
+    if (showSheet) {
+        WatchUpdateSheet(onDismissRequest = { showSheet = false })
+    }
 }
+
+private fun wearUpdateStatus(phase: WearUpdatePhase): Int? =
+    when (phase) {
+        WearUpdatePhase.Idle -> null
+        is WearUpdatePhase.Downloading, WearUpdatePhase.DownloadingOnWatch -> R.string.wear_update_downloading
+        is WearUpdatePhase.Sending -> R.string.wear_update_sending
+        WearUpdatePhase.Waiting -> R.string.wear_update_waiting
+        WearUpdatePhase.NeedsPermission -> R.string.wear_update_permission
+        WearUpdatePhase.Installing -> R.string.wear_update_installing
+        WearUpdatePhase.Done -> R.string.wear_update_done
+        WearUpdatePhase.Failed -> R.string.wear_update_failed
+    }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -91,23 +109,14 @@ fun WearUpdateActions(update: UpdateInfo) {
 
     val canDownload = (update.isUpdateAvailable || AppVersion.alwaysOfferDownload) && update.downloadUrl.isNotEmpty()
 
-    val status =
-        when (phase) {
-            WearUpdatePhase.Idle ->
-                when {
-                    !canDownload -> null
-                    !watchApp.supportsInAppUpdate -> R.string.wear_update_manual
-                    !watchApp.canInstall -> R.string.wear_update_permission
-                    else -> null
-                }
-            is WearUpdatePhase.Downloading -> R.string.wear_update_downloading
-            is WearUpdatePhase.Sending -> R.string.wear_update_sending
-            WearUpdatePhase.Waiting -> R.string.wear_update_waiting
-            WearUpdatePhase.NeedsPermission -> R.string.wear_update_permission
-            WearUpdatePhase.Installing -> R.string.wear_update_installing
-            WearUpdatePhase.Done -> R.string.wear_update_done
-            WearUpdatePhase.Failed -> R.string.wear_update_failed
+    val idleStatus =
+        when {
+            !canDownload -> null
+            !watchApp.supportsInAppUpdate -> R.string.wear_update_manual
+            !watchApp.canInstall -> R.string.wear_update_permission
+            else -> null
         }
+    val status = wearUpdateStatus(phase) ?: idleStatus
 
     if (status != null) {
         Text(
@@ -131,7 +140,9 @@ fun WearUpdateActions(update: UpdateInfo) {
                 modifier = Modifier.fillMaxWidth(),
             )
 
-        WearUpdatePhase.Installing -> LoadingIndicator()
+        WearUpdatePhase.DownloadingOnWatch, WearUpdatePhase.Installing -> LoadingIndicator()
+
+        WearUpdatePhase.Waiting -> Unit
 
         else ->
             if (canDownload) {

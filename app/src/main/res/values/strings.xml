@@ -4343,7 +4343,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Watch app update</string>
     <string name="wear_update_action">Update watch</string>
-    <string name="wear_update_release_notes">Release notes</string>
     <string name="wear_update_manual">Install this version on your watch manually. Later updates can be sent from here.</string>
     <string name="wear_update_downloading">Downloading…</string>
     <string name="wear_update_sending">Sending to watch…</string>

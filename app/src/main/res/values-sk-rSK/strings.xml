@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Aktualizácia aplikácie v hodinkách</string>
     <string name="wear_update_action">Aktualizovať hodinky</string>
-    <string name="wear_update_release_notes">Poznámky k vydaniu</string>
     <string name="wear_update_manual">Túto verziu nainštalujte do hodiniek ručne. Ďalšie aktualizácie sa budú dať odoslať odtiaľto.</string>
     <string name="wear_update_downloading">Sťahuje sa…</string>
     <string name="wear_update_sending">Odosiela sa do hodiniek…</string>

@@ -2087,7 +2087,6 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Aktualizacja aplikacji na zegarku</string>
     <string name="wear_update_action">Zaktualizuj zegarek</string>
-    <string name="wear_update_release_notes">Informacje o wersji</string>
     <string name="wear_update_manual">Zainstaluj tę wersję na zegarku ręcznie. Kolejne aktualizacje można wysyłać stąd.</string>
     <string name="wear_update_downloading">Pobieranie…</string>
     <string name="wear_update_sending">Wysyłanie do zegarka…</string>

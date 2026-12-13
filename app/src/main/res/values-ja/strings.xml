@@ -3051,7 +3051,6 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">ウォッチアプリの更新</string>
     <string name="wear_update_action">ウォッチを更新</string>
-    <string name="wear_update_release_notes">リリースノート</string>
     <string name="wear_update_manual">このバージョンはウォッチに手動でインストールしてください。以降の更新はここから送信できます。</string>
     <string name="wear_update_downloading">ダウンロード中…</string>
     <string name="wear_update_sending">ウォッチに送信中…</string>

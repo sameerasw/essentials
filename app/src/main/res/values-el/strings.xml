@@ -1917,7 +1917,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Ενημέρωση εφαρμογής ρολογιού</string>
     <string name="wear_update_action">Ενημέρωση ρολογιού</string>
-    <string name="wear_update_release_notes">Σημειώσεις έκδοσης</string>
     <string name="wear_update_manual">Εγκαταστήστε αυτήν την έκδοση στο ρολόι σας χειροκίνητα. Οι επόμενες ενημερώσεις μπορούν να σταλούν από εδώ.</string>
     <string name="wear_update_downloading">Γίνεται λήψη…</string>
     <string name="wear_update_sending">Αποστολή στο ρολόι…</string>

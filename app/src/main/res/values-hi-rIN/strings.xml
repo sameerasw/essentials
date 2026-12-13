@@ -2132,7 +2132,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">वॉच ऐप अपडेट</string>
     <string name="wear_update_action">वॉच अपडेट करें</string>
-    <string name="wear_update_release_notes">रिलीज़ नोट्स</string>
     <string name="wear_update_manual">इस वर्शन को अपनी वॉच पर मैन्युअली इंस्टॉल करें। आगे के अपडेट यहाँ से भेजे जा सकेंगे।</string>
     <string name="wear_update_downloading">डाउनलोड हो रहा है…</string>
     <string name="wear_update_sending">वॉच पर भेजा जा रहा है…</string>

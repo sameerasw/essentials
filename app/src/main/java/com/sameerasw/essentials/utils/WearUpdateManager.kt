@@ -42,6 +42,8 @@ sealed interface WearUpdatePhase {
 
     data class Downloading(val progress: Float) : WearUpdatePhase
 
+    data object DownloadingOnWatch : WearUpdatePhase
+
     data class Sending(val progress: Float) : WearUpdatePhase
 
     data object Waiting : WearUpdatePhase
@@ -171,7 +173,7 @@ object WearUpdateManager {
                         setPhase(WearUpdatePhase.NeedsPermission)
                         return@launch
                     }
-                    phase.value = WearUpdatePhase.Downloading(0f)
+                    phase.value = WearUpdatePhase.DownloadingOnWatch
                     if (!downloadOnWatch(appContext, nodeId, info)) {
                         Log.i(TAG, "Watch could not download, sending from the phone")
                         phase.value = WearUpdatePhase.Downloading(0f)
@@ -239,8 +241,7 @@ object WearUpdateManager {
         }
         if (message.startsWith("downloading:")) {
             watchSignalAt = System.currentTimeMillis()
-            val percent = message.substringAfter(":").toIntOrNull() ?: 0
-            phase.value = WearUpdatePhase.Downloading(percent / 100f)
+            phase.value = WearUpdatePhase.DownloadingOnWatch
             return
         }
         if (message in listOf("ready", "needs_permission", "confirm", "installing", "installed")) {
@@ -249,7 +250,7 @@ object WearUpdateManager {
         val newPhase =
             when {
                 message == "receiving" ->
-                    phase.value as? WearUpdatePhase.Downloading
+                    phase.value as? WearUpdatePhase.DownloadingOnWatch
                         ?: phase.value as? WearUpdatePhase.Sending
                         ?: WearUpdatePhase.Sending(0f)
                 message == "ready" || message == "confirm" -> WearUpdatePhase.Waiting

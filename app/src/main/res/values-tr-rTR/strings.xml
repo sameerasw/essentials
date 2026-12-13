@@ -2133,7 +2133,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Saat uygulaması güncellemesi</string>
     <string name="wear_update_action">Saati güncelle</string>
-    <string name="wear_update_release_notes">Sürüm notları</string>
     <string name="wear_update_manual">Bu sürümü saatinize elle yükleyin. Sonraki güncellemeler buradan gönderilebilir.</string>
     <string name="wear_update_downloading">İndiriliyor…</string>
     <string name="wear_update_sending">Saate gönderiliyor…</string>

@@ -2213,7 +2213,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Update van horloge-app</string>
     <string name="wear_update_action">Horloge bijwerken</string>
-    <string name="wear_update_release_notes">Release-opmerkingen</string>
     <string name="wear_update_manual">Installeer deze versie handmatig op je horloge. Latere updates kun je vanaf hier sturen.</string>
     <string name="wear_update_downloading">Downloaden…</string>
     <string name="wear_update_sending">Naar horloge sturen…</string>

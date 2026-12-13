@@ -1879,7 +1879,6 @@
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Opdatering af urapp</string>
     <string name="wear_update_action">Opdater ur</string>
-    <string name="wear_update_release_notes">Udgivelsesnoter</string>
     <string name="wear_update_manual">Installer denne version manuelt på dit ur. Senere opdateringer kan sendes herfra.</string>
     <string name="wear_update_downloading">Downloader…</string>
     <string name="wear_update_sending">Sender til ur…</string>
