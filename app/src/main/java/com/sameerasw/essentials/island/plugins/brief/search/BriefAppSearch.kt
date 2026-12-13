@@ -79,24 +79,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@Composable
-internal fun BriefSearchChip(accent: Color, onClick: () -> Unit) {
-    val context = LocalContext.current
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(islandSectionBackground(accent))
-            .clickable {
-                IslandHaptics.button(context)
-                onClick()
-            }
-            .padding(horizontal = 14.dp, vertical = 4.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        IslandIcon(R.drawable.rounded_search_24, tint = accent, size = 16.dp)
-    }
-}
-
 private data class BriefApp(val label: String, val component: ComponentName, val user: UserHandle)
 
 private object BriefAppsCache {
