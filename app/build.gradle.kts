@@ -21,6 +21,7 @@ sentry {
     projectName.set("essentials")
     authToken.set(sentryAuthToken)
 
+    ignoredBuildTypes.set(setOf("debug"))
     includeProguardMapping.set(true)
     autoUploadProguardMapping.set(sentryAuthToken != null)
     includeSourceContext.set(false)
@@ -121,16 +122,22 @@ android {
         val whatsNewCounter = 10
         buildConfigField("int", "WHATS_NEW_COUNTER", whatsNewCounter.toString())
         buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "9")
+        buildConfigField("boolean", "DEV_BUILD", "false")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            buildConfigField("boolean", "DEV_BUILD", "true")
+        }
+
 //        optimized dev build
 //           debug {
 //              isMinifyEnabled = true
 //              isShrinkResources = true
 //              isDebuggable = false
+//              buildConfigField("boolean", "DEV_BUILD", "false")
 //              proguardFiles(
 //                  getDefaultProguardFile("proguard-android-optimize.txt"),
 //                  "proguard-rules.pro"
@@ -247,7 +254,6 @@ dependencies {
 
     // Watermark dependencies
     implementation(libs.androidx.exifinterface)
-    implementation(libs.androidx.compose.material.icons.extended) // Compatible with Compose BOM
 
     // GSMArena Parsing
     implementation(libs.jsoup)

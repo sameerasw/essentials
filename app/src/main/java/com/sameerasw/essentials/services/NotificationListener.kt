@@ -2049,7 +2049,7 @@ class NotificationListener : NotificationListenerService() {
     fun refreshProgressNow() = scheduleProgressRefresh()
 
     private fun isFakeLiveUpdate(sbn: StatusBarNotification): Boolean =
-        com.sameerasw.essentials.BuildConfig.DEBUG && sbn.packageName == packageName && sbn.tag == FAKE_LIVE_UPDATE_TAG
+        com.sameerasw.essentials.BuildConfig.DEV_BUILD && sbn.packageName == packageName && sbn.tag == FAKE_LIVE_UPDATE_TAG
 
     fun extractLatestProgressNotification(): ProgressNotificationData? = extractProgressNotifications().firstOrNull()
 

@@ -28,7 +28,6 @@ lifecycleViewmodelNavigation3 = "2.11.0"
 composeBom = "2026.06.01"
 lottieCompose = "6.7.1"
 material3Version = "1.5.0-alpha24"
-materialIconsExtended = "1.7.8"
 palette = "1.0.0"
 playServicesWearableVersion = "20.0.1"
 reorderable = "3.1.0"
@@ -70,7 +69,6 @@ androidx-appfunctions-compiler = { module = "androidx.appfunctions:appfunctions-
 mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "mlkitGenaiPrompt" }
 mlkit-genai-schema-compiler = { module = "com.google.mlkit:genai-schema-compiler", version.ref = "mlkitGenaiSchemaCompiler" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
-androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
 androidx-compose-material3-v150alpha24 = { module = "androidx.compose.material3:material3", version.ref = "material3Version" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
