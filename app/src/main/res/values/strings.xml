@@ -4339,5 +4339,4 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_brief_app_search_title">Swipe down on Brief to search apps</string>
     <string name="island_brief_app_search_hint">Search apps</string>
-    <string name="island_brief_app_search_field">Type an app name</string>
 </resources>

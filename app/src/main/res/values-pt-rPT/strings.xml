@@ -2128,5 +2128,4 @@
     <string name="island_expanded_bubbles_info">Mostra multimédia, atualizações em direto e outras atividades com mais detalhe numa bolha mais larga.</string>
     <string name="island_brief_app_search_title">Deslize para baixo no resumo para pesquisar aplicações</string>
     <string name="island_brief_app_search_hint">Pesquisar aplicações</string>
-    <string name="island_brief_app_search_field">Escreva o nome de uma aplicação</string>
 </resources>

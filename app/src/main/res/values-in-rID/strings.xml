@@ -2462,5 +2462,4 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_brief_app_search_title">Geser ke bawah pada ringkasan untuk mencari aplikasi</string>
     <string name="island_brief_app_search_hint">Cari aplikasi</string>
-    <string name="island_brief_app_search_field">Ketik nama aplikasi</string>
 </resources>

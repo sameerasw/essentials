@@ -4217,5 +4217,4 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_brief_app_search_title">اسحب للأسفل على الموجز للبحث عن التطبيقات</string>
     <string name="island_brief_app_search_hint">البحث عن التطبيقات</string>
-    <string name="island_brief_app_search_field">اكتب اسم تطبيق</string>
 </resources>

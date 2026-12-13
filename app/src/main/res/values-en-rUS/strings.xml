@@ -2128,5 +2128,4 @@
     <string name="island_expanded_bubbles_info">Shows media, live updates and other activities in more detail in a wider bubble.</string>
     <string name="island_brief_app_search_title">Swipe down on Brief to search apps</string>
     <string name="island_brief_app_search_hint">Search apps</string>
-    <string name="island_brief_app_search_field">Type an app name</string>
 </resources>

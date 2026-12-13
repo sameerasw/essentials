@@ -160,10 +160,12 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
     var query by remember { mutableStateOf("") }
     DisposableEffect(Unit) {
         scope.setTextInput(true)
+        scope.holdOpen(true)
         IslandExpandedQueue.hidden = true
         onDispose {
             keyboard?.hide()
             scope.setTextInput(false)
+            scope.holdOpen(false)
             IslandExpandedQueue.hidden = false
         }
     }
@@ -192,12 +194,6 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
         scope.CameraRow(
             start = {
                 IslandIcon(R.drawable.rounded_search_24, tint = accent, size = 20.dp)
-                Spacer(Modifier.width(8.dp))
-                TranslatableText(
-                    stringResId = R.string.island_brief_app_search_hint,
-                    style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 15.sp),
-                    maxLines = 1,
-                )
             },
         )
         Spacer(Modifier.height(12.dp))
@@ -212,14 +208,11 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
             contentAlignment = Alignment.CenterStart,
         ) {
             if (query.isEmpty()) {
-                TranslatableText(R.string.island_brief_app_search_field, style = IslandTextStyles.body, maxLines = 1)
+                TranslatableText(R.string.island_brief_app_search_hint, style = IslandTextStyles.body, maxLines = 1)
             }
             BasicTextField(
                 value = query,
-                onValueChange = {
-                    query = it
-                    scope.keepAlive()
-                },
+                onValueChange = { query = it },
                 singleLine = true,
                 textStyle = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 15.sp),
                 cursorBrush = SolidColor(accent),

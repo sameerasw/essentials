@@ -2130,5 +2130,4 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_expanded_bubbles_info">Muestra contenido multimedia, actualizaciones en directo y otras actividades con más detalle en una burbuja más ancha.</string>
     <string name="island_brief_app_search_title">Desliza hacia abajo en el resumen para buscar apps</string>
     <string name="island_brief_app_search_hint">Buscar apps</string>
-    <string name="island_brief_app_search_field">Escribe el nombre de una app</string>
 </resources>

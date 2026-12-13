@@ -2749,5 +2749,4 @@
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_brief_app_search_title">Проведите вниз по сводке для поиска приложений</string>
     <string name="island_brief_app_search_hint">Поиск приложений</string>
-    <string name="island_brief_app_search_field">Введите название приложения</string>
 </resources>

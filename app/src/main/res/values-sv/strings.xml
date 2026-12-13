@@ -1875,5 +1875,4 @@
     <string name="island_expanded_bubbles_info">Visar media, liveuppdateringar och andra aktiviteter mer detaljerat i en bredare bubbla.</string>
     <string name="island_brief_app_search_title">Svep nedåt på översikten för att söka efter appar</string>
     <string name="island_brief_app_search_hint">Sök appar</string>
-    <string name="island_brief_app_search_field">Skriv namnet på en app</string>
 </resources>

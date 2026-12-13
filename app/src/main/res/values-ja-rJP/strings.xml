@@ -2128,5 +2128,4 @@
     <string name="island_expanded_bubbles_info">幅の広いバブルで、メディア、ライブアップデート、その他のアクティビティを詳しく表示します。</string>
     <string name="island_brief_app_search_title">ブリーフを下にスワイプしてアプリを検索</string>
     <string name="island_brief_app_search_hint">アプリを検索</string>
-    <string name="island_brief_app_search_field">アプリ名を入力</string>
 </resources>
