@@ -26,6 +26,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -47,6 +48,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -67,6 +70,7 @@ import com.sameerasw.essentials.island.ui.IslandHaptics
 import com.sameerasw.essentials.island.ui.IslandTextStyles
 import com.sameerasw.essentials.island.ui.components.CameraRow
 import com.sameerasw.essentials.island.ui.components.IslandIcon
+import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import com.sameerasw.essentials.island.ui.islandTextColor
@@ -249,7 +253,7 @@ private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifie
         value = withContext(Dispatchers.IO) { runCatching { loadAppIcon(context, app) }.getOrNull() }
     }
     val selection by animateFloatAsState(if (selected) 1f else 0f, label = "briefSearchSelection")
-    val selectedBackground = islandSectionBackground(accent)
+    val ink = if (accent.luminance() > 0.179f) Color.Black else Color.White
     val frozen by produceState(false, app.component.packageName, app.user) {
         value = app.user == Process.myUserHandle() &&
             withContext(Dispatchers.IO) { FreezeManager.isAppFrozen(context, app.component.packageName) }
@@ -258,7 +262,7 @@ private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifie
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(selectedBackground.copy(alpha = selectedBackground.alpha * selection))
+            .background(accent.copy(alpha = accent.alpha * selection))
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -269,13 +273,15 @@ private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifie
         Spacer(Modifier.width(12.dp))
         Text(
             app.label,
-            style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 15.sp),
+            style = IslandTextStyles.body.copy(color = lerp(islandTextColor(), ink, selection), fontSize = 15.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         Box(Modifier.graphicsLayer { alpha = selection }) {
-            IslandIcon(R.drawable.rounded_keyboard_return_24, tint = accent, size = 18.dp)
+            CompositionLocalProvider(LocalIslandIconColor provides null) {
+                IslandIcon(R.drawable.rounded_keyboard_return_24, tint = ink, size = 18.dp)
+            }
         }
     }
 }
