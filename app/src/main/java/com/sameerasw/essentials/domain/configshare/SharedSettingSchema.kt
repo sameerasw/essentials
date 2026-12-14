@@ -100,6 +100,7 @@ object SharedSettingSchema {
                 "max_items" to IntRange(1, 6),
                 "secondary_bubble_side" to choice("left", "right"),
                 "expanded_scale" to FloatRange(1f, 1.3f),
+                "carousel_scale" to FloatRange(1f, 1.6f),
                 "expanded_width" to FloatRange(200f, MAX_WIDTH_DP),
                 "expanded_offset_y" to FloatRange(0f, 120f),
                 "expanded_roundness" to FloatRange(0f, 80f),

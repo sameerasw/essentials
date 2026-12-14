@@ -1247,22 +1247,25 @@ private fun IslandRootContent(
                     modifier = queueModifier,
                     bond = queueBond,
                 )
-                IslandStackPill(
-                    icons = lastFullStack,
-                    selectedKey = lastFullStack.firstOrNull { it.current }?.key,
-                    iconSize = 30.dp,
-                    interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
-                    outlineColor = outlineFor(1f),
-                    outlineThickness = spec.outlineThickness,
-                    accent = focusedItem?.queueAccent,
-                    reversed = bubbleRight,
-                    onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
-                    onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
-                    onInteraction = actions::onInteraction,
-                    modifier = Modifier
-                        .queueSlot(0.5f, 1f, slides = true) { k -> ((k - 0.3f) / 0.7f).coerceIn(0f, 1f) }
-                        .onSizeChanged { pillSize = it },
-                )
+                val baseDensity = LocalDensity.current
+                CompositionLocalProvider(LocalDensity provides Density(baseDensity.density * spec.carouselScale, baseDensity.fontScale)) {
+                    IslandStackPill(
+                        icons = lastFullStack,
+                        selectedKey = lastFullStack.firstOrNull { it.current }?.key,
+                        iconSize = 30.dp,
+                        interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
+                        outlineColor = outlineFor(1f),
+                        outlineThickness = spec.outlineThickness,
+                        accent = focusedItem?.queueAccent,
+                        reversed = bubbleRight,
+                        onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
+                        onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
+                        onInteraction = actions::onInteraction,
+                        modifier = Modifier
+                            .queueSlot(0.5f, 1f, slides = true) { k -> ((k - 0.3f) / 0.7f).coerceIn(0f, 1f) }
+                            .onSizeChanged { pillSize = it },
+                    )
+                }
             }
         }
         val attachmentGlow by animateColorAsState(

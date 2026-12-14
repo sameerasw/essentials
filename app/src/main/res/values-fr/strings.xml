@@ -2198,4 +2198,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="wear_update_done">Montre mise à jour</string>
     <string name="wear_update_failed">Échec de la mise à jour de la montre</string>
     <string name="island_media_show_other_actions_title">Show other buttons</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
 </resources>

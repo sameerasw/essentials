@@ -22,6 +22,7 @@ data class IslandLayoutSpec(
     val expandedOffsetY: Dp = 0.dp,
     val expandedBottomPadding: Dp = 12.dp,
     val expandedScale: Float = 1f,
+    val carouselScale: Float = 1f,
     val fontScale: Float = 1f,
     val expandedOutset: Dp = 0.dp,
     val maxExpandedHeight: Dp = Dp.Unspecified,

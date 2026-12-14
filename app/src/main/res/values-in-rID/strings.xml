@@ -2177,6 +2177,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_cutout_gap_title">Rongga kamera</string>
     <string name="island_expanded_scale_title">Skala perbesar</string>
     <string name="island_expanded_scale_desc">Perbesar island secara rata disetiap sisi</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_expanded_width_title">Lebar pembesaran</string>
     <string name="island_expanded_offset_y_title">Offset vertikal pembesaran</string>
     <string name="island_expanded_roundness_title">Radius sudut pembesaran</string>

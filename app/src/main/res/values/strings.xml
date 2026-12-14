@@ -3505,6 +3505,7 @@
     <string name="island_catch_up_timeout_title">Catch up duration</string>
     <string name="island_expanded_scale_title">Expanded scale</string>
     <string name="island_expanded_scale_desc">Grow the expanded island evenly on every side</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_camera_position_title">Camera position</string>
     <string name="island_calendar_priority_title">Priority when close</string>
     <string name="island_calendar_priority_disabled">Disabled</string>

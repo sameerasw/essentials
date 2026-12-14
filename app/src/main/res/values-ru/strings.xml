@@ -1964,6 +1964,7 @@
     <string name="island_padding_around_title">Padding around</string>
     <string name="island_expanded_scale_title">Масштаб в развёрнутом виде</string>
     <string name="island_expanded_scale_desc">Равномерно увеличивать развёрнутый остров со всех сторон</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_expanded_roundness_title">Радиус скругления в развёрнутом виде</string>
     <string name="island_expanded_padding_title">Внутренний отступ в развёрнутом виде</string>
     <string name="island_expanded_top_padding_title">Отступ сверху в развёрнутом виде</string>

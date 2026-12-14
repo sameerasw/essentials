@@ -413,6 +413,20 @@ fun IslandPlacementSettingsUI(
                 )
 
                 ConfigSliderItem(
+                    title = stringResource(R.string.island_carousel_scale_title),
+                    value = viewModel.islandCarouselScale.floatValue,
+                    onValueChange = {
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.setIslandCarouselScale(it)
+                    },
+                    valueRange = 1f..1.6f,
+                    increment = 0.05f,
+                    iconRes = R.drawable.rounded_magnify_fullscreen_24,
+                    valueFormatter = { "${(it * 100).roundToInt()}%" },
+                    modifier = Modifier.highlight("island_carousel_scale", highlightSetting),
+                )
+
+                ConfigSliderItem(
                     title = stringResource(R.string.island_expanded_width_title),
                     value = viewModel.islandExpandedWidth.floatValue,
                     onValueChange = {

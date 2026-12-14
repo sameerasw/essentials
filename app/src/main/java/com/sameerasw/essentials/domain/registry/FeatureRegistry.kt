@@ -1027,6 +1027,11 @@ object FeatureRegistry {
                             R.string.island_expanded_scale_desc,
                             "island_expanded_scale",
                         ),
+                        SearchSetting(
+                            R.string.island_carousel_scale_title,
+                            R.string.island_carousel_scale_title,
+                            "island_carousel_scale",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true

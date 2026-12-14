@@ -2002,6 +2002,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_camera_position_title">カメラの位置</string>
     <string name="island_expanded_scale_title">展開時の大きさ</string>
     <string name="island_expanded_scale_desc">展開したときのIslandの大きさを変える</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_font_scale_title">フォントの大きさ</string>
     <string name="island_expanded_bottom_padding_title">展開時の下部のパディング</string>
     <string name="island_border_outline_title">輪郭線を表示</string>

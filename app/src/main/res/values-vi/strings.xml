@@ -1925,6 +1925,7 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_scale_title">Quy mô mở rộng</string>
     <string name="island_expanded_scale_desc">Mở rộng island một cách đồng đều về mọi phía</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_font_scale_title">Kích cỡ phông chữ</string>
     <string name="island_expanded_roundness_title">Bán kính góc mở rộng</string>
     <string name="island_expanded_padding_title">Đệm mở rộng</string>

@@ -2714,4 +2714,5 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="wear_update_installing">Saate yükleniyor…</string>
     <string name="wear_update_done">Saat güncellendi</string>
     <string name="wear_update_failed">Saat güncellenemedi</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
 </resources>

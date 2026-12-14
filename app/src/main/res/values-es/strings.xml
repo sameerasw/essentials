@@ -1957,6 +1957,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_padding_around_title">Relleno alrededor</string>
     <string name="island_keep_on_landscape_title">Mantener Horizontal</string>
     <string name="island_expanded_scale_desc">Expandir la isla de manera uniforme en todos los lados</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_expanded_padding_title">Márgen Expandido</string>
     <string name="island_expanded_top_padding_title">Márgen superior expandido</string>
     <string name="island_expanded_bottom_padding_title">Márgen bajo expandido</string>

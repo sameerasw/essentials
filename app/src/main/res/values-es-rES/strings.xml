@@ -2143,4 +2143,5 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="wear_update_done">Reloj actualizado</string>
     <string name="wear_update_failed">Error al actualizar el reloj</string>
     <string name="island_media_show_other_actions_title">Show other buttons</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
 </resources>

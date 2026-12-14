@@ -3815,6 +3815,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_catch_up_timeout_title">Уақытты ұстаңыз</string>
     <string name="island_expanded_scale_title">Кеңейтілген масштаб</string>
     <string name="island_expanded_scale_desc">Бүктелген аралды барлық жағынан біркелкі үлкейтіңіз</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_camera_position_title">Камераның орны</string>
     <string name="island_calendar_priority_title">Жақын кезде басымдық</string>
     <string name="island_calendar_priority_disabled">Өшірілген</string>

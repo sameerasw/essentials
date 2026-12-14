@@ -3614,6 +3614,7 @@
     <string name="island_catch_up_timeout_title">مدة الاستدراك</string>
     <string name="island_expanded_scale_title">مقياس التوسيع</string>
     <string name="island_expanded_scale_desc">تكبير الجزيرة الموسّعة بالتساوي من كل جانب</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_camera_position_title">موضع الكاميرا</string>
     <string name="island_calendar_priority_title">الأولوية عند الاقتراب</string>
     <string name="island_calendar_priority_disabled">معطّل</string>

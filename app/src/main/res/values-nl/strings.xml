@@ -1754,6 +1754,7 @@
     <string name="island_call_show_peek">Zichtbaar</string>
     <string name="island_expanded_scale_title">Uitgeklapte grootte</string>
     <string name="island_expanded_scale_desc">Maak het Eiland in haar volledigheid groter</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_expanded_roundness_title">Afronding van de hoeken wanneer uitgeklapt</string>
     <string name="island_expanded_padding_title">Interne marge zijkanten wanneer uitgeklapt</string>
     <string name="island_expanded_top_padding_title">Interne marge bovenkant wanneer uitgeklapt</string>

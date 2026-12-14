@@ -1888,4 +1888,5 @@
     <string name="wear_update_done">Klockan har uppdaterats</string>
     <string name="wear_update_failed">Det gick inte att uppdatera klockan</string>
     <string name="island_media_show_other_actions_title">Show other buttons</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
 </resources>
