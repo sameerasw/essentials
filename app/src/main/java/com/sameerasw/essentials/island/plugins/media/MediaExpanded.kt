@@ -22,6 +22,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.BlendMode
@@ -417,10 +421,22 @@ fun MediaExpanded(
         if (style == MediaPlayerStyle.Square) {
             val fullSide = spec.expandedWidth + spec.expandedOutset * 2
             val side = if (spec.maxExpandedHeight != Dp.Unspecified) minOf(fullSide, spec.maxExpandedHeight) else fullSide
+            val titleStyle = IslandTextStyles.title.copy(fontSize = 20.sp)
+            val artistStyle = IslandTextStyles.body
+            val measurer = rememberTextMeasurer()
+            val titleWidth = remember(title, titleStyle, measurer) { measurer.measure(title, titleStyle, softWrap = false, maxLines = 1).size.width }
+            val artistWidth = remember(artist, artistStyle, measurer) { measurer.measure(artist, artistStyle, softWrap = false, maxLines = 1).size.width }
+            val card = remember { arrayOfNulls<LayoutCoordinates>(1) }
+            var titleBounds by remember { mutableStateOf(Rect.Zero) }
+            var artistBounds by remember { mutableStateOf(Rect.Zero) }
+            val textLines = remember(titleBounds, artistBounds, titleWidth, artistWidth) {
+                listOfNotNull(titleBounds.hugging(titleWidth), artistBounds.hugging(artistWidth))
+            }
             Box(
                 Modifier
                     .fillMaxWidth()
                     .height(side)
+                    .onPlaced { card[0] = it }
                     .combinedClickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -435,7 +451,7 @@ fun MediaExpanded(
                         actions.playPause()
                     },
             ) {
-                scope.FullArtBackdrop(image, Modifier.matchParentSize())
+                scope.FullArtBackdrop(image, textLines, Modifier.matchParentSize())
                 Box(Modifier.matchParentSize().padding(spec.expandedOutset)) {
                     Row(
                         modifier = Modifier
@@ -486,16 +502,20 @@ fun MediaExpanded(
                     ) {
                         MarqueeText(
                             text = title,
-                            style = IslandTextStyles.title.copy(fontSize = 20.sp),
+                            style = titleStyle,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .onPlaced { text -> card[0]?.let { titleBounds = it.localBoundingBoxOf(text, clipBounds = false) } },
                         )
                         Spacer(Modifier.height(4.dp))
                         MarqueeText(
                             text = artist,
-                            style = IslandTextStyles.body,
+                            style = artistStyle,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .onPlaced { text -> card[0]?.let { artistBounds = it.localBoundingBoxOf(text, clipBounds = false) } },
                         )
                         Spacer(Modifier.height(8.dp))
                         heart()
@@ -655,17 +675,17 @@ fun MediaExpanded(
 }
 
 @Composable
-private fun IslandExpandedScope.FullArtBackdrop(image: ImageBitmap?, modifier: Modifier = Modifier) {
+private fun IslandExpandedScope.FullArtBackdrop(image: ImageBitmap?, textLines: List<Rect>, modifier: Modifier = Modifier) {
     val cameraBottom = spec.expandedOutset + spec.expandedTopPadding + spec.compactHeight
     Box(
         modifier
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithContent {
                 drawContent()
-                fadeEdges(ART_EDGE_FADE.toPx(), ART_BOTTOM_FADE.toPx())
+                fadeBottom(ART_BOTTOM_FADE.toPx())
             },
     ) {
-        Crossfade(image, animationSpec = IslandMotion.contentIn(), label = "fullArt") { bitmap ->
+        Crossfade(image, modifier = Modifier.textStrokeBlur(textLines), animationSpec = IslandMotion.contentIn(), label = "fullArt") { bitmap ->
             if (bitmap != null) {
                 Image(bitmap, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
@@ -678,7 +698,7 @@ private fun IslandExpandedScope.FullArtBackdrop(image: ImageBitmap?, modifier: M
                 drawRect(
                     brush = Brush.verticalGradient(
                         0f to Color.Black,
-                        (solid / end.coerceAtLeast(1f)) to Color.Black,
+                        (solid / end.coerceAtLeast(1f)) to Color.Black.copy(alpha = 0.92f),
                         1f to Color.Transparent,
                         endY = end,
                     ),
@@ -697,22 +717,21 @@ private fun IslandExpandedScope.FullArtBackdrop(image: ImageBitmap?, modifier: M
     }
 }
 
-private fun DrawScope.fadeEdges(edge: Float, bottom: Float) {
-    val x = (edge / size.width).coerceIn(0f, 0.5f)
-    val top = (edge / size.height).coerceIn(0f, 0.5f)
-    val end = (bottom / size.height).coerceIn(0f, 0.5f)
+private fun Rect.hugging(textWidth: Int): Rect? {
+    if (isEmpty || textWidth <= 0) return null
+    val half = minOf(textWidth.toFloat(), width) / 2f
+    return Rect(center.x - half, top, center.x + half, bottom)
+}
+
+private fun DrawScope.fadeBottom(length: Float) {
+    val end = (length / size.height).coerceIn(0f, 1f)
     drawRect(
-        Brush.horizontalGradient(0f to Color.Transparent, x / 2f to ART_FADE_MID, x to Color.Black, 1f - x to Color.Black, 1f - x / 2f to ART_FADE_MID, 1f to Color.Transparent),
-        blendMode = BlendMode.DstIn,
-    )
-    drawRect(
-        Brush.verticalGradient(0f to Color.Transparent, top / 2f to ART_FADE_MID, top to Color.Black, 1f - end to Color.Black, 1f - end / 2f to ART_FADE_MID, 1f to Color.Transparent),
+        Brush.verticalGradient(0f to Color.Black, 1f - end to Color.Black, 1f - end / 2f to ART_FADE_MID, 1f to Color.Transparent),
         blendMode = BlendMode.DstIn,
     )
 }
 
-private val ART_EDGE_FADE = 80.dp
-private val ART_BOTTOM_FADE = 160.dp
+private val ART_BOTTOM_FADE = 210.dp
 private val ART_FADE_MID = Color.Black.copy(alpha = 0.3f)
 private val ART_SIZE = 136.dp
 private const val PLAYBACK_FLASH_MS = 900L
