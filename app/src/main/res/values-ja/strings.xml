@@ -2002,6 +2002,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_camera_position_title">カメラの位置</string>
     <string name="island_expanded_scale_title">展開時の大きさ</string>
     <string name="island_expanded_scale_desc">展開したときのIslandの大きさを変える</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_font_scale_title">フォントの大きさ</string>
     <string name="island_expanded_bottom_padding_title">展開時の下部のパディング</string>
     <string name="island_border_outline_title">輪郭線を表示</string>
@@ -2437,6 +2438,13 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_timer_options_title">タイマーのオプション</string>
     <string name="island_timers_filter_apps_title">アプリを絞り込む</string>
     <string name="island_media_show_like_title">トラックのいいねボタンを表示</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="duo_media_skip_apps_title">無視するアプリを選択</string>
     <string name="conscious_gate_appearance_title">意識ゲート画面の外観</string>
     <string name="conscious_gate_description">ソーシャルメディアなど、より意識的に利用したいアプリを開く前に、短いマインドフルな一時停止を追加します。</string>

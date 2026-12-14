@@ -3815,6 +3815,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_catch_up_timeout_title">Уақытты ұстаңыз</string>
     <string name="island_expanded_scale_title">Кеңейтілген масштаб</string>
     <string name="island_expanded_scale_desc">Бүктелген аралды барлық жағынан біркелкі үлкейтіңіз</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_camera_position_title">Камераның орны</string>
     <string name="island_calendar_priority_title">Жақын кезде басымдық</string>
     <string name="island_calendar_priority_disabled">Өшірілген</string>
@@ -4091,6 +4092,13 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_promo_step3_desc">Орнату үшін Play Store тізімін тікелей сағатыңыздан ашыңыз</string>
     <string name="watchface_promo_step3_action">Watch қолданбасында ашыңыз</string>
     <string name="island_media_show_like_title">Жолды ұнату түймешігін көрсету</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="widget_stack_label">Виджет стегі</string>
     <string name="widget_stack_description">Бірнеше виджетті бір жерге жинап, олардың арасында ауысыңыз</string>
     <string name="widget_stack_empty">Осы стекке виджеттер қосу үшін түртіңіз</string>

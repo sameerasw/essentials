@@ -110,6 +110,8 @@ import com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.IslandInteractionsSettingsUI
 import com.sameerasw.essentials.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.IslandMediaSettingsUI
+import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_SUB_PAGE_IDS
 import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
@@ -1465,6 +1467,14 @@ private fun FeatureSettingsContent(
 
                             ISLAND_NOTIFICATIONS_FEATURE_ID -> {
                                 IslandNotificationSettingsUI(
+                                    viewModel = viewModel,
+                                    modifier = Modifier.padding(top = 16.dp),
+                                    highlightSetting = highlightSetting,
+                                )
+                            }
+
+                            ISLAND_MEDIA_FEATURE_ID -> {
+                                IslandMediaSettingsUI(
                                     viewModel = viewModel,
                                     modifier = Modifier.padding(top = 16.dp),
                                     highlightSetting = highlightSetting,

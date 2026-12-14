@@ -1957,6 +1957,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_padding_around_title">Relleno alrededor</string>
     <string name="island_keep_on_landscape_title">Mantener Horizontal</string>
     <string name="island_expanded_scale_desc">Expandir la isla de manera uniforme en todos los lados</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_expanded_padding_title">Márgen Expandido</string>
     <string name="island_expanded_top_padding_title">Márgen superior expandido</string>
     <string name="island_expanded_bottom_padding_title">Márgen bajo expandido</string>
@@ -2086,6 +2087,13 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_media_keep_when_paused_title">Mantener en espera cuando se pausa</string>
     <string name="island_media_show_previous_title">Botón de canción anterior</string>
     <string name="island_media_show_like_title">Botón de \"me gusta\"</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_media_use_art_color_title">Usar color del album</string>
     <string name="island_media_player_style_title">Player style</string>
     <string name="island_hide_in_fullscreen_title">Ocultar en pantalla completa</string>

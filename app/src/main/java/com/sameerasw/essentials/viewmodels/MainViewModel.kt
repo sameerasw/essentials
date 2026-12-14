@@ -295,6 +295,7 @@ class MainViewModel : ViewModel() {
     val isIslandHideLiveUpdates = mutableStateOf(false)
     val isIslandHideStatusBarInsets = mutableStateOf(false)
     val islandExpandedScale = mutableFloatStateOf(1f)
+    val islandCarouselScale = mutableFloatStateOf(1f)
     val islandCameraPosition = mutableStateOf(SettingsRepository.ISLAND_CAMERA_POSITION_CENTER)
     val isIslandShowCalls = mutableStateOf(true)
     val isIslandShowTimers = mutableStateOf(true)
@@ -2728,6 +2729,7 @@ class MainViewModel : ViewModel() {
         isIslandHideLiveUpdates.value = settingsRepository.isIslandHideLiveUpdatesEnabled()
         isIslandHideStatusBarInsets.value = settingsRepository.isIslandHideStatusBarInsetsEnabled()
         islandExpandedScale.floatValue = settingsRepository.getIslandExpandedScale()
+        islandCarouselScale.floatValue = settingsRepository.getIslandCarouselScale()
         islandCameraPosition.value = settingsRepository.getIslandCameraPosition()
         isIslandShowCalls.value = settingsRepository.isIslandShowCallsEnabled()
         isIslandShowTimers.value = settingsRepository.isIslandShowTimersEnabled()
@@ -5839,6 +5841,7 @@ class MainViewModel : ViewModel() {
         islandExpandedOffsetY.floatValue = settingsRepository.getIslandExpandedOffsetY()
         islandExpandedBottomPadding.floatValue = settingsRepository.getIslandExpandedBottomPadding()
         islandExpandedScale.floatValue = settingsRepository.getIslandExpandedScale()
+        islandCarouselScale.floatValue = settingsRepository.getIslandCarouselScale()
         islandFontScale.floatValue = settingsRepository.getIslandFontScale()
         islandLandscapeTopSpacing.floatValue = settingsRepository.getIslandLandscapeTopSpacing()
         islandBorderOutlineThickness.floatValue = settingsRepository.getIslandBorderOutlineThickness()
@@ -6335,6 +6338,11 @@ class MainViewModel : ViewModel() {
     fun setIslandCameraPosition(value: String) {
         islandCameraPosition.value = value
         settingsRepository.setIslandCameraPosition(value)
+    }
+
+    fun setIslandCarouselScale(value: Float) {
+        islandCarouselScale.floatValue = value
+        settingsRepository.setIslandCarouselScale(value)
     }
 
     fun setIslandExpandedScale(value: Float) {

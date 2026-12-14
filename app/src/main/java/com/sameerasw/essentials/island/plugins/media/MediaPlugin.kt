@@ -56,6 +56,7 @@ class MediaPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_MEDIA_EXCLUDED_APPS,
         SettingsRepository.KEY_ISLAND_MEDIA_SHOW_PREVIOUS,
         SettingsRepository.KEY_ISLAND_MEDIA_SHOW_LIKE,
+        *MediaButtonKind.entries.map { it.key }.toTypedArray(),
         SettingsRepository.KEY_ISLAND_MEDIA_USE_ART_COLOR,
         SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE,
@@ -135,7 +136,7 @@ class MediaPlugin : BaseIslandPlugin() {
             active = playingController
             lastController = playingController
             playing = playingController.playbackState?.state == PlaybackState.STATE_PLAYING
-            liked = MediaSessionSource.isLiked(playingController)
+            liked = MediaSessionSource.isLiked(context, playingController)
             val metadata = playingController.metadata
             val title = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty()
             val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty()
@@ -232,7 +233,22 @@ class MediaPlugin : BaseIslandPlugin() {
         if (settings.isIslandMediaUseArtColorEnabled()) t.accent?.let { Color(it) } else null
 
     private fun canShowLike(controller: MediaController) =
-        settings.isIslandMediaShowLikeEnabled() && controller.ratingType != 0
+        settings.isIslandMediaShowLikeEnabled() &&
+            (controller.ratingType != 0 || controller.playbackState?.customActions.orEmpty().any(MediaSessionSource::isLikeAction))
+
+    private fun extraActions(controller: MediaController): List<MediaExtraAction> {
+        val enabled = MediaButtonKind.entries.filter { settings.getBoolean(it.key) }.toSet()
+        if (enabled.isEmpty()) return emptyList()
+        val hideLike = !settings.isIslandMediaShowLikeEnabled() || canShowLike(controller)
+        return controller.playbackState?.customActions.orEmpty()
+            .filterNot { hideLike && MediaSessionSource.isLikeAction(it) }
+            .filter { MediaButtonKind.of(it) in enabled }
+            .mapNotNull { action ->
+                val icon = MediaSessionSource.actionIcon(context, controller.packageName, action.icon) ?: return@mapNotNull null
+                MediaExtraAction(icon) { controller.transportControls.sendCustomAction(action, action.extras) }
+            }
+            .take(MAX_EXTRA_ACTIONS)
+    }
 
     private fun supportsAction(controller: MediaController, action: Long) =
         (controller.playbackState?.actions ?: 0L) and action != 0L
@@ -264,6 +280,7 @@ class MediaPlugin : BaseIslandPlugin() {
             progress = { active?.let(MediaSessionSource::position) ?: 0f },
             canSeek = { active?.let(MediaSessionSource::canSeek) ?: false },
             seekTo = { fraction -> active?.let { MediaSessionSource.seekTo(it, fraction) } },
+            extras = extraActions(controller),
         )
         IslandMediaState.skip = { forward ->
             if (forward) {
@@ -363,6 +380,7 @@ class MediaPlugin : BaseIslandPlugin() {
             progress = { MediaSessionSource.position(controller) },
             canSeek = { MediaSessionSource.canSeek(controller) },
             seekTo = { fraction -> MediaSessionSource.seekTo(controller, fraction) },
+            extras = extraActions(controller),
         )
         IslandMediaState.current.value = MediaSnapshot(
             title = t.title,
@@ -370,7 +388,7 @@ class MediaPlugin : BaseIslandPlugin() {
             artwork = t.artwork,
             accent = artAccent(t),
             playing = controller.playbackState?.state == PlaybackState.STATE_PLAYING,
-            liked = MediaSessionSource.isLiked(controller),
+            liked = MediaSessionSource.isLiked(context, controller),
             actions = actions,
             open = {
                 if (!sendPendingIntent(context, controller.sessionActivity)) launchPackage(context, controller.packageName)
@@ -408,7 +426,7 @@ class MediaPlugin : BaseIslandPlugin() {
     private fun like() {
         context.sendBroadcast(Intent(NotificationListener.ACTION_LIKE_CURRENT_SONG).setPackage(context.packageName))
         ctx?.mainHandler?.postDelayed({
-            active?.let { liked = MediaSessionSource.isLiked(it) }
+            active?.let { liked = MediaSessionSource.isLiked(context, it) }
             render()
         }, 400L)
     }
@@ -422,6 +440,7 @@ class MediaPlugin : BaseIslandPlugin() {
         const val ID = "media"
         const val ITEM_KEY = "media"
         private const val PAUSED_GRACE_MS = 3000L
+        private const val MAX_EXTRA_ACTIONS = 5
     }
 }
 

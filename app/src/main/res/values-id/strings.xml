@@ -647,4 +647,12 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="wear_update_installing">Menginstal di jam…</string>
     <string name="wear_update_done">Jam diperbarui</string>
     <string name="wear_update_failed">Pembaruan jam gagal</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
 </resources>

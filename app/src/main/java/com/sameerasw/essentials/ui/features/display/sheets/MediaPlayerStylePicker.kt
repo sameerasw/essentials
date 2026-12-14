@@ -84,6 +84,61 @@ fun MediaPlayerStylePicker(
 private fun PlayerStylePreview(style: MediaPlayerStyle, modifier: Modifier = Modifier) {
     val primary = MaterialTheme.colorScheme.primary
     val tertiary = MaterialTheme.colorScheme.tertiary
+    if (style == MediaPlayerStyle.Square) {
+        BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+            val side = minOf(maxWidth, maxHeight)
+            val pad = side * 0.08f
+            val line = side * 0.05f
+            Box(
+                Modifier
+                    .size(side)
+                    .clip(RoundedCornerShape(side * 0.18f))
+                    .background(Brush.linearGradient(listOf(primary, tertiary)))
+                    .background(Brush.verticalGradient(0f to Color.Black, 0.4f to Color.Black.copy(alpha = 0.25f), 1f to Color.Black.copy(alpha = 0.7f)))
+                    .padding(pad),
+            ) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopStart)
+                        .size(side * 0.1f)
+                        .clip(CircleShape)
+                        .background(Color.White),
+                )
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .size(side * 0.24f, side * 0.1f)
+                        .clip(CircleShape)
+                        .background(primary),
+                )
+                Column(
+                    Modifier
+                        .align(Alignment.Center)
+                        .fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(line * 0.7f),
+                ) {
+                    PreviewLine(0.65f, line, Color.White)
+                    PreviewLine(0.4f, line, Color.White.copy(alpha = 0.55f))
+                    Icon(
+                        painterResource(R.drawable.round_favorite_24),
+                        contentDescription = null,
+                        tint = primary,
+                        modifier = Modifier.size(side * 0.14f),
+                    )
+                }
+                Box(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(line * 0.45f)
+                        .clip(CircleShape)
+                        .background(primary),
+                )
+            }
+        }
+        return
+    }
     if (style == MediaPlayerStyle.Tall) {
         BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
             val cardH = maxHeight

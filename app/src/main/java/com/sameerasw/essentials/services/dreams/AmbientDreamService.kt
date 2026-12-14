@@ -1279,6 +1279,7 @@ class AmbientDreamService : DreamService() {
 
     private fun checkIsLiked(session: android.media.session.MediaController): Boolean {
         try {
+            if (com.sameerasw.essentials.island.plugins.media.MediaSessionSource.hasFilledLikeIcon(this, session)) return true
             val pbState = session.playbackState ?: return false
             for (action in pbState.customActions) {
                 val name = action.name.toString()

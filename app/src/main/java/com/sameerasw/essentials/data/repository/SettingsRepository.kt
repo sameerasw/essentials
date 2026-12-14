@@ -741,6 +741,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BATTERY_PEEK_ALERTS = "island_battery_peek_alerts"
         const val KEY_ISLAND_DEVICES_BATTERY_ONLY_LOW = "island_devices_battery_only_low"
         const val KEY_ISLAND_EXPANDED_SCALE = "island_expanded_scale"
+        const val KEY_ISLAND_CAROUSEL_SCALE = "island_carousel_scale"
         const val KEY_ISLAND_NOTIF_MAX_HEIGHT = "island_notif_max_height"
         const val KEY_ISLAND_CALENDAR_MAX_HEIGHT = "island_calendar_max_height"
         const val KEY_ISLAND_FONT_SCALE = "island_font_scale"
@@ -5055,6 +5056,9 @@ class SettingsRepository(
 
     fun getIslandNotifMaxHeight(): Float = getFloat(KEY_ISLAND_NOTIF_MAX_HEIGHT, 0f)
     fun setIslandNotifMaxHeight(value: Float) = putFloat(KEY_ISLAND_NOTIF_MAX_HEIGHT, value)
+
+    fun getIslandCarouselScale(): Float = getDisplayFloat(KEY_ISLAND_CAROUSEL_SCALE, 1f)
+    fun setIslandCarouselScale(value: Float) = putDisplayFloat(KEY_ISLAND_CAROUSEL_SCALE, value)
 
     fun getIslandExpandedScale(): Float = getDisplayFloat(KEY_ISLAND_EXPANDED_SCALE, 1f)
     fun setIslandExpandedScale(value: Float) = putDisplayFloat(KEY_ISLAND_EXPANDED_SCALE, value)

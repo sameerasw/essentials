@@ -1925,6 +1925,7 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_peek_width_title">Peek width</string>
     <string name="island_expanded_scale_title">Quy mô mở rộng</string>
     <string name="island_expanded_scale_desc">Mở rộng island một cách đồng đều về mọi phía</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_font_scale_title">Kích cỡ phông chữ</string>
     <string name="island_expanded_roundness_title">Bán kính góc mở rộng</string>
     <string name="island_expanded_padding_title">Đệm mở rộng</string>
@@ -2347,6 +2348,13 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_battery_peek_alerts_title">Hiển thị xem trước cảnh báo</string>
     <string name="island_timers_filter_apps_title">Lọc ứng dụng</string>
     <string name="island_media_show_like_title">Hiển thị nút yêu thích</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_network_activity_title">Hiển thị hoạt động mạng</string>
     <string name="island_show_signal_title">Hiển thị tín hiệu di động</string>
     <string name="island_signal_wifi_title">Hiển thị tín hiệu Wi-Fi</string>

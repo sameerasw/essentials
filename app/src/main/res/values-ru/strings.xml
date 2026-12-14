@@ -1964,6 +1964,7 @@
     <string name="island_padding_around_title">Padding around</string>
     <string name="island_expanded_scale_title">Масштаб в развёрнутом виде</string>
     <string name="island_expanded_scale_desc">Равномерно увеличивать развёрнутый остров со всех сторон</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_expanded_roundness_title">Радиус скругления в развёрнутом виде</string>
     <string name="island_expanded_padding_title">Внутренний отступ в развёрнутом виде</string>
     <string name="island_expanded_top_padding_title">Отступ сверху в развёрнутом виде</string>
@@ -2228,6 +2229,13 @@
     <string name="island_media_keep_when_paused_title">Держать пока медиа на паузе</string>
     <string name="island_media_show_previous_title">Показать кнопку для возврата на прошлый трек</string>
     <string name="island_media_show_like_title">Показать кнопку \"Нравится\"</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_calendar_priority_title">Приоритет при закрытии </string>
     <string name="island_calendar_show_ongoing_title">Покажите текущие события </string>
     <string name="island_caffeinate_show_time_title">Показывать время</string>

@@ -114,8 +114,8 @@ internal fun DrawScope.drawMovingGlow(
     drawRect(
         Brush.verticalGradient(
             0f to Color.White,
-            0.6f to Color.White.copy(alpha = 0.75f),
-            1f to Color.White.copy(alpha = 0.2f),
+            0.6f to Color.White.copy(alpha = if (fromBottom) 0.5f else 0.75f),
+            1f to Color.White.copy(alpha = if (fromBottom) 0f else 0.2f),
             startY = near,
             endY = far,
         ),

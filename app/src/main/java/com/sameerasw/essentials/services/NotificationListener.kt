@@ -682,8 +682,10 @@ class NotificationListener : NotificationListenerService() {
             if (playbackState != null) {
                 for (action in playbackState.customActions) {
                     val name = action.name.toString()
+                    if (name.contains("Dislike", ignoreCase = true) || name.contains("Playlist", ignoreCase = true)) continue
                     val isLike =
-                        name.contains("Like", ignoreCase = true) ||
+                        com.sameerasw.essentials.island.plugins.media.MediaSessionSource.isLikeAction(action) ||
+                            name.contains("Like", ignoreCase = true) ||
                             name.contains("Heart", ignoreCase = true) ||
                             name.contains("Favorite", ignoreCase = true) ||
                             name.contains("Love", ignoreCase = true) ||
@@ -750,6 +752,8 @@ class NotificationListener : NotificationListenerService() {
 
     private fun isLikedState(activeSession: android.media.session.MediaController): Boolean {
         try {
+            if (com.sameerasw.essentials.island.plugins.media.MediaSessionSource.hasFilledLikeIcon(this, activeSession)) return true
+
             // 1. Check Metadata
             val metadata = activeSession.metadata
             if (metadata != null) {
@@ -782,6 +786,9 @@ class NotificationListener : NotificationListenerService() {
 
                     val isAlreadyLikedState =
                         name.contains("Unlike", ignoreCase = true) ||
+                            name.contains("Undo like", ignoreCase = true) ||
+                            name.contains("Remove like", ignoreCase = true) ||
+                            name.contains("Unfavorite", ignoreCase = true) ||
                             name.contains("Unheart", ignoreCase = true) ||
                             name.contains("Remove from collection", ignoreCase = true) ||
                             name.contains("Remove from library", ignoreCase = true) ||
