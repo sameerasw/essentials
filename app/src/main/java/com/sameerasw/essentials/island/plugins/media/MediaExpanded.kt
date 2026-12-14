@@ -21,6 +21,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -169,7 +170,14 @@ fun MediaExpanded(
                         .size(artSize)
                         .clip(RoundedCornerShape(if (style == MediaPlayerStyle.Tall) 12.dp else (spec.expandedCorner - spec.expandedOutset - 12.dp).coerceAtLeast(6.dp)))
                         .background(Color.White.copy(alpha = 0.1f))
-                        .clickable {
+                        .combinedClickable(
+                            onLongClick = actions.like?.let { like ->
+                                {
+                                    IslandHaptics.longPress(context)
+                                    like()
+                                }
+                            },
+                        ) {
                             IslandHaptics.button(context)
                             val like = actions.like
                             when {
