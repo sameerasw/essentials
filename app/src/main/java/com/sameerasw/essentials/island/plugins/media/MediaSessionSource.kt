@@ -112,10 +112,10 @@ class MediaSessionSource(
         private val LIKE_WORDS = listOf(
             "like", "heart", "favorite", "favourite", "love", "thumbsup", "thumbs up", "thumb_up", "thumbs_up",
             "add to collection", "add to library", "save to", "saved", "in your library",
-            "remove from collection", "remove from library", "remove from favorites", "unfavorite",
+            "remove from collection", "remove from library", "remove from favorites", "unfavorite", "收藏",
         )
         private val NOT_LIKE_WORDS = listOf("playlist", "queue")
-        private val LIKED_WORDS = listOf("unheart", "unlike", "unfavorite", "undo like", "remove like", "remove from")
+        private val LIKED_WORDS = listOf("unheart", "unlike", "unfavorite", "undo like", "remove like", "remove from", "取消收藏")
         private val actionIcons = LruCache<String, Bitmap>(32)
         private val iconNames = LruCache<String, String>(32)
 

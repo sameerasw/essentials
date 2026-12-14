@@ -684,7 +684,8 @@ class NotificationListener : NotificationListenerService() {
                     val name = action.name.toString()
                     if (name.contains("Dislike", ignoreCase = true) || name.contains("Playlist", ignoreCase = true)) continue
                     val isLike =
-                        name.contains("Like", ignoreCase = true) ||
+                        com.sameerasw.essentials.island.plugins.media.MediaSessionSource.isLikeAction(action) ||
+                            name.contains("Like", ignoreCase = true) ||
                             name.contains("Heart", ignoreCase = true) ||
                             name.contains("Favorite", ignoreCase = true) ||
                             name.contains("Love", ignoreCase = true) ||
