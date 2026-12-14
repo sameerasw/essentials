@@ -747,7 +747,7 @@
     <string name="label_haptic_feedback">Feedback Aptico</string>
     <string name="label_updates">Aggiornamenti</string>
     <string name="label_auto_check_updates">Controlla in automatico gli aggiornamenti</string>
-    <string name="desc_auto_check_updates">Controlla gli aggiornamenti quando Essentials viene aperto</string>
+    <string name="desc_auto_check_updates">Controlla gli aggiornamenti all\'avvio dell\'app</string>
     <string name="action_all_set">Fatto</string>
     <string name="action_check_whats_new">Cosa c\'è di nuovo?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
@@ -1653,7 +1653,7 @@
     <string name="island_section_interactions">Interazioni</string>
     <string name="island_section_gestures">Gesti</string>
     <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape and Notch</string>
+    <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1770,7 +1770,7 @@
     <string name="feat_activity_launcher_title">Launcher attività</string>
     <string name="feat_activity_launcher_desc">Apri o fissa qualunque schermata app</string>
     <string name="haptic_mode_stronger">Più forte</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Stile interfaccia</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -1841,7 +1841,7 @@
     <string name="settings_reset_all_info_desc">Reimposta tutte le impostazioni di Essentials come una nuova installazione. Le impostazioni di sistema, le autorizzazioni e qualsiasi cosa che Essentials abbia cambiato sul tuo dispositivo, come le impostazioni, non sono reimpostate.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Pulse for alerts</string>
+    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
     <string name="island_dismiss_direction_title">Chiusura</string>
@@ -2035,7 +2035,7 @@
     <string name="tour_reset_toast">Tour reset</string>
     <string name="instruction_section_genai_title">IA Generativa sul dispositivo (Gemini Nano)</string>
     <string name="label_motion_blur_amount">Quantità</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">Velocità scorrimento testo</string>
     <string name="bug_report_issue_details">Info sul problema</string>
     <string name="crash_logs_title">Log dei crash</string>
     <string name="btn_clear_all_crash_logs">Elimina tutti</string>
@@ -2213,4 +2213,15 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="island_chips_title">Island chips</string>
+    <string name="island_secondary_bubble_split_title">Dividi sui lati</string>
+    <string name="island_expanded_bubbles_title">Bolle secondarie estese</string>
+    <string name="island_expanded_bubbles_info">Mostra contenuti multimediali, aggiornamenti in tempo reale e altre attività con più dettagli in una bolla più larga.</string>
+    <string name="watchface_category_clock">Orologio</string>
+    <string name="island_font_scale_title">Dimensione carattere</string>
+    <string name="watchface_clock_24h_title">Orologio a 24 ore</string>
+    <string name="watchface_category_battery">Batteria e Icone</string>
+    <string name="watchface_category_complications">Complicazioni</string>
+    <string name="watch_controls_long_press_hint">Tieni premuto per abilitare o disabilitare i pulsanti</string>
+    <string name="watch_controls_reorder_title">Riordina controlli orologio</string>
 </resources>
