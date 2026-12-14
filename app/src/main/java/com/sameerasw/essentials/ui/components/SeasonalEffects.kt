@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.IntSize
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.utils.DeviceUtils
 import java.util.Calendar
 import kotlin.math.PI
 import kotlin.math.abs
@@ -51,10 +50,6 @@ import kotlin.random.Random
 enum class SeasonalEffect { Snow }
 
 object SeasonalEffects {
-    fun isSupported(context: Context): Boolean = !DeviceUtils.isLowEndDevice(context)
-
-    fun isAvailable(context: Context): Boolean = current() != null && isSupported(context)
-
     fun current(calendar: Calendar = Calendar.getInstance()): SeasonalEffect? =
         when (calendar.get(Calendar.MONTH)) {
             Calendar.DECEMBER -> SeasonalEffect.Snow
@@ -65,8 +60,6 @@ object SeasonalEffects {
 @Composable
 fun SeasonalEffectsOverlay(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val supported = remember(context) { SeasonalEffects.isSupported(context) }
-    if (!supported) return
     val effect = remember { SeasonalEffects.current() } ?: return
     val enabled = rememberSeasonalEffectsEnabled(context)
     val powerSave = rememberPowerSave(context)

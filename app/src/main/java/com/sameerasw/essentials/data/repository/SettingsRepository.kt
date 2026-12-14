@@ -4990,7 +4990,7 @@ class SettingsRepository(
     fun isIslandShowHotspotEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_HOTSPOT, false)
     fun setIslandShowHotspotEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_HOTSPOT, enabled)
 
-    fun isSeasonalEffectsEnabled(): Boolean = getBoolean(KEY_SEASONAL_EFFECTS, true)
+    fun isSeasonalEffectsEnabled(): Boolean = getBoolean(KEY_SEASONAL_EFFECTS, !com.sameerasw.essentials.utils.DeviceUtils.isLowEndDevice(context))
 
     fun setSeasonalEffectsEnabled(enabled: Boolean) = putBoolean(KEY_SEASONAL_EFFECTS, enabled)
 

@@ -97,6 +97,7 @@ object SearchRegistry {
 
         val settingsTitle = context.getString(R.string.label_settings)
         AppSettingsRegistry.ALL.forEach { setting ->
+            if (setting.key == AppSettingsRegistry.SEASONAL_EFFECTS && com.sameerasw.essentials.ui.components.SeasonalEffects.current() == null) return@forEach
             allItems.add(
                 SearchableItem(
                     title = context.getString(setting.title),
