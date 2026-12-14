@@ -50,6 +50,8 @@ private fun readOutput(context: Context): OutputInfo {
     return OutputInfo(name, false)
 }
 
+internal val OUTPUT_CHIP_HEIGHT = 34.dp
+
 @Composable
 fun MediaOutputChip(
     accent: Color,
@@ -76,20 +78,20 @@ fun MediaOutputChip(
     val label = output.name ?: stringResource(if (output.onPhone) R.string.media_output_this_phone else R.string.media_output_wired)
     Row(
         modifier
-            .height(28.dp)
+            .height(OUTPUT_CHIP_HEIGHT)
             .clip(CircleShape)
             .background(accent.copy(alpha = 0.16f))
             .clickable {
                 IslandHaptics.button(context)
                 onClick()
-            }.padding(horizontal = 10.dp),
+            }.padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painterResource(if (output.onPhone) R.drawable.rounded_speaker_24 else R.drawable.rounded_headphones_24),
             contentDescription = null,
             tint = accent,
-            modifier = Modifier.size(16.dp),
+            modifier = Modifier.size(18.dp),
         )
         Text(
             text = label,

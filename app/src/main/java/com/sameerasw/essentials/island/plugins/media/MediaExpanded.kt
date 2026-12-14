@@ -273,9 +273,9 @@ fun MediaExpanded(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        val extraButtons: @Composable (Dp, Dp) -> Unit = { buttonSize, iconSize ->
+        val extraButtons: @Composable () -> Unit = {
             actions.extras.forEach { extra ->
-                ExtraButton(extra.icon, accent, buttonSize, iconSize) {
+                ExtraButton(extra.icon, accent) {
                     scope.keepAlive()
                     extra.onClick()
                 }
@@ -288,7 +288,7 @@ fun MediaExpanded(
         val controlsRow: @Composable () -> Unit = {
             Row(
                 modifier = Modifier
-                    .height(32.dp)
+                    .height(TOUCH_SIZE)
                     .fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -330,7 +330,7 @@ fun MediaExpanded(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 heart()
-                                extraButtons(36.dp, 22.dp)
+                                extraButtons()
                             }
                             Spacer(Modifier.height(10.dp))
                         }
@@ -349,7 +349,7 @@ fun MediaExpanded(
                             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            extraButtons(36.dp, 22.dp)
+                            extraButtons()
                         }
                         Spacer(Modifier.height(8.dp))
                     }
@@ -389,9 +389,9 @@ fun MediaExpanded(
             Column(
                 Modifier
                     .weight(1f)
-                    .height(ART_SIZE),
+                    .height(if (splitControls) INFO_HEIGHT_SPLIT else INFO_HEIGHT),
             ) {
-                Row(Modifier.fillMaxWidth().height(28.dp)) {
+                Row(Modifier.fillMaxWidth().height(OUTPUT_CHIP_HEIGHT)) {
                     if (!artOnEnd) Spacer(Modifier.weight(1f))
                     MediaOutputChip(
                         accent = accent,
@@ -530,7 +530,15 @@ fun MediaExpanded(
                         actions.previous?.let { previous ->
                             SkipButton(R.drawable.rounded_skip_previous_24, accent, canSkipBack, previous)
                         }
-                        extraButtons(32.dp, 20.dp)
+                        if (actions.extras.isNotEmpty()) {
+                            Row(
+                                Modifier
+                                    .widthIn(max = TOUCH_SIZE * SQUARE_EXTRAS_VISIBLE)
+                                    .horizontalScroll(rememberScrollState()),
+                            ) {
+                                extraButtons()
+                            }
+                        }
                         Box(Modifier.weight(1f)) { seekBar() }
                         SkipButton(R.drawable.rounded_skip_next_24, accent, canSkipForward, actions.next)
                     }
@@ -734,6 +742,11 @@ private fun DrawScope.fadeBottom(length: Float) {
 private val ART_BOTTOM_FADE = 210.dp
 private val ART_FADE_MID = Color.Black.copy(alpha = 0.3f)
 private val ART_SIZE = 136.dp
+private val TOUCH_SIZE = 44.dp
+private val GLYPH_SIZE = 28.dp
+private val INFO_HEIGHT = 172.dp
+private val INFO_HEIGHT_SPLIT = 148.dp
+private const val SQUARE_EXTRAS_VISIBLE = 3
 private const val PLAYBACK_FLASH_MS = 900L
 private val ART_MARK_OUTLINE = Color.Black.copy(alpha = 0.35f)
 
@@ -825,7 +838,7 @@ private fun HeartButton(liked: Boolean, fill: Color, onClick: () -> Unit, modifi
     val scale by animateFloatAsState(if (liked) 1f else 0.9f, IslandMotion.expressiveFastSpatial(), label = "heartButton")
     Box(
         modifier
-            .size(36.dp)
+            .size(TOUCH_SIZE)
             .clip(CircleShape)
             .clickable {
                 IslandHaptics.button(context)
@@ -842,17 +855,17 @@ private fun HeartButton(liked: Boolean, fill: Color, onClick: () -> Unit, modifi
             transitionSpec = { fadeIn(IslandMotion.contentIn()) togetherWith fadeOut(IslandMotion.contentOut()) },
             label = "heartButtonIcon",
         ) {
-            ButtonGlyph(if (it) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24, if (it) fill else Color.White, 24.dp)
+            ButtonGlyph(if (it) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24, if (it) fill else Color.White, GLYPH_SIZE)
         }
     }
 }
 
 @Composable
-private fun ExtraButton(icon: Bitmap, tint: Color, buttonSize: Dp, iconSize: Dp, onClick: () -> Unit) {
+private fun ExtraButton(icon: Bitmap, tint: Color, onClick: () -> Unit) {
     val context = LocalContext.current
     Box(
         Modifier
-            .size(buttonSize)
+            .size(TOUCH_SIZE)
             .clip(CircleShape)
             .clickable {
                 IslandHaptics.button(context)
@@ -860,7 +873,7 @@ private fun ExtraButton(icon: Bitmap, tint: Color, buttonSize: Dp, iconSize: Dp,
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon.asImageBitmap(), contentDescription = null, tint = tint, modifier = Modifier.size(iconSize))
+        Icon(icon.asImageBitmap(), contentDescription = null, tint = tint, modifier = Modifier.size(GLYPH_SIZE))
     }
 }
 
@@ -874,7 +887,7 @@ private fun SkipButton(icon: Int, tint: Color, enabled: Boolean, onClick: () -> 
     val context = LocalContext.current
     Box(
         Modifier
-            .size(32.dp)
+            .size(TOUCH_SIZE)
             .clip(CircleShape)
             .clickable(enabled = enabled) {
                 IslandHaptics.button(context)
@@ -882,7 +895,7 @@ private fun SkipButton(icon: Int, tint: Color, enabled: Boolean, onClick: () -> 
             },
         contentAlignment = Alignment.Center,
     ) {
-        ButtonGlyph(icon, tint.copy(alpha = if (enabled) 1f else 0.38f), 20.dp)
+        ButtonGlyph(icon, tint.copy(alpha = if (enabled) 1f else 0.38f), GLYPH_SIZE)
     }
 }
 
