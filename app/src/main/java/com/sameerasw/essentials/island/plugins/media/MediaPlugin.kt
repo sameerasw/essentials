@@ -233,7 +233,8 @@ class MediaPlugin : BaseIslandPlugin() {
         if (settings.isIslandMediaUseArtColorEnabled()) t.accent?.let { Color(it) } else null
 
     private fun canShowLike(controller: MediaController) =
-        settings.isIslandMediaShowLikeEnabled() && controller.ratingType != 0
+        settings.isIslandMediaShowLikeEnabled() &&
+            (controller.ratingType != 0 || controller.playbackState?.customActions.orEmpty().any(MediaSessionSource::isLikeAction))
 
     private fun extraActions(controller: MediaController): List<MediaExtraAction> {
         if (!settings.isIslandMediaShowOtherActionsEnabled()) return emptyList()

@@ -682,6 +682,7 @@ class NotificationListener : NotificationListenerService() {
             if (playbackState != null) {
                 for (action in playbackState.customActions) {
                     val name = action.name.toString()
+                    if (name.contains("Dislike", ignoreCase = true) || name.contains("Playlist", ignoreCase = true)) continue
                     val isLike =
                         name.contains("Like", ignoreCase = true) ||
                             name.contains("Heart", ignoreCase = true) ||
@@ -782,6 +783,9 @@ class NotificationListener : NotificationListenerService() {
 
                     val isAlreadyLikedState =
                         name.contains("Unlike", ignoreCase = true) ||
+                            name.contains("Undo like", ignoreCase = true) ||
+                            name.contains("Remove like", ignoreCase = true) ||
+                            name.contains("Unfavorite", ignoreCase = true) ||
                             name.contains("Unheart", ignoreCase = true) ||
                             name.contains("Remove from collection", ignoreCase = true) ||
                             name.contains("Remove from library", ignoreCase = true) ||

@@ -112,8 +112,10 @@ class MediaSessionSource(
         private val LIKE_WORDS = listOf(
             "like", "heart", "favorite", "favourite", "love", "thumbsup", "thumbs up", "thumb_up", "thumbs_up",
             "add to collection", "add to library", "save to", "saved", "in your library",
-            "remove from collection", "remove from library", "remove from favorites",
+            "remove from collection", "remove from library", "remove from favorites", "unfavorite",
         )
+        private val NOT_LIKE_WORDS = listOf("playlist", "queue")
+        private val LIKED_WORDS = listOf("unheart", "unlike", "unfavorite", "undo like", "remove like", "remove from")
         private val actionIcons = LruCache<String, Bitmap>(32)
 
         fun position(controller: MediaController): Float {
@@ -160,7 +162,7 @@ class MediaSessionSource(
                 }
                 controller.playbackState?.customActions?.forEach { action ->
                     val name = action.name?.toString().orEmpty()
-                    if (name.contains("Unheart", true) || name.contains("Unlike", true) || name.contains("Remove from", true)) {
+                    if (NOT_LIKE_WORDS.none { name.contains(it, true) } && LIKED_WORDS.any { name.contains(it, true) }) {
                         return true
                     }
                 }
@@ -171,7 +173,7 @@ class MediaSessionSource(
 
         fun isLikeAction(action: PlaybackState.CustomAction): Boolean {
             val text = "${action.name} ${action.action}"
-            if (DISLIKE_WORDS.any { text.contains(it, true) }) return false
+            if (DISLIKE_WORDS.any { text.contains(it, true) } || NOT_LIKE_WORDS.any { action.name.contains(it, true) }) return false
             return LIKE_WORDS.any { text.contains(it, true) }
         }
 
