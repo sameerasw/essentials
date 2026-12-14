@@ -56,7 +56,7 @@ class MediaPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_MEDIA_EXCLUDED_APPS,
         SettingsRepository.KEY_ISLAND_MEDIA_SHOW_PREVIOUS,
         SettingsRepository.KEY_ISLAND_MEDIA_SHOW_LIKE,
-        SettingsRepository.KEY_ISLAND_MEDIA_SHOW_OTHER_ACTIONS,
+        *MediaButtonKind.entries.map { it.key }.toTypedArray(),
         SettingsRepository.KEY_ISLAND_MEDIA_USE_ART_COLOR,
         SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE,
@@ -237,10 +237,12 @@ class MediaPlugin : BaseIslandPlugin() {
             (controller.ratingType != 0 || controller.playbackState?.customActions.orEmpty().any(MediaSessionSource::isLikeAction))
 
     private fun extraActions(controller: MediaController): List<MediaExtraAction> {
-        if (!settings.isIslandMediaShowOtherActionsEnabled()) return emptyList()
+        val enabled = MediaButtonKind.entries.filter { settings.getBoolean(it.key) }.toSet()
+        if (enabled.isEmpty()) return emptyList()
         val hideLike = !settings.isIslandMediaShowLikeEnabled() || canShowLike(controller)
         return controller.playbackState?.customActions.orEmpty()
             .filterNot { hideLike && MediaSessionSource.isLikeAction(it) }
+            .filter { MediaButtonKind.of(it) in enabled }
             .mapNotNull { action ->
                 val icon = MediaSessionSource.actionIcon(context, controller.packageName, action.icon) ?: return@mapNotNull null
                 MediaExtraAction(icon) { controller.transportControls.sendCustomAction(action, action.extras) }

@@ -2114,7 +2114,13 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="island_timers_show_screen_recorder_title">Bildschirmaufzeichnung anzeigen</string>
     <string name="island_timers_filter_apps_title">App-Filter</string>
     <string name="island_media_show_like_title">\"Gefällt mir\" Button  anzeigen</string>
-    <string name="island_media_show_other_actions_title">Show other buttons</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_media_use_art_color_title">Advertise album art color</string>
     <string name="island_media_player_style_title">Player style</string>
     <string name="island_media_show_previous_title">\"Vorherige Titel\" Button anzeigen </string>

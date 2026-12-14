@@ -14,6 +14,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
 
@@ -50,7 +51,7 @@ object WhatsNewRegistry {
                     WhatsNewItem("LiveWallpaper", "live_wallpaper_clock"),
                     WhatsNewItem("LiveWallpaper", "live_wallpaper_dock"),
                     WhatsNewItem("Island", "island_show_device_state"),
-                    WhatsNewItem("Island", "island_media_keep_expanded"),
+                    WhatsNewItem(ISLAND_MEDIA_FEATURE_ID, "island_media_keep_expanded"),
                     WhatsNewItem("Island", "island_lock_mode"),
                     WhatsNewItem("Island", "island_provider_attachments"),
                     WhatsNewItem("Island", "island_brief_event_count"),

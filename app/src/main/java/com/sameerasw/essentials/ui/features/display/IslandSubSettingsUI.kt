@@ -1,5 +1,7 @@
 package com.sameerasw.essentials.ui.features.display
 
+import com.sameerasw.essentials.ui.features.display.sheets.IslandMediaButtonsBottomSheet
+import com.sameerasw.essentials.island.plugins.media.MediaButtonKind
 import android.content.Intent
 import android.os.Build
 import android.view.WindowManager
@@ -97,6 +99,7 @@ const val ISLAND_DURATION_FEATURE_ID = "Island duration"
 const val ISLAND_BEHAVIOR_FEATURE_ID = "Island behavior"
 const val ISLAND_INTERACTIONS_FEATURE_ID = "Island interactions"
 const val ISLAND_NOTIFICATIONS_FEATURE_ID = "Island notifications"
+const val ISLAND_MEDIA_FEATURE_ID = "Island media"
 
 val ISLAND_SUB_PAGE_IDS = setOf(
     ISLAND_PLACEMENT_FEATURE_ID,
@@ -105,6 +108,7 @@ val ISLAND_SUB_PAGE_IDS = setOf(
     ISLAND_BEHAVIOR_FEATURE_ID,
     ISLAND_INTERACTIONS_FEATURE_ID,
     ISLAND_NOTIFICATIONS_FEATURE_ID,
+    ISLAND_MEDIA_FEATURE_ID,
 )
 
 internal val ISLAND_SUB_PAGES = listOf(
@@ -1931,6 +1935,172 @@ fun IslandNotificationSettingsUI(
             onLoadApps = { viewModel.loadIslandNotifFilterApps() },
             onSaveApps = { _, apps -> viewModel.saveIslandNotifFilterApps(apps) },
             onAppToggle = { _, pkg, enabled -> viewModel.updateIslandNotifFilterApp(pkg, enabled) },
+            context = context,
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun IslandMediaSettingsUI(
+    viewModel: MainViewModel,
+    modifier: Modifier = Modifier,
+    highlightSetting: String? = null,
+) {
+    val context = LocalContext.current
+    val view = LocalView.current
+    var showSkipAppsSheet by remember { mutableStateOf(false) }
+    var showButtonsSheet by remember {
+        mutableStateOf(
+            highlightSetting == SettingsRepository.KEY_ISLAND_MEDIA_SHOW_PREVIOUS ||
+                highlightSetting == SettingsRepository.KEY_ISLAND_MEDIA_SHOW_LIKE ||
+                MediaButtonKind.entries.any { it.key == highlightSetting }
+        )
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
+        com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions("media")
+        Column(
+            modifier = Modifier.highlight("island_media_player_style", highlightSetting),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            TranslatableText(
+                stringResId = R.string.island_media_player_style_title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+            com.sameerasw.essentials.ui.features.display.sheets.MediaPlayerStylePicker(
+                selected = viewModel.islandMediaPlayerStyle.value,
+                onSelect = viewModel::setIslandMediaPlayerStyle,
+            )
+        }
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+            AnimatedVisibility(
+                visible = viewModel.isIslandLineStageEnabled.value,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_music_note_24,
+                    title = stringResource(R.string.island_media_peek_song_change_title),
+                    isChecked = viewModel.isIslandMediaPeekSongChange.value,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandMediaPeekSongChange(checked)
+                    },
+                    modifier = Modifier.highlight("island_media_peek_song_change", highlightSetting),
+                )
+            }
+            IconToggleItem(
+                iconRes = R.drawable.rounded_pause_24,
+                title = stringResource(R.string.island_media_keep_when_paused_title),
+                isChecked = viewModel.isIslandMediaKeepWhenPaused.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandMediaKeepWhenPaused(checked)
+                },
+                modifier = Modifier.highlight("island_media_keep_when_paused", highlightSetting),
+            )
+            IconToggleItem(
+                iconRes = R.drawable.rounded_palette_24,
+                title = stringResource(R.string.island_media_use_art_color_title),
+                isChecked = viewModel.isIslandMediaUseArtColor.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandMediaUseArtColor(checked)
+                },
+                modifier = Modifier.highlight("island_media_use_art_color", highlightSetting),
+            )
+        }
+        if (viewModel.isIslandSecondaryBubble.value) {
+            RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_bubble_24,
+                    title = stringResource(R.string.island_media_bubble_title),
+                    isChecked = viewModel.isIslandMediaBubble.value,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandMediaBubble(checked)
+                    },
+                    modifier = Modifier.highlight("island_media_bubble", highlightSetting),
+                )
+                AnimatedVisibility(
+                    visible = viewModel.isIslandMediaBubble.value,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        AnimatedVisibility(
+                            visible = viewModel.isIslandExpandedBubbles.value,
+                            enter = expandVertically() + fadeIn(),
+                            exit = shrinkVertically() + fadeOut(),
+                        ) {
+                            IconToggleItem(
+                                iconRes = R.drawable.rounded_image_24,
+                                title = stringResource(R.string.island_media_bubble_fill_art_title),
+                                isChecked = viewModel.isIslandMediaBubbleFillArt.value,
+                                onCheckedChange = { checked ->
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    viewModel.setIslandMediaBubbleFillArt(checked)
+                                },
+                                modifier = Modifier.highlight("island_media_bubble_fill_art", highlightSetting),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_push_pin_24,
+                title = stringResource(R.string.island_media_keep_expanded_title),
+                isChecked = viewModel.isIslandMediaKeepExpanded.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandMediaKeepExpanded(checked)
+                },
+                modifier = Modifier.highlight("island_media_keep_expanded", highlightSetting),
+            )
+        }
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_widgets_24,
+                title = stringResource(R.string.island_media_buttons_title),
+                showToggle = false,
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    showButtonsSheet = true
+                },
+            )
+            IconToggleItem(
+                iconRes = R.drawable.rounded_apps_24,
+                title = stringResource(R.string.duo_media_skip_apps_title),
+                showToggle = false,
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    showSkipAppsSheet = true
+                },
+            )
+        }
+    }
+
+    if (showButtonsSheet) {
+        IslandMediaButtonsBottomSheet(onDismissRequest = { showButtonsSheet = false })
+    }
+
+    if (showSkipAppsSheet) {
+        AppSelectionSheet(
+            title = stringResource(R.string.duo_media_skip_apps_title),
+            onDismissRequest = { showSkipAppsSheet = false },
+            onLoadApps = { viewModel.loadIslandMediaApps(it) },
+            onSaveApps = { ctx, apps -> viewModel.saveIslandMediaApps(ctx, apps) },
+            onAppToggle = { ctx, pkg, enabled -> viewModel.updateIslandMediaAppEnabled(ctx, pkg, enabled) },
             context = context,
         )
     }

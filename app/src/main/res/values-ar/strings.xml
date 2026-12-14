@@ -3884,7 +3884,13 @@
     <string name="whats_new_previous_updates">من التحديثات السابقة</string>
     <string name="whats_new_feature_tags_title">جديد: وسوم الميزات ومعانيها</string>
     <string name="island_media_show_like_title">إظهار زر الإعجاب بالمقطع</string>
-    <string name="island_media_show_other_actions_title">Show other buttons</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="widget_stack_label">مكدّس الأدوات</string>
     <string name="widget_stack_description">ركّب عدة أدوات في مكان واحد وبدّل بينها</string>
     <string name="widget_stack_empty">انقر لإضافة أدوات إلى هذا المكدّس</string>

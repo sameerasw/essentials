@@ -924,7 +924,6 @@ class SettingsRepository(
         const val KEY_ISLAND_MEDIA_KEEP_EXPANDED = "island_media_keep_expanded"
         const val KEY_ISLAND_MEDIA_PLAYER_STYLE = "island_media_player_style"
         const val KEY_ISLAND_MEDIA_SHOW_LIKE = "island_media_show_like"
-        const val KEY_ISLAND_MEDIA_SHOW_OTHER_ACTIONS = "island_media_show_other_actions"
         const val KEY_ISLAND_NOTIF_CONDENSED_INFO = "island_notif_condensed_info"
         const val KEY_ISLAND_NOTIF_PEEK_STYLE = "island_notif_peek_style"
         const val ISLAND_NOTIF_PEEK_STYLE_FULL = "full"
@@ -5239,9 +5238,6 @@ class SettingsRepository(
     fun getIslandMediaPlayerStyle(): String = getString(KEY_ISLAND_MEDIA_PLAYER_STYLE, null) ?: "default"
 
     fun setIslandMediaPlayerStyle(style: String) = putString(KEY_ISLAND_MEDIA_PLAYER_STYLE, style)
-
-    fun isIslandMediaShowOtherActionsEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_SHOW_OTHER_ACTIONS, false)
-    fun setIslandMediaShowOtherActionsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_SHOW_OTHER_ACTIONS, enabled)
 
     fun isIslandMediaShowLikeEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_SHOW_LIKE, true)
     fun setIslandMediaShowLikeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_SHOW_LIKE, enabled)

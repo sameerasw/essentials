@@ -2229,7 +2229,13 @@
     <string name="island_media_keep_when_paused_title">Держать пока медиа на паузе</string>
     <string name="island_media_show_previous_title">Показать кнопку для возврата на прошлый трек</string>
     <string name="island_media_show_like_title">Показать кнопку \"Нравится\"</string>
-    <string name="island_media_show_other_actions_title">Show other buttons</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_calendar_priority_title">Приоритет при закрытии </string>
     <string name="island_calendar_show_ongoing_title">Покажите текущие события </string>
     <string name="island_caffeinate_show_time_title">Показывать время</string>

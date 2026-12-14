@@ -2220,7 +2220,13 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_media_keep_when_paused_title">Tetap tampilkan saat dijeda</string>
     <string name="island_media_show_previous_title">Tampilkan tombol mundur</string>
     <string name="island_media_show_like_title">Tampilkan tombol like</string>
-    <string name="island_media_show_other_actions_title">Show other buttons</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
     <string name="duo_media_skip_apps_title">Pilih aplikasi untuk diabaikan </string>
     <string name="island_battery_peek_alerts_title">Tampilkan peringatan intip</string>
     <string name="island_battery_only_low_title">Hanya tampilkan saat daya rendah</string>
