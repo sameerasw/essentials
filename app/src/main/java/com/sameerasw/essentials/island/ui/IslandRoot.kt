@@ -81,6 +81,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import com.sameerasw.essentials.island.plugins.media.MediaPlugin
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
@@ -200,7 +201,8 @@ fun IslandRoot(
     val iconBase = if (targetSpec.iconMaterialYou) primary else Color.White
     fun iconFor(accent: Color?): Color =
         readableOnDark(if (targetSpec.iconDynamic) accent ?: iconBase else targetSpec.iconColorCustom ?: iconBase)
-    val compactAccent = state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.accent }
+    val compactAccent = state.items[MediaPlugin.ITEM_KEY]?.accent
+        ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.accent }
     if (IslandColorBridge.enabled) {
         val bridgedColor = iconFor(state.items[state.focusedKey]?.accent ?: compactAccent)
         LaunchedEffect(bridgedColor) { IslandColorBridge.publish(bridgedColor.toArgb()) }
@@ -318,7 +320,8 @@ private fun IslandRootContent(
     val pulseBlur = remember(spec.pulseBlur, density) {
         with(density) { spec.pulseBlur.toPx() }.takeIf { it > 0f }?.let { BlurMaskFilter(it * 0.866f, BlurMaskFilter.Blur.NORMAL) }
     }
-    val compactOutline = state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.let { it.outlineAccent ?: it.accent } }
+    val compactOutline = state.items[MediaPlugin.ITEM_KEY]?.accent
+        ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.let { it.outlineAccent ?: it.accent } }
     val dynamicOutline: Color? = if (spec.outlineDynamic) {
         val focused = state.items[state.focusedKey]
         (focused?.outlineAccent ?: focused?.accent) ?: compactOutline
