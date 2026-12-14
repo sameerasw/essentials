@@ -115,12 +115,9 @@ class MediaSnapshot(
     val playing: Boolean,
     val liked: Boolean,
     val actions: MediaActions,
-    val open: () -> Unit,
     val canSkipBack: Boolean = true,
     val canSkipForward: Boolean = true,
     val packageName: String? = null,
-    val playerAccent: Color? = null,
-    val style: MediaPlayerStyle = MediaPlayerStyle.Default,
 )
 
 enum class MediaPlayerStyle(val key: String) {
@@ -137,7 +134,7 @@ enum class MediaPlayerStyle(val key: String) {
 
 object IslandMediaState {
     val current = kotlinx.coroutines.flow.MutableStateFlow<MediaSnapshot?>(null)
-    val live = kotlinx.coroutines.flow.MutableStateFlow(false)
+    @Volatile var expandPlayer: (() -> Unit)? = null
     @Volatile var skip: ((forward: Boolean) -> Boolean)? = null
 }
 
@@ -154,14 +151,11 @@ fun MediaExpanded(
     scope: IslandExpandedScope,
     canSkipBack: Boolean = false,
     canSkipForward: Boolean = false,
-    drawBackground: Boolean = true,
     packageName: String? = null,
     style: MediaPlayerStyle = MediaPlayerStyle.Default,
 ) {
-    @Suppress("NAME_SHADOWING")
-    val style = if (!drawBackground && style == MediaPlayerStyle.Square) MediaPlayerStyle.Default else style
     val spec = scope.spec
-    if (drawBackground) IslandSurfaceAccent(accent)
+    IslandSurfaceAccent(accent)
     val context = LocalContext.current
     var progress by remember { mutableFloatStateOf(actions.progress()) }
     var pendingSeek by remember { mutableStateOf<Pair<Float, Long>?>(null) }
@@ -184,7 +178,7 @@ fun MediaExpanded(
     val image = remember(artwork) { artwork?.asImageBitmap() }
 
     Box {
-        if (drawBackground && style != MediaPlayerStyle.Square && !SurfaceBackdrop { scope.ArtworkBackdrop(image, Modifier.fillMaxSize()) }) {
+        if (style != MediaPlayerStyle.Square && !SurfaceBackdrop { scope.ArtworkBackdrop(image, Modifier.fillMaxSize()) }) {
             scope.ArtworkBackdrop(image, Modifier.matchParentSize())
         }
         val art: @Composable (Dp) -> Unit = { artSize ->
