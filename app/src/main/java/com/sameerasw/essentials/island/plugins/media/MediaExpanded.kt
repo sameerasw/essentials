@@ -1,5 +1,7 @@
  package com.sameerasw.essentials.island.plugins.media
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.scale
 import com.sameerasw.essentials.island.ui.IslandSurfaceAccent
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,7 +34,6 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -704,17 +705,21 @@ private fun IslandExpandedScope.FullArtBackdrop(image: ImageBitmap?, textLines: 
         Box(
             Modifier.fillMaxSize().drawBehind {
                 drawRect(Color.Black.copy(alpha = 0.35f))
-                val solid = cameraBottom.toPx().coerceAtMost(size.height)
-                val end = (solid + 72.dp.toPx()).coerceAtMost(size.height)
-                drawRect(
-                    brush = Brush.verticalGradient(
-                        0f to Color.Black,
-                        (solid / end.coerceAtLeast(1f)) to Color.Black.copy(alpha = 0.92f),
-                        1f to Color.Transparent,
-                        endY = end,
-                    ),
-                    size = Size(size.width, end),
+                val inset = spec.expandedOutset.toPx()
+                val slot = inset + spec.cameraSlotWidth.toPx() / 2f
+                val camera = Offset(
+                    x = when {
+                        spec.growDirection > 0 -> slot
+                        spec.growDirection < 0 -> size.width - slot
+                        else -> size.width / 2f
+                    },
+                    y = cameraBottom.toPx() - spec.compactHeight.toPx() / 2f,
                 )
+                val radiusY = spec.compactHeight.toPx() / 2f + SQUARE_CAMERA_FADE.toPx()
+                val radiusX = maxOf(size.width * 0.65f, radiusY * 1.6f)
+                scale(scaleX = radiusX / radiusY, scaleY = 1f, pivot = camera) {
+                    drawCircle(Brush.radialGradient(*SQUARE_CAMERA_STOPS, center = camera, radius = radiusY), radiusY, camera)
+                }
                 drawRect(
                     brush = Brush.verticalGradient(
                         0f to Color.Transparent,
@@ -750,6 +755,15 @@ private val GLYPH_SIZE = 28.dp
 private val INFO_HEIGHT = 172.dp
 private val INFO_HEIGHT_SPLIT = 148.dp
 private const val SQUARE_EXTRAS_VISIBLE = 3
+private val SQUARE_CAMERA_FADE = 104.dp
+private val SQUARE_CAMERA_STOPS = arrayOf(
+    0f to Color.Black,
+    0.2f to Color.Black.copy(alpha = 0.96f),
+    0.4f to Color.Black.copy(alpha = 0.75f),
+    0.6f to Color.Black.copy(alpha = 0.44f),
+    0.8f to Color.Black.copy(alpha = 0.16f),
+    1f to Color.Transparent,
+)
 private val SQUARE_PILL_RADIUS = 28.dp
 private val SQUARE_PILL_MIN_INSET = 14.dp
 private val SQUARE_PILL_MAX_INSET = 22.dp
