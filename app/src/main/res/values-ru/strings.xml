@@ -29,7 +29,7 @@
     <string name="tab_modes">Режимы </string>
     <string name="modes_active_count">%1$d активно</string>
     <string name="modes_empty">Ещё нет режимов</string>
-    <string name="modes_unsupported">Modes need Android 15 or newer</string>
+    <string name="modes_unsupported">Для режимов нужен Android 15 или новее</string>
     <string name="action_new_mode">Новый режим</string>
     <string name="mode_editor_edit_title">Редактировать режим </string>
     <string name="mode_name_hint">Название режима</string>
@@ -770,7 +770,7 @@
     <string name="unit_minute">1 минута</string>
     <string name="unit_minutes">%d минут</string>
     <string name="action_restart_systemui">Перезапустить SystemUI</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">Удалить администратора устройства</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Завершает и перезапускает процесс SystemUI, чтобы немедленно применить некоторые изменения</string>
     <string name="msg_error_load_release_notes">Не удалось загрузить примечание к выпуску</string>
