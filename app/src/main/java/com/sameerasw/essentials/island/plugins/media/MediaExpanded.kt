@@ -1,4 +1,4 @@
-package com.sameerasw.essentials.island.plugins.media
+ package com.sameerasw.essentials.island.plugins.media
 
 import com.sameerasw.essentials.island.ui.IslandSurfaceAccent
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
@@ -524,7 +524,10 @@ fun MediaExpanded(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
-                            .padding(start = 12.dp, end = 12.dp, bottom = spec.expandedBottomPadding),
+                            .padding((spec.expandedCorner - SQUARE_PILL_RADIUS).coerceIn(SQUARE_PILL_MIN_INSET, SQUARE_PILL_MAX_INSET))
+                            .clip(CircleShape)
+                            .background(SQUARE_PILL_COLOR)
+                            .padding(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         actions.previous?.let { previous ->
@@ -747,6 +750,10 @@ private val GLYPH_SIZE = 28.dp
 private val INFO_HEIGHT = 172.dp
 private val INFO_HEIGHT_SPLIT = 148.dp
 private const val SQUARE_EXTRAS_VISIBLE = 3
+private val SQUARE_PILL_RADIUS = 28.dp
+private val SQUARE_PILL_MIN_INSET = 14.dp
+private val SQUARE_PILL_MAX_INSET = 22.dp
+private val SQUARE_PILL_COLOR = Color.Black.copy(alpha = 0.55f)
 private const val PLAYBACK_FLASH_MS = 900L
 private val ART_MARK_OUTLINE = Color.Black.copy(alpha = 0.35f)
 
