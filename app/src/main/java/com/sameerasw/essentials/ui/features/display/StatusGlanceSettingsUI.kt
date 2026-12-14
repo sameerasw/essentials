@@ -65,6 +65,7 @@ import com.sameerasw.essentials.ui.core.sheets.SoundModeSettingsSheet
 import com.sameerasw.essentials.ui.features.audio.sheets.SetModeSettingsSheet
 import com.sameerasw.essentials.ui.features.apps.sheets.KeyboardSelectionSheet
 import com.sameerasw.essentials.ui.features.audio.sheets.SetVolumeSettingsSheet
+import com.sameerasw.essentials.ui.features.automation.sheets.ExternalAppSettingsSheet
 import com.sameerasw.essentials.ui.features.display.sheets.StatusGlanceBatteryOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.StatusGlanceCalendarOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.system.LikeSongSettingsSheet
@@ -110,6 +111,7 @@ fun StatusGlanceSettingsUI(
     var showSometimesEssentialsSettings by remember { mutableStateOf(false) }
     var showFreezeTagSettings by remember { mutableStateOf(false) }
     var showOpenAppSettings by remember { mutableStateOf(false) }
+    var showExternalAppSettings by remember { mutableStateOf(false) }
     var showOpenActivitySettings by remember { mutableStateOf(false) }
     var showFreezeAppsSettings by remember { mutableStateOf(false) }
     var temporarySelectedAppsForAction by remember { mutableStateOf<List<String>>(emptyList()) }
@@ -648,7 +650,8 @@ fun StatusGlanceSettingsUI(
                             val missing = getMissingPermissionsHelper(resolvedAction)
                             val needsTarget =
                                 (resolvedAction is Action.OpenActivity && resolvedAction.className.isBlank()) ||
-                                    (resolvedAction is Action.OpenApp && resolvedAction.packageName.isBlank())
+                                    (resolvedAction is Action.OpenApp && resolvedAction.packageName.isBlank()) ||
+                                    (resolvedAction is Action.ExternalApp && !resolvedAction.isSet)
 
                             fun showMissingPermissionSheet() {
                                 permissionKeysToShow = missing
@@ -668,7 +671,11 @@ fun StatusGlanceSettingsUI(
                                         activeConfigGesture = currentGesture
                                         configAction = resolvedAction
                                         pickingActionForGesture = null
-                                        if (resolvedAction is Action.OpenActivity) showOpenActivitySettings = true else showOpenAppSettings = true
+                                        when (resolvedAction) {
+                                            is Action.OpenActivity -> showOpenActivitySettings = true
+                                            is Action.ExternalApp -> showExternalAppSettings = true
+                                            else -> showOpenAppSettings = true
+                                        }
                                         return@RemapActionItem
                                     }
                                     applyActionForGesture(currentGesture, resolvedAction)
@@ -701,6 +708,7 @@ fun StatusGlanceSettingsUI(
                                         is Action.SetMode -> showSetModeSettings = true
                                         is Action.SometimesEssentials -> showSometimesEssentialsSettings = true
                                         is Action.FreezeTag -> showFreezeTagSettings = true
+                                        is Action.ExternalApp -> showExternalAppSettings = true
                                         is Action.OpenApp -> showOpenAppSettings = true
                                         is Action.OpenActivity -> showOpenActivitySettings = true
                                         is Action.FreezeApps -> {
@@ -892,6 +900,18 @@ fun StatusGlanceSettingsUI(
             onDismiss = { showFreezeTagSettings = false },
             onSave = { newAction ->
                 showFreezeTagSettings = false
+                applyActionForGesture(activeConfigGesture, newAction)
+                configAction = null
+            },
+        )
+    }
+
+    if (showExternalAppSettings && configAction is Action.ExternalApp) {
+        ExternalAppSettingsSheet(
+            initialAction = configAction as Action.ExternalApp,
+            onDismiss = { showExternalAppSettings = false },
+            onSave = { newAction ->
+                showExternalAppSettings = false
                 applyActionForGesture(activeConfigGesture, newAction)
                 configAction = null
             },

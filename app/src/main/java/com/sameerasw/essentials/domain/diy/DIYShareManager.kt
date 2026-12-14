@@ -212,6 +212,7 @@ object DIYShareManager {
         when (action) {
             is Action.OpenActivity -> action.copy(customIconPath = "")
             is Action.FreezeTag -> action.copy(tagIds = emptyList())
+            is Action.ExternalApp -> scrubExternalApp(action)
             else -> action
         }
 
@@ -237,6 +238,7 @@ object DIYShareManager {
                     label = action.label.take(MAX_TEXT),
                 )
             is Action.OpenActivity -> action.copy(customIconPath = "")
+            is Action.ExternalApp -> scrubExternalApp(action)
             is Action.CustomSettings ->
                 action.copy(
                     entries =
@@ -245,6 +247,14 @@ object DIYShareManager {
                             .take(50),
                 )
             else -> action
+        }
+
+    // Shortcut intents can hold personal data and launch anything, so they never travel with a share
+    private fun scrubExternalApp(action: Action.ExternalApp): Action.ExternalApp =
+        if (action.mode == Action.ExternalAppMode.BROADCAST && !action.broadcastAction.startsWith(BuildConfig.APPLICATION_ID)) {
+            action.copy(intentUri = "")
+        } else {
+            Action.ExternalApp()
         }
 
     private fun needsSetup(a: Automation): Boolean {
@@ -260,7 +270,9 @@ object DIYShareManager {
             }
         val stateMissing = (a.state as? State.CalendarEvent)?.calendarIds?.isEmpty() == true
         val actionMissing =
-            (a.actionList + a.entryActionList + a.exitActionList).any { it is Action.FreezeTag && it.tagIds.isEmpty() }
+            (a.actionList + a.entryActionList + a.exitActionList).any {
+                (it is Action.FreezeTag && it.tagIds.isEmpty()) || (it is Action.ExternalApp && !it.isSet)
+            }
         return triggerMissing || stateMissing || actionMissing
     }
 

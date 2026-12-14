@@ -2614,4 +2614,10 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="wear_update_installing">Instalando en el reloj…</string>
     <string name="wear_update_done">Reloj actualizado</string>
     <string name="wear_update_failed">Error al actualizar el reloj</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

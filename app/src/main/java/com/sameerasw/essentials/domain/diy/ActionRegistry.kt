@@ -68,6 +68,7 @@ object ActionRegistry {
             listOf(
                 Action.OpenApp(),
                 Action.OpenActivity(),
+                Action.ExternalApp(),
                 Action.AIAssistant,
                 Action.FreezeApps(),
                 Action.UnfreezeApps(),

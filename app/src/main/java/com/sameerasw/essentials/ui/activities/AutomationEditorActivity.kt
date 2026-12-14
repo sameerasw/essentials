@@ -416,6 +416,7 @@ fun AutomationEditorScreen(
             when (action) {
                 is Action.OpenApp -> action.packageName.isNotBlank()
                 is Action.OpenActivity -> action.className.isNotBlank()
+                is Action.ExternalApp -> action.isSet
                 is Action.CustomSettings -> action.entries.isNotEmpty()
                 is Action.Keyboard -> !action.inputMethodId.isNullOrBlank()
                 is Action.SetMode -> action.modeId.isNotBlank()

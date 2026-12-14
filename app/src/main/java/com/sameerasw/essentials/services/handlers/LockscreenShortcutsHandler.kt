@@ -256,6 +256,7 @@ class LockscreenShortcutsHandler(
             when (action) {
                 is Action.OpenApp -> loadApp(action.packageName)
                 is Action.OpenActivity -> loadActivity(action)
+                is Action.ExternalApp -> if (action.mode == Action.ExternalAppMode.SHORTCUT) loadApp(action.packageName) else null
                 else -> null
             }
         val label =
@@ -348,6 +349,7 @@ class LockscreenShortcutsHandler(
     private fun opensUi(action: Action): Boolean =
         action is Action.OpenApp ||
             action is Action.OpenActivity ||
+            (action is Action.ExternalApp && action.mode == Action.ExternalAppMode.SHORTCUT) ||
             action is Action.AIAssistant ||
             action is Action.EssentialSearch ||
             action is Action.OpenNowPlayingApp ||

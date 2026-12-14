@@ -68,6 +68,7 @@ import com.sameerasw.essentials.ui.core.sheets.SoundModeSettingsSheet
 import com.sameerasw.essentials.ui.features.apps.sheets.KeyboardSelectionSheet
 import com.sameerasw.essentials.ui.features.audio.sheets.SetModeSettingsSheet
 import com.sameerasw.essentials.ui.features.audio.sheets.SetVolumeSettingsSheet
+import com.sameerasw.essentials.ui.features.automation.sheets.ExternalAppSettingsSheet
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import java.util.concurrent.atomic.AtomicLong
@@ -105,6 +106,7 @@ fun ActionSequenceEditor(
     var showSometimesEssentialsSettings by remember { mutableStateOf(false) }
     var showFreezeTagSettings by remember { mutableStateOf(false) }
     var showOpenAppSettings by remember { mutableStateOf(false) }
+    var showExternalAppSettings by remember { mutableStateOf(false) }
     var showOpenActivitySettings by remember { mutableStateOf(false) }
     var showFreezeAppsSettings by remember { mutableStateOf(false) }
     var temporarySelectedAppsForAction by remember { mutableStateOf<List<String>>(emptyList()) }
@@ -213,6 +215,7 @@ fun ActionSequenceEditor(
             is Action.SometimesEssentials -> showSometimesEssentialsSettings = true
             is Action.FreezeTag -> showFreezeTagSettings = true
             is Action.OpenApp -> showOpenAppSettings = true
+            is Action.ExternalApp -> showExternalAppSettings = true
             is Action.OpenActivity -> showOpenActivitySettings = true
             is Action.FreezeApps -> {
                 temporarySelectedAppsForAction = action.packageNames
@@ -555,6 +558,18 @@ fun ActionSequenceEditor(
         )
     }
 
+    if (showExternalAppSettings && configAction is Action.ExternalApp) {
+        ExternalAppSettingsSheet(
+            initialAction = configAction as Action.ExternalApp,
+            onDismiss = { showExternalAppSettings = false },
+            onSave = { newAction ->
+                showExternalAppSettings = false
+                onActionSelected(newAction)
+                configAction = null
+            },
+        )
+    }
+
     if (showOpenAppSettings) {
         SingleAppSelectionSheet(
             includeSelf = true,
@@ -686,6 +701,7 @@ private fun RemapSequenceItem(
     val title =
         stringResource(action.title).let { baseTitle ->
             when {
+                action is Action.ExternalApp && action.isSet -> "$baseTitle · ${action.displayName}"
                 action is Action.Wait -> "$baseTitle · ${formatWait(action.seconds)}"
                 action is Action.SendNotification && action.notificationTitle.isNotBlank() -> "$baseTitle · ${action.notificationTitle}"
                 else -> baseTitle
