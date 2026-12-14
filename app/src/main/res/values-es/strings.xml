@@ -2150,6 +2150,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_notif_hub_group_apps">Agrupar por aplicaciones</string>
     <string name="island_notif_hub_include_silent">Incluir notificaciones silenciosas</string>
     <string name="island_notif_filter_apps_title">Filtrar aplicaciones</string>
+    <string name="island_notif_expand_apps_title">Expandir siempre para</string>
     <string name="island_notif_skip_silent_title">Saltar notificaciones silenciosas</string>
     <string name="island_notif_skip_silent_desc">Ignorar notificaciones que no tienen sonido</string>
     <string name="island_notif_follow_dnd_title">Seguir el modo No Molestar</string>

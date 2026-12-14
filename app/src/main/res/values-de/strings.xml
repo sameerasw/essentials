@@ -2093,6 +2093,7 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="island_provider_chip_title">Show as a chip</string>
     <string name="island_notif_show_title">Benachrichtigungen anzeigen</string>
     <string name="island_notif_filter_apps_title">Apps filtern</string>
+    <string name="island_notif_expand_apps_title">Immer ausklappen für</string>
     <string name="island_notif_filter_apps_desc">Nur Benachrichtigungen von ausgewählten Apps anzeigen</string>
     <string name="island_notif_skip_silent_title">Stumme Benachrichtigungen überspringen</string>
     <string name="island_notif_skip_silent_desc">Benachrichtigungen ohne Ton ignorieren</string>

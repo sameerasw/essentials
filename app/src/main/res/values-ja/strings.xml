@@ -2408,6 +2408,7 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_notif_condensed_info_title">ピークスタイル</string>
     <string name="island_notif_peek_style_full">ワイド</string>
     <string name="island_notif_filter_apps_title">アプリを絞り込む</string>
+    <string name="island_notif_expand_apps_title">常に展開するアプリ</string>
     <string name="island_notif_filter_apps_desc">選択したアプリからの通知のみを表示</string>
     <string name="island_notif_section_sources">通知の絞り込み</string>
     <string name="island_notif_skip_silent_title">サイレント通知を無視</string>

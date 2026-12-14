@@ -3813,6 +3813,7 @@
     <string name="face_unlock_light_tint_title">لون الإضاءة</string>
     <string name="island_notif_skip_silent_title">تخطي الإشعارات الصامتة</string>
     <string name="island_notif_filter_apps_title">تصفية التطبيقات</string>
+    <string name="island_notif_expand_apps_title">التوسيع دائمًا لـ</string>
     <string name="island_notif_condensed_info_title">نمط النظرة السريعة</string>
     <string name="island_notif_peek_style_compact">مدمج</string>
     <string name="island_notif_peek_style_full">عريض</string>

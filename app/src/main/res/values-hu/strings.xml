@@ -1982,4 +1982,5 @@
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
 </resources>

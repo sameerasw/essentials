@@ -2290,6 +2290,7 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_notif_skip_silent_title">Bỏ qua thông báo im lặng</string>
     <string name="island_notif_skip_silent_desc">Bỏ qua các thông báo không phát ra âm thanh</string>
     <string name="island_notif_filter_apps_title">Lọc ứng dụng</string>
+    <string name="island_notif_expand_apps_title">Luôn mở rộng cho</string>
     <string name="island_notif_filter_apps_desc">Chỉ hiển thị thông báo từ các ứng dụng bạn chọn</string>
     <string name="island_notif_queue_desc">Hiển thị các bản xem trước thông báo so le</string>
     <string name="island_otp_enabled_title">Phát hiện mã OTP</string>

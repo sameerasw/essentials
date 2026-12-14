@@ -427,6 +427,9 @@ class NotificationsPlugin : BaseIslandPlugin() {
         popUp()
     }
 
+    private fun alwaysExpands(alert: ActiveNotificationAlert) =
+        settings.loadIslandNotifExpandApps().any { it.isEnabled && it.packageName == alert.packageName }
+
     private fun showingHere(): Boolean {
         val c = ctx ?: return false
         val stage = c.currentStage()
@@ -438,7 +441,8 @@ class NotificationsPlugin : BaseIslandPlugin() {
         if (minimal()) return
         val otpNeedsExpand = currentAlert()?.let(::isOtp) == true && !settings.isIslandOtpTapToCopyEnabled()
         val lineAvailable = settings.isIslandLineStageEnabled() && !otpNeedsExpand &&
-            peekStyle() != SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED
+            peekStyle() != SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED &&
+            currentAlert()?.let(::alwaysExpands) != true
         markSeen()
         c.request(
             if (lineAvailable) PluginRequest.Peek(ITEM_KEY, timeoutMs(), sticky = true)

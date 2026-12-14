@@ -1949,6 +1949,7 @@
     <string name="feat_screenshots_title">截圖清理</string>
     <string name="feat_screenshots_desc">自動清理已分享或舊的截圖</string>
     <string name="island_notif_filter_apps_title">筛选应用</string>
+    <string name="island_notif_expand_apps_title">始终展开的应用</string>
     <string name="island_notif_skip_silent_title">跳过静音通知</string>
     <string name="island_notif_follow_dnd_title">跟随勿扰模式</string>
     <string name="island_media_use_art_color_title">Advertise album art color</string>

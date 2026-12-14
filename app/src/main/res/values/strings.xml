@@ -3746,6 +3746,7 @@
     <string name="face_unlock_light_tint_title">Light tint</string>
     <string name="island_notif_skip_silent_title">Skip silent notifications</string>
     <string name="island_notif_filter_apps_title">Filter apps</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
     <string name="island_notif_condensed_info_title">Peek style</string>
     <string name="island_notif_peek_style_compact">Compact</string>
     <string name="island_notif_peek_style_full">Wide</string>

@@ -2482,4 +2482,5 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="wear_update_installing">Menginstal di jam…</string>
     <string name="wear_update_done">Jam diperbarui</string>
     <string name="wear_update_failed">Pembaruan jam gagal</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
 </resources>

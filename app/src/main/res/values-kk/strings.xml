@@ -4026,6 +4026,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="face_unlock_light_tint_title">Ашық көлеңке</string>
     <string name="island_notif_skip_silent_title">Үнсіз хабарландыруларды өткізіп жіберу</string>
     <string name="island_notif_filter_apps_title">Қолданбаны сүзу</string>
+    <string name="island_notif_expand_apps_title">Әрқашан кеңейтілетіндер</string>
     <string name="island_notif_condensed_info_title">Пик стилі</string>
     <string name="island_notif_peek_style_compact">Ықшам</string>
     <string name="island_notif_peek_style_full">Кең</string>

@@ -23,6 +23,7 @@ object ConfigShareRegistry {
             "media_excluded_apps",
             "timers_selected_apps",
             "notif_filter_apps_list",
+            "notif_expand_apps_list",
             "devices_battery_order",
             "calendar_hidden_events",
             "calendar_icons",

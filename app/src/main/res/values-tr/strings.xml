@@ -2143,6 +2143,7 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_notif_hub_title">Bildirim Merkezi</string>
     <string name="island_notif_hub_desc">Durum çubuğu bildirim ikonlarını ada içine taşı</string>
     <string name="island_notif_filter_apps_title">Uygulamaları filtrele</string>
+    <string name="island_notif_expand_apps_title">Her zaman genişletilecekler</string>
     <string name="island_notif_filter_apps_desc">Sadece seçtiğin uygulamalardan gelen bildirimleri göster</string>
     <string name="island_notif_skip_silent_title">Sessiz bildirimleri atla</string>
     <string name="island_notif_skip_silent_desc">Ses çıkarmadan gelen bildirimleri yok say</string>

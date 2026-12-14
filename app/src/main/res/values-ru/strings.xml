@@ -2178,6 +2178,7 @@
     <string name="island_notif_hub_title">Центр уведомлений </string>
     <string name="island_notif_hub_desc">Замените значки уведомлений на панели статуса островом </string>
     <string name="island_notif_filter_apps_title">Фильтрация приложений </string>
+    <string name="island_notif_expand_apps_title">Всегда разворачивать для</string>
     <string name="island_notif_filter_apps_desc">Показ уведомлений только из приложений, которые вы выбираете </string>
     <string name="island_notif_skip_silent_title">Пропускать уведомления без звука</string>
     <string name="island_notif_skip_silent_desc">Игнорируйте уведомления, которые приходят без звука </string>
