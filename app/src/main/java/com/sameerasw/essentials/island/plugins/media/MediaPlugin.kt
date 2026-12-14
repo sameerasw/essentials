@@ -13,6 +13,7 @@ import android.media.session.MediaSession
 import android.content.Intent
 import android.graphics.Bitmap
 import android.media.MediaMetadata
+import android.media.Rating
 import android.media.session.MediaController
 import android.media.session.PlaybackState
 import androidx.compose.ui.graphics.Color
@@ -277,6 +278,7 @@ class MediaPlugin : BaseIslandPlugin() {
             next = { active?.transportControls?.skipToNext() },
             previous = if (settings.isIslandMediaShowPreviousEnabled()) ({ active?.transportControls?.skipToPrevious() }) else null,
             like = if (canShowLike(controller)) ({ like() }) else null,
+            dislike = if (canShowLike(controller)) dislikeAction(controller) else null,
             progress = { active?.let(MediaSessionSource::position) ?: 0f },
             canSeek = { active?.let(MediaSessionSource::canSeek) ?: false },
             seekTo = { fraction -> active?.let { MediaSessionSource.seekTo(it, fraction) } },
@@ -377,6 +379,7 @@ class MediaPlugin : BaseIslandPlugin() {
             next = { controller.transportControls.skipToNext() },
             previous = if (settings.isIslandMediaShowPreviousEnabled()) ({ controller.transportControls.skipToPrevious() }) else null,
             like = if (canShowLike(controller)) ({ like() }) else null,
+            dislike = if (canShowLike(controller)) dislikeAction(controller) else null,
             progress = { MediaSessionSource.position(controller) },
             canSeek = { MediaSessionSource.canSeek(controller) },
             seekTo = { fraction -> MediaSessionSource.seekTo(controller, fraction) },
@@ -425,6 +428,23 @@ class MediaPlugin : BaseIslandPlugin() {
 
     private fun like() {
         context.sendBroadcast(Intent(NotificationListener.ACTION_LIKE_CURRENT_SONG).setPackage(context.packageName))
+        refreshLiked()
+    }
+
+    private fun dislikeAction(controller: MediaController): (() -> Unit)? {
+        val custom = controller.playbackState?.customActions.orEmpty().firstOrNull { MediaButtonKind.of(it) == MediaButtonKind.Dislike }
+        if (custom == null && controller.ratingType != Rating.RATING_THUMB_UP_DOWN) return null
+        return {
+            if (custom != null) {
+                controller.transportControls.sendCustomAction(custom, custom.extras)
+            } else {
+                controller.transportControls.setRating(Rating.newThumbRating(false))
+            }
+            refreshLiked()
+        }
+    }
+
+    private fun refreshLiked() {
         ctx?.mainHandler?.postDelayed({
             active?.let { liked = MediaSessionSource.isLiked(context, it) }
             render()

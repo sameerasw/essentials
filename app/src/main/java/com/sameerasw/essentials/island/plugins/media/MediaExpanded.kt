@@ -95,6 +95,7 @@ class MediaActions(
     val next: () -> Unit,
     val previous: (() -> Unit)?,
     val like: (() -> Unit)?,
+    val dislike: (() -> Unit)? = null,
     val progress: () -> Float,
     val canSeek: () -> Boolean = { false },
     val seekTo: (Float) -> Unit = {},
@@ -198,10 +199,10 @@ fun MediaExpanded(
                         .clip(RoundedCornerShape(if (style == MediaPlayerStyle.Tall) 12.dp else (spec.expandedCorner - spec.expandedOutset - 12.dp).coerceAtLeast(6.dp)))
                         .background(Color.White.copy(alpha = 0.1f))
                         .combinedClickable(
-                            onLongClick = actions.like?.let { like ->
+                            onLongClick = (actions.dislike.takeIf { style == MediaPlayerStyle.Default } ?: actions.like)?.let { action ->
                                 {
                                     IslandHaptics.longPress(context)
-                                    like()
+                                    action()
                                 }
                             },
                         ) {
@@ -284,7 +285,7 @@ fun MediaExpanded(
         }
         val splitControls = style != MediaPlayerStyle.Tall && actions.extras.isNotEmpty()
         val heart: @Composable () -> Unit = {
-            actions.like?.let { like -> HeartButton(liked = liked, fill = accent, onClick = like) }
+            actions.like?.let { like -> HeartButton(liked = liked, fill = accent, onClick = like, onLongClick = actions.dislike) }
         }
         val controlsRow: @Composable () -> Unit = {
             Row(
@@ -556,7 +557,7 @@ fun MediaExpanded(
                     height = rowHeight,
                     items = listOfNotNull(
                         actions.like?.let {
-                            ConnectedItem(it) {
+                            ConnectedItem(it, onLongClick = actions.dislike) {
                                 ButtonGlyph(
                                     if (liked) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24,
                                     if (liked) accent else Color.White,
@@ -854,14 +855,21 @@ private fun OutlinedGlyph(icon: Int, tint: Color, size: Dp) {
 }
 
 @Composable
-private fun HeartButton(liked: Boolean, fill: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun HeartButton(liked: Boolean, fill: Color, onClick: () -> Unit, modifier: Modifier = Modifier, onLongClick: (() -> Unit)? = null) {
     val context = LocalContext.current
     val scale by animateFloatAsState(if (liked) 1f else 0.9f, IslandMotion.expressiveFastSpatial(), label = "heartButton")
     Box(
         modifier
             .size(TOUCH_SIZE)
             .clip(CircleShape)
-            .clickable {
+            .combinedClickable(
+                onLongClick = onLongClick?.let { action ->
+                    {
+                        IslandHaptics.longPress(context)
+                        action()
+                    }
+                },
+            ) {
                 IslandHaptics.button(context)
                 onClick()
             }
