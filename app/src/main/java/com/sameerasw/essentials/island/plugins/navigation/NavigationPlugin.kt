@@ -162,7 +162,7 @@ class NavigationPlugin : BaseIslandPlugin() {
                 priority = IslandPriority.NAVIGATION,
                 placement = CompactPlacement.Dynamic,
                 compact = listOfNotNull(
-                    d.distance?.let { CompactCell("navigation.distance") { RollingText(it) } },
+                    d.distance?.let { CompactCell("navigation.distance", edgePadded = true) { RollingText(it) } },
                     CompactCell("navigation.maneuver") { Maneuver(d, 18) },
                 ),
                 line = LineContent(

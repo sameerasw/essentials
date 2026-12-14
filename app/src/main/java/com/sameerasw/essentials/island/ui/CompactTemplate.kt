@@ -380,9 +380,11 @@ fun CompactTemplate(
         val right = placeables.drop(beforeCount).filter { it.width > 0 }
         val chipGap = 2.dp.roundToPx()
         val itemOf = HashMap<Placeable, String>()
+        val padded = HashSet<Placeable>()
         placeables.forEachIndexed { i, p ->
             val unit = if (i < beforeSlots) beforeUnits.getOrNull(beforeSlots - 1 - i) else afterUnits.getOrNull(i - beforeSlots)
             if (unit != null) itemOf[p] = unit.itemKey
+            if (unit?.cells?.any { it.cell.edgePadded } == true) padded.add(p)
         }
         val siblingGap = spacing / 2
         fun gapAfter(list: List<Placeable>, i: Int) = when {
@@ -397,7 +399,7 @@ fun CompactTemplate(
         val squareCell = spec.cellSize.roundToPx()
         val opticalInset = spec.edgeInset.roundToPx()
         fun edgeInset(outer: Placeable?) =
-            if (outer != null && outer !in chipPlaceables && (outer.width > squareCell || itemOf[outer] in multiPart)) opticalInset else 0
+            if (outer != null && outer !in chipPlaceables && (outer.width > squareCell || itemOf[outer] in multiPart || outer in padded)) opticalInset else 0
         if (cameraSlot == 0) {
             val cells = left + right
             onSlack(if (spec.balanceCompact) bubble.extent().coerceAtLeast(0) else 0)

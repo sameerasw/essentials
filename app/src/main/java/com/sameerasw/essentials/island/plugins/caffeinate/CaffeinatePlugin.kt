@@ -138,7 +138,7 @@ class CaffeinatePlugin : BaseIslandPlugin() {
                 placement = CompactPlacement.Dynamic,
                 compact = listOfNotNull(
                     CompactCell("caffeinate.icon") { IslandIcon(R.drawable.rounded_coffee_24, size = 18.dp, tint = islandAccent()) },
-                    if (showTime) CompactCell("caffeinate.time") { RollingText(value) } else null,
+                    if (showTime) CompactCell("caffeinate.time", edgePadded = true) { RollingText(value) } else null,
                 ),
                 line = LineContent(
                     icon = { IslandIcon(R.drawable.rounded_coffee_24, tint = islandAccent()) },

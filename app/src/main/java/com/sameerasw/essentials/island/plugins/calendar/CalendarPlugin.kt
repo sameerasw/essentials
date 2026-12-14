@@ -144,7 +144,7 @@ class CalendarPlugin : BaseIslandPlugin() {
             placement = CompactPlacement.Dynamic,
             compact = listOf(
                 CompactCell("$key.icon") { CalendarGlyph(icon, size = 18.dp, tint = islandAccent()) },
-                CompactCell("$key.time") { RollingText(short) },
+                CompactCell("$key.time", edgePadded = true) { RollingText(short) },
             ).filter { !(hideNow && it.key.endsWith(".time")) },
             line = LineContent(
                 icon = { CalendarGlyph(icon, size = 20.dp, tint = islandAccent()) },

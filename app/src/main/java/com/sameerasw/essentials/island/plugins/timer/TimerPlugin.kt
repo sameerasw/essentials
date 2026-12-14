@@ -186,7 +186,7 @@ class TimerPlugin : BaseIslandPlugin() {
                 CompactCell("$key.icon") {
                     TimerGlyph(entry, icon, 18.dp, if (entry.running) islandAccent() else Color.White.copy(alpha = 0.6f))
                 },
-                CompactCell("$key.time") { RollingText(time) },
+                CompactCell("$key.time", edgePadded = true) { RollingText(time) },
             ),
             line = LineContent(
                 icon = { TimerGlyph(entry, icon, 24.dp, islandAccent()) },

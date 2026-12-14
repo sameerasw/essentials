@@ -82,7 +82,7 @@ class TravelPlugin : BaseIslandPlugin() {
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("travel.icon") { IslandIcon(trip.iconRes, size = 18.dp, tint = islandAccent()) },
-                    CompactCell("travel.distance") { RollingText(trip.distance) },
+                    CompactCell("travel.distance", edgePadded = true) { RollingText(trip.distance) },
                 ),
                 line = LineContent(
                     icon = { IslandIcon(trip.iconRes, tint = islandAccent()) },

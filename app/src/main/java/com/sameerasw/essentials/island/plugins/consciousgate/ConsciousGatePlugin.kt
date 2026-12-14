@@ -85,7 +85,7 @@ class ConsciousGatePlugin : BaseIslandPlugin() {
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("gate.icon") { IslandBitmap(icon, 20.dp, circle = true) },
-                    CompactCell("gate.timer") { RollingText(timer) },
+                    CompactCell("gate.timer", edgePadded = true) { RollingText(timer) },
                 ),
                 line = LineContent(icon = { IslandBitmap(icon, 24.dp, circle = true) }, start = label, end = timer),
                 expanded = ExpandedContent { scope ->

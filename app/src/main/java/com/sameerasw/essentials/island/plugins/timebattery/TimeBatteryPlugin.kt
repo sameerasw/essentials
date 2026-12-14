@@ -298,7 +298,7 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
                 InteractionOverrides.Default
             },
             compact = listOf(
-                CompactCell("time") {
+                CompactCell("time", edgePadded = true) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         RollingText(timeText)
                         if (dayText.isNotEmpty()) {
