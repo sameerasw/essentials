@@ -22,6 +22,17 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
@@ -110,6 +121,7 @@ enum class MediaPlayerStyle(val key: String) {
     Default("default"),
     ArtControls("art_controls"),
     Tall("tall"),
+    Square("square"),
     ;
 
     companion object {
@@ -140,6 +152,8 @@ fun MediaExpanded(
     packageName: String? = null,
     style: MediaPlayerStyle = MediaPlayerStyle.Default,
 ) {
+    @Suppress("NAME_SHADOWING")
+    val style = if (!drawBackground && style == MediaPlayerStyle.Square) MediaPlayerStyle.Default else style
     val spec = scope.spec
     if (drawBackground) IslandSurfaceAccent(accent)
     val context = LocalContext.current
@@ -164,7 +178,7 @@ fun MediaExpanded(
     val image = remember(artwork) { artwork?.asImageBitmap() }
 
     Box {
-        if (drawBackground && !SurfaceBackdrop { scope.ArtworkBackdrop(image, Modifier.fillMaxSize()) }) {
+        if (drawBackground && style != MediaPlayerStyle.Square && !SurfaceBackdrop { scope.ArtworkBackdrop(image, Modifier.fillMaxSize()) }) {
             scope.ArtworkBackdrop(image, Modifier.matchParentSize())
         }
         val art: @Composable (Dp) -> Unit = { artSize ->
@@ -400,7 +414,109 @@ fun MediaExpanded(
                 container = accent.copy(alpha = 0.16f),
             )
         }
-        if (style == MediaPlayerStyle.Tall) {
+        if (style == MediaPlayerStyle.Square) {
+            val fullSide = spec.expandedWidth + spec.expandedOutset * 2
+            val side = if (spec.maxExpandedHeight != Dp.Unspecified) minOf(fullSide, spec.maxExpandedHeight) else fullSide
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(side)
+                    .combinedClickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onLongClick = actions.like?.let { like ->
+                            {
+                                IslandHaptics.longPress(context)
+                                like()
+                            }
+                        },
+                    ) {
+                        IslandHaptics.button(context)
+                        actions.playPause()
+                    },
+            ) {
+                scope.FullArtBackdrop(image, Modifier.matchParentSize())
+                Box(Modifier.matchParentSize().padding(spec.expandedOutset)) {
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .fillMaxWidth()
+                            .padding(top = spec.expandedTopPadding)
+                            .height(spec.compactHeight)
+                            .padding(horizontal = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Spacer(Modifier.weight(1f))
+                        MediaOutputChip(accent = accent, onClick = openOutput, modifier = Modifier.widthIn(max = 130.dp))
+                        if (spec.growDirection < 0) Spacer(Modifier.width(spec.cameraSlotWidth))
+                    }
+                    appIcon?.let { icon ->
+                        Box(
+                            Modifier
+                                .align(Alignment.TopStart)
+                                .clickable(interactionSource = null, indication = null) {
+                                    IslandHaptics.button(context)
+                                    scope.openApp()
+                                }
+                                .padding(
+                                    start = 14.dp + if (spec.growDirection > 0) spec.cameraSlotWidth else 0.dp,
+                                    top = spec.expandedTopPadding,
+                                    end = 36.dp,
+                                    bottom = 28.dp,
+                                )
+                                .height(spec.compactHeight),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            Image(
+                                icon,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .clip(CircleShape),
+                            )
+                        }
+                    }
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .fillMaxWidth()
+                            .padding(horizontal = 24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        MarqueeText(
+                            text = title,
+                            style = IslandTextStyles.title.copy(fontSize = 20.sp),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        MarqueeText(
+                            text = artist,
+                            style = IslandTextStyles.body,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        heart()
+                    }
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(start = 12.dp, end = 12.dp, bottom = spec.expandedBottomPadding),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        actions.previous?.let { previous ->
+                            SkipButton(R.drawable.rounded_skip_previous_24, accent, canSkipBack, previous)
+                        }
+                        extraButtons(32.dp, 20.dp)
+                        Box(Modifier.weight(1f)) { seekBar() }
+                        SkipButton(R.drawable.rounded_skip_next_24, accent, canSkipForward, actions.next)
+                    }
+                }
+            }
+        } else if (style == MediaPlayerStyle.Tall) {
             val playPauseContainer = accent
             val playPauseInk = if (playPauseContainer.luminance() > 0.5f) Color.Black else Color.White
             val controls: @Composable (Dp) -> Unit = { rowHeight ->
@@ -538,6 +654,66 @@ fun MediaExpanded(
     }
 }
 
+@Composable
+private fun IslandExpandedScope.FullArtBackdrop(image: ImageBitmap?, modifier: Modifier = Modifier) {
+    val cameraBottom = spec.expandedOutset + spec.expandedTopPadding + spec.compactHeight
+    Box(
+        modifier
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                fadeEdges(ART_EDGE_FADE.toPx(), ART_BOTTOM_FADE.toPx())
+            },
+    ) {
+        Crossfade(image, animationSpec = IslandMotion.contentIn(), label = "fullArt") { bitmap ->
+            if (bitmap != null) {
+                Image(bitmap, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            }
+        }
+        Box(
+            Modifier.fillMaxSize().drawBehind {
+                drawRect(Color.Black.copy(alpha = 0.35f))
+                val solid = cameraBottom.toPx().coerceAtMost(size.height)
+                val end = (solid + 72.dp.toPx()).coerceAtMost(size.height)
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        0f to Color.Black,
+                        (solid / end.coerceAtLeast(1f)) to Color.Black,
+                        1f to Color.Transparent,
+                        endY = end,
+                    ),
+                    size = Size(size.width, end),
+                )
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        1f to Color.Black.copy(alpha = 0.7f),
+                        startY = size.height * 0.65f,
+                        endY = size.height,
+                    ),
+                )
+            },
+        )
+    }
+}
+
+private fun DrawScope.fadeEdges(edge: Float, bottom: Float) {
+    val x = (edge / size.width).coerceIn(0f, 0.5f)
+    val top = (edge / size.height).coerceIn(0f, 0.5f)
+    val end = (bottom / size.height).coerceIn(0f, 0.5f)
+    drawRect(
+        Brush.horizontalGradient(0f to Color.Transparent, x / 2f to ART_FADE_MID, x to Color.Black, 1f - x to Color.Black, 1f - x / 2f to ART_FADE_MID, 1f to Color.Transparent),
+        blendMode = BlendMode.DstIn,
+    )
+    drawRect(
+        Brush.verticalGradient(0f to Color.Transparent, top / 2f to ART_FADE_MID, top to Color.Black, 1f - end to Color.Black, 1f - end / 2f to ART_FADE_MID, 1f to Color.Transparent),
+        blendMode = BlendMode.DstIn,
+    )
+}
+
+private val ART_EDGE_FADE = 80.dp
+private val ART_BOTTOM_FADE = 160.dp
+private val ART_FADE_MID = Color.Black.copy(alpha = 0.3f)
 private val ART_SIZE = 136.dp
 private const val PLAYBACK_FLASH_MS = 900L
 private val ART_MARK_OUTLINE = Color.Black.copy(alpha = 0.35f)
