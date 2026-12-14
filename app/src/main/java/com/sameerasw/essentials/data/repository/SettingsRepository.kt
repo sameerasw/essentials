@@ -894,6 +894,7 @@ class SettingsRepository(
         const val KEY_LIVE_UPDATES_MEDIA_LIKE = "live_updates_media_like"
         const val KEY_LIVE_UPDATES_TEMPORARY_SECONDS = "live_updates_temporary_seconds"
         const val KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES = "live_updates_calendar_lead_minutes"
+        const val LIVE_UPDATES_CALENDAR_LEAD_NOW = -1
         const val KEY_LIVE_UPDATES_CALENDAR_ONGOING = "live_updates_calendar_ongoing"
         const val KEY_LIVE_UPDATES_SOUND_MODE_KEEP = "live_updates_sound_mode_keep"
         const val KEY_LIVE_UPDATES_DEVICES_BATTERY = "live_updates_devices_battery"
