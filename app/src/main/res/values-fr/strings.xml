@@ -898,8 +898,6 @@ Tu peux personnaliser le style de l\'animation, les couleurs et le comportement.
     <string name="diy_action_sound_mode">Mode de sonnerie</string>
     <string name="diy_sound_mode_desc">Cette action permet de changer entre les modes Son, Vibreur et Silencieux en fonction des déclencheurs. Cela nécessite l\'accès au mode \"Ne pas déranger\".</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">L\'outil tout-en-un pour votre Pixel ou vos appareils Android</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Système</string>
     <string name="color_mode_custom">Personnalisé</string>
@@ -1112,17 +1110,6 @@ Tu peux personnaliser le style de l\'animation, les couleurs et le comportement.
     <string name="feature_flashlight_brightness_title">Luminosité de la lampe-torche</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Développé par %1$s\n avec ❤\uFE0F du \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Site web</string>
-    <string name="action_contact">Contact</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Support</string>
-    <string name="label_other_apps">Autres Applis</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Aide &amp; Guides</string>
     <string name="need_more_support_reach_out">Besoin de plus d\'aide ? Contactez-nous :</string>
@@ -2121,7 +2108,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="translation_logged_in_as">Connecté en tant que %1$s</string>
     <string name="settings_genai_automation_title">Activé et utilisé GenAI</string>
     <string name="settings_genai_automation_desc">Utilisé sur votre smartphone Gemini Nano pour vous aidez à créé des automatismes selon les descriptions.</string>
-    <string name="subreddit_description">Un lieu d\'échange sur Essentials et mes autres applications. Rejoignez la communauté, contribuez aux projets, obtenez de l\'aide et apprenez plein de choses ! ( ´ ▽ ` )ﾉ</string>
     <string name="perm_local_network_desc">Android 17 empêche les applications de communiquer avec des appareils présents sur votre réseau Wi-Fi, sauf si vous les y autorisez. Essentials a besoin de cette autorisation pour interagir avec votre montre via le réseau local.</string>
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
@@ -2140,7 +2126,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="app_sort_install_time">Date d’installation</string>
     <string name="island_peek_width_title">Peek width</string>
     <string name="island_brief_event_count_title">Calendar events</string>
-    <string name="label_top_contributors">Meilleurs Contributeurs</string>
     <string name="settings_permissions_all">Toutes les permissions</string>
     <string name="feat_live_updates_desc">Your info in the status bar chip</string>
     <string name="live_updates_enable_title">Enable Live updates</string>

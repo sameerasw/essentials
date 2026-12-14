@@ -896,8 +896,6 @@
     <string name="diy_action_sound_mode">Klankmodus</string>
     <string name="diy_sound_mode_desc">Hierdie aksie laat oorskakel tussen Klank-, Vibreer- en Stil-modusse gebaseer op snellers. Dit vereis Moenie Steur Nie-toegang.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Die alles-in-een-nutsdingskis vir jou Pixel en Androids</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Stelsel</string>
     <string name="color_mode_custom">Pasgemaak</string>
@@ -1110,17 +1108,6 @@
     <string name="feature_flashlight_brightness_title">Flitslig Helderheid</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Ontwikkel deur %1$s\nmet ❤\uFE0F van \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Webwerf</string>
-    <string name="action_contact">Kontak</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Ondersteuning</string>
-    <string name="label_other_apps">Ander toepassings</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Take</string>
-    <string name="app_zero">Nul</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Hulp en gidse</string>
     <string name="need_more_support_reach_out">Het jy meer ondersteuning nodig? Reik uit,</string>

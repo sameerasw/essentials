@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Geluidsmodus</string>
     <string name="diy_sound_mode_desc">Deze actie laat je switchen tussen Geluid, Trillen en de Stille modi op basis van triggers. Het vereist hiervoor toegang tot Niet Storen.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">De alles omvattende gereedschapskist voor je Pixel en Android-apparaten</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Systeem</string>
     <string name="color_mode_custom">Aangepast</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Helderheid van zaklamp</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Ontwikkelt door %1$s\nmet ❤\uFE0F uit \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Website</string>
-    <string name="action_contact">Contact</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Steunen</string>
-    <string name="label_other_apps">Andere apps</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Hulp &amp; instructies</string>
     <string name="need_more_support_reach_out">Meer ondersteuning nodig? Neem contact op,</string>

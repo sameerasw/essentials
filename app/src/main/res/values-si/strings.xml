@@ -896,8 +896,6 @@
     <string name="diy_action_sound_mode">ශබ්ද මාදිලිය</string>
     <string name="diy_sound_mode_desc">මෙම ක්‍රියාව ප්‍රේරක මත පදනම්ව ශබ්දය, කම්පනය සහ නිහඬ මාතයන් අතර මාරු වීමට ඉඩ සලසයි. එයට බාධා නොකරන්න ප්‍රවේශය අවශ්‍ය වේ.</string>
     <!-- About Section -->
-    <string name="app_developer_name">සමීර විජේරත්න</string>
-    <string name="app_description">ඔබගේ Pixel සහ Androids සඳහා සියල්ල තුළ-එක් මෙවලම් පෙට්ටිය</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">පද්ධතිය</string>
     <string name="color_mode_custom">අභිරුචි</string>
@@ -1110,17 +1108,6 @@
     <string name="feature_flashlight_brightness_title">ෆ්ලෑෂ් ලයිට් දීප්තිය</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format"> %1$s\n සමගින් ❤\uFE0F  වෙතින් සංවර්ධිත \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">වෙබ් අඩවිය</string>
-    <string name="action_contact">අමතන්න</string>
-    <string name="action_telegram">විදුලි පණිවුඩ</string>
-    <string name="action_support">සහාය</string>
-    <string name="label_other_apps">වෙනත් යෙදුම්</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">කැන්වසය</string>
-    <string name="app_tasks">කාර්යයන්</string>
-    <string name="app_zero">ශුන්ය</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">උදව් සහ මාර්ගෝපදේශ</string>
     <string name="need_more_support_reach_out">තවත් සහාය අවශ්‍යද? ළඟා වන්න,</string>

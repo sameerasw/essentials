@@ -1120,8 +1120,6 @@
     <string name="diy_sound_mode_desc">Бұл әрекет триггерлерге негізделген Дыбыс, Дірілдеу және Үнсіз режимдері арасында ауысуға мүмкіндік береді. Мазаламау режиміне кіруді талап етеді.</string>
 
     <!-- About Section -->
-    <string name="app_developer_name">Самира Виджератна</string>
-    <string name="app_description">Pixel және Android үшін әмбебап құралдар жинағы</string>
 
     <!-- Edge Lighting -->
     <string name="color_mode_system">Жүйе</string>
@@ -1360,18 +1358,6 @@
     <!-- QS / Activities -->
 
     <!-- About Section -->
-    <string name="developed_by_format">Жасақтаған %1$s
-c ❤\uFE0F ішінен \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Веб-сайт</string>
-    <string name="action_contact">Байланыс</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Сақтау</string>
-    <string name="label_other_apps">Басқа қолданбалар</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Кенеп</string>
-    <string name="app_tasks">Тапсырмалар</string>
-    <string name="app_zero">Нөл</string>
 
     <!-- Help & Guides -->
     <string name="help_guides_title">Анықтама және нұсқаулықтар</string>
@@ -3226,7 +3212,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
         <item>көмекші</item>
         <item>қуат мәзірі</item>
     </string-array>
-    <string name="app_overcast">Бұлтты</string>
     <string name="island_providers_title">Арал қолданбалары</string>
     <string name="island_provider_pair_title">Аралда %1$s рұқсат бересіз бе?</string>
     <string name="island_provider_pair_subtitle">%1$s оның мазмұнын сіздің аралыңызда көрсеткісі келеді.</string>
@@ -3237,7 +3222,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_provider_allow">Рұқсат етіңіз</string>
     <string name="island_provider_deny">Бас тарту</string>
     <string name="island_provider_pair_failed">Қолданбаға\'қосылу мүмкін болмады</string>
-    <string name="label_top_contributors">Үздік салымшылар</string>
     <string name="label_feature_credits">Үлес қосқан</string>
     <string name="contributions_count_format">%1$d жарналар</string>
     <string name="smart_pixels_disable_on_cast_title">Экранды тарату кезінде өшіру</string>
@@ -3422,12 +3406,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_clock_outline_title">Тек контур</string>
     <string name="watchface_clock_outline_desc">Мәтінді толтырудың орнына тек қаріп контурларын көрсетіңіз</string>
     <string name="watchface_clock_outline_thickness">Контурдың қалыңдығы</string>
-    <string name="app_medrop">MeDrop</string>
-    <string name="action_licenses_and_credits">Лицензиялар</string>
-    <string name="licenses_credits_title">Лицензиялар және несиелер</string>
-    <string name="licenses_credits_subtitle">Essentials-ті қуаттандыратын ашық бастапқы жобалар</string>
-    <string name="action_license">Лицензия</string>
-    <string name="action_source_code">Бастапқы код</string>
     <string name="watch_complications_title">Виджеттер</string>
     <string name="watch_complications_desc">Сағат беті виджеттерін орнату</string>
     <string name="glance_complication_label">Бір қарағанда</string>
@@ -4178,9 +4156,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="keyboard_key_backspace">Артқа өшіру</string>
     <string name="keyboard_key_return">Енгізу</string>
     <string name="content_desc_developer_avatar">Әзірлеуші аватары</string>
-    <string name="license_emojis_desc">Кіріктірілген пернетақтада қолданылатын эмодзи жинағы мен санаттары.</string>
-    <string name="license_watch_esim_desc">Сағатқа eSIM орнату кезінде профильді Pixel Watch құрылғысына жіберу және белсендіру кодын талдау.</string>
-    <string name="license_kaomoji_desc">Пернетақтадағы каомодзи жинағы және Юникод таңбаларының тіркестері.</string>
     <string name="permission_required_for">Мына мүмкіндіктерге қажет:</string>
     <string name="translation_menu_translate_instructions">Нұсқауларды аудару (%1$s)</string>
     <string name="maps_power_saving_detection_channels">Анықталатын арналар</string>
@@ -4215,7 +4190,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="user_dictionary_empty">Үйренген сөздер әлі жоқ.</string>
     <string name="user_dictionary_reset_desc">Үйренген сөздердің бәрін сөздіктен жою</string>
     <string name="content_desc_subreddit_avatar">Reddit қауымдастығының аватары</string>
-    <string name="subreddit_description">Essentials пен менің басқа қолданбаларымды талқылайтын жер. Қауымдастыққа қосылып, жобаларға үлес қосыңыз, көмек алыңыз және жаңа нәрсе үйреніңіз. ( ´ ▽ ` )ﾉ</string>
     <string name="content_desc_app_icon">Қолданба белгішесі</string>
     <string name="content_desc_pinned">Бекітілген</string>
     <string name="link_no_apps_share">Бөлісуге арналған қолданба табылмады</string>
@@ -4391,7 +4365,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="label_feature_settings">Мүмкіндік баптаулары</string>
     <string name="label_open_link">Сілтемені ашу</string>
     <string name="dream_ambience_label">Атмосфера</string>
-    <string name="app_minus">Minus</string>
     <string name="island_bond_scale_title">Камера ойығына жалғасқан арал өлшемі</string>
     <string name="island_always_bond_title">Камера ойығымен үнемі біріктіру</string>
     <string name="island_bond_keep_gap_title">Камера ойығының айналасындағы аралықты сақтау</string>

@@ -896,8 +896,6 @@
     <string name="diy_action_sound_mode">Lydmodus</string>
     <string name="diy_sound_mode_desc">Denne handlingen lar deg bytte mellom lyd-, vibrasjons- og stillemodus basert på triggere. Det krever Ikke forstyrr-tilgang.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Alt-i-ett-verktøykassen for Pixel og Android-er</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">System</string>
     <string name="color_mode_custom">Skikk</string>
@@ -1110,17 +1108,6 @@
     <string name="feature_flashlight_brightness_title">Lommelykt lysstyrke</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Utviklet av %1$s\nmed ❤\uFE0F fra \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Nettsted</string>
-    <string name="action_contact">Kontakt</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Støtte</string>
-    <string name="label_other_apps">Andre apper</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Lerret</string>
-    <string name="app_tasks">Oppgaver</string>
-    <string name="app_zero">Null</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Hjelp og veiledninger</string>
     <string name="need_more_support_reach_out">Trenger du mer støtte? Nå ut,</string>

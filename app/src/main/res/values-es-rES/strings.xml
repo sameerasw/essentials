@@ -967,8 +967,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="diy_action_sound_mode">Modo de sonido</string>
     <string name="diy_sound_mode_desc">Esta acción permite cambiar entre los modos Sonido, Vibración y Silencio según los desencadenantes. Requiere acceso a No molestar.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">La caja de herramientas todo en uno para tu Pixel y tus Android</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Sistema</string>
     <string name="color_mode_custom">Personalizado</string>
@@ -1191,17 +1189,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="feature_flashlight_brightness_title">Brillo de la linterna</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Desarrollado por %1$s\ncon ❤\uFE0F de \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Sitio web</string>
-    <string name="action_contact">Contacto</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Apoyar</string>
-    <string name="label_other_apps">Otras aplicaciones</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Ayuda y guías</string>
     <string name="need_more_support_reach_out">¿Necesitas más ayuda? Ponte en contacto,</string>

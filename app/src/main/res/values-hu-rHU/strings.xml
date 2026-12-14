@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Hang mód</string>
     <string name="diy_sound_mode_desc">Ez a művelet lehetővé teszi a Hang, Rezgés és Néma üzemmódok közötti váltást triggerek alapján. Ne zavarjanak hozzáférést igényel.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">A többfunkciós eszköztár Pixel és Android készülékekhez</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Rendszer</string>
     <string name="color_mode_custom">Szokás</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Zseblámpa fényereje</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Fejlesztője: %1$s\na ❤\uFE0F feladó \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Weboldal</string>
-    <string name="action_contact">Érintkezés</string>
-    <string name="action_telegram">Távirat</string>
-    <string name="action_support">Támogatás</string>
-    <string name="label_other_apps">Egyéb alkalmazások</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Vászon</string>
-    <string name="app_tasks">Feladatok</string>
-    <string name="app_zero">Nulla</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Súgó és útmutatók</string>
     <string name="need_more_support_reach_out">További támogatásra van szüksége? Nyújtsa ki a kezét,</string>

@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Ljudläge</string>
     <string name="diy_sound_mode_desc">Den här åtgärden gör det möjligt att växla mellan lägena Ljud, Vibration och Tyst baserat på utlösare. Det kräver Stör ej-åtkomst.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Allt-i-ett-verktygslådan för din Pixel och Androids</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">System</string>
     <string name="color_mode_custom">Beställnings</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Ficklampans ljusstyrka</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Utvecklad av %1$s\nmed ❤\uFE0F från \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Webbplats</string>
-    <string name="action_contact">Kontakta</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Stöd</string>
-    <string name="label_other_apps">Andra appar</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Help &amp; Guides</string>
     <string name="need_more_support_reach_out">Behöver du mer support? Sträcka ut,</string>

@@ -914,8 +914,6 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="diy_action_sound_mode">Ses Modu</string>
     <string name="diy_sound_mode_desc">Bu eylem, tetikleyicilere bağlı olarak Ses, Titreşim ve Sessiz modları arasında geçiş yapılmasına olanak tanır. Rahatsız Etmeyin erişimi gerektirir.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Pixel ve Android cihazlarınız için hepsi bir arada araç kutusu</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Sistem</string>
     <string name="color_mode_custom">Gelenek</string>
@@ -1128,17 +1126,6 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="feature_flashlight_brightness_title">El Feneri Parlaklığı</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">%1$s tarafından\n❤\uFE0F ile \uD83C\uDDF1\uD83C\uDDF0\'de geliştirildi</string>
-    <string name="action_website">Web sitesi</string>
-    <string name="action_contact">İletişim</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Destek</string>
-    <string name="label_other_apps">Diğer Uygulamalar</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Yardım &amp; Kılavuzlar</string>
     <string name="need_more_support_reach_out">Daha fazla desteğe mi ihtiyacınız var? Ulaş,</string>
@@ -2244,10 +2231,6 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="label_developer_options">Geliştirici Seçenekleri</string>
     <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
     <string name="auto_backup_title">Otomatik yedekleme yapılandırmaları</string>
-    <string name="action_licenses_and_credits">Lisanslar</string>
-    <string name="label_top_contributors">En Çok Katkıda Bulunanlar, Teşekkürler!</string>
-    <string name="subreddit_description">Essentials ve benim geliştirdiğim diğer uygulamalar hakkında konuşabileceğimiz bir yer. Topluluğa katılın, projelere katkıda bulunun, yardım alın ve bir iki şey öğrenin. 
-( ´ ▽ ` )ﾉ</string>
     <string name="translation_logged_in_as">%1$s olarak oturum açıldı</string>
     <string name="setting_privileged_mode_title">Ayrıcalıklı erişim</string>
     <string name="settings_permissions_all">Tüm izinler</string>

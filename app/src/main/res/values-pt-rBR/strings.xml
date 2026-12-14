@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Modo de som</string>
     <string name="diy_sound_mode_desc">Esta ação permite alternar entre os modos Som, Vibração e Silêncio com base nos gatilhos. Requer acesso Não perturbe.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">A caixa de ferramentas completa para Pixel e Androids</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Sistema</string>
     <string name="color_mode_custom">Personalizado</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Brilho da lanterna</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Desenvolvido por %1$s\ncom ❤\uFE0F de \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Site</string>
-    <string name="action_contact">Contato</string>
-    <string name="action_telegram">Telegrama</string>
-    <string name="action_support">Apoiar</string>
-    <string name="label_other_apps">Outros aplicativos</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Tela</string>
-    <string name="app_tasks">Tarefas</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Ajuda e guias</string>
     <string name="need_more_support_reach_out">Precisa de mais suporte? Estenda a mão,</string>

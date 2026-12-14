@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">サイレントモード</string>
     <string name="diy_sound_mode_desc">この操作により、トリガーに基づいてサイレントオフ、バイブレーション、サイレントを切り替えることができます。マナーモードへのアクセス権が必要です。</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">あなたのPixelとAndroidのオールインワンツールボックス</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">システム</string>
     <string name="color_mode_custom">カスタム</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">ライトの明るさ</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">制作者 %1$s\n with ❤\uFE0F from \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">ウェブサイト</string>
-    <string name="action_contact">お問い合わせ</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">サポート</string>
-    <string name="label_other_apps">その他のアプリ</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">ヘルプ&amp;ガイド</string>
     <string name="need_more_support_reach_out">さらにサポートが必要ですか？</string>

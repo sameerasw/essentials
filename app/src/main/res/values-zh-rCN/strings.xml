@@ -1103,8 +1103,6 @@
     <string name="diy_sound_mode_desc">此操作允许根据触发器在响铃、振动和静音模式之间切换。需要勿扰模式访问权限。</string>
 
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">你的 Pixel 和 Android 设备的一体化工具箱</string>
 
     <!-- Edge Lighting -->
     <string name="color_mode_system">系统</string>
@@ -1343,17 +1341,6 @@
     <!-- QS / Activities -->
 
     <!-- About Section -->
-    <string name="developed_by_format">由 %1$s 开发\n来自 \uD83C\uDDF1\uD83C\uDDF0 的 ❤\uFE0F</string>
-    <string name="action_website">网站</string>
-    <string name="action_contact">联系</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">支持</string>
-    <string name="label_other_apps">其他应用</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
 
     <!-- Help & Guides -->
     <string name="help_guides_title">帮助与指南</string>

@@ -896,8 +896,6 @@
     <string name="diy_action_sound_mode">Lydtilstand</string>
     <string name="diy_sound_mode_desc">Denne handling gør det muligt at skifte mellem lyd, vibration og lydløs tilstand baseret på triggere. Det kræver Forstyr ikke-adgang.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Alt-i-én-værktøjskassen til dine Pixel og Androids</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">System</string>
     <string name="color_mode_custom">Skik</string>
@@ -1110,17 +1108,6 @@
     <string name="feature_flashlight_brightness_title">Lommelygte lysstyrke</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Udviklet af %1$s\nmed ❤\uFE0F fra \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Hjemmeside</string>
-    <string name="action_contact">Kontakte</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Støtte</string>
-    <string name="label_other_apps">Andre apps</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Lærred</string>
-    <string name="app_tasks">Opgaver</string>
-    <string name="app_zero">Nul</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Hjælp og vejledninger</string>
     <string name="need_more_support_reach_out">Har du brug for mere support? Ræk ud,</string>

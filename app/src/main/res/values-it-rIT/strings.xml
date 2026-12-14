@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Modalità audio</string>
     <string name="diy_sound_mode_desc">Questa azione consente di passare tra le modalità Suono, Vibrazione e Silenzioso in base ai trigger. Richiede l\'accesso Non disturbare.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">La suite di strumenti tutto in uno per Pixel e Android</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Sistema</string>
     <string name="color_mode_custom">Personalizzato</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Luminosità della torcia</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Sviluppato da %1$s\ncon ❤\uFE0F da \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Sito web</string>
-    <string name="action_contact">Contatti</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Sostieni</string>
-    <string name="label_other_apps">Altre app</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Area di disegno</string>
-    <string name="app_tasks">Attività</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Aiuto e guide</string>
     <string name="need_more_support_reach_out">Serve altro aiuto? Contattaci,</string>

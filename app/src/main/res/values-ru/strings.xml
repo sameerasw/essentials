@@ -908,8 +908,6 @@
     <string name="diy_action_sound_mode">Звуковой режим</string>
     <string name="diy_sound_mode_desc">Это действие позволяет переключаться между режимами «Звук», «Вибрация» и «Без звука» на основе триггеров. Требуется доступ к режиму «Не беспокоить».</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Универсальный набор инструментов для вашего Pixel и Android</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Система</string>
     <string name="color_mode_custom">Кастомный</string>
@@ -1122,17 +1120,6 @@
     <string name="feature_flashlight_brightness_title">Яркость фонарика</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Разработано %1$s\nс ❤\uFE0F из \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Веб-сайт</string>
-    <string name="action_contact">Контакт</string>
-    <string name="action_telegram">Телеграм</string>
-    <string name="action_support">Поддерживать</string>
-    <string name="label_other_apps">Другие приложения</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Помощь и руководства</string>
     <string name="need_more_support_reach_out">Нужна дополнительная помощь? Обратитесь к нам,</string>
@@ -2204,7 +2191,6 @@
     <string name="label_adjust_brightness_factor">Фактор корректировки яркости </string>
     <string name="about_desc_haptics">Переключите вибрацию системы и сенсорную обратную связь вместе. Требуется разрешение на изменение настроек системы. </string>
     <string name="tile_haptics">Вибрация</string>
-    <string name="app_overcast">Overcast</string>
     <string name="island_media_use_art_color_title">Акцентный цвет обложки альбома</string>
     <string name="island_media_player_style_title">Стиль плеера</string>
     <string name="debug_ui_margin_overlay_title">Отладочное наложение полей пользовательского интерфейса</string>
@@ -2349,8 +2335,6 @@
     <string name="btn_export_config">Экспортировать Конфиг </string>
     <string name="settings_translations_section">Переводы</string>
     <string name="translation_logged_in_as">Вход в систему как %1$s</string>
-    <string name="subreddit_description">Это место для обсуждения Essentials и других моих приложений. Присоединяйтесь к сообществу, вносите свой вклад в проекты, получайте помощь и узнавайте что-нибудь новое. ( ´ ▽ ` )ﾉ</string>
-    <string name="label_top_contributors">Лучшие авторы</string>
     <string name="label_notify_new_updates">Уведомлять о новых обновлениях </string>
     <string name="settings_section_customizations">Кастомизация</string>
     <string name="settings_section_permissions">Разрешения </string>
@@ -2487,7 +2471,6 @@
     <string name="island_brief_options_title">Краткие варианты</string>
     <string name="status_glance_section_position">Позиция</string>
     <string name="status_glance_section_what_to_show">Что показать</string>
-    <string name="action_licenses_and_credits">Лицензии</string>
     <string name="label_developer_options">Параметры разработчика</string>
     <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
     <string name="btn_grant_all_permissions">Предоставить все разрешения</string>

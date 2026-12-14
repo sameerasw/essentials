@@ -1747,8 +1747,8 @@
     <string name="diy_set_keyboard_switch_failed">Keyboard switching failed: %1$s</string>
 
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">The all-in-one toolbox for your Pixel and Androids</string>
+    <string name="app_developer_name" translatable="false">Sameera Wijerathna</string>
+    <string name="app_description" translatable="false">The all-in-one toolbox for your Pixel and Androids</string>
 
     <!-- Edge Lighting -->
     <string name="color_mode_system">System</string>
@@ -2007,13 +2007,13 @@
     <!-- QS / Activities -->
 
     <!-- About Section -->
-    <string name="developed_by_format">Developed by %1$s\nwith ❤\uFE0F from \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Website</string>
-    <string name="action_contact">Contact</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Support</string>
-    <string name="label_other_apps">Other Apps</string>
-    <string name="app_overcast">Overcast</string>
+    <string name="developed_by_format" translatable="false">Developed by %1$s\nwith ❤\uFE0F from \uD83C\uDDF1\uD83C\uDDF0</string>
+    <string name="action_website" translatable="false">Website</string>
+    <string name="action_contact" translatable="false">Contact</string>
+    <string name="action_telegram" translatable="false">Telegram</string>
+    <string name="action_support" translatable="false">Support</string>
+    <string name="label_other_apps" translatable="false">Other Apps</string>
+    <string name="app_overcast" translatable="false">Overcast</string>
     <string name="island_providers_title">Island apps</string>
     <string name="island_provider_pair_title">Allow %1$s on the island?</string>
     <string name="island_provider_pair_subtitle">%1$s wants to show its content on your island.</string>
@@ -2025,14 +2025,14 @@
     <string name="island_provider_deny">Deny</string>
     <string name="island_provider_pair_failed">Couldn\'t connect to the app</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_minus">Minus</string>
-    <string name="app_synced">Synced</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
-    <string name="label_top_contributors">Top Contributors</string>
+    <string name="app_airsync" translatable="false">AirSync</string>
+    <string name="app_minus" translatable="false">Minus</string>
+    <string name="app_synced" translatable="false">Synced</string>
+    <string name="app_zenzero" translatable="false">ZenZero</string>
+    <string name="app_canvas" translatable="false">Canvas</string>
+    <string name="app_tasks" translatable="false">Tasks</string>
+    <string name="app_zero" translatable="false">Zero</string>
+    <string name="label_top_contributors" translatable="false">Top Contributors</string>
     <string name="label_feature_credits">Contributed by</string>
     <string name="contributions_count_format">%1$d contributions</string>
 
@@ -3064,12 +3064,12 @@
     <string name="watchface_clock_outline_title">Outline only</string>
     <string name="watchface_clock_outline_desc">Show only font outlines instead of filled text</string>
     <string name="watchface_clock_outline_thickness">Outline thickness</string>
-    <string name="app_medrop">MeDrop</string>
-    <string name="action_licenses_and_credits">Licenses</string>
-    <string name="licenses_credits_title">Licenses &amp; Credits</string>
-    <string name="licenses_credits_subtitle">Open source projects powering Essentials</string>
-    <string name="action_license">License</string>
-    <string name="action_source_code">Source Code</string>
+    <string name="app_medrop" translatable="false">MeDrop</string>
+    <string name="action_licenses_and_credits" translatable="false">Licenses</string>
+    <string name="licenses_credits_title" translatable="false">Licenses &amp; Credits</string>
+    <string name="licenses_credits_subtitle" translatable="false">Open source projects powering Essentials</string>
+    <string name="action_license" translatable="false">License</string>
+    <string name="action_source_code" translatable="false">Source Code</string>
     <string name="watch_complications_title">Complications</string>
     <string name="watch_complications_desc">Customize complication widgets</string>
     <string name="glance_complication_label">At a Glance</string>
@@ -3977,9 +3977,9 @@
     <string name="keyboard_key_backspace">Backspace</string>
     <string name="keyboard_key_return">Return</string>
     <string name="content_desc_developer_avatar">Developer avatar</string>
-    <string name="license_emojis_desc">Comprehensive emoji dataset and categorization used in the built-in keyboard.</string>
-    <string name="license_watch_esim_desc">Pixel Watch eSIM handoff and activation code parsing used for the watch eSIM installer.</string>
-    <string name="license_kaomoji_desc">Kaomoji dataset and unicode character combinations for keyboard kaomojis.</string>
+    <string name="license_emojis_desc" translatable="false">Comprehensive emoji dataset and categorization used in the built-in keyboard.</string>
+    <string name="license_watch_esim_desc" translatable="false">Pixel Watch eSIM handoff and activation code parsing used for the watch eSIM installer.</string>
+    <string name="license_kaomoji_desc" translatable="false">Kaomoji dataset and unicode character combinations for keyboard kaomojis.</string>
     <string name="permission_required_for">Required for:</string>
     <string name="translation_menu_translate_instructions">Translate Instructions (%1$s)</string>
     <string name="maps_power_saving_detection_channels">Detection Channels</string>
@@ -4014,7 +4014,7 @@
     <string name="user_dictionary_empty">No words learned yet.</string>
     <string name="user_dictionary_reset_desc">Delete all learned words from dictionary</string>
     <string name="content_desc_subreddit_avatar">Subreddit avatar</string>
-    <string name="subreddit_description">A place to discuss about Essentials and other apps by me. Join the community and contribute to the projects, get help and learn a thing or two. ( ´ ▽ ` )ﾉ</string>
+    <string name="subreddit_description" translatable="false">A place to discuss about Essentials and other apps by me. Join the community and contribute to the projects, get help and learn a thing or two. ( ´ ▽ ` )ﾉ</string>
     <string name="content_desc_app_icon">App icon</string>
     <string name="content_desc_pinned">Pinned</string>
     <string name="link_no_apps_share">No apps found to share with</string>

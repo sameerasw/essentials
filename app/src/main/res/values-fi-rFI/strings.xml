@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Äänitila</string>
     <string name="diy_sound_mode_desc">Tämä toiminto mahdollistaa vaihtamisen Ääni-, Värinä- ja Äänetön-tilojen välillä liipaisujen perusteella. Se vaatii Älä häiritse -tilan.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">All-in-one-työkalupakki Pixel- ja Android-laitteille</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Järjestelmä</string>
     <string name="color_mode_custom">Mukautettu</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Taskulamppujen kirkkaus</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Kehittäjä %1$s\nyhdessä ❤\uFE0F  alkaen \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Verkkosivusto</string>
-    <string name="action_contact">Ota yhteyttä</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Tukea</string>
-    <string name="label_other_apps">Muut sovellukset</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Kangas</string>
-    <string name="app_tasks">Tehtävät</string>
-    <string name="app_zero">Nolla</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Ohjeet ja oppaat</string>
     <string name="need_more_support_reach_out">Tarvitsetko lisää tukea? Ojenna kätesi,</string>

@@ -896,8 +896,6 @@
     <string name="diy_action_sound_mode">Modalità audio</string>
     <string name="diy_sound_mode_desc">Questa azione consente di passare tra le modalità Suono, Vibrazione e Silenzioso in base ai trigger. Richiede l\'accesso Non disturbare.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">La cassetta degli attrezzi tutto in uno per Pixel e Android</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Sistema</string>
     <string name="color_mode_custom">Costume</string>
@@ -1110,18 +1108,6 @@
     <string name="feature_flashlight_brightness_title">Luminosità della torcia</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Sviluppato da %1$s
-con il ❤️ da 🇱🇰</string>
-    <string name="action_website">Sito web</string>
-    <string name="action_contact">Contatto</string>
-    <string name="action_telegram">Telegramma</string>
-    <string name="action_support">Supporta</string>
-    <string name="label_other_apps">Altre app</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Tela</string>
-    <string name="app_tasks">Compiti</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Aiuto e guide</string>
     <string name="need_more_support_reach_out">Hai bisogno di più supporto? Contattami,</string>
@@ -1897,7 +1883,6 @@ con il ❤️ da 🇱🇰</string>
     <string name="btn_clear_search_history">Elimina cronologia di ricerca</string>
     <string name="label_developer_options">Opzioni Sviluppatore</string>
     <string name="setting_show_whats_new_title">Indica cosa c\'è di nuovo per la giornata</string>
-    <string name="action_licenses_and_credits">Licenze</string>
     <string name="external_control_token_title">Token controllo esterno</string>
     <string name="shizuku_auth_token_label">Token autorizz. Shizuku</string>
     <string name="setting_privileged_mode_title">Accesso privilegiato</string>
@@ -1938,10 +1923,8 @@ con il ❤️ da 🇱🇰</string>
     <string name="settings_translations_section">Traduzioni</string>
     <string name="permission_required_for">Richiesto per:</string>
     <string name="btn_reset_update_note">Reimposta note aggiornamenti</string>
-    <string name="label_top_contributors">Contributori Migliori</string>
     <string name="settings_section_permissions">Autorizzazioni</string>
     <string name="settings_section_customizations">Personalizzazione</string>
-    <string name="subreddit_description">Un luogo dove discutere di Essentials e di altre app create da me. Unisciti alla community e contribuisci ai progetti, ricevi aiuto e impara qualcosa di nuovo. ( ´ ▽ ` )ﾉ</string>
     <string name="settings_genai_automation_desc">Utilizza Gemini Nano sul dispositivo per creare automazioni a partire dalle descrizioni</string>
     <string name="action_reset_snooze">Reimposta Opzioni di Posticipo</string>
     <string name="sound_mode_use_shizuku_desc">Utilizza Shizuku per impostare la modalità suoneria senza attivare Non Disturbare</string>

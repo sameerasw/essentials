@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Звуковой режим</string>
     <string name="diy_sound_mode_desc">Это действие позволяет переключаться между режимами «Звук», «Вибрация» и «Без звука» на основе триггеров. Требуется доступ к режиму «Не беспокоить».</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Универсальный набор инструментов для вашего Pixel и Android</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Система</string>
     <string name="color_mode_custom">Кастомный</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Яркость фонарика</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Разработано %1$s\nс ❤\uFE0F из \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Веб-сайт</string>
-    <string name="action_contact">Контакт</string>
-    <string name="action_telegram">Телеграм</string>
-    <string name="action_support">Поддерживать</string>
-    <string name="label_other_apps">Другие приложения</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Помощь и руководства</string>
     <string name="need_more_support_reach_out">Нужна дополнительная помощь? Обратитесь к нам,</string>

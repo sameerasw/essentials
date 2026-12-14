@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Режим звука</string>
     <string name="diy_sound_mode_desc">Ова радња омогућава пребацивање између режима звука, вибрације и тихог на основу окидача. Захтева приступ Не узнемиравај.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Самеера Вијератхна</string>
-    <string name="app_description">Све-у-једном кутија са алаткама за ваш Пикел и Андроид</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Систем</string>
     <string name="color_mode_custom">Цустом</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Осветљеност лампе</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Девелопед би %1$s\nса ❤\uFE0F из \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Вебсите</string>
-    <string name="action_contact">Контакт</string>
-    <string name="action_telegram">Телеграм</string>
-    <string name="action_support">Подршка</string>
-    <string name="label_other_apps">Друге апликације</string>
-    <string name="app_airsync">АирСинц</string>
-    <string name="app_zenzero">ЗенЗеро</string>
-    <string name="app_canvas">Цанвас</string>
-    <string name="app_tasks">Задаци</string>
-    <string name="app_zero">Зеро</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Помоћ и водичи</string>
     <string name="need_more_support_reach_out">Треба вам више подршке? пружи руку,</string>

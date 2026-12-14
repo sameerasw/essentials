@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Режим звуку</string>
     <string name="diy_sound_mode_desc">Ця дія дозволяє перемикатися між режимами звуку, вібрації та беззвучного режиму на основі тригерів. Для цього потрібен доступ до режиму «Не турбувати».</string>
     <!-- About Section -->
-    <string name="app_developer_name">Самера Вієратна</string>
-    <string name="app_description">Універсальний інструментарій для ваших Pixel та Android</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">система</string>
     <string name="color_mode_custom">Custom</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Яскравість ліхтарика</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Розроблено %1$s\nз ❤\uFE0F від \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Веб-сайт</string>
-    <string name="action_contact">контакт</string>
-    <string name="action_telegram">Телеграма</string>
-    <string name="action_support">Підтримка</string>
-    <string name="label_other_apps">Інші програми</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Полотно</string>
-    <string name="app_tasks">Завдання</string>
-    <string name="app_zero">Нуль</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Довідка та посібники</string>
     <string name="need_more_support_reach_out">Потрібна додаткова підтримка? простягни руку,</string>

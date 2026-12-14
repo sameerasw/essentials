@@ -896,8 +896,6 @@
     <string name="diy_action_sound_mode">Λειτουργία ήχου</string>
     <string name="diy_sound_mode_desc">Αυτή η ενέργεια επιτρέπει την εναλλαγή μεταξύ των λειτουργιών ήχου, δόνησης και αθόρυβης λειτουργίας με βάση τους κανόνες ενεργοποίησης. Απαιτεί πρόσβαση στο Do Not Disturb.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Η εργαλειοθήκη all-in-one για τα Pixel και τα Android σας</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Σύστημα</string>
     <string name="color_mode_custom">Εθιμο</string>
@@ -1110,17 +1108,6 @@
     <string name="feature_flashlight_brightness_title">Φωτεινότητα φακού</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Αναπτύχθηκε από %1$s\nμε ❤\uFE0F από \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Δικτυακός τόπος</string>
-    <string name="action_contact">Επαφή</string>
-    <string name="action_telegram">Τηλεγράφημα</string>
-    <string name="action_support">Υποστήριξη</string>
-    <string name="label_other_apps">Άλλες εφαρμογές</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Καμβάς</string>
-    <string name="app_tasks">Καθήκοντα</string>
-    <string name="app_zero">Μηδέν</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Βοήθεια &amp; Οδηγοί</string>
     <string name="need_more_support_reach_out">Χρειάζεστε περισσότερη υποστήριξη; Απλώνω,</string>
