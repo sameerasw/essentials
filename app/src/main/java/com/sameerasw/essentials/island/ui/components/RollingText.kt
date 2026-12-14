@@ -9,6 +9,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -16,11 +17,15 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import com.sameerasw.essentials.island.ui.IslandTextStyles
+import kotlin.math.roundToInt
 
 @Composable
 fun RollingText(text: String, modifier: Modifier = Modifier, style: TextStyle = IslandTextStyles.compact) {
@@ -28,6 +33,9 @@ fun RollingText(text: String, modifier: Modifier = Modifier, style: TextStyle = 
     val rollDown = tracker.update(text)
     val direction = if (text.isRtlText()) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        val measurer = rememberTextMeasurer()
+        val resolvedStyle = LocalTextStyle.current.merge(style)
+        val line = measurer.measure(text, resolvedStyle, maxLines = 1, softWrap = false)
         Row(modifier.clipToBounds()) {
             text.forEachIndexed { index, char ->
                 key(text.length - index) {
@@ -41,7 +49,20 @@ fun RollingText(text: String, modifier: Modifier = Modifier, style: TextStyle = 
                                 .using(SizeTransform(clip = true))
                         },
                         label = "roll",
-                    ) { Text(it.toString(), style = style) }
+                    ) {
+                        Text(
+                            it.toString(),
+                            style = style,
+                            // Fallback fonts can have different metrics. Keep every animated cell
+                            // on the full line's baseline without inheriting the slide offset.
+                            modifier = Modifier.layout { measurable, constraints ->
+                                val glyph = measurable.measure(constraints)
+                                layout(glyph.width, line.size.height) {
+                                    glyph.placeRelative(0, line.firstBaseline.roundToInt() - glyph[FirstBaseline])
+                                }
+                            },
+                        )
+                    }
                 }
             }
         }
