@@ -2140,4 +2140,5 @@
     <string name="wear_update_installing">Installerer på klokken…</string>
     <string name="wear_update_done">Klokken er oppdatert</string>
     <string name="wear_update_failed">Kunne ikke oppdatere klokken</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

@@ -2216,4 +2216,5 @@ con il ❤️ da 🇱🇰</string>
     <string name="wear_update_installing">Installazione sull\'orologio…</string>
     <string name="wear_update_done">Orologio aggiornato</string>
     <string name="wear_update_failed">Aggiornamento dell\'orologio non riuscito</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

@@ -2527,4 +2527,5 @@
     <string name="wear_update_installing">正在手表上安装…</string>
     <string name="wear_update_done">手表已更新</string>
     <string name="wear_update_failed">手表更新失败</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

@@ -2140,4 +2140,5 @@
     <string name="wear_update_installing">Instalowanie na zegarku…</string>
     <string name="wear_update_done">Zegarek zaktualizowany</string>
     <string name="wear_update_failed">Nie udało się zaktualizować zegarka</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

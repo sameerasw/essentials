@@ -2140,4 +2140,5 @@
     <string name="wear_update_installing">Ini-install sa relo…</string>
     <string name="wear_update_done">Na-update ang relo</string>
     <string name="wear_update_failed">Hindi na-update ang relo</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

@@ -2140,4 +2140,5 @@
     <string name="wear_update_installing">Installerer på ur…</string>
     <string name="wear_update_done">Uret er opdateret</string>
     <string name="wear_update_failed">Opdatering af ur mislykkedes</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

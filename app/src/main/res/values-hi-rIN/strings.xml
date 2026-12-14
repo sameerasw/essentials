@@ -2140,4 +2140,5 @@
     <string name="wear_update_installing">वॉच पर इंस्टॉल हो रहा है…</string>
     <string name="wear_update_done">वॉच अपडेट हो गई</string>
     <string name="wear_update_failed">वॉच अपडेट नहीं हो सकी</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

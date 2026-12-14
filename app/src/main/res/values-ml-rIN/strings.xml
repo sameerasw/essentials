@@ -2140,4 +2140,5 @@
     <string name="wear_update_installing">വാച്ചിൽ ഇൻസ്റ്റാൾ ചെയ്യുന്നു…</string>
     <string name="wear_update_done">വാച്ച് അപ്‌ഡേറ്റ് ചെയ്തു</string>
     <string name="wear_update_failed">വാച്ച് അപ്‌ഡേറ്റ് പരാജയപ്പെട്ടു</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

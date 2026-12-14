@@ -2140,4 +2140,5 @@
     <string name="wear_update_installing">ঘড়িতে ইনস্টল হচ্ছে…</string>
     <string name="wear_update_done">ঘড়ি আপডেট হয়েছে</string>
     <string name="wear_update_failed">ঘড়ি আপডেট ব্যর্থ হয়েছে</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

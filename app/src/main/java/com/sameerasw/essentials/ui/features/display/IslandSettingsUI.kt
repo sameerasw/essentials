@@ -778,6 +778,16 @@ fun IslandSettingsUI(
                             modifier = Modifier.highlight("island_media_show_like", highlightSetting),
                         )
                         IconToggleItem(
+                            iconRes = R.drawable.rounded_widgets_24,
+                            title = stringResource(R.string.island_media_show_other_actions_title),
+                            isChecked = viewModel.isIslandMediaShowOtherActions.value,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.setIslandMediaShowOtherActions(checked)
+                            },
+                            modifier = Modifier.highlight("island_media_show_other_actions", highlightSetting),
+                        )
+                        IconToggleItem(
                             iconRes = R.drawable.rounded_palette_24,
                             title = stringResource(R.string.island_media_use_art_color_title),
                             isChecked = viewModel.isIslandMediaUseArtColor.value,

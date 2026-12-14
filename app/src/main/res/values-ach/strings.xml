@@ -1887,4 +1887,5 @@
     <string name="wear_update_installing">Installing on watch…</string>
     <string name="wear_update_done">Watch updated</string>
     <string name="wear_update_failed">Watch update failed</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

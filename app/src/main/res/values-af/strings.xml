@@ -1887,4 +1887,5 @@
     <string name="wear_update_installing">Installeer tans op horlosie…</string>
     <string name="wear_update_done">Horlosie opgedateer</string>
     <string name="wear_update_failed">Horlosie-opdatering het misluk</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

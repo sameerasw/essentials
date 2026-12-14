@@ -2168,6 +2168,7 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_media_keep_when_paused_title">Duraklatıldığında da aktif tut</string>
     <string name="island_media_show_previous_title">Önceki parça düğmesini göster</string>
     <string name="island_media_show_like_title">\"Beğen\" düğmesini göster</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
     <string name="island_media_use_art_color_title">Albüm resmi rengine göre kişiselleştir</string>
     <string name="island_media_player_style_title">Oynatıcı stili</string>
     <string name="notification_lighting_ripple_sparkle_title">Işıltı</string>

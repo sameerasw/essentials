@@ -22,6 +22,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -80,6 +82,12 @@ class MediaActions(
     val progress: () -> Float,
     val canSeek: () -> Boolean = { false },
     val seekTo: (Float) -> Unit = {},
+    val extras: List<MediaExtraAction> = emptyList(),
+)
+
+class MediaExtraAction(
+    val icon: Bitmap,
+    val onClick: () -> Unit,
 )
 
 class MediaSnapshot(
@@ -247,24 +255,37 @@ fun MediaExpanded(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
+        val extraButtons: @Composable (Dp, Dp) -> Unit = { buttonSize, iconSize ->
+            actions.extras.forEach { extra ->
+                ExtraButton(extra.icon, accent, buttonSize, iconSize) {
+                    scope.keepAlive()
+                    extra.onClick()
+                }
+            }
+        }
+        val splitControls = style != MediaPlayerStyle.Tall && actions.extras.isNotEmpty()
+        val heart: @Composable () -> Unit = {
+            actions.like?.let { like -> HeartButton(liked = liked, fill = accent, onClick = like) }
+        }
+        val controlsRow: @Composable () -> Unit = {
+            Row(
+                modifier = Modifier
+                    .height(32.dp)
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                actions.previous?.let { previous ->
+                    SkipButton(R.drawable.rounded_skip_previous_24, buttonContainer, canSkipBack, previous)
+                }
+                Box(Modifier.weight(1f)) { seekBar() }
+                SkipButton(R.drawable.rounded_skip_next_24, buttonContainer, canSkipForward, actions.next)
+            }
+        }
         val details: @Composable ColumnScope.() -> Unit = {
             if (style == MediaPlayerStyle.ArtControls) {
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
-                ) {
-                    actions.like?.let { like ->
-                        HeartButton(
-                            liked = liked,
-                            fill = accent,
-                            onClick = like,
-                            modifier = Modifier.align(if (spec.growDirection < 0) Alignment.TopStart else Alignment.TopEnd),
-                        )
-                    }
+                val titleBlock: @Composable () -> Unit = {
                     Column(
                         Modifier
-                            .align(Alignment.BottomStart)
                             .fillMaxWidth()
                             .padding(start = 4.dp, bottom = 6.dp),
                     ) {
@@ -276,34 +297,71 @@ fun MediaExpanded(
                         )
                     }
                 }
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                ) {
+                    if (!splitControls) {
+                        Box(Modifier.align(if (spec.growDirection < 0) Alignment.TopStart else Alignment.TopEnd)) { heart() }
+                    }
+                    Column(Modifier.align(Alignment.BottomStart).fillMaxWidth()) {
+                        if (splitControls) {
+                            Row(
+                                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                heart()
+                                extraButtons(36.dp, 22.dp)
+                            }
+                            Spacer(Modifier.height(10.dp))
+                        }
+                        titleBlock()
+                    }
+                }
             } else {
-                Row(
+                Column(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxWidth()
-                        .padding(start = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .fillMaxWidth(),
+                    verticalArrangement = Arrangement.Center,
                 ) {
-                    Column(Modifier.weight(1f)) {
-                        titleText()
-                        MarqueeText(
-                            text = artist,
-                            style = IslandTextStyles.body,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                    Spacer(Modifier.size(8.dp))
-                    PlayerButton(
-                        onClick = actions.playPause,
-                        container = buttonContainer,
-                        modifier = Modifier.size(width = 64.dp, height = 48.dp),
-                    ) {
-                        AnimatedContent(
-                            targetState = playing,
-                            transitionSpec = { fadeIn(IslandMotion.contentIn()) togetherWith fadeOut(IslandMotion.contentOut()) },
-                            label = "playPause",
+                    if (splitControls) {
+                        Row(
+                            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            ButtonGlyph(if (it) R.drawable.rounded_pause_24 else R.drawable.rounded_play_arrow_24, buttonInk, 28.dp)
+                            extraButtons(36.dp, 22.dp)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            titleText()
+                            MarqueeText(
+                                text = artist,
+                                style = IslandTextStyles.body,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                        Spacer(Modifier.size(8.dp))
+                        PlayerButton(
+                            onClick = actions.playPause,
+                            container = buttonContainer,
+                            modifier = Modifier.size(width = 64.dp, height = 48.dp),
+                        ) {
+                            AnimatedContent(
+                                targetState = playing,
+                                transitionSpec = { fadeIn(IslandMotion.contentIn()) togetherWith fadeOut(IslandMotion.contentOut()) },
+                                label = "playPause",
+                            ) {
+                                ButtonGlyph(if (it) R.drawable.rounded_pause_24 else R.drawable.rounded_play_arrow_24, buttonInk, 28.dp)
+                            }
                         }
                     }
                 }
@@ -325,19 +383,22 @@ fun MediaExpanded(
                     if (artOnEnd) Spacer(Modifier.weight(1f))
                 }
                 details()
-                Row(
-                    modifier = Modifier
-                        .height(32.dp)
-                        .fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    actions.previous?.let { previous ->
-                        SkipButton(R.drawable.rounded_skip_previous_24, buttonContainer, canSkipBack, previous)
-                    }
-                    Box(Modifier.weight(1f)) { seekBar() }
-                    SkipButton(R.drawable.rounded_skip_next_24, buttonContainer, canSkipForward, actions.next)
-                }
+                if (!splitControls) controlsRow()
             }
+        }
+        val extraRow: @Composable (Dp) -> Unit = { rowHeight ->
+            ConnectedButtonRow(
+                height = rowHeight,
+                items = actions.extras.map { extra ->
+                    ConnectedItem({
+                        scope.keepAlive()
+                        extra.onClick()
+                    }) {
+                        Icon(extra.icon.asImageBitmap(), contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+                    }
+                },
+                container = accent.copy(alpha = 0.16f),
+            )
         }
         if (style == MediaPlayerStyle.Tall) {
             val playPauseContainer = accent
@@ -412,6 +473,10 @@ fun MediaExpanded(
                         seekBar()
                         Spacer(Modifier.height(4.dp))
                         controls(44.dp)
+                        if (actions.extras.isNotEmpty()) {
+                            Spacer(Modifier.height(4.dp))
+                            extraRow(44.dp)
+                        }
                     }
                 }
             } else {
@@ -442,23 +507,33 @@ fun MediaExpanded(
                     seekBar()
                     Spacer(Modifier.height(4.dp))
                     controls(52.dp)
+                    if (actions.extras.isNotEmpty()) {
+                        Spacer(Modifier.height(4.dp))
+                        extraRow(52.dp)
+                    }
                 }
             }
-        } else Row(
+        } else Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(spec.expandedOutset)
                 .padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (artOnEnd) {
-                info()
-                artBlock()
-            } else {
-                artBlock()
-                info()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                if (artOnEnd) {
+                    info()
+                    artBlock()
+                } else {
+                    artBlock()
+                    info()
+                }
             }
+            if (splitControls) controlsRow()
         }
     }
 }
@@ -574,6 +649,23 @@ private fun HeartButton(liked: Boolean, fill: Color, onClick: () -> Unit, modifi
         ) {
             ButtonGlyph(if (it) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24, if (it) fill else Color.White, 24.dp)
         }
+    }
+}
+
+@Composable
+private fun ExtraButton(icon: Bitmap, tint: Color, buttonSize: Dp, iconSize: Dp, onClick: () -> Unit) {
+    val context = LocalContext.current
+    Box(
+        Modifier
+            .size(buttonSize)
+            .clip(CircleShape)
+            .clickable {
+                IslandHaptics.button(context)
+                onClick()
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon.asImageBitmap(), contentDescription = null, tint = tint, modifier = Modifier.size(iconSize))
     }
 }
 

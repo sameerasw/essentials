@@ -2347,6 +2347,7 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_battery_peek_alerts_title">Hiển thị xem trước cảnh báo</string>
     <string name="island_timers_filter_apps_title">Lọc ứng dụng</string>
     <string name="island_media_show_like_title">Hiển thị nút yêu thích</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
     <string name="island_network_activity_title">Hiển thị hoạt động mạng</string>
     <string name="island_show_signal_title">Hiển thị tín hiệu di động</string>
     <string name="island_signal_wifi_title">Hiển thị tín hiệu Wi-Fi</string>

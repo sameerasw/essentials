@@ -2140,4 +2140,5 @@
     <string name="wear_update_installing">Installation sur la montre…</string>
     <string name="wear_update_done">Montre mise à jour</string>
     <string name="wear_update_failed">Échec de la mise à jour de la montre</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

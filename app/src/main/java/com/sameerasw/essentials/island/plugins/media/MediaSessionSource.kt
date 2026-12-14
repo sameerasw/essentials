@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.drawable.Icon
 import android.media.MediaMetadata
 import android.media.Rating
 import android.media.session.MediaController
@@ -13,6 +14,7 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.os.Handler
 import android.os.SystemClock
+import android.util.LruCache
 import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.utils.AppUtil
 import java.io.File
@@ -106,6 +108,13 @@ class MediaSessionSource(
 
     companion object {
         private const val DEBOUNCE_MS = 400L
+        private val DISLIKE_WORDS = listOf("dislike", "thumbsdown", "thumbs down", "thumb_down", "thumbs_down")
+        private val LIKE_WORDS = listOf(
+            "like", "heart", "favorite", "favourite", "love", "thumbsup", "thumbs up", "thumb_up", "thumbs_up",
+            "add to collection", "add to library", "save to", "saved", "in your library",
+            "remove from collection", "remove from library", "remove from favorites",
+        )
+        private val actionIcons = LruCache<String, Bitmap>(32)
 
         fun position(controller: MediaController): Float {
             val state = controller.playbackState ?: return 0f
@@ -158,6 +167,24 @@ class MediaSessionSource(
             } catch (_: Exception) {
             }
             return false
+        }
+
+        fun isLikeAction(action: PlaybackState.CustomAction): Boolean {
+            val text = "${action.name} ${action.action}"
+            if (DISLIKE_WORDS.any { text.contains(it, true) }) return false
+            return LIKE_WORDS.any { text.contains(it, true) }
+        }
+
+        fun actionIcon(context: Context, packageName: String, resId: Int): Bitmap? {
+            val key = "$packageName:$resId"
+            actionIcons.get(key)?.let { return it }
+            return try {
+                Icon.createWithResource(packageName, resId).loadDrawable(context)
+                    ?.let { AppUtil.drawableToBitmap(it) }
+                    ?.also { actionIcons.put(key, it) }
+            } catch (_: Exception) {
+                null
+            }
         }
 
         fun appIcon(context: Context, packageName: String): Bitmap? = try {

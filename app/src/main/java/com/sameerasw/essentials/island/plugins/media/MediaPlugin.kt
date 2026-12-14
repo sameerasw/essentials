@@ -56,6 +56,7 @@ class MediaPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_MEDIA_EXCLUDED_APPS,
         SettingsRepository.KEY_ISLAND_MEDIA_SHOW_PREVIOUS,
         SettingsRepository.KEY_ISLAND_MEDIA_SHOW_LIKE,
+        SettingsRepository.KEY_ISLAND_MEDIA_SHOW_OTHER_ACTIONS,
         SettingsRepository.KEY_ISLAND_MEDIA_USE_ART_COLOR,
         SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE,
         SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE,
@@ -234,6 +235,18 @@ class MediaPlugin : BaseIslandPlugin() {
     private fun canShowLike(controller: MediaController) =
         settings.isIslandMediaShowLikeEnabled() && controller.ratingType != 0
 
+    private fun extraActions(controller: MediaController): List<MediaExtraAction> {
+        if (!settings.isIslandMediaShowOtherActionsEnabled()) return emptyList()
+        val hideLike = !settings.isIslandMediaShowLikeEnabled() || canShowLike(controller)
+        return controller.playbackState?.customActions.orEmpty()
+            .filterNot { hideLike && MediaSessionSource.isLikeAction(it) }
+            .mapNotNull { action ->
+                val icon = MediaSessionSource.actionIcon(context, controller.packageName, action.icon) ?: return@mapNotNull null
+                MediaExtraAction(icon) { controller.transportControls.sendCustomAction(action, action.extras) }
+            }
+            .take(MAX_EXTRA_ACTIONS)
+    }
+
     private fun supportsAction(controller: MediaController, action: Long) =
         (controller.playbackState?.actions ?: 0L) and action != 0L
 
@@ -264,6 +277,7 @@ class MediaPlugin : BaseIslandPlugin() {
             progress = { active?.let(MediaSessionSource::position) ?: 0f },
             canSeek = { active?.let(MediaSessionSource::canSeek) ?: false },
             seekTo = { fraction -> active?.let { MediaSessionSource.seekTo(it, fraction) } },
+            extras = extraActions(controller),
         )
         IslandMediaState.skip = { forward ->
             if (forward) {
@@ -363,6 +377,7 @@ class MediaPlugin : BaseIslandPlugin() {
             progress = { MediaSessionSource.position(controller) },
             canSeek = { MediaSessionSource.canSeek(controller) },
             seekTo = { fraction -> MediaSessionSource.seekTo(controller, fraction) },
+            extras = extraActions(controller),
         )
         IslandMediaState.current.value = MediaSnapshot(
             title = t.title,
@@ -422,6 +437,7 @@ class MediaPlugin : BaseIslandPlugin() {
         const val ID = "media"
         const val ITEM_KEY = "media"
         private const val PAUSED_GRACE_MS = 3000L
+        private const val MAX_EXTRA_ACTIONS = 5
     }
 }
 

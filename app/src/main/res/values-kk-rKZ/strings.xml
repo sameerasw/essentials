@@ -4091,6 +4091,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_promo_step3_desc">Орнату үшін Play Store тізімін тікелей сағатыңыздан ашыңыз</string>
     <string name="watchface_promo_step3_action">Watch қолданбасында ашыңыз</string>
     <string name="island_media_show_like_title">Жолды ұнату түймешігін көрсету</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
     <string name="widget_stack_label">Виджет стегі</string>
     <string name="widget_stack_description">Бірнеше виджетті бір жерге жинап, олардың арасында ауысыңыз</string>
     <string name="widget_stack_empty">Осы стекке виджеттер қосу үшін түртіңіз</string>

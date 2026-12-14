@@ -344,6 +344,7 @@ class MainViewModel : ViewModel() {
     val isIslandMediaKeepExpanded = mutableStateOf(false)
     val islandMediaPlayerStyle = mutableStateOf("default")
     val isIslandMediaShowLike = mutableStateOf(true)
+    val isIslandMediaShowOtherActions = mutableStateOf(false)
     val isIslandAttachments = mutableStateOf(true)
     val islandNotifPeekStyle = mutableStateOf(SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_FULL)
     val isIslandNotifQueue = mutableStateOf(true)
@@ -1080,6 +1081,8 @@ class MainViewModel : ViewModel() {
                     SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE ->
                         islandMediaPlayerStyle.value = settingsRepository.getIslandMediaPlayerStyle()
 
+                    SettingsRepository.KEY_ISLAND_MEDIA_SHOW_OTHER_ACTIONS ->
+                        isIslandMediaShowOtherActions.value = settingsRepository.isIslandMediaShowOtherActionsEnabled()
                     SettingsRepository.KEY_ISLAND_MEDIA_SHOW_LIKE ->
                         isIslandMediaShowLike.value = settingsRepository.isIslandMediaShowLikeEnabled()
 
@@ -2791,6 +2794,7 @@ class MainViewModel : ViewModel() {
         isIslandMediaKeepExpanded.value = settingsRepository.isIslandMediaKeepExpandedEnabled()
         islandMediaPlayerStyle.value = settingsRepository.getIslandMediaPlayerStyle()
         isIslandMediaShowLike.value = settingsRepository.isIslandMediaShowLikeEnabled()
+        isIslandMediaShowOtherActions.value = settingsRepository.isIslandMediaShowOtherActionsEnabled()
         isIslandAttachments.value = settingsRepository.isIslandAttachmentsEnabled()
         islandNotifPeekStyle.value = settingsRepository.getIslandNotifPeekStyle()
         isIslandNotifQueue.value = settingsRepository.isIslandNotifQueueEnabled()
@@ -6657,6 +6661,11 @@ class MainViewModel : ViewModel() {
     fun setIslandAttachments(enabled: Boolean) {
         isIslandAttachments.value = enabled
         settingsRepository.setIslandAttachmentsEnabled(enabled)
+    }
+
+    fun setIslandMediaShowOtherActions(enabled: Boolean) {
+        isIslandMediaShowOtherActions.value = enabled
+        settingsRepository.setIslandMediaShowOtherActionsEnabled(enabled)
     }
 
     fun setIslandMediaShowLike(enabled: Boolean) {

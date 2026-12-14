@@ -2570,4 +2570,5 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="wear_update_installing">A instalar no relógio…</string>
     <string name="wear_update_done">Relógio atualizado</string>
     <string name="wear_update_failed">Falha ao atualizar o relógio</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

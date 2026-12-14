@@ -647,4 +647,5 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="wear_update_installing">Menginstal di jam…</string>
     <string name="wear_update_done">Jam diperbarui</string>
     <string name="wear_update_failed">Pembaruan jam gagal</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>

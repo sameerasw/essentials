@@ -1887,4 +1887,5 @@
     <string name="wear_update_installing">Se instalează pe ceas…</string>
     <string name="wear_update_done">Ceas actualizat</string>
     <string name="wear_update_failed">Actualizarea ceasului a eșuat</string>
+    <string name="island_media_show_other_actions_title">Show other buttons</string>
 </resources>
