@@ -138,7 +138,7 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
             else -> shortTitle
         }
         val icon = when {
-            likeState -> if (MediaSessionSource.isLiked(controller)) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24
+            likeState -> if (MediaSessionSource.isLiked(context, controller)) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24
             playing -> R.drawable.rounded_music_note_24
             else -> R.drawable.rounded_pause_24
         }
@@ -176,7 +176,7 @@ class MediaLiveSource : LiveUpdateSource(LiveUpdatesPlugins.MEDIA) {
         val available = controller.playbackState?.actions ?: 0L
         return buildList {
             if (settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_LIKE, false) && controller.ratingType != 0) {
-                val liked = MediaSessionSource.isLiked(controller)
+                val liked = MediaSessionSource.isLiked(context, controller)
                 add(action(if (liked) R.drawable.round_favorite_24 else R.drawable.rounded_favorite_24, if (liked) SYMBOL_LIKED else SYMBOL_LIKE, ACTION_LIKE, if (liked) 5 else 6))
             } else if (available and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L) {
                 add(action(R.drawable.rounded_skip_previous_24, SYMBOL_PREVIOUS, ACTION_PREVIOUS, 1))

@@ -117,6 +117,7 @@ class MediaSessionSource(
         private val NOT_LIKE_WORDS = listOf("playlist", "queue")
         private val LIKED_WORDS = listOf("unheart", "unlike", "unfavorite", "undo like", "remove like", "remove from")
         private val actionIcons = LruCache<String, Bitmap>(32)
+        private val iconNames = LruCache<String, String>(32)
 
         fun position(controller: MediaController): Float {
             val state = controller.playbackState ?: return 0f
@@ -152,8 +153,9 @@ class MediaSessionSource(
             controller.transportControls.seekTo((duration * fraction.coerceIn(0f, 1f)).toLong())
         }
 
-        fun isLiked(controller: MediaController): Boolean {
+        fun isLiked(context: Context, controller: MediaController): Boolean {
             try {
+                if (hasFilledLikeIcon(context, controller)) return true
                 val rating = controller.metadata?.getRating(MediaMetadata.METADATA_KEY_USER_RATING)
                 if (rating != null && rating.isRated) {
                     val liked = rating.hasHeart() || rating.isThumbUp ||
@@ -169,6 +171,25 @@ class MediaSessionSource(
             } catch (_: Exception) {
             }
             return false
+        }
+
+        // Some apps keep one action name and only swap the icon
+        fun hasFilledLikeIcon(context: Context, controller: MediaController): Boolean =
+            controller.playbackState?.customActions.orEmpty().any { action ->
+                if (!isLikeAction(action)) return@any false
+                val name = iconName(context, controller.packageName, action.icon)
+                name.contains("filled", true) && !name.contains("unfilled", true)
+            }
+
+        private fun iconName(context: Context, packageName: String, resId: Int): String {
+            val key = "$packageName:$resId"
+            iconNames.get(key)?.let { return it }
+            return try {
+                context.packageManager.getResourcesForApplication(packageName).getResourceEntryName(resId)
+                    .also { iconNames.put(key, it) }
+            } catch (_: Exception) {
+                ""
+            }
         }
 
         fun isLikeAction(action: PlaybackState.CustomAction): Boolean {

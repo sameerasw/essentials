@@ -136,7 +136,7 @@ class MediaPlugin : BaseIslandPlugin() {
             active = playingController
             lastController = playingController
             playing = playingController.playbackState?.state == PlaybackState.STATE_PLAYING
-            liked = MediaSessionSource.isLiked(playingController)
+            liked = MediaSessionSource.isLiked(context, playingController)
             val metadata = playingController.metadata
             val title = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty()
             val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty()
@@ -388,7 +388,7 @@ class MediaPlugin : BaseIslandPlugin() {
             artwork = t.artwork,
             accent = artAccent(t),
             playing = controller.playbackState?.state == PlaybackState.STATE_PLAYING,
-            liked = MediaSessionSource.isLiked(controller),
+            liked = MediaSessionSource.isLiked(context, controller),
             actions = actions,
             open = {
                 if (!sendPendingIntent(context, controller.sessionActivity)) launchPackage(context, controller.packageName)
@@ -426,7 +426,7 @@ class MediaPlugin : BaseIslandPlugin() {
     private fun like() {
         context.sendBroadcast(Intent(NotificationListener.ACTION_LIKE_CURRENT_SONG).setPackage(context.packageName))
         ctx?.mainHandler?.postDelayed({
-            active?.let { liked = MediaSessionSource.isLiked(it) }
+            active?.let { liked = MediaSessionSource.isLiked(context, it) }
             render()
         }, 400L)
     }

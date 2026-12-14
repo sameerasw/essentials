@@ -751,6 +751,8 @@ class NotificationListener : NotificationListenerService() {
 
     private fun isLikedState(activeSession: android.media.session.MediaController): Boolean {
         try {
+            if (com.sameerasw.essentials.island.plugins.media.MediaSessionSource.hasFilledLikeIcon(this, activeSession)) return true
+
             // 1. Check Metadata
             val metadata = activeSession.metadata
             if (metadata != null) {
