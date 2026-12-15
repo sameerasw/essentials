@@ -2186,7 +2186,6 @@ Dies wird nur für den Launcher verwendet und ist keine vollständige Anrufverwa
     <string name="about_desc_back_gesture">Optimiere die System-Zurückgeste.
 
 Passe die Breite der Ränder für die Gestenbereiche links und rechts an und lege das Verhalten der Zurückgeste für jede App individuell fest. Zugriff auf sichere Einstellungen erforderlich.</string>
-    <string name="island_chips_title">Insel-Chips</string>
     <string name="island_calendar_compact_time_title">Kompakte Zeit</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
     <string name="feat_aod_wallpaper_compat_title">Kompatibilitätsmodus</string>

@@ -50,7 +50,6 @@ fun IslandStarlinkOptionsBottomSheet(
     val settings = remember { SettingsRepository(context) }
     var showInCompact by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_STARLINK_COMPACT, true)) }
     var chip by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_STARLINK_CHIP, false)) }
-    val chipsAvailable = remember { settings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false) }
     var statusColor by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_STARLINK_STATUS_COLOR, false)) }
     var showSpeeds by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_STARLINK_SPEEDS, false)) }
     var speedMode by remember {
@@ -81,7 +80,7 @@ fun IslandStarlinkOptionsBottomSheet(
                     },
                 )
                 AnimatedVisibility(
-                    visible = showInCompact && chipsAvailable,
+                    visible = showInCompact,
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
                 ) {

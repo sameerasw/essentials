@@ -47,7 +47,6 @@ fun IslandVisibilityOptions(
     var lockMode by remember(entryId) { mutableStateOf(settings.getIslandLockMode(entryId)) }
     var launcherMode by remember(entryId) { mutableStateOf(settings.getIslandLauncherMode(entryId)) }
     var rotationMode by remember(entryId) { mutableStateOf(settings.getIslandRotationMode(entryId)) }
-    val chipsAvailable = remember { settings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false) }
     var chip by remember(entryId) {
         mutableStateOf(settings.getIslandChipOverride(entryId) ?: (entryChipGroup(entryId) in IslandChips.items))
     }
@@ -130,7 +129,7 @@ fun IslandVisibilityOptions(
                 },
             )
         }
-        if (showChip && chipsAvailable) {
+        if (showChip) {
             IconToggleItem(
                 iconRes = R.drawable.rounded_palette_24,
                 title = stringResource(R.string.island_time_chip_title),
