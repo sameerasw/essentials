@@ -852,6 +852,13 @@ fun IslandVisualsSettingsUI(
                 valueFormatter = { "${(it * 100).toInt()}%" },
                 modifier = Modifier.highlight("island_animation_speed", highlightSetting),
             )
+        }
+
+        IslandSettingsSection(R.string.island_section_compact_layout) {
+            IslandCompactLayoutPreviewCard(
+                balance = viewModel.isIslandBalanceCompact.value,
+                persistentOrder = viewModel.isIslandPersistentOrder.value,
+            )
 
             IconToggleItem(
                 iconRes = R.drawable.rounded_format_align_center_24,
@@ -875,7 +882,6 @@ fun IslandVisualsSettingsUI(
                 onInfoClick = { showPersistentOrderInfo = true },
                 modifier = Modifier.highlight("island_persistent_order", highlightSetting),
             )
-
         }
 
         RoundedCardContainer(
