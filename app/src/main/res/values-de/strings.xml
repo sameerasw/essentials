@@ -2759,12 +2759,6 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="app_canvas">Canvas</string>
     <string name="app_tasks">Tasks</string>
     <string name="app_zero">Zero</string>
-    <string name="island_line_peek_title">Linienansicht</string>
-    <string name="island_line_peek_desc">Kurz Aktualisierungen auf der gesamten Insel anzeigen, dann zur Kompaktansicht zurückkehren</string>
-    <string name="island_live_updates_count_title">Live updates count</string>
-    <string name="island_live_updates_expanded_title">Expanded live update</string>
-    <string name="island_chips_title">Insel-Chips</string>
-    <string name="island_media_bubble_wide_title">Wider pill</string>
     <string name="subreddit_description">Ein Ort, um über Essentials und andere von mir entwickelte Apps zu diskutieren. Werde Teil der Community, leiste einen Beitrag zu den Projekten, hol dir Hilfe und lerne das eine oder andere dazu. ( ´ ▽ ` )ﾉ</string>
     <string name="label_top_contributors">Top-Mitwirkende, Vielen Dank!</string>
     <string name="action_licenses_and_credits">Lizenzen</string>
