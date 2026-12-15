@@ -1448,7 +1448,7 @@ private fun IslandRootContent(
                                         val fromCamera = if (slot.right) start.x else size.width - start.x
                                         val frontFactor = icons.firstOrNull()?.widthFactor ?: 1f
                                         val liveWidth = frontFactor + 0.55f * (liveBubble.liveCount - 1)
-                                        onWide = frontFactor > 1f && fromCamera <= frontFactor * size.height
+                                        onWide = liveBubble.liveCount > 1 && frontFactor > 1f && fromCamera <= frontFactor * size.height
                                         onLive = liveBubble.onCycle != null && fromCamera <= liveWidth * size.height
                                         cycling = null
                                         tracker.resetTracking()
