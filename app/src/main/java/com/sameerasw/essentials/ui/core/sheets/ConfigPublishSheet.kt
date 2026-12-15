@@ -98,21 +98,26 @@ fun ConfigPublishSheet(
     var target by remember { mutableStateOf<PublishedConfig?>(null) }
     var capturing by remember { mutableStateOf(false) }
     var autoCaptured by remember { mutableStateOf(false) }
-    val isIsland =
+    val feature =
         remember(configText) {
             try {
-                JsonParser.parseString(configText).asJsonObject.get("feature").asString == "Island"
+                JsonParser.parseString(configText).asJsonObject.get("feature").asString
             } catch (e: RuntimeException) {
-                false
+                null
             }
         }
+    val isIsland = feature == "Island" || feature == "Duo"
 
     fun captureIsland(silent: Boolean) {
         if (capturing) return
         capturing = true
         scope.launch {
             delay(600)
-            val uri = IslandCapture.capture(context)
+            val uri =
+                IslandCapture.capture(
+                    context,
+                    if (feature == "Duo") settingsRepository.getDuoCameraOffsetX() / 100f else 0.5f,
+                )
             capturing = false
             if (uri != null) {
                 screenshot = uri

@@ -23,7 +23,10 @@ object IslandCapture {
     fun isSupported(): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && ScreenOffAccessibilityService.instance != null
 
-    suspend fun capture(context: Context): Uri? {
+    suspend fun capture(
+        context: Context,
+        centerFraction: Float = 0.5f,
+    ): Uri? {
         val service = ScreenOffAccessibilityService.instance ?: return null
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         delay(SETTLE_MS)
@@ -32,7 +35,8 @@ object IslandCapture {
             val density = context.resources.displayMetrics.density
             val width = minOf(full.width, (CROP_WIDTH_DP * density).toInt())
             val height = minOf(full.height, (CROP_HEIGHT_DP * density).toInt())
-            val cropped = Bitmap.createBitmap(full, (full.width - width) / 2, 0, width, height)
+            val left = ((full.width * centerFraction).toInt() - width / 2).coerceIn(0, full.width - width)
+            val cropped = Bitmap.createBitmap(full, left, 0, width, height)
             val file = File(context.cacheDir, "island_capture.png")
             file.outputStream().use { cropped.compress(Bitmap.CompressFormat.PNG, 100, it) }
             file.toUri()
