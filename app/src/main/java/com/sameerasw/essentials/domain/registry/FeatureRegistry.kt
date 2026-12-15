@@ -1099,11 +1099,6 @@ object FeatureRegistry {
                             "island_suppress_system_heads_up",
                         ),
                         SearchSetting(
-                            R.string.island_line_peek_title,
-                            R.string.island_line_peek_desc,
-                            "island_line_stage_enabled",
-                        ),
-                        SearchSetting(
                             R.string.island_swipe_switch_bubbles_title,
                             R.string.island_secondary_bubble_title,
                             "island_swipe_switch_bubbles",

@@ -1886,7 +1886,6 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_show_when_unlocked">Desbloquear</string>
     <string name="island_show_when_screen_on">Activar Pantalla</string>
     <string name="island_show_when_always">Siempre</string>
-    <string name="island_line_peek_desc">Vista breve de la notificación en la Isla después regresa a forma compacta</string>
     <string name="island_expanded_scale_title">Escala Expandida</string>
     <string name="island_font_scale_title">Tamaño de Fuente</string>
     <string name="island_expanded_roundness_title">Radio de las Esquinas Expandida</string>
@@ -1933,7 +1932,6 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_arc_thickness_title">Grosor del Anillo</string>
-    <string name="island_line_peek_title">Vista Previa</string>
     <string name="island_expanded_timeout_desc">Duración antes de volver a la notificación compacta (0 para infinito)</string>
     <string name="island_call_show_peek">Compacta</string>
     <string name="island_preview_ring_title">Mostrar sugerencia de alineación</string>

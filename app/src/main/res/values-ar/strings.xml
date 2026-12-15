@@ -3746,8 +3746,6 @@
     <string name="island_call_speaker">مكبر الصوت</string>
     <string name="island_calendar_view_event">عرض الحدث</string>
     <string name="island_calendar_all_day">طوال اليوم</string>
-    <string name="island_line_peek_title">نظرة سريعة على السطر</string>
-    <string name="island_line_peek_desc">إظهار التحديثات لفترة وجيزة عبر الجزيرة، ثم العودة إلى الوضع المدمج</string>
     <string name="island_action_hide">إخفاء</string>
     <string name="island_notif_queue_title">قائمة الإشعارات</string>
     <string name="island_notification_options_title">خيارات الإشعارات</string>

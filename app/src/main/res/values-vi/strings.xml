@@ -1932,8 +1932,6 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="settings_reset_all_info_desc">Đặt lại tất cả cài đặt và dữ liệu của Essentials để bắt đầu lại từ đầu. Các cài đặt hệ thống, quyền và mọi thứ Essentials đã thay đổi trên thiết bị của bạn, chẳng hạn như cài đặt bảo mật, sẽ không được khôi phục.</string>
     <string name="island_prefer_still_title">Island yên tĩnh hơn</string>
     <string name="island_prefer_still_info">Dừng các hiệu ứng động của Island sau vài giây không tương tác, nhờ đó màn hình có thể giảm xuống tần số quét thấp để tiết kiệm pin. Các hiệu ứng trực quan hóa phương tiện, bộ đếm từng giây và những hoạt ảnh lặp khác sẽ tạm dừng cho đến khi bạn tương tác lại với Island. </string>
-    <string name="island_line_peek_title">Xem trước dòng</string>
-    <string name="island_line_peek_desc">Hiển thị nhanh các cập nhật trên khắp island, sau đó quay lại chế độ thu gọn</string>
     <string name="island_hide_in_owner_app_title">Ẩn thông báo lỗi bên trong ứng dụng</string>
     <string name="island_hide_media_in_owner_app_title">Ẩn trình phát đa phương tiện trong ứng dụng</string>
     <string name="island_hide_on_shade_title">Ẩn khi thanh trạng thái được mở rộng</string>

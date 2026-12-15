@@ -2490,8 +2490,6 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_timeout_title">Gösterim süresi</string>
     <string name="island_expanded_timeout_title">Genişletilmiş zaman aşımı</string>
     <string name="island_expanded_timeout_desc">Yineden küçük hapa dönmeden önce verilen zaman aşımı süresi (0 yazarak sonsuz olarak ayarlanır)</string>
-    <string name="island_line_peek_title">Çubuk ön izlemesi</string>
-    <string name="island_line_peek_desc">Düz yazı olarak başlangıç yazı gözükür sonradan normal hale geti döndürür</string>
     <string name="island_show_when_title">Duruma göre göster</string>
     <string name="island_show_when_unlocked">Kilidi açık</string>
     <string name="island_show_when_screen_on">Ekran açıkken</string>
