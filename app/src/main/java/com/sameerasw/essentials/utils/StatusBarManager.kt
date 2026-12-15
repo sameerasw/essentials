@@ -5,21 +5,28 @@
  * Feature Module: System UI & Status Bar Controls
  * File: StatusBarManager.kt
  * Description: Manages System UI status bar disable flags, quick settings panel expansion,
- * and lock screen security restrictions via system shell commands.
+ * and lock screen security restrictions via IStatusBarService over Shizuku with shell fallback.
  */
 
 package com.sameerasw.essentials.utils
 
 import android.content.Context
+import android.os.Build
+import android.os.Looper
+import android.util.Log
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.domain.controller.StatusBarServiceController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.concurrent.Executors
 
 object StatusBarManager {
-    // Disable request flags (Official flags from 'cmd statusbar' help)
+    // Disable request flags (Official flags from AOSP StatusBarShellCommand)
     const val FLAG_NONE = "none"
     const val FLAG_SEARCH = "search"
     const val FLAG_HOME = "home"
@@ -32,11 +39,33 @@ object StatusBarManager {
     const val FLAG_QUICK_SETTINGS = "quick-settings"
     const val REQUESTER_CLOCK_ON_LAUNCHER = "ClockOnLauncher"
 
+    private enum class Transport {
+        BINDER,
+        SHELL,
+    }
+
     private val disableRequests = mutableMapOf<String, Set<String>>()
+    private val stateLock = Any()
+    private val ipcLock = Any()
+    private val dispatchExecutor =
+        Executors.newSingleThreadExecutor { runnable ->
+            Thread(runnable, "statusbar-disable").apply { isDaemon = true }
+        }
+    private val reassertScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private const val TAG = "StatusBarManager"
+    private var lastAppliedFlags: Set<String>? = null
+    private var activeTransport: Transport? = null
+    private var shellTokenClearedThisProcess: Boolean = false
+    private var reconcilePending: Boolean = false
+    private var hasDispatchedNonEmpty: Boolean = false
+    private var dispatchScheduled: Boolean = false
+    private var stateEpoch: Int = 0
+    private var reassertJob: Job? = null
 
     /**
      * Request disabling specific status bar features.
-     * @param context [Context] Context to run shell commands
+     * @param context [Context] Context to run privileged status bar updates
      * @param requesterId [String] Unique ID of the module (e.g., "ScreenLockedSecurity")
      * @param flags [Set<String>] Set of flags to disable
      */
@@ -45,28 +74,28 @@ object StatusBarManager {
         requesterId: String,
         flags: Set<String>,
     ) {
-        synchronized(lock) { disableRequests[requesterId] = flags }
+        synchronized(stateLock) { disableRequests[requesterId] = flags }
         update(context)
     }
 
     /**
      * Restore status bar features for a specific module.
-     * @param context [Context] Context to run shell commands
+     * @param context [Context] Context to run privileged status bar updates
      * @param requesterId [String] Unique ID of the module
      */
     fun requestRestore(
         context: Context,
         requesterId: String,
     ) {
-        val removed = synchronized(lock) { disableRequests.remove(requesterId) != null }
+        val removed = synchronized(stateLock) { disableRequests.remove(requesterId) != null }
         if (removed) update(context)
     }
 
-    private var lastAppliedCommand: String? = null
-    private val lock = Any()
-
-    private fun persistentFlags(context: Context, includeSystemIcons: Boolean): MutableSet<String> {
-        val flags = mutableSetOf<String>()
+    private fun addPersistentFlags(
+        context: Context,
+        includeSystemIcons: Boolean,
+        flags: MutableSet<String>,
+    ) {
         val prefs = context.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
         val isHideSystemIcons = prefs.getBoolean(SettingsRepository.KEY_HIDE_SYSTEM_ICONS, false)
         val isHideSystemIconsLockedOnly = prefs.getBoolean(SettingsRepository.KEY_HIDE_SYSTEM_ICONS_LOCKED_ONLY, false)
@@ -74,78 +103,230 @@ object StatusBarManager {
         if (prefs.getBoolean(SettingsRepository.KEY_HIDE_CLOCK, false)) flags.add(FLAG_CLOCK)
         if (prefs.getBoolean(SettingsRepository.KEY_HIDE_NOTIFICATION_ICONS, false)) flags.add(FLAG_NOTIFICATION_ICONS)
         if (prefs.getBoolean(SettingsRepository.KEY_HIDE_GESTURE_BAR_ENABLED, false)) flags.add(FLAG_HOME)
-        return flags
     }
 
-    private fun commandFor(flags: Set<String>) =
+    internal fun commandFor(flags: Set<String>): String =
         if (flags.isEmpty()) {
             "cmd statusbar send-disable-flag none"
         } else {
             "cmd statusbar send-disable-flag ${flags.joinToString(" ")}"
         }
 
-    /**
-     * Aggregate all active disable requests along with persistent settings and apply the final status bar state.
-     */
+    internal fun toPrimaryMask(flags: Set<String>): Int =
+        flags.fold(StatusBarServiceController.DISABLE_NONE) { mask, flag ->
+            mask or
+                when (flag) {
+                    FLAG_STATUSBAR_EXPANSION -> StatusBarServiceController.DISABLE_EXPAND
+                    FLAG_NOTIFICATION_ICONS -> StatusBarServiceController.DISABLE_NOTIFICATION_ICONS
+                    FLAG_NOTIFICATION_PEEK -> StatusBarServiceController.DISABLE_NOTIFICATION_ALERTS
+                    FLAG_SYSTEM_ICONS -> StatusBarServiceController.DISABLE_SYSTEM_INFO
+                    FLAG_HOME -> StatusBarServiceController.DISABLE_HOME
+                    FLAG_CLOCK -> StatusBarServiceController.DISABLE_CLOCK
+                    FLAG_RECENTS -> StatusBarServiceController.DISABLE_RECENT
+                    FLAG_SEARCH -> StatusBarServiceController.DISABLE_SEARCH
+                    else -> StatusBarServiceController.DISABLE_NONE
+                }
+        }
+
+    internal fun toSecondaryMask(flags: Set<String>): Int =
+        flags.fold(StatusBarServiceController.DISABLE2_NONE) { mask, flag ->
+            mask or
+                if (flag == FLAG_QUICK_SETTINGS) {
+                    StatusBarServiceController.DISABLE2_QUICK_SETTINGS
+                } else {
+                    StatusBarServiceController.DISABLE2_NONE
+                }
+        }
+
     fun update(context: Context) {
-        synchronized(lock) {
-            applyLocked(context, force = false)
+        val appContext = context.applicationContext ?: context
+        val isMainThread = runCatching { Looper.myLooper() == Looper.getMainLooper() }.getOrDefault(false)
+        if (isMainThread) {
+            val schedule =
+                synchronized(stateLock) {
+                    if (dispatchScheduled) {
+                        false
+                    } else {
+                        dispatchScheduled = true
+                        true
+                    }
+                }
+            if (!schedule) return
+            dispatchExecutor.execute { applySynchronized(appContext, force = false) }
+        } else {
+            applySynchronized(appContext, force = false)
         }
     }
 
-    private fun applyLocked(context: Context, force: Boolean) {
-        val allFlags = disableRequests.values.flatten().toMutableSet()
-        allFlags.addAll(persistentFlags(context, includeSystemIcons = true))
+    private fun applySynchronized(
+        context: Context,
+        force: Boolean,
+    ) {
+        synchronized(ipcLock) {
+            val allFlags: MutableSet<String>
+            val shouldReconcile: Boolean
+            val prevFlags: Set<String>?
+            val prevTransport: Transport?
+            val dispatchEpoch: Int
+            synchronized(stateLock) {
+                dispatchScheduled = false
+                allFlags = mutableSetOf()
+                disableRequests.values.forEach { allFlags.addAll(it) }
+                addPersistentFlags(context, includeSystemIcons = true, flags = allFlags)
+                shouldReconcile = reconcilePending
+                prevFlags = lastAppliedFlags
+                prevTransport = activeTransport
+                dispatchEpoch = stateEpoch
+            }
 
-        val command = commandFor(allFlags)
+            if (allFlags.isEmpty() && !force && !shouldReconcile && (prevFlags == null || prevFlags == allFlags)) {
+                return
+            }
 
-        if (allFlags.isEmpty() && (lastAppliedCommand == null || lastAppliedCommand == command)) {
-            return
+            if (!ShellUtils.hasPermission(context)) {
+                return
+            }
+
+            val canUseBinder = canUseShizukuBinder(context)
+            val preferredTransport = if (canUseBinder) Transport.BINDER else Transport.SHELL
+
+            if (!force && !shouldReconcile && allFlags == prevFlags && prevTransport == preferredTransport) return
+
+            val usedTransport = dispatchFlags(context, allFlags, prevTransport, canUseBinder, force = force || shouldReconcile)
+            synchronized(stateLock) {
+                if (dispatchEpoch == stateEpoch) {
+                    activeTransport = usedTransport
+                    lastAppliedFlags = allFlags.toSet()
+                    reconcilePending = false
+                    hasDispatchedNonEmpty = allFlags.isNotEmpty()
+                }
+            }
+        }
+    }
+
+    private fun canUseShizukuBinder(context: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.R &&
+            !ShellUtils.isRootEnabled(context) &&
+            ShellUtils.usesShizukuBinder(context) &&
+            ShizukuUtils.hasPermission()
+
+    private fun dispatchFlags(
+        context: Context,
+        flags: Set<String>,
+        prevTransport: Transport?,
+        useShizukuBinder: Boolean,
+        force: Boolean,
+    ): Transport {
+        if (useShizukuBinder &&
+            StatusBarServiceController.applyMasks(
+                primaryMask = toPrimaryMask(flags),
+                secondaryMask = toSecondaryMask(flags),
+                force = force,
+            )
+        ) {
+            if (prevTransport == Transport.SHELL || !shellTokenClearedThisProcess) {
+                shellTokenClearedThisProcess = true
+                ShellUtils.runCommand(
+                    context,
+                    commandFor(emptySet()),
+                    featureName = context.getString(R.string.feat_statusbar_icons_title),
+                    notifyOnError = false,
+                )
+            }
+            return Transport.BINDER
         }
 
-        if (!ShellUtils.hasPermission(context)) {
-            return
+        if (prevTransport == Transport.BINDER || StatusBarServiceController.hasActiveMasks()) {
+            val cleared =
+                StatusBarServiceController.applyMasks(
+                    StatusBarServiceController.DISABLE_NONE,
+                    StatusBarServiceController.DISABLE2_NONE,
+                    force = true,
+                )
+            if (!cleared) {
+                Log.w(TAG, "Unable to clear Shizuku binder disable token before shell fallback; will reconcile on reconnect")
+            }
         }
-
-        if (!force && command == lastAppliedCommand) return
-        lastAppliedCommand = command
 
         ShellUtils.runCommand(
             context,
-            command,
+            commandFor(flags),
             featureName = context.getString(R.string.feat_statusbar_icons_title),
             notifyOnError = false,
         )
+        return Transport.SHELL
     }
 
-    /**
-     * Re-assert status bar disable flags after keyguard unlock or transition.
-     * System UI can drop disable flags across keyguard transitions, so the last command is re-sent even when unchanged.
-     * When system icons are hidden, a delta without them is sent first so the disable event is dispatched to SystemUI.
-     */
+    private fun markReconcileNeeded() {
+        StatusBarServiceController.invalidate()
+        synchronized(stateLock) {
+            stateEpoch++
+            if (hasDispatchedNonEmpty || activeTransport != null) {
+                reconcilePending = true
+            }
+            lastAppliedFlags = null
+        }
+    }
+
+    fun onShizukuBinderDead() {
+        markReconcileNeeded()
+    }
+
+    fun onShizukuBinderReceived(context: Context) {
+        markReconcileNeeded()
+        val appContext = context.applicationContext ?: context
+        if (ShellUtils.hasPermission(appContext)) {
+            update(appContext)
+        }
+    }
+
     fun reassertFlags(context: Context) {
-        if (!ShellUtils.hasPermission(context)) return
+        val appContext = context.applicationContext ?: context
+        if (!ShellUtils.hasPermission(appContext)) return
 
-        CoroutineScope(Dispatchers.IO).launch {
-            val hidesSystemIcons = synchronized(lock) {
-                FLAG_SYSTEM_ICONS in persistentFlags(context, includeSystemIcons = true)
-            }
+        synchronized(stateLock) {
+            reassertJob?.cancel()
+            reassertJob =
+                reassertScope.launch {
+                    val persistentFlags = mutableSetOf<String>()
+                    val hidesSystemIcons =
+                        synchronized(stateLock) {
+                            persistentFlags.clear()
+                            addPersistentFlags(appContext, includeSystemIcons = true, flags = persistentFlags)
+                            FLAG_SYSTEM_ICONS in persistentFlags
+                        }
 
-            if (hidesSystemIcons) {
-                delay(250)
-                synchronized(lock) {
-                    val tempFlags = disableRequests.values.flatten().toMutableSet()
-                    tempFlags.addAll(persistentFlags(context, includeSystemIcons = false))
-                    ShellUtils.runCommand(
-                        context,
-                        commandFor(tempFlags),
-                        featureName = context.getString(R.string.feat_statusbar_icons_title),
-                        notifyOnError = false,
-                    )
+                    if (hidesSystemIcons) {
+                        delay(250)
+                        synchronized(ipcLock) {
+                            val tempFlags = mutableSetOf<String>()
+                            val prevTransport: Transport?
+                            val dispatchEpoch: Int
+                            synchronized(stateLock) {
+                                disableRequests.values.forEach { tempFlags.addAll(it) }
+                                addPersistentFlags(appContext, includeSystemIcons = false, flags = tempFlags)
+                                prevTransport = activeTransport
+                                dispatchEpoch = stateEpoch
+                            }
+                            val usedTransport =
+                                dispatchFlags(
+                                    appContext,
+                                    tempFlags,
+                                    prevTransport,
+                                    canUseShizukuBinder(appContext),
+                                    force = false,
+                                )
+                            synchronized(stateLock) {
+                                if (dispatchEpoch == stateEpoch) {
+                                    activeTransport = usedTransport
+                                    lastAppliedFlags = tempFlags.toSet()
+                                }
+                            }
+                        }
+                        delay(50)
+                    }
+                    applySynchronized(appContext, force = true)
                 }
-                delay(50)
-            }
-            synchronized(lock) { applyLocked(context, force = true) }
         }
     }
 
