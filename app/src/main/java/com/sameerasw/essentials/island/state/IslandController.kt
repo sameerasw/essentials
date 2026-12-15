@@ -478,10 +478,10 @@ class IslandController(
                 }
             }
         val hasLive = liveProgress || mediaItem?.sideBubble?.icons?.isNotEmpty() == true || chips.isNotEmpty()
-        val notificationOwner = if (splitBubbles && secondaryBubbleEnabled && center && hasLive) ownerFor(true) else null
-        val split = notificationOwner != null
+        val split = splitBubbles && secondaryBubbleEnabled && center && hasLive
+        val notificationOwner = if (split) ownerFor(true) else null
         val mediaBubble = mediaItem?.sideBubble?.takeIf { secondaryBubbleEnabled && (split || !liveProgress) }
-        val bubbleOwner = notificationOwner ?: ownerFor(false)
+        val bubbleOwner = if (split) notificationOwner else ownerFor(false)
         val chipKeys = chips.mapTo(HashSet()) { it.key }
         val merged = mergedBubble(items, bubbleOwner.takeUnless { split }, mediaBubble, chips)
         val usesBubbleOnly = (split || merged == null) && bubbleOwner?.sideBubble?.whenOccupiedOnly == true
