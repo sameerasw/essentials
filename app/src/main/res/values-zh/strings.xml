@@ -1793,12 +1793,11 @@
     <string name="island_line_peek_title">短暂显示</string>
     <string name="island_line_peek_desc">短暂在灵动岛显示更新，然后恢复紧凑状态</string>
     <string name="island_secondary_bubble_title">次级气泡（消息环）</string>
-    <string name="island_secondary_bubble_split_title">分列两侧</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">在气泡中显示</string>
     <string name="island_brief_only_title">仅在简报中显示</string>
     <string name="island_swipe_switch_bubbles_title">滑动切换气泡</string>
-    <string name="island_expanded_bubbles_title">展开次要气泡</string>
-    <string name="island_expanded_bubbles_info">在更宽的气泡中更详细地显示媒体、实时动态和其他活动。</string>
     <string name="island_balance_compact_title">视觉上居中对齐</string>
     <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>

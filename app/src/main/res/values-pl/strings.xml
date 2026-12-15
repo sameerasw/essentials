@@ -2063,12 +2063,11 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
-    <string name="island_secondary_bubble_split_title">Rozdziel na strony</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">Pokaż w dymku</string>
     <string name="island_brief_only_title">Pokazuj tylko w podsumowaniu</string>
     <string name="island_swipe_switch_bubbles_title">Przesuń, aby zmienić dymek</string>
-    <string name="island_expanded_bubbles_title">Rozszerzone dodatkowe dymki</string>
-    <string name="island_expanded_bubbles_info">Pokazuje multimedia, aktualizacje na żywo i inne aktywności bardziej szczegółowo w szerszym dymku.</string>
     <string name="island_brief_app_search_title">Przesuń w dół na skrócie, aby wyszukać aplikacje</string>
     <string name="island_brief_app_search_hint">Szukaj aplikacji</string>
     <string name="island_available_when_title">Available when</string>

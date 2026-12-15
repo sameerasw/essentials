@@ -3905,12 +3905,11 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_live_updates_title">Тікелей жаңартулар</string>
     <string name="island_secondary_bubbles_count_title">Қосымша көпіршіктер саны</string>
     <string name="island_secondary_bubble_side_title">Қосымша көпіршіктің орны</string>
-    <string name="island_secondary_bubble_split_title">Екі жаққа бөлу</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">Көпіршікте көрсету</string>
     <string name="island_brief_only_title">Тек шолуда көрсету</string>
     <string name="island_swipe_switch_bubbles_title">Көпіршіктерді сырғытып ауыстыру</string>
-    <string name="island_expanded_bubbles_title">Кеңейтілген қосымша көпіршіктер</string>
-    <string name="island_expanded_bubbles_info">Медиа, тікелей жаңартулар және басқа әрекеттерді кеңірек көпіршікте толығырақ көрсетеді.</string>
     <string name="island_progress_open">Ашық</string>
     <string name="island_travel_pause">Кідірту</string>
     <string name="island_travel_resume">Резюме</string>

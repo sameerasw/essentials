@@ -1854,12 +1854,11 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
-    <string name="island_secondary_bubble_split_title">Opdel i begge sider</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">Vis i en boble</string>
     <string name="island_brief_only_title">Vis kun i oversigten</string>
     <string name="island_swipe_switch_bubbles_title">Stryg for at skifte boble</string>
-    <string name="island_expanded_bubbles_title">Udvidede sekundære bobler</string>
-    <string name="island_expanded_bubbles_info">Viser medier, liveopdateringer og andre aktiviteter mere detaljeret i en bredere boble.</string>
     <string name="island_brief_app_search_title">Stryg ned på oversigten for at søge efter apps</string>
     <string name="island_brief_app_search_hint">Søg efter apps</string>
     <string name="label_marquee_speed">Text scroll speed</string>

@@ -2016,12 +2016,11 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
-    <string name="island_secondary_bubble_split_title">Divideix als costats</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">Mostra en una bombolla</string>
     <string name="island_brief_only_title">Mostra només al resum</string>
     <string name="island_swipe_switch_bubbles_title">Llisca per canviar de bombolla</string>
-    <string name="island_expanded_bubbles_title">Bombolles secundàries ampliades</string>
-    <string name="island_expanded_bubbles_info">Mostra contingut multimèdia, actualitzacions en directe i altres activitats amb més detall en una bombolla més ampla.</string>
     <string name="island_brief_app_search_title">Llisca cap avall al resum per cercar aplicacions</string>
     <string name="island_brief_app_search_hint">Cerca aplicacions</string>
     <string name="label_marquee_speed">Text scroll speed</string>

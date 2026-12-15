@@ -6727,10 +6727,10 @@ class MainViewModel : ViewModel() {
     }
 
 
-    fun setIslandSecondaryBubbleSplit(enabled: Boolean) {
-        if (enabled) setIslandSecondaryBubbleSide(SettingsRepository.ISLAND_CAMERA_POSITION_LEFT)
+    fun setIslandMoveLiveActivities(enabled: Boolean) {
         isIslandSecondaryBubbleSplit.value = enabled
         settingsRepository.setIslandSecondaryBubbleSplitEnabled(enabled)
+        setIslandExpandedBubbles(enabled)
     }
 
     fun setIslandSecondaryBubbleSide(side: String) {

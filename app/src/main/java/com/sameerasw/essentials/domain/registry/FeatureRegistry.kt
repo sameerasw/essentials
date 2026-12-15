@@ -1019,14 +1019,9 @@ object FeatureRegistry {
                             "island_secondary_bubble",
                         ),
                         SearchSetting(
-                            R.string.island_secondary_bubble_split_title,
+                            R.string.island_move_live_activities_search_title,
                             R.string.island_secondary_bubble_title,
-                            "island_secondary_bubble_split",
-                        ),
-                        SearchSetting(
-                            R.string.island_expanded_bubbles_title,
-                            R.string.island_secondary_bubble_title,
-                            "island_expanded_bubbles",
+                            "island_move_live_activities",
                         ),
                     ),
             ) {
