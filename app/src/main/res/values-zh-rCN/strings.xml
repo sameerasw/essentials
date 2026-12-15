@@ -2251,7 +2251,7 @@
     <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
+    <string name="island_pulse_shadow_title">Pulse for alerts</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
     <string name="island_dismiss_direction_title">Dismiss swipe</string>
@@ -2528,4 +2528,5 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="island_section_animations">Animations</string>
 </resources>

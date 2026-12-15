@@ -1929,7 +1929,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="settings_reset_all_info_desc">Reset semua pengaturan Essentials dan data kembali ke awal. Pengaturan sistem, izin dan apapun yang diubah Essentials, seperti pengaturan aman, tidak dikembalikan ke awal.</string>
     <string name="island_prefer_still_title">Pilih mode island diam</string>
     <string name="island_prefer_still_info">Hentikan animasi island setelah beberapa detik tanpa interaksi, agar refresh rate layar turun ke nilai rendah untuk menghemat baterai. Visual media, hitungan detik dan animasi berputar lainnya dijeda sampai kamu menekan island lagi.</string>
-    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
+    <string name="island_pulse_shadow_title">Pulse for alerts</string>
     <string name="island_statusbar_aware_width_info">Mungkin tak bekerja pada semua perangkat. Paling bagus di Pixel dan perangkat yang punya bar status mirip AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Bahkan pada perangkat tersebut, coba kurangi jumlah ikon bar status untuk memberi island ruang lebih.</string>
     <string name="island_dismiss_direction_title">Gestur menghapus</string>
@@ -2470,4 +2470,5 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="island_section_animations">Animations</string>
 </resources>

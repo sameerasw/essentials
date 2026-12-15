@@ -2000,7 +2000,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_expanded_bottom_padding_title">Erweiterter unterer Abstand: 12 dp</string>
     <string name="island_border_outline_title">Rahmenkontur</string>
     <string name="island_border_outline_desc">Zeichnet eine dünne Kontur um die Insel</string>
-    <string name="island_pulse_shadow_title">Pulsieren für neue Benachrichtigungen</string>
+    <string name="island_pulse_shadow_title">Pulsieren bei Hinweisen</string>
     <string name="island_pulse_shadow_desc">Leuchtet kurz hinter der Insel in der App-Farbe</string>
     <string name="island_show_when_title">Anzeigen, wenn</string>
     <string name="island_show_when_unlocked">Entsperrt</string>
@@ -2746,4 +2746,5 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="island_section_animations">Animations</string>
 </resources>

@@ -1834,7 +1834,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="island_expanded_top_padding_title">Acolchoamento superior expandido</string>
     <string name="island_border_outline_title">Contorno da borda</string>
     <string name="island_border_outline_desc">Desenha um contorno fino ao redor da ilha.</string>
-    <string name="island_pulse_shadow_title">Exibir sombra de pulso na notificação</string>
+    <string name="island_pulse_shadow_title">Pulso para alertas</string>
     <string name="island_pulse_shadow_desc">Brilha brevemente atrás da ilha na cor do aplicativo.</string>
     <string name="island_expanded_scale_desc">Expanda a ilha uniformemente em todos os lados.</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
@@ -2567,4 +2567,5 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="island_section_animations">Animations</string>
 </resources>

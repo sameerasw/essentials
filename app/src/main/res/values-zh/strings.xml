@@ -1706,7 +1706,7 @@
     <string name="tile_data_sim">SIM卡数据</string>
     <string name="label_apply_after_reboot">重新開機後套用</string>
     <string name="diy_volume_channel_alarm">鬧鐘</string>
-    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
+    <string name="island_pulse_shadow_title">Pulse for alerts</string>
     <string name="island_pulse_shadow_desc">在灵动岛上短暂显示应用主题颜色的光影</string>
     <string name="island_battery_style_title">电池样式</string>
     <string name="island_section_placement">位置</string>
@@ -2396,4 +2396,5 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="island_section_animations">Animations</string>
 </resources>

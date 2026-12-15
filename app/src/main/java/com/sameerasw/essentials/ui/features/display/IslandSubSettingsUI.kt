@@ -782,6 +782,7 @@ fun IslandVisualsSettingsUI(
     val view = LocalView.current
     var showBorderOutlineSheet by remember { mutableStateOf(false) }
     var showGlowSheet by remember { mutableStateOf(false) }
+    var showPulseShadowSheet by remember { mutableStateOf(false) }
     var showBackdropBlurInfo by remember { mutableStateOf(false) }
     var windowBlurEnabled by remember { mutableStateOf(IslandBackdropBlurSupport.windowBlurEnabled(context)) }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -837,20 +838,6 @@ fun IslandVisualsSettingsUI(
                 iconRes = R.drawable.rounded_format_size_24,
                 valueFormatter = { "${(it * 100).toInt()}%" },
                 modifier = Modifier.highlight("island_font_scale", highlightSetting),
-            )
-
-            ConfigSliderItem(
-                title = stringResource(R.string.island_animation_speed_title),
-                value = viewModel.islandAnimationSpeed.floatValue,
-                onValueChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setIslandAnimationSpeed(it)
-                },
-                valueRange = 0.5f..1.5f,
-                increment = 0.1f,
-                iconRes = R.drawable.rounded_format_size_24,
-                valueFormatter = { "${(it * 100).toInt()}%" },
-                modifier = Modifier.highlight("island_animation_speed", highlightSetting),
             )
         }
 
@@ -991,6 +978,46 @@ fun IslandVisualsSettingsUI(
             cornerRadius = 24.dp,
         ) {
             IconToggleItem(
+                iconRes = R.drawable.rounded_square_24,
+                title = stringResource(R.string.island_border_outline_title),
+                isChecked = viewModel.isIslandBorderOutline.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandBorderOutline(checked)
+                },
+                onSettingsClick = { showBorderOutlineSheet = true },
+                modifier = Modifier.highlight("island_border_outline_enabled", highlightSetting),
+            )
+        }
+
+        IslandSettingsSection(R.string.island_section_animations) {
+            ConfigSliderItem(
+                title = stringResource(R.string.island_animation_speed_title),
+                value = viewModel.islandAnimationSpeed.floatValue,
+                onValueChange = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.setIslandAnimationSpeed(it)
+                },
+                valueRange = 0.5f..1.5f,
+                increment = 0.1f,
+                iconRes = R.drawable.rounded_format_size_24,
+                valueFormatter = { "${(it * 100).toInt()}%" },
+                modifier = Modifier.highlight("island_animation_speed", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_blur_on_24,
+                title = stringResource(R.string.island_pulse_shadow_title),
+                isChecked = viewModel.isIslandPulseShadow.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandPulseShadow(checked)
+                },
+                onSettingsClick = { showPulseShadowSheet = true },
+                modifier = Modifier.highlight("island_pulse_shadow_on_notification", highlightSetting),
+            )
+
+            IconToggleItem(
                 iconRes = R.drawable.rounded_blur_on_24,
                 title = stringResource(R.string.island_progressive_blur_title),
                 isChecked = viewModel.isIslandProgressiveBlur.value,
@@ -1030,23 +1057,7 @@ fun IslandVisualsSettingsUI(
                     modifier = Modifier.highlight("island_neural_expressive_always", highlightSetting),
                 )
             }
-        }
-
-        RoundedCardContainer(
-            spacing = 2.dp,
-            cornerRadius = 24.dp,
-        ) {
-            IconToggleItem(
-                iconRes = R.drawable.rounded_square_24,
-                title = stringResource(R.string.island_border_outline_title),
-                isChecked = viewModel.isIslandBorderOutline.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandBorderOutline(checked)
-                },
-                onSettingsClick = { showBorderOutlineSheet = true },
-                modifier = Modifier.highlight("island_border_outline_enabled", highlightSetting),
-            )
+        
         }
 
         IslandSettingsSection(R.string.island_section_icon_color) {
@@ -1166,6 +1177,13 @@ fun IslandVisualsSettingsUI(
                 }
             }
         }
+    }
+
+    if (showPulseShadowSheet) {
+        IslandPulseShadowOptionsBottomSheet(
+            viewModel = viewModel,
+            onDismissRequest = { showPulseShadowSheet = false },
+        )
     }
 
     if (showGlowSheet) {
@@ -1545,7 +1563,6 @@ fun IslandNotificationSettingsUI(
     var showFilterAppsSheet by remember { mutableStateOf(false) }
     var showExpandAppsSheet by remember { mutableStateOf(false) }
     var showHubSheet by remember { mutableStateOf(false) }
-    var showPulseShadowSheet by remember { mutableStateOf(false) }
     var showOtpPermissions by remember { mutableStateOf(false) }
     var lockedDisabled by remember {
         mutableStateOf(
@@ -1775,18 +1792,6 @@ fun IslandNotificationSettingsUI(
                     modifier = Modifier.highlight("island_catch_up_timeout", highlightSetting),
                 )
             }
-
-            IconToggleItem(
-                iconRes = R.drawable.rounded_blur_on_24,
-                title = stringResource(R.string.island_pulse_shadow_title),
-                isChecked = viewModel.isIslandPulseShadow.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandPulseShadow(checked)
-                },
-                onSettingsClick = { showPulseShadowSheet = true },
-                modifier = Modifier.highlight("island_pulse_shadow_on_notification", highlightSetting),
-            )
         }
 
         if (showOtpPermissions) {
@@ -1903,13 +1908,6 @@ fun IslandNotificationSettingsUI(
             }
         }
         }
-    }
-
-    if (showPulseShadowSheet) {
-        IslandPulseShadowOptionsBottomSheet(
-            viewModel = viewModel,
-            onDismissRequest = { showPulseShadowSheet = false },
-        )
     }
 
     if (showHubSheet) {
