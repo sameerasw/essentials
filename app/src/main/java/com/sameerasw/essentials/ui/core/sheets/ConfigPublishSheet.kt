@@ -1,11 +1,15 @@
 package com.sameerasw.essentials.ui.core.sheets
 
 import android.net.Uri
+import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -47,7 +52,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.sameerasw.essentials.R
@@ -55,12 +63,14 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.google.gson.JsonParser
 import com.sameerasw.essentials.data.repository.GitHubRepository
 import com.sameerasw.essentials.domain.configshare.ConfigGallery
+import com.sameerasw.essentials.island.service.IslandCapture
 import com.sameerasw.essentials.domain.configshare.PublishedConfig
 import com.sameerasw.essentials.domain.configshare.ConfigSubmitResult
 import com.sameerasw.essentials.domain.configshare.ConfigSubmitter
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.GitHubAuthViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -86,6 +96,39 @@ fun ConfigPublishSheet(
     var loadingPublished by remember { mutableStateOf(settingsRepository.getGitHubToken() != null) }
     var chosen by remember { mutableStateOf(false) }
     var target by remember { mutableStateOf<PublishedConfig?>(null) }
+    var capturing by remember { mutableStateOf(false) }
+    var autoCaptured by remember { mutableStateOf(false) }
+    val isIsland =
+        remember(configText) {
+            try {
+                JsonParser.parseString(configText).asJsonObject.get("feature").asString == "Island"
+            } catch (e: RuntimeException) {
+                false
+            }
+        }
+
+    fun captureIsland(silent: Boolean) {
+        if (capturing) return
+        capturing = true
+        scope.launch {
+            delay(600)
+            val uri = IslandCapture.capture(context)
+            capturing = false
+            if (uri != null) {
+                screenshot = uri
+            } else if (!silent) {
+                Toast.makeText(context, R.string.config_publish_capture_failed, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    val readyToCapture = isIsland && (chosen || (!loadingPublished && published.isNullOrEmpty())) && issueUrl == null
+    LaunchedEffect(readyToCapture) {
+        if (readyToCapture && !autoCaptured && target == null && screenshot == null && IslandCapture.isSupported()) {
+            autoCaptured = true
+            captureIsland(silent = true)
+        }
+    }
 
     LaunchedEffect(Unit) {
         val token = settingsRepository.getGitHubToken()
@@ -142,7 +185,22 @@ fun ConfigPublishSheet(
         )
     }
 
-    EssentialsBottomSheet(
+    if (capturing) {
+        val backdrop =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                dynamicLightColorScheme(context).let { lerp(it.primaryContainer, it.surface, 0.5f) }
+            } else {
+                MaterialTheme.colorScheme.let { lerp(it.primaryContainer, it.surface, 0.5f) }
+            }
+        Dialog(
+            onDismissRequest = {},
+            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+        ) {
+            Box(modifier = Modifier.fillMaxSize().background(backdrop))
+        }
+    }
+
+    if (!capturing) EssentialsBottomSheet(
         onDismissRequest = if (issueUrl != null) onFinished else onDismissRequest,
         scrollState = rememberScrollState(),
     ) {
@@ -311,6 +369,20 @@ fun ConfigPublishSheet(
                     contentDescription = null,
                     modifier = Modifier.heightIn(max = 220.dp).clip(RoundedCornerShape(24.dp)),
                 )
+            }
+
+            if (isIsland && screenshot == null && IslandCapture.isSupported()) {
+                FilledTonalButton(
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        captureIsland(silent = false)
+                    },
+                    enabled = !isSending,
+                    modifier = Modifier.fillMaxWidth().height(58.dp),
+                    shape = RoundedCornerShape(24.dp),
+                ) {
+                    TranslatableText(R.string.config_publish_capture)
+                }
             }
 
             Row(
