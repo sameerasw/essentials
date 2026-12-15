@@ -1896,7 +1896,7 @@
     <string name="island_section_interactions">Взаимодействия</string>
     <string name="island_section_gestures">Жесты</string>
     <string name="island_section_expanded">Расширенный остров</string>
-    <string name="island_section_landscape">Пейзаж</string>
+    <string name="island_section_landscape">Альбомная ориентация и вырез</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Разрешить вложение файлов приложения</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>

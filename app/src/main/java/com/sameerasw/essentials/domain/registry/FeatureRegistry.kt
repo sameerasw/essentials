@@ -1013,6 +1013,21 @@ object FeatureRegistry {
                             R.string.island_carousel_scale_title,
                             "island_carousel_scale",
                         ),
+                        SearchSetting(
+                            R.string.island_secondary_bubble_title,
+                            R.string.island_section_placement,
+                            "island_secondary_bubble",
+                        ),
+                        SearchSetting(
+                            R.string.island_secondary_bubble_split_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_secondary_bubble_split",
+                        ),
+                        SearchSetting(
+                            R.string.island_expanded_bubbles_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_expanded_bubbles",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
@@ -1094,24 +1109,9 @@ object FeatureRegistry {
                             "island_line_stage_enabled",
                         ),
                         SearchSetting(
-                            R.string.island_secondary_bubble_title,
-                            R.string.island_section_behavior,
-                            "island_secondary_bubble",
-                        ),
-                        SearchSetting(
-                            R.string.island_secondary_bubble_split_title,
-                            R.string.island_secondary_bubble_title,
-                            "island_secondary_bubble_split",
-                        ),
-                        SearchSetting(
                             R.string.island_swipe_switch_bubbles_title,
                             R.string.island_secondary_bubble_title,
                             "island_swipe_switch_bubbles",
-                        ),
-                        SearchSetting(
-                            R.string.island_expanded_bubbles_title,
-                            R.string.island_secondary_bubble_title,
-                            "island_expanded_bubbles",
                         ),
                     ),
             ) {
