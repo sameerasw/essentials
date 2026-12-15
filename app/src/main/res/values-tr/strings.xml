@@ -1965,7 +1965,7 @@ Düğme yeniden eşleme bir ses seviyesi tuşu için uzun basma eylemi varsa, o 
     <string name="island_section_interactions">Etkileşimler</string>
     <string name="island_section_gestures">Etkileşimler</string>
     <string name="island_section_expanded">Genişletilmiş ada</string>
-    <string name="island_section_landscape">Manzara</string>
+    <string name="island_section_landscape">Yatay mod ve çentik</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Uygulama eklentilerine izin ver</string>
     <string name="island_attachments_info">Bağlı olan uygulamaların ekstra bilgisini bir şekil olarak genişletilmiş ada içerisinde gösterir. Bunu kapalı tutarak her uygulamadan gelen eklentiyi gizlersiniz. Ayrıca bunu sadece tek bir uygulamada ayarlamak için ada ayarlarından yapabilirsiniz.</string>

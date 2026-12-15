@@ -2209,7 +2209,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_section_interactions">Interaktionen</string>
     <string name="island_section_gestures">Gesten</string>
     <string name="island_section_expanded">Erweiterte Insel</string>
-    <string name="island_section_landscape">Querformat </string>
+    <string name="island_section_landscape">Querformat und Notch</string>
     <string name="island_section_attachments">Anhänge</string>
     <string name="island_attachments_title">App-Anhänge zulassen</string>
     <string name="island_attachments_info">Verknüpfte Apps können so zusätzliche Inhalte in einem separaten Bereich unterhalb der erweiterten Insel anzeigen, beispielsweise synchronisierte Liedtexte unter dem Mediaplayer. Deaktiviere diese Option, um die angezeigten Inhalte für alle Apps auszublenden. Du kannst die Anzeige auch für einzelne Apps in den Insel-Einstellungen deaktivieren.</string>

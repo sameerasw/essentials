@@ -1960,7 +1960,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_section_interactions">インタラクション</string>
     <string name="island_section_gestures">ジェスチャー</string>
     <string name="island_section_expanded">展開時の Island</string>
-    <string name="island_section_landscape">横画面</string>
+    <string name="island_section_landscape">横画面とノッチ</string>
     <string name="island_section_attachments">アタッチメント</string>
     <string name="island_attachments_title">アプリのアタッチメントを許可</string>
     <string name="island_attachments_info">接続されたアプリが、展開されたアイランドの下に添付された図形内に、メディアプレーヤーの下に同期された歌詞などの追加コンテンツを表示できるようにします。すべてのアプリの添付ファイルを非表示にするには、これをオフにします。また、アイランドオプションで個々のアプリの添付ファイルをオフにすることもできます。</string>
