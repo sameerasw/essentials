@@ -2775,11 +2775,5 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="duo_battery_options_title">Optionen für Batterie</string>
     <string name="btn_wallpaper_both">Beide</string>
     <string name="title_snooze_durations">Schlummerzeiten</string>
-    <string name="island_line_peek_title">Linienansicht</string>
-    <string name="island_line_peek_desc">Kurz Aktualisierungen auf der gesamten Insel anzeigen, dann zur Kompaktansicht zurückkehren</string>
-    <string name="island_secondary_bubble_split_title">Seiten aufteilen</string>
-    <string name="island_expanded_bubbles_title">Erweiterte Zweitblasen</string>
-    <string name="island_expanded_bubbles_info">Zeigt Medien, Live-Updates und andere Aktivitäten detaillierter in einer breiteren Blase.</string>
-    <string name="island_chips_title">Insel-Chips</string>
     <string name="setting_hidden_debugging_title">Versteckte Debug Unterstützung</string>
 </resources>
