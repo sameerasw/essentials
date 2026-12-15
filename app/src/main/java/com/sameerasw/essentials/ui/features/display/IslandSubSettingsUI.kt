@@ -1566,10 +1566,6 @@ fun IslandNotificationSettingsUI(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions(
-            "notifications",
-            onLockModeChanged = { lockedDisabled = it == SettingsRepository.ISLAND_LOCK_UNLOCKED },
-        )
         RoundedCardContainer(
             spacing = 2.dp,
             cornerRadius = 24.dp,
@@ -1584,8 +1580,12 @@ fun IslandNotificationSettingsUI(
                 },
                 modifier = Modifier.highlight("island_show_notifications", highlightSetting),
             )
-
         }
+
+        com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions(
+            "notifications",
+            onLockModeChanged = { lockedDisabled = it == SettingsRepository.ISLAND_LOCK_UNLOCKED },
+        )
 
         RoundedCardContainer(
             spacing = 2.dp,
