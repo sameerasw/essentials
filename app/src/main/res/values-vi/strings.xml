@@ -1943,12 +1943,11 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_live_updates_title">Cập nhật trực tiếp</string>
     <string name="island_secondary_bubbles_count_title">Số lượng bong bóng thứ hai</string>
     <string name="island_secondary_bubble_side_title">Vị trí đặt bong bóng thứ hai</string>
-    <string name="island_secondary_bubble_split_title">Chia hai bên</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">Hiện trong bong bóng</string>
     <string name="island_brief_only_title">Chỉ hiện trong bản tóm tắt</string>
     <string name="island_swipe_switch_bubbles_title">Vuốt để chuyển bong bóng</string>
-    <string name="island_expanded_bubbles_title">Bong bóng phụ mở rộng</string>
-    <string name="island_expanded_bubbles_info">Hiển thị nội dung nghe nhìn, thông tin cập nhật trực tiếp và hoạt động khác chi tiết hơn trong bong bóng rộng hơn.</string>
     <string name="island_notif_queue_title">Hàng đợi thông báo</string>
     <string name="island_catch_up_title">Bắt kịp</string>
     <string name="island_catch_up_desc">Giữ thông báo cuối cùng trên island lâu hơn</string>
