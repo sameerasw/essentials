@@ -64,6 +64,7 @@ import com.google.gson.JsonParser
 import com.sameerasw.essentials.data.repository.GitHubRepository
 import com.sameerasw.essentials.domain.configshare.ConfigGallery
 import com.sameerasw.essentials.island.service.IslandCapture
+import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.domain.configshare.PublishedConfig
 import com.sameerasw.essentials.domain.configshare.ConfigSubmitResult
 import com.sameerasw.essentials.domain.configshare.ConfigSubmitter
@@ -114,10 +115,7 @@ fun ConfigPublishSheet(
         scope.launch {
             delay(600)
             val uri =
-                IslandCapture.capture(
-                    context,
-                    if (feature == "Duo") settingsRepository.getDuoCameraOffsetX() / 100f else 0.5f,
-                )
+                IslandCapture.capture(context, if (feature == "Duo") ScreenOffAccessibilityService.duoCameraCenterX() else null)
             capturing = false
             if (uri != null) {
                 screenshot = uri

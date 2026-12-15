@@ -90,6 +90,8 @@ class DuoOverlayHandler(
     private var currentCenterY = 0f
     private var currentCameraRadiusPx = 36f
 
+    fun cameraCenterX(): Float? = currentCenterX.takeIf { it > 0f }
+
     private val settingsRepository by lazy { SettingsRepository(service) }
     private val telephonyManager by lazy { service.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager }
     private val connectivityManager by lazy { service.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager }
