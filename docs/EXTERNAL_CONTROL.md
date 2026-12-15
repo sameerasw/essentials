@@ -73,6 +73,21 @@ All other extras are passed to the handler untouched (e.g. `id` for `location_al
 
 ---
 
+## Outbound: the External app action
+
+`Action.ExternalApp` is the other direction: Essentials triggers another app. `CombinedActionExecutor.runExternalApp` runs it.
+
+| Mode | Stored | At run time |
+|---|---|---|
+| `SHORTCUT` | `intentUri`, `label`, `packageName` | Parsed with `Intent.parseUri`, selector and URI grant flags removed, started as an activity |
+| `BROADCAST` | `broadcastAction`, optional `packageName` | `sendBroadcast` with `FLAG_INCLUDE_STOPPED_PACKAGES` |
+
+- Shortcuts are picked through `ACTION_CREATE_SHORTCUT`. Apps that only return a pin request are not supported.
+- `toUri` keeps only string and primitive extras.
+- `DIYShareManager.scrubExternalApp` drops shortcut targets, and broadcasts aimed at Essentials' own namespace, on both export and import. Keep it that way: the intent comes from another app and can hold personal data.
+
+---
+
 ## Adding a handler
 
 1. Create a class in `external/` implementing `ExternalHandler`, with a unique `path`.

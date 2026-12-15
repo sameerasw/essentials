@@ -902,8 +902,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="diy_action_sound_mode">Modo de sonido</string>
     <string name="diy_sound_mode_desc">Esta acción permite cambiar entre los modos Sonido, Vibración y Silencio según los desencadenantes. Requiere acceso a No molestar.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">La caja de herramientas todo en uno para tu Pixel y tus Android</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Sistema</string>
     <string name="color_mode_custom">Personalizado</string>
@@ -1116,17 +1114,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="feature_flashlight_brightness_title">Brillo de la linterna</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Desarrollado por %1$s\ncon ❤\uFE0F de \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Sitio web</string>
-    <string name="action_contact">Contacto</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Apoyar</string>
-    <string name="label_other_apps">Otras aplicaciones</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Ayuda y guías</string>
     <string name="need_more_support_reach_out">¿Necesitas más ayuda? Ponte en contacto,</string>
@@ -2150,6 +2137,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_notif_hub_group_apps">Agrupar por aplicaciones</string>
     <string name="island_notif_hub_include_silent">Incluir notificaciones silenciosas</string>
     <string name="island_notif_filter_apps_title">Filtrar aplicaciones</string>
+    <string name="island_notif_expand_apps_title">Expandir siempre para</string>
     <string name="island_notif_skip_silent_title">Saltar notificaciones silenciosas</string>
     <string name="island_notif_skip_silent_desc">Ignorar notificaciones que no tienen sonido</string>
     <string name="island_notif_follow_dnd_title">Seguir el modo No Molestar</string>
@@ -2207,8 +2195,6 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="btn_export_config">Exportar configuración</string>
     <string name="auto_backup_title">Copias de seguridad automaticas</string>
     <string name="btn_grant_all_permissions">Otorgar todos los permisos </string>
-    <string name="subreddit_description">Un lugar para hablar sobre Essentials y otras aplicaciones mías. Únete a la comunidad y contribuye a los proyectos, obtén ayuda y aprende un par de cosas. ( ´ ▽ ` )ﾉ</string>
-    <string name="action_licenses_and_credits">Licencias</string>
     <string name="btn_reset_onboarding">Reiniciar inicio</string>
     <string name="btn_reset_update_note">Reiniciar nota de actualización</string>
     <string name="btn_clear_search_history">Borrar historial de búsqueda</string>
@@ -2324,7 +2310,6 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
     <string name="action_reset_tour">Reset tour</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_top_contributors">Contribuidores, Gracias! </string>
     <string name="label_haptics_title">Hápticos</string>
     <string name="external_control_token_title">Token de control externo</string>
     <string name="settings_translations_section">Traducciones</string>
@@ -2613,4 +2598,10 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="wear_update_installing">Instalando en el reloj…</string>
     <string name="wear_update_done">Reloj actualizado</string>
     <string name="wear_update_failed">Error al actualizar el reloj</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

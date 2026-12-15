@@ -164,8 +164,8 @@ fun DeviceHeroCard(
                                 modifier = Modifier.size(24.dp),
                             )
                             Spacer(modifier = Modifier.width(12.dp))
-                            TranslatableText(
-                                stringResId = R.string.app_medrop,
+                            Text(
+                                text = stringResource(R.string.app_medrop),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                             )

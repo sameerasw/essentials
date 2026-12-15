@@ -1292,6 +1292,11 @@ object FeatureRegistry {
                             "island_notif_peek_style",
                         ),
                         SearchSetting(
+                            R.string.island_notif_expand_apps_title,
+                            R.string.island_notif_condensed_info_title,
+                            "island_notif_expand_apps",
+                        ),
+                        SearchSetting(
                             R.string.island_notif_queue_title,
                             R.string.island_notif_queue_desc,
                             "island_notif_queue",

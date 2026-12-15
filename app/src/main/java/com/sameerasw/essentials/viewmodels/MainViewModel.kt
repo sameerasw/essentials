@@ -6759,6 +6759,16 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandNotifFilterAppsEnabled(enabled)
     }
 
+    fun loadIslandNotifExpandApps(): List<AppSelection> = settingsRepository.loadIslandNotifExpandApps()
+
+    fun saveIslandNotifExpandApps(apps: List<AppSelection>) {
+        settingsRepository.saveIslandNotifExpandApps(apps)
+    }
+
+    fun updateIslandNotifExpandApp(packageName: String, enabled: Boolean) {
+        settingsRepository.updateIslandNotifExpandAppSelection(packageName, enabled)
+    }
+
     fun loadIslandNotifFilterApps(): List<AppSelection> = settingsRepository.loadIslandNotifFilterApps()
 
     fun saveIslandNotifFilterApps(apps: List<AppSelection>) {

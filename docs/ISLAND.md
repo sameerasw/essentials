@@ -113,6 +113,8 @@ An item can temporarily outrank its base priority by setting `priorityOverride` 
 | `TIMER_OVERRIDE` | A running countdown has 1 minute or less left |
 | `CALENDAR_OVERRIDE` | The next event starts within 15 minutes |
 
+The calendar plugin shares `statusGlanceCalendarTimeframe` with Status Glance. `CalendarEventUtil.TIMEFRAME_NOW` returns ongoing events only, so this override never applies, and the show-ongoing toggle is hidden.
+
 ### Line
 
 A single row: icon, left text, camera gap, right text, optional end slot. Text is aligned away from the camera and scrolls with edge fades when it overflows. Plugins only provide the data (`LineContent`); they cannot change the layout.

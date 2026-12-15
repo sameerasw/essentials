@@ -27,7 +27,7 @@ import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
 
-private val LEAD_MINUTES = listOf(15, 30, 60, 120, 0)
+private val LEAD_MINUTES = listOf(SettingsRepository.LIVE_UPDATES_CALENDAR_LEAD_NOW, 15, 30, 60, 120, 0)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -79,6 +79,7 @@ fun LiveUpdatesCalendarOptionsBottomSheet(
                         },
                         labelProvider = {
                             when {
+                                it == SettingsRepository.LIVE_UPDATES_CALENDAR_LEAD_NOW -> context.getString(R.string.status_glance_calendar_event_now)
                                 it == 0 -> context.getString(R.string.live_updates_any_time)
                                 it >= 60 -> context.getString(R.string.island_calendar_priority_hours, it / 60)
                                 else -> context.getString(R.string.island_calendar_priority_minutes, it)
@@ -89,16 +90,18 @@ fun LiveUpdatesCalendarOptionsBottomSheet(
                     )
                 }
 
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_schedule_24,
-                    title = stringResource(R.string.island_calendar_show_ongoing_title),
-                    isChecked = ongoing,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        ongoing = it
-                        settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_CALENDAR_ONGOING, it)
-                    },
-                )
+                if (lead != SettingsRepository.LIVE_UPDATES_CALENDAR_LEAD_NOW) {
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_schedule_24,
+                        title = stringResource(R.string.island_calendar_show_ongoing_title),
+                        isChecked = ongoing,
+                        onCheckedChange = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            ongoing = it
+                            settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_CALENDAR_ONGOING, it)
+                        },
+                    )
+                }
             }
 
             RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {

@@ -1570,6 +1570,7 @@ fun IslandNotificationSettingsUI(
     val context = LocalContext.current
     val view = LocalView.current
     var showFilterAppsSheet by remember { mutableStateOf(false) }
+    var showExpandAppsSheet by remember { mutableStateOf(false) }
     var showHubSheet by remember { mutableStateOf(false) }
     var showPulseShadowSheet by remember { mutableStateOf(false) }
     var showOtpPermissions by remember { mutableStateOf(false) }
@@ -1725,6 +1726,23 @@ fun IslandNotificationSettingsUI(
                         },
                         title = R.string.island_notif_condensed_info_title,
                         modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                AnimatedVisibility(
+                    visible = peekStyle != SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_apps_24,
+                        title = stringResource(R.string.island_notif_expand_apps_title),
+                        showToggle = false,
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            showExpandAppsSheet = true
+                        },
+                        modifier = Modifier.highlight("island_notif_expand_apps", highlightSetting),
                     )
                 }
             }
@@ -1925,6 +1943,17 @@ fun IslandNotificationSettingsUI(
         IslandNotificationHubOptionsBottomSheet(
             viewModel = viewModel,
             onDismissRequest = { showHubSheet = false },
+        )
+    }
+
+    if (showExpandAppsSheet) {
+        AppSelectionSheet(
+            title = stringResource(R.string.island_notif_expand_apps_title),
+            onDismissRequest = { showExpandAppsSheet = false },
+            onLoadApps = { viewModel.loadIslandNotifExpandApps() },
+            onSaveApps = { _, apps -> viewModel.saveIslandNotifExpandApps(apps) },
+            onAppToggle = { _, pkg, enabled -> viewModel.updateIslandNotifExpandApp(pkg, enabled) },
+            context = context,
         )
     }
 

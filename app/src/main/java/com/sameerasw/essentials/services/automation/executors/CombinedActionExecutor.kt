@@ -627,6 +627,7 @@ object CombinedActionExecutor {
                 }
 
                 is Action.OpenActivity -> openActivity(context, action)
+                is Action.ExternalApp -> runExternalApp(context, action)
 
                 is Action.TurnOnHotspot -> setHotspotEnabled(context, true)
                 is Action.TurnOffHotspot -> setHotspotEnabled(context, false)
@@ -1317,6 +1318,30 @@ object CombinedActionExecutor {
                 }
             }
         } catch (_: Exception) {
+        }
+    }
+
+    private fun runExternalApp(
+        context: Context,
+        action: Action.ExternalApp,
+    ) {
+        if (!action.isSet) return
+        try {
+            if (action.mode == Action.ExternalAppMode.BROADCAST) {
+                val intent = Intent(action.broadcastAction).addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
+                if (action.packageName.isNotBlank()) intent.setPackage(action.packageName)
+                context.sendBroadcast(intent)
+            } else {
+                val intent = Intent.parseUri(action.intentUri, Intent.URI_INTENT_SCHEME)
+                intent.selector = null
+                intent.flags =
+                    intent.flags and
+                    (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION).inv() or
+                    Intent.FLAG_ACTIVITY_NEW_TASK
+                context.startActivity(intent)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 

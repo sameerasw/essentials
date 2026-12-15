@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">Kit me winyo dwan</string>
     <string name="diy_sound_mode_desc">Tic man miyo twero me loko i kin dwan, yengo, ki ling ma lubu gin ma okelo. mito ni pe ibed ki twero me balo.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Gin ma ki lwongo ni jami tic ma tye i acel pi Pixel ki Androids ni</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Cictim</string>
     <string name="color_mode_custom">Kit me tekwaro</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">Lero pa mac ma ki lwongo ni Flashlight</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Ki yubu ki %1$s\nki ❤\uFE0F ki \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Kabedo me wilobo</string>
-    <string name="action_contact">Rwate</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Gin ma konyo</string>
-    <string name="label_other_apps">Jami mukene ma ki tiyo kwede</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tic</string>
-    <string name="app_zero">Jero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Kony ki lanyut</string>
     <string name="need_more_support_reach_out">Mito kony mukene? lok kwedwa,</string>
@@ -2148,4 +2135,11 @@
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

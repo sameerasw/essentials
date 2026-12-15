@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.theme.AppFontFamily
 
 /**
@@ -140,8 +139,8 @@ fun MadebySameeraswCard(modifier: Modifier = Modifier) {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                TranslatableText(
-                    stringResId = R.string.subreddit_description,
+                Text(
+                    text = stringResource(R.string.subreddit_description),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

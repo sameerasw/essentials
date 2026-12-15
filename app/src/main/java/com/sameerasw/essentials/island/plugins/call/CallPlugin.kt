@@ -169,7 +169,7 @@ class CallPlugin : BaseIslandPlugin() {
                     if (ringing) {
                         CompactCell("call.ringing") { RingingIcon() }
                     } else {
-                        CompactCell("call.timer") { RollingText(status) }
+                        CompactCell("call.timer", edgePadded = true) { RollingText(status) }
                     },
                 ),
                 line = LineContent(

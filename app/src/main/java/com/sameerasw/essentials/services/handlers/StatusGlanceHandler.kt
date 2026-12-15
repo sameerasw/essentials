@@ -532,7 +532,12 @@ class StatusGlanceHandler(
                     settingsRepository.isStatusGlanceCalendarShowAllDayEnabled(),
                 )
             if (next != null) {
-                val fullTitle = "${next.title} ${formatRelativeEventTime(next.startTimeMillis, now)}"
+                val time = if (next.startTimeMillis <= now) {
+                    service.getString(R.string.status_glance_calendar_event_now)
+                } else {
+                    formatRelativeEventTime(next.startTimeMillis, now)
+                }
+                val fullTitle = "${next.title} $time"
                 cachedEventTitle = fullTitle
                 cachedEventTimeMillis = next.startTimeMillis
                 cachedIsEventToday = true

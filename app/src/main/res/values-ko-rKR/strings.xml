@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">사운드 모드</string>
     <string name="diy_sound_mode_desc">이 작업을 사용하면 트리거에 따라 소리, 진동 및 무음 모드 간에 전환할 수 있습니다. 방해금지 액세스가 필요합니다.</string>
     <!-- About Section -->
-    <string name="app_developer_name">사메라 위제라트나</string>
-    <string name="app_description">Pixel 및 Android용 올인원 도구 상자</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">체계</string>
     <string name="color_mode_custom">관습</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">손전등 밝기</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">❤ %1$s\nfrom과 함께\uFE0F 에 의해 개발됨 \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">웹사이트</string>
-    <string name="action_contact">연락하다</string>
-    <string name="action_telegram">전보</string>
-    <string name="action_support">지원하다</string>
-    <string name="label_other_apps">기타 앱</string>
-    <string name="app_airsync">에어싱크</string>
-    <string name="app_zenzero">젠제로</string>
-    <string name="app_canvas">캔버스</string>
-    <string name="app_tasks">작업</string>
-    <string name="app_zero">영</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">도움말 및 가이드</string>
     <string name="need_more_support_reach_out">더 많은 지원이 필요하십니까? 손을 뻗어,</string>
@@ -2148,4 +2135,11 @@
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

@@ -894,6 +894,7 @@ class SettingsRepository(
         const val KEY_LIVE_UPDATES_MEDIA_LIKE = "live_updates_media_like"
         const val KEY_LIVE_UPDATES_TEMPORARY_SECONDS = "live_updates_temporary_seconds"
         const val KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES = "live_updates_calendar_lead_minutes"
+        const val LIVE_UPDATES_CALENDAR_LEAD_NOW = -1
         const val KEY_LIVE_UPDATES_CALENDAR_ONGOING = "live_updates_calendar_ongoing"
         const val KEY_LIVE_UPDATES_SOUND_MODE_KEEP = "live_updates_sound_mode_keep"
         const val KEY_LIVE_UPDATES_DEVICES_BATTERY = "live_updates_devices_battery"
@@ -939,6 +940,7 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_FOLLOW_DND = "island_notif_follow_dnd"
         const val KEY_ISLAND_NOTIF_FILTER_APPS = "island_notif_filter_apps"
         const val KEY_ISLAND_NOTIF_FILTER_APPS_LIST = "island_notif_filter_apps_list"
+        const val KEY_ISLAND_NOTIF_EXPAND_APPS_LIST = "island_notif_expand_apps_list"
         const val KEY_ISLAND_SHOW_NOTIFICATIONS = "island_show_notifications"
         const val KEY_ISLAND_NOTIF_HUB = "island_notif_hub"
         const val KEY_ISLAND_NOTIF_HUB_ICONS = "island_notif_hub_icons"
@@ -4990,7 +4992,7 @@ class SettingsRepository(
     fun isIslandShowHotspotEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_HOTSPOT, false)
     fun setIslandShowHotspotEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_HOTSPOT, enabled)
 
-    fun isSeasonalEffectsEnabled(): Boolean = getBoolean(KEY_SEASONAL_EFFECTS, true)
+    fun isSeasonalEffectsEnabled(): Boolean = getBoolean(KEY_SEASONAL_EFFECTS, !com.sameerasw.essentials.utils.DeviceUtils.isLowEndDevice(context))
 
     fun setSeasonalEffectsEnabled(enabled: Boolean) = putBoolean(KEY_SEASONAL_EFFECTS, enabled)
 
@@ -5341,6 +5343,11 @@ class SettingsRepository(
 
     fun isIslandNotifFilterAppsEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_FILTER_APPS, false)
     fun setIslandNotifFilterAppsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_FILTER_APPS, enabled)
+
+    fun loadIslandNotifExpandApps() = loadAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST)
+    fun saveIslandNotifExpandApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST, apps)
+    fun updateIslandNotifExpandAppSelection(packageName: String, enabled: Boolean) =
+        updateAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST, packageName, enabled)
 
     fun loadIslandNotifFilterApps() = loadAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST)
     fun saveIslandNotifFilterApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST, apps)

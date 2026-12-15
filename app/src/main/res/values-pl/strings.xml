@@ -898,8 +898,6 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <string name="diy_action_sound_mode">Tryb dźwięku</string>
     <string name="diy_sound_mode_desc">Ta akcja umożliwia przełączanie między trybami dźwięku, wibracji i ciszy w oparciu o wyzwalacze. Wymaga dostępu do trybu Nie przeszkadzać.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Kompleksowy zestaw narzędzi dla Pixela i Androida</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">System</string>
     <string name="color_mode_custom">Zwyczaj</string>
@@ -1112,17 +1110,6 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <string name="feature_flashlight_brightness_title">Jasność latarki</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Opracowany przez %1$s\nz ❤\uFE0F od \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Strona internetowa</string>
-    <string name="action_contact">Kontakt</string>
-    <string name="action_telegram">Telegram</string>
-    <string name="action_support">Wsparcie</string>
-    <string name="label_other_apps">Inne aplikacje</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Płótno</string>
-    <string name="app_tasks">Zadania</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Pomoc i przewodniki</string>
     <string name="need_more_support_reach_out">Potrzebujesz więcej wsparcia? Wychodzić komuś czemuś naprzeciw,</string>
@@ -2103,4 +2090,11 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

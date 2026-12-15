@@ -965,8 +965,6 @@
     <string name="diy_action_sound_mode">وضع الصوت</string>
     <string name="diy_sound_mode_desc">يسمح هذا الإجراء بالتبديل بين أوضاع الصوت والاهتزاز والصامت بناءً على المشغلات. يتطلب الوصول إلى عدم الإزعاج.</string>
     <!-- About Section -->
-    <string name="app_developer_name">سميرة ويجيراتنا</string>
-    <string name="app_description">مجموعة الأدوات الشاملة لأجهزة Pixel وAndroid</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">نظام</string>
     <string name="color_mode_custom">مخصص</string>
@@ -1189,17 +1187,6 @@
     <string name="feature_flashlight_brightness_title">سطوع المصباح</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">تم تطويره بواسطة %1$s\nمع ❤\uFE0F من \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">موقعي الإلكتروني</string>
-    <string name="action_contact">اتصال</string>
-    <string name="action_telegram">تيليجرام</string>
-    <string name="action_support">ادعمني</string>
-    <string name="label_other_apps">تطبيقاتي الأخرى</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">مساعدة وأدلة</string>
     <string name="need_more_support_reach_out">هل تحتاج إلى مزيد من الدعم؟ تواصل معنا،</string>
@@ -2148,4 +2135,11 @@
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

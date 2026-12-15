@@ -914,8 +914,6 @@ Cần có quyền ghi cài đặt bảo mật để bật hoặc tắt tính nă
     <string name="diy_action_sound_mode">Chế độ âm thanh</string>
     <string name="diy_sound_mode_desc">Hành động này cho phép chuyển đổi giữa các chế độ Âm thanh, Rung và Im lặng dựa trên trình kích hoạt. Nó yêu cầu quyền truy cập Không làm phiền.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">Hộp công cụ tất cả trong một dành cho Pixel và Android của bạn</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Hệ thống</string>
     <string name="color_mode_custom">Phong tục</string>
@@ -1128,17 +1126,6 @@ Cần có quyền ghi cài đặt bảo mật để bật hoặc tắt tính nă
     <string name="feature_flashlight_brightness_title">Độ sáng của đèn pin</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Được phát triển bởi %1$s\nvới ❤\uFE0F từ \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Trang web</string>
-    <string name="action_contact">Liên hệ</string>
-    <string name="action_telegram">điện tín</string>
-    <string name="action_support">Ủng hộ</string>
-    <string name="label_other_apps">Ứng dụng khác</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Vải bạt</string>
-    <string name="app_tasks">Nhiệm vụ</string>
-    <string name="app_zero">số không</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Trợ giúp &amp; Hướng dẫn</string>
     <string name="need_more_support_reach_out">Cần hỗ trợ thêm? Hãy vươn tay ra,</string>
@@ -2290,6 +2277,7 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_notif_skip_silent_title">Bỏ qua thông báo im lặng</string>
     <string name="island_notif_skip_silent_desc">Bỏ qua các thông báo không phát ra âm thanh</string>
     <string name="island_notif_filter_apps_title">Lọc ứng dụng</string>
+    <string name="island_notif_expand_apps_title">Luôn mở rộng cho</string>
     <string name="island_notif_filter_apps_desc">Chỉ hiển thị thông báo từ các ứng dụng bạn chọn</string>
     <string name="island_notif_queue_desc">Hiển thị các bản xem trước thông báo so le</string>
     <string name="island_otp_enabled_title">Phát hiện mã OTP</string>
@@ -2762,4 +2750,10 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="wear_update_installing">Đang cài đặt trên đồng hồ…</string>
     <string name="wear_update_done">Đã cập nhật đồng hồ</string>
     <string name="wear_update_failed">Không cập nhật được đồng hồ</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

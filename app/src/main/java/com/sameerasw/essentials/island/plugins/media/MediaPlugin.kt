@@ -13,6 +13,7 @@ import android.media.session.MediaSession
 import android.content.Intent
 import android.graphics.Bitmap
 import android.media.MediaMetadata
+import android.media.Rating
 import android.media.session.MediaController
 import android.media.session.PlaybackState
 import androidx.compose.ui.graphics.Color
@@ -81,6 +82,9 @@ class MediaPlugin : BaseIslandPlugin() {
     private var track: Track? = null
     private var playing = false
     private var liked = false
+    // A paused session brought back on demand: player only, never compact, dropped on close
+    private var revived = false
+    private var revivedShown = false
 
     private var lastController: MediaController? = null
     private var selectedToken: MediaSession.Token? = null
@@ -95,12 +99,14 @@ class MediaPlugin : BaseIslandPlugin() {
 
     override fun onStart() {
         source = MediaSessionSource(context, ctx!!.mainHandler) { evaluate() }.also { it.start() }
+        IslandMediaState.expandPlayer = ::expandPlayer
     }
 
     override fun onStop() {
         IslandMediaState.current.value = null
-        IslandMediaState.live.value = false
+        IslandMediaState.expandPlayer = null
         IslandMediaState.skip = null
+        revived = false
         lastController = null
         lastTrack = null
         ctx?.mainHandler?.removeCallbacks(pausedGrace)
@@ -133,6 +139,7 @@ class MediaPlugin : BaseIslandPlugin() {
 
         if (playingController != null) {
             c.mainHandler.removeCallbacks(pausedGrace)
+            if (playingController.playbackState?.state == PlaybackState.STATE_PLAYING) revived = false
             active = playingController
             lastController = playingController
             playing = playingController.playbackState?.state == PlaybackState.STATE_PLAYING
@@ -171,7 +178,7 @@ class MediaPlugin : BaseIslandPlugin() {
         val paused = current != null && track != null &&
             controllers.any { it.sessionToken == current.sessionToken } &&
             current.packageName !in excluded &&
-            current.playbackState?.state == PlaybackState.STATE_PAUSED
+            (revived || current.playbackState?.state == PlaybackState.STATE_PAUSED)
         val transient = current != null && track != null &&
             controllers.any { it.sessionToken == current.sessionToken } &&
             current.packageName !in excluded &&
@@ -182,7 +189,7 @@ class MediaPlugin : BaseIslandPlugin() {
             render()
             c.mainHandler.removeCallbacks(pausedGrace)
             val keep = settings.isIslandMediaKeepWhenPausedEnabled()
-            if (!keep || !settings.isIslandCatchUpStoredInfinite()) {
+            if (!revived && (!keep || !settings.isIslandCatchUpStoredInfinite())) {
                 c.mainHandler.postDelayed(pausedGrace, if (keep) settings.getIslandCatchUpStoredMs() else PAUSED_GRACE_MS)
             }
         } else {
@@ -194,10 +201,35 @@ class MediaPlugin : BaseIslandPlugin() {
     }
 
     override fun onFocusChanged(stage: IslandStage, focusedKey: String?) {
-        if (stage == IslandStage.Expanded && focusedKey == ITEM_KEY) return
-        if (selectedToken == null) return
+        if (stage == IslandStage.Expanded && focusedKey == ITEM_KEY) {
+            revivedShown = revived
+            return
+        }
+        val closedRevived = revived && revivedShown
+        if (closedRevived) {
+            revived = false
+            active = null
+            track = null
+            render()
+        }
+        if (selectedToken == null && !closedRevived) return
         selectedToken = null
         evaluate()
+    }
+
+    private fun expandPlayer() {
+        val c = ctx ?: return
+        if (active == null || track == null) {
+            val controller = lastController ?: return
+            track = lastTrack ?: return
+            active = controller
+            playing = false
+            liked = MediaSessionSource.isLiked(context, controller)
+            revived = true
+            revivedShown = false
+            render()
+        }
+        c.request(PluginRequest.Expand(ITEM_KEY))
     }
 
     private fun hasMedia(controller: MediaController): Boolean {
@@ -258,12 +290,10 @@ class MediaPlugin : BaseIslandPlugin() {
         val controller = active
         publishLastPlayer()
         if (t == null || controller == null) {
-            IslandMediaState.live.value = false
             IslandMediaState.skip = null
             publish(null)
             return
         }
-        IslandMediaState.live.value = true
         val artAccent = artAccent(t)
         val playerStyle = MediaPlayerStyle.from(settings.getIslandMediaPlayerStyle())
         val isPlaying = playing
@@ -277,6 +307,7 @@ class MediaPlugin : BaseIslandPlugin() {
             next = { active?.transportControls?.skipToNext() },
             previous = if (settings.isIslandMediaShowPreviousEnabled()) ({ active?.transportControls?.skipToPrevious() }) else null,
             like = if (canShowLike(controller)) ({ like() }) else null,
+            dislike = if (canShowLike(controller)) dislikeAction(controller) else null,
             progress = { active?.let(MediaSessionSource::position) ?: 0f },
             canSeek = { active?.let(MediaSessionSource::canSeek) ?: false },
             seekTo = { fraction -> active?.let { MediaSessionSource.seekTo(it, fraction) } },
@@ -308,12 +339,13 @@ class MediaPlugin : BaseIslandPlugin() {
                         }
                     }.takeUnless { hideEqualizer },
                 ),
+                compactVisible = !revived,
                 line = LineContent(
                     icon = { IslandBitmap(t.artwork, 24.dp, circle = true) },
                     start = t.artist,
                     end = t.title,
                     endSlot = if (hideEqualizer) null else ({ EqualizerBars(isPlaying, mediaAccent(artAccent)) }),
-                ),
+                ).takeUnless { revived },
                 expanded = ExpandedContent { scope ->
                     MediaExpanded(t.title, t.artist, t.artwork, mediaAccent(t.accent?.let { Color(it) }), isPlaying, isLiked, actions, scope, canSkipBack = canSkipBack, canSkipForward = canSkipForward, packageName = t.packageName, style = playerStyle)
                 },
@@ -324,7 +356,7 @@ class MediaPlugin : BaseIslandPlugin() {
                 expandedQueueOnly = true,
                 queueAccent = t.accent?.let { Color(it) },
                 stack = stack,
-                sideBubble = if (settings.isIslandMediaBubbleEnabled()) mediaBubble(t, isPlaying, artAccent) else null,
+                sideBubble = if (!revived && settings.isIslandMediaBubbleEnabled()) mediaBubble(t, isPlaying, artAccent) else null,
                 attachmentAnchor = IslandAnchor.MEDIA,
                 attachmentTitle = t.title,
                 attachmentActive = isPlaying,
@@ -377,6 +409,7 @@ class MediaPlugin : BaseIslandPlugin() {
             next = { controller.transportControls.skipToNext() },
             previous = if (settings.isIslandMediaShowPreviousEnabled()) ({ controller.transportControls.skipToPrevious() }) else null,
             like = if (canShowLike(controller)) ({ like() }) else null,
+            dislike = if (canShowLike(controller)) dislikeAction(controller) else null,
             progress = { MediaSessionSource.position(controller) },
             canSeek = { MediaSessionSource.canSeek(controller) },
             seekTo = { fraction -> MediaSessionSource.seekTo(controller, fraction) },
@@ -390,14 +423,9 @@ class MediaPlugin : BaseIslandPlugin() {
             playing = controller.playbackState?.state == PlaybackState.STATE_PLAYING,
             liked = MediaSessionSource.isLiked(context, controller),
             actions = actions,
-            open = {
-                if (!sendPendingIntent(context, controller.sessionActivity)) launchPackage(context, controller.packageName)
-            },
             canSkipBack = supportsAction(controller, PlaybackState.ACTION_SKIP_TO_PREVIOUS),
             canSkipForward = supportsAction(controller, PlaybackState.ACTION_SKIP_TO_NEXT),
             packageName = t.packageName,
-            playerAccent = t.accent?.let { Color(it) },
-            style = MediaPlayerStyle.from(settings.getIslandMediaPlayerStyle()),
         )
     }
 
@@ -425,6 +453,23 @@ class MediaPlugin : BaseIslandPlugin() {
 
     private fun like() {
         context.sendBroadcast(Intent(NotificationListener.ACTION_LIKE_CURRENT_SONG).setPackage(context.packageName))
+        refreshLiked()
+    }
+
+    private fun dislikeAction(controller: MediaController): (() -> Unit)? {
+        val custom = controller.playbackState?.customActions.orEmpty().firstOrNull { MediaButtonKind.of(it) == MediaButtonKind.Dislike }
+        if (custom == null && controller.ratingType != Rating.RATING_THUMB_UP_DOWN) return null
+        return {
+            if (custom != null) {
+                controller.transportControls.sendCustomAction(custom, custom.extras)
+            } else {
+                controller.transportControls.setRating(Rating.newThumbRating(false))
+            }
+            refreshLiked()
+        }
+    }
+
+    private fun refreshLiked() {
         ctx?.mainHandler?.postDelayed({
             active?.let { liked = MediaSessionSource.isLiked(context, it) }
             render()

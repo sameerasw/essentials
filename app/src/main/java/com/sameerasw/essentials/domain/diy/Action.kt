@@ -490,6 +490,34 @@ sealed interface Action {
     }
 
     @Keep
+    enum class ExternalAppMode {
+        @SerializedName("SHORTCUT")
+        SHORTCUT,
+
+        @SerializedName("BROADCAST")
+        BROADCAST,
+    }
+
+    @Keep
+    data class ExternalApp(
+        @SerializedName("mode") val mode: ExternalAppMode = ExternalAppMode.SHORTCUT,
+        @SerializedName("label") val label: String = "",
+        @SerializedName("packageName") val packageName: String = "",
+        @SerializedName("intentUri") val intentUri: String = "",
+        @SerializedName("broadcastAction") val broadcastAction: String = "",
+    ) : Action {
+        override val title: Int get() = R.string.diy_action_external_app
+        override val icon: Int get() = R.drawable.rounded_open_in_new_24
+        override val isConfigurable: Boolean get() = true
+
+        val isSet: Boolean
+            get() = if (mode == ExternalAppMode.BROADCAST) broadcastAction.isNotBlank() else intentUri.isNotBlank()
+
+        val displayName: String
+            get() = if (mode == ExternalAppMode.BROADCAST) broadcastAction else label
+    }
+
+    @Keep
     data object TurnOnHotspot : Action {
         override val title: Int = R.string.diy_action_hotspot_on
         override val icon: Int = R.drawable.rounded_wifi_tethering_24

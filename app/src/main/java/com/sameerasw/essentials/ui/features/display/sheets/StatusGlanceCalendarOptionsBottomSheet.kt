@@ -42,6 +42,7 @@ import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.island.plugins.calendar.CalendarIcons
 import com.sameerasw.essentials.island.plugins.calendar.rememberCalendarIconRes
 import com.sameerasw.essentials.ui.core.pickers.IconGridPicker
+import com.sameerasw.essentials.utils.CalendarEventUtil
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -63,6 +64,7 @@ fun StatusGlanceCalendarOptionsBottomSheet(
     }
 
     val timeframes = listOf(
+        CalendarEventUtil.TIMEFRAME_NOW to stringResource(R.string.status_glance_calendar_event_now),
         "15m" to stringResource(R.string.status_glance_calendar_timeframe_15_mins),
         "30m" to stringResource(R.string.status_glance_calendar_timeframe_30_mins),
         "1h" to stringResource(R.string.status_glance_calendar_timeframe_1_hour),
@@ -75,6 +77,7 @@ fun StatusGlanceCalendarOptionsBottomSheet(
 
     val currentCode = viewModel.statusGlanceCalendarTimeframe.value
     val timeframeMinutes = when (currentCode) {
+        CalendarEventUtil.TIMEFRAME_NOW -> 0
         "15m" -> 15
         "30m" -> 30
         "1h" -> 60
@@ -149,7 +152,7 @@ fun StatusGlanceCalendarOptionsBottomSheet(
                     }
                 }
 
-                if (allowIconEdit) {
+                if (allowIconEdit && currentCode != CalendarEventUtil.TIMEFRAME_NOW) {
                     ConfigPickerItem(
                         title = stringResource(R.string.island_calendar_priority_title),
                         selectedValue = priorityLabel(priorityMinutes),
@@ -179,11 +182,13 @@ fun StatusGlanceCalendarOptionsBottomSheet(
                 )
 
                 if (allowIconEdit) {
-                    IslandPrefToggle(
-                        settingKey = SettingsRepository.KEY_ISLAND_CALENDAR_SHOW_ONGOING,
-                        iconRes = R.drawable.rounded_calendar_today_24,
-                        title = stringResource(R.string.island_calendar_show_ongoing_title),
-                    )
+                    if (currentCode != CalendarEventUtil.TIMEFRAME_NOW) {
+                        IslandPrefToggle(
+                            settingKey = SettingsRepository.KEY_ISLAND_CALENDAR_SHOW_ONGOING,
+                            iconRes = R.drawable.rounded_calendar_today_24,
+                            title = stringResource(R.string.island_calendar_show_ongoing_title),
+                        )
+                    }
                     IslandPrefToggle(
                         settingKey = SettingsRepository.KEY_ISLAND_CALENDAR_HIDE_NOW,
                         iconRes = R.drawable.rounded_visibility_off_24,

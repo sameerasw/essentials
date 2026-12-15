@@ -900,8 +900,6 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="diy_action_sound_mode">Modo de Som</string>
     <string name="diy_sound_mode_desc">Esta ação permite alternar entre os modos Som, Vibrar e Silencioso com base nos gatilhos. Requer acesso ao Não Perturbe.</string>
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">A caixa de ferramentas completa para Pixel e Androids</string>
     <!-- Edge Lighting -->
     <string name="color_mode_system">Sistema</string>
     <string name="color_mode_custom">Personalizado</string>
@@ -1114,17 +1112,6 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="feature_flashlight_brightness_title">Brilho da lanterna</string>
     <!-- QS / Activities -->
     <!-- About Section -->
-    <string name="developed_by_format">Desenvolvido por %1$s\ncom ❤\uFE0F de \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">Site</string>
-    <string name="action_contact">Contato</string>
-    <string name="action_telegram">Telegrama</string>
-    <string name="action_support">Apoiar</string>
-    <string name="label_other_apps">Outros aplicativos</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Tela</string>
-    <string name="app_tasks">Tarefas</string>
-    <string name="app_zero">Zero</string>
     <!-- Help & Guides -->
     <string name="help_guides_title">Ajuda e guias</string>
     <string name="need_more_support_reach_out">Precisa de mais suporte? Estenda a mão,</string>
@@ -2278,15 +2265,12 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="diy_no_automations">Nenhuma automação por enquanto</string>
     <string name="label_reset_battery_stats_title">Redefinir Estatísticas de Bateria</string>
     <string name="action_reset_battery_stats">Redefinir estatísticas</string>
-    <string name="action_licenses_and_credits">Licenças </string>
     <string name="btn_export_config">Exportar Configs</string>
     <string name="btn_import_config">Importar Configs</string>
     <string name="device_api_patch">API %1$s • Atualização de segurança: %2$s</string>
     <string name="device_build">Versão: %1$s</string>
     <string name="tile_lockdown_mode">Bloqueio</string>
     <string name="watch_call_sync_title">Chamadas</string>
-    <string name="subreddit_description">Um espaço para conversar sobre o Essentials e outros aplicativos desenvolvidos por mim. Participe da comunidade e contribua com os projetos, obtenha ajuda e aprenda algumas coisas novas. ( ´ ▽ ` )ﾉ</string>
-    <string name="label_top_contributors">Top Contribuidores, muito obrigado!</string>
     <string name="translation_logged_in_as">Logado como %1$s</string>
     <string name="setting_hidden_debugging_help_1">No Android 17 QPR1, A Google introduziu uma mudança onde o status das Opções do Desenvolvedor e das opções da Depuração USB ficam escondidos para aplicativos de terceiros e sempre reportam 0.</string>
     <string name="setting_hidden_debugging_help_2">Isso ajuda a evitar o salvamento de lixo e de outros aplicativos que tem medidas protetivas horríveis, que também evitamos com a função Calado!</string>
@@ -2578,4 +2562,11 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="island_media_button_dislike_title">Dislike</string>
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

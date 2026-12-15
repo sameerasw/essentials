@@ -20,6 +20,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -144,6 +145,7 @@ class ConnectedItem(
     val onClick: () -> Unit,
     val container: Color? = null,
     val enabled: Boolean = true,
+    val onLongClick: (() -> Unit)? = null,
     val content: @Composable () -> Unit
 )
 
@@ -174,9 +176,15 @@ fun ConnectedButtonRow(
                     .clip(shape)
                     .alpha(alpha)
                     .background(item.container ?: container)
-                    .clickable(
+                    .combinedClickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = ripple(color = Color.White),
+                        onLongClick = item.onLongClick?.takeIf { item.enabled }?.let { action ->
+                            {
+                                IslandHaptics.longPress(context)
+                                action()
+                            }
+                        },
                     ) {
                         if (item.enabled) {
                             IslandHaptics.button(context)

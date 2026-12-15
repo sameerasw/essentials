@@ -1104,8 +1104,6 @@
     <string name="diy_custom_settings_value_label">القيمة</string>
 
     <!-- About Section -->
-    <string name="app_developer_name">Sameera Wijerathna</string>
-    <string name="app_description">صندوق الأدوات الشامل لجهاز Pixel وأجهزة أندرويد</string>
 
     <!-- Edge Lighting -->
     <string name="color_mode_system">النظام</string>
@@ -1335,17 +1333,6 @@
     <string name="feature_flashlight_brightness_title">سطوع المصباح</string>
 
     <!-- About Section -->
-    <string name="developed_by_format">تم التطوير بواسطة %1$s\nبـ ❤\uFE0F من \uD83C\uDDF1\uD83C\uDDF0</string>
-    <string name="action_website">الموقع الإلكتروني</string>
-    <string name="action_contact">اتصال</string>
-    <string name="action_telegram">تيليجرام</string>
-    <string name="action_support">ادعمنا</string>
-    <string name="label_other_apps">تطبيقات أخرى</string>
-    <string name="app_airsync">AirSync</string>
-    <string name="app_zenzero">ZenZero</string>
-    <string name="app_canvas">Canvas</string>
-    <string name="app_tasks">Tasks</string>
-    <string name="app_zero">Zero</string>
 
     <!-- Help & Guides -->
     <string name="help_guides_title">المساعدة والأدلة</string>
@@ -3148,7 +3135,6 @@
     <string name="automation_failed_text">%1$s: %2$s</string>
     <string name="automation_failed_missing">صلاحية مفقودة: %1$s</string>
     <string name="automation_failed_apps">تعذّر التغيير: %1$s</string>
-    <string name="app_overcast">Overcast</string>
     <string name="island_providers_title">تطبيقات الجزيرة</string>
     <string name="island_provider_pair_title">السماح لـ %1$s على الجزيرة؟</string>
     <string name="island_provider_pair_subtitle">يريد %1$s عرض محتواه على جزيرتك.</string>
@@ -3159,7 +3145,6 @@
     <string name="island_provider_allow">السماح</string>
     <string name="island_provider_deny">الرفض</string>
     <string name="island_provider_pair_failed">تعذّر الاتصال بالتطبيق</string>
-    <string name="label_top_contributors">أفضل المساهمين</string>
     <string name="label_feature_credits">ساهم في تطويره</string>
     <string name="contributions_count_format">%1$d مساهمة</string>
     <string name="action_save_report">حفظ التقرير</string>
@@ -3299,12 +3284,6 @@
     <string name="watchface_category_clock">الساعة</string>
     <string name="watchface_clock_font_size">حجم الخط</string>
     <string name="watchface_clock_outline_thickness">سماكة الحدود</string>
-    <string name="app_medrop">MeDrop</string>
-    <string name="action_licenses_and_credits">التراخيص</string>
-    <string name="licenses_credits_title">التراخيص والاعتمادات</string>
-    <string name="licenses_credits_subtitle">مشاريع مفتوحة المصدر تشغّل Essentials</string>
-    <string name="action_license">الترخيص</string>
-    <string name="action_source_code">الشفرة المصدرية</string>
     <string name="glance_complication_label">لمحة سريعة</string>
     <string name="feat_aod_wallpaper_section_title">خلفية الشاشة</string>
     <string name="feat_aod_wallpaper_desc">باستخدام تراكب</string>
@@ -3813,6 +3792,7 @@
     <string name="face_unlock_light_tint_title">لون الإضاءة</string>
     <string name="island_notif_skip_silent_title">تخطي الإشعارات الصامتة</string>
     <string name="island_notif_filter_apps_title">تصفية التطبيقات</string>
+    <string name="island_notif_expand_apps_title">التوسيع دائمًا لـ</string>
     <string name="island_notif_condensed_info_title">نمط النظرة السريعة</string>
     <string name="island_notif_peek_style_compact">مدمج</string>
     <string name="island_notif_peek_style_full">عريض</string>
@@ -3969,9 +3949,6 @@
     <string name="keyboard_key_backspace">Backspace</string>
     <string name="keyboard_key_return">Return</string>
     <string name="content_desc_developer_avatar">صورة المطوّر</string>
-    <string name="license_emojis_desc">مجموعة إيموجي شاملة وتصنيف مستخدم في لوحة المفاتيح المدمجة.</string>
-    <string name="license_watch_esim_desc">تسليم eSIM في Pixel Watch وتحليل رمز التنشيط المستخدم في مثبّت eSIM للساعة.</string>
-    <string name="license_kaomoji_desc">مجموعة كاوموجي وتركيبات أحرف يونيكود لكاوموجي لوحة المفاتيح.</string>
     <string name="permission_required_for">مطلوب لـ:</string>
     <string name="translation_menu_translate_instructions">ترجمة التعليمات (%1$s)</string>
     <string name="maps_power_saving_detection_channels">قنوات الاكتشاف</string>
@@ -4006,7 +3983,6 @@
     <string name="user_dictionary_empty">لم يتم تعلّم أي كلمات بعد.</string>
     <string name="user_dictionary_reset_desc">حذف جميع الكلمات المتعلّمة من القاموس</string>
     <string name="content_desc_subreddit_avatar">صورة subreddit</string>
-    <string name="subreddit_description">مكان لمناقشة Essentials والتطبيقات الأخرى التي أصنعها. انضم إلى المجتمع وساهم في المشاريع، واحصل على المساعدة وتعلّم شيئًا أو اثنين. ( ´ ▽ ` )ﾉ</string>
     <string name="content_desc_app_icon">أيقونة التطبيق</string>
     <string name="content_desc_pinned">مثبّت</string>
     <string name="link_no_apps_share">لم يتم العثور على تطبيقات للمشاركة معها</string>
@@ -4237,4 +4213,10 @@
     <string name="wear_update_installing">جارٍ التثبيت على الساعة…</string>
     <string name="wear_update_done">تم تحديث الساعة</string>
     <string name="wear_update_failed">تعذّر تحديث الساعة</string>
+    <string name="diy_action_external_app">External app</string>
+    <string name="diy_external_shortcut">Shortcut</string>
+    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="diy_external_broadcast_action">Intent action</string>
+    <string name="diy_external_broadcast_package">Package name (optional)</string>
+    <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
 </resources>

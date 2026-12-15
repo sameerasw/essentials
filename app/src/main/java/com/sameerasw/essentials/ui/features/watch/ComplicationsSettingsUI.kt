@@ -14,9 +14,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.services.DeviceInfoSyncManager
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
+import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 
@@ -52,6 +57,9 @@ fun ComplicationsSettingsUI(
     var glanceEvents by remember {
         mutableStateOf(prefs.getBoolean("watchface_glance_events", true))
     }
+    var eventsNowOnly by remember {
+        mutableStateOf(prefs.getBoolean("watchface_events_now_only", false))
+    }
     var glanceAlarm by remember {
         mutableStateOf(prefs.getBoolean("watchface_glance_alarm", true))
     }
@@ -72,6 +80,7 @@ fun ComplicationsSettingsUI(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
                     .padding(bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -119,6 +128,25 @@ fun ComplicationsSettingsUI(
                             DeviceInfoSyncManager.forceSync(context)
                         },
                     )
+                    val todayLabel = stringResource(R.string.status_glance_calendar_timeframe_today)
+                    val nowLabel = stringResource(R.string.status_glance_calendar_event_now)
+                    ConfigPickerItem(
+                        title = stringResource(R.string.status_glance_calendar_timeframe_title),
+                        selectedValue = if (eventsNowOnly) nowLabel else todayLabel,
+                        iconRes = R.drawable.rounded_schedule_24,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        listOf(false to todayLabel, true to nowLabel).forEach { (nowOnly, label) ->
+                            SegmentedDropdownMenuItem(
+                                text = { Text(label) },
+                                onClick = {
+                                    eventsNowOnly = nowOnly
+                                    prefs.edit().putBoolean("watchface_events_now_only", nowOnly).apply()
+                                    DeviceInfoSyncManager.forceSync(context)
+                                },
+                            )
+                        }
+                    }
                     IconToggleItem(
                         iconRes = R.drawable.rounded_alarm_24,
                         title = stringResource(R.string.watchface_glance_comp_alarm_title),

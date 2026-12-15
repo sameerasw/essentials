@@ -50,10 +50,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import com.sameerasw.essentials.island.plugins.media.IslandMediaState
-import com.sameerasw.essentials.island.ui.IslandSurfaceAccent
-import com.sameerasw.essentials.island.plugins.media.MediaPlugin
 import com.sameerasw.essentials.island.model.PluginRequest
-import com.sameerasw.essentials.island.plugins.media.MediaExpanded
 import com.sameerasw.essentials.island.plugins.media.MediaSnapshot
 import com.sameerasw.essentials.island.plugins.media.mediaAccent
 import com.sameerasw.essentials.island.ui.components.ArtworkBackdrop
@@ -212,7 +209,6 @@ class BriefPlugin : BaseIslandPlugin() {
                 expanded = ExpandedContent { scope ->
                     BriefExpanded(
                         scope, iconStyle, devicesIconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, twoLineHeader, showSeconds, appSearch,
-                        onOpenLivePlayer = { ctx?.request?.invoke(PluginRequest.Expand(MediaPlugin.ITEM_KEY)) },
                         onRequestExpand = { ctx?.request?.invoke(PluginRequest.Expand(it)) },
                     ) { open ->
                         pageOpen = open
@@ -245,7 +241,6 @@ private fun BriefExpanded(
     twoLineHeader: Boolean,
     showSeconds: Boolean,
     appSearch: Boolean,
-    onOpenLivePlayer: () -> Unit,
     onRequestExpand: (String) -> Unit,
     onPageOpenChanged: ((() -> Unit)?) -> Unit,
 ) {
@@ -262,15 +257,11 @@ private fun BriefExpanded(
         onPageOpenChanged(
             when (current) {
                 BriefPage.Overview -> null
-                BriefPage.Player -> media?.open
                 is BriefPage.Event -> ({ openEvent(context, current.event) })
                 is BriefPage.Remote -> null
                 BriefPage.Search -> null
             },
         )
-    }
-    LaunchedEffect(media == null) {
-        if (media == null && page == BriefPage.Player) page = BriefPage.Overview
     }
     
     val pageShape = RoundedCornerShape(scope.spec.expandedCorner)
@@ -317,7 +308,7 @@ private fun BriefExpanded(
                         twoLineHeader = twoLineHeader,
                         showSeconds = showSeconds,
                         onEventClick = { page = BriefPage.Event(it) },
-                        onPlayerClick = { if (IslandMediaState.live.value) onOpenLivePlayer() else page = BriefPage.Player },
+                        onPlayerClick = { IslandMediaState.expandPlayer?.invoke() },
                         onCardClick = { page = BriefPage.Remote(it) },
                         onItemClick = { entry ->
                             val item = entry.item
@@ -349,12 +340,6 @@ private fun BriefExpanded(
                         }
                         }
                     }
-                    BriefPage.Player -> SwipeBackPage(scope, onBack = { page = BriefPage.Overview }) {
-                        media?.let { m ->
-                            IslandSurfaceAccent(mediaAccent(m.playerAccent ?: m.accent))
-                            MediaExpanded(m.title, m.artist, m.artwork, mediaAccent(m.playerAccent ?: m.accent), m.playing, m.liked, m.actions, scope, drawBackground = false, canSkipBack = m.canSkipBack, canSkipForward = m.canSkipForward, packageName = m.packageName, style = m.style)
-                        }
-                    }
                 }
             }
         }
@@ -373,7 +358,6 @@ private fun BriefBackground(
     val artwork = remember(media?.artwork) { media?.artwork?.asImageBitmap() }
     val artAlpha by animateFloatAsState(
         when (page) {
-            BriefPage.Player -> 1f
             BriefPage.Overview -> if (media?.playing == true) 1f else 0f
             is BriefPage.Event -> 0f
             is BriefPage.Remote -> 0f
@@ -403,7 +387,6 @@ private fun BriefBackground(
 private sealed interface BriefPage {
     data object Overview : BriefPage
     data class Event(val event: UpcomingCalendarEvent) : BriefPage
-    data object Player : BriefPage
     data class Remote(val cardKey: String) : BriefPage
     data object Search : BriefPage
 }

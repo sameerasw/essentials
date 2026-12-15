@@ -50,7 +50,8 @@ class CalendarLiveSource : LiveUpdateSource(LiveUpdatesPlugins.CALENDAR) {
     override fun refresh() {
         val h = host ?: return
         h.handler.removeCallbacks(requery)
-        h.handler.postDelayed(requery, REQUERY_MS)
+        // Upcoming events are not queried for this timeframe, so new ones only show up on the next query
+        h.handler.postDelayed(requery, if (onlyOngoingTimeframe()) NOW_REQUERY_MS else REQUERY_MS)
         if (context.checkSelfPermission(Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED) {
             events = emptyList()
             render()
@@ -104,11 +105,15 @@ class CalendarLiveSource : LiveUpdateSource(LiveUpdatesPlugins.CALENDAR) {
         scheduleTick(now)
     }
 
+    private fun onlyOngoingTimeframe() = settings.getStatusGlanceCalendarTimeframe() == CalendarEventUtil.TIMEFRAME_NOW
+
     private fun pick(now: Long): UpcomingCalendarEvent? {
-        val lead = settings.getLiveUpdatesCalendarLeadMinutes() * 60_000L
-        val showOngoing = settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_CALENDAR_ONGOING, true)
+        val leadMinutes = settings.getLiveUpdatesCalendarLeadMinutes()
+        val nowOnly = leadMinutes == SettingsRepository.LIVE_UPDATES_CALENDAR_LEAD_NOW || onlyOngoingTimeframe()
+        val lead = leadMinutes * 60_000L
+        val showOngoing = nowOnly || settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_CALENDAR_ONGOING, true)
         val (started, upcoming) = events.filter { endOf(it) > now }.partition { it.startTimeMillis <= now }
-        val next = upcoming.minByOrNull { it.startTimeMillis }?.takeIf { lead == 0L || it.startTimeMillis - now <= lead }
+        val next = upcoming.minByOrNull { it.startTimeMillis }?.takeIf { !nowOnly && (lead == 0L || it.startTimeMillis - now <= lead) }
         val current = if (showOngoing) started.filter { !it.allDay }.minByOrNull { endOf(it) } else null
         return when {
             next != null && (current == null || next.startTimeMillis - now <= SWITCH_TO_NEXT_MS) -> next
@@ -154,6 +159,7 @@ class CalendarLiveSource : LiveUpdateSource(LiveUpdatesPlugins.CALENDAR) {
         const val REQUEST_CODE = 7300
         const val QUERY_LIMIT = 20
         const val REQUERY_MS = 15 * 60_000L
+        const val NOW_REQUERY_MS = 60_000L
         const val SWITCH_TO_NEXT_MS = 10 * 60_000L
         const val DEFAULT_WINDOW_MINUTES = 60
         const val DEFAULT_DURATION_MS = 60 * 60_000L

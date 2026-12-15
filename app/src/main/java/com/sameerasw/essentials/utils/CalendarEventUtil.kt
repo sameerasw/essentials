@@ -29,6 +29,8 @@ data class UpcomingCalendarEvent(
 )
 
 object CalendarEventUtil {
+    const val TIMEFRAME_NOW = "now"
+
     fun formatRelativeTime(context: Context, eventTimeMillis: Long, now: Long): String {
         if (eventTimeMillis <= now) return context.getString(R.string.status_glance_calendar_event_now)
         val diffMillis = (eventTimeMillis - now).coerceAtLeast(0L)
@@ -78,7 +80,9 @@ object CalendarEventUtil {
         limit: Int = Int.MAX_VALUE,
     ): List<UpcomingCalendarEvent> {
         val now = System.currentTimeMillis()
+        val ongoingOnly = timeframe == TIMEFRAME_NOW
         val maxTimeMillis: Long = when (timeframe) {
+            TIMEFRAME_NOW -> now
             "15m" -> now + (15 * 60 * 1000L)
             "30m" -> now + (30 * 60 * 1000L)
             "1h" -> now + (60 * 60 * 1000L)
@@ -96,7 +100,7 @@ object CalendarEventUtil {
             .filterNot { it.isDeclined }
             .filter { showAllDay || !it.allDay }
             .filter { it.title.isNotBlank() }
-            .filter { (includeOngoing && it.begin < now && it.end > now) || it.begin in now..maxTimeMillis }
+            .filter { ((includeOngoing || ongoingOnly) && it.begin < now && it.end > now) || it.begin in now..maxTimeMillis }
             .sortedBy { it.begin }
             .take(limit)
             .map { it.toUpcoming() }
