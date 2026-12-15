@@ -17,7 +17,6 @@ class RemoteProvidersPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_PROVIDERS_CHIP,
         SettingsRepository.KEY_ISLAND_PROVIDERS_ATTACHMENTS_BLOCKED,
         SettingsRepository.KEY_ISLAND_ATTACHMENTS,
-        SettingsRepository.KEY_ISLAND_CHIPS,
     )
 
     private val connections = HashMap<String, ProviderConnection>()
@@ -68,7 +67,7 @@ class RemoteProvidersPlugin : BaseIslandPlugin() {
             connections[pkg] = connection
             connection.connect()
         }
-        val chips = trust.chipped() + if (settings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false)) setOf("*") else emptySet()
+        val chips = trust.chipped()
         val attachments = trust.attachmentsBlocked()
         if (chips != appliedChips || attachments != appliedAttachments) {
             appliedChips = chips

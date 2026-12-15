@@ -55,7 +55,7 @@ class IslandController(
     var compactBubbleWidth: (cells: Int, split: Boolean) -> Float = { cells, _ -> cells.toFloat() }
     var balanceCompact: Boolean = true
     var persistentOrder: Boolean = false
-    var chipsEnabled: Boolean = false
+    var chipsEnabled: Boolean = true
     var secondaryBubbleEnabled: Boolean = true
     var secondaryBubbleMax: Int = 0
     var expandedBubbles: Boolean = false
