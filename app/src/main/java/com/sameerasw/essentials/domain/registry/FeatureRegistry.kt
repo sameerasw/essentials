@@ -915,6 +915,11 @@ object FeatureRegistry {
                             "island_brief_enabled",
                         ),
                         SearchSetting(
+                            R.string.island_brief_app_search_title,
+                            R.string.island_brief_options_title,
+                            "island_brief_app_search",
+                        ),
+                        SearchSetting(
                             R.string.island_show_devices_title,
                             R.string.island_devices_connected,
                             "island_show_devices",
@@ -1013,6 +1018,16 @@ object FeatureRegistry {
                             R.string.island_carousel_scale_title,
                             "island_carousel_scale",
                         ),
+                        SearchSetting(
+                            R.string.island_secondary_bubble_title,
+                            R.string.island_section_placement,
+                            "island_secondary_bubble",
+                        ),
+                        SearchSetting(
+                            R.string.island_move_live_activities_search_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_move_live_activities",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
@@ -1089,29 +1104,9 @@ object FeatureRegistry {
                             "island_suppress_system_heads_up",
                         ),
                         SearchSetting(
-                            R.string.island_line_peek_title,
-                            R.string.island_line_peek_desc,
-                            "island_line_stage_enabled",
-                        ),
-                        SearchSetting(
-                            R.string.island_secondary_bubble_title,
-                            R.string.island_section_behavior,
-                            "island_secondary_bubble",
-                        ),
-                        SearchSetting(
-                            R.string.island_secondary_bubble_split_title,
-                            R.string.island_secondary_bubble_title,
-                            "island_secondary_bubble_split",
-                        ),
-                        SearchSetting(
                             R.string.island_swipe_switch_bubbles_title,
                             R.string.island_secondary_bubble_title,
                             "island_swipe_switch_bubbles",
-                        ),
-                        SearchSetting(
-                            R.string.island_expanded_bubbles_title,
-                            R.string.island_secondary_bubble_title,
-                            "island_expanded_bubbles",
                         ),
                     ),
             ) {
@@ -1158,11 +1153,6 @@ object FeatureRegistry {
                             R.string.island_gesture_hints_title,
                             R.string.island_section_interactions,
                             "island_gesture_hints",
-                        ),
-                        SearchSetting(
-                            R.string.island_brief_app_search_title,
-                            R.string.island_section_interactions,
-                            "island_brief_app_search",
                         ),
                     ),
             ) {

@@ -1564,7 +1564,6 @@
     <string name="about_desc_call_sync">Sync call status between your phone and your watch.\n\nThis is only used for the launcher and is not a full call handler.</string>
     <string name="about_desc_mono_audio_tile">Quick Settings tile to toggle mono audio.\n\nMono audio plays the same sound in both ears, which helps when using a single earbud or if you have hearing difficulty in one ear.</string>
     <string name="about_desc_back_gesture">Fine tune the system back gesture.\n\nAdjust the edge widths for the left and right gesture areas and set up per-app back gesture behavior. Requires secure settings permission.</string>
-    <string name="island_chips_title">Island chips</string>
     <string name="island_calendar_compact_time_title">Compact time</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
     <string name="feat_aod_wallpaper_compat_title">Compatibility mode</string>
@@ -1608,7 +1607,7 @@
     <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
+    <string name="island_pulse_shadow_title">Pulse for alerts</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
     <string name="island_dismiss_direction_title">Dismiss swipe</string>
@@ -1639,7 +1638,7 @@
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape</string>
+    <string name="island_section_landscape">Landscape and Notch</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1854,12 +1853,11 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
-    <string name="island_secondary_bubble_split_title">פיצול לשני הצדדים</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">הצגה בבועה</string>
     <string name="island_brief_only_title">הצגה רק בתקציר</string>
     <string name="island_swipe_switch_bubbles_title">החלקה להחלפת בועות</string>
-    <string name="island_expanded_bubbles_title">בועות משניות מורחבות</string>
-    <string name="island_expanded_bubbles_info">מציג מדיה, עדכונים בזמן אמת ופעילויות נוספות ביתר פירוט בבועה רחבה יותר.</string>
     <string name="island_brief_app_search_title">החלקה למטה על התקציר לחיפוש אפליקציות</string>
     <string name="island_brief_app_search_hint">חיפוש אפליקציות</string>
     <string name="label_marquee_speed">Text scroll speed</string>
@@ -1889,4 +1887,5 @@
     <string name="diy_external_broadcast_action">Intent action</string>
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
+    <string name="island_section_compact_layout">Compact layout</string>
 </resources>

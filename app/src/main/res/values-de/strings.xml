@@ -1963,8 +1963,6 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_expanded_scale_desc">Vergrößert die Insel gleichmäßig an alle Seiten</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
     <string name="island_font_scale_title">Schriftart</string>
-    <string name="island_line_peek_title">Linienansicht</string>
-    <string name="island_line_peek_desc">Kurz Aktualisierungen auf der gesamten Insel anzeigen, dann zur Kompaktansicht zurückkehren</string>
     <string name="island_hide_in_owner_app_title">Komplikation innerhalb der App ausblenden</string>
     <string name="island_hide_media_in_owner_app_title">Mediaplayer in der App ausblenden</string>
     <string name="island_tap_to_open_expanded_title">Zum Öffnen antippen (im ausgeklappten Zustand)</string>
@@ -1973,12 +1971,11 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_live_updates_title">Live updates</string>
     <string name="island_secondary_bubbles_count_title">Anzahl der sekundären Blasen</string>
     <string name="island_secondary_bubble_side_title">Platzierung der sekundären Blase</string>
-    <string name="island_secondary_bubble_split_title">Seiten aufteilen</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">In einer Blase anzeigen</string>
     <string name="island_brief_only_title">Nur im Briefing anzeigen</string>
     <string name="island_swipe_switch_bubbles_title">Wischen zum Wechseln der Blasen</string>
-    <string name="island_expanded_bubbles_title">Erweiterte Zweitblasen</string>
-    <string name="island_expanded_bubbles_info">Zeigt Medien, Live-Updates und andere Aktivitäten detaillierter in einer breiteren Blase.</string>
     <string name="island_notif_queue_title">Benachrichtigungswarteschlange</string>
     <string name="island_catch_up_timeout_title">Nachholdauer</string>
     <string name="island_show_calls_title">Anrufe</string>
@@ -2003,7 +2000,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_expanded_bottom_padding_title">Erweiterter unterer Abstand: 12 dp</string>
     <string name="island_border_outline_title">Rahmenkontur</string>
     <string name="island_border_outline_desc">Zeichnet eine dünne Kontur um die Insel</string>
-    <string name="island_pulse_shadow_title">Pulsieren für neue Benachrichtigungen</string>
+    <string name="island_pulse_shadow_title">Pulsieren bei Hinweisen</string>
     <string name="island_pulse_shadow_desc">Leuchtet kurz hinter der Insel in der App-Farbe</string>
     <string name="island_show_when_title">Anzeigen, wenn</string>
     <string name="island_show_when_unlocked">Entsperrt</string>
@@ -2018,7 +2015,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_landscape_top_spacing_title">Oberer Abstand im Querformat</string>
     <string name="island_bond_edge_title">Mit Display-Aussparung verbinden, wenn inaktiv</string>
     <string name="island_bond_scale_title">Bonded island scale</string>
-    <string name="island_always_bond_title">Always bond with notch</string>
+    <string name="island_always_bond_title">Portrait notch</string>
     <string name="island_bond_keep_gap_title">Keep camera gap</string>
     <string name="island_max_items_title">Maximale Anzahl anzuzeigender Elemente</string>
     <string name="island_section_notifications">Benachrichtigungen</string>
@@ -2189,7 +2186,6 @@ Dies wird nur für den Launcher verwendet und ist keine vollständige Anrufverwa
     <string name="about_desc_back_gesture">Optimiere die System-Zurückgeste.
 
 Passe die Breite der Ränder für die Gestenbereiche links und rechts an und lege das Verhalten der Zurückgeste für jede App individuell fest. Zugriff auf sichere Einstellungen erforderlich.</string>
-    <string name="island_chips_title">Insel-Chips</string>
     <string name="island_calendar_compact_time_title">Kompakte Zeit</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
     <string name="feat_aod_wallpaper_compat_title">Kompatibilitätsmodus</string>
@@ -2209,7 +2205,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_section_interactions">Interaktionen</string>
     <string name="island_section_gestures">Gesten</string>
     <string name="island_section_expanded">Erweiterte Insel</string>
-    <string name="island_section_landscape">Querformat </string>
+    <string name="island_section_landscape">Querformat und Notch</string>
     <string name="island_section_attachments">Anhänge</string>
     <string name="island_attachments_title">App-Anhänge zulassen</string>
     <string name="island_attachments_info">Verknüpfte Apps können so zusätzliche Inhalte in einem separaten Bereich unterhalb der erweiterten Insel anzeigen, beispielsweise synchronisierte Liedtexte unter dem Mediaplayer. Deaktiviere diese Option, um die angezeigten Inhalte für alle Apps auszublenden. Du kannst die Anzeige auch für einzelne Apps in den Insel-Einstellungen deaktivieren.</string>
@@ -2749,4 +2745,5 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="diy_external_broadcast_action">Intent action</string>
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
+    <string name="island_section_compact_layout">Compact layout</string>
 </resources>

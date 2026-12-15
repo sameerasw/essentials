@@ -335,7 +335,7 @@ class MainViewModel : ViewModel() {
     val isIslandHideWhenScreenOff = mutableStateOf(true)
     val islandTimeoutMs = mutableLongStateOf(4500L)
     val isIslandTimeoutAfterMarquee = mutableStateOf(false)
-    val isIslandLineStageEnabled = mutableStateOf(false)
+    val isIslandLineStageEnabled = mutableStateOf(true)
     val isIslandMediaPeekSongChange = mutableStateOf(true)
     val isIslandMediaKeepWhenPaused = mutableStateOf(true)
     val isIslandMediaShowPrevious = mutableStateOf(false)
@@ -6617,11 +6617,6 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandTimeoutMs(value)
     }
 
-    fun setIslandLineStageEnabled(enabled: Boolean) {
-        isIslandLineStageEnabled.value = enabled
-        settingsRepository.setIslandLineStageEnabled(enabled)
-    }
-
     fun setIslandMediaPeekSongChange(enabled: Boolean) {
         isIslandMediaPeekSongChange.value = enabled
         settingsRepository.setIslandMediaPeekSongChangeEnabled(enabled)
@@ -6727,10 +6722,10 @@ class MainViewModel : ViewModel() {
     }
 
 
-    fun setIslandSecondaryBubbleSplit(enabled: Boolean) {
-        if (enabled) setIslandSecondaryBubbleSide(SettingsRepository.ISLAND_CAMERA_POSITION_LEFT)
+    fun setIslandMoveLiveActivities(enabled: Boolean) {
         isIslandSecondaryBubbleSplit.value = enabled
         settingsRepository.setIslandSecondaryBubbleSplitEnabled(enabled)
+        setIslandExpandedBubbles(enabled)
     }
 
     fun setIslandSecondaryBubbleSide(side: String) {

@@ -147,13 +147,11 @@ fun IslandTimeOptionsBottomSheet(
                     iconRes = R.drawable.rounded_schedule_24,
                     title = stringResource(R.string.island_time_day_suffix_title),
                 )
-                if (settings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false)) {
-                    IslandPrefToggle(
-                        settingKey = SettingsRepository.KEY_ISLAND_TIME_CHIP,
-                        iconRes = R.drawable.rounded_palette_24,
-                        title = stringResource(R.string.island_time_chip_title),
-                    )
-                }
+                IslandPrefToggle(
+                    settingKey = SettingsRepository.KEY_ISLAND_TIME_CHIP,
+                    iconRes = R.drawable.rounded_palette_24,
+                    title = stringResource(R.string.island_time_chip_title),
+                )
             }
             RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
                 IslandPrefToggle(

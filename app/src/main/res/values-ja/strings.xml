@@ -1960,7 +1960,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_section_interactions">インタラクション</string>
     <string name="island_section_gestures">ジェスチャー</string>
     <string name="island_section_expanded">展開時の Island</string>
-    <string name="island_section_landscape">横画面</string>
+    <string name="island_section_landscape">横画面とノッチ</string>
     <string name="island_section_attachments">アタッチメント</string>
     <string name="island_attachments_title">アプリのアタッチメントを許可</string>
     <string name="island_attachments_info">接続されたアプリが、展開されたアイランドの下に添付された図形内に、メディアプレーヤーの下に同期された歌詞などの追加コンテンツを表示できるようにします。すべてのアプリの添付ファイルを非表示にするには、これをオフにします。また、アイランドオプションで個々のアプリの添付ファイルをオフにすることもできます。</string>
@@ -1994,14 +1994,12 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_expanded_bottom_padding_title">展開時の下部のパディング</string>
     <string name="island_border_outline_title">輪郭線を表示</string>
     <string name="island_border_outline_desc">Islandの周りに細い輪郭線を描きます</string>
-    <string name="island_pulse_shadow_title">新しい通知が届いたら周りを発色</string>
+    <string name="island_pulse_shadow_title">アラート時に周りを発色</string>
     <string name="island_pulse_shadow_desc">アプリの色でIslandの背後が短時間光ります</string>
     <string name="island_show_when_title">表示するタイミング</string>
     <string name="island_show_when_unlocked">ロック解除時</string>
     <string name="island_show_when_screen_on">画面オン時</string>
     <string name="island_show_when_always">常に表示</string>
-    <string name="island_line_peek_title">ラインピーク</string>
-    <string name="island_line_peek_desc">Island全体の更新情報を短時間表示し、コンパクト表示に戻ります</string>
     <string name="island_hide_in_owner_app_title">アプリ内でコンプリケーションを非表示</string>
     <string name="island_hide_media_in_owner_app_title">アプリ内のメディアプレイヤーを非表示</string>
     <string name="island_tap_to_open_expanded_title">展開時にタップして開く</string>
@@ -2011,12 +2009,11 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_live_updates_title">ライブアップデート</string>
     <string name="island_secondary_bubbles_count_title">2つ目のバブルの数</string>
     <string name="island_secondary_bubble_side_title">2つ目のバブルの位置</string>
-    <string name="island_secondary_bubble_split_title">左右に分割</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">バブルに表示</string>
     <string name="island_brief_only_title">ブリーフにのみ表示</string>
     <string name="island_swipe_switch_bubbles_title">スワイプでバブルを切り替え</string>
-    <string name="island_expanded_bubbles_title">拡張サブバブル</string>
-    <string name="island_expanded_bubbles_info">幅の広いバブルで、メディア、ライブアップデート、その他のアクティビティを詳しく表示します。</string>
     <string name="island_notif_queue_title">通知キュー</string>
     <string name="island_catch_up_timeout_title">取得遅延</string>
     <string name="island_battery_only_low_title">残量が低下しているときのみ表示</string>
@@ -2050,7 +2047,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_landscape_top_spacing_title">横向き時の上部のスペース</string>
     <string name="island_bond_edge_title">非アクティブ時にノッチでボンディング</string>
     <string name="island_bond_scale_title">結合したIslandの大きさ</string>
-    <string name="island_always_bond_title">常にノッチと結合する</string>
+    <string name="island_always_bond_title">縦向きのノッチ</string>
     <string name="island_bond_keep_gap_title">Keep camera gap</string>
     <string name="island_max_items_title">表示する最大アイテム数</string>
     <string name="island_show_signal_title">モバイルデータの電波強度を表示</string>
@@ -2142,7 +2139,6 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="about_desc_back_gesture">システムの戻るジェスチャーを微調整します。
 
 左右のジェスチャー領域の端の幅を調整し、アプリごとの戻るジェスチャーの動作を設定します。セキュリティ設定の権限が必要です。</string>
-    <string name="island_chips_title">Island チップ</string>
     <string name="island_calendar_compact_time_title">時間をコンパクトに表示</string>
     <string name="island_calendar_hide_now_title">「現在」を非表示</string>
     <string name="feat_aod_wallpaper_compat_title">互換モード</string>
@@ -3056,4 +3052,5 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="diy_external_broadcast_action">Intent action</string>
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
+    <string name="island_section_compact_layout">Compact layout</string>
 </resources>
