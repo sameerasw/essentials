@@ -13,7 +13,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.ServiceUtils
+import com.sameerasw.essentials.utils.StatusBarInsetsUtils
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class AppBootReceiver : BroadcastReceiver() {
     override fun onReceive(
@@ -23,6 +28,16 @@ class AppBootReceiver : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             Log.d("AppBootReceiver", "Device rebooted, starting essential services")
             ServiceUtils.startRequiredServices(context)
+            if (SettingsRepository(context).isIslandHideStatusBarInsetsEnabled()) {
+                val pending = goAsync()
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+                        StatusBarInsetsUtils.apply(context, true)
+                    } finally {
+                        pending.finish()
+                    }
+                }
+            }
         }
     }
 }

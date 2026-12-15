@@ -59,10 +59,6 @@ object ServiceUtils {
         }
 
         CoroutineScope(Dispatchers.IO).launch {
-            if (settingsRepository.isIslandHideStatusBarInsetsEnabled()) {
-                StatusBarInsetsUtils.apply(context, true)
-            }
-
             if (settingsRepository.isSimNamesApplyOnBootEnabled()) {
                 SimCarrierUtil.applySavedCarrierNames(context)
             }
