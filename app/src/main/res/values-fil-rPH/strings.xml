@@ -2154,10 +2154,6 @@
     <string name="app_canvas">Canvas</string>
     <string name="app_tasks">Tasks</string>
     <string name="app_zero">Zero</string>
-    <string name="island_chips_title">Island chips</string>
-    <string name="island_secondary_bubble_split_title">Hatiin sa magkabilang panig</string>
-    <string name="island_expanded_bubbles_title">Pinalawak na mga pangalawang bubble</string>
-    <string name="island_expanded_bubbles_info">Ipinapakita ang media, live update, at iba pang aktibidad nang mas detalyado sa mas malapad na bubble.</string>
     <string name="setting_app_icon_desc">I-customize ang home screen launcher icon</string>
     <string name="label_notify_new_updates">I-notify para sa mga bagong update</string>
     <string name="duo_desc">Hindi to nag-fofold</string>
