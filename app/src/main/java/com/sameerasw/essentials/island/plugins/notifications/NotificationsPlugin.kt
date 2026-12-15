@@ -486,6 +486,10 @@ class NotificationsPlugin : BaseIslandPlugin() {
             return
         }
         if (manualPick) {
+            if (c.focusedKey() == ITEM_KEY && c.currentStage() == IslandStage.Expanded && !autoExpanded) {
+                scheduleTimeout()
+                return
+            }
             if (c.focusedKey() == ITEM_KEY) c.request(PluginRequest.Collapse(ITEM_KEY))
             endSession()
             return
