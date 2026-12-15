@@ -149,6 +149,7 @@ fun ConfigPickerItem(
                     onClick = {
                         if (isEnabled) {
                             HapticUtil.performVirtualKeyHaptic(view)
+                            isLongPressMenu = false
                             isMenuExpanded = true
                         }
                     },
@@ -166,7 +167,10 @@ fun ConfigPickerItem(
 
                 SegmentedDropdownMenu(
                     expanded = isMenuExpanded,
-                    onDismissRequest = { isMenuExpanded = false },
+                    onDismissRequest = {
+                        isMenuExpanded = false
+                        isLongPressMenu = false
+                    },
                 ) {
                     if (isTranslationModeActive) {
                         com.sameerasw.essentials.translation.ui.TranslationMenuItems(

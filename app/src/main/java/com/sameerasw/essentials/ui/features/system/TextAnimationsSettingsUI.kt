@@ -36,6 +36,8 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -73,7 +75,7 @@ fun TextAnimationsSettingsUI(
                         else -> Icon(painterResource(R.drawable.rounded_front_hand_24), null)
                     }
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().highlight("scale_animations_mode", highlightSetting),
             )
         }
 
@@ -84,6 +86,7 @@ fun TextAnimationsSettingsUI(
                 icon = R.drawable.rounded_touch_app_24,
                 checked = viewModel.isTouchSensitivityEnabled.value,
                 onCheckedChange = { viewModel.setTouchSensitivityEnabled(it) },
+                            modifier = Modifier.highlight("label_increase_touch_sensitivity", highlightSetting),
             )
             com.sameerasw.essentials.ui.core.cards.IconToggleItem(
                 title = stringResource(R.string.label_auto_rotate),
@@ -91,6 +94,7 @@ fun TextAnimationsSettingsUI(
                 icon = R.drawable.rounded_mobile_rotate_24,
                 checked = viewModel.isAutoRotateEnabled.value,
                 onCheckedChange = { viewModel.setAutoRotateEnabled(it) },
+                            modifier = Modifier.highlight("label_auto_rotate", highlightSetting),
             )
 
             val timeoutValues = listOf(15000L, 30000L, 60000L, 120000L, 300000L, 600000L, 1800000L)
@@ -114,6 +118,7 @@ fun TextAnimationsSettingsUI(
                     }
                 },
                 icon = R.drawable.rounded_timer_24,
+                modifier = Modifier.highlight("label_screen_timeout", highlightSetting),
             )
         }
 
@@ -140,6 +145,7 @@ fun TextAnimationsSettingsUI(
                 steps = 0,
                 increment = 0.05f,
                 valueFormatter = { String.format("%.2fx", it) },
+                modifier = Modifier.highlight("label_font_scale", highlightSetting),
             )
 
             ConfigSliderItem(
@@ -153,6 +159,7 @@ fun TextAnimationsSettingsUI(
                 steps = 10,
                 increment = 10f,
                 valueFormatter = { it.toInt().toString() },
+                modifier = Modifier.highlight("label_font_weight", highlightSetting),
             )
 
             Row(
@@ -165,18 +172,20 @@ fun TextAnimationsSettingsUI(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.End,
             ) {
-                Button(
-                    onClick = {
-                        viewModel.resetTextToDefault()
-                        HapticUtil.performSliderHaptic(view)
-                    },
-                    colors = ButtonDefaults.filledTonalButtonColors(),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                ) {
-                    TranslatableText(
-                        stringResId = R.string.label_reset_default,
-                        style = MaterialTheme.typography.labelSmall,
-                    )
+                CopyLinkHost(modifier = Modifier.highlight("reset_text_default", highlightSetting)) {
+                    Button(
+                        onClick = {
+                            viewModel.resetTextToDefault()
+                            HapticUtil.performSliderHaptic(view)
+                        },
+                        colors = ButtonDefaults.filledTonalButtonColors(),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                    ) {
+                        TranslatableText(
+                            stringResId = R.string.label_reset_default,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
                 }
             }
         }
@@ -207,6 +216,7 @@ fun TextAnimationsSettingsUI(
                 increment = 10f,
                 valueFormatter = { String.format("%d dp", it.toInt()) },
                 enabled = isEnabled,
+                modifier = Modifier.highlight("label_smallest_width", highlightSetting),
             )
 
             Row(
@@ -284,6 +294,7 @@ fun TextAnimationsSettingsUI(
                 steps = 0,
                 increment = 0.05f,
                 valueFormatter = { String.format("%.2fx", it) },
+                modifier = Modifier.highlight("label_animator_duration_scale", highlightSetting),
             )
 
             ConfigSliderItem(
@@ -300,6 +311,7 @@ fun TextAnimationsSettingsUI(
                 steps = 0,
                 increment = 0.05f,
                 valueFormatter = { String.format("%.2fx", it) },
+                modifier = Modifier.highlight("label_transition_animation_scale", highlightSetting),
             )
 
             ConfigSliderItem(
@@ -316,6 +328,7 @@ fun TextAnimationsSettingsUI(
                 steps = 0,
                 increment = 0.05f,
                 valueFormatter = { String.format("%.2fx", it) },
+                modifier = Modifier.highlight("label_window_animation_scale", highlightSetting),
             )
 
             Row(
@@ -328,18 +341,20 @@ fun TextAnimationsSettingsUI(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.End,
             ) {
-                Button(
-                    onClick = {
-                        viewModel.resetAnimationsToDefault()
-                        HapticUtil.performSliderHaptic(view)
-                    },
-                    colors = ButtonDefaults.filledTonalButtonColors(),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                ) {
-                    TranslatableText(
-                        stringResId = R.string.label_reset_default,
-                        style = MaterialTheme.typography.labelSmall,
-                    )
+                CopyLinkHost(modifier = Modifier.highlight("reset_animations_default", highlightSetting)) {
+                    Button(
+                        onClick = {
+                            viewModel.resetAnimationsToDefault()
+                            HapticUtil.performSliderHaptic(view)
+                        },
+                        colors = ButtonDefaults.filledTonalButtonColors(),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                    ) {
+                        TranslatableText(
+                            stringResId = R.string.label_reset_default,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
                 }
             }
         }

@@ -31,6 +31,7 @@ import com.sameerasw.essentials.ui.core.pickers.NetworkTypePicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -74,6 +75,7 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         activity = it
                         settings.setIslandNetworkActivityEnabled(it)
                     },
+                    modifier = Modifier.highlight("island_signal_options_island_network_activity_title"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_vpn_key_24,
@@ -84,7 +86,7 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         vpn = it
                         settings.setIslandNetworkVpnEnabled(it)
                     },
-                    modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_NETWORK_VPN),
+                    modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_NETWORK_VPN).highlight("island_signal_options_icon_vpn"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_signal_cellular_alt_24,
@@ -97,6 +99,7 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
                         if (it && !granted) showPermissionSheet = true
                     },
+                    modifier = Modifier.highlight("island_signal_options_island_show_signal_title"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_android_wifi_3_bar_24,
@@ -107,6 +110,7 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         wifi = it
                         settings.setIslandSignalWifiEnabled(it)
                     },
+                    modifier = Modifier.highlight("island_signal_options_island_signal_wifi_title"),
                 )
                 if (enabled || wifi) {
                     IconToggleItem(
@@ -118,6 +122,7 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
                             lowOnly = it
                             settings.setIslandSignalLowOnlyEnabled(it)
                         },
+                        modifier = Modifier.highlight("island_signal_options_island_signal_low_only_title"),
                     )
                 }
             }
@@ -136,6 +141,8 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
                             types = it
                             settings.setIslandSignalNetworkTypes(it)
                         },
+                        modifier = Modifier.highlight("island_signal_options_island_signal_types_title_picker"),
+                    
                     )
                     IconToggleItem(
                         iconRes = R.drawable.rounded_signal_cellular_alt_24,
@@ -146,6 +153,7 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
                             showMode = it
                             settings.setIslandSignalShowModeEnabled(it)
                         },
+                        modifier = Modifier.highlight("island_signal_options_island_signal_show_mode_title"),
                     )
                 }
             }

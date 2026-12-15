@@ -53,6 +53,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -112,7 +113,7 @@ fun SetModeSettingsSheet(
                     selectedItem = active,
                     onItemSelected = { active = it },
                     labelProvider = { if (it) turnOn else turnOff },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().highlight("set_mode_settings_diy_set_mode_turn_off_picker"),
                 )
             }
 

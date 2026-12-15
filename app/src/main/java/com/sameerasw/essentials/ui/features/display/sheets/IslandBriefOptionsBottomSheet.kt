@@ -102,7 +102,7 @@ fun IslandBriefOptionsBottomSheet(
                 )
 
                 ConfigSliderItem(
-                    modifier = Modifier.whatsNewSetting("island_brief_event_count"),
+                    modifier = Modifier.whatsNewSetting("island_brief_event_count").highlight("island_brief_event_count_title", highlightSetting),
                     title = stringResource(R.string.island_brief_event_count_title),
                     value = viewModel.islandBriefEventCount.intValue.toFloat(),
                     onValueChange = {

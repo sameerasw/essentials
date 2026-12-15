@@ -17,6 +17,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlin.math.roundToInt
@@ -56,6 +57,7 @@ fun IslandPulseShadowOptionsBottomSheet(
                     increment = 1f,
                     iconRes = R.drawable.rounded_blur_on_24,
                     valueFormatter = { "${it.toInt()} dp" },
+                    modifier = Modifier.highlight("island_pulse_shadow_options_island_pulse_shadow_blur_title"),
                 )
 
                 ConfigSliderItem(
@@ -69,6 +71,7 @@ fun IslandPulseShadowOptionsBottomSheet(
                     increment = 1f,
                     iconRes = R.drawable.rounded_magnify_fullscreen_24,
                     valueFormatter = { "${it.toInt()} dp" },
+                    modifier = Modifier.highlight("island_pulse_shadow_options_island_pulse_shadow_spread_title"),
                 )
 
                 ConfigSliderItem(
@@ -82,6 +85,7 @@ fun IslandPulseShadowOptionsBottomSheet(
                     increment = 1f,
                     iconRes = R.drawable.rounded_screenshot_region_24,
                     valueFormatter = { "${it.toInt()} dp" },
+                    modifier = Modifier.highlight("island_pulse_shadow_options_island_pulse_shadow_offset_y_title"),
                 )
 
                 ConfigSliderItem(
@@ -95,6 +99,7 @@ fun IslandPulseShadowOptionsBottomSheet(
                     increment = 0.02f,
                     iconRes = R.drawable.rounded_invert_colors_24,
                     valueFormatter = { "${(it * 100).roundToInt()}%" },
+                    modifier = Modifier.highlight("island_pulse_shadow_options_island_pulse_shadow_opacity_title"),
                 )
 
                 ConfigSliderItem(
@@ -108,6 +113,7 @@ fun IslandPulseShadowOptionsBottomSheet(
                     increment = 50f,
                     iconRes = R.drawable.rounded_motion_play_24,
                     valueFormatter = { "${it.toInt()} ms" },
+                    modifier = Modifier.highlight("island_pulse_shadow_options_island_pulse_shadow_duration_title"),
                 )
             }
         }

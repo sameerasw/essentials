@@ -49,6 +49,16 @@ object AppSettingsRegistry {
     const val BACKUP = "backup"
     const val TRANSLATION_MODE = "translation_mode"
     const val RESTART_SYSTEMUI = "restart_systemui"
+    const val HELP_GUIDE = "help_guide"
+    const val MOTION_BLUR_AMOUNT = "motion_blur_amount"
+    const val GENAI_AUTOMATION = "genai_automation"
+    const val FORCE_FLASHLIGHT_CONTROLS = "force_flashlight_controls"
+    const val AUTO_ACCESSIBILITY = "auto_accessibility"
+    const val UI_MARGIN_OVERLAY = "ui_margin_overlay"
+    const val CHECK_FOR_UPDATES = "check_for_updates"
+    const val PRIVILEGED_MODE = "privileged_mode"
+    const val CRASH_REPORTING = "crash_reporting"
+    const val PERMISSION_PREFIX = "permission_"
 
     val ALL =
         listOf(

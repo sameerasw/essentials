@@ -40,6 +40,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
+import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.sheets.BatteryDetailsBottomSheet
 import com.sameerasw.essentials.ui.theme.Shapes
@@ -108,6 +110,7 @@ fun BatteryInfoCard(modifier: Modifier = Modifier) {
 
     val isTranslationModeActive by com.sameerasw.essentials.translation.TranslationManager.isTranslationModeEnabled
     var showMenu by remember { mutableStateOf(false) }
+    val copyLinkAction = rememberCopyLinkAction(modifier)
     var translationSheetKey by remember { mutableStateOf<String?>(null) }
 
     val onClickAction = {
@@ -127,7 +130,7 @@ fun BatteryInfoCard(modifier: Modifier = Modifier) {
                 ).combinedClickable(
                     onClick = onClickAction,
                     onLongClick =
-                        if (isTranslationModeActive) {
+                        if (isTranslationModeActive || copyLinkAction != null) {
                             {
                                 HapticUtil.performVirtualKeyHaptic(view)
                                 showMenu = true
@@ -178,13 +181,21 @@ fun BatteryInfoCard(modifier: Modifier = Modifier) {
             expanded = showMenu,
             onDismissRequest = { showMenu = false },
         ) {
-            com.sameerasw.essentials.translation.ui.TranslationMenuItems(
-                title = R.string.label_device_battery,
-                onSelectKey = { key ->
+            if (isTranslationModeActive) {
+                com.sameerasw.essentials.translation.ui.TranslationMenuItems(
+                    title = R.string.label_device_battery,
+                    onSelectKey = { key ->
+                        showMenu = false
+                        translationSheetKey = key
+                    },
+                )
+            }
+            if (copyLinkAction != null) {
+                CopyLinkMenuItem {
                     showMenu = false
-                    translationSheetKey = key
-                },
-            )
+                    copyLinkAction()
+                }
+            }
         }
     }
 

@@ -67,6 +67,7 @@ import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.AnimatedWallpaper
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -190,7 +191,7 @@ fun LiveWallpaperSettingsUI(
                     repository.saveLiveWallpaperPlaybackTrigger(option.first)
                 },
                 labelProvider = { it.second },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().highlight("live_wallpaper_trigger_screen_on_picker", highlightSetting),
             )
         }
 

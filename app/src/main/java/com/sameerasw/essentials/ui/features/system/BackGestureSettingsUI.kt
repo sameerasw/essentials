@@ -236,6 +236,7 @@ fun BackGestureSettingsUI(
                 },
                 showToggle = false,
                 hasMoreSettings = false,
+                modifier = Modifier.highlight("back_gesture_add_app", highlightSetting),
             )
         }
 

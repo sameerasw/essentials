@@ -26,7 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -48,39 +50,43 @@ fun AppsActionButtons(
                 .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Button(
-            onClick = onAddClick,
-            modifier = Modifier.weight(1f),
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.rounded_add_24),
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            TranslatableText(R.string.action_add)
-        }
-
-        Button(
-            onClick = onRefreshAllClick,
-            modifier = Modifier.weight(1f),
-            enabled = !isRefreshing,
-        ) {
-            if (isRefreshing) {
-                @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
-                CircularWavyProgressIndicator(
-                    progress = progress,
-                    modifier = Modifier.size(18.dp),
-                )
-            } else {
+        CopyLinkHost(modifier = Modifier.weight(1f).highlight("app_updates_add")) {
+            Button(
+                onClick = onAddClick,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.rounded_refresh_24),
+                    painter = painterResource(id = R.drawable.rounded_add_24),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
+                Spacer(modifier = Modifier.width(8.dp))
+                TranslatableText(R.string.action_add)
             }
-            Spacer(modifier = Modifier.width(8.dp))
-            TranslatableText(R.string.action_refresh)
+        }
+
+        CopyLinkHost(modifier = Modifier.weight(1f).highlight("app_updates_refresh")) {
+            Button(
+                onClick = onRefreshAllClick,
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !isRefreshing,
+            ) {
+                if (isRefreshing) {
+                    @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+                    CircularWavyProgressIndicator(
+                        progress = progress,
+                        modifier = Modifier.size(18.dp),
+                    )
+                } else {
+                    Icon(
+                        painter = painterResource(id = R.drawable.rounded_refresh_24),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                TranslatableText(R.string.action_refresh)
+            }
         }
     }
 }
@@ -101,17 +107,42 @@ fun ImportExportButtons(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (showExport) {
+            CopyLinkHost(modifier = Modifier.weight(1f).highlight("app_updates_export")) {
+                Button(
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        val timeStamp =
+                            SimpleDateFormat(
+                                "yyyyMMdd_HHmmss",
+                                Locale.getDefault(),
+                            ).format(Date())
+                        exportLauncher.launch("essentials_updates_$timeStamp.json")
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors =
+                        androidx.compose.material3.ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.rounded_arrow_warm_up_24),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    TranslatableText(R.string.action_export)
+                }
+            }
+        }
+
+        CopyLinkHost(modifier = Modifier.weight(1f).highlight("app_updates_import")) {
             Button(
                 onClick = {
                     HapticUtil.performUIHaptic(view)
-                    val timeStamp =
-                        SimpleDateFormat(
-                            "yyyyMMdd_HHmmss",
-                            Locale.getDefault(),
-                        ).format(Date())
-                    exportLauncher.launch("essentials_updates_$timeStamp.json")
+                    importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                 },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxWidth(),
                 colors =
                     androidx.compose.material3.ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -119,34 +150,13 @@ fun ImportExportButtons(
                     ),
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.rounded_arrow_warm_up_24),
+                    painter = painterResource(id = R.drawable.rounded_arrow_cool_down_24),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                TranslatableText(R.string.action_export)
+                TranslatableText(R.string.action_import)
             }
-        }
-
-        Button(
-            onClick = {
-                HapticUtil.performUIHaptic(view)
-                importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
-            },
-            modifier = Modifier.weight(1f),
-            colors =
-                androidx.compose.material3.ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.rounded_arrow_cool_down_24),
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            TranslatableText(R.string.action_import)
         }
     }
 }

@@ -37,6 +37,8 @@ import com.sameerasw.essentials.ui.navigation.UnderlayBlur
 import com.sameerasw.essentials.ui.navigation.LocalBottomBarHost
 import com.sameerasw.essentials.ui.navigation.BottomBarHost
 import com.sameerasw.essentials.ui.navigation.AppRoutes
+import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
+import com.sameerasw.essentials.ui.modifiers.LocalWhatsNewScope
 import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.domain.deeplink.DeepLinks
@@ -748,6 +750,17 @@ class MainActivity : AppCompatActivity() {
                             }
 
                             DIYTabs.YOUR_ANDROID -> {
+                                val yourAndroidHighlight = navViewModel.settingsHighlight
+                                LaunchedEffect(yourAndroidHighlight) {
+                                    if (yourAndroidHighlight != null) {
+                                        delay(4000)
+                                        navViewModel.settingsHighlight = null
+                                    }
+                                }
+                                CompositionLocalProvider(
+                                    LocalWhatsNewScope provides "App updates",
+                                    LocalHighlightSetting provides yourAndroidHighlight,
+                                ) {
                                 YourAndroidContent(
                                     deviceInfo = deviceInfo,
                                     updatesViewModel = updatesViewModel,
@@ -762,6 +775,7 @@ class MainActivity : AppCompatActivity() {
                                     modifier = Modifier.fillMaxSize(),
                                     onHelpClick = { helpTab = DIYTabs.YOUR_ANDROID },
                                 )
+                                }
                             }
 
                             DIYTabs.SETTINGS -> {
@@ -997,6 +1011,14 @@ class MainActivity : AppCompatActivity() {
                                                             title = if (isDetail) detailSpec?.title ?: routeTitle else null,
                                                             isBeta = isDetail && detailSpec?.isBeta == true,
                                                             onBackClick = if (isDetail) detailSpec?.onBack ?: { navViewModel.pop() } else null,
+                                                            onCopyLink =
+                                                                if (isDetail) {
+                                                                    Destinations.linkTarget(barRoute)?.let { target ->
+                                                                        { Destinations.copyLink(view.context, target) }
+                                                                    }
+                                                                } else {
+                                                                    null
+                                                                },
                                                         backCollapsed = isDetail && bottomBarHost.dismissProgress >= AppNavTransitions.thresholdProgress,
                                                             items =
                                                                 tabs.mapIndexed { index, tab ->
@@ -1381,8 +1403,8 @@ class MainActivity : AppCompatActivity() {
                                                         }
                                                     }
                                                 }
-                                                entry<AppRoute.PixelSearchbarSettings>(metadata = mapOf(ROUTE_METADATA_KEY to AppRoute.PixelSearchbarSettings)) {
-                                                    UnderlayBlur(route = AppRoute.PixelSearchbarSettings, backStack = backStack, lastNavWasPop = navViewModel.lastNavWasPop) {
+                                                entry<AppRoute.PixelSearchbarSettings>(metadata = { mapOf(ROUTE_METADATA_KEY to it) }) { route ->
+                                                    UnderlayBlur(route = route, backStack = backStack, lastNavWasPop = navViewModel.lastNavWasPop) {
                                                         Box(
                                                             modifier =
                                                                 Modifier
@@ -1390,6 +1412,7 @@ class MainActivity : AppCompatActivity() {
                                                                     .background(MaterialTheme.colorScheme.surfaceContainer),
                                                         ) {
                                                             com.sameerasw.essentials.ui.activities.PixelSearchbarSettingsScreen(
+                                                                highlightSetting = route.highlightSetting,
                                                                 onBack = { navViewModel.pop() },
                                                             )
                                                         }

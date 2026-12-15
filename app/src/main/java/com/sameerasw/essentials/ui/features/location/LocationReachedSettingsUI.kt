@@ -55,6 +55,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.cards.LocationAlarmCard
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.LocationReachedBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.LocationReachedViewModel
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -227,6 +228,7 @@ fun LocationReachedSettingsUI(
                             mainViewModel.setLocationReachedFullScreenAlarmEnabled(enabled)
                         },
                         iconRes = R.drawable.rounded_alarm_24,
+                        modifier = Modifier.highlight("setting_location_reached_full_screen_alarm_title", highlightSetting),
                     )
                 }
             }
@@ -250,6 +252,7 @@ fun LocationReachedSettingsUI(
                             },
                             iconRes = R.drawable.rounded_info_24,
                             showToggle = false,
+                            modifier = Modifier.highlight("location_reached_fsi_title", highlightSetting),
                         )
                     }
                 }

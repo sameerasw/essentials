@@ -9,6 +9,9 @@
 
 package com.sameerasw.essentials.ui.features.system
 
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
+import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.ui.theme.cardListItemColors
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -69,7 +72,6 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
-import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.PermissionUtils
@@ -171,145 +173,142 @@ fun FreezeSettingsUI(
             spacing = 2.dp,
             cornerRadius = 24.dp,
         ) {
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .highlight("freeze_all_manual", highlightKey),
-            ) {
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .background(
-                                color = MaterialTheme.colorScheme.surfaceBright,
-                                shape = RoundedCornerShape(MaterialTheme.shapes.extraSmall.bottomEnd),
-                            ).padding(12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    // Freeze Button
-                    Button(
-                        onClick = {
-                            HapticUtil.performVirtualKeyHaptic(view)
-                            viewModel.freezeAllAuto(context)
-                        },
-                        modifier = Modifier.weight(1f),
-                        enabled = isShizukuAvailable && isShizukuPermissionGranted,
-                        shape = ButtonDefaults.shape, // Keep default look
+            CopyLinkHost(modifier = Modifier.fillMaxWidth().highlight("freeze_all_manual", highlightKey)) {
+                Box() {
+                    Row(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .background(
+                                    color = MaterialTheme.colorScheme.surfaceBright,
+                                    shape = RoundedCornerShape(MaterialTheme.shapes.extraSmall.bottomEnd),
+                                ).padding(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.rounded_mode_cool_24),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        TranslatableText(
-                            R.string.action_freeze,
-                            fontSize = dimensionResource(R.dimen.font_small).value.sp,
-                        )
-                    }
-
-                    // Unfreeze Button
-                    Button(
-                        onClick = {
-                            HapticUtil.performVirtualKeyHaptic(view)
-                            viewModel.unfreezeAllAuto(context)
-                        },
-                        modifier = Modifier.weight(1f),
-                        enabled = isShizukuAvailable && isShizukuPermissionGranted,
-                        shape = ButtonDefaults.shape,
-                    ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.rounded_mode_cool_off_24),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        TranslatableText(
-                            R.string.action_unfreeze,
-                            fontSize = dimensionResource(R.dimen.font_small).value.sp,
-                        )
-                    }
-
-                    // More Menu Button
-                    IconButton(
-                        onClick = {
-                            HapticUtil.performVirtualKeyHaptic(view)
-                            isMenuExpanded = true
-                        },
-                        enabled = isShizukuAvailable && isShizukuPermissionGranted,
-                        modifier = Modifier.size(dimensionResource(R.dimen.button_normal)),
-                    ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.rounded_more_vert_24),
-                            contentDescription = stringResource(R.string.content_desc_more_options),
-                        )
-
-                        SegmentedDropdownMenu(
-                            expanded = isMenuExpanded,
-                            onDismissRequest = { isMenuExpanded = false },
+                        // Freeze Button
+                        Button(
+                            onClick = {
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.freezeAllAuto(context)
+                            },
+                            modifier = Modifier.weight(1f),
+                            enabled = isShizukuAvailable && isShizukuPermissionGranted,
+                            shape = ButtonDefaults.shape, // Keep default look
                         ) {
-                            SegmentedDropdownMenuItem(
-                                text = { TranslatableText(R.string.action_freeze_all) },
-                                onClick = {
-                                    HapticUtil.performVirtualKeyHaptic(view)
-                                    viewModel.freezeAllManual(context)
-                                    isMenuExpanded = false
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.rounded_mode_cool_24),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                },
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_mode_cool_24),
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
                             )
-                            SegmentedDropdownMenuItem(
-                                text = { TranslatableText(R.string.action_unfreeze_all) },
-                                onClick = {
-                                    HapticUtil.performVirtualKeyHaptic(view)
-                                    viewModel.unfreezeAllManual(context)
-                                    isMenuExpanded = false
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.rounded_mode_cool_off_24),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                },
+                            Spacer(Modifier.size(8.dp))
+                            TranslatableText(
+                                R.string.action_freeze,
+                                fontSize = dimensionResource(R.dimen.font_small).value.sp,
                             )
-                            SegmentedDropdownMenuItem(
-                                text = { TranslatableText(R.string.action_export_freeze) },
-                                onClick = {
-                                    HapticUtil.performVirtualKeyHaptic(view)
-                                    exportLauncher.launch("freeze_apps_backup.json")
-                                    isMenuExpanded = false
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.rounded_arrow_warm_up_24),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                },
+                        }
+
+                        // Unfreeze Button
+                        Button(
+                            onClick = {
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.unfreezeAllAuto(context)
+                            },
+                            modifier = Modifier.weight(1f),
+                            enabled = isShizukuAvailable && isShizukuPermissionGranted,
+                            shape = ButtonDefaults.shape,
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_mode_cool_off_24),
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
                             )
-                            SegmentedDropdownMenuItem(
-                                text = { TranslatableText(R.string.action_import_freeze) },
-                                onClick = {
-                                    HapticUtil.performVirtualKeyHaptic(view)
-                                    importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
-                                    isMenuExpanded = false
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.rounded_arrow_cool_down_24),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                },
+                            Spacer(Modifier.size(8.dp))
+                            TranslatableText(
+                                R.string.action_unfreeze,
+                                fontSize = dimensionResource(R.dimen.font_small).value.sp,
                             )
+                        }
+
+                        // More Menu Button
+                        IconButton(
+                            onClick = {
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                isMenuExpanded = true
+                            },
+                            enabled = isShizukuAvailable && isShizukuPermissionGranted,
+                            modifier = Modifier.size(dimensionResource(R.dimen.button_normal)),
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_more_vert_24),
+                                contentDescription = stringResource(R.string.content_desc_more_options),
+                            )
+
+                            SegmentedDropdownMenu(
+                                expanded = isMenuExpanded,
+                                onDismissRequest = { isMenuExpanded = false },
+                            ) {
+                                SegmentedDropdownMenuItem(
+                                    text = { TranslatableText(R.string.action_freeze_all) },
+                                    onClick = {
+                                        HapticUtil.performVirtualKeyHaptic(view)
+                                        viewModel.freezeAllManual(context)
+                                        isMenuExpanded = false
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.rounded_mode_cool_24),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    },
+                                )
+                                SegmentedDropdownMenuItem(
+                                    text = { TranslatableText(R.string.action_unfreeze_all) },
+                                    onClick = {
+                                        HapticUtil.performVirtualKeyHaptic(view)
+                                        viewModel.unfreezeAllManual(context)
+                                        isMenuExpanded = false
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.rounded_mode_cool_off_24),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    },
+                                )
+                                SegmentedDropdownMenuItem(
+                                    text = { TranslatableText(R.string.action_export_freeze) },
+                                    onClick = {
+                                        HapticUtil.performVirtualKeyHaptic(view)
+                                        exportLauncher.launch("freeze_apps_backup.json")
+                                        isMenuExpanded = false
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.rounded_arrow_warm_up_24),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    },
+                                )
+                                SegmentedDropdownMenuItem(
+                                    text = { TranslatableText(R.string.action_import_freeze) },
+                                    onClick = {
+                                        HapticUtil.performVirtualKeyHaptic(view)
+                                        importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+                                        isMenuExpanded = false
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.rounded_arrow_cool_down_24),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    },
+                                )
+                            }
                         }
                     }
                 }
@@ -336,6 +335,7 @@ fun FreezeSettingsUI(
                     viewModel.setFreezeShowInLauncherEnabled(enabled, context)
                 },
                 enabled = true,
+                modifier = Modifier.highlight("freeze_show_in_launcher_title", highlightKey),
             )
         }
 
@@ -380,6 +380,8 @@ fun FreezeSettingsUI(
                         modifier = Modifier.size(20.dp),
                     )
                 },
+                modifier = Modifier.highlight("freeze_mode_title_picker", highlightKey),
+            
             )
 
             Column(
@@ -608,7 +610,7 @@ fun FreezeSettingsUI(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .highlight(
+                        .linkKey("freeze_tag_color_coded_enabled").highlight(
                             enabled = highlightKey == "freeze_tag_color_coded_enabled",
                         ),
             )
@@ -662,56 +664,52 @@ fun FreezeSettingsUI(
                 modifier = Modifier.highlight("freeze_dont_freeze_active_apps", highlightKey),
             )
 
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .background(
+            CopyLinkHost(modifier = Modifier.fillMaxWidth().background(
                             color = MaterialTheme.colorScheme.surfaceBright,
                             shape = RoundedCornerShape(MaterialTheme.shapes.extraSmall.bottomEnd),
-                        ).padding(horizontal = 32.dp, vertical = 18.dp)
-                        .highlight("freeze_lock_delay_index", highlightKey),
-            ) {
-                TranslatableText(
-                    stringResId = R.string.freeze_delay_title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color =
-                        if (viewModel.isFreezeWhenLockedEnabled.value) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurface.copy(
-                                alpha = 0.38f,
-                            )
-                        },
-                )
-
-                val labels =
-                    listOf(
-                        stringResource(R.string.delay_immediate),
-                        stringResource(R.string.delay_1m),
-                        stringResource(R.string.delay_5m),
-                        stringResource(R.string.delay_15m),
-                        stringResource(R.string.delay_manual),
+                        ).padding(horizontal = 32.dp, vertical = 18.dp).highlight("freeze_lock_delay_index", highlightKey)) {
+                Column() {
+                    TranslatableText(
+                        stringResId = R.string.freeze_delay_title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color =
+                            if (viewModel.isFreezeWhenLockedEnabled.value) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurface.copy(
+                                    alpha = 0.38f,
+                                )
+                            },
                     )
-                Slider(
-                    value = viewModel.freezeLockDelayIndex.intValue.toFloat(),
-                    onValueChange = { viewModel.setFreezeLockDelayIndex(it.toInt(), context) },
-                    valueRange = 0f..4f,
-                    steps = 3,
-                    enabled = viewModel.isFreezeWhenLockedEnabled.value,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    labels.forEach { label ->
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    val labels =
+                        listOf(
+                            stringResource(R.string.delay_immediate),
+                            stringResource(R.string.delay_1m),
+                            stringResource(R.string.delay_5m),
+                            stringResource(R.string.delay_15m),
+                            stringResource(R.string.delay_manual),
                         )
+                    Slider(
+                        value = viewModel.freezeLockDelayIndex.intValue.toFloat(),
+                        onValueChange = { viewModel.setFreezeLockDelayIndex(it.toInt(), context) },
+                        valueRange = 0f..4f,
+                        steps = 3,
+                        enabled = viewModel.isFreezeWhenLockedEnabled.value,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        labels.forEach { label ->
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }

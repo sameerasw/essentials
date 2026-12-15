@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.materialkolor.dynamicColorScheme
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
@@ -60,6 +61,29 @@ import com.sameerasw.essentials.utils.HapticUtil
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppColorPicker(
+    selectedSeed: Int,
+    selectedStyle: String?,
+    selectedVariant: String,
+    onVariantSelected: (String) -> Unit,
+    onSelected: (Int, String?) -> Unit,
+    modifier: Modifier = Modifier,
+    onSelectedWithPosition: ((Offset) -> Unit)? = null,
+) {
+    CopyLinkHost(modifier = modifier) {
+        AppColorPickerContent(
+            selectedSeed = selectedSeed,
+            selectedStyle = selectedStyle,
+            selectedVariant = selectedVariant,
+            onVariantSelected = onVariantSelected,
+            onSelected = onSelected,
+            onSelectedWithPosition = onSelectedWithPosition,
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppColorPickerContent(
     selectedSeed: Int,
     selectedStyle: String?,
     selectedVariant: String,

@@ -37,6 +37,7 @@ import com.sameerasw.essentials.island.plugins.starlink.StarlinkSpeedFormat
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -78,6 +79,7 @@ fun IslandStarlinkOptionsBottomSheet(
                         showInCompact = it
                         settings.putBoolean(SettingsRepository.KEY_ISLAND_STARLINK_COMPACT, it)
                     },
+                    modifier = Modifier.highlight("island_starlink_options_island_starlink_compact_title"),
                 )
                 AnimatedVisibility(
                     visible = showInCompact,
@@ -93,6 +95,7 @@ fun IslandStarlinkOptionsBottomSheet(
                             chip = it
                             settings.putBoolean(SettingsRepository.KEY_ISLAND_STARLINK_CHIP, it)
                         },
+                        modifier = Modifier.highlight("island_starlink_options_island_time_chip_title"),
                     )
                 }
                 IconToggleItem(
@@ -104,7 +107,7 @@ fun IslandStarlinkOptionsBottomSheet(
                         statusColor = it
                         settings.putBoolean(SettingsRepository.KEY_ISLAND_STARLINK_STATUS_COLOR, it)
                     },
-                    modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_STARLINK_STATUS_COLOR),
+                    modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_STARLINK_STATUS_COLOR).highlight("island_starlink_options_island_starlink_status_color_title"),
                 )
                 AnimatedVisibility(
                     visible = showInCompact,
@@ -120,6 +123,7 @@ fun IslandStarlinkOptionsBottomSheet(
                             showSpeeds = it
                             settings.putBoolean(SettingsRepository.KEY_ISLAND_STARLINK_SPEEDS, it)
                         },
+                        modifier = Modifier.highlight("island_starlink_options_island_starlink_speeds_title"),
                     )
                 }
             }
@@ -145,7 +149,7 @@ fun IslandStarlinkOptionsBottomSheet(
                         },
                         labelProvider = { labels[it].orEmpty() },
                         title = R.string.island_starlink_speed_mode_title,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("island_starlink_options_island_starlink_speed_combined_picker"),
                     )
                     AnimatedVisibility(
                         visible = speedMode == StarlinkSpeedFormat.MODE_DOWN || speedMode == StarlinkSpeedFormat.MODE_UP,
@@ -161,6 +165,7 @@ fun IslandStarlinkOptionsBottomSheet(
                                 hideArrow = it
                                 settings.putBoolean(SettingsRepository.KEY_ISLAND_STARLINK_HIDE_ARROW, it)
                             },
+                            modifier = Modifier.highlight("island_starlink_options_island_starlink_hide_arrow_title"),
                         )
                     }
                 }
@@ -185,7 +190,7 @@ fun IslandStarlinkOptionsBottomSheet(
                         },
                         labelProvider = { unitLabels[it].orEmpty() },
                         title = R.string.island_starlink_unit_title,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("island_starlink_options_label_auto_picker"),
                     )
                     AnimatedVisibility(
                         visible = speedUnit == StarlinkSpeedFormat.UNIT_MBPS,
@@ -201,6 +206,7 @@ fun IslandStarlinkOptionsBottomSheet(
                                 hideUnit = it
                                 settings.putBoolean(SettingsRepository.KEY_ISLAND_STARLINK_HIDE_UNIT, it)
                             },
+                            modifier = Modifier.highlight("island_starlink_options_island_starlink_hide_unit_title"),
                         )
                     }
                 }

@@ -178,6 +178,11 @@ import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
+import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
+import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.ui.modifiers.whatsNewFeature
@@ -269,8 +274,19 @@ fun WallpaperScreen(
     var applyLock by remember { mutableStateOf(repository.getDailyWallpaperApplyLock()) }
 
     var showHelpSheet by remember { mutableStateOf(false) }
-    var showSettingsSheet by remember { mutableStateOf(false) }
-    var expandedLiveSection by rememberSaveable { mutableStateOf<String?>(null) }
+    val linkedSetting = LocalHighlightSetting.current
+    var showSettingsSheet by remember { mutableStateOf(linkedSetting?.startsWith("live_wallpaper_") == true) }
+    var expandedLiveSection by rememberSaveable {
+        mutableStateOf<String?>(
+            when {
+                linkedSetting == null -> null
+                linkedSetting.startsWith("live_wallpaper_dock") -> LIVE_SECTION_DOCK
+                linkedSetting.startsWith("live_wallpaper_clock") -> LIVE_SECTION_CLOCK
+                linkedSetting in setOf("live_wallpaper_progressive_blur", "live_wallpaper_blur_height", "live_wallpaper_zoom_effect") -> LIVE_SECTION_BLUR
+                else -> null
+            },
+        )
+    }
     val settingsSheetScroll = rememberScrollState()
     var isDailyLivePreviewExpanded by remember { mutableStateOf(false) }
 
@@ -1091,6 +1107,7 @@ fun WallpaperScreen(
                             expanded = expandedLiveSection == LIVE_SECTION_BLUR,
                             onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_BLUR else null },
                             shape = wallpaperSectionShape(1, lastLiveIndex),
+                            modifier = Modifier.highlight("live_wallpaper_progressive_blur"),
                         ) {
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_blur_height,
@@ -1104,6 +1121,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperProgressiveBlurHeight(progressiveBlurHeight)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_blur_height"),
                             )
                         }
                         WallpaperSettingsSection(shape = wallpaperSectionShape(2, lastLiveIndex)) {
@@ -1115,6 +1133,7 @@ fun WallpaperScreen(
                                     zoomEffectEnabled = checked
                                     repository.setLiveWallpaperZoomEffectEnabled(checked)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_zoom_effect"),
                             )
                         }
                         LiveSettingExpandableSection(
@@ -1134,6 +1153,7 @@ fun WallpaperScreen(
                             expanded = expandedLiveSection == LIVE_SECTION_DOCK,
                             onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_DOCK else null },
                             shape = wallpaperSectionShape(3, lastLiveIndex),
+                            modifier = Modifier.highlight("live_wallpaper_dock"),
                         ) {
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_dock_padding_x,
@@ -1147,6 +1167,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperDockPaddingX(dockPaddingX)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_dock_padding_x"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_dock_padding_y,
@@ -1160,6 +1181,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperDockPaddingY(dockPaddingY)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_dock_padding_y"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_dock_corner_radius,
@@ -1173,6 +1195,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperDockCornerRadius(dockCornerRadius)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_dock_corner_radius"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_glass_opacity,
@@ -1186,6 +1209,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperDockOpacity(dockOpacity)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_dock_glass_opacity"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_glass_blur,
@@ -1199,6 +1223,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperGlassBlur(glassBlur)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_dock_glass_blur"),
                             )
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 WallpaperSwitchRow(
@@ -1209,6 +1234,7 @@ fun WallpaperScreen(
                                         glassStrongTint = checked
                                         repository.setLiveWallpaperGlassStrongTint(checked)
                                     },
+                                    modifier = Modifier.highlight("live_wallpaper_dock_strong_tint"),
                                 )
                             }
                         }
@@ -1225,6 +1251,7 @@ fun WallpaperScreen(
                             expanded = expandedLiveSection == LIVE_SECTION_CLOCK,
                             onExpandedChange = { expandedLiveSection = if (it) LIVE_SECTION_CLOCK else null },
                             shape = wallpaperSectionShape(4, lastLiveIndex),
+                            modifier = Modifier.highlight("live_wallpaper_clock"),
                         ) {
                             val formats =
                                 listOf(
@@ -1242,7 +1269,7 @@ fun WallpaperScreen(
                                 labelProvider = { it.second },
                                 containerColor = Color.Transparent,
                                 contentPadding = PaddingValues(0.dp),
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().highlight("live_wallpaper_clock_24h_picker"),
                             )
                             if (isSubjectSupported) {
                                 WallpaperSwitchRow(
@@ -1268,6 +1295,7 @@ fun WallpaperScreen(
                                             }
                                         }
                                     },
+                                    modifier = Modifier.highlight("live_wallpaper_clock_behind_subject"),
                                 )
                             }
                             val isAutoPositionAvailable = isSubjectSupported && clockEnabled && clockBehindSubject
@@ -1280,6 +1308,7 @@ fun WallpaperScreen(
                                         clockAutoPosition = checked
                                         repository.setLiveWallpaperClockAutoPosition(checked)
                                     },
+                                    modifier = Modifier.highlight("live_wallpaper_clock_auto_position"),
                                 )
                             }
                             WallpaperSliderRow(
@@ -1294,6 +1323,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockSize(clockSize)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_size"),
                             )
                             if (!isAutoPositionAvailable || !clockAutoPosition) {
                                 WallpaperSliderRow(
@@ -1308,6 +1338,7 @@ fun WallpaperScreen(
                                     onValueChangeFinished = {
                                         repository.setLiveWallpaperClockPosition(clockPosition)
                                     },
+                                    modifier = Modifier.highlight("live_wallpaper_clock_position"),
                                 )
                             }
                             WallpaperSliderRow(
@@ -1322,6 +1353,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockHorizontalPosition(clockHorizontalPosition)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_horizontal_position"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_weight,
@@ -1335,6 +1367,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockWeight(clockWeight)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_weight"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_width,
@@ -1348,6 +1381,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockWidth(clockWidth)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_width"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_stretch,
@@ -1361,6 +1395,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockStretch(clockStretch)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_stretch"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_letter_spacing,
@@ -1374,6 +1409,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockLetterSpacing(clockLetterSpacing)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_letter_spacing"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_round,
@@ -1387,6 +1423,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockRound(clockRound)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_round"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_slant,
@@ -1400,6 +1437,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockSlant(clockSlant)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_slant"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_clock_grade,
@@ -1413,6 +1451,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperClockGrade(clockGrade)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_grade"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_glass_opacity,
@@ -1426,6 +1465,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperDockOpacity(dockOpacity)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_glass_opacity"),
                             )
                             WallpaperSliderRow(
                                 titleRes = R.string.live_wallpaper_glass_blur,
@@ -1439,6 +1479,7 @@ fun WallpaperScreen(
                                 onValueChangeFinished = {
                                     repository.setLiveWallpaperGlassBlur(glassBlur)
                                 },
+                                modifier = Modifier.highlight("live_wallpaper_clock_glass_blur"),
                             )
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 WallpaperSwitchRow(
@@ -1449,6 +1490,7 @@ fun WallpaperScreen(
                                         glassStrongTint = checked
                                         repository.setLiveWallpaperGlassStrongTint(checked)
                                     },
+                                    modifier = Modifier.highlight("live_wallpaper_clock_strong_tint"),
                                 )
                             }
                         }
@@ -1485,7 +1527,7 @@ fun WallpaperScreen(
                                 labelProvider = { it.second },
                                 containerColor = Color.Transparent,
                                 contentPadding = PaddingValues(0.dp),
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().highlight("live_wallpaper_trigger_screen_on_picker_2"),
                             )
                         }
                     }
@@ -2116,22 +2158,25 @@ private fun WallpaperSwitchRow(
     titleRes: Int,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
     loading: Boolean = false,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        TranslatableText(
-            stringResId = titleRes,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        if (loading) {
-            LoadingIndicator(modifier = Modifier.size(32.dp))
-        } else {
-            Switch(checked = checked, onCheckedChange = onCheckedChange)
+    CopyLinkHost(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            TranslatableText(
+                stringResId = titleRes,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            if (loading) {
+                LoadingIndicator(modifier = Modifier.size(32.dp))
+            } else {
+                Switch(checked = checked, onCheckedChange = onCheckedChange)
+            }
         }
     }
 }
@@ -2144,31 +2189,63 @@ private fun WallpaperSliderRow(
     defaultValue: Float,
     onValueChange: (Float) -> Unit,
     onValueChangeFinished: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
+    val copyLinkAction = rememberCopyLinkAction(modifier)
+    var showMenu by remember { mutableStateOf(false) }
+    val resetToDefault = {
+        onValueChange(defaultValue)
+        onValueChangeFinished()
+    }
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TranslatableText(
-            stringResId = titleRes,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 2,
-            modifier =
-                Modifier
-                    .width(112.dp)
-                    .pointerInput(defaultValue) {
-                        detectTapGestures(
-                            onLongPress = {
-                                HapticUtil.performHeavyHaptic(view)
-                                onValueChange(defaultValue)
-                                onValueChangeFinished()
-                            },
-                        )
-                    },
-        )
+        Box {
+            TranslatableText(
+                stringResId = titleRes,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                modifier =
+                    Modifier
+                        .width(112.dp)
+                        .pointerInput(defaultValue, copyLinkAction) {
+                            detectTapGestures(
+                                onLongPress = {
+                                    HapticUtil.performHeavyHaptic(view)
+                                    if (copyLinkAction != null) showMenu = true else resetToDefault()
+                                },
+                            )
+                        },
+            )
+            if (copyLinkAction != null) {
+                SegmentedDropdownMenu(
+                    expanded = showMenu,
+                    onDismissRequest = { showMenu = false },
+                ) {
+                    SegmentedDropdownMenuItem(
+                        text = { TranslatableText(R.string.dns_preset_reset_action) },
+                        onClick = {
+                            showMenu = false
+                            resetToDefault()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_refresh_24),
+                                contentDescription = null,
+                            )
+                        },
+                    )
+                    CopyLinkMenuItem {
+                        showMenu = false
+                        copyLinkAction()
+                    }
+                }
+            }
+        }
         Slider(
             value = value.coerceIn(valueRange.start, valueRange.endInclusive),
             onValueChange = onValueChange,
@@ -2251,6 +2328,7 @@ private fun WallpaperMusicPage(
                     selectedValue = options.firstOrNull { it.first == albumArtMode }?.second ?: options.first().second,
                     iconRes = R.drawable.rounded_music_note_24,
                     isEnabled = isDailyLiveSelected,
+                    modifier = Modifier.highlight("wallpaper_music_album_art"),
                 ) {
                     options.forEach { (mode, label) ->
                         SegmentedDropdownMenuItem(
@@ -2282,6 +2360,7 @@ private fun WallpaperMusicPage(
                         }
                     },
                     enabled = canShareLock,
+                    modifier = Modifier.highlight("wallpaper_music_share_lock"),
                 )
             }
 
@@ -2293,6 +2372,7 @@ private fun WallpaperMusicPage(
                     HapticUtil.performVirtualKeyHaptic(view)
                     showMediaAppsSheet = true
                 },
+                modifier = Modifier.highlight("wallpaper_music_media_apps"),
             )
         }
     }
@@ -2343,14 +2423,17 @@ private fun LiveSettingExpandableSection(
     onExpandedChange: (Boolean) -> Unit,
     shape: RoundedCornerShape,
     headerModifier: Modifier = Modifier,
+    modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val view = LocalView.current
     val open = expanded
+    val copyLinkAction = rememberCopyLinkAction(modifier)
+    var showLinkMenu by remember { mutableStateOf(false) }
     val chevronRotation by animateFloatAsState(if (open) 180f else 0f, label = "section_chevron")
     Column(
         modifier =
-            Modifier
+            modifier
                 .fillMaxWidth()
                 .clip(shape)
                 .background(MaterialTheme.colorScheme.surfaceBright),
@@ -2360,10 +2443,19 @@ private fun LiveSettingExpandableSection(
                 headerModifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.surfaceBright)
-                    .clickable {
-                        HapticUtil.performUIHaptic(view)
-                        onExpandedChange(!expanded)
-                    }.padding(horizontal = 16.dp, vertical = 10.dp),
+                    .combinedClickable(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            onExpandedChange(!expanded)
+                        },
+                        onLongClick =
+                            copyLinkAction?.let {
+                                {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    showLinkMenu = true
+                                }
+                            },
+                    ).padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -2380,6 +2472,17 @@ private fun LiveSettingExpandableSection(
                 modifier = Modifier.rotate(chevronRotation),
             )
             Switch(checked = checked, onCheckedChange = onCheckedChange)
+            if (copyLinkAction != null) {
+                SegmentedDropdownMenu(
+                    expanded = showLinkMenu,
+                    onDismissRequest = { showLinkMenu = false },
+                ) {
+                    CopyLinkMenuItem {
+                        showLinkMenu = false
+                        copyLinkAction()
+                    }
+                }
+            }
         }
         AnimatedVisibility(
             visible = open,

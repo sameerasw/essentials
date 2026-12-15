@@ -150,6 +150,8 @@ fun LockscreenShortcutsSettingsUI(
                             selectedSide = it
                         },
                         labelProvider = { sideLabels.getValue(it) },
+                        modifier = Modifier.highlight("lockscreen_shortcut_right_picker", highlightSetting),
+                    
                     )
                 }
 

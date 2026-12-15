@@ -49,6 +49,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.buttons.ListExpandToggleButton
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.MultiSegmentedPicker
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.theme.Shapes
 import com.sameerasw.essentials.utils.battery.BatteryDetails
 import com.sameerasw.essentials.utils.battery.BatteryInfoUtil
@@ -513,7 +514,7 @@ fun BatteryInfoTabContent(
                             else -> ""
                         }
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().highlight("charge_opt_long_press_title_picker"),
                     allowEmpty = false,
                 )
             }
@@ -578,6 +579,7 @@ fun BatteryInfoTabContent(
                         settingsRepository.putBoolean("auto_reset_battery_stats", isChecked)
                     },
                     iconRes = R.drawable.rounded_cycle_24,
+                    modifier = Modifier.highlight("label_auto_reset_battery_stats_title"),
                 )
             }
         }

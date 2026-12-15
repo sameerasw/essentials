@@ -52,7 +52,9 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.ShizukuUtils
@@ -279,12 +281,7 @@ fun SoundModeTileSettingsUI(
         items(disabledModes.size, key = { disabledModes[it] }) { index ->
             val mode = disabledModes[index]
             ReorderableItem(reorderableLazyListState, key = mode) { _ ->
-                Card(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .highlight(highlightSetting == mode)
-                            .pointerInput(Unit) {
+                CopyLinkHost(modifier = Modifier.fillMaxWidth().linkKey(mode).highlight(highlightSetting == mode).pointerInput(Unit) {
                                 detectTapGestures(onLongPress = {
                                     // enable
                                     val modeToEnable = disabledModes[index]
@@ -301,46 +298,47 @@ fun SoundModeTileSettingsUI(
                                     }
                                     hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                 })
-                            },
-                ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            painter =
-                                painterResource(
-                                    id = modeIcons[mode] ?: R.drawable.rounded_volume_up_24,
-                                ),
-                            contentDescription = mode,
-                            modifier = Modifier.size(24.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            stringResource(soundModeNames[mode] ?: R.string.tile_sound_mode),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
-                        IconButton(
-                            modifier =
-                                Modifier.draggableHandle(
-                                    onDragStarted = {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                                    },
-                                    onDragStopped = {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                    },
-                                ),
-                            onClick = {},
+                            }) {
+                    Card() {
+                        Row(
+                            modifier = Modifier.padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.rounded_drag_handle_24),
-                                contentDescription = stringResource(R.string.content_desc_drag_reorder),
+                                painter =
+                                    painterResource(
+                                        id = modeIcons[mode] ?: R.drawable.rounded_volume_up_24,
+                                    ),
+                                contentDescription = mode,
                                 modifier = Modifier.size(24.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                stringResource(soundModeNames[mode] ?: R.string.tile_sound_mode),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(modifier = Modifier.weight(1f))
+                            IconButton(
+                                modifier =
+                                    Modifier.draggableHandle(
+                                        onDragStarted = {
+                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                                        },
+                                        onDragStopped = {
+                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                                        },
+                                    ),
+                                onClick = {},
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.rounded_drag_handle_24),
+                                    contentDescription = stringResource(R.string.content_desc_drag_reorder),
+                                    modifier = Modifier.size(24.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                 }
@@ -374,6 +372,7 @@ fun SoundModeTileSettingsUI(
                             showPermissionSheet = true
                         }
                     },
+                    modifier = Modifier.highlight("sound_mode_use_shizuku_title", highlightSetting),
                 )
             }
             TranslatableText(

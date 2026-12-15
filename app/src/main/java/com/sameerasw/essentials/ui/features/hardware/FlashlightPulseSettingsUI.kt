@@ -35,6 +35,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -74,7 +75,7 @@ fun FlashlightPulseSettingsUI(
                 onCheckedChange = { checked ->
                     viewModel.setFlashlightPulseEnabled(checked, context)
                 },
-                modifier = Modifier.highlight(highlightSetting == "flashlight_pulse" || highlightSetting == "flashlight_pulse_enabled"),
+                modifier = Modifier.linkKey("flashlight_pulse").highlight(highlightSetting == "flashlight_pulse" || highlightSetting == "flashlight_pulse_enabled"),
             )
             if (viewModel.isFlashlightPulseEnabled.value) {
                 IconToggleItem(
@@ -85,7 +86,7 @@ fun FlashlightPulseSettingsUI(
                         viewModel.setFlashlightPulseFacedownOnly(checked, context)
                     },
                     modifier =
-                        Modifier.highlight(
+                        Modifier.linkKey("flashlight_pulse_facedown").highlight(
                             highlightSetting == "flashlight_pulse_facedown" || highlightSetting == "flashlight_pulse_facedown_only",
                         ),
                 )

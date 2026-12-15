@@ -24,6 +24,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -64,7 +65,7 @@ fun MapsPowerSavingSettingsUI(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setMapsChannelDetected(channel.id, checked, context)
                     },
-                    modifier = Modifier.highlight(highlightSetting == channel.id),
+                    modifier = Modifier.linkKey(channel.id).highlight(highlightSetting == channel.id),
                 )
             }
 

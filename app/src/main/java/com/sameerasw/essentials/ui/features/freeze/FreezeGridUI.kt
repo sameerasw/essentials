@@ -106,6 +106,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.model.NotificationApp
 import com.sameerasw.essentials.ui.components.menus.AppSortChip
 import com.sameerasw.essentials.ui.components.menus.rememberAppComparator
@@ -347,6 +348,7 @@ fun FreezeGridUI(
                             },
                         state = headerState,
                         caption = if (tabNameInToolbar) null else stringResource(R.string.freeze_header_caption, frozenCount, pickedApps.size),
+                        tab = DIYTabs.FREEZE,
                     )
                 }
 

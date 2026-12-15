@@ -22,6 +22,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -57,6 +58,7 @@ fun LiveUpdatesSoundModeOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         keep = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_SOUND_MODE_KEEP, it)
                     },
+                    modifier = Modifier.highlight("live_updates_sound_mode_options_live_updates_sound_mode_keep_title"),
                 )
             }
         }

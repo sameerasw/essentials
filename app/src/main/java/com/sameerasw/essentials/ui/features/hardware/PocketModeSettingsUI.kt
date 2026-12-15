@@ -101,6 +101,7 @@ fun PocketModeSettingsUI(
                 valueFormatter = { "${it.toInt()}s" },
                 enabled = viewModel.isPocketModeEnabled.value,
                 iconRes = R.drawable.rounded_timer_24,
+                modifier = Modifier.highlight("pocket_mode_trigger_delay_title", highlightSetting),
             )
 
             IconToggleItem(
@@ -110,6 +111,7 @@ fun PocketModeSettingsUI(
                 onCheckedChange = { viewModel.setPocketModeLockScreenOnly(it) },
                 enabled = viewModel.isPocketModeEnabled.value,
                 iconRes = R.drawable.rounded_lock_24,
+                modifier = Modifier.highlight("pocket_mode_lock_screen_only_title", highlightSetting),
             )
         }
 

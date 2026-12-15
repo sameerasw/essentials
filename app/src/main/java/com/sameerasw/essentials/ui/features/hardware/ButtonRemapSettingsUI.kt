@@ -356,6 +356,8 @@ fun ButtonRemapSettingsUI(
                             selectedButtonTab = buttonOptions.indexOf(it)
                         },
                         labelProvider = { it },
+                        modifier = Modifier.highlight("button_remap_power_picker", highlightSetting),
+                    
                     )
                     val screenOptions =
                         listOf(
@@ -370,6 +372,8 @@ fun ButtonRemapSettingsUI(
                             selectedScreenTab = screenOptions.indexOf(it)
                         },
                         labelProvider = { it },
+                        modifier = Modifier.highlight("screen_on_picker", highlightSetting),
+                    
                     )
                 }
 
@@ -628,7 +632,7 @@ private fun IdleActionsSection(
     RoundedCardContainer {
         IconToggleItem(
             iconRes = R.drawable.round_play_arrow_24,
-            modifier = Modifier.whatsNewSetting("button_remap_idle_actions"),
+            modifier = Modifier.whatsNewSetting("button_remap_idle_actions").highlight("button_remap_idle_actions_title"),
             title = stringResource(R.string.button_remap_idle_actions_title),
             isChecked = isEnabled,
             onCheckedChange = { viewModel.setRemapIdleEnabled(slot, it) },

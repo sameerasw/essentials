@@ -102,6 +102,7 @@ fun NotificationSnoozingSettingsUI(
                         },
                         iconRes = R.drawable.rounded_notifications_paused_24,
                         enabled = isSnoozeEnabled,
+                        modifier = Modifier.highlight("label_snooze_default", highlightSetting),
                     )
 
                     snoozeOptions.forEachIndexed { index, optionVal ->

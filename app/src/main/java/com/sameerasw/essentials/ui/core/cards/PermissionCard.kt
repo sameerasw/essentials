@@ -44,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.translation.TranslationManager
 import com.sameerasw.essentials.translation.ui.TranslationBottomSheet
@@ -55,6 +56,43 @@ import com.sameerasw.essentials.utils.HapticUtil
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PermissionCard(
+    iconRes: Int,
+    title: Any, // Can be Int (Resource ID) or String
+    dependentFeatures: List<Any>, // List of Int or String
+    actionLabel: Any = R.string.perm_action_grant, // Can be Int or String
+    isGranted: Boolean,
+    onActionClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    secondaryActionLabel: Any? = null, // Can be Int or String
+    onSecondaryActionClick: (() -> Unit)? = null,
+    shizukuActionLabel: Any? = null,
+    shizukuActionEnabled: Boolean = false,
+    onShizukuActionClick: (() -> Unit)? = null,
+    instructions: Any? = null,
+    description: Any? = null,
+) {
+    CopyLinkHost(modifier = modifier) {
+        PermissionCardContent(
+            iconRes = iconRes,
+            title = title,
+            dependentFeatures = dependentFeatures,
+            actionLabel = actionLabel,
+            isGranted = isGranted,
+            onActionClick = onActionClick,
+            secondaryActionLabel = secondaryActionLabel,
+            onSecondaryActionClick = onSecondaryActionClick,
+            shizukuActionLabel = shizukuActionLabel,
+            shizukuActionEnabled = shizukuActionEnabled,
+            onShizukuActionClick = onShizukuActionClick,
+            instructions = instructions,
+            description = description,
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun PermissionCardContent(
     iconRes: Int,
     title: Any, // Can be Int (Resource ID) or String
     dependentFeatures: List<Any>, // List of Int or String

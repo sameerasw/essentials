@@ -53,6 +53,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.SimCarrierInfo
 import com.sameerasw.essentials.utils.SimCarrierUtil
@@ -187,6 +188,7 @@ fun SimNamesBottomSheet(onDismissRequest: () -> Unit) {
                         HapticUtil.performUIHaptic(view)
                     },
                     iconRes = R.drawable.rounded_cycle_24,
+                    modifier = Modifier.highlight("sim_names_label_apply_after_reboot"),
                 )
             }
 

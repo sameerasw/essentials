@@ -340,6 +340,7 @@ fun KeyboardSettingsUI(
                     isChecked = false,
                     showToggle = false,
                     onCheckedChange = { viewModel.isUserDictionarySheetVisible.value = true },
+                    modifier = Modifier.highlight("keyboard_manage_learned_words", highlightSetting),
                 )
             }
         }
@@ -357,6 +358,7 @@ fun KeyboardSettingsUI(
                         },
                     )
                 },
+                modifier = Modifier.highlight("feat_text_snippets_title", highlightSetting),
             )
         }
 

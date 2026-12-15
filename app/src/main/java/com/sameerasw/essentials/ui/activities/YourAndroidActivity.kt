@@ -91,6 +91,7 @@ import androidx.lifecycle.viewModelScope
 import coil.compose.AsyncImage
 import com.google.gson.GsonBuilder
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.model.AppBackupItem
 import com.sameerasw.essentials.domain.model.AppListBackup
 import com.sameerasw.essentials.domain.model.DeviceBackupInfo
@@ -328,6 +329,7 @@ fun YourAndroidContent(
                 } else {
                     null
                 },
+            tab = DIYTabs.YOUR_ANDROID,
         )
 
         DeviceHeroCard(

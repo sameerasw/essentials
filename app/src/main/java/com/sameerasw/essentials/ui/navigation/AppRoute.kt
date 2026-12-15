@@ -41,10 +41,13 @@ sealed interface AppRoute {
         val tab: DIYTabs,
     ) : AppRoute
 
-    data object PixelSearchbarSettings : AppRoute
+    data class PixelSearchbarSettings(
+        val highlightSetting: String? = null,
+    ) : AppRoute
 
     data class Wallpaper(
         val tab: String = "daily",
+        val highlightSetting: String? = null,
     ) : AppRoute
 
     data class AutomationEditor(
@@ -122,8 +125,8 @@ object AppRoutes {
                 val featureId = intent.getStringExtra("feature") ?: intent.getStringExtra("FEATURE_ID") ?: return null
                 AppRoute.FeatureSettings(featureId, intent.getStringExtra("highlight_setting"))
             }
-            PixelSearchbarSettingsActivity::class.java.name -> AppRoute.PixelSearchbarSettings
-            WallpaperActivity::class.java.name -> AppRoute.Wallpaper(intent.getStringExtra("tab") ?: "daily")
+            PixelSearchbarSettingsActivity::class.java.name -> AppRoute.PixelSearchbarSettings(intent.getStringExtra("highlight_setting"))
+            WallpaperActivity::class.java.name -> AppRoute.Wallpaper(intent.getStringExtra("tab") ?: "daily", intent.getStringExtra("highlight_setting"))
             AutomationEditorActivity::class.java.name ->
                 AppRoute.AutomationEditor(
                     intent.getStringExtra(AutomationEditorActivity.EXTRA_AUTOMATION_ID),
@@ -158,8 +161,15 @@ object AppRoutes {
                     putExtra("feature", route.featureId)
                     route.highlightSetting?.let { putExtra("highlight_setting", it) }
                 }
-            AppRoute.PixelSearchbarSettings -> Intent(context, PixelSearchbarSettingsActivity::class.java)
-            is AppRoute.Wallpaper -> Intent(context, WallpaperActivity::class.java).putExtra("tab", route.tab)
+            is AppRoute.PixelSearchbarSettings ->
+                Intent(context, PixelSearchbarSettingsActivity::class.java).apply {
+                    route.highlightSetting?.let { putExtra("highlight_setting", it) }
+                }
+            is AppRoute.Wallpaper ->
+                Intent(context, WallpaperActivity::class.java).apply {
+                    putExtra("tab", route.tab)
+                    route.highlightSetting?.let { putExtra("highlight_setting", it) }
+                }
             is AppRoute.HomeTab ->
                 when (route.tab) {
                     DIYTabs.YOUR_ANDROID -> Intent(context, YourAndroidActivity::class.java)

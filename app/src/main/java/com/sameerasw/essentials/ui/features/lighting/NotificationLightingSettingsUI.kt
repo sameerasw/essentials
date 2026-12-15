@@ -154,6 +154,7 @@ fun NotificationLightingSettingsUI(
                 onCheckedChange = { checked ->
                     viewModel.setNotificationLightingEnabled(checked, context)
                 },
+                modifier = Modifier.highlight("feat_notification_lighting_title", highlightSetting),
             )
         }
 
@@ -285,6 +286,7 @@ fun NotificationLightingSettingsUI(
                         onValueChangeFinished = {
                             viewModel.saveNotificationLightingIndicatorX(context, indicatorX)
                         },
+                        modifier = Modifier.highlight("notification_lighting_h_pos_title", highlightSetting),
                     )
 
                     ConfigSliderItem(
@@ -300,6 +302,7 @@ fun NotificationLightingSettingsUI(
                         onValueChangeFinished = {
                             viewModel.saveNotificationLightingIndicatorY(context, indicatorY)
                         },
+                        modifier = Modifier.highlight("notification_lighting_v_pos_title", highlightSetting),
                     )
                 }
             }
@@ -399,6 +402,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.dash.saveThickness(viewModel.dash.thickness.floatValue)
                         previewDash()
                     },
+                    modifier = Modifier.highlight("notification_lighting_stroke_thickness_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -415,6 +419,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.dash.saveLength(viewModel.dash.length.floatValue)
                         previewDash()
                     },
+                    modifier = Modifier.highlight("notification_lighting_dash_length_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -431,6 +436,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.dash.saveGlow(viewModel.dash.glow.floatValue)
                         previewDash()
                     },
+                    modifier = Modifier.highlight("notification_lighting_dash_glow_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -447,6 +453,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.dash.saveGlowLength(viewModel.dash.glowLength.floatValue)
                         previewDash()
                     },
+                    modifier = Modifier.highlight("notification_lighting_dash_glow_length_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -464,6 +471,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.dash.saveOverlap(viewModel.dash.overlap.floatValue)
                         previewDash()
                     },
+                    modifier = Modifier.highlight("notification_lighting_pulse_overlap_title", highlightSetting),
                 )
             }
         }
@@ -512,6 +520,7 @@ fun NotificationLightingSettingsUI(
                             viewModel.removePreviewOverlay(context)
                         }
                     },
+                    modifier = Modifier.highlight("notification_lighting_glow_spread_title", highlightSetting),
                 )
             }
         }
@@ -560,6 +569,7 @@ fun NotificationLightingSettingsUI(
                             viewModel.removePreviewOverlay(context)
                         }
                     },
+                    modifier = Modifier.highlight("notification_lighting_sweep_random_shapes_title", highlightSetting),
                 )
 
                 if (viewModel.notificationLightingSweepRandomShapes.value) {
@@ -575,6 +585,7 @@ fun NotificationLightingSettingsUI(
                             HapticUtil.performVirtualKeyHaptic(view)
                             showSweepShapesSheet = true
                         },
+                        modifier = Modifier.highlight("notification_lighting_sweep_select_shapes_title", highlightSetting),
                     )
                 }
 
@@ -602,6 +613,7 @@ fun NotificationLightingSettingsUI(
                             viewModel.removePreviewOverlay(context)
                         }
                     },
+                    modifier = Modifier.highlight("notification_lighting_sweep_thickness_title", highlightSetting),
                 )
             }
         }
@@ -646,6 +658,7 @@ fun NotificationLightingSettingsUI(
                                 Intent(context, RipplePositionPickerActivity::class.java),
                             )
                         },
+                        modifier = Modifier.highlight("notification_lighting_ripple_position_pick_title", highlightSetting),
                     )
                 }
             }
@@ -667,6 +680,7 @@ fun NotificationLightingSettingsUI(
                         HapticUtil.performSliderHaptic(view)
                         previewRipple()
                     },
+                    modifier = Modifier.highlight("notification_lighting_ripple_sparkle_title", highlightSetting),
                 )
 
                 if (viewModel.ripple.sparklesEnabled.value) {
@@ -684,6 +698,7 @@ fun NotificationLightingSettingsUI(
                             viewModel.ripple.saveSparkleCount(viewModel.ripple.sparkleCount.floatValue)
                             previewRipple()
                         },
+                        modifier = Modifier.highlight("notification_lighting_ripple_sparkle_count_title", highlightSetting),
                     )
 
                     ConfigSliderItem(
@@ -700,6 +715,7 @@ fun NotificationLightingSettingsUI(
                             viewModel.ripple.saveSparkleSize(viewModel.ripple.sparkleSize.floatValue)
                             previewRipple()
                         },
+                        modifier = Modifier.highlight("notification_lighting_ripple_sparkle_size_title", highlightSetting),
                     )
                 }
 
@@ -717,6 +733,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.ripple.saveSpeed(viewModel.ripple.speed.floatValue)
                         previewRipple()
                     },
+                    modifier = Modifier.highlight("notification_lighting_ripple_speed_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -734,6 +751,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.ripple.saveRepeatCount(viewModel.ripple.repeatCount.floatValue)
                         previewRipple()
                     },
+                    modifier = Modifier.highlight("notification_lighting_ripple_repeat_count_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -751,6 +769,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.ripple.saveOverlap(viewModel.ripple.overlap.floatValue)
                         previewRipple()
                     },
+                    modifier = Modifier.highlight("notification_lighting_pulse_overlap_title_2", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -767,6 +786,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.ripple.saveWaveSize(viewModel.ripple.waveSize.floatValue)
                         previewRipple()
                     },
+                    modifier = Modifier.highlight("notification_lighting_ripple_wave_size_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -783,6 +803,7 @@ fun NotificationLightingSettingsUI(
                         viewModel.ripple.saveOpacity(viewModel.ripple.opacity.floatValue)
                         previewRipple()
                     },
+                    modifier = Modifier.highlight("notification_lighting_ripple_opacity_title", highlightSetting),
                 )
             }
         }
@@ -819,6 +840,7 @@ fun NotificationLightingSettingsUI(
                             viewModel.removePreviewOverlay(context)
                         }
                     },
+                    modifier = Modifier.highlight("notification_lighting_h_pos_title_2", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -843,6 +865,7 @@ fun NotificationLightingSettingsUI(
                             viewModel.removePreviewOverlay(context)
                         }
                     },
+                    modifier = Modifier.highlight("notification_lighting_v_pos_title_2", highlightSetting),
                 )
             }
 
@@ -876,6 +899,7 @@ fun NotificationLightingSettingsUI(
                             viewModel.removePreviewOverlay(context)
                         }
                     },
+                    modifier = Modifier.highlight("notification_lighting_scale_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -889,6 +913,7 @@ fun NotificationLightingSettingsUI(
                     increment = 100f,
                     valueFormatter = { "%.1fs".format(it / 1000f) },
                     onValueChangeFinished = { viewModel.triggerNotificationLighting(context) },
+                    modifier = Modifier.highlight("notification_lighting_duration_title", highlightSetting),
                 )
             }
         }
@@ -919,6 +944,7 @@ fun NotificationLightingSettingsUI(
                     increment = 1f,
                     valueFormatter = { "%.1f".format(it) },
                     onValueChangeFinished = { viewModel.triggerNotificationLighting(context) },
+                    modifier = Modifier.highlight("notification_lighting_pulse_count_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -932,6 +958,7 @@ fun NotificationLightingSettingsUI(
                     increment = 100f,
                     valueFormatter = { "%.1fs".format(it / 1000f) },
                     onValueChangeFinished = { viewModel.triggerNotificationLighting(context) },
+                    modifier = Modifier.highlight("notification_lighting_pulse_duration_title", highlightSetting),
                 )
             }
         }
@@ -985,6 +1012,7 @@ fun NotificationLightingSettingsUI(
                             HapticUtil.performVirtualKeyHaptic(view)
                             showAppColorsSheet = true
                         },
+                        modifier = Modifier.highlight("app_colors_card_title", highlightSetting),
                     )
                 }
 

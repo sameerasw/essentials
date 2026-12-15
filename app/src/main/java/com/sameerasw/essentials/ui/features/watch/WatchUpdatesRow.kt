@@ -26,9 +26,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.domain.model.UpdateInfo
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.UpdateBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.WearUpdateManager
 
@@ -39,6 +41,7 @@ fun WatchUpdatesRow(modifier: Modifier = Modifier) {
     var showSheet by remember { mutableStateOf(false) }
 
     RoundedCardContainer(modifier = modifier) {
+        CopyLinkHost(modifier = Modifier.highlight("watch_updates")) {
         ListItem(
             onClick = {
                 HapticUtil.performUIHaptic(view)
@@ -58,6 +61,7 @@ fun WatchUpdatesRow(modifier: Modifier = Modifier) {
             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
             content = { Text(stringResource(R.string.wear_update_title)) },
         )
+        }
     }
 
     if (showSheet) {

@@ -36,6 +36,7 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.MultiSegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.viewmodels.CaffeinateViewModel
 
 import androidx.compose.ui.platform.LocalView
@@ -119,6 +120,7 @@ fun CaffeinateSettingsUI(
                     HapticUtil.performVirtualKeyHaptic(view)
                     viewModel.toggle(context)
                 },
+                modifier = Modifier.highlight("feat_caffeinate_title", highlightSetting),
             )
         }
         RoundedCardContainer {
@@ -133,6 +135,7 @@ fun CaffeinateSettingsUI(
                     context.startActivity(intent)
                 },
                 iconRes = R.drawable.rounded_battery_android_frame_alert_24,
+                modifier = Modifier.highlight("caffeinate_battery_optimization_title", highlightSetting),
             )
         }
 
@@ -142,6 +145,7 @@ fun CaffeinateSettingsUI(
                 isChecked = viewModel.abortWithScreenOff.value,
                 onCheckedChange = { viewModel.setAbortWithScreenOff(it, context) },
                 iconRes = R.drawable.rounded_power_settings_new_24,
+                modifier = Modifier.highlight("caffeinate_abort_screen_off_title", highlightSetting),
             )
 
             IconToggleItem(
@@ -150,6 +154,7 @@ fun CaffeinateSettingsUI(
                 isChecked = viewModel.skipCountdown.value,
                 onCheckedChange = { viewModel.setSkipCountdown(it, context) },
                 iconRes = R.drawable.rounded_timer_off_24,
+                modifier = Modifier.highlight("caffeinate_skip_countdown_title", highlightSetting),
             )
         }
 
@@ -161,6 +166,7 @@ fun CaffeinateSettingsUI(
                 onCheckedChange = { },
                 iconRes = R.drawable.rounded_timer_24,
                 showToggle = false,
+                modifier = Modifier.highlight("caffeinate_timeout_presets_title", highlightSetting),
             )
 
             MultiSegmentedPicker(
@@ -186,7 +192,7 @@ fun CaffeinateSettingsUI(
                         else -> context.getString(R.string.caffeinate_timeout_infinity)
                     }
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().highlight("caffeinate_timeout_presets_desc_picker", highlightSetting),
             )
         }
     }

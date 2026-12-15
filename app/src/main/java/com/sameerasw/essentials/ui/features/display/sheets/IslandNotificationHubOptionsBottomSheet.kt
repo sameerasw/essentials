@@ -22,6 +22,7 @@ import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -70,7 +71,7 @@ fun IslandNotificationHubOptionsBottomSheet(
                         }
                     },
                     title = R.string.island_notif_hub_order_title,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().highlight("island_notification_hub_options_island_notif_hub_order_recent_picker"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_notifications_off_24,
@@ -80,6 +81,7 @@ fun IslandNotificationHubOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandNotifHubIncludeSilent(it)
                     },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_hub_include_silent"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_apps_24,
@@ -89,6 +91,7 @@ fun IslandNotificationHubOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandNotifHubGroupByApps(it)
                     },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_hub_group_apps"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_check_24,
@@ -98,6 +101,7 @@ fun IslandNotificationHubOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandNotifForceDismissOnOpen(it)
                     },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_force_dismiss_on_open"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_person_24,
@@ -108,6 +112,7 @@ fun IslandNotificationHubOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandNotifHubPreferChatPictures(it)
                     },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_hub_chat_pictures"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_invert_colors_24,
@@ -119,6 +124,7 @@ fun IslandNotificationHubOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandNotifThemedBubble(it)
                     },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_themed_bubble_title"),
                 )
             }
 
@@ -144,7 +150,7 @@ fun IslandNotificationHubOptionsBottomSheet(
                         }
                     },
                     title = R.string.island_notif_hub_overflow_title,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().highlight("island_notification_hub_options_island_notif_hub_overflow_none_picker"),
                 )
             }
         }

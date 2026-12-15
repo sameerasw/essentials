@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.model.AppPermission
 import com.sameerasw.essentials.domain.modes.Mode
 import com.sameerasw.essentials.domain.modes.ModesController
@@ -153,6 +154,7 @@ fun ModesScreen(
                     },
                 state = headerState,
                 caption = if (tabNameInToolbar && singleActiveName == null) null else activeCount,
+                tab = DIYTabs.MODES,
             )
         }
 

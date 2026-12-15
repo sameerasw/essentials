@@ -40,6 +40,7 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -132,6 +133,7 @@ fun WatchNotificationSettingsUI(
                         showNotifPermissionSheet = true
                     }
                 },
+                modifier = Modifier.highlight("watch_notif_sync_title"),
             )
 
             FeatureCard(
@@ -148,6 +150,7 @@ fun WatchNotificationSettingsUI(
                         showAppPicker = true
                     }
                 },
+                modifier = Modifier.highlight("watch_notif_sync_choose_apps"),
             )
         }
 
@@ -169,6 +172,7 @@ fun WatchNotificationSettingsUI(
                             isSilentEnabled = checked
                             prefs.edit().putBoolean("watch_notif_silent_enabled", checked).apply()
                         },
+                        modifier = Modifier.highlight("watch_notif_sync_silent_title"),
                     )
 
                     IconToggleItem(
@@ -181,6 +185,7 @@ fun WatchNotificationSettingsUI(
                             isMediaEnabled = checked
                             prefs.edit().putBoolean("watch_notif_media_enabled", checked).apply()
                         },
+                        modifier = Modifier.highlight("watch_notif_sync_media_title"),
                     )
                 }
 
@@ -192,6 +197,7 @@ fun WatchNotificationSettingsUI(
                         showToggle = false,
                         isChecked = true,
                         onCheckedChange = {},
+                        modifier = Modifier.highlight("watch_notif_sound_title"),
                     )
 
                     var selectedSound by remember {
@@ -217,7 +223,7 @@ fun WatchNotificationSettingsUI(
                             WatchNotificationSyncManager.setWatchNotificationSound(context, sound)
                         },
                         labelProvider = { soundLabels[it] ?: it },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("watch_notif_sound_dock_picker"),
                     )
                 }
 
@@ -255,6 +261,7 @@ fun WatchNotificationSettingsUI(
                                     ).show()
                             }
                         },
+                        modifier = Modifier.highlight("watch_notif_sync_now"),
                     )
 
                     FeatureCard(
@@ -284,6 +291,7 @@ fun WatchNotificationSettingsUI(
                                     Toast.LENGTH_SHORT,
                                 ).show()
                         },
+                        modifier = Modifier.highlight("watch_notif_sync_icons"),
                     )
                 }
             }

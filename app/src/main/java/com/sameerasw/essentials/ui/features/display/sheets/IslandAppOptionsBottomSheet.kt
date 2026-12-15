@@ -29,6 +29,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.features.display.ProviderAppIcon
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -75,11 +76,12 @@ fun IslandAppOptionsBottomSheet(
                         showOnUpdate = it
                         store.setShowOnUpdate(packageName, it)
                     },
+                    modifier = Modifier.highlight("island_app_options_island_show_on_update_title"),
                 )
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     IconToggleItem(
                         iconRes = R.drawable.rounded_link_24,
-                        modifier = Modifier.whatsNewSetting("island_provider_attachments", "Island"),
+                        modifier = Modifier.whatsNewSetting("island_provider_attachments", "Island").highlight("island_app_options_island_provider_attachments_title"),
                         title = stringResource(R.string.island_provider_attachments_title),
                         isChecked = attachments,
                         onCheckedChange = {
@@ -98,6 +100,7 @@ fun IslandAppOptionsBottomSheet(
                         chip = it
                         store.setChip(packageName, it)
                     },
+                    modifier = Modifier.highlight("island_app_options_island_provider_chip_title"),
                 )
             }
 

@@ -10,9 +10,11 @@
 package com.sameerasw.essentials
 
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
@@ -174,7 +176,17 @@ private fun Modifier.settingRow(
 ): Modifier =
     linkKey(key, AppSettingsRegistry.FEATURE_KEY)
         .whatsNewSetting(key, WhatsNewRegistry.SETTINGS)
-        .highlight(current == key)
+        .linkKey(key).highlight(current == key)
+
+private fun permissionKey(
+    context: android.content.Context,
+    title: Any,
+): String =
+    AppSettingsRegistry.PERMISSION_PREFIX +
+        when (title) {
+            is Int -> context.resources.getResourceEntryName(title)
+            else -> title.toString().lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+        }
 
 class SettingsActivity : android.app.Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -219,7 +231,7 @@ fun SettingsContent(
     val hapticMode by HapticUtil.hapticMode
     var isPermissionsExpanded by remember { mutableStateOf(expandPermissionsInitial) }
     LaunchedEffect(highlightSetting) {
-        if (highlightSetting == AppSettingsRegistry.PERMISSIONS) isPermissionsExpanded = true
+        if (highlightSetting == AppSettingsRegistry.PERMISSIONS || highlightSetting?.startsWith(AppSettingsRegistry.PERMISSION_PREFIX) == true) isPermissionsExpanded = true
     }
     var showUpdateSheet by remember { mutableStateOf(false) }
     val updateInfo by viewModel.updateInfo
@@ -240,7 +252,7 @@ fun SettingsContent(
     val isRootPermissionGranted by viewModel.isRootPermissionGranted
     val isDeveloperModeEnabled by viewModel.isDeveloperModeEnabled
     val grantScope = rememberCoroutineScope()
-    var showInstructionsSheet by remember { mutableStateOf(false) }
+    var showInstructionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("guide_") == true) }
     var showShizukuHelpBottomSheet by remember { mutableStateOf(false) }
     var showHiddenDebuggingHelpSheet by remember { mutableStateOf(false) }
     var showResetAllInfo by remember { mutableStateOf(false) }
@@ -373,6 +385,7 @@ fun SettingsContent(
     if (showInstructionsSheet) {
         InstructionsBottomSheet(
             onDismissRequest = { showInstructionsSheet = false },
+            highlightSetting = highlightSetting,
         )
     }
 
@@ -534,6 +547,7 @@ fun SettingsContent(
             title = if (tabNameInToolbar) appVersion else stringResource(R.string.label_settings),
             caption = if (tabNameInToolbar) null else appVersion,
             state = headerState,
+            tab = DIYTabs.SETTINGS,
         )
 
         // Help & Guides
@@ -541,6 +555,7 @@ fun SettingsContent(
             IconToggleItem(
                 iconRes = R.drawable.rounded_help_24,
                 title = stringResource(R.string.label_help_guide),
+                modifier = Modifier.settingRow(AppSettingsRegistry.HELP_GUIDE, highlightSetting),
                 showToggle = false,
                 onClick = {
                     showInstructionsSheet = true
@@ -584,53 +599,55 @@ fun SettingsContent(
                 onCheckedChange = { viewModel.setUpdateNotificationEnabled(it, context) },
             )
 
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .background(
-                            MaterialTheme.colorScheme.surfaceBright,
-                            shape = MaterialTheme.shapes.extraSmall,
-                        ).padding(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                val buttonText =
-                    if (isUpdateAvailable && !updateInfo?.versionName.isNullOrEmpty()) {
-                        stringResource(
-                            R.string.action_update_to_version,
-                            updateInfo?.versionName ?: "",
-                        )
-                    } else {
-                        stringResource(R.string.action_check_for_updates)
-                    }
-
-                val buttonIconRes = R.drawable.rounded_mobile_arrow_down_24
-
-                Button(
-                    onClick = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.checkForUpdates(context, manual = true)
-                        showUpdateSheet = true
-                    },
+            CopyLinkHost(modifier = Modifier.settingRow(AppSettingsRegistry.CHECK_FOR_UPDATES, highlightSetting)) {
+                Row(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .height(52.dp)
-                            .padding(horizontal = 4.dp),
-                    contentPadding = PaddingValues(vertical = 12.dp, horizontal = 16.dp),
+                            .background(
+                                MaterialTheme.colorScheme.surfaceBright,
+                                shape = MaterialTheme.shapes.extraSmall,
+                            ).padding(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(
-                        painter = painterResource(id = buttonIconRes),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = buttonText,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    val buttonText =
+                        if (isUpdateAvailable && !updateInfo?.versionName.isNullOrEmpty()) {
+                            stringResource(
+                                R.string.action_update_to_version,
+                                updateInfo?.versionName ?: "",
+                            )
+                        } else {
+                            stringResource(R.string.action_check_for_updates)
+                        }
+
+                    val buttonIconRes = R.drawable.rounded_mobile_arrow_down_24
+
+                    Button(
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            viewModel.checkForUpdates(context, manual = true)
+                            showUpdateSheet = true
+                        },
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .height(52.dp)
+                                .padding(horizontal = 4.dp),
+                        contentPadding = PaddingValues(vertical = 12.dp, horizontal = 16.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(id = buttonIconRes),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = buttonText,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
         }
@@ -758,6 +775,7 @@ fun SettingsContent(
                 ConfigSliderItem(
                     iconRes = R.drawable.rounded_settings_motion_mode_24,
                     title = stringResource(R.string.label_motion_blur_amount),
+                    modifier = Modifier.settingRow(AppSettingsRegistry.MOTION_BLUR_AMOUNT, highlightSetting),
                     value = viewModel.motionBlurScale.floatValue,
                     onValueChange = { viewModel.setMotionBlurScale(it, context) },
                     valueRange = 0.5f..2.5f,
@@ -793,27 +811,23 @@ fun SettingsContent(
                 AppHapticMode.ENABLED to stringResource(R.string.haptic_mode_enabled),
                 AppHapticMode.STRONGER to stringResource(R.string.haptic_mode_stronger),
             )
-            Column(
-                modifier = Modifier
-                    .settingRow(AppSettingsRegistry.HAPTICS, highlightSetting)
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
-                    .padding(top = 12.dp),
-            ) {
-                TranslatableText(
-                    stringResId = R.string.label_haptics_title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                )
-                SegmentedPicker(
-                    items = AppHapticMode.entries,
-                    selectedItem = hapticMode,
-                    onItemSelected = { HapticUtil.saveHapticMode(context, it) },
-                    labelProvider = { hapticModeLabels.getValue(it) },
-                    modifier = Modifier.fillMaxWidth(),
-                    title = stringResource(R.string.label_haptic_feedback),
-                )
+            CopyLinkHost(modifier = Modifier.settingRow(AppSettingsRegistry.HAPTICS, highlightSetting).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall).padding(top = 12.dp)) {
+                Column() {
+                    TranslatableText(
+                        stringResId = R.string.label_haptics_title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                    SegmentedPicker(
+                        items = AppHapticMode.entries,
+                        selectedItem = hapticMode,
+                        onItemSelected = { HapticUtil.saveHapticMode(context, it) },
+                        labelProvider = { hapticModeLabels.getValue(it) },
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(R.string.label_haptic_feedback),
+                    )
+                }
             }
 
             val appLanguage by viewModel.appLanguage
@@ -835,48 +849,40 @@ fun SettingsContent(
         )
 
         RoundedCardContainer {
-            Row(
-                modifier =
-                    Modifier
-                        .settingRow(AppSettingsRegistry.PERMISSIONS, highlightSetting)
-                        .fillMaxWidth()
-                        .height(72.dp)
-                        .background(
+            CopyLinkHost(modifier = Modifier.settingRow(AppSettingsRegistry.PERMISSIONS, highlightSetting).fillMaxWidth().height(72.dp).background(
                             color = MaterialTheme.colorScheme.surfaceBright,
                             shape = Shapes.extraSmall,
-                        )
-                        .onGloballyPositioned { coordinates ->
+                        ).onGloballyPositioned { coordinates ->
                             permissionsSectionY = coordinates.positionInParent().y
-                        }
-                        .clickable { isPermissionsExpanded = !isPermissionsExpanded }
-                        .padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        }.clickable { isPermissionsExpanded = !isPermissionsExpanded }.padding(horizontal = 16.dp)) {
+                Row(                verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.rounded_shield_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                        TranslatableText(
+                            stringResId = R.string.settings_permissions_all,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
                     Icon(
-                        painter = painterResource(id = R.drawable.rounded_shield_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    TranslatableText(
-                        stringResId = R.string.settings_permissions_all,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        painter =
+                            painterResource(
+                                id = if (isPermissionsExpanded) R.drawable.rounded_keyboard_arrow_up_24 else R.drawable.rounded_keyboard_arrow_down_24,
+                            ),
+                        contentDescription = stringResource(if (isPermissionsExpanded) R.string.action_collapse else R.string.action_expand),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Icon(
-                    painter =
-                        painterResource(
-                            id = if (isPermissionsExpanded) R.drawable.rounded_keyboard_arrow_up_24 else R.drawable.rounded_keyboard_arrow_down_24,
-                        ),
-                    contentDescription = stringResource(if (isPermissionsExpanded) R.string.action_collapse else R.string.action_expand),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
 
             AnimatedVisibility(
@@ -915,6 +921,7 @@ fun SettingsContent(
                 ) {
                     permissionItems.forEach { item ->
                         PermissionCard(
+                            modifier = Modifier.settingRow(permissionKey(context, item.title), highlightSetting),
                             iconRes = item.iconRes,
                             title = item.title,
                             dependentFeatures = item.dependentFeatures,
@@ -934,6 +941,7 @@ fun SettingsContent(
             }
 
             PrivilegedModePicker(
+                modifier = Modifier.settingRow(AppSettingsRegistry.PRIVILEGED_MODE, highlightSetting),
                 selectedMode = viewModel.privilegedMode.value,
                 onModeSelected = { viewModel.setPrivilegedMode(it, context) },
             )
@@ -1103,6 +1111,7 @@ fun SettingsContent(
                 IconToggleItem(
                     iconRes = R.drawable.rounded_auto_awesome_24,
                     title = stringResource(R.string.settings_genai_automation_title),
+                    modifier = Modifier.settingRow(AppSettingsRegistry.GENAI_AUTOMATION, highlightSetting),
                     description = stringResource(R.string.settings_genai_automation_desc),
                     isChecked = isGenAIAutomationEnabled,
                     onCheckedChange = { viewModel.setGenAIAutomationEnabled(it, context) },
@@ -1138,6 +1147,7 @@ fun SettingsContent(
             )
 
             CrashReportingPicker(
+                modifier = Modifier.settingRow(AppSettingsRegistry.CRASH_REPORTING, highlightSetting),
                 selectedMode = sentryMode,
                 onModeSelected = { viewModel.setSentryReportMode(it, context) },
             )
@@ -1161,6 +1171,7 @@ fun SettingsContent(
                 IconToggleItem(
                     iconRes = R.drawable.rounded_flashlight_on_24,
                     title = stringResource(R.string.setting_force_flashlight_controls_title),
+                    modifier = Modifier.settingRow(AppSettingsRegistry.FORCE_FLASHLIGHT_CONTROLS, highlightSetting),
                     description = stringResource(R.string.setting_force_flashlight_controls_desc),
                     isChecked = viewModel.isForceFlashlightControls.value,
                     onCheckedChange = { enabled -> viewModel.setForceFlashlightControls(enabled) },
@@ -1208,64 +1219,60 @@ fun SettingsContent(
                 }
             }
 
-            Row(
-                modifier =
-                    Modifier
-                        .settingRow(AppSettingsRegistry.BACKUP, highlightSetting)
-                        .fillMaxWidth()
-                        .background(
+            CopyLinkHost(modifier = Modifier.settingRow(AppSettingsRegistry.BACKUP, highlightSetting).fillMaxWidth().background(
                             color = MaterialTheme.colorScheme.surfaceBright,
                             shape = Shapes.extraSmall,
-                        ).padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Button(
-                    onClick = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        val timeStamp =
-                            SimpleDateFormat(
-                                "yyyyMMdd_HHmmss",
-                                Locale.getDefault(),
-                            ).format(Date())
-                        exportLauncher.launch("essentials_config_$timeStamp.json")
-                    },
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .defaultMinSize(minHeight = 44.dp),
-                    shape = ButtonGroupDefaults.connectedLeadingButtonShapes().shape,
+                        ).padding(16.dp)) {
+                Row(                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.rounded_vertical_align_top_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    TranslatableText(R.string.btn_export_config)
-                }
-                Button(
-                    onClick = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        if (com.sameerasw.essentials.utils.AutoBackupManager.canListBackups(context)) {
-                            showImportBackupPicker = true
-                        } else {
-                            importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
-                        }
-                    },
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .defaultMinSize(minHeight = 44.dp),
-                    shape = ButtonGroupDefaults.connectedTrailingButtonShapes().shape,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.rounded_vertical_align_bottom_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    TranslatableText(R.string.btn_import_config)
+                    Button(
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            val timeStamp =
+                                SimpleDateFormat(
+                                    "yyyyMMdd_HHmmss",
+                                    Locale.getDefault(),
+                                ).format(Date())
+                            exportLauncher.launch("essentials_config_$timeStamp.json")
+                        },
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .defaultMinSize(minHeight = 44.dp),
+                        shape = ButtonGroupDefaults.connectedLeadingButtonShapes().shape,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.rounded_vertical_align_top_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        TranslatableText(R.string.btn_export_config)
+                    }
+                    Button(
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            if (com.sameerasw.essentials.utils.AutoBackupManager.canListBackups(context)) {
+                                showImportBackupPicker = true
+                            } else {
+                                importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+                            }
+                        },
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .defaultMinSize(minHeight = 44.dp),
+                        shape = ButtonGroupDefaults.connectedTrailingButtonShapes().shape,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.rounded_vertical_align_bottom_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        TranslatableText(R.string.btn_import_config)
+                    }
                 }
             }
         }
@@ -1726,6 +1733,7 @@ fun SettingsContent(
                 IconToggleItem(
                     iconRes = R.drawable.rounded_settings_accessibility_24,
                     title = stringResource(R.string.feat_auto_accessibility_title),
+                    modifier = Modifier.settingRow(AppSettingsRegistry.AUTO_ACCESSIBILITY, highlightSetting),
                     description = stringResource(R.string.feat_auto_accessibility_desc),
                     isChecked = viewModel.isAutoAccessibilityEnabled.value,
                     onCheckedChange = { viewModel.setAutoAccessibilityEnabled(it, context) },
@@ -1734,6 +1742,7 @@ fun SettingsContent(
                 IconToggleItem(
                     iconRes = R.drawable.rounded_border_top_24,
                     title = stringResource(R.string.debug_ui_margin_overlay_title),
+                    modifier = Modifier.settingRow(AppSettingsRegistry.UI_MARGIN_OVERLAY, highlightSetting),
                     isChecked = viewModel.isDebugUiMarginOverlay.value,
                     onCheckedChange = { viewModel.setDebugUiMarginOverlay(it) },
                 )

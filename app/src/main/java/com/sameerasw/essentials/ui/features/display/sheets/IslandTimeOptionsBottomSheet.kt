@@ -40,6 +40,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -90,7 +91,7 @@ fun IslandTimeOptionsBottomSheet(
                     },
                     labelProvider = { formatLabels[it].orEmpty() },
                     title = R.string.island_time_format_title,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().highlight("island_time_options_island_time_format_24h_picker"),
                 )
                 AnimatedVisibility(
                     visible = is12h,
@@ -111,7 +112,7 @@ fun IslandTimeOptionsBottomSheet(
                         },
                         labelProvider = { periodLabels[it].orEmpty() },
                         title = R.string.island_time_period_title,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("island_time_options_island_time_period_am_pm_picker"),
                     )
                 }
                 AnimatedVisibility(
@@ -128,6 +129,7 @@ fun IslandTimeOptionsBottomSheet(
                             leadingZero = it
                             settings.putBoolean(SettingsRepository.KEY_ISLAND_TIME_LEADING_ZERO, it)
                         },
+                        modifier = Modifier.highlight("island_time_options_island_time_leading_zero_title"),
                     )
                 }
             }
@@ -141,6 +143,7 @@ fun IslandTimeOptionsBottomSheet(
                         showSeconds = it
                         settings.putBoolean(SettingsRepository.KEY_ISLAND_TIME_SHOW_SECONDS, it)
                     },
+                    modifier = Modifier.highlight("island_time_options_island_time_show_seconds_title"),
                 )
                 IslandPrefToggle(
                     settingKey = SettingsRepository.KEY_ISLAND_TIME_DAY_SUFFIX,
@@ -194,12 +197,13 @@ fun IslandBatteryOptions(
                     HapticUtil.performVirtualKeyHaptic(view)
                     onOnlyLowChange(checked)
                 },
+                modifier = Modifier.highlight("island_battery_options_island_battery_only_low_title"),
             )
             ConfigPickerItem(
                 title = stringResource(R.string.island_battery_style_title),
                 selectedValue = styleLabel,
                 iconRes = R.drawable.rounded_battery_android_frame_3_24,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().highlight("island_battery_options_island_battery_style_title"),
             ) {
                 SegmentedDropdownMenuItem(
                     text = { TranslatableText(R.string.island_battery_style_ring) },
@@ -225,6 +229,7 @@ fun IslandBatteryOptions(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandBatteryIconConditional(checked)
                     },
+                    modifier = Modifier.highlight("island_battery_options_island_battery_icon_conditional_title"),
                 )
             }
         }
@@ -238,6 +243,7 @@ fun IslandBatteryOptions(
                     HapticUtil.performVirtualKeyHaptic(view)
                     viewModel.setIslandBatteryPercentageEnabled(checked)
                 },
+                modifier = Modifier.highlight("island_battery_options_island_battery_percentage_title"),
             )
             AnimatedVisibility(
                 visible = viewModel.isIslandBatteryPercentageEnabled.value,
@@ -252,6 +258,7 @@ fun IslandBatteryOptions(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandBatteryPercentageConditional(checked)
                     },
+                    modifier = Modifier.highlight("island_battery_options_island_battery_percentage_conditional_title"),
                 )
             }
             if (!devices) {
@@ -263,7 +270,7 @@ fun IslandBatteryOptions(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandBatteryStatusIcon(checked)
                     },
-                    modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_BATTERY_STATUS_ICON),
+                    modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_BATTERY_STATUS_ICON).highlight("island_battery_options_island_battery_status_icon_title"),
                 )
             }
         }

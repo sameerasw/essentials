@@ -181,6 +181,7 @@ fun AppVolumeSettingsUI(
                 onClick = { showAppPicker = true },
                 showToggle = false,
                 hasMoreSettings = false,
+                modifier = Modifier.highlight("app_volume_add_app", highlightSetting),
             )
         }
 
@@ -263,6 +264,7 @@ private fun AppVolumeSheet(
                     increment = 0.05f,
                     valueFormatter = { formatLevel(it) },
                     iconRes = R.drawable.rounded_volume_up_24,
+                    modifier = Modifier.highlight("app_volume_level_title"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_queue_music_24,
@@ -270,7 +272,7 @@ private fun AppVolumeSheet(
                     isChecked = isFocusIgnored,
                     onCheckedChange = onFocusIgnoredChange,
                     enabled = isFocusToggleEnabled,
-                    modifier = Modifier.whatsNewSetting("app_volume_ignore_focus"),
+                    modifier = Modifier.whatsNewSetting("app_volume_ignore_focus").highlight("app_volume_ignore_focus_title"),
                 )
             }
         }

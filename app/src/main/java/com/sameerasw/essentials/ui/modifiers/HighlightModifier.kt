@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithContent
@@ -37,6 +38,8 @@ import androidx.compose.ui.unit.toSize
 import kotlinx.coroutines.delay
 import kotlin.math.max
 
+val LocalHighlightSetting = staticCompositionLocalOf<String?> { null }
+
 private const val HIGHLIGHT_SCROLL_WINDOW_FRACTION = 0.6f
 
 fun Modifier.highlight(
@@ -45,6 +48,12 @@ fun Modifier.highlight(
     color: Color = Color.Unspecified,
     shape: Shape = RectangleShape,
 ): Modifier = linkKey(key).whatsNewSetting(key).highlight(current == key, color, shape)
+
+fun Modifier.highlight(
+    key: String,
+    color: Color = Color.Unspecified,
+    shape: Shape = RectangleShape,
+): Modifier = linkKey(key).whatsNewSetting(key).composed { highlight(LocalHighlightSetting.current == key, color, shape) }
 
 fun Modifier.highlight(
     enabled: Boolean,

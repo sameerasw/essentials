@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
@@ -41,6 +42,18 @@ import com.sameerasw.essentials.utils.PrivilegedMode
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PrivilegedModePicker(
+    selectedMode: PrivilegedMode,
+    onModeSelected: (PrivilegedMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    CopyLinkHost(modifier = modifier) {
+        PrivilegedModePickerContent(selectedMode = selectedMode, onModeSelected = onModeSelected)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PrivilegedModePickerContent(
     selectedMode: PrivilegedMode,
     onModeSelected: (PrivilegedMode) -> Unit,
     modifier: Modifier = Modifier,

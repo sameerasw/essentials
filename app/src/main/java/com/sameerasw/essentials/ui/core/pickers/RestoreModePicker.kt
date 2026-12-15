@@ -36,11 +36,25 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.translation.TranslatableText
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RestoreModePicker(
+    selectedMode: String,
+    onModeSelected: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    options: List<String> = listOf("Auto", "Notify"),
+) {
+    CopyLinkHost(modifier = modifier) {
+        RestoreModePickerContent(selectedMode = selectedMode, onModeSelected = onModeSelected, options = options)
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun RestoreModePickerContent(
     selectedMode: String,
     onModeSelected: (String) -> Unit,
     modifier: Modifier = Modifier,

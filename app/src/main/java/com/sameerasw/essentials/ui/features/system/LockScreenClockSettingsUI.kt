@@ -57,6 +57,7 @@ import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -297,6 +298,7 @@ fun LockScreenClockSettingsUI(
                 valueFormatter = { "${it.toInt()}%" },
                 iconRes = R.drawable.rounded_palette_24,
                 enabled = viewModel.lockScreenClockSelectedColorId.value != "DEFAULT",
+                modifier = Modifier.highlight("label_color_tone", highlightSetting),
             )
         }
 
@@ -314,6 +316,8 @@ fun LockScreenClockSettingsUI(
                     selectedItem = currentClockId ?: "DEFAULT",
                     onItemSelected = { viewModel.setLockScreenClockId(it, context) },
                     labelProvider = { context.getString(if (it == "DEFAULT") R.string.lock_screen_clock_default else R.string.lock_screen_clock_flex) },
+                    modifier = Modifier.highlight("label_style_font_picker", highlightSetting),
+                
                 )
 
                 ConfigSliderItem(
@@ -324,6 +328,7 @@ fun LockScreenClockSettingsUI(
                     increment = 10f,
                     valueFormatter = { it.toInt().toString() },
                     iconRes = R.drawable.rounded_line_weight_24,
+                    modifier = Modifier.highlight("label_weight_2", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -334,6 +339,7 @@ fun LockScreenClockSettingsUI(
                     increment = 5f,
                     valueFormatter = { it.toInt().toString() },
                     iconRes = R.drawable.rounded_arrows_outward_24,
+                    modifier = Modifier.highlight("label_width_2", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -344,6 +350,7 @@ fun LockScreenClockSettingsUI(
                     increment = 5f,
                     valueFormatter = { it.toInt().toString() },
                     iconRes = R.drawable.rounded_rounded_corner_24,
+                    modifier = Modifier.highlight("label_roundness_2", highlightSetting),
                 )
             }
         }
@@ -357,6 +364,7 @@ fun LockScreenClockSettingsUI(
                 isChecked = false,
                 onCheckedChange = {},
                 showToggle = false,
+                modifier = Modifier.highlight("about_title", highlightSetting),
             )
         }
 

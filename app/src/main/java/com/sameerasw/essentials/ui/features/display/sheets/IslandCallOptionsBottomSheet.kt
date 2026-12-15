@@ -25,6 +25,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -87,7 +88,7 @@ fun IslandCallOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         },
                         labelProvider = { labels[it].orEmpty() },
                         title = R.string.island_call_show_mode_title,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("island_call_options_island_call_show_compact_picker"),
                     )
                 }
 
@@ -101,6 +102,7 @@ fun IslandCallOptionsBottomSheet(onDismissRequest: () -> Unit) {
                             sticky = it
                             settings.putBoolean(SettingsRepository.KEY_ISLAND_CALL_STICKY, it)
                         },
+                        modifier = Modifier.highlight("island_call_options_island_call_sticky_title"),
                     )
                 }
 

@@ -21,6 +21,7 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
 import com.sameerasw.essentials.ui.core.pickers.DUO_PRESET_COLORS
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -63,6 +64,7 @@ fun IslandBorderOutlineOptionsBottomSheet(
                     increment = 0.5f,
                     iconRes = R.drawable.rounded_line_weight_24,
                     valueFormatter = { if (it % 1f == 0f) "${it.toInt()} dp" else "$it dp" },
+                    modifier = Modifier.highlight("island_border_outline_options_island_border_outline_thickness_title"),
                 )
 
                 IconToggleItem(
@@ -74,6 +76,7 @@ fun IslandBorderOutlineOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandBorderOutlineHiddenWhenExpanded(it)
                     },
+                    modifier = Modifier.highlight("island_border_outline_options_island_border_outline_hide_expanded_title"),
                 )
 
                 IconToggleItem(
@@ -84,6 +87,7 @@ fun IslandBorderOutlineOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandBorderOutlineDynamic(it)
                     },
+                    modifier = Modifier.highlight("island_border_outline_options_island_border_outline_dynamic_title"),
                 )
 
                 ColorSwatchPicker(

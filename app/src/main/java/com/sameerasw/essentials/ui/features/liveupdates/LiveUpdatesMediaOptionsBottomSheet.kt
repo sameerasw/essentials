@@ -24,6 +24,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -79,7 +80,7 @@ fun LiveUpdatesMediaOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         },
                         labelProvider = { chipLabels[it].orEmpty() },
                         title = R.string.live_updates_media_chip_title,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("live_updates_media_options_live_updates_media_chip_title_picker"),
                     )
                 }
 
@@ -92,6 +93,7 @@ fun LiveUpdatesMediaOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         like = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_MEDIA_LIKE, it)
                     },
+                    modifier = Modifier.highlight("live_updates_media_options_live_updates_media_like_title"),
                 )
             }
         }

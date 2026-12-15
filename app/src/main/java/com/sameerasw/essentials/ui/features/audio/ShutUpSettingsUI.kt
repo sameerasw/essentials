@@ -43,6 +43,7 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.RestoreModePicker
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.ShutUpPerAppSettingsSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -80,11 +81,14 @@ fun ShutUpSettingsUI(
                 valueFormatter = { "${it.toInt()}s" },
                 iconRes = R.drawable.rounded_timer_24,
                 subtitle = stringResource(R.string.shut_up_restore_delay_desc),
+                modifier = Modifier.highlight("shut_up_restore_delay_title", highlightKey),
             )
 
             RestoreModePicker(
                 selectedMode = viewModel.shutUpRestoreMode.value,
                 onModeSelected = { viewModel.setShutUpRestoreMode(it) },
+                modifier = Modifier.highlight("shut_up_restore_delay_desc_picker", highlightKey),
+            
             )
 
             val keyboards = remember { loadEnabledKeyboards(context) }
@@ -98,6 +102,7 @@ fun ShutUpSettingsUI(
                         ?: stringResource(R.string.shut_up_keyboard_skip),
                     showToggle = false,
                     onClick = { keyboardMenuOpen = true },
+                    modifier = Modifier.highlight("shut_up_keyboard_title", highlightKey),
                 )
                 SegmentedDropdownMenu(
                     expanded = keyboardMenuOpen,
@@ -131,6 +136,7 @@ fun ShutUpSettingsUI(
                 hasMoreSettings = true,
                 onToggle = {},
                 onClick = { isAppSelectionSheetOpen = true },
+                modifier = Modifier.highlight("shut_up_select_apps_title", highlightKey),
             )
         }
 

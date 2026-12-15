@@ -94,8 +94,8 @@ fun StatusGlanceSettingsUI(
 
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
     var showMediaAppSelectionSheet by remember { mutableStateOf(false) }
-    var showBatteryOptionsSheet by remember { mutableStateOf(false) }
-    var showCalendarOptionsSheet by remember { mutableStateOf(false) }
+    var showBatteryOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("status_glance_battery_options_") == true) }
+    var showCalendarOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("status_glance_calendar_options_") == true || highlightSetting?.startsWith("island_visibility_calendar_") == true) }
 
     var pickingActionForGesture by remember { mutableStateOf<String?>(null) }
     var activeConfigGesture by remember { mutableStateOf<String?>(null) }
@@ -235,12 +235,14 @@ fun StatusGlanceSettingsUI(
                             iconRes = R.drawable.rounded_center_focus_strong_24,
                             isChecked = viewModel.isStatusGlanceOrientationProfiles.value,
                             onCheckedChange = { viewModel.setStatusGlanceOrientationProfiles(it) },
+                            modifier = Modifier.highlight("foldable_orientation_profiles_title_3", highlightSetting),
                         )
                         IconToggleItem(
                             title = stringResource(R.string.foldable_hide_current_orientation_title),
                             iconRes = R.drawable.rounded_visibility_off_24,
                             isChecked = viewModel.isStatusGlanceHiddenInCurrentOrientation.value,
                             onCheckedChange = { viewModel.setStatusGlanceHiddenInCurrentOrientation(it) },
+                            modifier = Modifier.highlight("foldable_hide_current_orientation_title_3", highlightSetting),
                         )
                     }
                     IconToggleItem(
@@ -266,6 +268,7 @@ fun StatusGlanceSettingsUI(
                         increment = 1f,
                         iconRes = R.drawable.rounded_border_left_24,
                         valueFormatter = { "${it.toInt()}%" },
+                        modifier = Modifier.highlight("status_glance_offset_x_title", highlightSetting),
                     )
 
                     ConfigSliderItem(
@@ -279,6 +282,7 @@ fun StatusGlanceSettingsUI(
                         increment = 0.5f,
                         iconRes = R.drawable.rounded_border_top_24,
                         valueFormatter = { "%.1f%%".format(it) },
+                        modifier = Modifier.highlight("status_glance_offset_y_title", highlightSetting),
                     )
 
                     ConfigSliderItem(
@@ -292,6 +296,7 @@ fun StatusGlanceSettingsUI(
                         increment = 10f,
                         iconRes = R.drawable.rounded_arrows_outward_24,
                         valueFormatter = { "${it.toInt()} dp" },
+                        modifier = Modifier.highlight("status_glance_max_width_title", highlightSetting),
                     )
 
                     ConfigSliderItem(
@@ -305,6 +310,7 @@ fun StatusGlanceSettingsUI(
                         increment = 1f,
                         iconRes = R.drawable.rounded_mobile_text_24,
                         valueFormatter = { "${it.toInt()} sp" },
+                        modifier = Modifier.highlight("status_glance_font_size_title_2", highlightSetting),
                     )
                 }
 
@@ -467,6 +473,7 @@ fun StatusGlanceSettingsUI(
                         title = stringResource(R.string.status_glance_action_swipe_right_title),
                         description = stringResource(R.string.status_glance_action_swipe_right_desc),
                         showToggle = false,
+                        modifier = Modifier.highlight("status_glance_action_swipe_right_title", highlightSetting),
                     )
                 }
 
@@ -767,6 +774,7 @@ fun StatusGlanceSettingsUI(
                         description = stringResource(R.string.flashlight_fade_desc),
                         isChecked = viewModel.isFlashlightFadeEnabled.value,
                         onCheckedChange = { viewModel.setFlashlightFadeEnabled(it, context) },
+                        modifier = Modifier.highlight("flashlight_fade_title_2", highlightSetting),
                     )
 
                     IconToggleItem(
@@ -777,6 +785,7 @@ fun StatusGlanceSettingsUI(
                         onCheckedChange = {
                             viewModel.setFlashlightAlwaysTurnOffEnabled(it, context)
                         },
+                        modifier = Modifier.highlight("flashlight_always_off_title_2", highlightSetting),
                     )
                 }
 

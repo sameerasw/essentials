@@ -26,6 +26,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -69,6 +70,7 @@ fun DuoBatteryPercentageOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setDuoBatteryPercentageOnlyColored(checked)
                     },
+                    modifier = Modifier.highlight("duo_battery_percentage_options_duo_battery_percentage_only_colored_title"),
                 )
             }
         }
