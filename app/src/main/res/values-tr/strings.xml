@@ -2589,7 +2589,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="automation_channel_name">Otomasyonlar</string>
     <string name="button_remap_power_actions">Özel işlemler</string>
     <string name="island_progressive_blur_title">İlerlemeli bulanıklık animasyonu</string>
-    <string name="island_always_bond_title">Her zaman çentikle birleş</string>
+    <string name="island_always_bond_title">Dikey çentik</string>
     <string name="island_section_hiding">Saklama</string>
     <string name="island_section_statusbar">İstatik bar</string>
     <string name="island_network_activity_title">İnternet aktivitesini göster</string>
