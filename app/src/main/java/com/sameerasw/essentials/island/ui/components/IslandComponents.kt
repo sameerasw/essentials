@@ -1,6 +1,9 @@
 package com.sameerasw.essentials.island.ui.components
 
 import android.graphics.Bitmap
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.Typeface
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -294,6 +297,7 @@ fun BatteryRing(
     }
     val sweep by animateFloatAsState(360f * level.coerceIn(0, 100) / 100f, IslandMotion.float(), label = "batterySweep")
     val ringColor by animateColorAsState(color, label = "batteryColor")
+    val ringTrack = LocalIslandChipInk.current?.copy(alpha = 0.2f) ?: Color.White.copy(alpha = 0.25f)
     var ringPx by remember { mutableStateOf(0) }
     val density = LocalDensity.current
     Box(modifier.squareFit(size).onSizeChanged { ringPx = minOf(it.width, it.height) }, contentAlignment = Alignment.Center) {
@@ -302,7 +306,7 @@ fun BatteryRing(
             val stroke = diameter * (if (showLevel) 0.12f else 0.16f)
             val topLeft = Offset((this.size.width - diameter + stroke) / 2f, (this.size.height - diameter + stroke) / 2f)
             val arcSize = Size(diameter - stroke, diameter - stroke)
-            drawArc(Color.White.copy(alpha = 0.25f), 0f, 360f, false, topLeft, arcSize, style = Stroke(stroke * 0.5f))
+            drawArc(ringTrack, 0f, 360f, false, topLeft, arcSize, style = Stroke(stroke * 0.5f))
             if (sweep > 0.5f) {
                 drawArc(ringColor, -90f, sweep, false, topLeft, arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
             }
@@ -349,13 +353,20 @@ fun BatteryGlyph(
 ) {
     val fraction by animateFloatAsState(level.coerceIn(0, 100) / 100f, IslandMotion.float(), label = "batteryFill")
     val fillColor by animateColorAsState(color, label = "batteryGlyphColor")
-    val labelColor = if (fillColor.luminance() > 0.4f) lerp(fillColor, Color.Black, 0.82f) else Color.White
+    val chipInk = LocalIslandChipInk.current
+    val contrast = chipInk ?: Color.White
+    val trackColor = chipInk?.copy(alpha = 0.4f) ?: Color.White.copy(alpha = 0.45f)
     val label = level.coerceIn(0, 100).toString()
     val fontResolver = LocalFontFamilyResolver.current
     val typeface = remember(fontResolver) {
-        fontResolver.resolve(IslandFontFamily, FontWeight.Bold).value as? android.graphics.Typeface
+        fontResolver.resolve(IslandFontFamily, FontWeight.Bold).value as? Typeface
     }
-    val paint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG) }
+    val paint = remember {
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            xfermode = android.graphics.PorterDuffXfermode(PorterDuff.Mode.CLEAR)
+        }
+    }
+    val fillLabelPaint = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
     val bounds = remember { android.graphics.Rect() }
     val symbol = when {
         limited -> 3
@@ -373,26 +384,29 @@ fun BatteryGlyph(
                 .aspectRatio(28f / 15f, matchHeightConstraintsFirst = true)
                 .clip(RoundedCornerShape(32))
                 .drawBehind {
-                    drawRect(Color.White.copy(alpha = 0.45f))
-                    drawRect(fillColor, size = Size(size.width * fraction, size.height))
+                    drawRect(trackColor)
+                    val fillEdge = size.width * fraction
+                    drawRect(fillColor, size = Size(fillEdge, size.height))
                     if (!showLevel) return@drawBehind
                     paint.typeface = typeface
-                    paint.color = labelColor.toArgb()
                     paint.textSize = size.height * (if (label.length > 2) 0.74f else 0.84f)
                     paint.letterSpacing = -0.04f
                     paint.getTextBounds(label, 0, label.length, bounds)
-                    val textWidth = paint.measureText(label)
-                    drawContext.canvas.nativeCanvas.drawText(
-                        label,
-                        size.width / 2f - textWidth / 2f,
-                        size.height / 2f - bounds.exactCenterY(),
-                        paint,
-                    )
+                    val textX = size.width / 2f - paint.measureText(label) / 2f
+                    val textY = size.height / 2f - bounds.exactCenterY()
+                    val canvas = drawContext.canvas.nativeCanvas
+                    canvas.drawText(label, textX, textY, paint)
+                    if (chipInk != null && fillColor != chipInk) {
+                        fillLabelPaint.set(paint)
+                        fillLabelPaint.xfermode = null
+                        fillLabelPaint.color = chipInk.toArgb()
+                        canvas.drawText(label, textX, textY, fillLabelPaint)
+                    }
                 },
         )
         Canvas(Modifier.size(width = 2.5.dp, height = 6.dp)) {
             drawRoundRect(
-                color = if (fraction >= 0.99f) fillColor else Color.White.copy(alpha = 0.45f),
+                color = if (fraction >= 0.99f) fillColor else trackColor,
                 topLeft = Offset(size.width * 0.2f, 0f),
                 size = Size(size.width * 0.8f, size.height),
                 cornerRadius = CornerRadius(size.width, size.width),
@@ -414,14 +428,14 @@ fun BatteryGlyph(
                 val cutout = { path: Path ->
                     drawPath(path, Color.Black, style = Stroke(gap * 3 + outline, join = StrokeJoin.Round), blendMode = BlendMode.Clear)
                     drawPath(path, Color.Black, blendMode = BlendMode.Clear)
-                    drawPath(path, Color.White, style = Stroke(outline, join = StrokeJoin.Round))
+                    drawPath(path, contrast, style = Stroke(outline, join = StrokeJoin.Round))
                 }
                 if (symbol == 2) {
                     val arm = size.width * 0.42f
                     val c = center
                     for ((width, paintColor, mode) in listOf(
                         Triple(stroke + gap * 3, Color.Black, BlendMode.Clear),
-                        Triple(stroke, Color.White, BlendMode.SrcOver),
+                        Triple(stroke, contrast, BlendMode.SrcOver),
                     )) {
                         drawLine(paintColor, Offset(c.x - arm, c.y), Offset(c.x + arm, c.y), width, StrokeCap.Round, blendMode = mode)
                         drawLine(paintColor, Offset(c.x, c.y - arm), Offset(c.x, c.y + arm), width, StrokeCap.Round, blendMode = mode)
@@ -431,13 +445,13 @@ fun BatteryGlyph(
                     val h = size.height
                     val shield = batteryShieldPath(w, h)
                     cutout(shield)
-                    clipRect(right = w * 0.5f) { drawPath(shield, Color.White) }
+                    clipRect(right = w * 0.5f) { drawPath(shield, contrast) }
                 } else {
                     val w = size.width
                     val h = size.height
                     val bolt = batteryBoltPath(w, h)
                     cutout(bolt)
-                    drawPath(bolt, Color.White)
+                    drawPath(bolt, contrast)
                 }
             }
         }
