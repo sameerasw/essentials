@@ -14,6 +14,8 @@ data class PublishedConfig(
     val title: String,
     val description: String,
     val feature: String,
+    val appVersionName: String,
+    val addedAt: String,
     val previewUrl: String?,
 )
 
@@ -52,6 +54,8 @@ object ConfigGallery {
                         title = it.get("title").asString,
                         description = it.get("description").asString,
                         feature = feature,
+                        appVersionName = it.get("appVersionName").asString,
+                        addedAt = it.get("addedAt").asString,
                         previewUrl = if (it.get("preview")?.isJsonObject == true) "$WEB_URL/data/$id.webp" else null,
                     )
                 }

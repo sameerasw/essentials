@@ -1857,6 +1857,7 @@
     <string name="config_publish_update_desc">This replaces your published config with your current settings. You can change its title, description and screenshot too. It\'s updated in the gallery after a review.</string>
     <string name="config_publish_update_action">Update</string>
     <string name="config_publish_update_done_desc">The update is added to the gallery after a review. To use a GIF as the preview, edit the issue on GitHub and attach it under Preview.</string>
+    <string name="config_publish_item_meta">Essentials %1$s · %2$s</string>
     <string name="config_gallery_load_failed">Couldn\'t load this config. Check your connection and try again.</string>
     <string name="config_share_section_icons">Icons</string>
     <string name="config_share_section_smart">Smart switching</string>

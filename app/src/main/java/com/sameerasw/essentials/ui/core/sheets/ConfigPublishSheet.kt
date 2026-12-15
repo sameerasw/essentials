@@ -42,8 +42,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
@@ -217,7 +220,7 @@ fun ConfigPublishSheet(
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     items.forEachIndexed { index, item ->
                         val top = if (index == 0) 24.dp else 4.dp
-                        val bottom = 4.dp
+                        val bottom = if (index == items.lastIndex) 24.dp else 4.dp
                         Surface(
                             onClick = {
                                 HapticUtil.performUIHaptic(view)
@@ -235,17 +238,37 @@ fun ConfigPublishSheet(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                             ) {
-                                AsyncImage(
-                                    model = item.previewUrl,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)),
-                                )
-                                Text(
-                                    text = item.title,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.weight(1f),
-                                )
+                                if (item.previewUrl != null) {
+                                    AsyncImage(
+                                        model = item.previewUrl,
+                                        contentDescription = null,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)),
+                                    )
+                                }
+                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(
+                                        text = item.title,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.config_publish_item_meta, item.appVersionName, item.addedAt),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                    if (item.description.isNotEmpty()) {
+                                        Text(
+                                            text = item.description,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
