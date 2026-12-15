@@ -2770,13 +2770,7 @@
     <string name="app_canvas">Canvas</string>
     <string name="app_tasks">Tasks</string>
     <string name="app_zero">Zero</string>
-    <string name="island_live_updates_count_title">Количество живых уведомлений</string>
-    <string name="island_live_updates_expanded_title">Развернутые живые уведомления</string>
-    <string name="island_line_peek_desc">Уведомления отображаются в свёрнутом виде, затем остров возвращается в компактный вид</string>
-    <string name="island_line_peek_title">Уведомления в свёрнутом виде</string>
-    <string name="island_chips_title">Чипы островка</string>
     <string name="app_overcast">Overcast</string>
-    <string name="island_media_bubble_wide_title">Вид пилюли</string>
     <string name="subreddit_description">Это место для обсуждения Essentials и других моих приложений. Присоединяйтесь к сообществу, вносите свой вклад в проекты, получайте помощь и узнавайте что-нибудь новое. ( ´ ▽ ` )ﾉ</string>
     <string name="label_top_contributors">Лучшие авторы</string>
     <string name="action_licenses_and_credits">Лицензии</string>
