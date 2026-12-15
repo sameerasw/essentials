@@ -2213,10 +2213,6 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
-    <string name="island_chips_title">Island chips</string>
-    <string name="island_secondary_bubble_split_title">Dividi sui lati</string>
-    <string name="island_expanded_bubbles_title">Bolle secondarie estese</string>
-    <string name="island_expanded_bubbles_info">Mostra contenuti multimediali, aggiornamenti in tempo reale e altre attività con più dettagli in una bolla più larga.</string>
     <string name="watchface_category_clock">Orologio</string>
     <string name="island_font_scale_title">Dimensione carattere</string>
     <string name="watchface_clock_24h_title">Orologio a 24 ore</string>
