@@ -990,7 +990,7 @@ fun IslandVisualsSettingsUI(
             )
         }
 
-        IslandSettingsSection(R.string.island_section_animations) {
+        IslandSettingsSection(R.string.settings_section_animations) {
             ConfigSliderItem(
                 title = stringResource(R.string.island_animation_speed_title),
                 value = viewModel.islandAnimationSpeed.floatValue,
