@@ -18,7 +18,7 @@
     <string name="screen_off_widget_label">Empty screen off widget</string>
     <string name="app_freezing_tile_label">App Freezing</string>
     <string name="flashlight_pulse_tile_label">Flashlight Pulse</string>
-    <string name="check_pre_releases_label">Check for pre-releases</string>
+    <string name="check_pre_releases_label">I-check ang mga pre-release</string>
     <string name="check_pre_releases_desc">Might be unstable</string>
     <string name="label_default_tab">Default tab</string>
     <string name="label_toolbar">Customize toolbar</string>
@@ -27,7 +27,7 @@
     <string name="toolbar_show_tab_names">Show tab names</string>
     <string name="toolbar_show_tab_names_unavailable">Tab names can only be shown when the toolbar has up to %1$d items. Hide some tabs to make room for their names.</string>
     <string name="action_customize">Customize</string>
-    <string name="header_greeting_name">Hello %1$s!</string>
+    <string name="header_greeting_name">Kamusta %1$s!</string>
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
     <string name="tab_modes">Modes</string>
@@ -97,7 +97,7 @@
     <string name="flashlight_options_title">Flashlight options</string>
     <string name="flashlight_options_desc">Adjust fading and other settings</string>
     <string name="setting_pitch_black_theme_title">Pitch black theme</string>
-    <string name="setting_app_color_title">App color</string>
+    <string name="setting_app_color_title">Kulay ng App</string>
     <string name="setting_use_system_font_title">Use system font</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
@@ -779,7 +779,7 @@
     <string name="label_settings">Settings</string>
     <string name="action_report_bug">Report a Bug</string>
     <!-- Sentry Crash Reporting -->
-    <string name="sentry_report_mode_title">Crash reporting</string>
+    <string name="sentry_report_mode_title">Pag-uulat ng pag-crash </string>
     <string name="sentry_mode_off">Off</string>
     <string name="sentry_mode_auto">Auto</string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
@@ -802,8 +802,8 @@
     <string name="label_app_language">Language</string>
     <string name="label_haptic_feedback">Haptic Feedback</string>
     <string name="label_updates">Updates</string>
-    <string name="label_auto_check_updates">Auto check for updates</string>
-    <string name="desc_auto_check_updates">Check for updates at app launch</string>
+    <string name="label_auto_check_updates">Auto check para sa mga update</string>
+    <string name="desc_auto_check_updates">I-check ang mga update sa app launch</string>
     <string name="action_all_set">All Set</string>
     <string name="action_check_whats_new">Check What\'s New?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
@@ -1234,8 +1234,8 @@
     <string name="bug_report_email_subject">Essentials Bug Report</string>
     <string name="bug_report_send_via">Please enable crash reporting as it will automatically report details that would help resolving issues.</string>
     <!-- Location Reached -->
-    <string name="feat_location_reached_title">Are we there yet?</string>
-    <string name="feat_location_reached_desc">Destination nearby alerts</string>
+    <string name="feat_location_reached_title">Nandito Ba Tayo?</string>
+    <string name="feat_location_reached_desc">Mag-handa na Para Sa Destination Mo.</string>
     <string name="location_reached_how_to">Open Google Maps, pick a location, and share it to Essentials.</string>
     <string name="location_reached_radius_title">Alert Radius: %d m</string>
     <string name="perm_location_title">Location</string>
@@ -1316,7 +1316,7 @@
     <string name="action_profile">Profile</string>
     <!-- App Updates / Repos -->
     <string name="label_release_notes">Release Notes</string>
-    <string name="msg_no_repos_tracked">No repositories tracked yet</string>
+    <string name="msg_no_repos_tracked">Walang mga respository na-track</string>
     <string name="label_no_app_linked">No app linked</string>
     <string name="format_updated_relative">Updated %1$s</string>
     <!-- Relative Time -->
@@ -1552,7 +1552,7 @@
     <string name="feat_aod_force_turn_off_desc">Force turn off the AOD when no notifications. Requires accessibility permission.</string>
     <string name="feat_auto_accessibility_title">Auto accessibility</string>
     <string name="feat_auto_accessibility_desc">Automatically grants the accessibility permission on app launch if missing using WRITE_SECURE_SETTINGS.</string>
-    <string name="label_help_guide">Help and Guides</string>
+    <string name="label_help_guide">Tulong at Mga Gabay </string>
     <string name="tab_your_android">Your Android</string>
     <string name="label_device_storage">Storage</string>
     <string name="label_device_ram">Memory</string>
@@ -1565,7 +1565,7 @@
     <string name="msg_no_apps_frozen">No apps selected to freeze.</string>
     <string name="action_get_started">Get Started</string>
     <string name="action_new_automation">New Automation</string>
-    <string name="action_add_repository">Add Repository</string>
+    <string name="action_add_repository">I-add ang respository</string>
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Describe the issue or provide feedback…</string>
     <string name="bug_report_contact_email_label">Contact email</string>
@@ -1770,7 +1770,7 @@
     <!-- In-App Translation Mode -->
     <string name="settings_translations_section">Translations</string>
     <string name="settings_translate_mode">Translation Mode</string>
-    <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
+    <string name="settings_translate_mode_desc">Pindutin nang matagal ang anumang teksto upang isalin at mag-ambag sa komunidad</string>
     <string name="settings_translated_texts">Translated</string>
     <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>
     <string name="translation_submit">Submit</string>
@@ -1861,7 +1861,7 @@
     <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Pulse for alerts</string>
+    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
     <string name="island_dismiss_direction_title">Dismiss swipe</string>
@@ -1892,7 +1892,7 @@
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape and Notch</string>
+    <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -2141,4 +2141,25 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="app_developer_name">Sameera Wijerathna</string>
+    <string name="app_description">The all-in-one toolbox for your Pixel and Androids</string>
+    <string name="developed_by_format">Developed by %1$s\nwith ❤\uFE0F from \uD83C\uDDF1\uD83C\uDDF0</string>
+    <string name="action_website">Website</string>
+    <string name="action_contact">Contact</string>
+    <string name="action_telegram">Telegram</string>
+    <string name="action_support">Support</string>
+    <string name="label_other_apps">Other Apps</string>
+    <string name="app_airsync">AirSync</string>
+    <string name="app_zenzero">ZenZero</string>
+    <string name="app_canvas">Canvas</string>
+    <string name="app_tasks">Tasks</string>
+    <string name="app_zero">Zero</string>
+    <string name="setting_app_icon_desc">I-customize ang home screen launcher icon</string>
+    <string name="label_notify_new_updates">I-notify para sa mga bagong update</string>
+    <string name="duo_desc">Hindi to nag-fofold</string>
+    <string name="duo_enable_desc">Hindi to nag-fofold, pero nag-gagawa ng mga cool stuff</string>
+    <string name="translation_logged_in_as">Naka-log in sa %1$s</string>
+    <string name="setting_show_legacy_features_title">Ipakita ang mga lumang tampok</string>
+    <string name="setting_show_legacy_features_desc">Maaaring hindi makatanggap ng mga update sa hinaharap ang mga feature na ito dahil sa mga limitasyong teknikal o dahil hindi ito mahalaga. </string>
+    <string name="label_online_help_media">Media ng tulong online</string>
 </resources>
