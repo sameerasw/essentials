@@ -4365,7 +4365,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="label_open_link">Сілтемені ашу</string>
     <string name="dream_ambience_label">Атмосфера</string>
     <string name="island_bond_scale_title">Камера ойығына жалғасқан арал өлшемі</string>
-    <string name="island_always_bond_title">Камера ойығымен үнемі біріктіру</string>
+    <string name="island_always_bond_title">Тік ойық</string>
     <string name="island_bond_keep_gap_title">Камера ойығының айналасындағы аралықты сақтау</string>
     <string name="island_battery_status_icon_title">Күй белгішесін көрсету</string>
     <string name="island_call_ring_shake_title">Қоңырау соғылғанда шайқау</string>
