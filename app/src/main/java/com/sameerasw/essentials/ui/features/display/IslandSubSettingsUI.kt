@@ -822,25 +822,6 @@ fun IslandVisualsSettingsUI(
 
         IslandPreviewControls()
 
-        RoundedCardContainer(
-            spacing = 2.dp,
-            cornerRadius = 24.dp,
-        ) {
-            ConfigSliderItem(
-                title = stringResource(R.string.island_font_scale_title),
-                value = viewModel.islandFontScale.floatValue,
-                onValueChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setIslandFontScale(it)
-                },
-                valueRange = 0.8f..1.3f,
-                increment = 0.05f,
-                iconRes = R.drawable.rounded_format_size_24,
-                valueFormatter = { "${(it * 100).toInt()}%" },
-                modifier = Modifier.highlight("island_font_scale", highlightSetting),
-            )
-        }
-
         IslandSettingsSection(R.string.island_section_compact_layout) {
             IslandCompactLayoutPreviewCard(
                 balance = viewModel.isIslandBalanceCompact.value,
@@ -868,6 +849,22 @@ fun IslandVisualsSettingsUI(
                 },
                 onInfoClick = { showPersistentOrderInfo = true },
                 modifier = Modifier.highlight("island_persistent_order", highlightSetting),
+            )
+        }
+
+        IslandSettingsSection(R.string.status_glance_section_appearance) {
+            ConfigSliderItem(
+                title = stringResource(R.string.island_font_scale_title),
+                value = viewModel.islandFontScale.floatValue,
+                onValueChange = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.setIslandFontScale(it)
+                },
+                valueRange = 0.8f..1.3f,
+                increment = 0.05f,
+                iconRes = R.drawable.rounded_format_size_24,
+                valueFormatter = { "${(it * 100).toInt()}%" },
+                modifier = Modifier.highlight("island_font_scale", highlightSetting),
             )
         }
 
