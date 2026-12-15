@@ -48,6 +48,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.domain.model.AppIcon
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.translation.TranslationManager
@@ -58,6 +59,19 @@ import com.sameerasw.essentials.utils.HapticUtil
 
 @Composable
 fun AppIconPicker(
+    selectedIcon: AppIcon,
+    onIconSelected: (AppIcon) -> Unit,
+    modifier: Modifier = Modifier,
+    options: List<AppIcon> = AppIcon.entries,
+    onIconSelectedWithPosition: ((AppIcon, Offset) -> Unit)? = null,
+) {
+    CopyLinkHost(modifier = modifier) {
+        AppIconPickerContent(selectedIcon = selectedIcon, onIconSelected = onIconSelected, options = options, onIconSelectedWithPosition = onIconSelectedWithPosition)
+    }
+}
+
+@Composable
+private fun AppIconPickerContent(
     selectedIcon: AppIcon,
     onIconSelected: (AppIcon) -> Unit,
     modifier: Modifier = Modifier,

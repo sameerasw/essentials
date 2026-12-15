@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.translation.TranslationManager
 import com.sameerasw.essentials.translation.ui.TranslationBottomSheet
@@ -53,6 +54,19 @@ import com.sameerasw.essentials.utils.HapticUtil
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CrashReportingPicker(
+    selectedMode: String,
+    onModeSelected: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    iconRes: Int = R.drawable.rounded_bug_report_24,
+) {
+    CopyLinkHost(modifier = modifier) {
+        CrashReportingPickerContent(selectedMode = selectedMode, onModeSelected = onModeSelected, iconRes = iconRes)
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CrashReportingPickerContent(
     selectedMode: String,
     onModeSelected: (String) -> Unit,
     modifier: Modifier = Modifier,

@@ -93,6 +93,7 @@ import com.sameerasw.essentials.ui.features.display.sheets.IslandTimeOptionsBott
 import com.sameerasw.essentials.ui.features.display.sheets.IslandTimerOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.StatusGlanceCalendarOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.rememberIslandShowsWhileLocked
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -149,32 +150,28 @@ fun IslandInteractionsSettingsUI(
             spacing = 2.dp,
             cornerRadius = 24.dp,
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
-                    .padding(top = 12.dp)
-                    .highlight("island_dismiss_direction", highlightSetting),
-            ) {
-                TranslatableText(
-                    stringResId = R.string.island_dismiss_direction_title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                )
-                val horizontalLabel = stringResource(R.string.island_dismiss_direction_horizontal)
-                val downLabel = stringResource(R.string.island_dismiss_direction_down)
-                SegmentedPicker(
-                    items = listOf(SettingsRepository.ISLAND_DISMISS_HORIZONTAL, SettingsRepository.ISLAND_DISMISS_DOWN),
-                    selectedItem = dismissDirection,
-                    onItemSelected = {
-                        dismissDirection = it
-                        previewSettings.setIslandDismissDirection(it)
-                    },
-                    labelProvider = { if (it == SettingsRepository.ISLAND_DISMISS_DOWN) downLabel else horizontalLabel },
-                    title = R.string.island_dismiss_direction_title,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+            CopyLinkHost(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall).padding(top = 12.dp).highlight("island_dismiss_direction", highlightSetting)) {
+                Column() {
+                    TranslatableText(
+                        stringResId = R.string.island_dismiss_direction_title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                    val horizontalLabel = stringResource(R.string.island_dismiss_direction_horizontal)
+                    val downLabel = stringResource(R.string.island_dismiss_direction_down)
+                    SegmentedPicker(
+                        items = listOf(SettingsRepository.ISLAND_DISMISS_HORIZONTAL, SettingsRepository.ISLAND_DISMISS_DOWN),
+                        selectedItem = dismissDirection,
+                        onItemSelected = {
+                            dismissDirection = it
+                            previewSettings.setIslandDismissDirection(it)
+                        },
+                        labelProvider = { if (it == SettingsRepository.ISLAND_DISMISS_DOWN) downLabel else horizontalLabel },
+                        title = R.string.island_dismiss_direction_title,
+                        modifier = Modifier.fillMaxWidth().highlight("island_dismiss_direction_down_picker", highlightSetting),
+                    )
+                }
             }
 
             IconToggleItem(

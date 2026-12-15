@@ -48,6 +48,7 @@ import com.sameerasw.essentials.ui.core.pickers.NotificationLightingColorModePic
 import com.sameerasw.essentials.ui.core.pickers.NotificationLightingStylePicker
 import com.sameerasw.essentials.ui.core.pickers.NotificationLightingSystemModePicker
 import com.sameerasw.essentials.ui.features.system.ColorCircle
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import androidx.compose.foundation.rememberScrollState
 
@@ -150,6 +151,7 @@ fun NotificationLightingActionSheet(
                         steps = 3,
                         increment = 1f,
                         valueFormatter = { "${it.toInt()}" },
+                        modifier = Modifier.highlight("notification_lighting_action_notification_lighting_pulse_count_title"),
                     )
                     ConfigSliderItem(
                         title = stringResource(R.string.notification_lighting_pulse_duration_title),
@@ -158,6 +160,7 @@ fun NotificationLightingActionSheet(
                         valueRange = 100f..10000f,
                         increment = 100f,
                         valueFormatter = { "%.1fs".format(it / 1000f) },
+                        modifier = Modifier.highlight("notification_lighting_action_notification_lighting_pulse_duration_title"),
                     )
                 }
             }

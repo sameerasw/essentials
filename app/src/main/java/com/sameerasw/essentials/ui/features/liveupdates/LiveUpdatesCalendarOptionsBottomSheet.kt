@@ -25,6 +25,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 
 private val LEAD_MINUTES = listOf(SettingsRepository.LIVE_UPDATES_CALENDAR_LEAD_NOW, 15, 30, 60, 120, 0)
@@ -86,7 +87,7 @@ fun LiveUpdatesCalendarOptionsBottomSheet(
                             }
                         },
                         title = R.string.live_updates_calendar_lead_title,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("live_updates_calendar_options_live_updates_calendar_lead_title_picker"),
                     )
                 }
 
@@ -100,6 +101,7 @@ fun LiveUpdatesCalendarOptionsBottomSheet(
                             ongoing = it
                             settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_CALENDAR_ONGOING, it)
                         },
+                        modifier = Modifier.highlight("live_updates_calendar_options_island_calendar_show_ongoing_title"),
                     )
                 }
             }
@@ -113,6 +115,7 @@ fun LiveUpdatesCalendarOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         onOpenCalendars()
                     },
+                    modifier = Modifier.highlight("live_updates_calendar_options_status_glance_calendar_options_title"),
                 )
             }
         }

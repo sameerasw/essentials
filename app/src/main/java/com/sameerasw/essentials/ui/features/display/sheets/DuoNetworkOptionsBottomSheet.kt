@@ -26,6 +26,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -69,6 +70,7 @@ fun DuoNetworkOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setDuoDifferentiateWifi(checked)
                     },
+                    modifier = Modifier.highlight("duo_network_options_duo_differentiate_wifi_title"),
                 )
             }
         }

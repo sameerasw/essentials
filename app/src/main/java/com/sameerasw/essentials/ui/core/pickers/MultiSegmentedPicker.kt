@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.translation.TranslationManager
 import com.sameerasw.essentials.translation.ui.TranslationBottomSheet
 import com.sameerasw.essentials.translation.ui.TranslationMenuItems
@@ -50,6 +51,33 @@ import com.sameerasw.essentials.utils.HapticUtil
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun <T> MultiSegmentedPicker(
+    items: List<T>,
+    selectedItems: Set<T>,
+    onItemsSelected: (Set<T>) -> Unit,
+    labelProvider: (T) -> String,
+    modifier: Modifier = Modifier,
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(24.dp),
+    allowEmpty: Boolean = true,
+    title: Any? = null,
+    description: Any? = null,
+) {
+    CopyLinkHost(modifier = modifier) {
+        MultiSegmentedPickerContent(
+            items = items,
+            selectedItems = selectedItems,
+            onItemsSelected = onItemsSelected,
+            labelProvider = labelProvider,
+            shape = shape,
+            allowEmpty = allowEmpty,
+            title = title,
+            description = description,
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun <T> MultiSegmentedPickerContent(
     items: List<T>,
     selectedItems: Set<T>,
     onItemsSelected: (Set<T>) -> Unit,

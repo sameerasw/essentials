@@ -11,9 +11,7 @@ package com.sameerasw.essentials.ui.composables
 
 import com.sameerasw.essentials.ui.core.sheets.WhatIsThisButton
 import com.sameerasw.essentials.translation.TranslatableText
-import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.ui.modifiers.appMarquee
-import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.navigation.LocalOpenAutomationId
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
@@ -65,6 +63,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import android.content.Context
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.diy.Automation
 import com.sameerasw.essentials.ui.activities.AutomationEditorActivity
 import com.sameerasw.essentials.ui.components.diy.AutomationItem
@@ -182,7 +181,6 @@ fun DIYScreen(
                             viewModel.testAutomation(automation)
                         },
                         onShare = { shareTarget = automation },
-                        onCopyLink = { Destinations.copyLink(context, DeepLinkTarget.Automation(automationId = automation.id)) },
                         selectionMode = selectionMode,
                         selected = automation.id in selectedIds,
                         isOpen = automation.id == LocalOpenAutomationId.current,
@@ -216,6 +214,7 @@ fun DIYScreen(
                                 title = stringResource(if (tabNameInToolbar) R.string.automation_channel_name else R.string.tab_diy),
                                 state = headerState,
                                 caption = if (tabNameInToolbar) null else stringResource(R.string.diy_header_caption),
+                                tab = DIYTabs.DIY,
                             )
                             AnimatedVisibility(
                                 visible = selectionMode,

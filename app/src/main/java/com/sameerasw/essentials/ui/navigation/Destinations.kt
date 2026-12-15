@@ -19,6 +19,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.domain.deeplink.DeepLinks
+import com.sameerasw.essentials.domain.diy.Automation as DiyAutomation
 import com.sameerasw.essentials.domain.diy.DIYRepository
 import com.sameerasw.essentials.domain.model.Feature
 import com.sameerasw.essentials.domain.modes.ModesController
@@ -47,10 +48,18 @@ object Destinations {
             }
         val highlight = if (isInlineChild) featureId else highlightKey
         return when (targetId) {
-            "Pixel Searchbar" -> AppRoute.PixelSearchbarSettings
-            "LiveWallpaper" -> AppRoute.Wallpaper("live")
-            "Daily Wallpaper" -> AppRoute.Wallpaper("daily")
-            "App updates" -> AppRoute.HomeTab(DIYTabs.YOUR_ANDROID)
+            "Pixel Searchbar" -> AppRoute.PixelSearchbarSettings(highlight)
+            "LiveWallpaper" -> AppRoute.Wallpaper("live", highlight)
+            "Daily Wallpaper" ->
+                AppRoute.Wallpaper(
+                    when {
+                        highlight?.startsWith("live_wallpaper_") == true -> "live"
+                        highlight?.startsWith("wallpaper_music_") == true -> "music"
+                        else -> "daily"
+                    },
+                    highlight,
+                )
+            "App updates" -> AppRoute.HomeTab(DIYTabs.YOUR_ANDROID, highlightSetting = highlight)
             else -> AppRoute.FeatureSettings(targetId, highlight)
         }
     }
@@ -76,6 +85,27 @@ object Destinations {
                     else -> AppRoute.HomeTab(DIYTabs.DIY)
                 }
             is DeepLinkTarget.Config -> AppRoute.Home
+        }
+
+    fun linkTarget(route: AppRoute): DeepLinkTarget? =
+        when (route) {
+            is AppRoute.FeatureSettings -> DeepLinkTarget.Feature(route.featureId)
+            is AppRoute.PixelSearchbarSettings -> DeepLinkTarget.Feature("Pixel Searchbar")
+            is AppRoute.Wallpaper ->
+                when (route.tab) {
+                    "live" -> DeepLinkTarget.Feature("LiveWallpaper")
+                    "music" -> DeepLinkTarget.Feature("Daily Wallpaper", "wallpaper_music_album_art")
+                    else -> DeepLinkTarget.Feature("Daily Wallpaper")
+                }
+            is AppRoute.TabPage -> DeepLinkTarget.Tab(route.tab)
+            is AppRoute.ModeEditor -> DeepLinkTarget.Mode(route.modeId)
+            is AppRoute.AutomationEditor ->
+                DeepLinkTarget.Automation(
+                    automationId = route.automationId,
+                    type = DiyAutomation.Type.entries.find { it.name == route.automationType },
+                )
+            is AppRoute.HomeTab -> DeepLinkTarget.Tab(route.tab)
+            AppRoute.Home -> null
         }
 
     fun openFeature(

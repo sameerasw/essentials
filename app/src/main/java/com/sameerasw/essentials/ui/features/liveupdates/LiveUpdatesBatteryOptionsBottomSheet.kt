@@ -29,6 +29,7 @@ import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -68,6 +69,7 @@ fun LiveUpdatesBatteryOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         always = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_BATTERY_ALWAYS, it)
                     },
+                    modifier = Modifier.highlight("live_updates_battery_options_live_updates_battery_always_title"),
                 )
             }
 
@@ -86,6 +88,7 @@ fun LiveUpdatesBatteryOptionsBottomSheet(onDismissRequest: () -> Unit) {
                             charging = it
                             settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_BATTERY_CHARGING, it)
                         },
+                        modifier = Modifier.highlight("live_updates_battery_options_island_battery_charging"),
                     )
                     IconToggleItem(
                         iconRes = R.drawable.rounded_battery_android_frame_plus_24,
@@ -96,6 +99,7 @@ fun LiveUpdatesBatteryOptionsBottomSheet(onDismissRequest: () -> Unit) {
                             powerSave = it
                             settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_BATTERY_POWER_SAVE, it)
                         },
+                        modifier = Modifier.highlight("live_updates_battery_options_island_battery_state_saver"),
                     )
                     IconToggleItem(
                         iconRes = R.drawable.rounded_battery_android_frame_alert_24,
@@ -106,6 +110,7 @@ fun LiveUpdatesBatteryOptionsBottomSheet(onDismissRequest: () -> Unit) {
                             low = it
                             settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_BATTERY_LOW, it)
                         },
+                        modifier = Modifier.highlight("live_updates_battery_options_island_battery_state_low"),
                     )
                     AnimatedVisibility(
                         visible = low,
@@ -124,6 +129,7 @@ fun LiveUpdatesBatteryOptionsBottomSheet(onDismissRequest: () -> Unit) {
                             increment = 5f,
                             iconRes = R.drawable.rounded_percent_24,
                             valueFormatter = { "${it.toInt()}%" },
+                            modifier = Modifier.highlight("live_updates_battery_options_duo_battery_low_level_title"),
                         )
                     }
                 }

@@ -94,6 +94,9 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.appMarquee
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkKey
+import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -221,10 +224,11 @@ fun QuickSettingsTilesSettingsUI(
                 Modifier
                     .fillMaxWidth()
                     .highlight(
-                        highlightSetting.equals(
-                            resources.getString(R.string.qs_secure_sensitive_tiles_title),
-                            ignoreCase = true,
-                        ),
+                        highlightSetting == "qs_secure_sensitive_tiles_title" ||
+                            highlightSetting.equals(
+                                resources.getString(R.string.qs_secure_sensitive_tiles_title),
+                                ignoreCase = true,
+                            ),
                     ),
         ) {
             IconToggleItem(
@@ -233,6 +237,7 @@ fun QuickSettingsTilesSettingsUI(
                 iconRes = R.drawable.rounded_shield_lock_24,
                 isChecked = isSecureSensitiveTilesEnabled,
                 onCheckedChange = { viewModel.setSecureSensitiveTilesEnabled(it) },
+                modifier = Modifier.highlight("qs_secure_sensitive_tiles_title", highlightSetting),
             )
         }
 
@@ -305,11 +310,13 @@ fun QuickSettingsTilesSettingsUI(
                             modifier =
                                 Modifier
                                     .weight(1f)
+                                    .linkKey("qs_tile_${tile.serviceClass.simpleName}")
                                     .highlight(
-                                        highlightSetting.equals(
-                                            resources.getString(tile.titleRes),
-                                            ignoreCase = true,
-                                        ),
+                                        highlightSetting == "qs_tile_${tile.serviceClass.simpleName}" ||
+                                            highlightSetting.equals(
+                                                resources.getString(tile.titleRes),
+                                                ignoreCase = true,
+                                            ),
                                     ),
                             isMissingPermissions = !allPermissionsGranted,
                             isAdded = isAdded,
@@ -511,6 +518,7 @@ fun QSTileCard(
 ) {
     val view = LocalView.current
     var showMenu by remember { mutableStateOf(false) }
+    val copyLinkAction = rememberCopyLinkAction(modifier)
 
     val menuState = com.sameerasw.essentials.ui.state.LocalMenuStateManager.current
     androidx.compose.runtime.DisposableEffect(showMenu) {
@@ -561,7 +569,7 @@ fun QSTileCard(
                         onClick()
                     },
                     onLongClick = {
-                        if (onHelpClick != null || onPinToggle != null) {
+                        if (onHelpClick != null || onPinToggle != null || copyLinkAction != null) {
                             com.sameerasw.essentials.utils.HapticUtil
                                 .performVirtualKeyHaptic(view)
                             showMenu = true
@@ -630,11 +638,17 @@ fun QSTileCard(
             }
         }
 
-        if (onHelpClick != null || onPinToggle != null) {
+        if (onHelpClick != null || onPinToggle != null || copyLinkAction != null) {
             com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu(
                 expanded = showMenu,
                 onDismissRequest = { showMenu = false },
             ) {
+                if (copyLinkAction != null) {
+                    CopyLinkMenuItem {
+                        showMenu = false
+                        copyLinkAction()
+                    }
+                }
                 if (onPinToggle != null) {
                     com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem(
                         text = {

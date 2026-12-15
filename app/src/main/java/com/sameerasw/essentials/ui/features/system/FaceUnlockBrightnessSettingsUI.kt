@@ -53,6 +53,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.FaceUnlockPillPosition
 import com.sameerasw.essentials.utils.HapticUtil
@@ -161,31 +162,26 @@ fun FaceUnlockBrightnessSettingsUI(
                 spacing = 2.dp,
                 cornerRadius = 24.dp,
             ) {
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
-                            .padding(top = 12.dp)
-                            .highlight("face_unlock_max_brightness", highlightSetting),
-                ) {
-                    TranslatableText(
-                        stringResId = R.string.flashlight_pulse_max_brightness,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                    )
-                    SegmentedPicker(
-                        items = MAX_BRIGHTNESS_OPTIONS,
-                        selectedItem = viewModel.faceUnlockMaxBrightness.intValue,
-                        onItemSelected = {
-                            HapticUtil.performVirtualKeyHaptic(view)
-                            viewModel.setFaceUnlockMaxBrightness(it)
-                        },
-                        labelProvider = { "$it%" },
-                        title = R.string.flashlight_pulse_max_brightness,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                CopyLinkHost(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall).padding(top = 12.dp).highlight("face_unlock_max_brightness", highlightSetting)) {
+                    Column() {
+                        TranslatableText(
+                            stringResId = R.string.flashlight_pulse_max_brightness,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                        SegmentedPicker(
+                            items = MAX_BRIGHTNESS_OPTIONS,
+                            selectedItem = viewModel.faceUnlockMaxBrightness.intValue,
+                            onItemSelected = {
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.setFaceUnlockMaxBrightness(it)
+                            },
+                            labelProvider = { "$it%" },
+                            title = R.string.flashlight_pulse_max_brightness,
+                            modifier = Modifier.fillMaxWidth().highlight("flashlight_pulse_max_brightness_picker", highlightSetting),
+                        )
+                    }
                 }
 
                 ConfigSliderItem(

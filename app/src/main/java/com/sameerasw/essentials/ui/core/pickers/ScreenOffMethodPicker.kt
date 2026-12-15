@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.domain.ScreenOffMethod
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.modifiers.appMarquee
@@ -36,6 +37,23 @@ import com.sameerasw.essentials.utils.HapticUtil
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ScreenOffMethodPicker(
+    selectedMethod: ScreenOffMethod,
+    onMethodSelected: (ScreenOffMethod) -> Unit,
+    modifier: Modifier = Modifier,
+    options: List<Pair<Int, ScreenOffMethod>> =
+        listOf(
+            R.string.screen_off_method_accessibility to ScreenOffMethod.ACCESSIBILITY,
+            R.string.screen_off_method_input to ScreenOffMethod.INPUT,
+        ),
+) {
+    CopyLinkHost(modifier = modifier) {
+        ScreenOffMethodPickerContent(selectedMethod = selectedMethod, onMethodSelected = onMethodSelected, options = options)
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun ScreenOffMethodPickerContent(
     selectedMethod: ScreenOffMethod,
     onMethodSelected: (ScreenOffMethod) -> Unit,
     modifier: Modifier = Modifier,

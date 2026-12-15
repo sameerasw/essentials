@@ -36,7 +36,9 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -111,6 +113,7 @@ fun ScreenshotsSettingsUI(
                     PickerRow(
                         title = R.string.screenshot_share_cleanup_delay_title,
                         highlighted = highlightSetting == "screenshot_share_cleanup_delay",
+                        key = "screenshot_share_cleanup_delay",
                     ) {
                         SegmentedPicker(
                             items = SHARE_DELAY_MINUTES,
@@ -127,7 +130,7 @@ fun ScreenshotsSettingsUI(
                                 }
                             },
                             title = R.string.screenshot_share_cleanup_delay_title,
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().highlight("screenshot_share_cleanup_delay_title_picker", highlightSetting),
                         )
                     }
                 }
@@ -164,6 +167,7 @@ fun ScreenshotsSettingsUI(
                 PickerRow(
                     title = R.string.screenshot_auto_clean_days_title,
                     highlighted = highlightSetting == "screenshot_auto_clean_days",
+                    key = "screenshot_auto_clean_days",
                 ) {
                     SegmentedPicker(
                         items = AUTO_CLEAN_DAYS,
@@ -174,7 +178,7 @@ fun ScreenshotsSettingsUI(
                         },
                         labelProvider = { days -> context.resources.getQuantityString(R.plurals.screenshot_days, days, days) },
                         title = R.string.screenshot_auto_clean_days_title,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("screenshot_auto_clean_days_title_picker", highlightSetting),
                     )
                 }
             }
@@ -190,12 +194,14 @@ fun ScreenshotsSettingsUI(
                 title = stringResource(R.string.screenshots_cleaned_count_title),
                 description = viewModel.screenshotsCleanedCount.intValue.toString(),
                 showToggle = false,
+                modifier = Modifier.highlight("screenshots_cleaned_count_title", highlightSetting),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_save_24,
                 title = stringResource(R.string.screenshots_storage_saved_title),
                 description = Formatter.formatShortFileSize(context, viewModel.screenshotsCleanedBytes.longValue),
                 showToggle = false,
+                modifier = Modifier.highlight("screenshots_storage_saved_title", highlightSetting),
             )
         }
     }
@@ -215,22 +221,25 @@ private fun SectionTitle(title: Int) {
 private fun PickerRow(
     title: Int,
     highlighted: Boolean,
+    key: String,
     content: @Composable () -> Unit,
 ) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
-                .padding(top = 12.dp)
-                .highlight(highlighted),
-    ) {
-        TranslatableText(
-            stringResId = title,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
-        content()
+    CopyLinkHost(modifier = Modifier.linkKey(key)) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
+                    .padding(top = 12.dp)
+                    .highlight(highlighted),
+        ) {
+            TranslatableText(
+                stringResId = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            content()
+        }
     }
 }

@@ -49,6 +49,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.FreezeTagIconPicker
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import java.util.UUID
 
@@ -202,6 +203,7 @@ fun FreezeTagEditorSheet(
                     isChecked = neverAutoFreeze,
                     onCheckedChange = { neverAutoFreeze = it },
                     enabled = true,
+                    modifier = Modifier.highlight("freeze_tag_editor_freeze_tag_never_auto_freeze_title"),
                 )
             }
 

@@ -981,6 +981,7 @@ fun SetupFeatures(
                                 },
                             caption = appVersion,
                             state = headerState,
+                            tab = DIYTabs.ESSENTIALS,
                         )
                     }
                 }

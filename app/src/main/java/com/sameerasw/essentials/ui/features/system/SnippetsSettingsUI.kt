@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.features.system
 
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.theme.cardListItemColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -120,6 +121,7 @@ fun SnippetsSettingsUI(
                         viewModel.setTextSnippetsEnabled(checked)
                     }
                 },
+                modifier = Modifier.highlight("feat_text_snippets_title_2"),
             )
             SnippetPrefixPicker(
                 selected = prefix,

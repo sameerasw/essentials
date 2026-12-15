@@ -27,6 +27,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -69,6 +70,7 @@ fun IslandSoundModeOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandSoundModeKeepIcon(checked)
                     },
+                    modifier = Modifier.highlight("island_sound_mode_options_island_sound_mode_keep_icon_title"),
                 )
                 IslandPrefToggle(
                     settingKey = SettingsRepository.KEY_ISLAND_SOUND_MODE_VIBRATE_SHAKE,

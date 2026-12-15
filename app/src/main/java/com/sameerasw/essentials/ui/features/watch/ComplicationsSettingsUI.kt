@@ -37,6 +37,8 @@ import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
+import com.sameerasw.essentials.ui.modifiers.highlight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,8 +68,9 @@ fun ComplicationsSettingsUI(
     var showGlow by remember {
         mutableStateOf(prefs.getBoolean("watchface_show_glow", true))
     }
+    val linkedSetting = LocalHighlightSetting.current
     var showGlanceComplicationsSheet by remember {
-        mutableStateOf(false)
+        mutableStateOf(linkedSetting?.startsWith("watchface_glance_comp_") == true || linkedSetting == "status_glance_calendar_timeframe_title")
     }
 
     if (showGlanceComplicationsSheet) {
@@ -105,6 +108,7 @@ fun ComplicationsSettingsUI(
                             prefs.edit().putBoolean("watchface_glance_battery_alerts", it).apply()
                             DeviceInfoSyncManager.forceSync(context)
                         },
+                        modifier = Modifier.highlight("watchface_glance_comp_battery_alerts_title"),
                     )
                     IconToggleItem(
                         iconRes = R.drawable.rounded_distance_24,
@@ -116,6 +120,7 @@ fun ComplicationsSettingsUI(
                             prefs.edit().putBoolean("watchface_glance_travel", it).apply()
                             DeviceInfoSyncManager.forceSync(context)
                         },
+                        modifier = Modifier.highlight("watchface_glance_comp_travel_title"),
                     )
                     IconToggleItem(
                         iconRes = R.drawable.rounded_calendar_today_24,
@@ -127,6 +132,7 @@ fun ComplicationsSettingsUI(
                             prefs.edit().putBoolean("watchface_glance_events", it).apply()
                             DeviceInfoSyncManager.forceSync(context)
                         },
+                        modifier = Modifier.highlight("watchface_glance_comp_events_title"),
                     )
                     val todayLabel = stringResource(R.string.status_glance_calendar_timeframe_today)
                     val nowLabel = stringResource(R.string.status_glance_calendar_event_now)
@@ -134,7 +140,7 @@ fun ComplicationsSettingsUI(
                         title = stringResource(R.string.status_glance_calendar_timeframe_title),
                         selectedValue = if (eventsNowOnly) nowLabel else todayLabel,
                         iconRes = R.drawable.rounded_schedule_24,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("status_glance_calendar_timeframe_title"),
                     ) {
                         listOf(false to todayLabel, true to nowLabel).forEach { (nowOnly, label) ->
                             SegmentedDropdownMenuItem(
@@ -157,6 +163,7 @@ fun ComplicationsSettingsUI(
                             prefs.edit().putBoolean("watchface_glance_alarm", it).apply()
                             DeviceInfoSyncManager.forceSync(context)
                         },
+                        modifier = Modifier.highlight("watchface_glance_comp_alarm_title"),
                     )
                 }
             }
@@ -187,6 +194,7 @@ fun ComplicationsSettingsUI(
                 onClick = {
                     showGlanceComplicationsSheet = true
                 },
+                modifier = Modifier.highlight("watchface_glance_complications_title"),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_blur_on_24,
@@ -198,6 +206,7 @@ fun ComplicationsSettingsUI(
                     prefs.edit().putBoolean("watchface_show_glow", it).apply()
                     DeviceInfoSyncManager.forceSync(context)
                 },
+                modifier = Modifier.highlight("watchface_show_glow_title"),
             )
         }
     }

@@ -57,7 +57,9 @@ import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.HideStatusBarInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -215,6 +217,7 @@ fun StatusBarIconSettingsUI(
                     HapticUtil.performVirtualKeyHaptic(view)
                     mainViewModel.setStatusBarIconControlEnabled(checked, context)
                 },
+                modifier = Modifier.highlight("feat_statusbar_icons_title", highlightSetting),
             )
         }
 
@@ -252,7 +255,7 @@ fun StatusBarIconSettingsUI(
                                         ?.takeIf { Build.VERSION.SDK_INT >= icon.infoMinSdk }
                                         ?.let { stringResource(it) },
                                 modifier =
-                                    Modifier.highlight(
+                                    Modifier.linkKey(icon.id).highlight(
                                         highlightSetting == icon.id ||
                                             highlightSetting == context.getString(icon.displayNameRes),
                                     ),
@@ -340,6 +343,7 @@ fun StatusBarIconSettingsUI(
                                 showPermissionSheet = true
                             }
                         },
+                        modifier = Modifier.highlight("smart_data_title", highlightSetting),
                     )
 
                     val isSwitchDisabled =
@@ -421,73 +425,70 @@ fun StatusBarIconSettingsUI(
                     modifier = Modifier.highlight("clock_seconds", highlightSetting),
                 )
 
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .background(
+                CopyLinkHost(modifier = Modifier.fillMaxWidth().background(
                                 color = MaterialTheme.colorScheme.surfaceBright,
                                 shape =
                                     androidx.compose.foundation.shape.RoundedCornerShape(
                                         MaterialTheme.shapes.extraSmall.bottomEnd,
                                     ),
-                            ).highlight("clock_position", highlightSetting),
-                ) {
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(top = 16.dp, start = 20.dp, end = 16.dp, bottom = 2.dp),
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                    ) {
-                        TranslatableText(
-                            stringResId = R.string.stb_clock_position,
-                            style = MaterialTheme.typography.titleSmall,
-                            color =
-                                if (isPermissionGranted) {
-                                    MaterialTheme.colorScheme.onSurface
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface.copy(
-                                        alpha = 0.38f,
-                                    )
-                                },
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
-                        val clockPositionInfo = stringResource(R.string.stb_info_not_effective)
-                        IconButton(
-                            onClick = {
-                                HapticUtil.performVirtualKeyHaptic(view)
-                                Toast.makeText(context, clockPositionInfo, Toast.LENGTH_LONG).show()
-                            },
-                            modifier = Modifier.size(36.dp),
+                            ).highlight("clock_position", highlightSetting)) {
+                    Column() {
+                        Row(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 16.dp, start = 20.dp, end = 16.dp, bottom = 2.dp),
+                            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                         ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.rounded_info_24),
-                                contentDescription = clockPositionInfo,
-                                modifier = Modifier.size(20.dp),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            TranslatableText(
+                                stringResId = R.string.stb_clock_position,
+                                style = MaterialTheme.typography.titleSmall,
+                                color =
+                                    if (isPermissionGranted) {
+                                        MaterialTheme.colorScheme.onSurface
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface.copy(
+                                            alpha = 0.38f,
+                                        )
+                                    },
                             )
-                        }
-                    }
-                    SegmentedPicker(
-                        items = listOf(1, 2, 3),
-                        selectedItem = viewModel.clockPosition.value,
-                        onItemSelected = { pos ->
-                            viewModel.setClockPosition(pos, context)
-                        },
-                        labelProvider = { pos ->
-                            when (pos) {
-                                1 -> context.getString(R.string.stb_clock_position_left)
-                                2 -> context.getString(R.string.stb_clock_position_center)
-                                3 -> context.getString(R.string.stb_clock_position_right)
-                                else -> ""
+                            Spacer(modifier = Modifier.weight(1f))
+                            val clockPositionInfo = stringResource(R.string.stb_info_not_effective)
+                            IconButton(
+                                onClick = {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    Toast.makeText(context, clockPositionInfo, Toast.LENGTH_LONG).show()
+                                },
+                                modifier = Modifier.size(36.dp),
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.rounded_info_24),
+                                    contentDescription = clockPositionInfo,
+                                    modifier = Modifier.size(20.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
-                        },
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .then(if (!isPermissionGranted) Modifier.alpha(0.5f) else Modifier),
-                    )
+                        }
+                        SegmentedPicker(
+                            items = listOf(1, 2, 3),
+                            selectedItem = viewModel.clockPosition.value,
+                            onItemSelected = { pos ->
+                                viewModel.setClockPosition(pos, context)
+                            },
+                            labelProvider = { pos ->
+                                when (pos) {
+                                    1 -> context.getString(R.string.stb_clock_position_left)
+                                    2 -> context.getString(R.string.stb_clock_position_center)
+                                    3 -> context.getString(R.string.stb_clock_position_right)
+                                    else -> ""
+                                }
+                            },
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .then(if (!isPermissionGranted) Modifier.alpha(0.5f) else Modifier).highlight("stb_info_not_effective_picker", highlightSetting),
+                        )
+                    }
                 }
 
                 IconToggleItem(
@@ -501,82 +502,75 @@ fun StatusBarIconSettingsUI(
                     modifier = Modifier.highlight("privacy_chip", highlightSetting),
                 )
 
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .background(
+                CopyLinkHost(modifier = Modifier.fillMaxWidth().background(
                                 color = MaterialTheme.colorScheme.surfaceBright,
                                 shape =
                                     androidx.compose.foundation.shape.RoundedCornerShape(
                                         MaterialTheme.shapes.extraSmall.bottomEnd,
                                     ),
-                            ).highlight("battery_percentage", highlightSetting),
-                ) {
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(top = 16.dp, start = 20.dp, end = 16.dp, bottom = 2.dp),
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                    ) {
-                        TranslatableText(
-                            stringResId = R.string.stb_battery_percentage,
-                            style = MaterialTheme.typography.titleSmall,
-                            color =
-                                if (batteryPermissionGranted) {
-                                    MaterialTheme.colorScheme.onSurface
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface.copy(
-                                        alpha = 0.38f,
-                                    )
-                                },
-                        )
-                        if (!viewModel.isShellPermissionGranted.value) {
-                            Spacer(modifier = Modifier.weight(1f))
+                            ).highlight("battery_percentage", highlightSetting)) {
+                    Column() {
+                        Row(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 16.dp, start = 20.dp, end = 16.dp, bottom = 2.dp),
+                            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                        ) {
                             TranslatableText(
-                                stringResId = R.string.req_shizuku,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.error,
+                                stringResId = R.string.stb_battery_percentage,
+                                style = MaterialTheme.typography.titleSmall,
+                                color =
+                                    if (batteryPermissionGranted) {
+                                        MaterialTheme.colorScheme.onSurface
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface.copy(
+                                            alpha = 0.38f,
+                                        )
+                                    },
                             )
-                        }
-                    }
-                    SegmentedPicker(
-                        items = listOf(0, 1, 2), // 0: Never, 1: Always, 2: Charging
-                        selectedItem = viewModel.batteryPercentageMode.value,
-                        onItemSelected = { mode ->
-                            viewModel.setBatteryPercentageMode(mode, context)
-                        },
-                        labelProvider = { mode ->
-                            when (mode) {
-                                0 -> context.getString(R.string.stb_battery_percentage_never)
-                                1 -> context.getString(R.string.stb_battery_percentage_always)
-                                2 -> context.getString(R.string.stb_battery_percentage_charging)
-                                else -> ""
+                            if (!viewModel.isShellPermissionGranted.value) {
+                                Spacer(modifier = Modifier.weight(1f))
+                                TranslatableText(
+                                    stringResId = R.string.req_shizuku,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.error,
+                                )
                             }
-                        },
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .then(if (!batteryPermissionGranted) Modifier.alpha(0.5f) else Modifier),
-                    )
+                        }
+                        SegmentedPicker(
+                            items = listOf(0, 1, 2), // 0: Never, 1: Always, 2: Charging
+                            selectedItem = viewModel.batteryPercentageMode.value,
+                            onItemSelected = { mode ->
+                                viewModel.setBatteryPercentageMode(mode, context)
+                            },
+                            labelProvider = { mode ->
+                                when (mode) {
+                                    0 -> context.getString(R.string.stb_battery_percentage_never)
+                                    1 -> context.getString(R.string.stb_battery_percentage_always)
+                                    2 -> context.getString(R.string.stb_battery_percentage_charging)
+                                    else -> ""
+                                }
+                            },
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .then(if (!batteryPermissionGranted) Modifier.alpha(0.5f) else Modifier).highlight("req_shizuku_picker", highlightSetting),
+                        )
+                    }
                 }
             }
 
             // Reset All Icons Button
-            Button(
-                onClick = {
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.resetAllIcons(context)
-                },
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 16.dp)
-                        .highlight("reset_icons", highlightSetting),
-                enabled = isPermissionGranted,
-            ) {
-                TranslatableText(R.string.action_reset_all_icons)
+            CopyLinkHost(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp).highlight("reset_icons", highlightSetting)) {
+                Button(
+                    onClick = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.resetAllIcons(context)
+                    },                enabled = isPermissionGranted,
+                ) {
+                    TranslatableText(R.string.action_reset_all_icons)
+                }
             }
         }
 

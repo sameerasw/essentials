@@ -23,6 +23,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.theme.Shapes
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -54,6 +55,7 @@ fun IslandHideIconsToggle(
                 settings.putBoolean(SettingsRepository.KEY_ISLAND_HIDE_ICONS_ENABLED, checked)
             }
         },
+        modifier = Modifier.highlight("island_hide_icons_title"),
     )
 
     if (enabled && hasShellPermission) {

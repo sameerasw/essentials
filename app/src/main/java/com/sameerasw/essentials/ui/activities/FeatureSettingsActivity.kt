@@ -12,6 +12,7 @@ package com.sameerasw.essentials
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.ui.features.liveupdates.LiveUpdatesSettingsUI
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.navigation.LocalSelectedFeatureIds
 import androidx.fragment.app.FragmentActivity
 import android.content.Intent
@@ -167,8 +168,8 @@ import com.sameerasw.essentials.ui.features.watch.WatchUpdatesRow
 import com.sameerasw.essentials.ui.features.watch.WatchfaceSettingsUI
 import com.sameerasw.essentials.ui.features.widgets.WidgetStackSettingsUI
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
+import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import com.sameerasw.essentials.ui.modifiers.LocalWhatsNewScope
-import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
@@ -190,7 +191,10 @@ fun FeatureSettingsScreen(
     importConfig: ParsedConfig? = null,
     onImportClosed: () -> Unit = {},
 ) {
-    CompositionLocalProvider(LocalWhatsNewScope provides route.featureId) {
+    CompositionLocalProvider(
+        LocalWhatsNewScope provides route.featureId,
+        LocalHighlightSetting provides route.highlightSetting,
+    ) {
         FeatureSettingsContent(route, onBack, importConfig, onImportClosed)
     }
 }

@@ -54,6 +54,7 @@ import com.sameerasw.essentials.ui.components.battery.BatteryAppsTabContent
 import com.sameerasw.essentials.ui.components.battery.BatteryInfoTabContent
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.BatteryStatsUtil
 import com.sameerasw.essentials.utils.BatteryUsageApp
 import com.sameerasw.essentials.utils.DeviceUtils
@@ -285,7 +286,7 @@ fun BatteryDetailsBottomSheet(
                                         ChargingMode.LIMITED -> context.getString(R.string.label_charging_mode_limited)
                                     }
                                 },
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().highlight("battery_details_label_charging_mode_title_picker"),
                                 title = R.string.label_charging_mode_title,
                             )
                         }
@@ -299,7 +300,7 @@ fun BatteryDetailsBottomSheet(
                     selectedItem = tabResIds[selectedTab],
                     onItemSelected = { selectedTab = tabResIds.indexOf(it) },
                     labelProvider = { context.getString(it) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().highlight("battery_details_label_charging_mode_title_picker_2"),
                 )
             }
 

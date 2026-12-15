@@ -56,8 +56,10 @@ import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
 import coil.request.ImageRequest
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.theme.Shapes
 import com.sameerasw.essentials.utils.DeviceInfo
 import com.sameerasw.essentials.utils.DeviceUtils
@@ -376,7 +378,7 @@ fun DeviceHeroCard(
         }
 
         com.sameerasw.essentials.ui.core.cards
-            .BatteryInfoCard()
+            .BatteryInfoCard(modifier = Modifier.highlight("battery_info"))
 
         if (isPixel) {
             Column(
@@ -391,6 +393,7 @@ fun DeviceHeroCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 PixelToolButton(
+                modifier = Modifier.highlight("diagnostics"),
                     iconRes = R.drawable.rounded_diagnosis_24,
                     label = stringResource(id = R.string.label_diagnostics),
                     onClick = {
@@ -402,6 +405,7 @@ fun DeviceHeroCard(
                     },
                 )
                 PixelToolButton(
+                modifier = Modifier.highlight("device_check"),
                     iconRes = R.drawable.rounded_search_check_2_24,
                     label = stringResource(id = R.string.label_device_check),
                     onClick = {
@@ -419,28 +423,31 @@ private fun PixelToolButton(
     iconRes: Int,
     label: String,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    androidx.compose.material3.Button(
-        onClick = onClick,
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(56.dp),
-        contentPadding =
-            androidx.compose.foundation.layout
-                .PaddingValues(horizontal = 16.dp),
-    ) {
-        Icon(
-            painter = painterResource(id = iconRes),
-            contentDescription = null,
-            modifier = Modifier.size(24.dp),
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-        )
+    CopyLinkHost(modifier = modifier.fillMaxWidth()) {
+        androidx.compose.material3.Button(
+            onClick = onClick,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+            contentPadding =
+                androidx.compose.foundation.layout
+                    .PaddingValues(horizontal = 16.dp),
+        ) {
+            Icon(
+                painter = painterResource(id = iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
     }
 }
 

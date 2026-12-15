@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.model.ShutUpCustomSetting
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -133,6 +134,7 @@ fun ShutUpPerAppSettingsSheet(
                         currentConfig = newConfig
                         onConfigChanged(newConfig)
                     },
+                    modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_disable_dev_options"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_adb_24,
@@ -144,6 +146,7 @@ fun ShutUpPerAppSettingsSheet(
                         currentConfig = newConfig
                         onConfigChanged(newConfig)
                     },
+                    modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_disable_usb_debugging"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_android_wifi_4_bar_plus_24,
@@ -154,6 +157,7 @@ fun ShutUpPerAppSettingsSheet(
                         currentConfig = newConfig
                         onConfigChanged(newConfig)
                     },
+                    modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_disable_wireless_debugging"),
                 )
                 if (currentConfig.disableWirelessDebugging) {
                     IconToggleItem(
@@ -171,6 +175,7 @@ fun ShutUpPerAppSettingsSheet(
                                     ).show()
                             }
                         },
+                        modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_attempt_shizuku_restart"),
                     )
                 }
                 IconToggleItem(
@@ -182,6 +187,7 @@ fun ShutUpPerAppSettingsSheet(
                         currentConfig = newConfig
                         onConfigChanged(newConfig)
                     },
+                    modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_disable_accessibility"),
                 )
             }
 
@@ -199,6 +205,7 @@ fun ShutUpPerAppSettingsSheet(
                         currentConfig = newConfig
                         onConfigChanged(newConfig)
                     },
+                    modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_restore_keyboard"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_snowflake_24,
@@ -213,6 +220,7 @@ fun ShutUpPerAppSettingsSheet(
                             onConfigChanged(newConfig)
                         }
                     },
+                    modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_auto_archive_notif_title"),
                 )
             }
 
@@ -285,7 +293,7 @@ private fun ShutUpCustomSettingsSection(
             title = stringResource(R.string.shut_up_custom_setting_add),
             showToggle = false,
             onClick = { onSettingsChanged(settings + ShutUpCustomSetting()) },
-            modifier = Modifier.clip(groupedShape(count - 1, count)),
+            modifier = Modifier.clip(groupedShape(count - 1, count)).highlight("shut_up_per_app_settings_shut_up_custom_setting_add"),
         )
     }
 }

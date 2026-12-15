@@ -29,6 +29,7 @@ import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -112,6 +113,7 @@ fun IslandVisibilityOptions(
                     briefOnly = it
                     settings.setIslandBriefOnly(entryId, it)
                 },
+                modifier = Modifier.highlight("island_visibility_${entryId}_island_brief_only_title"),
             )
         }
         val bubbleSource = entryChipGroup(entryId)
@@ -127,6 +129,7 @@ fun IslandVisibilityOptions(
                     bubbled = it
                     settings.setIslandShowInBubble(bubbleSource, it)
                 },
+                modifier = Modifier.highlight("island_visibility_${entryId}_island_show_in_bubble_title"),
             )
         }
         if (showChip) {
@@ -139,6 +142,7 @@ fun IslandVisibilityOptions(
                     chip = it
                     settings.setIslandChip(entryId, it)
                 },
+                modifier = Modifier.highlight("island_visibility_${entryId}_island_time_chip_title"),
             )
         }
     }

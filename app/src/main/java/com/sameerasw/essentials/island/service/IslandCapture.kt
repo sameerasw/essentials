@@ -16,7 +16,7 @@ import java.io.File
 import kotlin.coroutines.resume
 
 object IslandCapture {
-    private const val SETTLE_MS = 400L
+    private const val SETTLE_MS = 1500L
     private const val CROP_HEIGHT_DP = 150
     private const val CROP_WIDTH_DP = 420
 
@@ -25,7 +25,7 @@ object IslandCapture {
 
     suspend fun capture(
         context: Context,
-        centerFraction: Float = 0.5f,
+        centerX: Float? = null,
     ): Uri? {
         val service = ScreenOffAccessibilityService.instance ?: return null
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
@@ -35,7 +35,7 @@ object IslandCapture {
             val density = context.resources.displayMetrics.density
             val width = minOf(full.width, (CROP_WIDTH_DP * density).toInt())
             val height = minOf(full.height, (CROP_HEIGHT_DP * density).toInt())
-            val left = ((full.width * centerFraction).toInt() - width / 2).coerceIn(0, full.width - width)
+            val left = ((centerX ?: (full.width / 2f)).toInt() - width / 2).coerceIn(0, full.width - width)
             val cropped = Bitmap.createBitmap(full, left, 0, width, height)
             val file = File(context.cacheDir, "island_capture.png")
             file.outputStream().use { cropped.compress(Bitmap.CompressFormat.PNG, 100, it) }

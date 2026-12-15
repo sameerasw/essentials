@@ -41,7 +41,10 @@ import com.sameerasw.essentials.ui.components.HelpAndGuidesContent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun InstructionsBottomSheet(onDismissRequest: () -> Unit) {
+fun InstructionsBottomSheet(
+    onDismissRequest: () -> Unit,
+    highlightSetting: String? = null,
+) {
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
     HelpSheetTracker.TrackOpen()
@@ -71,7 +74,7 @@ fun InstructionsBottomSheet(onDismissRequest: () -> Unit) {
             }
 
             item {
-                HelpAndGuidesContent()
+                HelpAndGuidesContent(highlightSetting)
             }
 
             item {

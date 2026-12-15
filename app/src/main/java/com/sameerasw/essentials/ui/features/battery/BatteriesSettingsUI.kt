@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.features.battery
 
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.theme.cardListItemColors
 import android.content.Intent
 import android.net.Uri
@@ -89,6 +90,7 @@ fun BatteriesSettingsUI(
                         viewModel.setBatteryNotificationEnabled(enabled, context)
                     }
                 },
+                modifier = Modifier.highlight("batteries_notification_title"),
             )
 
             var showPercentage by remember {
@@ -111,6 +113,7 @@ fun BatteriesSettingsUI(
                     BatteriesPreviewTrigger.bump()
                     viewModel.setBluetoothDevicesEnabled(viewModel.isBluetoothDevicesEnabled.value, context)
                 },
+                modifier = Modifier.highlight("battery_show_percentage_title"),
             )
         }
 
@@ -154,6 +157,7 @@ fun BatteriesSettingsUI(
                         viewModel.setBluetoothDevicesEnabled(false, context)
                     }
                 },
+                modifier = Modifier.highlight("show_bluetooth_devices"),
             )
 
             if (isBluetoothEnabled && isPermissionGranted) {
@@ -186,6 +190,7 @@ fun BatteriesSettingsUI(
                         viewModel.setBluetoothDevicesEnabled(true, context)
                         BatteriesPreviewTrigger.bump()
                     },
+                    modifier = Modifier.highlight("battery_separate_channels_title"),
                 )
             }
         }

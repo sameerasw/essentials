@@ -75,6 +75,7 @@ fun CalendarSyncSettingsUI(
                     HapticUtil.performVirtualKeyHaptic(view)
                     viewModel.setCalendarSyncEnabled(checked, context)
                 },
+                modifier = Modifier.highlight("feat_calendar_sync_title", highlightKey),
             )
         }
 

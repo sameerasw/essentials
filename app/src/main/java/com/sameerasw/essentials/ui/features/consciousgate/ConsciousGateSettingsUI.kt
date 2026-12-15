@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
@@ -46,7 +47,6 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
-import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -319,6 +319,7 @@ fun ConsciousGateSettingsUI(
                 hasMoreSettings = true,
                 onToggle = {},
                 onClick = { isPreviewOpen = true },
+                modifier = Modifier.highlight("conscious_gate_preview_button", highlightKey),
             )
         }
 

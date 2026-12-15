@@ -37,6 +37,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -106,6 +107,7 @@ fun PowerAndBatterySettingsUI(
                 valueFormatter = { "${it.toInt()}%" },
                 iconRes = R.drawable.rounded_battery_charging_60_24,
                 enabled = isEnabled,
+                modifier = Modifier.highlight("label_low_power_trigger_level", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_advertise_is_enabled),
@@ -121,6 +123,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_info_24,
+                modifier = Modifier.highlight("label_advertise_is_enabled", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_enable_firewall),
@@ -132,6 +135,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_security_24,
+                modifier = Modifier.highlight("label_enable_firewall", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_force_all_apps_standby),
@@ -147,6 +151,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_do_not_disturb_on_24,
+                modifier = Modifier.highlight("label_force_all_apps_standby", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_force_background_check),
@@ -162,6 +167,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_task_alt_24,
+                modifier = Modifier.highlight("label_force_background_check", highlightSetting),
             )
         }
 
@@ -188,6 +194,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_brightness_medium_24,
+                modifier = Modifier.highlight("label_enable_brightness_adjustment", highlightSetting),
             )
             AnimatedVisibility(
                 visible = brightnessAdjust,
@@ -211,6 +218,7 @@ fun PowerAndBatterySettingsUI(
                     valueFormatter = { "${it.toInt()}%" },
                     iconRes = R.drawable.rounded_brightness_medium_24,
                     enabled = isEnabled,
+                    modifier = Modifier.highlight("label_adjust_brightness_factor", highlightSetting),
                 )
             }
             IconToggleItem(
@@ -227,6 +235,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_blur_on_24,
+                modifier = Modifier.highlight("label_disable_animation", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_disable_aod),
@@ -238,6 +247,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_mobile_off_24,
+                modifier = Modifier.highlight("label_disable_aod", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_enable_night_mode),
@@ -253,6 +263,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_nightlight_24,
+                modifier = Modifier.highlight("label_enable_night_mode", highlightSetting),
             )
         }
 
@@ -278,6 +289,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_bolt_24,
+                modifier = Modifier.highlight("label_disable_launch_boost", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_enable_quick_doze),
@@ -293,6 +305,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_nightlight_24,
+                modifier = Modifier.highlight("label_enable_quick_doze", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_disable_optional_sensors),
@@ -308,6 +321,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_memory_alt_24,
+                modifier = Modifier.highlight("label_disable_optional_sensors", highlightSetting),
             )
         }
 
@@ -329,6 +343,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_data_usage_24,
+                modifier = Modifier.highlight("label_enable_datasaver", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_defer_full_backup),
@@ -344,6 +359,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_save_24,
+                modifier = Modifier.highlight("label_defer_full_backup", highlightSetting),
             )
             IconToggleItem(
                 title = stringResource(R.string.label_defer_keyvalue_backup),
@@ -359,6 +375,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_sync_24,
+                modifier = Modifier.highlight("label_defer_keyvalue_backup", highlightSetting),
             )
         }
 
@@ -384,6 +401,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_mobile_vibrate_24,
+                modifier = Modifier.highlight("label_disable_vibration", highlightSetting),
             )
 
             // Sound Trigger Mode Selector
@@ -399,6 +417,7 @@ fun PowerAndBatterySettingsUI(
                     },
                 iconRes = R.drawable.rounded_volume_up_24,
                 isEnabled = isEnabled,
+                            modifier = Modifier.highlight("label_soundtrigger_mode", highlightSetting),
             ) {
                 listOf(0, 1, 2).forEach { option ->
                     val optionLabel =
@@ -446,6 +465,7 @@ fun PowerAndBatterySettingsUI(
                 selectedValue = selectedLabel,
                 iconRes = R.drawable.rounded_location_on_24,
                 isEnabled = isEnabled,
+                            modifier = Modifier.highlight("label_location_mode", highlightSetting),
             ) {
                 listOf(0, 1, 2, 3, 4).forEach { option ->
                     val optionLabel =
@@ -486,6 +506,7 @@ fun PowerAndBatterySettingsUI(
                 },
                 enabled = isEnabled,
                 iconRes = R.drawable.rounded_cycle_24,
+                modifier = Modifier.highlight("label_apply_after_reboot", highlightSetting),
             )
         }
 

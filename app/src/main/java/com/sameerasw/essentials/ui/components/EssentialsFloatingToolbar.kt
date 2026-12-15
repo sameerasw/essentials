@@ -58,7 +58,10 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
+import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
+import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.layout.offset
 import androidx.compose.animation.SharedTransitionScope
@@ -173,6 +176,7 @@ fun EssentialsFloatingToolbar(
     isBeta: Boolean = false,
     onBackClick: (() -> Unit)? = null,
     onHelpClick: (() -> Unit)? = null,
+    onCopyLink: (() -> Unit)? = null,
     // FAB / Action
     fabAction: (() -> Unit)? = null,
     fabIconRes: Int? = null,
@@ -441,27 +445,54 @@ fun EssentialsFloatingToolbar(
                                             }
                                             .align(Alignment.CenterVertically),
                                 ) {
-                                    AnimatedContent(
-                                        targetState = latestTitle,
-                                        transitionSpec = {
-                                            (fadeIn() + slideInVertically { it / 2 }) togetherWith
-                                                (fadeOut() + slideOutVertically { -it / 2 }) using SizeTransform(clip = false)
-                                        },
-                                        modifier = Modifier.weight(1f, fill = false),
-                                        contentAlignment = Alignment.Center,
-                                        label = "toolbar_title",
-                                    ) { shownTitle ->
-                                        TranslatableText(
-                                            text = shownTitle ?: "",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            color = toolbarContentColor(),
-                                            maxLines = 1,
-                                            textAlign = TextAlign.Center,
-                                            modifier =
-                                                Modifier
-                                                    .appMarquee()
-                                                    .padding(start = TITLE_BLEED_START - TITLE_BLEED_END),
-                                        )
+                                    var showLinkMenu by remember { mutableStateOf(false) }
+                                    Box(
+                                        modifier =
+                                            Modifier
+                                                .weight(1f, fill = false)
+                                                .pointerInput(onCopyLink) {
+                                                    if (onCopyLink != null) {
+                                                        detectTapGestures(
+                                                            onLongPress = {
+                                                                HapticUtil.performVirtualKeyHaptic(view)
+                                                                showLinkMenu = true
+                                                            },
+                                                        )
+                                                    }
+                                                },
+                                    ) {
+                                        AnimatedContent(
+                                            targetState = latestTitle,
+                                            transitionSpec = {
+                                                (fadeIn() + slideInVertically { it / 2 }) togetherWith
+                                                    (fadeOut() + slideOutVertically { -it / 2 }) using SizeTransform(clip = false)
+                                            },
+                                            contentAlignment = Alignment.Center,
+                                            label = "toolbar_title",
+                                        ) { shownTitle ->
+                                            TranslatableText(
+                                                text = shownTitle ?: "",
+                                                style = MaterialTheme.typography.titleMedium,
+                                                color = toolbarContentColor(),
+                                                maxLines = 1,
+                                                textAlign = TextAlign.Center,
+                                                modifier =
+                                                    Modifier
+                                                        .appMarquee()
+                                                        .padding(start = TITLE_BLEED_START - TITLE_BLEED_END),
+                                            )
+                                        }
+                                        if (onCopyLink != null) {
+                                            SegmentedDropdownMenu(
+                                                expanded = showLinkMenu,
+                                                onDismissRequest = { showLinkMenu = false },
+                                            ) {
+                                                CopyLinkMenuItem {
+                                                    showLinkMenu = false
+                                                    onCopyLink()
+                                                }
+                                            }
+                                        }
                                     }
                                     if (isBeta) {
                                         com.sameerasw.essentials.ui.core.cards.FeatureTagIcon(

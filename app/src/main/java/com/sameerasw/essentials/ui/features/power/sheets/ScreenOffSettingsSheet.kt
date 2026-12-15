@@ -42,6 +42,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.HapticFeedbackPicker
 import com.sameerasw.essentials.ui.core.pickers.ScreenOffMethodPicker
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.performHapticFeedback
@@ -99,6 +100,8 @@ fun ScreenOffSettingsSheet(
                             selectedMethod = type
                         }
                     },
+                    modifier = Modifier.highlight("screen_off_settings_screen_off_method_title_picker"),
+                
                 )
             }
 
@@ -126,6 +129,8 @@ fun ScreenOffSettingsSheet(
                             performHapticFeedback(vibrator, type)
                         }
                     },
+                    modifier = Modifier.highlight("screen_off_settings_settings_section_haptic_picker"),
+                
                 )
             }
 

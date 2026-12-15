@@ -24,6 +24,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -67,6 +68,7 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         onlyOffline = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_ONLY_OFFLINE, it)
                     },
+                    modifier = Modifier.highlight("live_updates_starlink_options_live_updates_starlink_only_offline_title"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_speed_24,
@@ -77,6 +79,7 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         speed = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_SPEED, it)
                     },
+                    modifier = Modifier.highlight("live_updates_starlink_options_live_updates_starlink_speed_chip_title"),
                 )
                 Column(
                     modifier = Modifier
@@ -100,7 +103,7 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         },
                         labelProvider = { modeLabels[it].orEmpty() },
                         title = R.string.island_starlink_speed_mode_title,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().highlight("live_updates_starlink_options_island_starlink_speed_mode_title_picker"),
                     )
                 }
                 IconToggleItem(
@@ -113,6 +116,7 @@ fun LiveUpdatesStarlinkOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         hideUnit = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_STARLINK_HIDE_UNIT, it)
                     },
+                    modifier = Modifier.highlight("live_updates_starlink_options_island_starlink_hide_unit_title"),
                 )
             }
         }

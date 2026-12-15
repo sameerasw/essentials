@@ -80,6 +80,7 @@ fun FlashlightSettingsUI(
                 description = stringResource(R.string.flashlight_pocket_desc),
                 isChecked = viewModel.isFlashlightPocketTurnOffEnabled.value,
                 onCheckedChange = { viewModel.setFlashlightPocketTurnOffEnabled(it, context) },
+                modifier = Modifier.highlight("flashlight_pocket_title", highlightSetting),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_thermometer_alert_24,
@@ -87,6 +88,7 @@ fun FlashlightSettingsUI(
                 description = stringResource(R.string.flashlight_overheat_desc),
                 isChecked = viewModel.isFlashlightOverheatEnabled.value,
                 onCheckedChange = { viewModel.setFlashlightOverheatEnabled(it, context) },
+                modifier = Modifier.highlight("flashlight_overheat_title", highlightSetting),
             )
         }
     }

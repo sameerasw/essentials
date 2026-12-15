@@ -30,12 +30,25 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AlbumArtModePicker(
+    selectedMode: String,
+    onModeSelected: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    CopyLinkHost(modifier = modifier) {
+        AlbumArtModePickerContent(selectedMode = selectedMode, onModeSelected = onModeSelected)
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun AlbumArtModePickerContent(
     selectedMode: String,
     onModeSelected: (String) -> Unit,
     modifier: Modifier = Modifier,

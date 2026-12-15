@@ -86,6 +86,8 @@ object DeepLinks {
     ): String =
         if (featureId == AppSettingsRegistry.FEATURE_KEY) {
             build(DeepLinkTarget.Settings(settingKey))
+        } else if (DIYTabs.entries.any { "tab_" + it.name.lowercase() == featureId }) {
+            build(DIYTabs.entries.first { "tab_" + it.name.lowercase() == featureId })
         } else {
             webUrl(listOfNotNull(slug(featureId), settingKey))
         }

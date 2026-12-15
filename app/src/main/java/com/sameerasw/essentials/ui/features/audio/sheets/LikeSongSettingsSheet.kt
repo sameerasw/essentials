@@ -40,6 +40,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -158,6 +159,7 @@ fun LikeSongSettingsSheet(
                     title = stringResource(R.string.like_song_toast_enabled),
                     isChecked = viewModel.isLikeSongToastEnabled.value,
                     onCheckedChange = { viewModel.setLikeSongToastEnabled(it) },
+                    modifier = Modifier.highlight("like_song_settings_like_song_toast_enabled"),
                 )
 
                 IconToggleItem(
@@ -165,6 +167,7 @@ fun LikeSongSettingsSheet(
                     title = stringResource(R.string.like_song_aod_overlay_title),
                     isChecked = viewModel.isLikeSongAodOverlayEnabled.value,
                     onCheckedChange = { viewModel.setLikeSongAodOverlayEnabled(it) },
+                    modifier = Modifier.highlight("like_song_settings_like_song_aod_overlay_title"),
                 )
             }
 

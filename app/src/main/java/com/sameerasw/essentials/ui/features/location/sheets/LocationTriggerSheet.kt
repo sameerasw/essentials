@@ -55,6 +55,7 @@ import com.sameerasw.essentials.domain.diy.Trigger
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.MapsLinkParser
 import kotlinx.coroutines.Dispatchers
@@ -268,6 +269,7 @@ fun LocationTriggerSheet(
                     steps = (Trigger.MAX_LOCATION_RADIUS_METERS - Trigger.MIN_LOCATION_RADIUS_METERS) / RADIUS_STEP_METERS - 1,
                     valueFormatter = { formatDistance(context, it.toInt()) },
                     iconRes = R.drawable.rounded_location_on_24,
+                    modifier = Modifier.highlight("location_trigger_diy_location_distance_title"),
                 )
             }
 

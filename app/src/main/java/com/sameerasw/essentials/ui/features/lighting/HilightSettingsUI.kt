@@ -99,6 +99,7 @@ fun HilightSettingsUI(
                 title = stringResource(R.string.hilight_only_screen_off_title),
                 isChecked = viewModel.isHilightOnlyWhenScreenOff.value,
                 onCheckedChange = { viewModel.setHilightOnlyWhenScreenOff(it) },
+                modifier = Modifier.highlight("hilight_only_screen_off_title", highlightSetting),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_do_not_disturb_on_24,
@@ -329,6 +330,8 @@ private fun HilightProgressSection(
                 viewModel.setHilightProgressColorMode(it)
             },
             labelProvider = { context.getString(it.title) },
+            modifier = Modifier.highlight("hilight_not_supported_toast_picker", highlightSetting),
+        
         )
         HilightProgressPreview(mode = mode, color = color)
         ConfigSliderItem(
@@ -340,6 +343,7 @@ private fun HilightProgressSection(
             steps = ((HilightEffect.MAX_DURATION_MS - HilightEffect.MIN_DURATION_MS) / 1000 - 1).toInt(),
             valueFormatter = { context.getString(R.string.hilight_duration_value, it.toInt()) },
             iconRes = R.drawable.rounded_timer_24,
+            modifier = Modifier.highlight("hilight_duration_title", highlightSetting),
         )
     }
 

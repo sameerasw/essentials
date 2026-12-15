@@ -125,6 +125,7 @@ fun EssentialsOnDisplaySettingsUI(
                             it,
                         )
                     },
+                    modifier = Modifier.highlight("essentials_on_display_respect_notifications_title", highlightSetting),
                 )
             }
         }
@@ -162,6 +163,7 @@ fun EssentialsOnDisplaySettingsUI(
                         description = stringResource(R.string.essentials_on_display_random_shapes_desc),
                         isChecked = viewModel.isAmbientMusicGlanceRandomShapesEnabled.value,
                         onCheckedChange = { viewModel.setAmbientMusicGlanceRandomShapesEnabled(it) },
+                        modifier = Modifier.highlight("essentials_on_display_random_shapes_title", highlightSetting),
                     )
                 }
             }
@@ -189,6 +191,7 @@ fun EssentialsOnDisplaySettingsUI(
                         increment = 5f,
                         valueFormatter = { it.toInt().toString() },
                         iconRes = R.drawable.rounded_mobile_text_2_24,
+                        modifier = Modifier.highlight("label_size", highlightSetting),
                     )
 
                     ConfigSliderItem(
@@ -199,6 +202,7 @@ fun EssentialsOnDisplaySettingsUI(
                         increment = 10f,
                         valueFormatter = { it.toInt().toString() },
                         iconRes = R.drawable.rounded_line_weight_24,
+                        modifier = Modifier.highlight("label_weight", highlightSetting),
                     )
 
                     ConfigSliderItem(
@@ -209,6 +213,7 @@ fun EssentialsOnDisplaySettingsUI(
                         increment = 5f,
                         valueFormatter = { it.toInt().toString() },
                         iconRes = R.drawable.rounded_arrows_outward_24,
+                        modifier = Modifier.highlight("label_width", highlightSetting),
                     )
 
                     ConfigSliderItem(
@@ -219,6 +224,7 @@ fun EssentialsOnDisplaySettingsUI(
                         increment = 5f,
                         valueFormatter = { it.toInt().toString() },
                         iconRes = R.drawable.rounded_rounded_corner_24,
+                        modifier = Modifier.highlight("label_roundness", highlightSetting),
                     )
                 }
 
@@ -235,6 +241,7 @@ fun EssentialsOnDisplaySettingsUI(
                                 it,
                             )
                         },
+                        modifier = Modifier.highlight("essentials_on_display_force_fill_while_charging_title", highlightSetting),
                     )
                 }
             }

@@ -24,6 +24,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -60,6 +61,7 @@ fun LiveUpdatesDevicesOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         battery = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_DEVICES_BATTERY, it)
                     },
+                    modifier = Modifier.highlight("live_updates_devices_options_island_devices_battery_title"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_battery_android_frame_alert_24,
@@ -71,6 +73,7 @@ fun LiveUpdatesDevicesOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         onlyLow = it
                         settings.putBoolean(SettingsRepository.KEY_LIVE_UPDATES_DEVICES_ONLY_LOW, it)
                     },
+                    modifier = Modifier.highlight("live_updates_devices_options_island_battery_only_low_title"),
                 )
             }
 
@@ -86,6 +89,7 @@ fun LiveUpdatesDevicesOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         )
                         onDismissRequest()
                     },
+                    modifier = Modifier.highlight("live_updates_devices_options_island_devices_manage_in_batteries"),
                 )
             }
         }

@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -40,6 +41,18 @@ enum class NetworkType {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun NetworkTypePicker(
+    selectedTypes: Set<NetworkType>,
+    onTypesSelected: (Set<NetworkType>) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    CopyLinkHost(modifier = modifier) {
+        NetworkTypePickerContent(selectedTypes = selectedTypes, onTypesSelected = onTypesSelected)
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun NetworkTypePickerContent(
     selectedTypes: Set<NetworkType>,
     onTypesSelected: (Set<NetworkType>) -> Unit,
     modifier: Modifier = Modifier,

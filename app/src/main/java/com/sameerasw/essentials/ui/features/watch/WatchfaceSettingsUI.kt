@@ -41,6 +41,7 @@ import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.modifiers.highlight
 import java.util.Calendar
 
 @Composable
@@ -171,7 +172,7 @@ fun WatchfaceSettingsUI(
                         fontWeight = FontWeight.W400,
                     )
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().highlight("watchface_category_clock_picker"),
             )
 
             ConfigSliderItem(
@@ -187,6 +188,7 @@ fun WatchfaceSettingsUI(
                 valueRange = 70f..130f,
                 increment = 5f,
                 iconRes = R.drawable.rounded_draw_24,
+                modifier = Modifier.highlight("watchface_clock_font_size"),
             )
 
             IconToggleItem(
@@ -198,6 +200,7 @@ fun WatchfaceSettingsUI(
                     prefs.edit().putBoolean("watchface_clock_24h", it).apply()
                     DeviceInfoSyncManager.forceSync(context)
                 },
+                modifier = Modifier.highlight("watchface_clock_24h_title"),
             )
 
             IconToggleItem(
@@ -210,6 +213,7 @@ fun WatchfaceSettingsUI(
                     prefs.edit().putBoolean("watchface_clock_dual_tone", it).apply()
                     DeviceInfoSyncManager.forceSync(context)
                 },
+                modifier = Modifier.highlight("watchface_clock_dual_tone_title"),
             )
 
             IconToggleItem(
@@ -222,6 +226,7 @@ fun WatchfaceSettingsUI(
                     prefs.edit().putBoolean("watchface_clock_outline", it).apply()
                     DeviceInfoSyncManager.forceSync(context)
                 },
+                modifier = Modifier.highlight("watchface_clock_outline_title"),
             )
 
             if (clockOutline) {
@@ -238,6 +243,7 @@ fun WatchfaceSettingsUI(
                     valueRange = 1f..10f,
                     increment = 1f,
                     iconRes = R.drawable.rounded_line_weight_24,
+                    modifier = Modifier.highlight("watchface_clock_outline_thickness"),
                 )
             }
         }
@@ -263,6 +269,7 @@ fun WatchfaceSettingsUI(
                     prefs.edit().putBoolean("watchface_hide_battery", it).apply()
                     DeviceInfoSyncManager.forceSync(context)
                 },
+                modifier = Modifier.highlight("watchface_hide_battery_title"),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_mobile_24,
@@ -274,6 +281,7 @@ fun WatchfaceSettingsUI(
                     prefs.edit().putBoolean("watchface_hide_device_icons", it).apply()
                     DeviceInfoSyncManager.forceSync(context)
                 },
+                modifier = Modifier.highlight("watchface_hide_device_icons_title"),
             )
         }
 
@@ -298,6 +306,7 @@ fun WatchfaceSettingsUI(
                     prefs.edit().putBoolean("watchface_show_complications", it).apply()
                     DeviceInfoSyncManager.forceSync(context)
                 },
+                modifier = Modifier.highlight("watchface_show_complications_title"),
             )
             if (showComplications) {
                 IconToggleItem(
@@ -310,6 +319,7 @@ fun WatchfaceSettingsUI(
                         prefs.edit().putBoolean("watchface_complications_on_aod", it).apply()
                         DeviceInfoSyncManager.forceSync(context)
                     },
+                    modifier = Modifier.highlight("watchface_complications_on_aod_title"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_circles_24,
@@ -321,6 +331,7 @@ fun WatchfaceSettingsUI(
                         prefs.edit().putBoolean("watchface_complication_outline", it).apply()
                         DeviceInfoSyncManager.forceSync(context)
                     },
+                    modifier = Modifier.highlight("watchface_complication_outline_title"),
                 )
                 ConfigPickerItem(
                     title = stringResource(R.string.watchface_left_complication_title),
@@ -338,6 +349,7 @@ fun WatchfaceSettingsUI(
                         "PHONE_BATTERY" -> R.drawable.rounded_mobile_24
                         else -> R.drawable.rounded_widgets_24
                     },
+                    modifier = Modifier.highlight("watchface_left_complication_title"),
                 ) {
                     complicationOptions.forEach { option ->
                         val label = complicationLabels[option] ?: option
@@ -367,6 +379,7 @@ fun WatchfaceSettingsUI(
                         "PHONE_BATTERY" -> R.drawable.rounded_mobile_24
                         else -> R.drawable.rounded_widgets_24
                     },
+                    modifier = Modifier.highlight("watchface_right_complication_title"),
                 ) {
                     complicationOptions.forEach { option ->
                         val label = complicationLabels[option] ?: option

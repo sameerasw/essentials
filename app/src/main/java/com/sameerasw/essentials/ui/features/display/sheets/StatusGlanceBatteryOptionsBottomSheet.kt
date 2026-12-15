@@ -48,6 +48,7 @@ import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
@@ -162,6 +163,7 @@ fun StatusGlanceBatteryOptionsBottomSheet(
                         increment = 1f,
                         iconRes = R.drawable.battery_android_frame_full_24px,
                         valueFormatter = { "${it.toInt()} dp" },
+                        modifier = Modifier.highlight("status_glance_battery_options_status_glance_battery_icon_size_title"),
                     )
                 }
             }
@@ -185,6 +187,7 @@ fun StatusGlanceBatteryOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setStatusGlanceBatteryShowLow(checked)
                     },
+                    modifier = Modifier.highlight("status_glance_battery_options_status_glance_battery_show_low_title"),
                 )
 
                 IconToggleItem(
@@ -195,6 +198,7 @@ fun StatusGlanceBatteryOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setStatusGlanceBatteryShowCharging(checked)
                     },
+                    modifier = Modifier.highlight("status_glance_battery_options_status_glance_battery_show_charging_title"),
                 )
 
                 IconToggleItem(
@@ -205,6 +209,7 @@ fun StatusGlanceBatteryOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setStatusGlanceBatteryShowFull(checked)
                     },
+                    modifier = Modifier.highlight("status_glance_battery_options_status_glance_battery_show_full_title"),
                 )
 
                 IconToggleItem(
@@ -215,6 +220,7 @@ fun StatusGlanceBatteryOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setStatusGlanceBatteryShowOtherwise(checked)
                     },
+                    modifier = Modifier.highlight("status_glance_battery_options_status_glance_battery_show_otherwise_title"),
                 )
             }
         }

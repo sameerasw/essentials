@@ -34,6 +34,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.RefreshRateUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -78,7 +79,7 @@ fun RefreshRateSettingsUI(
                         else -> context.getString(R.string.refresh_rate_mode_fixed)
                     }
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().highlight("refresh_rate_section_mode_picker", highlightSetting),
             )
         }
 
@@ -108,6 +109,7 @@ fun RefreshRateSettingsUI(
                     valueFormatter = { formatRefreshRateLabel(it, systemLabel) },
                     icon = R.drawable.rounded_shutter_speed_24,
                     enabled = isEnabled,
+                    modifier = Modifier.highlight("refresh_rate_fixed_title", highlightSetting),
                 )
             } else {
                 ConfigSliderItem(
@@ -127,6 +129,7 @@ fun RefreshRateSettingsUI(
                     valueFormatter = { formatRefreshRateLabel(it, systemLabel) },
                     icon = R.drawable.rounded_keyboard_arrow_down_24,
                     enabled = isEnabled,
+                    modifier = Modifier.highlight("refresh_rate_min_title", highlightSetting),
                 )
 
                 ConfigSliderItem(
@@ -146,6 +149,7 @@ fun RefreshRateSettingsUI(
                     valueFormatter = { formatRefreshRateLabel(it, systemLabel) },
                     icon = R.drawable.rounded_keyboard_arrow_up_24,
                     enabled = isEnabled,
+                    modifier = Modifier.highlight("refresh_rate_peak_title", highlightSetting),
                 )
             }
 

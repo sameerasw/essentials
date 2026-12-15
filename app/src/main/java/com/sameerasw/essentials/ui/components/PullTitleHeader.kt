@@ -36,8 +36,12 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.domain.DIYTabs
+import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.appMarquee
+import com.sameerasw.essentials.ui.modifiers.linkTarget
 import com.sameerasw.essentials.utils.HapticUtil
 
 @Stable
@@ -109,6 +113,7 @@ fun PullTitleHeader(
     expandableContent: (@Composable BoxScope.() -> Unit)? = null,
     caption: String? = null,
     expandedContent: (@Composable () -> Unit)? = null,
+    tab: DIYTabs? = null,
 ) {
     val fraction = state.fraction
     val fontFamily =
@@ -128,59 +133,61 @@ fun PullTitleHeader(
 
     val baseStyle = MaterialTheme.typography.displaySmall
 
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .height(state.height)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        if (expandableContent != null) {
-            Box(
-                modifier =
-                    Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
-                contentAlignment = Alignment.Center,
-            ) {
-                expandableContent()
+    CopyLinkHost(modifier = if (tab != null) modifier.linkTarget(DeepLinkTarget.Tab(tab)) else modifier) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(state.height)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            if (expandableContent != null) {
+                Box(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    expandableContent()
+                }
             }
-        }
-        TranslatableText(
-            text = title,
-            style =
-                baseStyle.copy(
-                    fontFamily = fontFamily,
-                    fontSize = baseStyle.fontSize * (1f + fraction * 0.25f),
-                ),
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            modifier = Modifier.appMarquee(),
-        )
-        if (caption != null) {
             TranslatableText(
-                text = caption,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = title,
+                style =
+                    baseStyle.copy(
+                        fontFamily = fontFamily,
+                        fontSize = baseStyle.fontSize * (1f + fraction * 0.25f),
+                    ),
+                color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
-                modifier =
-                    Modifier
-                        .appMarquee()
-                        .graphicsLayer { alpha = fraction },
+                modifier = Modifier.appMarquee(),
             )
-        }
-        if (expandedContent != null) {
-            AnimatedVisibility(
-                visible = fraction >= 0.98f,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically(),
-            ) {
-                Box(modifier = Modifier.padding(top = 16.dp)) {
-                    expandedContent()
+            if (caption != null) {
+                TranslatableText(
+                    text = caption,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    modifier =
+                        Modifier
+                            .appMarquee()
+                            .graphicsLayer { alpha = fraction },
+                )
+            }
+            if (expandedContent != null) {
+                AnimatedVisibility(
+                    visible = fraction >= 0.98f,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
+                    Box(modifier = Modifier.padding(top = 16.dp)) {
+                        expandedContent()
+                    }
                 }
             }
         }

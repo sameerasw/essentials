@@ -42,8 +42,8 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
-import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -316,6 +316,7 @@ fun NavigationSettingsUI(
                     iconRes = R.drawable.rounded_border_bottom_24,
                     description = stringResource(R.string.feat_circle_to_search_gesture_height_desc),
                     valueFormatter = { "${it.toInt()} dp" },
+                    modifier = Modifier.highlight("feat_circle_to_search_gesture_height_title", highlightSetting),
                 )
             }
 
@@ -333,6 +334,7 @@ fun NavigationSettingsUI(
                     iconRes = R.drawable.rounded_border_bottom_24,
                     description = stringResource(R.string.feat_circle_to_search_gesture_width_desc),
                     valueFormatter = { "${it.toInt()} dp" },
+                    modifier = Modifier.highlight("feat_circle_to_search_gesture_width_title", highlightSetting),
                 )
             }
 
@@ -352,6 +354,7 @@ fun NavigationSettingsUI(
                         shadeSettings.putBoolean(SettingsRepository.KEY_CIRCLE_TO_SEARCH_HIDE_ON_SHADE, checked)
                     },
                     iconRes = R.drawable.rounded_visibility_off_24,
+                    modifier = Modifier.highlight("feat_circle_to_search_gesture_hide_on_shade", highlightSetting),
                 )
             }
         }
@@ -377,6 +380,7 @@ fun NavigationSettingsUI(
                         },
                     )
                 },
+                modifier = Modifier.highlight("feat_back_gesture_title", highlightSetting),
             )
         }
     }

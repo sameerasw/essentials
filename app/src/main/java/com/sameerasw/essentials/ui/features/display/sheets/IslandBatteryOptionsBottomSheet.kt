@@ -15,6 +15,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import androidx.compose.foundation.rememberScrollState
@@ -44,6 +45,7 @@ fun IslandBatteryOptionsBottomSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandBatteryPeekAlerts(checked)
                     },
+                    modifier = Modifier.highlight("island_battery_options_island_battery_peek_alerts_title"),
                 )
                 IslandPrefToggle(
                     settingKey = SettingsRepository.KEY_ISLAND_BATTERY_CHARGING_ANIM,

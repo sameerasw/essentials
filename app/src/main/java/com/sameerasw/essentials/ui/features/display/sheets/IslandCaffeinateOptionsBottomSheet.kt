@@ -23,6 +23,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,6 +59,7 @@ fun IslandCaffeinateOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         showTime = it
                         settings.setIslandCaffeinateShowTimeEnabled(it)
                     },
+                    modifier = Modifier.highlight("island_caffeinate_options_island_caffeinate_show_time_title"),
                 )
             }
             IslandVisibilityOptions("caffeinate")

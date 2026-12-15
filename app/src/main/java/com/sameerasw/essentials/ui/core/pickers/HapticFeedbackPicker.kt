@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.modifiers.appMarquee
@@ -34,6 +35,25 @@ import com.sameerasw.essentials.ui.modifiers.appMarquee
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun HapticFeedbackPicker(
+    selectedFeedback: HapticFeedbackType,
+    onFeedbackSelected: (HapticFeedbackType) -> Unit,
+    modifier: Modifier = Modifier,
+    options: List<Pair<Int, HapticFeedbackType>> =
+        listOf<Pair<Int, HapticFeedbackType>>(
+            R.string.haptic_none to HapticFeedbackType.NONE,
+            R.string.haptic_subtle to HapticFeedbackType.SUBTLE,
+            R.string.haptic_double to HapticFeedbackType.DOUBLE,
+            R.string.haptic_click to HapticFeedbackType.CLICK,
+        ),
+) {
+    CopyLinkHost(modifier = modifier) {
+        HapticFeedbackPickerContent(selectedFeedback = selectedFeedback, onFeedbackSelected = onFeedbackSelected, options = options)
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun HapticFeedbackPickerContent(
     selectedFeedback: HapticFeedbackType,
     onFeedbackSelected: (HapticFeedbackType) -> Unit,
     modifier: Modifier = Modifier,

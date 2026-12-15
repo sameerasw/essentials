@@ -101,6 +101,7 @@ import com.sameerasw.essentials.ui.features.display.sheets.IslandCaffeinateOptio
 import com.sameerasw.essentials.ui.features.display.sheets.IslandSignalOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandTimerOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.StatusGlanceCalendarOptionsBottomSheet
+import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -156,20 +157,20 @@ fun IslandSettingsUI(
             }
         }
     }
-    var showCalendarOptionsSheet by remember { mutableStateOf(false) }
-    var showSoundModeOptionsSheet by remember { mutableStateOf(false) }
-    var showLiveUpdatesOptionsSheet by remember { mutableStateOf(false) }
-    var showDevicesBatterySheet by remember { mutableStateOf(false) }
-    var showTimeOptionsSheet by remember { mutableStateOf(false) }
-    var showStarlinkOptionsSheet by remember { mutableStateOf(false) }
-    var showBatteryOptionsSheet by remember { mutableStateOf(false) }
-    var showTimerOptionsSheet by remember { mutableStateOf(false) }
-    var showCaffeinateOptionsSheet by remember { mutableStateOf(false) }
-    var showCallOptionsSheet by remember { mutableStateOf(false) }
-    var showSignalOptionsSheet by remember { mutableStateOf(false) }
-    var showAlarmOptionsSheet by remember { mutableStateOf(false) }
-    var showNavigationOptionsSheet by remember { mutableStateOf(false) }
-    var showBriefOptionsSheet by remember { mutableStateOf(highlightSetting == "island_brief_show_alarm" || highlightSetting == "island_brief_app_search") }
+    var showCalendarOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("status_glance_calendar_options_") == true || highlightSetting?.startsWith("island_visibility_calendar_") == true) }
+    var showSoundModeOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_sound_mode_options_") == true || highlightSetting?.startsWith("island_visibility_sound_mode_") == true) }
+    var showLiveUpdatesOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_visibility_live_updates_") == true) }
+    var showDevicesBatterySheet by remember { mutableStateOf(highlightSetting?.startsWith("island_battery_options_") == true || highlightSetting?.startsWith("battery_color_options_") == true || highlightSetting?.startsWith("island_visibility_devices_") == true) }
+    var showTimeOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_time_options_") == true || highlightSetting?.startsWith("island_visibility_time_") == true) }
+    var showStarlinkOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_starlink_options_") == true || highlightSetting?.startsWith("island_visibility_starlink_") == true) }
+    var showBatteryOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_battery_options_") == true || highlightSetting?.startsWith("battery_color_options_") == true || highlightSetting?.startsWith("island_visibility_battery_") == true) }
+    var showTimerOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_timer_options_") == true || highlightSetting?.startsWith("island_visibility_timer_") == true) }
+    var showCaffeinateOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_caffeinate_options_") == true || highlightSetting?.startsWith("island_visibility_caffeinate_") == true) }
+    var showCallOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_call_options_") == true || highlightSetting?.startsWith("island_visibility_calls_") == true) }
+    var showSignalOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_signal_options_") == true || highlightSetting?.startsWith("island_visibility_network_") == true) }
+    var showAlarmOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_alarm_options_") == true || highlightSetting?.startsWith("island_visibility_alarm_") == true) }
+    var showNavigationOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_navigation_options_") == true || highlightSetting?.startsWith("island_visibility_navigation_") == true) }
+    var showBriefOptionsSheet by remember { mutableStateOf(highlightSetting == "island_brief_show_alarm" || highlightSetting == "island_brief_app_search" || highlightSetting?.startsWith("island_brief_options_") == true || highlightSetting?.startsWith("island_visibility_brief_") == true) }
 
     if (requestingPermissionsFor != null) {
         val (titleRes, permKeys) = requestingPermissionsFor!!
@@ -267,30 +268,26 @@ fun IslandSettingsUI(
             spacing = 2.dp,
             cornerRadius = 24.dp,
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
-                    .padding(top = 12.dp)
-                    .highlight("island_max_items", highlightSetting),
-            ) {
-                TranslatableText(
-                    stringResId = R.string.island_max_items_title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                )
-                SegmentedPicker(
-                    items = listOf(1, 2, 3, 4, 5, 6),
-                    selectedItem = viewModel.islandMaxItems.value,
-                    onItemSelected = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandMaxItems(it)
-                    },
-                    labelProvider = { it.toString() },
-                    title = R.string.island_max_items_title,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+            CopyLinkHost(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall).padding(top = 12.dp).highlight("island_max_items", highlightSetting)) {
+                Column() {
+                    TranslatableText(
+                        stringResId = R.string.island_max_items_title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                    SegmentedPicker(
+                        items = listOf(1, 2, 3, 4, 5, 6),
+                        selectedItem = viewModel.islandMaxItems.value,
+                        onItemSelected = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            viewModel.setIslandMaxItems(it)
+                        },
+                        labelProvider = { it.toString() },
+                        title = R.string.island_max_items_title,
+                        modifier = Modifier.fillMaxWidth().highlight("island_max_items_title_picker", highlightSetting),
+                    )
+                }
             }
         }
 
