@@ -2228,7 +2228,6 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_navigation_options_title">Navigasi</string>
     <string name="island_navigation_on_new_title">Instruksi baru</string>
     <string name="island_navigation_on_new_desc">Apa yang harus dilakukan island saat arah baru muncul</string>
-    <string name="island_line_peek_title">Garis intip</string>
     <string name="conscious_gate_reappear_off">Mati</string>
     <string name="island_navigation_expand_title">Perbesar sebelum belok</string>
     <string name="island_navigation_peek_after_expand_title">Tetap tampilkan di mode intip</string>
@@ -2253,7 +2252,6 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_show_when_unlocked">Terbuka</string>
     <string name="island_show_when_screen_on">Layar menyala</string>
     <string name="island_show_when_always">Selalu</string>
-    <string name="island_line_peek_desc">Tampilkan perubahan sesaat pada island, lalu kembali ke bentuk semula</string>
     <string name="island_secondary_bubble_title">Bubble kedua</string>
     <string name="island_secondary_bubble_side_title">Penempatan bubble kedua</string>
     <string name="island_move_live_activities_title">Move live activities to %1$s</string>

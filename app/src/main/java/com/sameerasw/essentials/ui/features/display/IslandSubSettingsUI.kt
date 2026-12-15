@@ -1338,18 +1338,6 @@ fun IslandBehaviorSettingsUI(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-
-            IconToggleItem(
-                iconRes = R.drawable.rounded_motion_play_24,
-                title = stringResource(R.string.island_line_peek_title),
-                description = stringResource(R.string.island_line_peek_desc),
-                isChecked = viewModel.isIslandLineStageEnabled.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandLineStageEnabled(checked)
-                },
-                modifier = Modifier.highlight("island_line_stage_enabled", highlightSetting),
-            )
         }
 
         IslandSettingsSection(R.string.island_section_hiding) {

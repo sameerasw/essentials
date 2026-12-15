@@ -3690,8 +3690,6 @@
     <string name="island_call_speaker">Speaker</string>
     <string name="island_calendar_view_event">View event</string>
     <string name="island_calendar_all_day">All day</string>
-    <string name="island_line_peek_title">Line peek</string>
-    <string name="island_line_peek_desc">Briefly show updates across the island, then return to compact</string>
     <string name="island_action_hide">Hide</string>
     <string name="island_action_show">Show</string>
     <string name="island_notif_queue_title">Notification queue</string>

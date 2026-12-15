@@ -3950,8 +3950,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_call_speaker">Спикер</string>
     <string name="island_calendar_view_event">Оқиғаны көру</string>
     <string name="island_calendar_all_day">Күні бойы</string>
-    <string name="island_line_peek_title">Сызықты қарау</string>
-    <string name="island_line_peek_desc">Арал бойынша жаңартуларды қысқаша көрсетіңіз, содан кейін ықшамға оралыңыз</string>
     <string name="island_action_hide">Жасыру</string>
     <string name="island_notif_queue_title">Хабарландыру кезегі</string>
     <string name="island_notification_options_title">Хабарландыру опциялары</string>

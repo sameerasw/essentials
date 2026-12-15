@@ -1838,7 +1838,6 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="island_pulse_shadow_desc">Brilha brevemente atrás da ilha na cor do aplicativo.</string>
     <string name="island_expanded_scale_desc">Expanda a ilha uniformemente em todos os lados.</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
-    <string name="island_line_peek_title">Espiada na linha</string>
     <string name="island_show_when_title">Mostrar quando</string>
     <string name="island_show_when_unlocked">Desbloqueado</string>
     <string name="island_show_when_always">Sempre</string>

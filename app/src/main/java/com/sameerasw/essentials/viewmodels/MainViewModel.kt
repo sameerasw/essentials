@@ -335,7 +335,7 @@ class MainViewModel : ViewModel() {
     val isIslandHideWhenScreenOff = mutableStateOf(true)
     val islandTimeoutMs = mutableLongStateOf(4500L)
     val isIslandTimeoutAfterMarquee = mutableStateOf(false)
-    val isIslandLineStageEnabled = mutableStateOf(false)
+    val isIslandLineStageEnabled = mutableStateOf(true)
     val isIslandMediaPeekSongChange = mutableStateOf(true)
     val isIslandMediaKeepWhenPaused = mutableStateOf(true)
     val isIslandMediaShowPrevious = mutableStateOf(false)
@@ -6615,11 +6615,6 @@ class MainViewModel : ViewModel() {
     fun setIslandTimeoutMs(value: Long) {
         islandTimeoutMs.longValue = value
         settingsRepository.setIslandTimeoutMs(value)
-    }
-
-    fun setIslandLineStageEnabled(enabled: Boolean) {
-        isIslandLineStageEnabled.value = enabled
-        settingsRepository.setIslandLineStageEnabled(enabled)
     }
 
     fun setIslandMediaPeekSongChange(enabled: Boolean) {

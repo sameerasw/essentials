@@ -2000,8 +2000,6 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_show_when_unlocked">ロック解除時</string>
     <string name="island_show_when_screen_on">画面オン時</string>
     <string name="island_show_when_always">常に表示</string>
-    <string name="island_line_peek_title">ラインピーク</string>
-    <string name="island_line_peek_desc">Island全体の更新情報を短時間表示し、コンパクト表示に戻ります</string>
     <string name="island_hide_in_owner_app_title">アプリ内でコンプリケーションを非表示</string>
     <string name="island_hide_media_in_owner_app_title">アプリ内のメディアプレイヤーを非表示</string>
     <string name="island_tap_to_open_expanded_title">展開時にタップして開く</string>
