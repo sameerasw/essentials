@@ -1706,7 +1706,7 @@
     <string name="tile_data_sim">SIM卡数据</string>
     <string name="label_apply_after_reboot">重新開機後套用</string>
     <string name="diy_volume_channel_alarm">鬧鐘</string>
-    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
+    <string name="island_pulse_shadow_title">Pulse for alerts</string>
     <string name="island_pulse_shadow_desc">在灵动岛上短暂显示应用主题颜色的光影</string>
     <string name="island_battery_style_title">电池样式</string>
     <string name="island_section_placement">位置</string>
@@ -1715,7 +1715,7 @@
     <string name="island_section_interactions">互動</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape</string>
+    <string name="island_section_landscape">Landscape and Notch</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1790,15 +1790,12 @@
     <string name="island_brief_title">日曆</string>
     <string name="island_brief_desc">顯示當前發生的事</string>
     <string name="island_like_while_playing_title">播放时点赞</string>
-    <string name="island_line_peek_title">短暂显示</string>
-    <string name="island_line_peek_desc">短暂在灵动岛显示更新，然后恢复紧凑状态</string>
     <string name="island_secondary_bubble_title">次级气泡（消息环）</string>
-    <string name="island_secondary_bubble_split_title">分列两侧</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">在气泡中显示</string>
     <string name="island_brief_only_title">仅在简报中显示</string>
     <string name="island_swipe_switch_bubbles_title">滑动切换气泡</string>
-    <string name="island_expanded_bubbles_title">展开次要气泡</string>
-    <string name="island_expanded_bubbles_info">在更宽的气泡中更详细地显示媒体、实时动态和其他活动。</string>
     <string name="island_balance_compact_title">视觉上居中对齐</string>
     <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
@@ -1910,7 +1907,6 @@
     <string name="about_desc_call_sync">Sync call status between your phone and your watch.\n\nThis is only used for the launcher and is not a full call handler.</string>
     <string name="about_desc_mono_audio_tile">Quick Settings tile to toggle mono audio.\n\nMono audio plays the same sound in both ears, which helps when using a single earbud or if you have hearing difficulty in one ear.</string>
     <string name="about_desc_back_gesture">Fine tune the system back gesture.\n\nAdjust the edge widths for the left and right gesture areas and set up per-app back gesture behavior. Requires secure settings permission.</string>
-    <string name="island_chips_title">Island chips</string>
     <string name="island_calendar_compact_time_title">Compact time</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
     <string name="feat_aod_wallpaper_compat_title">Compatibility mode</string>
@@ -1929,7 +1925,7 @@
     <string name="island_hide_icons_title">动态隐藏状态栏图标</string>
     <string name="island_bond_edge_title">置顶并已刘海屏显示</string>
     <string name="island_bond_scale_title">Bonded island scale</string>
-    <string name="island_always_bond_title">Always bond with notch</string>
+    <string name="island_always_bond_title">Portrait notch</string>
     <string name="island_bond_keep_gap_title">Keep camera gap</string>
     <string name="island_call_options_title">電話</string>
     <string name="tile_lockdown_mode">一鍵鎖定</string>
@@ -2399,4 +2395,5 @@
     <string name="diy_external_broadcast_action">Intent action</string>
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
+    <string name="island_section_compact_layout">Compact layout</string>
 </resources>

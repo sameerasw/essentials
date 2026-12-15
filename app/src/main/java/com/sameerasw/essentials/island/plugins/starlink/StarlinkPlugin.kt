@@ -69,7 +69,6 @@ class StarlinkPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_STARLINK_HIDE_ARROW,
         SettingsRepository.KEY_ISLAND_STARLINK_CHIP,
         SettingsRepository.KEY_ISLAND_STARLINK_STATUS_COLOR,
-        SettingsRepository.KEY_ISLAND_CHIPS,
         SettingsRepository.KEY_ISLAND_BRIEF_ENABLED,
     )
 

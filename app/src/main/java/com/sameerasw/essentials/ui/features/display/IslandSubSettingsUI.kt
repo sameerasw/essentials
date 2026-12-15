@@ -522,6 +522,77 @@ fun IslandPlacementSettingsUI(
             )
         }
 
+        IslandSettingsSection(R.string.island_secondary_bubble_title) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_notifications_unread_24,
+                title = stringResource(R.string.island_secondary_bubble_title),
+                isChecked = viewModel.isIslandSecondaryBubble.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandSecondaryBubble(checked)
+                },
+                modifier = Modifier.highlight("island_secondary_bubble", highlightSetting),
+            )
+
+            val sideEnabled = viewModel.islandCameraPosition.value == SettingsRepository.ISLAND_CAMERA_POSITION_CENTER
+            val sideLeftLabel = stringResource(R.string.island_camera_position_left)
+            val sideRightLabel = stringResource(R.string.island_camera_position_right)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
+                    .padding(top = 12.dp)
+                    .highlight("island_secondary_bubble_side", highlightSetting)
+                    .alpha(if (sideEnabled) 1f else 0.38f),
+            ) {
+                TranslatableText(
+                    stringResId = R.string.island_secondary_bubble_side_title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                SegmentedPicker(
+                    items = listOf(
+                        SettingsRepository.ISLAND_CAMERA_POSITION_LEFT,
+                        SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT,
+                    ),
+                    selectedItem = viewModel.islandSecondaryBubbleSide.value,
+                    onItemSelected = { if (sideEnabled) viewModel.setIslandSecondaryBubbleSide(it) },
+                    labelProvider = { if (it == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT) sideRightLabel else sideLeftLabel },
+                    title = R.string.island_secondary_bubble_side_title,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            val autoLabel = stringResource(R.string.island_notif_hub_icons_auto)
+            ConfigSliderItem(
+                title = stringResource(R.string.island_secondary_bubbles_count_title),
+                value = viewModel.islandNotifHubIcons.intValue.toFloat(),
+                onValueChange = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.setIslandNotifHubIcons(it.toInt())
+                },
+                valueRange = 0f..8f,
+                increment = 1f,
+                iconRes = R.drawable.rounded_notifications_unread_24,
+                valueFormatter = { if (it.toInt() == 0) autoLabel else it.toInt().toString() },
+                modifier = Modifier.highlight("island_secondary_bubbles_count", highlightSetting),
+            )
+
+            val otherSide = if (viewModel.islandSecondaryBubbleSide.value == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT) sideLeftLabel else sideRightLabel
+            IconToggleItem(
+                iconRes = R.drawable.rounded_swipe_right_alt_24,
+                title = stringResource(R.string.island_move_live_activities_title, otherSide.lowercase()),
+                isChecked = viewModel.isIslandSecondaryBubbleSplit.value || viewModel.isIslandExpandedBubbles.value,
+                enabled = viewModel.isIslandSecondaryBubble.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandMoveLiveActivities(checked)
+                },
+                modifier = Modifier.highlight("island_move_live_activities", highlightSetting),
+            )
+        }
+
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             TranslatableText(
                 stringResId = R.string.island_section_attachments,
@@ -574,32 +645,41 @@ fun IslandPlacementSettingsUI(
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        ConfigSliderItem(
-                            title = stringResource(R.string.island_landscape_top_spacing_title),
-                            value = viewModel.islandLandscapeTopSpacing.floatValue,
-                            onValueChange = {
-                                HapticUtil.performUIHaptic(view)
-                                viewModel.setIslandLandscapeTopSpacing(it)
-                            },
-                            valueRange = 0f..60f,
-                            increment = 0.5f,
-                            iconRes = R.drawable.rounded_vertical_align_top_24,
-                            valueFormatter = { "%.1f dp".format(it) },
-                            modifier = Modifier.highlight("island_landscape_top_spacing", highlightSetting),
-                        )
+                    ConfigSliderItem(
+                        title = stringResource(R.string.island_landscape_top_spacing_title),
+                        value = viewModel.islandLandscapeTopSpacing.floatValue,
+                        onValueChange = {
+                            HapticUtil.performUIHaptic(view)
+                            viewModel.setIslandLandscapeTopSpacing(it)
+                        },
+                        valueRange = 0f..60f,
+                        increment = 0.5f,
+                        iconRes = R.drawable.rounded_vertical_align_top_24,
+                        valueFormatter = { "%.1f dp".format(it) },
+                        modifier = Modifier.highlight("island_landscape_top_spacing", highlightSetting),
+                    )
+                }
+            }
 
-                        IconToggleItem(
-                            iconRes = R.drawable.rounded_vertical_align_top_24,
-                            title = stringResource(R.string.island_bond_edge_title),
-                            isChecked = viewModel.isIslandBondEdge.value,
-                            onCheckedChange = { checked ->
-                                HapticUtil.performVirtualKeyHaptic(view)
-                                viewModel.setIslandBondEdge(checked)
-                            },
-                            modifier = Modifier.highlight("island_bond_edge", highlightSetting),
-                        )
-                    }
+            RoundedCardContainer(
+                spacing = 2.dp,
+                cornerRadius = 24.dp,
+            ) {
+                AnimatedVisibility(
+                    visible = viewModel.isIslandKeepOnLandscape.value,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut(),
+                ) {
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_vertical_align_top_24,
+                        title = stringResource(R.string.island_bond_edge_title),
+                        isChecked = viewModel.isIslandBondEdge.value,
+                        onCheckedChange = { checked ->
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            viewModel.setIslandBondEdge(checked)
+                        },
+                        modifier = Modifier.highlight("island_bond_edge", highlightSetting),
+                    )
                 }
 
                 ConfigSliderItem(
@@ -702,6 +782,7 @@ fun IslandVisualsSettingsUI(
     val view = LocalView.current
     var showBorderOutlineSheet by remember { mutableStateOf(false) }
     var showGlowSheet by remember { mutableStateOf(false) }
+    var showPulseShadowSheet by remember { mutableStateOf(false) }
     var showBackdropBlurInfo by remember { mutableStateOf(false) }
     var windowBlurEnabled by remember { mutableStateOf(IslandBackdropBlurSupport.windowBlurEnabled(context)) }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -741,36 +822,10 @@ fun IslandVisualsSettingsUI(
 
         IslandPreviewControls()
 
-        RoundedCardContainer(
-            spacing = 2.dp,
-            cornerRadius = 24.dp,
-        ) {
-            ConfigSliderItem(
-                title = stringResource(R.string.island_font_scale_title),
-                value = viewModel.islandFontScale.floatValue,
-                onValueChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setIslandFontScale(it)
-                },
-                valueRange = 0.8f..1.3f,
-                increment = 0.05f,
-                iconRes = R.drawable.rounded_format_size_24,
-                valueFormatter = { "${(it * 100).toInt()}%" },
-                modifier = Modifier.highlight("island_font_scale", highlightSetting),
-            )
-
-            ConfigSliderItem(
-                title = stringResource(R.string.island_animation_speed_title),
-                value = viewModel.islandAnimationSpeed.floatValue,
-                onValueChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setIslandAnimationSpeed(it)
-                },
-                valueRange = 0.5f..1.5f,
-                increment = 0.1f,
-                iconRes = R.drawable.rounded_format_size_24,
-                valueFormatter = { "${(it * 100).toInt()}%" },
-                modifier = Modifier.highlight("island_animation_speed", highlightSetting),
+        IslandSettingsSection(R.string.island_section_compact_layout) {
+            IslandCompactLayoutPreviewCard(
+                balance = viewModel.isIslandBalanceCompact.value,
+                persistentOrder = viewModel.isIslandPersistentOrder.value,
             )
 
             IconToggleItem(
@@ -795,7 +850,22 @@ fun IslandVisualsSettingsUI(
                 onInfoClick = { showPersistentOrderInfo = true },
                 modifier = Modifier.highlight("island_persistent_order", highlightSetting),
             )
+        }
 
+        IslandSettingsSection(R.string.status_glance_section_appearance) {
+            ConfigSliderItem(
+                title = stringResource(R.string.island_font_scale_title),
+                value = viewModel.islandFontScale.floatValue,
+                onValueChange = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.setIslandFontScale(it)
+                },
+                valueRange = 0.8f..1.3f,
+                increment = 0.05f,
+                iconRes = R.drawable.rounded_format_size_24,
+                valueFormatter = { "${(it * 100).toInt()}%" },
+                modifier = Modifier.highlight("island_font_scale", highlightSetting),
+            )
         }
 
         RoundedCardContainer(
@@ -905,6 +975,46 @@ fun IslandVisualsSettingsUI(
             cornerRadius = 24.dp,
         ) {
             IconToggleItem(
+                iconRes = R.drawable.rounded_square_24,
+                title = stringResource(R.string.island_border_outline_title),
+                isChecked = viewModel.isIslandBorderOutline.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandBorderOutline(checked)
+                },
+                onSettingsClick = { showBorderOutlineSheet = true },
+                modifier = Modifier.highlight("island_border_outline_enabled", highlightSetting),
+            )
+        }
+
+        IslandSettingsSection(R.string.settings_section_animations) {
+            ConfigSliderItem(
+                title = stringResource(R.string.island_animation_speed_title),
+                value = viewModel.islandAnimationSpeed.floatValue,
+                onValueChange = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.setIslandAnimationSpeed(it)
+                },
+                valueRange = 0.5f..1.5f,
+                increment = 0.1f,
+                iconRes = R.drawable.rounded_format_size_24,
+                valueFormatter = { "${(it * 100).toInt()}%" },
+                modifier = Modifier.highlight("island_animation_speed", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_blur_on_24,
+                title = stringResource(R.string.island_pulse_shadow_title),
+                isChecked = viewModel.isIslandPulseShadow.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandPulseShadow(checked)
+                },
+                onSettingsClick = { showPulseShadowSheet = true },
+                modifier = Modifier.highlight("island_pulse_shadow_on_notification", highlightSetting),
+            )
+
+            IconToggleItem(
                 iconRes = R.drawable.rounded_blur_on_24,
                 title = stringResource(R.string.island_progressive_blur_title),
                 isChecked = viewModel.isIslandProgressiveBlur.value,
@@ -944,41 +1054,7 @@ fun IslandVisualsSettingsUI(
                     modifier = Modifier.highlight("island_neural_expressive_always", highlightSetting),
                 )
             }
-        }
-
-        RoundedCardContainer(
-            spacing = 2.dp,
-            cornerRadius = 24.dp,
-        ) {
-            val chipSettings = remember { SettingsRepository(context) }
-            var chips by remember { mutableStateOf(chipSettings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false)) }
-            IconToggleItem(
-                iconRes = R.drawable.rounded_palette_24,
-                title = stringResource(R.string.island_chips_title),
-                isChecked = chips,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    chips = checked
-                    chipSettings.putBoolean(SettingsRepository.KEY_ISLAND_CHIPS, checked)
-                },
-            )
-        }
-
-        RoundedCardContainer(
-            spacing = 2.dp,
-            cornerRadius = 24.dp,
-        ) {
-            IconToggleItem(
-                iconRes = R.drawable.rounded_square_24,
-                title = stringResource(R.string.island_border_outline_title),
-                isChecked = viewModel.isIslandBorderOutline.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandBorderOutline(checked)
-                },
-                onSettingsClick = { showBorderOutlineSheet = true },
-                modifier = Modifier.highlight("island_border_outline_enabled", highlightSetting),
-            )
+        
         }
 
         IslandSettingsSection(R.string.island_section_icon_color) {
@@ -1098,6 +1174,13 @@ fun IslandVisualsSettingsUI(
                 }
             }
         }
+    }
+
+    if (showPulseShadowSheet) {
+        IslandPulseShadowOptionsBottomSheet(
+            viewModel = viewModel,
+            onDismissRequest = { showPulseShadowSheet = false },
+        )
     }
 
     if (showGlowSheet) {
@@ -1258,101 +1341,6 @@ fun IslandBehaviorSettingsUI(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-
-            IconToggleItem(
-                iconRes = R.drawable.rounded_motion_play_24,
-                title = stringResource(R.string.island_line_peek_title),
-                description = stringResource(R.string.island_line_peek_desc),
-                isChecked = viewModel.isIslandLineStageEnabled.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandLineStageEnabled(checked)
-                },
-                modifier = Modifier.highlight("island_line_stage_enabled", highlightSetting),
-            )
-        }
-
-        IslandSettingsSection(R.string.island_secondary_bubble_title) {
-            IconToggleItem(
-                iconRes = R.drawable.rounded_notifications_unread_24,
-                title = stringResource(R.string.island_secondary_bubble_title),
-                isChecked = viewModel.isIslandSecondaryBubble.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandSecondaryBubble(checked)
-                },
-                modifier = Modifier.highlight("island_secondary_bubble", highlightSetting),
-            )
-
-            val sideEnabled = viewModel.islandCameraPosition.value == SettingsRepository.ISLAND_CAMERA_POSITION_CENTER
-            IconToggleItem(
-                iconRes = R.drawable.rounded_splitscreen_24,
-                title = stringResource(R.string.island_secondary_bubble_split_title),
-                isChecked = viewModel.isIslandSecondaryBubbleSplit.value,
-                enabled = sideEnabled && viewModel.isIslandSecondaryBubble.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandSecondaryBubbleSplit(checked)
-                },
-                modifier = Modifier.highlight("island_secondary_bubble_split", highlightSetting),
-            )
-
-            IconToggleItem(
-                iconRes = R.drawable.rounded_pill_24,
-                title = stringResource(R.string.island_expanded_bubbles_title),
-                infoText = stringResource(R.string.island_expanded_bubbles_info),
-                isChecked = viewModel.isIslandExpandedBubbles.value,
-                enabled = viewModel.isIslandSecondaryBubble.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandExpandedBubbles(checked)
-                },
-                modifier = Modifier.highlight("island_expanded_bubbles", highlightSetting),
-            )
-
-            val sideLeftLabel = stringResource(R.string.island_camera_position_left)
-            val sideRightLabel = stringResource(R.string.island_camera_position_right)
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
-                    .padding(top = 12.dp)
-                    .highlight("island_secondary_bubble_side", highlightSetting)
-                    .alpha(if (sideEnabled) 1f else 0.38f),
-            ) {
-                TranslatableText(
-                    stringResId = R.string.island_secondary_bubble_side_title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                )
-                SegmentedPicker(
-                    items = listOf(
-                        SettingsRepository.ISLAND_CAMERA_POSITION_LEFT,
-                        SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT,
-                    ),
-                    selectedItem = viewModel.islandSecondaryBubbleSide.value,
-                    onItemSelected = { if (sideEnabled) viewModel.setIslandSecondaryBubbleSide(it) },
-                    labelProvider = { if (it == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT) sideRightLabel else sideLeftLabel },
-                    title = R.string.island_secondary_bubble_side_title,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            val autoLabel = stringResource(R.string.island_notif_hub_icons_auto)
-            ConfigSliderItem(
-                title = stringResource(R.string.island_secondary_bubbles_count_title),
-                value = viewModel.islandNotifHubIcons.intValue.toFloat(),
-                onValueChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setIslandNotifHubIcons(it.toInt())
-                },
-                valueRange = 0f..8f,
-                increment = 1f,
-                iconRes = R.drawable.rounded_notifications_unread_24,
-                valueFormatter = { if (it.toInt() == 0) autoLabel else it.toInt().toString() },
-                modifier = Modifier.highlight("island_secondary_bubbles_count", highlightSetting),
-            )
         }
 
         IslandSettingsSection(R.string.island_section_hiding) {
@@ -1572,7 +1560,6 @@ fun IslandNotificationSettingsUI(
     var showFilterAppsSheet by remember { mutableStateOf(false) }
     var showExpandAppsSheet by remember { mutableStateOf(false) }
     var showHubSheet by remember { mutableStateOf(false) }
-    var showPulseShadowSheet by remember { mutableStateOf(false) }
     var showOtpPermissions by remember { mutableStateOf(false) }
     var lockedDisabled by remember {
         mutableStateOf(
@@ -1593,10 +1580,6 @@ fun IslandNotificationSettingsUI(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions(
-            "notifications",
-            onLockModeChanged = { lockedDisabled = it == SettingsRepository.ISLAND_LOCK_UNLOCKED },
-        )
         RoundedCardContainer(
             spacing = 2.dp,
             cornerRadius = 24.dp,
@@ -1611,8 +1594,12 @@ fun IslandNotificationSettingsUI(
                 },
                 modifier = Modifier.highlight("island_show_notifications", highlightSetting),
             )
-
         }
+
+        com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions(
+            "notifications",
+            onLockModeChanged = { lockedDisabled = it == SettingsRepository.ISLAND_LOCK_UNLOCKED },
+        )
 
         RoundedCardContainer(
             spacing = 2.dp,
@@ -1802,18 +1789,6 @@ fun IslandNotificationSettingsUI(
                     modifier = Modifier.highlight("island_catch_up_timeout", highlightSetting),
                 )
             }
-
-            IconToggleItem(
-                iconRes = R.drawable.rounded_blur_on_24,
-                title = stringResource(R.string.island_pulse_shadow_title),
-                isChecked = viewModel.isIslandPulseShadow.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandPulseShadow(checked)
-                },
-                onSettingsClick = { showPulseShadowSheet = true },
-                modifier = Modifier.highlight("island_pulse_shadow_on_notification", highlightSetting),
-            )
         }
 
         if (showOtpPermissions) {
@@ -1930,13 +1905,6 @@ fun IslandNotificationSettingsUI(
             }
         }
         }
-    }
-
-    if (showPulseShadowSheet) {
-        IslandPulseShadowOptionsBottomSheet(
-            viewModel = viewModel,
-            onDismissRequest = { showPulseShadowSheet = false },
-        )
     }
 
     if (showHubSheet) {

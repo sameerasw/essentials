@@ -169,7 +169,7 @@ fun IslandSettingsUI(
     var showSignalOptionsSheet by remember { mutableStateOf(false) }
     var showAlarmOptionsSheet by remember { mutableStateOf(false) }
     var showNavigationOptionsSheet by remember { mutableStateOf(false) }
-    var showBriefOptionsSheet by remember { mutableStateOf(highlightSetting == "island_brief_show_alarm") }
+    var showBriefOptionsSheet by remember { mutableStateOf(highlightSetting == "island_brief_show_alarm" || highlightSetting == "island_brief_app_search") }
 
     if (requestingPermissionsFor != null) {
         val (titleRes, permKeys) = requestingPermissionsFor!!

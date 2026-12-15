@@ -3369,7 +3369,7 @@
     <string name="island_landscape_top_spacing_title">Landscape top spacing</string>
     <string name="island_bond_edge_title">Bond with notch when inactive</string>
     <string name="island_bond_scale_title">Bonded island scale</string>
-    <string name="island_always_bond_title">Always bond with notch</string>
+    <string name="island_always_bond_title">Portrait notch</string>
     <string name="island_bond_keep_gap_title">Keep camera gap</string>
     <string name="island_section_hiding">Hiding</string>
     <string name="island_section_statusbar">Statusbar</string>
@@ -3397,7 +3397,7 @@
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape</string>
+    <string name="island_section_landscape">Landscape and Notch</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -3472,7 +3472,7 @@
     <string name="island_border_outline_thickness_title">Outline thickness</string>
     <string name="island_border_outline_hide_expanded_title">Hide when expanded</string>
     <string name="island_border_outline_hide_expanded_desc">Only outline the compact and peek island</string>
-    <string name="island_pulse_shadow_title">Pulse for new notifications</string>
+    <string name="island_pulse_shadow_title">Pulse for alerts</string>
     <string name="island_pulse_shadow_desc">Briefly glows behind the island in the app color</string>
     <string name="island_pulse_shadow_blur_title">Blur</string>
     <string name="island_pulse_shadow_offset_y_title">Vertical offset</string>
@@ -3642,12 +3642,11 @@
     <string name="island_live_updates_title">Live updates</string>
     <string name="island_secondary_bubbles_count_title">Secondary bubbles count</string>
     <string name="island_secondary_bubble_side_title">Secondary bubble placement</string>
-    <string name="island_secondary_bubble_split_title">Split sides</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">Show in a bubble</string>
     <string name="island_brief_only_title">Only show in brief</string>
     <string name="island_swipe_switch_bubbles_title">Swipe to switch bubbles</string>
-    <string name="island_expanded_bubbles_title">Expanded secondary bubbles</string>
-    <string name="island_expanded_bubbles_info">Shows media, live updates and other activities in more detail in a wider bubble.</string>
     <string name="island_progress_open">Open</string>
     <string name="island_travel_pause">Pause</string>
     <string name="island_travel_resume">Resume</string>
@@ -3691,8 +3690,6 @@
     <string name="island_call_speaker">Speaker</string>
     <string name="island_calendar_view_event">View event</string>
     <string name="island_calendar_all_day">All day</string>
-    <string name="island_line_peek_title">Line peek</string>
-    <string name="island_line_peek_desc">Briefly show updates across the island, then return to compact</string>
     <string name="island_action_hide">Hide</string>
     <string name="island_action_show">Show</string>
     <string name="island_notif_queue_title">Notification queue</string>
@@ -3911,7 +3908,6 @@
     <string name="feature_reset_done">Settings reset</string>
     <string name="feature_reset_info_title">Reset this feature</string>
     <string name="feature_reset_info_desc">Resets every Essentials setting for this feature to its default. System settings and permissions are not changed.</string>
-    <string name="island_chips_title">Island chips</string>
     <string name="island_time_chip_title">Show in chip</string>
     <string name="island_calendar_compact_time_title">Compact time</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
@@ -4366,4 +4362,5 @@
     <string name="diy_external_broadcast_action">Intent action</string>
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
+    <string name="island_section_compact_layout">Compact layout</string>
 </resources>

@@ -1853,7 +1853,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Isla expandida</string>
-    <string name="island_section_landscape">Horizontal (Paisaje)</string>
+    <string name="island_section_landscape">Horizontal y notch</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1886,7 +1886,6 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_show_when_unlocked">Desbloquear</string>
     <string name="island_show_when_screen_on">Activar Pantalla</string>
     <string name="island_show_when_always">Siempre</string>
-    <string name="island_line_peek_desc">Vista breve de la notificación en la Isla después regresa a forma compacta</string>
     <string name="island_expanded_scale_title">Escala Expandida</string>
     <string name="island_font_scale_title">Tamaño de Fuente</string>
     <string name="island_expanded_roundness_title">Radio de las Esquinas Expandida</string>
@@ -1902,7 +1901,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Mostrar animación de pulso en la notificación</string>
+    <string name="island_pulse_shadow_title">Pulso para alertas</string>
     <string name="island_timeout_title">Duración de la Ventana</string>
     <string name="island_expanded_timeout_title">Tiempo de espera expandido</string>
     <string name="island_always_gestures_title">Gestos siempre disponibles</string>
@@ -1933,7 +1932,6 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_arc_thickness_title">Grosor del Anillo</string>
-    <string name="island_line_peek_title">Vista Previa</string>
     <string name="island_expanded_timeout_desc">Duración antes de volver a la notificación compacta (0 para infinito)</string>
     <string name="island_call_show_peek">Compacta</string>
     <string name="island_preview_ring_title">Mostrar sugerencia de alineación</string>
@@ -2035,7 +2033,6 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="about_desc_call_sync">Sync call status between your phone and your watch.\n\nThis is only used for the launcher and is not a full call handler.</string>
     <string name="about_desc_mono_audio_tile">Quick Settings tile to toggle mono audio.\n\nMono audio plays the same sound in both ears, which helps when using a single earbud or if you have hearing difficulty in one ear.</string>
     <string name="about_desc_back_gesture">Fine tune the system back gesture.\n\nAdjust the edge widths for the left and right gesture areas and set up per-app back gesture behavior. Requires secure settings permission.</string>
-    <string name="island_chips_title">Tarjetas de la Isla</string>
     <string name="island_calendar_compact_time_title">Compact time</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
     <string name="feat_aod_wallpaper_compat_title">Modo de compatibilidad</string>
@@ -2058,7 +2055,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="watch_esim_install_desc">En regiones insoportadas</string>
     <string name="island_bond_edge_title">Union con la Isla si esta inactuva</string>
     <string name="island_bond_scale_title">Bonded island scale</string>
-    <string name="island_always_bond_title">Siempre unir con el notch</string>
+    <string name="island_always_bond_title">Notch en vertical</string>
     <string name="island_bond_keep_gap_title">Dejar el espacio de la cámara</string>
     <string name="island_navigation_on_new_title">Nueva instrucción</string>
     <string name="feat_screenshots_title">Limpieza de capturas de pantalla</string>
@@ -2126,12 +2123,11 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
     <string name="island_secondary_bubbles_count_title">Numero de burbujas secundarias</string>
     <string name="island_secondary_bubble_side_title">Espacio de la burbuja secundaria</string>
-    <string name="island_secondary_bubble_split_title">Dividir en lados</string>
+    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">Mostrar en una burbuja</string>
     <string name="island_brief_only_title">Mostrar solo en el resumen</string>
     <string name="island_swipe_switch_bubbles_title">Deslizar para cambiar de burbuja</string>
-    <string name="island_expanded_bubbles_title">Burbujas secundarias ampliadas</string>
-    <string name="island_expanded_bubbles_info">Muestra contenido multimedia, actualizaciones en directo y otras actividades con más detalle en una burbuja más ancha.</string>
     <string name="island_live_updates_title">Actualizaciones en vivo</string>
     <string name="island_notif_hub_title">Hub de notificaciones</string>
     <string name="island_notif_hub_group_apps">Agrupar por aplicaciones</string>
@@ -2604,4 +2600,5 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="diy_external_broadcast_action">Intent action</string>
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
+    <string name="island_section_compact_layout">Compact layout</string>
 </resources>
