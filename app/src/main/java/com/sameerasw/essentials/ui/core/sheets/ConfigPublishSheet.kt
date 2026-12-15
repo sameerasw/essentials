@@ -25,7 +25,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +49,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.google.gson.JsonParser
+import com.sameerasw.essentials.data.repository.GitHubRepository
+import com.sameerasw.essentials.domain.configshare.ConfigGallery
+import com.sameerasw.essentials.domain.configshare.PublishedConfig
 import com.sameerasw.essentials.domain.configshare.ConfigSubmitResult
 import com.sameerasw.essentials.domain.configshare.ConfigSubmitter
 import com.sameerasw.essentials.translation.TranslatableText
@@ -72,6 +79,28 @@ fun ConfigPublishSheet(
     var issueUrl by rememberSaveable { mutableStateOf<String?>(null) }
     var isSending by remember { mutableStateOf(false) }
     var showSignIn by remember { mutableStateOf(false) }
+    var published by remember { mutableStateOf<List<PublishedConfig>?>(null) }
+    var loadingPublished by remember { mutableStateOf(settingsRepository.getGitHubToken() != null) }
+    var chosen by remember { mutableStateOf(false) }
+    var target by remember { mutableStateOf<PublishedConfig?>(null) }
+
+    LaunchedEffect(Unit) {
+        val token = settingsRepository.getGitHubToken()
+        if (token == null) {
+            loadingPublished = false
+            return@LaunchedEffect
+        }
+        val feature =
+            try {
+                JsonParser.parseString(configText).asJsonObject.get("feature").asString
+            } catch (e: RuntimeException) {
+                null
+            }
+        val authorId = settingsRepository.getGitHubUser()?.id ?: GitHubRepository().getUserProfile(token)?.id
+        published =
+            if (feature != null && authorId != null) ConfigGallery.fetchPublished(authorId, feature) else null
+        loadingPublished = false
+    }
 
     val imagePicker =
         rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -86,7 +115,7 @@ fun ConfigPublishSheet(
         }
         isSending = true
         scope.launch {
-            val result = ConfigSubmitter.submit(context, token, title, description, configText, screenshot)
+            val result = ConfigSubmitter.submit(context, token, title, description, configText, screenshot, target?.id)
             isSending = false
             when (result) {
                 is ConfigSubmitResult.Success -> issueUrl = result.issueUrl
@@ -123,14 +152,27 @@ fun ConfigPublishSheet(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            val choosing = !chosen && issueUrl == null && (loadingPublished || !published.isNullOrEmpty())
             TranslatableText(
-                stringResId = if (issueUrl != null) R.string.config_publish_done_title else R.string.config_publish_title,
+                stringResId =
+                    when {
+                        issueUrl != null -> R.string.config_publish_done_title
+                        target != null -> R.string.config_publish_update_title
+                        choosing -> R.string.config_publish_choose_title
+                        else -> R.string.config_publish_title
+                    },
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
             TranslatableText(
-                stringResId = if (issueUrl != null) R.string.config_publish_done_desc else R.string.config_publish_desc,
+                stringResId =
+                    when {
+                        issueUrl != null -> if (target != null) R.string.config_publish_update_done_desc else R.string.config_publish_done_desc
+                        target != null -> R.string.config_publish_update_desc
+                        choosing -> R.string.config_publish_choose_desc
+                        else -> R.string.config_publish_desc
+                    },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -166,6 +208,61 @@ fun ConfigPublishSheet(
                 return@Column
             }
 
+            if (choosing) {
+                if (loadingPublished) {
+                    LoadingIndicator(modifier = Modifier.size(48.dp))
+                    return@Column
+                }
+                val items = published.orEmpty()
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    items.forEachIndexed { index, item ->
+                        val top = if (index == 0) 24.dp else 4.dp
+                        val bottom = 4.dp
+                        Surface(
+                            onClick = {
+                                HapticUtil.performUIHaptic(view)
+                                target = item
+                                title = item.title
+                                description = item.description
+                                chosen = true
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom),
+                            color = MaterialTheme.colorScheme.surfaceBright,
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            ) {
+                                AsyncImage(
+                                    model = item.previewUrl,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)),
+                                )
+                                Text(
+                                    text = item.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+                }
+                Button(
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        chosen = true
+                    },
+                    modifier = Modifier.fillMaxWidth().height(58.dp),
+                    shape = RoundedCornerShape(24.dp),
+                ) {
+                    TranslatableText(R.string.config_publish_new)
+                }
+                return@Column
+            }
+
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it.take(ConfigSubmitter.MAX_TITLE) },
@@ -185,7 +282,7 @@ fun ConfigPublishSheet(
                 shape = MaterialTheme.shapes.large,
             )
 
-            screenshot?.let {
+            (screenshot ?: target?.previewUrl)?.let {
                 AsyncImage(
                     model = it,
                     contentDescription = null,
@@ -233,7 +330,7 @@ fun ConfigPublishSheet(
                     if (isSending) {
                         LoadingIndicator(modifier = Modifier.size(28.dp))
                     } else {
-                        TranslatableText(R.string.config_publish_action)
+                        TranslatableText(if (target != null) R.string.config_publish_update_action else R.string.config_publish_action)
                     }
                 }
             }

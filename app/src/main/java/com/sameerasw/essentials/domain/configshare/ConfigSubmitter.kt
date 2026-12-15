@@ -52,11 +52,12 @@ object ConfigSubmitter {
         description: String,
         configText: String,
         screenshot: Uri?,
+        updateId: String? = null,
     ): ConfigSubmitResult =
         withContext(Dispatchers.IO) {
             try {
                 val config = embed(JsonParser.parseString(configText).toString().toByteArray())
-                val withoutImage = issueBody(title, description, config, null)
+                val withoutImage = issueBody(title, description, config, null, updateId)
                 val image =
                     screenshot?.let {
                         // Base64 takes 4 characters for every 3 bytes
@@ -66,7 +67,7 @@ object ConfigSubmitter {
                 val payload =
                     JsonObject().apply {
                         addProperty("title", "[Config]: ${singleLine(title)}")
-                        addProperty("body", image?.let { issueBody(title, description, config, embed(it)) } ?: withoutImage)
+                        addProperty("body", image?.let { issueBody(title, description, config, embed(it), updateId) } ?: withoutImage)
                     }
                 val request =
                     Request
@@ -98,10 +99,12 @@ object ConfigSubmitter {
         description: String,
         config: String,
         image: String?,
+        updateId: String? = null,
     ): String =
-        listOf(
+        listOfNotNull(
             "### Title",
             singleLine(title),
+            updateId?.let { "### Updates config\n\n$it" },
             "### Description",
             singleLine(description).ifEmpty { NO_RESPONSE },
             "### Config file",
