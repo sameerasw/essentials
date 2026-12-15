@@ -1157,6 +1157,7 @@ class IslandCoordinator(
                     SettingsRepository.ISLAND_HIDE_ICON_SYSTEM -> flags += StatusBarManager.FLAG_SYSTEM_ICONS
                     SettingsRepository.ISLAND_HIDE_ICON_NOTIFICATIONS -> flags += StatusBarManager.FLAG_NOTIFICATION_ICONS
                     SettingsRepository.ISLAND_HIDE_ICON_CLOCK -> flags += StatusBarManager.FLAG_CLOCK
+                    SettingsRepository.ISLAND_HIDE_ICON_ALERTS -> flags += StatusBarManager.FLAG_NOTIFICATION_PEEK
                 }
             }
         }

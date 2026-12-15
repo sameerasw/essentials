@@ -755,6 +755,11 @@ object FeatureRegistry {
                             R.string.search_privacy_chip_desc,
                             "privacy_chip",
                         ),
+                        SearchSetting(
+                            R.string.hide_notification_alerts_title,
+                            R.string.hide_notification_alerts_desc,
+                            "hide_notification_alerts",
+                        ),
                     ),
                 showToggle = true,
                 parentFeatureId = "Display",

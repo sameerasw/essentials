@@ -638,6 +638,7 @@
     <string name="island_hide_icon_system">System icons</string>
     <string name="island_hide_icon_notifications">Notification icons</string>
     <string name="island_hide_icon_clock">Clock</string>
+    <string name="island_hide_icon_alerts">Silence alerts</string>
     <string name="screen_locked_keep_qs_on_extended_unlock_title">Keep QS on extended unlock</string>
     <string name="screen_locked_disable_notification_interactions_title">Disable notification interactions</string>
     <string name="screen_locked_disable_notification_interactions_desc">Block the notification shade and Quick Settings from being pulled down while locked</string>
@@ -872,6 +873,8 @@
     <string name="hide_clock_desc">Completely remove the clock from the status bar</string>
     <string name="hide_notification_icons_title">Hide notifications</string>
     <string name="hide_notification_icons_desc">Hide all incoming notification icons</string>
+    <string name="hide_notification_alerts_title">Silence notification alerts</string>
+    <string name="hide_notification_alerts_desc">Silence notification alerts, sounds, and heads-up pop-ups without blocking Island notifications</string>
     <string name="feat_hide_gesture_bar_title">Hide gesture bar</string>
     <string name="feat_hide_gesture_bar_desc">Hide the navigation pill at the bottom</string>
     <string name="feat_hide_gesture_bar_on_launcher_title">Show on launcher</string>

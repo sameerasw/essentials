@@ -64,6 +64,7 @@ fun IslandHideIconsToggle(
                 SettingsRepository.ISLAND_HIDE_ICON_SYSTEM to R.string.island_hide_icon_system,
                 SettingsRepository.ISLAND_HIDE_ICON_NOTIFICATIONS to R.string.island_hide_icon_notifications,
                 SettingsRepository.ISLAND_HIDE_ICON_CLOCK to R.string.island_hide_icon_clock,
+                SettingsRepository.ISLAND_HIDE_ICON_ALERTS to R.string.island_hide_icon_alerts,
             )
         Column(
             modifier =
