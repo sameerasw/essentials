@@ -915,6 +915,11 @@ object FeatureRegistry {
                             "island_brief_enabled",
                         ),
                         SearchSetting(
+                            R.string.island_brief_app_search_title,
+                            R.string.island_brief_options_title,
+                            "island_brief_app_search",
+                        ),
+                        SearchSetting(
                             R.string.island_show_devices_title,
                             R.string.island_devices_connected,
                             "island_show_devices",
@@ -1148,11 +1153,6 @@ object FeatureRegistry {
                             R.string.island_gesture_hints_title,
                             R.string.island_section_interactions,
                             "island_gesture_hints",
-                        ),
-                        SearchSetting(
-                            R.string.island_brief_app_search_title,
-                            R.string.island_section_interactions,
-                            "island_brief_app_search",
                         ),
                     ),
             ) {
