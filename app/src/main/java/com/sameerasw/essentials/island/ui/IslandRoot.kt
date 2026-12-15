@@ -2300,6 +2300,24 @@ private fun IslandRootContent(
                     center = Offset(size.width / 2f, spec.surfaceTop.toPx() + radius),
                     style = Stroke(width = stroke),
                 )
+                val centerX = size.width / 2f
+                val top = spec.surfaceTop.toPx()
+                val bottom = top + spec.compactHeight.toPx()
+                val widths = listOf(
+                    spec.lineWidth.toPx() to 1f,
+                    spec.peekWidth.toPx() to 0.6f,
+                    spec.expandedWidth.toPx() * spec.expandedScale to 0.35f,
+                )
+                widths.forEach { (width, alpha) ->
+                    listOf(centerX - width / 2f, centerX + width / 2f).forEach { x ->
+                        drawLine(
+                            color = ringColor.copy(alpha = alpha),
+                            start = Offset(x, top),
+                            end = Offset(x, bottom),
+                            strokeWidth = stroke / 2f,
+                        )
+                    }
+                }
             }
         }
     }
