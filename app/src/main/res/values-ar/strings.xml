@@ -2338,7 +2338,7 @@
     <string name="settings_reset_all_info_desc">يعيد ضبط جميع إعدادات Essentials وبياناته إلى حالة البداية. لا تُستعاد إعدادات النظام والصلاحيات وأي شيء غيّره Essentials على جهازك، مثل الإعدادات الآمنة.</string>
     <string name="island_prefer_still_title">تفضيل جزيرة ساكنة</string>
     <string name="island_prefer_still_info">يوقف رسوم الجزيرة المتحركة بعد بضع ثوانٍ دون تفاعل، حتى يمكن للشاشة خفض معدل التحديث وتوفير البطارية. تتوقف مرئيات الوسائط والعدادات الثانية والرسوم المتحركة المتكررة الأخرى حتى تتفاعل مع الجزيرة مرة أخرى.</string>
-    <string name="island_pulse_shadow_title">النبض عند الإشعارات الجديدة</string>
+    <string name="island_pulse_shadow_title">النبض عند التنبيهات</string>
     <string name="island_statusbar_aware_width_info">قد لا يعمل هذا على جميع الأجهزة. يعمل بشكل أفضل على أجهزة Pixel والأجهزة التي يكون شريط حالتها قريبًا من AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">حتى على تلك الأجهزة، جرّب تقليل عدد أيقونات شريط الحالة الظاهرة لإعطاء الجزيرة مساحة أكبر.</string>
     <string name="island_dismiss_direction_title">سحبة الإغلاق</string>
@@ -4216,4 +4216,5 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="island_section_animations">Animations</string>
 </resources>
