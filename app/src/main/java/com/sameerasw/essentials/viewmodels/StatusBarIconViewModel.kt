@@ -51,6 +51,7 @@ class StatusBarIconViewModel : ViewModel() {
     val isHideClockEnabled = mutableStateOf(false)
     val isHideClockOnLauncherEnabled = mutableStateOf(false)
     val isHideNotificationIconsEnabled = mutableStateOf(false)
+    val isHideNotificationAlertsEnabled = mutableStateOf(false)
     val islandHiddenIcons = mutableStateOf<Set<String>>(emptySet())
 
     // Dynamic icon visibility states based on registry
@@ -75,6 +76,7 @@ class StatusBarIconViewModel : ViewModel() {
         const val PREF_HIDE_SYSTEM_ICONS_LOCKED_ONLY = "hide_system_icons_locked_only"
         const val PREF_HIDE_CLOCK = "hide_clock"
         const val PREF_HIDE_NOTIFICATION_ICONS = "hide_notification_icons"
+        const val PREF_HIDE_NOTIFICATION_ALERTS = SettingsRepository.KEY_HIDE_NOTIFICATION_ALERTS
         private const val ADVANCED_FLAGS_REQUESTER_ID = "StatusBarIconAdvanced"
     }
 
@@ -134,9 +136,6 @@ class StatusBarIconViewModel : ViewModel() {
         isWriteSettingsEnabled.value =
             com.sameerasw.essentials.utils.PermissionUtils
                 .canWriteSystemSettings(context)
-        loadStatusBarSettings(context)
-        loadAdvancedFlags(context)
-
         loadStatusBarSettings(context)
         loadAdvancedFlags(context)
 
@@ -492,6 +491,7 @@ class StatusBarIconViewModel : ViewModel() {
         setAdvancedFlagEnabled(context, PREF_HIDE_CLOCK, false)
         setHideClockOnLauncherEnabled(context, false)
         setAdvancedFlagEnabled(context, PREF_HIDE_NOTIFICATION_ICONS, false)
+        setAdvancedFlagEnabled(context, PREF_HIDE_NOTIFICATION_ALERTS, false)
         batteryPercentageMode.value = 0
         context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE).edit {
             remove(PREF_BATTERY_PERCENT_MODE)
@@ -653,8 +653,8 @@ class StatusBarIconViewModel : ViewModel() {
         isHideClockEnabled.value = prefs.getBoolean(PREF_HIDE_CLOCK, false)
         isHideClockOnLauncherEnabled.value = prefs.getBoolean(SettingsRepository.KEY_HIDE_CLOCK_ON_LAUNCHER, false)
         isHideNotificationIconsEnabled.value = prefs.getBoolean(PREF_HIDE_NOTIFICATION_ICONS, false)
-        islandHiddenIcons.value =
-            com.sameerasw.essentials.data.repository.SettingsRepository(context).getIslandHideIcons()
+        isHideNotificationAlertsEnabled.value = prefs.getBoolean(PREF_HIDE_NOTIFICATION_ALERTS, false)
+        islandHiddenIcons.value = SettingsRepository(context).getIslandHideIcons()
         applyAdvancedFlags(context)
     }
 
@@ -676,19 +676,24 @@ class StatusBarIconViewModel : ViewModel() {
             PREF_HIDE_SYSTEM_ICONS_LOCKED_ONLY -> isHideSystemIconsLockedOnlyEnabled.value = enabled
             PREF_HIDE_CLOCK -> isHideClockEnabled.value = enabled
             PREF_HIDE_NOTIFICATION_ICONS -> isHideNotificationIconsEnabled.value = enabled
+            PREF_HIDE_NOTIFICATION_ALERTS -> isHideNotificationAlertsEnabled.value = enabled
         }
         prefs.edit { putBoolean(flagKey, enabled) }
         if (!enabled) {
             val islandId =
                 when (flagKey) {
-                    PREF_HIDE_SYSTEM_ICONS -> com.sameerasw.essentials.data.repository.SettingsRepository.ISLAND_HIDE_ICON_SYSTEM
-                    PREF_HIDE_CLOCK -> com.sameerasw.essentials.data.repository.SettingsRepository.ISLAND_HIDE_ICON_CLOCK
-                    PREF_HIDE_NOTIFICATION_ICONS -> com.sameerasw.essentials.data.repository.SettingsRepository.ISLAND_HIDE_ICON_NOTIFICATIONS
+                    PREF_HIDE_SYSTEM_ICONS -> SettingsRepository.ISLAND_HIDE_ICON_SYSTEM
+                    PREF_HIDE_CLOCK -> SettingsRepository.ISLAND_HIDE_ICON_CLOCK
+                    PREF_HIDE_NOTIFICATION_ICONS -> SettingsRepository.ISLAND_HIDE_ICON_NOTIFICATIONS
+                    PREF_HIDE_NOTIFICATION_ALERTS -> SettingsRepository.ISLAND_HIDE_ICON_ALERTS
                     else -> null
                 }
-            if (islandId != null && islandId in islandHiddenIcons.value) {
-                islandHiddenIcons.value = islandHiddenIcons.value - islandId
-                com.sameerasw.essentials.data.repository.SettingsRepository(context).setIslandHideIcons(islandHiddenIcons.value)
+            if (islandId != null) {
+                // Only touch the repository when this flag actually maps to an island icon.
+                if (islandId in islandHiddenIcons.value) {
+                    islandHiddenIcons.value = islandHiddenIcons.value - islandId
+                    SettingsRepository(context).setIslandHideIcons(islandHiddenIcons.value)
+                }
             }
         }
         applyAdvancedFlags(context)
@@ -703,24 +708,20 @@ class StatusBarIconViewModel : ViewModel() {
     }
 
     private fun applyAdvancedFlags(context: Context) {
-        val flags = mutableSetOf<String>()
-        if (isHideSystemIconsEnabled.value && !isHideSystemIconsLockedOnlyEnabled.value) {
-            flags.add(com.sameerasw.essentials.utils.StatusBarManager.FLAG_SYSTEM_ICONS)
-        }
-        if (isHideClockEnabled.value) flags.add(com.sameerasw.essentials.utils.StatusBarManager.FLAG_CLOCK)
-        if (isHideNotificationIconsEnabled.value) flags.add(com.sameerasw.essentials.utils.StatusBarManager.FLAG_NOTIFICATION_ICONS)
+        val flags =
+            buildSet {
+                if (isHideSystemIconsEnabled.value && !isHideSystemIconsLockedOnlyEnabled.value) {
+                    add(StatusBarManager.FLAG_SYSTEM_ICONS)
+                }
+                if (isHideClockEnabled.value) add(StatusBarManager.FLAG_CLOCK)
+                if (isHideNotificationIconsEnabled.value) add(StatusBarManager.FLAG_NOTIFICATION_ICONS)
+                if (isHideNotificationAlertsEnabled.value) add(StatusBarManager.FLAG_NOTIFICATION_PEEK)
+            }
 
         if (flags.isNotEmpty()) {
-            com.sameerasw.essentials.utils.StatusBarManager.requestDisable(
-                context,
-                ADVANCED_FLAGS_REQUESTER_ID,
-                flags,
-            )
+            StatusBarManager.requestDisable(context, ADVANCED_FLAGS_REQUESTER_ID, flags)
         } else {
-            com.sameerasw.essentials.utils.StatusBarManager.requestRestore(
-                context,
-                ADVANCED_FLAGS_REQUESTER_ID,
-            )
+            StatusBarManager.requestRestore(context, ADVANCED_FLAGS_REQUESTER_ID)
         }
     }
 }

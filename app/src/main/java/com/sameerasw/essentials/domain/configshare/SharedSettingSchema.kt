@@ -152,7 +152,7 @@ object SharedSettingSchema {
                 "starlink_speed_unit" to choice("auto", "mbps"),
                 "slide_mode" to slideModes,
                 "long_press_action" to GestureAction,
-                "hide_icons" to CsvList(setOf("system", "notifications", "clock")),
+                "hide_icons" to CsvList(setOf("system", "notifications", "clock", "alerts")),
                 "signal_network_modes" to CsvList(networkTypes),
                 "priority_order" to CsvList(islandEntries + IslandPriorityEntries.HIDE_LINE),
                 "hidden_entries" to CsvList(islandEntries),
@@ -206,6 +206,7 @@ object SharedSettingSchema {
             "hide_clock" to Bool,
             "hide_clock_on_launcher" to Bool,
             "hide_notification_icons" to Bool,
+            "hide_notification_alerts" to Bool,
         )
 
     internal val specs: Map<String, SharedSettingSpec> =

@@ -3635,6 +3635,9 @@ class MainViewModel : ViewModel() {
         settingsRepository.putString(SettingsRepository.KEY_PRIVILEGED_MODE, mode.key)
         settingsRepository.putBoolean(SettingsRepository.KEY_USE_ROOT, mode == PrivilegedMode.ROOT)
         refreshPrivilegedMode()
+        viewModelScope.launch(Dispatchers.IO) {
+            com.sameerasw.essentials.utils.StatusBarManager.update(context.applicationContext)
+        }
         check(context)
     }
 
@@ -10159,6 +10162,9 @@ class MainViewModel : ViewModel() {
                 .reloadAutomations()
             ModesRepository.reload()
             viewModelScope.launch(Dispatchers.IO) { ModesController.sync(context.applicationContext) }
+            viewModelScope.launch(Dispatchers.IO) {
+                com.sameerasw.essentials.utils.StatusBarManager.update(context.applicationContext)
+            }
             refreshFreezePickedApps(context, silent = true)
             check(context)
         }

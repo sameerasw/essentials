@@ -48,6 +48,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.StatusBarIconRegistry
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
@@ -705,6 +706,32 @@ fun StatusBarIconSettingsUI(
                     }
                 },
                 modifier = Modifier.highlight("hide_notifications", highlightSetting),
+            )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_notifications_off_24,
+                title = stringResource(R.string.hide_notification_alerts_title),
+                description = stringResource(R.string.hide_notification_alerts_desc),
+                isChecked = viewModel.isHideNotificationAlertsEnabled.value ||
+                    SettingsRepository.ISLAND_HIDE_ICON_ALERTS in viewModel.islandHiddenIcons.value,
+                onCheckedChange = { checked ->
+                    if (!isAdvancedEnabled) {
+                        showAdvancedPermissionSheet = true
+                    } else {
+                        viewModel.setAdvancedFlagEnabled(
+                            context,
+                            StatusBarIconViewModel.PREF_HIDE_NOTIFICATION_ALERTS,
+                            checked,
+                        )
+                    }
+                },
+                enabled = true,
+                onDisabledClick = {
+                    if (!isAdvancedEnabled) {
+                        showAdvancedPermissionSheet = true
+                    }
+                },
+                modifier = Modifier.highlight("hide_notification_alerts", highlightSetting),
             )
         }
 
