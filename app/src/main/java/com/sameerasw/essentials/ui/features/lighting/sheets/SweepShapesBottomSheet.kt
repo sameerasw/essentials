@@ -58,7 +58,7 @@ fun SweepShapesBottomSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     // Loaded selection
-    val initiallySelected = remember { viewModel.edgeLightingSweepSelectedShapes.value }
+    val initiallySelected = remember { viewModel.lighting.sweepSelectedShapes.value }
     var selectedShapes by remember { mutableStateOf(initiallySelected) }
 
     EssentialsBottomSheet(
@@ -144,7 +144,7 @@ fun SweepShapesBottomSheet(
                 Button(
                     onClick = {
                         HapticUtil.performHeavyHaptic(view)
-                        viewModel.saveEdgeLightingSweepSelectedShapes(selectedShapes)
+                        viewModel.lighting.setSweepSelectedShapes(selectedShapes)
                         onDismissRequest()
                     },
                     modifier = Modifier.weight(1f),

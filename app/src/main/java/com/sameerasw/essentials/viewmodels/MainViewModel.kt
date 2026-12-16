@@ -110,6 +110,7 @@ import com.sameerasw.essentials.utils.UpdateNotificationHelper
 import com.sameerasw.essentials.island.service.IslandStatusBarHider
 import com.sameerasw.essentials.utils.overlay.writeTo
 import com.sameerasw.essentials.viewmodels.state.DashSettings
+import com.sameerasw.essentials.viewmodels.state.NotificationLightingSettings
 import com.sameerasw.essentials.viewmodels.state.AmbientMusicGlanceSettings
 import com.sameerasw.essentials.viewmodels.state.ConsciousGateSettings
 import com.sameerasw.essentials.viewmodels.state.KeyboardSettings
@@ -579,8 +580,6 @@ class MainViewModel : ViewModel() {
     val shutUpRestoreMode = mutableStateOf("Notify")
     val shutUpKeyboard = mutableStateOf("")
     val shizukuAuthToken = mutableStateOf("")
-    val edgeLightingSweepSelectedShapes = mutableStateOf<Set<String>>(emptySet())
-
     data class CalendarAccount(
         val id: Long,
         val name: String,
@@ -598,20 +597,7 @@ class MainViewModel : ViewModel() {
     val isDeveloperModeEnabled = mutableStateOf(false)
     val isNotificationPolicyAccessGranted = mutableStateOf(false)
     val skipSilentNotifications = mutableStateOf(true)
-    val notificationLightingStyle = mutableStateOf(NotificationLightingStyle.STROKE)
-    val notificationLightingColorMode = mutableStateOf(NotificationLightingColorMode.SYSTEM)
-    val notificationLightingCustomColor = mutableIntStateOf(0xFF6200EE.toInt()) // Default purple
-    val notificationLightingPulseCount = mutableStateOf(1f)
-    val notificationLightingPulseDuration = mutableStateOf(3000f)
-    val notificationLightingIndicatorX = mutableStateOf(50f) // 0-100 percentage
-    val notificationLightingIndicatorY = mutableStateOf(2f) // 0-100 percentage, default top
-    val notificationLightingIndicatorScale = mutableStateOf(1.0f)
-    val notificationLightingGlowSides =
-        mutableStateOf(setOf(NotificationLightingSide.LEFT, NotificationLightingSide.RIGHT))
-    val notificationLightingSweepPosition = mutableStateOf(NotificationLightingSweepPosition.CENTER)
-    val notificationLightingSweepThickness = mutableFloatStateOf(8f)
-    val notificationLightingSweepRandomShapes = mutableStateOf(false)
-    val notificationLightingSystemMode = mutableIntStateOf(0) // 0: Charging ripple, 1: Auth ripple
+    val lighting = NotificationLightingSettings { settingsRepository }
     val ripple = RippleSettings { settingsRepository }
     val dash = DashSettings { settingsRepository }
     val skipPersistentNotifications = mutableStateOf(false)
@@ -1690,7 +1676,7 @@ class MainViewModel : ViewModel() {
                     }
 
                     SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_SELECTED_SHAPES -> {
-                        edgeLightingSweepSelectedShapes.value =
+                        lighting.sweepSelectedShapes.value =
                             settingsRepository.getEdgeLightingSweepSelectedShapes()
                     }
 
@@ -2132,8 +2118,6 @@ class MainViewModel : ViewModel() {
                 SettingsRepository.KEY_HIDE_GESTURE_BAR_ON_LAUNCHER_ENABLED,
                 false,
             )
-        notificationLightingSystemMode.intValue =
-            settingsRepository.getNotificationLightingSystemMode()
 
         isShutUpAttemptShizukuRestart.value =
             settingsRepository.isShutUpAttemptShizukuRestartEnabled()
@@ -2144,8 +2128,6 @@ class MainViewModel : ViewModel() {
             settingsRepository.getShutUpRestoreMode()
         shizukuAuthToken.value =
             settingsRepository.getShizukuAuthToken()
-        edgeLightingSweepSelectedShapes.value =
-            settingsRepository.getEdgeLightingSweepSelectedShapes()
         isDisableRotationSuggestionEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_DISABLE_ROTATION_SUGGESTION, false)
         isAllowOverlaysInSettingsEnabled.value =
@@ -2394,8 +2376,6 @@ class MainViewModel : ViewModel() {
         skipPersistentNotifications.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_EDGE_LIGHTING_SKIP_PERSISTENT)
 
-        notificationLightingStyle.value = settingsRepository.getNotificationLightingStyle()
-        notificationLightingColorMode.value = settingsRepository.getNotificationLightingColorMode()
         isUseUsageAccess.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_USE_USAGE_ACCESS)
         isHiddenDebuggingSupport.value =
@@ -2409,19 +2389,6 @@ class MainViewModel : ViewModel() {
             isOnboardingCompleted.value &&
             lastShownCounter < com.sameerasw.essentials.BuildConfig.WHATS_NEW_COUNTER
 
-        notificationLightingCustomColor.intValue =
-            settingsRepository.getInt(
-                SettingsRepository.KEY_EDGE_LIGHTING_CUSTOM_COLOR,
-                0xFF6200EE.toInt(),
-            )
-        notificationLightingPulseCount.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_PULSE_COUNT, 1f)
-        notificationLightingPulseDuration.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_PULSE_DURATION, 3000f)
-        notificationLightingIndicatorX.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_X, 50f)
-        notificationLightingIndicatorY.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_Y, 2f)
         isAodEnabled.value = settingsRepository.isAodEnabled()
 
         refreshPrivilegedMode()
@@ -2435,18 +2402,7 @@ class MainViewModel : ViewModel() {
             isRootPermissionGranted.value = false
         }
 
-        notificationLightingIndicatorScale.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_SCALE, 1.0f)
-        notificationLightingGlowSides.value = settingsRepository.getNotificationLightingGlowSides()
-        notificationLightingSweepPosition.value =
-            settingsRepository.getNotificationLightingSweepPosition()
-        notificationLightingSweepThickness.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_THICKNESS, 8f)
-        notificationLightingSweepRandomShapes.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_RANDOM_SHAPES,
-                true,
-            )
+        lighting.load()
         ripple.load()
         dash.load()
 
@@ -5315,50 +5271,8 @@ class MainViewModel : ViewModel() {
             // Permission handling should be done in UI, but we can ensure state consistency here
             return
         }
-        notificationLightingStyle.value = style
+        lighting.style.value = style
         settingsRepository.putString(SettingsRepository.KEY_EDGE_LIGHTING_STYLE, style.name)
-    }
-
-    /**
-     * Executes the set notification lighting system mode operation.
-     *
-     * @param mode [Int] Target mode.
-     * @param context [Context] Target context.
-     */
-    fun setNotificationLightingSystemMode(
-        mode: Int,
-        context: Context,
-    ) {
-        notificationLightingSystemMode.intValue = mode
-        settingsRepository.saveNotificationLightingSystemMode(mode)
-    }
-
-    /**
-     * Executes the set notification lighting color mode operation.
-     *
-     * @param mode [NotificationLightingColorMode] Target mode.
-     * @param context [Context] Target context.
-     */
-    fun setNotificationLightingColorMode(
-        mode: NotificationLightingColorMode,
-        context: Context,
-    ) {
-        notificationLightingColorMode.value = mode
-        settingsRepository.putString(SettingsRepository.KEY_EDGE_LIGHTING_COLOR_MODE, mode.name)
-    }
-
-    /**
-     * Executes the set notification lighting custom color operation.
-     *
-     * @param color [Int] Target color.
-     * @param context [Context] Target context.
-     */
-    fun setNotificationLightingCustomColor(
-        color: Int,
-        context: Context,
-    ) {
-        notificationLightingCustomColor.intValue = color
-        settingsRepository.putInt(SettingsRepository.KEY_EDGE_LIGHTING_CUSTOM_COLOR, color)
     }
 
     /**
@@ -7932,34 +7846,6 @@ class MainViewModel : ViewModel() {
     }
 
     /**
-     * Executes the save notification lighting pulse count operation.
-     *
-     * @param context [Context] Target context.
-     * @param count [Float] Target count.
-     */
-    fun saveNotificationLightingPulseCount(
-        context: Context,
-        count: Float,
-    ) {
-        notificationLightingPulseCount.value = count
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_PULSE_COUNT, count)
-    }
-
-    /**
-     * Executes the save notification lighting pulse duration operation.
-     *
-     * @param context [Context] Target context.
-     * @param duration [Float] Target duration.
-     */
-    fun saveNotificationLightingPulseDuration(
-        context: Context,
-        duration: Float,
-    ) {
-        notificationLightingPulseDuration.value = duration
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_PULSE_DURATION, duration)
-    }
-
-    /**
      * Executes the set flashlight pulse enabled operation.
      *
      * @param enabled [Boolean] Target enabled.
@@ -8071,22 +7957,22 @@ class MainViewModel : ViewModel() {
         putExtra("stroke_thickness_dp", thickness)
         putExtra("is_preview", isPreview)
         putExtra("ignore_screen_state", true)
-        putExtra("style", (styleOverride ?: notificationLightingStyle.value).name)
-        putExtra("color_mode", notificationLightingColorMode.value.name)
-        putExtra("custom_color", notificationLightingCustomColor.intValue)
-        putExtra("pulse_count", notificationLightingPulseCount.value.toInt())
-        putExtra("pulse_duration", notificationLightingPulseDuration.value.toLong())
+        putExtra("style", (styleOverride ?: lighting.style.value).name)
+        putExtra("color_mode", lighting.colorMode.value.name)
+        putExtra("custom_color", lighting.customColor.intValue)
+        putExtra("pulse_count", lighting.pulseCount.value.toInt())
+        putExtra("pulse_duration", lighting.pulseDuration.value.toLong())
         putExtra(
             "glow_sides",
-            notificationLightingGlowSides.value.map { it.name }.toTypedArray(),
+            lighting.glowSides.value.map { it.name }.toTypedArray(),
         )
-        putExtra("indicator_x", notificationLightingIndicatorX.value)
-        putExtra("indicator_y", notificationLightingIndicatorY.value)
-        putExtra("indicator_scale", notificationLightingIndicatorScale.value)
-        putExtra("sweep_position", notificationLightingSweepPosition.value.name)
-        putExtra("sweep_thickness", notificationLightingSweepThickness.floatValue)
-        putExtra("random_shapes", notificationLightingSweepRandomShapes.value)
-        putExtra("system_lighting_mode", notificationLightingSystemMode.intValue)
+        putExtra("indicator_x", lighting.indicatorX.value)
+        putExtra("indicator_y", lighting.indicatorY.value)
+        putExtra("indicator_scale", lighting.indicatorScale.value)
+        putExtra("sweep_position", lighting.sweepPosition.value.name)
+        putExtra("sweep_thickness", lighting.sweepThickness.floatValue)
+        putExtra("random_shapes", lighting.sweepRandomShapes.value)
+        putExtra("system_lighting_mode", lighting.systemMode.intValue)
         ripple.toConfig().writeTo(this)
         dash.toConfig().writeTo(this)
     }
@@ -8097,7 +7983,7 @@ class MainViewModel : ViewModel() {
      * @param context [Context] Target context.
      */
     fun triggerNotificationLighting(context: Context) {
-        if (notificationLightingStyle.value == NotificationLightingStyle.SYSTEM) {
+        if (lighting.style.value == NotificationLightingStyle.SYSTEM) {
             triggerNotificationLightingSystem(context)
             return
         }
@@ -8136,13 +8022,13 @@ class MainViewModel : ViewModel() {
         val centerY = heightPx / 2
 
         val command =
-            if (notificationLightingSystemMode.intValue == 0) {
+            if (lighting.systemMode.intValue == 0) {
                 "cmd statusbar charging-ripple"
-            } else if (notificationLightingSystemMode.intValue == 1) {
+            } else if (lighting.systemMode.intValue == 1) {
                 "cmd statusbar auth-ripple custom $centerX $centerY"
             } else {
-                val posX = (notificationLightingIndicatorX.value / 100f * widthPx).toInt()
-                val posY = (notificationLightingIndicatorY.value / 100f * heightPx).toInt()
+                val posX = (lighting.indicatorX.value / 100f * widthPx).toInt()
+                val posY = (lighting.indicatorY.value / 100f * heightPx).toInt()
                 "cmd statusbar auth-ripple custom $posX $posY"
             }
 
@@ -8258,9 +8144,9 @@ class MainViewModel : ViewModel() {
         y: Float,
         scale: Float,
     ) {
-        notificationLightingIndicatorX.value = x
-        notificationLightingIndicatorY.value = y
-        notificationLightingIndicatorScale.value = scale
+        lighting.indicatorX.value = x
+        lighting.indicatorY.value = y
+        lighting.indicatorScale.value = scale
 
         try {
             val intent =
@@ -8302,8 +8188,8 @@ class MainViewModel : ViewModel() {
         position: NotificationLightingSweepPosition,
         thickness: Float,
     ) {
-        notificationLightingSweepPosition.value = position
-        notificationLightingSweepThickness.floatValue = thickness
+        lighting.sweepPosition.value = position
+        lighting.sweepThickness.floatValue = thickness
 
         try {
             val intent =
@@ -9584,111 +9470,6 @@ class MainViewModel : ViewModel() {
                 SecurityReceiver.REQUESTER_NOTIFICATION_INTERACTIONS,
             )
         }
-    }
-
-    /**
-     * Executes the set notification lighting glow sides operation.
-     *
-     * @param sides [Set<NotificationLightingSide>] Target sides.
-     * @param context [Context] Target context.
-     */
-    fun setNotificationLightingGlowSides(
-        sides: Set<NotificationLightingSide>,
-        context: Context,
-    ) {
-        notificationLightingGlowSides.value = sides
-        settingsRepository.saveNotificationLightingGlowSides(sides)
-    }
-
-    /**
-     * Executes the save notification lighting indicator x operation.
-     *
-     * @param context [Context] Target context.
-     * @param x [Float] Target x.
-     */
-    fun saveNotificationLightingIndicatorX(
-        context: Context,
-        x: Float,
-    ) {
-        notificationLightingIndicatorX.value = x
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_X, x)
-    }
-
-    /**
-     * Executes the save notification lighting indicator y operation.
-     *
-     * @param context [Context] Target context.
-     * @param y [Float] Target y.
-     */
-    fun saveNotificationLightingIndicatorY(
-        context: Context,
-        y: Float,
-    ) {
-        notificationLightingIndicatorY.value = y
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_Y, y)
-    }
-
-    /**
-     * Executes the save notification lighting indicator scale operation.
-     *
-     * @param context [Context] Target context.
-     * @param scale [Float] Target scale.
-     */
-    fun saveNotificationLightingIndicatorScale(
-        context: Context,
-        scale: Float,
-    ) {
-        notificationLightingIndicatorScale.value = scale
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_SCALE, scale)
-    }
-
-    fun setNotificationLightingSweepPosition(
-        position: NotificationLightingSweepPosition,
-        context: Context,
-    ) {
-        notificationLightingSweepPosition.value = position
-        settingsRepository.saveNotificationLightingSweepPosition(position)
-    }
-
-    /**
-     * Executes the save notification lighting sweep thickness operation.
-     *
-     * @param context [Context] Target context.
-     * @param thickness [Float] Target thickness.
-     */
-    fun saveNotificationLightingSweepThickness(
-        context: Context,
-        thickness: Float,
-    ) {
-        notificationLightingSweepThickness.floatValue = thickness
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_THICKNESS, thickness)
-    }
-
-    /**
-     * Executes the save notification lighting sweep random shapes operation.
-     *
-     * @param context [Context] Target context.
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun saveNotificationLightingSweepRandomShapes(
-        context: Context,
-        enabled: Boolean,
-    ) {
-        notificationLightingSweepRandomShapes.value = enabled
-        settingsRepository.putBoolean(
-            SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_RANDOM_SHAPES,
-            enabled,
-        )
-    }
-
-    /**
-     * Executes the save edge lighting sweep selected shapes operation.
-     *
-     * @param shapes [Set<String>] Target shapes.
-     */
-    fun saveEdgeLightingSweepSelectedShapes(shapes: Set<String>) {
-        edgeLightingSweepSelectedShapes.value = shapes
-        settingsRepository.saveEdgeLightingSweepSelectedShapes(shapes)
     }
 
     /**
