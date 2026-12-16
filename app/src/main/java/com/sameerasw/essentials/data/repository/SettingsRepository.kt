@@ -57,15 +57,17 @@ class SettingsRepository(
 ) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    private val gson = Gson()
+    private val gson = sharedGson
 
     init {
-        migrateUsageAccessKey()
-        migrateRemapStringToAction()
-        migratePixelSearchbarType()
-        migrateDebugUiMarginOverlayReset()
-        removeLegacyStatusBarAwareWidth()
-        migrateWallpaperAlbumArtFromAod()
+        if (migrationsDone.compareAndSet(false, true)) {
+            migrateUsageAccessKey()
+            migrateRemapStringToAction()
+            migratePixelSearchbarType()
+            migrateDebugUiMarginOverlayReset()
+            removeLegacyStatusBarAwareWidth()
+            migrateWallpaperAlbumArtFromAod()
+        }
     }
 
     private fun migrateWallpaperAlbumArtFromAod() {
@@ -224,6 +226,9 @@ class SettingsRepository(
     }
 
     companion object {
+        private val sharedGson = Gson()
+        private val migrationsDone = java.util.concurrent.atomic.AtomicBoolean(false)
+
         const val PREFS_NAME = "essentials_prefs"
 
         @Volatile

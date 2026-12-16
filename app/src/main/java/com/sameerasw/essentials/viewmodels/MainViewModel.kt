@@ -110,6 +110,10 @@ import com.sameerasw.essentials.utils.UpdateNotificationHelper
 import com.sameerasw.essentials.island.service.IslandStatusBarHider
 import com.sameerasw.essentials.utils.overlay.writeTo
 import com.sameerasw.essentials.viewmodels.state.DashSettings
+import com.sameerasw.essentials.viewmodels.state.NotificationLightingSettings
+import com.sameerasw.essentials.viewmodels.state.AmbientMusicGlanceSettings
+import com.sameerasw.essentials.viewmodels.state.ConsciousGateSettings
+import com.sameerasw.essentials.viewmodels.state.KeyboardSettings
 import com.sameerasw.essentials.viewmodels.state.RippleSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -576,8 +580,6 @@ class MainViewModel : ViewModel() {
     val shutUpRestoreMode = mutableStateOf("Notify")
     val shutUpKeyboard = mutableStateOf("")
     val shizukuAuthToken = mutableStateOf("")
-    val edgeLightingSweepSelectedShapes = mutableStateOf<Set<String>>(emptySet())
-
     data class CalendarAccount(
         val id: Long,
         val name: String,
@@ -595,31 +597,13 @@ class MainViewModel : ViewModel() {
     val isDeveloperModeEnabled = mutableStateOf(false)
     val isNotificationPolicyAccessGranted = mutableStateOf(false)
     val skipSilentNotifications = mutableStateOf(true)
-    val notificationLightingStyle = mutableStateOf(NotificationLightingStyle.STROKE)
-    val notificationLightingColorMode = mutableStateOf(NotificationLightingColorMode.SYSTEM)
-    val notificationLightingCustomColor = mutableIntStateOf(0xFF6200EE.toInt()) // Default purple
-    val notificationLightingPulseCount = mutableStateOf(1f)
-    val notificationLightingPulseDuration = mutableStateOf(3000f)
-    val notificationLightingIndicatorX = mutableStateOf(50f) // 0-100 percentage
-    val notificationLightingIndicatorY = mutableStateOf(2f) // 0-100 percentage, default top
-    val notificationLightingIndicatorScale = mutableStateOf(1.0f)
-    val notificationLightingGlowSides =
-        mutableStateOf(setOf(NotificationLightingSide.LEFT, NotificationLightingSide.RIGHT))
-    val notificationLightingSweepPosition = mutableStateOf(NotificationLightingSweepPosition.CENTER)
-    val notificationLightingSweepThickness = mutableFloatStateOf(8f)
-    val notificationLightingSweepRandomShapes = mutableStateOf(false)
-    val notificationLightingSystemMode = mutableIntStateOf(0) // 0: Charging ripple, 1: Auth ripple
+    val lighting = NotificationLightingSettings { settingsRepository }
     val ripple = RippleSettings { settingsRepository }
     val dash = DashSettings { settingsRepository }
     val skipPersistentNotifications = mutableStateOf(false)
     val isAppLockEnabled = mutableStateOf(false)
     val appLockAutoLockDelayIndex = mutableIntStateOf(0)
-    val isConsciousGateEnabled = mutableStateOf(false)
-    val consciousGateDelaySeconds = mutableIntStateOf(5)
-    val consciousGateReappearMinutes = mutableIntStateOf(0)
-    val isConsciousGateFeelEverySecondEnabled = mutableStateOf(false)
-    val consciousGateTitle = mutableStateOf("")
-    val consciousGateMessage = mutableStateOf("")
+    val consciousGate = ConsciousGateSettings { settingsRepository }
     val isUseUsageAccess = mutableStateOf(false)
     val isHiddenDebuggingSupport = mutableStateOf(false)
     val isFreezeWhenLockedEnabled = mutableStateOf(false)
@@ -683,18 +667,7 @@ class MainViewModel : ViewModel() {
     val isPowerSaveModeEnabled = mutableStateOf(false)
     private var powerSaveReceiver: BroadcastReceiver? = null
 
-    // Keyboard Customization
-    val keyboardHeight = mutableFloatStateOf(54f)
-    val keyboardBottomPadding = mutableFloatStateOf(0f)
-    val keyboardRoundness = mutableFloatStateOf(24f)
-    val isKeyboardHapticsEnabled = mutableStateOf(true)
-    val isKeyboardFunctionsBottom = mutableStateOf(false)
-    val keyboardFunctionsPadding = mutableFloatStateOf(0f)
-    val keyboardHapticStrength = mutableFloatStateOf(0.5f)
-    val keyboardShape = mutableIntStateOf(0) // 0=Round, 1=Flat, 2=Inverse
-    val isKeyboardAlwaysDark = mutableStateOf(false)
-    val isKeyboardPitchBlack = mutableStateOf(false)
-    val isKeyboardClipboardEnabled = mutableStateOf(true)
+    val keyboard = KeyboardSettings { settingsRepository }
     val isKeyboardEnabled = mutableStateOf(false)
     val isKeyboardSelected = mutableStateOf(false)
     val isWriteSettingsEnabled = mutableStateOf(false)
@@ -705,11 +678,11 @@ class MainViewModel : ViewModel() {
     val isUserDictionaryEnabled = mutableStateOf(false)
     val userDictionaryWords = mutableStateOf<Map<String, Long>>(emptyMap())
     val isUserDictionarySheetVisible = mutableStateOf(false)
-    val isLongPressSymbolsEnabled = mutableStateOf(false)
-    val isAccentedCharactersEnabled = mutableStateOf(false)
     val isTextSnippetsEnabled = mutableStateOf(false)
     val snippetPrefix = mutableStateOf(";")
     val textSnippets = mutableStateOf<List<Snippet>>(emptyList())
+
+    val ambientGlance = AmbientMusicGlanceSettings { settingsRepository }
 
     // AirSync Bridge
     val isAirSyncConnectionEnabled = mutableStateOf(false)
@@ -719,15 +692,6 @@ class MainViewModel : ViewModel() {
     val isMacConnected = mutableStateOf(false)
     val batteryWidgetMaxDevices = mutableIntStateOf(8)
     val isBatteryWidgetBackgroundEnabled = mutableStateOf(true)
-    val isAmbientMusicGlanceDockedModeEnabled = mutableStateOf(false)
-    val isAmbientMusicGlanceRandomShapesEnabled = mutableStateOf(false)
-    val ambientMusicGlanceAlbumArtMode = mutableStateOf("default")
-    val ambientMusicGlanceClockSize = mutableIntStateOf(80)
-    val ambientMusicGlanceClockWeight = mutableIntStateOf(400)
-    val ambientMusicGlanceClockWidth = mutableIntStateOf(100)
-    val ambientMusicGlanceClockRoundness = mutableIntStateOf(50)
-    val isAmbientMusicGlanceForceFillWhileChargingEnabled = mutableStateOf(false)
-    val isAmbientMusicGlanceRespectNotificationsEnabled = mutableStateOf(true)
     val scaleAnimationsMode = mutableStateOf("default")
     val isTouchSensitivityEnabled = mutableStateOf(false)
     val isAutoRotateEnabled = mutableStateOf(false)
@@ -1375,57 +1339,7 @@ class MainViewModel : ViewModel() {
                             settingsRepository.isSecureSensitiveTilesEnabled()
                     }
 
-                    SettingsRepository.KEY_KEYBOARD_HEIGHT ->
-                        keyboardHeight.floatValue =
-                            settingsRepository.getFloat(key, 54f)
-
-                    SettingsRepository.KEY_KEYBOARD_BOTTOM_PADDING ->
-                        keyboardBottomPadding.floatValue =
-                            settingsRepository.getFloat(key, 0f)
-
-                    SettingsRepository.KEY_KEYBOARD_ROUNDNESS ->
-                        keyboardRoundness.floatValue =
-                            settingsRepository.getFloat(key, 24f)
-
-                    SettingsRepository.KEY_KEYBOARD_HAPTICS_ENABLED ->
-                        isKeyboardHapticsEnabled.value =
-                            settingsRepository.getBoolean(key)
-
-                    SettingsRepository.KEY_KEYBOARD_FUNCTIONS_BOTTOM ->
-                        isKeyboardFunctionsBottom.value =
-                            settingsRepository.getBoolean(key)
-
-                    SettingsRepository.KEY_KEYBOARD_FUNCTIONS_PADDING ->
-                        keyboardFunctionsPadding.floatValue =
-                            settingsRepository.getFloat(key, 0f)
-
-                    SettingsRepository.KEY_KEYBOARD_HAPTIC_STRENGTH ->
-                        keyboardHapticStrength.floatValue =
-                            settingsRepository.getFloat(key, 0.5f)
-
-                    SettingsRepository.KEY_KEYBOARD_SHAPE ->
-                        keyboardShape.intValue =
-                            settingsRepository.getInt(key, 0)
-
-                    SettingsRepository.KEY_KEYBOARD_ALWAYS_DARK ->
-                        isKeyboardAlwaysDark.value =
-                            settingsRepository.getBoolean(key, false)
-
-                    SettingsRepository.KEY_KEYBOARD_PITCH_BLACK ->
-                        isKeyboardPitchBlack.value =
-                            settingsRepository.getBoolean(key, false)
-
-                    SettingsRepository.KEY_KEYBOARD_CLIPBOARD_ENABLED ->
-                        isKeyboardClipboardEnabled.value =
-                            settingsRepository.getBoolean(key, true)
-
-                    SettingsRepository.KEY_KEYBOARD_LONG_PRESS_SYMBOLS ->
-                        isLongPressSymbolsEnabled.value =
-                            settingsRepository.getBoolean(key, false)
-
-                    SettingsRepository.KEY_KEYBOARD_ACCENTED_CHARACTERS ->
-                        isAccentedCharactersEnabled.value =
-                            settingsRepository.getBoolean(key, false)
+                    in KeyboardSettings.KEYS -> keyboard.load()
 
                     SettingsRepository.KEY_AIRSYNC_CONNECTION_ENABLED ->
                         isAirSyncConnectionEnabled.value =
@@ -1479,14 +1393,9 @@ class MainViewModel : ViewModel() {
                         isLikeSongAodOverlayEnabled.value = settingsRepository.getBoolean(key)
                     }
 
-                    SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_ENABLED -> {
-                        isAmbientMusicGlanceEnabled.value = settingsRepository.getBoolean(key)
-                    }
-
-                    SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_DOCKED_MODE -> {
-                        isAmbientMusicGlanceDockedModeEnabled.value =
-                            settingsRepository.getBoolean(key)
-                    }
+                    SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_ENABLED,
+                    SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_DOCKED_MODE,
+                    -> ambientGlance.load()
 
                     SettingsRepository.KEY_CALENDAR_SYNC_ENABLED -> {
                         isCalendarSyncEnabled.value = settingsRepository.getBoolean(key)
@@ -1767,7 +1676,7 @@ class MainViewModel : ViewModel() {
                     }
 
                     SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_SELECTED_SHAPES -> {
-                        edgeLightingSweepSelectedShapes.value =
+                        lighting.sweepSelectedShapes.value =
                             settingsRepository.getEdgeLightingSweepSelectedShapes()
                     }
 
@@ -2030,6 +1939,124 @@ class MainViewModel : ViewModel() {
         }
     }
 
+    private var settingsObserversRegistered = false
+
+    private fun registerSettingsObservers(context: Context) {
+        if (settingsObserversRegistered) return
+        settingsObserversRegistered = true
+        context.contentResolver.registerContentObserver(
+            Settings.System.getUriFor(Settings.System.FONT_SCALE),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor("font_weight_adjustment"),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Global.getUriFor(Settings.Global.TRANSITION_ANIMATION_SCALE),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Global.getUriFor(Settings.Global.WINDOW_ANIMATION_SCALE),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor("display_density_forced"),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.System.getUriFor("peak_refresh_rate"),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.System.getUriFor("min_refresh_rate"),
+            false,
+            contentObserver,
+        )
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("doze_always_on"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("sysui_qs_tiles"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            // This might fail on Android 14+ for some system keys
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor("battery_saver_constants"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor("audio_safe_volume_state"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor("low_power_trigger_level"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("show_notification_snooze"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor("notification_snooze_options"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     /**
      * Executes the check operation.
      *
@@ -2091,8 +2118,6 @@ class MainViewModel : ViewModel() {
                 SettingsRepository.KEY_HIDE_GESTURE_BAR_ON_LAUNCHER_ENABLED,
                 false,
             )
-        notificationLightingSystemMode.intValue =
-            settingsRepository.getNotificationLightingSystemMode()
 
         isShutUpAttemptShizukuRestart.value =
             settingsRepository.isShutUpAttemptShizukuRestartEnabled()
@@ -2103,8 +2128,6 @@ class MainViewModel : ViewModel() {
             settingsRepository.getShutUpRestoreMode()
         shizukuAuthToken.value =
             settingsRepository.getShizukuAuthToken()
-        edgeLightingSweepSelectedShapes.value =
-            settingsRepository.getEdgeLightingSweepSelectedShapes()
         isDisableRotationSuggestionEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_DISABLE_ROTATION_SUGGESTION, false)
         isAllowOverlaysInSettingsEnabled.value =
@@ -2267,117 +2290,7 @@ class MainViewModel : ViewModel() {
         isBluetoothPermissionGranted.value = PermissionUtils.hasBluetoothPermission(context)
         isStoragePermissionGranted.value = PermissionUtils.hasManageExternalStoragePermission(context)
 
-        context.contentResolver.registerContentObserver(
-            Settings.System.getUriFor(Settings.System.FONT_SCALE),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Secure.getUriFor("font_weight_adjustment"),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Global.getUriFor(Settings.Global.TRANSITION_ANIMATION_SCALE),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Global.getUriFor(Settings.Global.WINDOW_ANIMATION_SCALE),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Secure.getUriFor("display_density_forced"),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.System.getUriFor("peak_refresh_rate"),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.System.getUriFor("min_refresh_rate"),
-            false,
-            contentObserver,
-        )
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Secure.getUriFor("doze_always_on"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Secure.getUriFor("sysui_qs_tiles"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            // This might fail on Android 14+ for some system keys
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Global.getUriFor("battery_saver_constants"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Global.getUriFor("audio_safe_volume_state"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Global.getUriFor("low_power_trigger_level"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Secure.getUriFor("show_notification_snooze"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Global.getUriFor("notification_snooze_options"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+        registerSettingsObservers(context)
 
         loadBatterySaverConstants(context)
         syncAudioSafeVolumeState(context)
@@ -2463,8 +2376,6 @@ class MainViewModel : ViewModel() {
         skipPersistentNotifications.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_EDGE_LIGHTING_SKIP_PERSISTENT)
 
-        notificationLightingStyle.value = settingsRepository.getNotificationLightingStyle()
-        notificationLightingColorMode.value = settingsRepository.getNotificationLightingColorMode()
         isUseUsageAccess.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_USE_USAGE_ACCESS)
         isHiddenDebuggingSupport.value =
@@ -2478,19 +2389,6 @@ class MainViewModel : ViewModel() {
             isOnboardingCompleted.value &&
             lastShownCounter < com.sameerasw.essentials.BuildConfig.WHATS_NEW_COUNTER
 
-        notificationLightingCustomColor.intValue =
-            settingsRepository.getInt(
-                SettingsRepository.KEY_EDGE_LIGHTING_CUSTOM_COLOR,
-                0xFF6200EE.toInt(),
-            )
-        notificationLightingPulseCount.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_PULSE_COUNT, 1f)
-        notificationLightingPulseDuration.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_PULSE_DURATION, 3000f)
-        notificationLightingIndicatorX.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_X, 50f)
-        notificationLightingIndicatorY.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_Y, 2f)
         isAodEnabled.value = settingsRepository.isAodEnabled()
 
         refreshPrivilegedMode()
@@ -2504,18 +2402,7 @@ class MainViewModel : ViewModel() {
             isRootPermissionGranted.value = false
         }
 
-        notificationLightingIndicatorScale.value =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_SCALE, 1.0f)
-        notificationLightingGlowSides.value = settingsRepository.getNotificationLightingGlowSides()
-        notificationLightingSweepPosition.value =
-            settingsRepository.getNotificationLightingSweepPosition()
-        notificationLightingSweepThickness.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_THICKNESS, 8f)
-        notificationLightingSweepRandomShapes.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_RANDOM_SHAPES,
-                true,
-            )
+        lighting.load()
         ripple.load()
         dash.load()
 
@@ -2944,36 +2831,9 @@ class MainViewModel : ViewModel() {
         isShowLegacyFeatures.value = settingsRepository.isShowLegacyFeatures()
         isSecureSensitiveTilesEnabled.value = settingsRepository.isSecureSensitiveTilesEnabled()
 
-        keyboardHeight.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_HEIGHT, 54f)
-        keyboardBottomPadding.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_BOTTOM_PADDING, 0f)
-        keyboardRoundness.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_ROUNDNESS, 24f)
-        isKeyboardHapticsEnabled.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_HAPTICS_ENABLED, true)
-        isKeyboardFunctionsBottom.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_FUNCTIONS_BOTTOM, false)
-        keyboardFunctionsPadding.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_FUNCTIONS_PADDING, 0f)
-        keyboardHapticStrength.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_HAPTIC_STRENGTH, 0.5f)
-        keyboardShape.intValue = settingsRepository.getInt(SettingsRepository.KEY_KEYBOARD_SHAPE, 0)
-        isKeyboardAlwaysDark.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_ALWAYS_DARK, false)
-        isKeyboardPitchBlack.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_PITCH_BLACK, false)
-        isKeyboardClipboardEnabled.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_CLIPBOARD_ENABLED, true)
+        keyboard.load()
         isUserDictionaryEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_USER_DICTIONARY_ENABLED, false)
-        isLongPressSymbolsEnabled.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_LONG_PRESS_SYMBOLS, false)
-        isAccentedCharactersEnabled.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_KEYBOARD_ACCENTED_CHARACTERS,
-                false,
-            )
 
         isAirSyncConnectionEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_AIRSYNC_CONNECTION_ENABLED)
@@ -3034,13 +2894,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_APP_LOCK_ENABLED)
         appLockAutoLockDelayIndex.intValue =
             settingsRepository.getInt(SettingsRepository.KEY_APP_LOCK_AUTO_LOCK_DELAY_INDEX, 0)
-        isConsciousGateEnabled.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_CONSCIOUS_GATE_ENABLED)
-        consciousGateDelaySeconds.intValue = settingsRepository.getConsciousGateDelaySeconds()
-        consciousGateReappearMinutes.intValue = settingsRepository.getConsciousGateReappearMinutes()
-        isConsciousGateFeelEverySecondEnabled.value = settingsRepository.getConsciousGateFeelEverySecond()
-        consciousGateTitle.value = settingsRepository.getConsciousGateTitle(context)
-        consciousGateMessage.value = settingsRepository.getConsciousGateMessage(context)
+        consciousGate.load(context)
         isFreezeWhenLockedEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_WHEN_LOCKED_ENABLED)
         isFreezeDontFreezeActiveAppsEnabled.value =
@@ -3097,33 +2951,7 @@ class MainViewModel : ViewModel() {
                 SettingsRepository.KEY_LIKE_SONG_AOD_OVERLAY_ENABLED,
                 false,
             )
-        isAmbientMusicGlanceEnabled.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_ENABLED,
-                false,
-            )
-        isAmbientMusicGlanceDockedModeEnabled.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_DOCKED_MODE,
-                false,
-            )
-        isAmbientMusicGlanceRandomShapesEnabled.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_RANDOM_SHAPES,
-                false,
-            )
-        ambientMusicGlanceAlbumArtMode.value =
-            settingsRepository.getAmbientMusicGlanceAlbumArtMode()
-        ambientMusicGlanceClockSize.intValue = settingsRepository.getAmbientMusicGlanceClockSize()
-        ambientMusicGlanceClockWeight.intValue =
-            settingsRepository.getAmbientMusicGlanceClockWeight()
-        ambientMusicGlanceClockWidth.intValue = settingsRepository.getAmbientMusicGlanceClockWidth()
-        ambientMusicGlanceClockRoundness.intValue =
-            settingsRepository.getAmbientMusicGlanceClockRoundness()
-        isAmbientMusicGlanceForceFillWhileChargingEnabled.value =
-            settingsRepository.isAmbientMusicGlanceForceFillWhileChargingEnabled()
-        isAmbientMusicGlanceRespectNotificationsEnabled.value =
-            settingsRepository.isAmbientMusicGlanceRespectNotificationsEnabled()
+        ambientGlance.load()
         isCalendarSyncEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_CALENDAR_SYNC_ENABLED, false)
         isNotificationSyncEnabled.value =
@@ -3657,34 +3485,6 @@ class MainViewModel : ViewModel() {
     ) {
         isUserDictionaryEnabled.value = enabled
         settingsRepository.setUserDictionaryEnabled(enabled)
-    }
-
-    /**
-     * Executes the set long press symbols enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setLongPressSymbolsEnabled(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isLongPressSymbolsEnabled.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_LONG_PRESS_SYMBOLS, enabled)
-    }
-
-    /**
-     * Executes the set accented characters enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setAccentedCharactersEnabled(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isAccentedCharactersEnabled.value = enabled
-        settingsRepository.setAccentedCharactersEnabled(enabled)
     }
 
     /**
@@ -5471,50 +5271,8 @@ class MainViewModel : ViewModel() {
             // Permission handling should be done in UI, but we can ensure state consistency here
             return
         }
-        notificationLightingStyle.value = style
+        lighting.style.value = style
         settingsRepository.putString(SettingsRepository.KEY_EDGE_LIGHTING_STYLE, style.name)
-    }
-
-    /**
-     * Executes the set notification lighting system mode operation.
-     *
-     * @param mode [Int] Target mode.
-     * @param context [Context] Target context.
-     */
-    fun setNotificationLightingSystemMode(
-        mode: Int,
-        context: Context,
-    ) {
-        notificationLightingSystemMode.intValue = mode
-        settingsRepository.saveNotificationLightingSystemMode(mode)
-    }
-
-    /**
-     * Executes the set notification lighting color mode operation.
-     *
-     * @param mode [NotificationLightingColorMode] Target mode.
-     * @param context [Context] Target context.
-     */
-    fun setNotificationLightingColorMode(
-        mode: NotificationLightingColorMode,
-        context: Context,
-    ) {
-        notificationLightingColorMode.value = mode
-        settingsRepository.putString(SettingsRepository.KEY_EDGE_LIGHTING_COLOR_MODE, mode.name)
-    }
-
-    /**
-     * Executes the set notification lighting custom color operation.
-     *
-     * @param color [Int] Target color.
-     * @param context [Context] Target context.
-     */
-    fun setNotificationLightingCustomColor(
-        color: Int,
-        context: Context,
-    ) {
-        notificationLightingCustomColor.intValue = color
-        settingsRepository.putInt(SettingsRepository.KEY_EDGE_LIGHTING_CUSTOM_COLOR, color)
     }
 
     /**
@@ -7373,34 +7131,9 @@ class MainViewModel : ViewModel() {
         enabled: Boolean,
         context: Context,
     ) {
-        isConsciousGateEnabled.value = enabled
+        consciousGate.enabled.value = enabled
         settingsRepository.putBoolean(SettingsRepository.KEY_CONSCIOUS_GATE_ENABLED, enabled)
         updateAppDetectionService(context)
-    }
-
-    fun setConsciousGateDelaySeconds(seconds: Int) {
-        consciousGateDelaySeconds.intValue = seconds
-        settingsRepository.setConsciousGateDelaySeconds(seconds)
-    }
-
-    fun setConsciousGateReappearMinutes(minutes: Int) {
-        consciousGateReappearMinutes.intValue = minutes
-        settingsRepository.setConsciousGateReappearMinutes(minutes)
-    }
-
-    fun setConsciousGateFeelEverySecondEnabled(enabled: Boolean) {
-        isConsciousGateFeelEverySecondEnabled.value = enabled
-        settingsRepository.setConsciousGateFeelEverySecond(enabled)
-    }
-
-    fun setConsciousGateTitle(title: String) {
-        consciousGateTitle.value = title
-        settingsRepository.setConsciousGateTitle(title)
-    }
-
-    fun setConsciousGateMessage(message: String) {
-        consciousGateMessage.value = message
-        settingsRepository.setConsciousGateMessage(message)
     }
 
     /**
@@ -7450,101 +7183,6 @@ class MainViewModel : ViewModel() {
     fun setLikeSongAodOverlayEnabled(enabled: Boolean) {
         isLikeSongAodOverlayEnabled.value = enabled
         settingsRepository.putBoolean(SettingsRepository.KEY_LIKE_SONG_AOD_OVERLAY_ENABLED, enabled)
-    }
-
-    val isAmbientMusicGlanceEnabled = mutableStateOf(false)
-
-    /**
-     * Executes the set ambient music glance enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceEnabled.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_ENABLED, enabled)
-    }
-
-    /**
-     * Executes the set ambient music glance random shapes enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceRandomShapesEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceRandomShapesEnabled.value = enabled
-        settingsRepository.putBoolean(
-            SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_RANDOM_SHAPES,
-            enabled,
-        )
-    }
-
-    /**
-     * Executes the set ambient music glance album art mode operation.
-     *
-     * @param mode [String] Target mode.
-     */
-    fun setAmbientMusicGlanceAlbumArtMode(mode: String) {
-        ambientMusicGlanceAlbumArtMode.value = mode
-        settingsRepository.setAmbientMusicGlanceAlbumArtMode(mode)
-    }
-
-    /**
-     * Executes the set ambient music glance clock size operation.
-     *
-     * @param size [Int] Target size.
-     */
-    fun setAmbientMusicGlanceClockSize(size: Int) {
-        ambientMusicGlanceClockSize.intValue = size
-        settingsRepository.setAmbientMusicGlanceClockSize(size)
-    }
-
-    /**
-     * Executes the set ambient music glance clock weight operation.
-     *
-     * @param weight [Int] Target weight.
-     */
-    fun setAmbientMusicGlanceClockWeight(weight: Int) {
-        ambientMusicGlanceClockWeight.intValue = weight
-        settingsRepository.setAmbientMusicGlanceClockWeight(weight)
-    }
-
-    /**
-     * Executes the set ambient music glance clock width operation.
-     *
-     * @param width [Int] Target width.
-     */
-    fun setAmbientMusicGlanceClockWidth(width: Int) {
-        ambientMusicGlanceClockWidth.intValue = width
-        settingsRepository.setAmbientMusicGlanceClockWidth(width)
-    }
-
-    /**
-     * Executes the set ambient music glance clock roundness operation.
-     *
-     * @param roundness [Int] Target roundness.
-     */
-    fun setAmbientMusicGlanceClockRoundness(roundness: Int) {
-        ambientMusicGlanceClockRoundness.intValue = roundness
-        settingsRepository.setAmbientMusicGlanceClockRoundness(roundness)
-    }
-
-    /**
-     * Executes the set ambient music glance force fill while charging enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceForceFillWhileChargingEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceForceFillWhileChargingEnabled.value = enabled
-        settingsRepository.setAmbientMusicGlanceForceFillWhileChargingEnabled(enabled)
-    }
-
-    /**
-     * Executes the set ambient music glance respect notifications enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceRespectNotificationsEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceRespectNotificationsEnabled.value = enabled
-        settingsRepository.setAmbientMusicGlanceRespectNotificationsEnabled(enabled)
     }
 
     /**
@@ -7985,19 +7623,6 @@ class MainViewModel : ViewModel() {
     }
 
     /**
-     * Executes the set ambient music glance docked mode enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceDockedModeEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceDockedModeEnabled.value = enabled
-        settingsRepository.putBoolean(
-            SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_DOCKED_MODE,
-            enabled,
-        )
-    }
-
-    /**
      * Executes the set calendar sync enabled operation.
      *
      * @param enabled [Boolean] Target enabled.
@@ -8221,34 +7846,6 @@ class MainViewModel : ViewModel() {
     }
 
     /**
-     * Executes the save notification lighting pulse count operation.
-     *
-     * @param context [Context] Target context.
-     * @param count [Float] Target count.
-     */
-    fun saveNotificationLightingPulseCount(
-        context: Context,
-        count: Float,
-    ) {
-        notificationLightingPulseCount.value = count
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_PULSE_COUNT, count)
-    }
-
-    /**
-     * Executes the save notification lighting pulse duration operation.
-     *
-     * @param context [Context] Target context.
-     * @param duration [Float] Target duration.
-     */
-    fun saveNotificationLightingPulseDuration(
-        context: Context,
-        duration: Float,
-    ) {
-        notificationLightingPulseDuration.value = duration
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_PULSE_DURATION, duration)
-    }
-
-    /**
      * Executes the set flashlight pulse enabled operation.
      *
      * @param enabled [Boolean] Target enabled.
@@ -8360,22 +7957,22 @@ class MainViewModel : ViewModel() {
         putExtra("stroke_thickness_dp", thickness)
         putExtra("is_preview", isPreview)
         putExtra("ignore_screen_state", true)
-        putExtra("style", (styleOverride ?: notificationLightingStyle.value).name)
-        putExtra("color_mode", notificationLightingColorMode.value.name)
-        putExtra("custom_color", notificationLightingCustomColor.intValue)
-        putExtra("pulse_count", notificationLightingPulseCount.value.toInt())
-        putExtra("pulse_duration", notificationLightingPulseDuration.value.toLong())
+        putExtra("style", (styleOverride ?: lighting.style.value).name)
+        putExtra("color_mode", lighting.colorMode.value.name)
+        putExtra("custom_color", lighting.customColor.intValue)
+        putExtra("pulse_count", lighting.pulseCount.value.toInt())
+        putExtra("pulse_duration", lighting.pulseDuration.value.toLong())
         putExtra(
             "glow_sides",
-            notificationLightingGlowSides.value.map { it.name }.toTypedArray(),
+            lighting.glowSides.value.map { it.name }.toTypedArray(),
         )
-        putExtra("indicator_x", notificationLightingIndicatorX.value)
-        putExtra("indicator_y", notificationLightingIndicatorY.value)
-        putExtra("indicator_scale", notificationLightingIndicatorScale.value)
-        putExtra("sweep_position", notificationLightingSweepPosition.value.name)
-        putExtra("sweep_thickness", notificationLightingSweepThickness.floatValue)
-        putExtra("random_shapes", notificationLightingSweepRandomShapes.value)
-        putExtra("system_lighting_mode", notificationLightingSystemMode.intValue)
+        putExtra("indicator_x", lighting.indicatorX.value)
+        putExtra("indicator_y", lighting.indicatorY.value)
+        putExtra("indicator_scale", lighting.indicatorScale.value)
+        putExtra("sweep_position", lighting.sweepPosition.value.name)
+        putExtra("sweep_thickness", lighting.sweepThickness.floatValue)
+        putExtra("random_shapes", lighting.sweepRandomShapes.value)
+        putExtra("system_lighting_mode", lighting.systemMode.intValue)
         ripple.toConfig().writeTo(this)
         dash.toConfig().writeTo(this)
     }
@@ -8386,7 +7983,7 @@ class MainViewModel : ViewModel() {
      * @param context [Context] Target context.
      */
     fun triggerNotificationLighting(context: Context) {
-        if (notificationLightingStyle.value == NotificationLightingStyle.SYSTEM) {
+        if (lighting.style.value == NotificationLightingStyle.SYSTEM) {
             triggerNotificationLightingSystem(context)
             return
         }
@@ -8425,13 +8022,13 @@ class MainViewModel : ViewModel() {
         val centerY = heightPx / 2
 
         val command =
-            if (notificationLightingSystemMode.intValue == 0) {
+            if (lighting.systemMode.intValue == 0) {
                 "cmd statusbar charging-ripple"
-            } else if (notificationLightingSystemMode.intValue == 1) {
+            } else if (lighting.systemMode.intValue == 1) {
                 "cmd statusbar auth-ripple custom $centerX $centerY"
             } else {
-                val posX = (notificationLightingIndicatorX.value / 100f * widthPx).toInt()
-                val posY = (notificationLightingIndicatorY.value / 100f * heightPx).toInt()
+                val posX = (lighting.indicatorX.value / 100f * widthPx).toInt()
+                val posY = (lighting.indicatorY.value / 100f * heightPx).toInt()
                 "cmd statusbar auth-ripple custom $posX $posY"
             }
 
@@ -8547,9 +8144,9 @@ class MainViewModel : ViewModel() {
         y: Float,
         scale: Float,
     ) {
-        notificationLightingIndicatorX.value = x
-        notificationLightingIndicatorY.value = y
-        notificationLightingIndicatorScale.value = scale
+        lighting.indicatorX.value = x
+        lighting.indicatorY.value = y
+        lighting.indicatorScale.value = scale
 
         try {
             val intent =
@@ -8591,8 +8188,8 @@ class MainViewModel : ViewModel() {
         position: NotificationLightingSweepPosition,
         thickness: Float,
     ) {
-        notificationLightingSweepPosition.value = position
-        notificationLightingSweepThickness.floatValue = thickness
+        lighting.sweepPosition.value = position
+        lighting.sweepThickness.floatValue = thickness
 
         try {
             val intent =
@@ -8688,160 +8285,6 @@ class MainViewModel : ViewModel() {
         selectedAppIcon.value = appIcon
         settingsRepository.setAppIcon(appIcon)
         AppIconUtil.setAppIcon(context, appIcon)
-    }
-
-    /**
-     * Executes the set keyboard height operation.
-     *
-     * @param height [Float] Target height.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardHeight(
-        height: Float,
-        context: Context,
-    ) {
-        keyboardHeight.floatValue = height
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_HEIGHT, height)
-    }
-
-    /**
-     * Executes the set keyboard bottom padding operation.
-     *
-     * @param padding [Float] Target padding.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardBottomPadding(
-        padding: Float,
-        context: Context,
-    ) {
-        keyboardBottomPadding.floatValue = padding
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_BOTTOM_PADDING, padding)
-    }
-
-    /**
-     * Executes the set keyboard roundness operation.
-     *
-     * @param roundness [Float] Target roundness.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardRoundness(
-        roundness: Float,
-        context: Context,
-    ) {
-        keyboardRoundness.floatValue = roundness
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_ROUNDNESS, roundness)
-    }
-
-    /**
-     * Executes the set keyboard haptics enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardHapticsEnabled(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isKeyboardHapticsEnabled.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_HAPTICS_ENABLED, enabled)
-    }
-
-    /**
-     * Executes the set keyboard functions bottom operation.
-     *
-     * @param isBottom [Boolean] Target is bottom.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardFunctionsBottom(
-        isBottom: Boolean,
-        context: Context,
-    ) {
-        isKeyboardFunctionsBottom.value = isBottom
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_FUNCTIONS_BOTTOM, isBottom)
-    }
-
-    /**
-     * Executes the set keyboard functions padding operation.
-     *
-     * @param padding [Float] Target padding.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardFunctionsPadding(
-        padding: Float,
-        context: Context,
-    ) {
-        keyboardFunctionsPadding.floatValue = padding
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_FUNCTIONS_PADDING, padding)
-    }
-
-    /**
-     * Executes the set keyboard haptic strength operation.
-     *
-     * @param strength [Float] Target strength.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardHapticStrength(
-        strength: Float,
-        context: Context,
-    ) {
-        keyboardHapticStrength.floatValue = strength
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_HAPTIC_STRENGTH, strength)
-    }
-
-    /**
-     * Executes the set keyboard shape operation.
-     *
-     * @param shape [Int] Target shape.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardShape(
-        shape: Int,
-        context: Context,
-    ) {
-        keyboardShape.intValue = shape
-        settingsRepository.putInt(SettingsRepository.KEY_KEYBOARD_SHAPE, shape)
-    }
-
-    /**
-     * Executes the set keyboard always dark operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardAlwaysDark(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isKeyboardAlwaysDark.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_ALWAYS_DARK, enabled)
-    }
-
-    /**
-     * Executes the set keyboard pitch black operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardPitchBlack(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isKeyboardPitchBlack.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_PITCH_BLACK, enabled)
-    }
-
-    /**
-     * Executes the set keyboard clipboard enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardClipboardEnabled(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isKeyboardClipboardEnabled.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_CLIPBOARD_ENABLED, enabled)
     }
 
     /**
@@ -10027,111 +9470,6 @@ class MainViewModel : ViewModel() {
                 SecurityReceiver.REQUESTER_NOTIFICATION_INTERACTIONS,
             )
         }
-    }
-
-    /**
-     * Executes the set notification lighting glow sides operation.
-     *
-     * @param sides [Set<NotificationLightingSide>] Target sides.
-     * @param context [Context] Target context.
-     */
-    fun setNotificationLightingGlowSides(
-        sides: Set<NotificationLightingSide>,
-        context: Context,
-    ) {
-        notificationLightingGlowSides.value = sides
-        settingsRepository.saveNotificationLightingGlowSides(sides)
-    }
-
-    /**
-     * Executes the save notification lighting indicator x operation.
-     *
-     * @param context [Context] Target context.
-     * @param x [Float] Target x.
-     */
-    fun saveNotificationLightingIndicatorX(
-        context: Context,
-        x: Float,
-    ) {
-        notificationLightingIndicatorX.value = x
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_X, x)
-    }
-
-    /**
-     * Executes the save notification lighting indicator y operation.
-     *
-     * @param context [Context] Target context.
-     * @param y [Float] Target y.
-     */
-    fun saveNotificationLightingIndicatorY(
-        context: Context,
-        y: Float,
-    ) {
-        notificationLightingIndicatorY.value = y
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_Y, y)
-    }
-
-    /**
-     * Executes the save notification lighting indicator scale operation.
-     *
-     * @param context [Context] Target context.
-     * @param scale [Float] Target scale.
-     */
-    fun saveNotificationLightingIndicatorScale(
-        context: Context,
-        scale: Float,
-    ) {
-        notificationLightingIndicatorScale.value = scale
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_INDICATOR_SCALE, scale)
-    }
-
-    fun setNotificationLightingSweepPosition(
-        position: NotificationLightingSweepPosition,
-        context: Context,
-    ) {
-        notificationLightingSweepPosition.value = position
-        settingsRepository.saveNotificationLightingSweepPosition(position)
-    }
-
-    /**
-     * Executes the save notification lighting sweep thickness operation.
-     *
-     * @param context [Context] Target context.
-     * @param thickness [Float] Target thickness.
-     */
-    fun saveNotificationLightingSweepThickness(
-        context: Context,
-        thickness: Float,
-    ) {
-        notificationLightingSweepThickness.floatValue = thickness
-        settingsRepository.putFloat(SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_THICKNESS, thickness)
-    }
-
-    /**
-     * Executes the save notification lighting sweep random shapes operation.
-     *
-     * @param context [Context] Target context.
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun saveNotificationLightingSweepRandomShapes(
-        context: Context,
-        enabled: Boolean,
-    ) {
-        notificationLightingSweepRandomShapes.value = enabled
-        settingsRepository.putBoolean(
-            SettingsRepository.KEY_EDGE_LIGHTING_SWEEP_RANDOM_SHAPES,
-            enabled,
-        )
-    }
-
-    /**
-     * Executes the save edge lighting sweep selected shapes operation.
-     *
-     * @param shapes [Set<String>] Target shapes.
-     */
-    fun saveEdgeLightingSweepSelectedShapes(shapes: Set<String>) {
-        edgeLightingSweepSelectedShapes.value = shapes
-        settingsRepository.saveEdgeLightingSweepSelectedShapes(shapes)
     }
 
     /**

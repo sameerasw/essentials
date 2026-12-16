@@ -117,6 +117,7 @@ import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.island.remote.AirSyncLink
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
@@ -572,6 +573,7 @@ fun LinkPickerScreen(
                                                             context.getString(R.string.download_airsync),
                                                             Toast.LENGTH_SHORT,
                                                         ).show()
+                                                    AirSyncLink.openInstallPage(context)
                                                 }
                                             }
                                         },

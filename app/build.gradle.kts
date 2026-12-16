@@ -34,6 +34,13 @@ sentry {
     telemetry.set(false)
 }
 
+composeCompiler {
+    if (providers.gradleProperty("composeReports").isPresent) {
+        reportsDestination.set(layout.buildDirectory.dir("compose_reports"))
+        metricsDestination.set(layout.buildDirectory.dir("compose_reports"))
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
@@ -203,7 +210,6 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.genai.schema)
-    implementation(libs.material)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.foundation.layout)
     implementation(libs.androidx.foundation)
@@ -224,8 +230,6 @@ dependencies {
     implementation(libs.hiddenapibypass)
     implementation(libs.libsu.service)
 
-    // Gson for JSON serialization
-    implementation(libs.gson.v2140)
     implementation(libs.androidx.palette)
     implementation(libs.material.kolor)
 
@@ -255,8 +259,6 @@ dependencies {
     // Watermark dependencies
     implementation(libs.androidx.exifinterface)
 
-    // GSMArena Parsing
-    implementation(libs.jsoup)
     implementation(libs.sentry.android)
     implementation(libs.androidx.graphics.shapes)
 
@@ -267,12 +269,6 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.common)
     implementation(libs.androidx.media3.ui)
-
-    // RemoteIntent support
-    implementation(libs.androidx.wear.remote.interactions.v110alpha02)
-
-    // tandard wearable library
-    implementation(libs.play.services.wearable.v1900)
 
     // Lottie for animations
     implementation(libs.lottie.compose)

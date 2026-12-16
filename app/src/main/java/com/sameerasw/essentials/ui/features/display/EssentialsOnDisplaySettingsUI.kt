@@ -92,8 +92,8 @@ fun EssentialsOnDisplaySettingsUI(
                 iconRes = R.drawable.rounded_blur_on_24,
                 title = stringResource(R.string.feat_essentials_on_display_title),
                 description = stringResource(R.string.feat_essentials_on_display_desc),
-                isChecked = viewModel.isAmbientMusicGlanceEnabled.value,
-                onCheckedChange = { viewModel.setAmbientMusicGlanceEnabled(it) },
+                isChecked = viewModel.ambientGlance.enabled.value,
+                onCheckedChange = { viewModel.ambientGlance.setEnabled(it) },
                 enabled = isPermissionGranted,
                 onDisabledClick = { showPermissionSheet = true },
                 modifier = Modifier.highlight("enable_essentials_on_display", highlightSetting),
@@ -103,15 +103,15 @@ fun EssentialsOnDisplaySettingsUI(
                 iconRes = R.drawable.rounded_mobile_charge_24,
                 title = stringResource(R.string.essentials_on_display_docked_mode_title),
                 description = stringResource(R.string.essentials_on_display_docked_mode_desc),
-                isChecked = viewModel.isAmbientMusicGlanceDockedModeEnabled.value,
-                onCheckedChange = { viewModel.setAmbientMusicGlanceDockedModeEnabled(it) },
-                enabled = isPermissionGranted && viewModel.isAmbientMusicGlanceEnabled.value,
+                isChecked = viewModel.ambientGlance.dockedMode.value,
+                onCheckedChange = { viewModel.ambientGlance.setDockedMode(it) },
+                enabled = isPermissionGranted && viewModel.ambientGlance.enabled.value,
                 onDisabledClick = { if (!isPermissionGranted) showPermissionSheet = true },
                 modifier = Modifier.highlight("essentials_on_display_docked_mode", highlightSetting),
             )
 
             androidx.compose.animation.AnimatedVisibility(
-                visible = viewModel.isAmbientMusicGlanceDockedModeEnabled.value,
+                visible = viewModel.ambientGlance.dockedMode.value,
                 enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
                 exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut(),
             ) {
@@ -119,9 +119,9 @@ fun EssentialsOnDisplaySettingsUI(
                     iconRes = R.drawable.rounded_notification_sound_24,
                     title = stringResource(R.string.essentials_on_display_respect_notifications_title),
                     description = stringResource(R.string.essentials_on_display_respect_notifications_desc),
-                    isChecked = viewModel.isAmbientMusicGlanceRespectNotificationsEnabled.value,
+                    isChecked = viewModel.ambientGlance.respectNotifications.value,
                     onCheckedChange = {
-                        viewModel.setAmbientMusicGlanceRespectNotificationsEnabled(
+                        viewModel.ambientGlance.setRespectNotifications(
                             it,
                         )
                     },
@@ -138,13 +138,13 @@ fun EssentialsOnDisplaySettingsUI(
         )
 
         AlbumArtModePicker(
-            selectedMode = viewModel.ambientMusicGlanceAlbumArtMode.value,
-            onModeSelected = { viewModel.setAmbientMusicGlanceAlbumArtMode(it) },
+            selectedMode = viewModel.ambientGlance.albumArtMode.value,
+            onModeSelected = { viewModel.ambientGlance.setAlbumArtMode(it) },
             modifier = Modifier.highlight("essentials_on_display_album_art", highlightSetting),
         )
 
         androidx.compose.animation.AnimatedVisibility(
-            visible = viewModel.ambientMusicGlanceAlbumArtMode.value == "default",
+            visible = viewModel.ambientGlance.albumArtMode.value == "default",
             enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
             exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut(),
         ) {
@@ -161,8 +161,8 @@ fun EssentialsOnDisplaySettingsUI(
                         iconRes = R.drawable.outline_interests_24,
                         title = stringResource(R.string.essentials_on_display_random_shapes_title),
                         description = stringResource(R.string.essentials_on_display_random_shapes_desc),
-                        isChecked = viewModel.isAmbientMusicGlanceRandomShapesEnabled.value,
-                        onCheckedChange = { viewModel.setAmbientMusicGlanceRandomShapesEnabled(it) },
+                        isChecked = viewModel.ambientGlance.randomShapes.value,
+                        onCheckedChange = { viewModel.ambientGlance.setRandomShapes(it) },
                         modifier = Modifier.highlight("essentials_on_display_random_shapes_title", highlightSetting),
                     )
                 }
@@ -170,7 +170,7 @@ fun EssentialsOnDisplaySettingsUI(
         }
 
         androidx.compose.animation.AnimatedVisibility(
-            visible = viewModel.ambientMusicGlanceAlbumArtMode.value == "fill",
+            visible = viewModel.ambientGlance.albumArtMode.value == "fill",
             enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
             exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut(),
         ) {
@@ -185,8 +185,8 @@ fun EssentialsOnDisplaySettingsUI(
                 RoundedCardContainer {
                     ConfigSliderItem(
                         title = stringResource(R.string.label_size),
-                        value = viewModel.ambientMusicGlanceClockSize.intValue.toFloat(),
-                        onValueChange = { viewModel.setAmbientMusicGlanceClockSize(it.toInt()) },
+                        value = viewModel.ambientGlance.clockSize.intValue.toFloat(),
+                        onValueChange = { viewModel.ambientGlance.setClockSize(it.toInt()) },
                         valueRange = 40f..150f,
                         increment = 5f,
                         valueFormatter = { it.toInt().toString() },
@@ -196,8 +196,8 @@ fun EssentialsOnDisplaySettingsUI(
 
                     ConfigSliderItem(
                         title = stringResource(R.string.label_weight),
-                        value = viewModel.ambientMusicGlanceClockWeight.intValue.toFloat(),
-                        onValueChange = { viewModel.setAmbientMusicGlanceClockWeight(it.toInt()) },
+                        value = viewModel.ambientGlance.clockWeight.intValue.toFloat(),
+                        onValueChange = { viewModel.ambientGlance.setClockWeight(it.toInt()) },
                         valueRange = 100f..1000f,
                         increment = 10f,
                         valueFormatter = { it.toInt().toString() },
@@ -207,8 +207,8 @@ fun EssentialsOnDisplaySettingsUI(
 
                     ConfigSliderItem(
                         title = stringResource(R.string.label_width),
-                        value = viewModel.ambientMusicGlanceClockWidth.intValue.toFloat(),
-                        onValueChange = { viewModel.setAmbientMusicGlanceClockWidth(it.toInt()) },
+                        value = viewModel.ambientGlance.clockWidth.intValue.toFloat(),
+                        onValueChange = { viewModel.ambientGlance.setClockWidth(it.toInt()) },
                         valueRange = 25f..200f,
                         increment = 5f,
                         valueFormatter = { it.toInt().toString() },
@@ -218,8 +218,8 @@ fun EssentialsOnDisplaySettingsUI(
 
                     ConfigSliderItem(
                         title = stringResource(R.string.label_roundness),
-                        value = viewModel.ambientMusicGlanceClockRoundness.intValue.toFloat(),
-                        onValueChange = { viewModel.setAmbientMusicGlanceClockRoundness(it.toInt()) },
+                        value = viewModel.ambientGlance.clockRoundness.intValue.toFloat(),
+                        onValueChange = { viewModel.ambientGlance.setClockRoundness(it.toInt()) },
                         valueRange = 0f..100f,
                         increment = 5f,
                         valueFormatter = { it.toInt().toString() },
@@ -235,9 +235,9 @@ fun EssentialsOnDisplaySettingsUI(
                         iconRes = R.drawable.rounded_battery_android_frame_plus_24,
                         title = stringResource(R.string.essentials_on_display_force_fill_while_charging_title),
                         description = stringResource(R.string.essentials_on_display_force_fill_while_charging_desc),
-                        isChecked = viewModel.isAmbientMusicGlanceForceFillWhileChargingEnabled.value,
+                        isChecked = viewModel.ambientGlance.forceFillWhileCharging.value,
                         onCheckedChange = {
-                            viewModel.setAmbientMusicGlanceForceFillWhileChargingEnabled(
+                            viewModel.ambientGlance.setForceFillWhileCharging(
                                 it,
                             )
                         },

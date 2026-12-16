@@ -74,6 +74,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.compose.material3.toShape
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.island.remote.AirSyncLink
+import com.sameerasw.essentials.island.remote.InlineInstall
+import com.sameerasw.essentials.island.remote.OvercastLink
 import com.sameerasw.essentials.ui.core.sheets.LicensesBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -333,9 +336,11 @@ fun AboutSection(
                     OutlinedButton(
                         onClick = {
                             HapticUtil.performUIHaptic(view)
-                            val websiteUrl = "https://github.com/sameerasw/Overcast"
-                            val intent = Intent(Intent.ACTION_VIEW, websiteUrl.toUri())
-                            context.startActivity(intent)
+                            InlineInstall.openOrInstall(
+                                context,
+                                OvercastLink.PACKAGE,
+                                "https://play.google.com/store/apps/details?id=${OvercastLink.PACKAGE}",
+                            )
                         },
                         modifier = Modifier.padding(horizontal = 4.dp),
                     ) {
@@ -352,10 +357,11 @@ fun AboutSection(
                     OutlinedButton(
                         onClick = {
                             HapticUtil.performUIHaptic(view)
-                            val websiteUrl =
-                                "https://play.google.com/store/apps/details?id=com.sameerasw.airsync&hl=en"
-                            val intent = Intent(Intent.ACTION_VIEW, websiteUrl.toUri())
-                            context.startActivity(intent)
+                            InlineInstall.openOrInstall(
+                                context,
+                                AirSyncLink.PACKAGE,
+                                "https://play.google.com/store/apps/details?id=${AirSyncLink.PACKAGE}",
+                            )
                         },
                         modifier = Modifier.padding(horizontal = 4.dp),
                     ) {
