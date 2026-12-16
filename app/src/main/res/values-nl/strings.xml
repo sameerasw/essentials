@@ -1401,9 +1401,6 @@
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Beschrijf het probleem of geef feedback…</string>
     <string name="bug_report_contact_email_label">E-mail voor contact opnemen</string>
-    <string name="action_send_feedback">Stuur feedback</string>
-    <string name="msg_feedback_sent">Feedback succesvol gestuurd! Bedankt voor het helpen met het verbeteren van de app.</string>
-    <string name="label_alternatively">Als alternatief</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Diagnostiek</string>
     <string name="label_device_check">Apparaat checken</string>

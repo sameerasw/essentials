@@ -2629,9 +2629,6 @@
     <string name="bug_report_github_missing_fields">Describe the issue and pick a severity first</string>
     <string name="bug_report_github_created">GitHub issue created</string>
     <string name="bug_report_github_failed">Couldn\'t create the issue, opening GitHub instead</string>
-    <string name="action_send_feedback">Send Feedback</string>
-    <string name="msg_feedback_sent">Feedback sent successfully! Thanks for helping us improve the app.</string>
-    <string name="label_alternatively">Alternatively</string>
 
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Diagnostics</string>

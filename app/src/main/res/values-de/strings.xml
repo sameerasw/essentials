@@ -1463,9 +1463,6 @@ Für einige Einstellungen benötigen bestimmte Apps möglicherweise erweiterte B
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Beschreibe das Problem oder gib Feedback…</string>
     <string name="bug_report_contact_email_label">Kontakt-E-Mail</string>
-    <string name="action_send_feedback">Feedback senden</string>
-    <string name="msg_feedback_sent">Dein Feedback wurde erfolgreich gesendet! Vielen Dank, dass du uns dabei hilfst, die App zu verbessern.</string>
-    <string name="label_alternatively">Alternativ</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Diagnose</string>
     <string name="label_device_check">Geräteprüfung</string>

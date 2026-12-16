@@ -1934,9 +1934,6 @@
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Мәселені сипаттаңыз немесе кері байланыс беріңіз...</string>
     <string name="bug_report_contact_email_label">Пошта мекенжайы</string>
-    <string name="action_send_feedback">Пікір жіберу</string>
-    <string name="msg_feedback_sent">Пікір жіберілді! Қолданбаны жақсартуға көмектескеніңіз үшін рахмет.</string>
-    <string name="label_alternatively">Балама</string>
 
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Диагностика</string>

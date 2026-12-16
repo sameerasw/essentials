@@ -42,7 +42,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -86,8 +86,6 @@ import com.sameerasw.essentials.ui.theme.Shapes
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.LogManager
 import com.sameerasw.essentials.viewmodels.MainViewModel
-import io.sentry.Sentry
-import io.sentry.protocol.Feedback
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.File
@@ -699,86 +697,28 @@ fun BugReportBottomSheet(
                 Button(
                     onClick = {
                         HapticUtil.performUIHaptic(view)
-                        val feedbackText = buildString {
-                            append(BugReportIssueFormatter.describe(feedbackMessage, sourceFeature))
-                            append("\n\n")
-                            issueFields.asIssueFieldValues().forEach { (name, value) ->
-                                append("$name: $value\n")
-                            }
-                            if (issueFields.device.isNotBlank()) append("Device: ${issueFields.device.trim()}\n")
-                            if (selectedCrashReport != null) {
-                                append("\n\n--- Attached Crash Log (${selectedCrashReport?.name}) ---\n")
-                                try {
-                                    append(selectedCrashReport?.readText()?.trim())
-                                } catch (e: Exception) {
-                                    append("Failed to read crash log: ${e.message}")
-                                }
-                            }
-                        }
-                        val feedback = Feedback(feedbackText)
-                        if (contactEmail.isNotBlank()) {
-                            feedback.contactEmail = contactEmail
-                        }
-                        Sentry.captureFeedback(feedback)
-                        Toast
-                            .makeText(context, R.string.msg_feedback_sent, Toast.LENGTH_SHORT)
-                            .show()
-                        onDismissRequest()
+                        reportOnGitHub()
                     },
+                    enabled = !isCreatingIssue,
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = feedbackMessage.isNotBlank(),
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.rounded_send_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
+                    if (isCreatingIssue) {
+                        LoadingIndicator(modifier = Modifier.size(24.dp))
+                    } else {
+                        Icon(
+                            painter = painterResource(R.drawable.brand_github),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
                     Spacer(modifier = Modifier.width(8.dp))
-                    TranslatableText(R.string.action_send_feedback)
+                    TranslatableText(R.string.action_report_github)
                 }
-
-                TranslatableText(
-                    stringResId = R.string.label_alternatively,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
                 ) {
-                    Button(
-                        onClick = {
-                            HapticUtil.performUIHaptic(view)
-                            reportOnGitHub()
-                        },
-                        enabled = !isCreatingIssue,
-                        modifier =
-                            Modifier
-                                .weight(1f)
-                                .height(48.dp),
-                        shape = ButtonGroupDefaults.connectedLeadingButtonShapes().shape,
-                        colors =
-                            ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceBright,
-                                contentColor = MaterialTheme.colorScheme.onSurface,
-                            ),
-                    ) {
-                        if (isCreatingIssue) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                strokeWidth = 2.dp,
-                            )
-                        } else {
-                            Icon(
-                                painter = painterResource(R.drawable.brand_github),
-                                contentDescription = stringResource(R.string.action_report_github),
-                                modifier = Modifier.size(22.dp),
-                            )
-                        }
-                    }
-
                     Button(
                         onClick = {
                             HapticUtil.performUIHaptic(view)
@@ -827,7 +767,7 @@ fun BugReportBottomSheet(
                             Modifier
                                 .weight(1f)
                                 .height(48.dp),
-                        shape = ButtonGroupDefaults.connectedMiddleButtonShapes().shape,
+                        shape = ButtonGroupDefaults.connectedLeadingButtonShapes().shape,
                         colors =
                             ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceBright,

@@ -1426,9 +1426,6 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Sorunu açıklayın veya geri bildirimde bulunun…</string>
     <string name="bug_report_contact_email_label">İletişim e-postası</string>
-    <string name="action_send_feedback">Geri Bildirim Gönder</string>
-    <string name="msg_feedback_sent">Geri bildirim başarıyla gönderildi! Uygulamayı geliştirmemize yardımcı olduğunuz için teşekkürler.</string>
-    <string name="label_alternatively">Alternatif olarak</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Tanılama</string>
     <string name="label_device_check">Cihaz Kontrolü</string>

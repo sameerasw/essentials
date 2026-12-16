@@ -1404,9 +1404,6 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Décrivez le problème ou donnez un retour…</string>
     <string name="bug_report_contact_email_label">E-mail de contact</string>
-    <string name="action_send_feedback">Envoyer un retour</string>
-    <string name="msg_feedback_sent">Retour envoyé avec succès ! Merci de nous aider à améliorer l\'appli.</string>
-    <string name="label_alternatively">Alternativement</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Diagnostiques</string>
     <string name="label_device_check">Vérification de l\'appareil</string>

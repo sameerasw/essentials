@@ -1413,9 +1413,6 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Describe el problema o envía tus comentarios…</string>
     <string name="bug_report_contact_email_label">Correo electrónico de contacto</string>
-    <string name="action_send_feedback">Enviar comentarios</string>
-    <string name="msg_feedback_sent">¡Comentarios enviados correctamente! Gracias por ayudarnos a mejorar la aplicación.</string>
-    <string name="label_alternatively">Alternativamente</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Diagnósticos</string>
     <string name="label_device_check">Comprobación del dispositivo</string>

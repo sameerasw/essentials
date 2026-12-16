@@ -1569,9 +1569,6 @@
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Descrivi il problema o fornisci un feedback…</string>
     <string name="bug_report_contact_email_label">E-mail di contatto</string>
-    <string name="action_send_feedback">Invia feedback</string>
-    <string name="msg_feedback_sent">Feedback inviato correttamente! Grazie per aiutarci a migliorare l\'app.</string>
-    <string name="label_alternatively">In alternativa</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Diagnostica</string>
     <string name="label_device_check">Controllo dispositivo</string>

@@ -1884,9 +1884,6 @@
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">描述问题或提供反馈…</string>
     <string name="bug_report_contact_email_label">联系邮箱</string>
-    <string name="action_send_feedback">发送反馈</string>
-    <string name="msg_feedback_sent">反馈发送成功！感谢你帮助我们改进应用。</string>
-    <string name="label_alternatively">或者</string>
 
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">诊断</string>

@@ -1810,9 +1810,6 @@
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">صف المشكلة أو قدم ملاحظات…</string>
     <string name="bug_report_contact_email_label">بريد التواصل</string>
-    <string name="action_send_feedback">إرسال الملاحظات</string>
-    <string name="msg_feedback_sent">تم إرسال الملاحظات بنجاح! شكراً لمساعدتنا في تحسين التطبيق.</string>
-    <string name="label_alternatively">بدلاً من ذلك</string>
 
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">التشخيصات</string>

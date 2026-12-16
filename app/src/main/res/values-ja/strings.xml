@@ -1429,9 +1429,6 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">問題点を説明する、フィードバックを送る…</string>
     <string name="bug_report_contact_email_label">連絡先メールアドレス</string>
-    <string name="action_send_feedback">フィードバックを送信</string>
-    <string name="msg_feedback_sent">フィードバックの送信に成功しました！アプリの改善にご協力いただき、ありがとうございます。</string>
-    <string name="label_alternatively">または</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">診断</string>
     <string name="label_device_check">デバイスチェック</string>

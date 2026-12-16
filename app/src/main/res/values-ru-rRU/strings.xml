@@ -1569,9 +1569,6 @@
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Опишите проблему или предоставьте отзыв…</string>
     <string name="bug_report_contact_email_label">Адрес почты</string>
-    <string name="action_send_feedback">Отправить отзыв</string>
-    <string name="msg_feedback_sent">Отзыв отправлен! Спасибо, что помогаете улучшить приложение.</string>
-    <string name="label_alternatively">Альтернатива</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Диагностика</string>
     <string name="label_device_check">Проверка устройства</string>
