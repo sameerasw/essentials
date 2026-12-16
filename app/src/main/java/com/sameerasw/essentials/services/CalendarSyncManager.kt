@@ -27,7 +27,7 @@ object CalendarSyncManager {
     private const val FUTURE_WINDOW_MS = 10 * 24 * 60 * 60 * 1000L
     private const val MAX_EVENTS = 50
 
-    private var isSyncEnabled = false
+    @Volatile private var isSyncEnabled = false
     private var listener: (() -> Unit)? = null
 
     fun forceSync(context: Context) {

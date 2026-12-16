@@ -224,8 +224,6 @@ dependencies {
     implementation(libs.hiddenapibypass)
     implementation(libs.libsu.service)
 
-    // Gson for JSON serialization
-    implementation(libs.gson.v2140)
     implementation(libs.androidx.palette)
     implementation(libs.material.kolor)
 
@@ -267,12 +265,6 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.common)
     implementation(libs.androidx.media3.ui)
-
-    // RemoteIntent support
-    implementation(libs.androidx.wear.remote.interactions.v110alpha02)
-
-    // tandard wearable library
-    implementation(libs.play.services.wearable.v1900)
 
     // Lottie for animations
     implementation(libs.lottie.compose)
