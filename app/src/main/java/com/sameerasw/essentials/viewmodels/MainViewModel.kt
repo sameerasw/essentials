@@ -2030,6 +2030,124 @@ class MainViewModel : ViewModel() {
         }
     }
 
+    private var settingsObserversRegistered = false
+
+    private fun registerSettingsObservers(context: Context) {
+        if (settingsObserversRegistered) return
+        settingsObserversRegistered = true
+        context.contentResolver.registerContentObserver(
+            Settings.System.getUriFor(Settings.System.FONT_SCALE),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor("font_weight_adjustment"),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Global.getUriFor(Settings.Global.TRANSITION_ANIMATION_SCALE),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Global.getUriFor(Settings.Global.WINDOW_ANIMATION_SCALE),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor("display_density_forced"),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.System.getUriFor("peak_refresh_rate"),
+            false,
+            contentObserver,
+        )
+        context.contentResolver.registerContentObserver(
+            Settings.System.getUriFor("min_refresh_rate"),
+            false,
+            contentObserver,
+        )
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("doze_always_on"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("sysui_qs_tiles"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            // This might fail on Android 14+ for some system keys
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor("battery_saver_constants"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor("audio_safe_volume_state"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor("low_power_trigger_level"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("show_notification_snooze"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor("notification_snooze_options"),
+                false,
+                contentObserver,
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     /**
      * Executes the check operation.
      *
@@ -2267,117 +2385,7 @@ class MainViewModel : ViewModel() {
         isBluetoothPermissionGranted.value = PermissionUtils.hasBluetoothPermission(context)
         isStoragePermissionGranted.value = PermissionUtils.hasManageExternalStoragePermission(context)
 
-        context.contentResolver.registerContentObserver(
-            Settings.System.getUriFor(Settings.System.FONT_SCALE),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Secure.getUriFor("font_weight_adjustment"),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Global.getUriFor(Settings.Global.TRANSITION_ANIMATION_SCALE),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Global.getUriFor(Settings.Global.WINDOW_ANIMATION_SCALE),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.Secure.getUriFor("display_density_forced"),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.System.getUriFor("peak_refresh_rate"),
-            false,
-            contentObserver,
-        )
-        context.contentResolver.registerContentObserver(
-            Settings.System.getUriFor("min_refresh_rate"),
-            false,
-            contentObserver,
-        )
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Secure.getUriFor("doze_always_on"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Secure.getUriFor("sysui_qs_tiles"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            // This might fail on Android 14+ for some system keys
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Global.getUriFor("battery_saver_constants"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Global.getUriFor("audio_safe_volume_state"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Global.getUriFor("low_power_trigger_level"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Secure.getUriFor("show_notification_snooze"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        try {
-            context.contentResolver.registerContentObserver(
-                Settings.Global.getUriFor("notification_snooze_options"),
-                false,
-                contentObserver,
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+        registerSettingsObservers(context)
 
         loadBatterySaverConstants(context)
         syncAudioSafeVolumeState(context)
