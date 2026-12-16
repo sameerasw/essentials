@@ -142,7 +142,7 @@ class EssentialsApp : Application() {
 
         SentryAndroid.init(this) { options ->
             options.dsn =
-                "https://e105699467efe3a43a16bfbad3a63b33@o4510996760887296.ingest.de.sentry.io/4510996763312208"
+                "https://QZqCXF2RBsEL1ti5vV3cgKKp@s2978356.ap-sng-8.betterstackdata.com/2978356"
             options.isEnabled = true
 
             options.setBeforeSend { event, hint ->
