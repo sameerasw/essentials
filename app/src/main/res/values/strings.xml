@@ -2028,6 +2028,7 @@
     <string name="app_airsync" translatable="false">AirSync</string>
     <string name="app_minus" translatable="false">Minus</string>
     <string name="app_synced" translatable="false">Synced</string>
+    <string name="app_tasker_island" translatable="false">Tasker Island Integration</string>
     <string name="app_zenzero" translatable="false">ZenZero</string>
     <string name="app_canvas" translatable="false">Canvas</string>
     <string name="app_tasks" translatable="false">Tasks</string>
