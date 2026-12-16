@@ -356,7 +356,7 @@ object FeatureRegistry {
                 parentFeatureId = "Display",
                 animationRes = R.raw.aod_animation,
             ) {
-                override fun isEnabled(viewModel: MainViewModel) = viewModel.isAmbientMusicGlanceEnabled.value
+                override fun isEnabled(viewModel: MainViewModel) = viewModel.ambientGlance.enabled.value
 
                 override fun isToggleEnabled(
                     viewModel: MainViewModel,
@@ -367,7 +367,7 @@ object FeatureRegistry {
                     viewModel: MainViewModel,
                     context: Context,
                     enabled: Boolean,
-                ) = viewModel.setAmbientMusicGlanceEnabled(enabled)
+                ) = viewModel.ambientGlance.setEnabled(enabled)
             },
             object : Feature(
                 id = "Always on Display",
@@ -2488,7 +2488,7 @@ object FeatureRegistry {
                             listOf("ACCESSIBILITY")
                         }
 
-                override fun isEnabled(viewModel: MainViewModel) = viewModel.isConsciousGateEnabled.value
+                override fun isEnabled(viewModel: MainViewModel) = viewModel.consciousGate.enabled.value
 
                 override fun isToggleEnabled(
                     viewModel: MainViewModel,

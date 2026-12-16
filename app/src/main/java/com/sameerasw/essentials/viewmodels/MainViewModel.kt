@@ -110,6 +110,8 @@ import com.sameerasw.essentials.utils.UpdateNotificationHelper
 import com.sameerasw.essentials.island.service.IslandStatusBarHider
 import com.sameerasw.essentials.utils.overlay.writeTo
 import com.sameerasw.essentials.viewmodels.state.DashSettings
+import com.sameerasw.essentials.viewmodels.state.AmbientMusicGlanceSettings
+import com.sameerasw.essentials.viewmodels.state.ConsciousGateSettings
 import com.sameerasw.essentials.viewmodels.state.KeyboardSettings
 import com.sameerasw.essentials.viewmodels.state.RippleSettings
 import kotlinx.coroutines.Dispatchers
@@ -615,12 +617,7 @@ class MainViewModel : ViewModel() {
     val skipPersistentNotifications = mutableStateOf(false)
     val isAppLockEnabled = mutableStateOf(false)
     val appLockAutoLockDelayIndex = mutableIntStateOf(0)
-    val isConsciousGateEnabled = mutableStateOf(false)
-    val consciousGateDelaySeconds = mutableIntStateOf(5)
-    val consciousGateReappearMinutes = mutableIntStateOf(0)
-    val isConsciousGateFeelEverySecondEnabled = mutableStateOf(false)
-    val consciousGateTitle = mutableStateOf("")
-    val consciousGateMessage = mutableStateOf("")
+    val consciousGate = ConsciousGateSettings { settingsRepository }
     val isUseUsageAccess = mutableStateOf(false)
     val isHiddenDebuggingSupport = mutableStateOf(false)
     val isFreezeWhenLockedEnabled = mutableStateOf(false)
@@ -699,6 +696,8 @@ class MainViewModel : ViewModel() {
     val snippetPrefix = mutableStateOf(";")
     val textSnippets = mutableStateOf<List<Snippet>>(emptyList())
 
+    val ambientGlance = AmbientMusicGlanceSettings { settingsRepository }
+
     // AirSync Bridge
     val isAirSyncConnectionEnabled = mutableStateOf(false)
     val macBatteryLevel = mutableIntStateOf(-1)
@@ -707,15 +706,6 @@ class MainViewModel : ViewModel() {
     val isMacConnected = mutableStateOf(false)
     val batteryWidgetMaxDevices = mutableIntStateOf(8)
     val isBatteryWidgetBackgroundEnabled = mutableStateOf(true)
-    val isAmbientMusicGlanceDockedModeEnabled = mutableStateOf(false)
-    val isAmbientMusicGlanceRandomShapesEnabled = mutableStateOf(false)
-    val ambientMusicGlanceAlbumArtMode = mutableStateOf("default")
-    val ambientMusicGlanceClockSize = mutableIntStateOf(80)
-    val ambientMusicGlanceClockWeight = mutableIntStateOf(400)
-    val ambientMusicGlanceClockWidth = mutableIntStateOf(100)
-    val ambientMusicGlanceClockRoundness = mutableIntStateOf(50)
-    val isAmbientMusicGlanceForceFillWhileChargingEnabled = mutableStateOf(false)
-    val isAmbientMusicGlanceRespectNotificationsEnabled = mutableStateOf(true)
     val scaleAnimationsMode = mutableStateOf("default")
     val isTouchSensitivityEnabled = mutableStateOf(false)
     val isAutoRotateEnabled = mutableStateOf(false)
@@ -1417,14 +1407,9 @@ class MainViewModel : ViewModel() {
                         isLikeSongAodOverlayEnabled.value = settingsRepository.getBoolean(key)
                     }
 
-                    SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_ENABLED -> {
-                        isAmbientMusicGlanceEnabled.value = settingsRepository.getBoolean(key)
-                    }
-
-                    SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_DOCKED_MODE -> {
-                        isAmbientMusicGlanceDockedModeEnabled.value =
-                            settingsRepository.getBoolean(key)
-                    }
+                    SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_ENABLED,
+                    SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_DOCKED_MODE,
+                    -> ambientGlance.load()
 
                     SettingsRepository.KEY_CALENDAR_SYNC_ENABLED -> {
                         isCalendarSyncEnabled.value = settingsRepository.getBoolean(key)
@@ -2953,13 +2938,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_APP_LOCK_ENABLED)
         appLockAutoLockDelayIndex.intValue =
             settingsRepository.getInt(SettingsRepository.KEY_APP_LOCK_AUTO_LOCK_DELAY_INDEX, 0)
-        isConsciousGateEnabled.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_CONSCIOUS_GATE_ENABLED)
-        consciousGateDelaySeconds.intValue = settingsRepository.getConsciousGateDelaySeconds()
-        consciousGateReappearMinutes.intValue = settingsRepository.getConsciousGateReappearMinutes()
-        isConsciousGateFeelEverySecondEnabled.value = settingsRepository.getConsciousGateFeelEverySecond()
-        consciousGateTitle.value = settingsRepository.getConsciousGateTitle(context)
-        consciousGateMessage.value = settingsRepository.getConsciousGateMessage(context)
+        consciousGate.load(context)
         isFreezeWhenLockedEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_WHEN_LOCKED_ENABLED)
         isFreezeDontFreezeActiveAppsEnabled.value =
@@ -3016,33 +2995,7 @@ class MainViewModel : ViewModel() {
                 SettingsRepository.KEY_LIKE_SONG_AOD_OVERLAY_ENABLED,
                 false,
             )
-        isAmbientMusicGlanceEnabled.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_ENABLED,
-                false,
-            )
-        isAmbientMusicGlanceDockedModeEnabled.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_DOCKED_MODE,
-                false,
-            )
-        isAmbientMusicGlanceRandomShapesEnabled.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_RANDOM_SHAPES,
-                false,
-            )
-        ambientMusicGlanceAlbumArtMode.value =
-            settingsRepository.getAmbientMusicGlanceAlbumArtMode()
-        ambientMusicGlanceClockSize.intValue = settingsRepository.getAmbientMusicGlanceClockSize()
-        ambientMusicGlanceClockWeight.intValue =
-            settingsRepository.getAmbientMusicGlanceClockWeight()
-        ambientMusicGlanceClockWidth.intValue = settingsRepository.getAmbientMusicGlanceClockWidth()
-        ambientMusicGlanceClockRoundness.intValue =
-            settingsRepository.getAmbientMusicGlanceClockRoundness()
-        isAmbientMusicGlanceForceFillWhileChargingEnabled.value =
-            settingsRepository.isAmbientMusicGlanceForceFillWhileChargingEnabled()
-        isAmbientMusicGlanceRespectNotificationsEnabled.value =
-            settingsRepository.isAmbientMusicGlanceRespectNotificationsEnabled()
+        ambientGlance.load()
         isCalendarSyncEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_CALENDAR_SYNC_ENABLED, false)
         isNotificationSyncEnabled.value =
@@ -7264,34 +7217,9 @@ class MainViewModel : ViewModel() {
         enabled: Boolean,
         context: Context,
     ) {
-        isConsciousGateEnabled.value = enabled
+        consciousGate.enabled.value = enabled
         settingsRepository.putBoolean(SettingsRepository.KEY_CONSCIOUS_GATE_ENABLED, enabled)
         updateAppDetectionService(context)
-    }
-
-    fun setConsciousGateDelaySeconds(seconds: Int) {
-        consciousGateDelaySeconds.intValue = seconds
-        settingsRepository.setConsciousGateDelaySeconds(seconds)
-    }
-
-    fun setConsciousGateReappearMinutes(minutes: Int) {
-        consciousGateReappearMinutes.intValue = minutes
-        settingsRepository.setConsciousGateReappearMinutes(minutes)
-    }
-
-    fun setConsciousGateFeelEverySecondEnabled(enabled: Boolean) {
-        isConsciousGateFeelEverySecondEnabled.value = enabled
-        settingsRepository.setConsciousGateFeelEverySecond(enabled)
-    }
-
-    fun setConsciousGateTitle(title: String) {
-        consciousGateTitle.value = title
-        settingsRepository.setConsciousGateTitle(title)
-    }
-
-    fun setConsciousGateMessage(message: String) {
-        consciousGateMessage.value = message
-        settingsRepository.setConsciousGateMessage(message)
     }
 
     /**
@@ -7341,101 +7269,6 @@ class MainViewModel : ViewModel() {
     fun setLikeSongAodOverlayEnabled(enabled: Boolean) {
         isLikeSongAodOverlayEnabled.value = enabled
         settingsRepository.putBoolean(SettingsRepository.KEY_LIKE_SONG_AOD_OVERLAY_ENABLED, enabled)
-    }
-
-    val isAmbientMusicGlanceEnabled = mutableStateOf(false)
-
-    /**
-     * Executes the set ambient music glance enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceEnabled.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_ENABLED, enabled)
-    }
-
-    /**
-     * Executes the set ambient music glance random shapes enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceRandomShapesEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceRandomShapesEnabled.value = enabled
-        settingsRepository.putBoolean(
-            SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_RANDOM_SHAPES,
-            enabled,
-        )
-    }
-
-    /**
-     * Executes the set ambient music glance album art mode operation.
-     *
-     * @param mode [String] Target mode.
-     */
-    fun setAmbientMusicGlanceAlbumArtMode(mode: String) {
-        ambientMusicGlanceAlbumArtMode.value = mode
-        settingsRepository.setAmbientMusicGlanceAlbumArtMode(mode)
-    }
-
-    /**
-     * Executes the set ambient music glance clock size operation.
-     *
-     * @param size [Int] Target size.
-     */
-    fun setAmbientMusicGlanceClockSize(size: Int) {
-        ambientMusicGlanceClockSize.intValue = size
-        settingsRepository.setAmbientMusicGlanceClockSize(size)
-    }
-
-    /**
-     * Executes the set ambient music glance clock weight operation.
-     *
-     * @param weight [Int] Target weight.
-     */
-    fun setAmbientMusicGlanceClockWeight(weight: Int) {
-        ambientMusicGlanceClockWeight.intValue = weight
-        settingsRepository.setAmbientMusicGlanceClockWeight(weight)
-    }
-
-    /**
-     * Executes the set ambient music glance clock width operation.
-     *
-     * @param width [Int] Target width.
-     */
-    fun setAmbientMusicGlanceClockWidth(width: Int) {
-        ambientMusicGlanceClockWidth.intValue = width
-        settingsRepository.setAmbientMusicGlanceClockWidth(width)
-    }
-
-    /**
-     * Executes the set ambient music glance clock roundness operation.
-     *
-     * @param roundness [Int] Target roundness.
-     */
-    fun setAmbientMusicGlanceClockRoundness(roundness: Int) {
-        ambientMusicGlanceClockRoundness.intValue = roundness
-        settingsRepository.setAmbientMusicGlanceClockRoundness(roundness)
-    }
-
-    /**
-     * Executes the set ambient music glance force fill while charging enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceForceFillWhileChargingEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceForceFillWhileChargingEnabled.value = enabled
-        settingsRepository.setAmbientMusicGlanceForceFillWhileChargingEnabled(enabled)
-    }
-
-    /**
-     * Executes the set ambient music glance respect notifications enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceRespectNotificationsEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceRespectNotificationsEnabled.value = enabled
-        settingsRepository.setAmbientMusicGlanceRespectNotificationsEnabled(enabled)
     }
 
     /**
@@ -7873,19 +7706,6 @@ class MainViewModel : ViewModel() {
     fun resetScaleToDefault() {
         settingsRepository.resetSmallestWidth()
         smallestWidth.intValue = settingsRepository.getSmallestWidth()
-    }
-
-    /**
-     * Executes the set ambient music glance docked mode enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     */
-    fun setAmbientMusicGlanceDockedModeEnabled(enabled: Boolean) {
-        isAmbientMusicGlanceDockedModeEnabled.value = enabled
-        settingsRepository.putBoolean(
-            SettingsRepository.KEY_AMBIENT_MUSIC_GLANCE_DOCKED_MODE,
-            enabled,
-        )
     }
 
     /**

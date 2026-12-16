@@ -72,17 +72,17 @@ fun ConsciousGateSettingsUI(
     var isPreviewOpen by remember { mutableStateOf(false) }
     var showPermissionSheet by remember { mutableStateOf(false) }
 
-    val isConsciousGateEnabled by viewModel.isConsciousGateEnabled
+    val isConsciousGateEnabled by viewModel.consciousGate.enabled
     val isUseUsageAccess by viewModel.isUseUsageAccess
     val isAccessibilityEnabled by viewModel.isAccessibilityEnabled
     val isUsageStatsPermissionGranted by viewModel.isUsageStatsPermissionGranted
     val canEnableConsciousGate =
         if (isUseUsageAccess) isUsageStatsPermissionGranted else isAccessibilityEnabled
-    val delaySeconds by viewModel.consciousGateDelaySeconds
-    val reappearMinutes by viewModel.consciousGateReappearMinutes
-    val isConsciousGateFeelEverySecondEnabled by viewModel.isConsciousGateFeelEverySecondEnabled
-    val title by viewModel.consciousGateTitle
-    val message by viewModel.consciousGateMessage
+    val delaySeconds by viewModel.consciousGate.delaySeconds
+    val reappearMinutes by viewModel.consciousGate.reappearMinutes
+    val isConsciousGateFeelEverySecondEnabled by viewModel.consciousGate.feelEverySecond
+    val title by viewModel.consciousGate.title
+    val message by viewModel.consciousGate.message
 
     LaunchedEffect(appsReloadTrigger) {
         withContext(Dispatchers.IO) {
@@ -201,7 +201,7 @@ fun ConsciousGateSettingsUI(
                         onClick = {
                             HapticUtil.performVirtualKeyHaptic(view)
                             isDelayCustom = false
-                            viewModel.setConsciousGateDelaySeconds(seconds)
+                            viewModel.consciousGate.setDelaySeconds(seconds)
                         },
                     )
                 }
@@ -221,7 +221,7 @@ fun ConsciousGateSettingsUI(
                         val filtered = newValue.filter { it.isDigit() }.take(3)
                         customDelayText = filtered
                         filtered.toIntOrNull()?.let { seconds ->
-                            if (seconds in 1..999) viewModel.setConsciousGateDelaySeconds(seconds)
+                            if (seconds in 1..999) viewModel.consciousGate.setDelaySeconds(seconds)
                         }
                     },
                     label = stringResource(R.string.conscious_gate_delay_custom_label),
@@ -245,7 +245,7 @@ fun ConsciousGateSettingsUI(
                         onClick = {
                             HapticUtil.performVirtualKeyHaptic(view)
                             isReappearCustom = false
-                            viewModel.setConsciousGateReappearMinutes(minutes)
+                            viewModel.consciousGate.setReappearMinutes(minutes)
                         },
                     )
                 }
@@ -265,7 +265,7 @@ fun ConsciousGateSettingsUI(
                         val filtered = newValue.filter { it.isDigit() }.take(4)
                         customReappearText = filtered
                         filtered.toIntOrNull()?.let { minutes ->
-                            if (minutes in 0..1440) viewModel.setConsciousGateReappearMinutes(minutes)
+                            if (minutes in 0..1440) viewModel.consciousGate.setReappearMinutes(minutes)
                         }
                     },
                     label = stringResource(R.string.conscious_gate_reappear_custom_label),
@@ -280,7 +280,7 @@ fun ConsciousGateSettingsUI(
                 title = stringResource(R.string.conscious_gate_feel_every_second_title),
                 isChecked = isConsciousGateFeelEverySecondEnabled,
                 onCheckedChange = { enabled ->
-                    viewModel.setConsciousGateFeelEverySecondEnabled(enabled)
+                    viewModel.consciousGate.setFeelEverySecond(enabled)
                 },
                 enabled = isConsciousGateEnabled,
                 modifier = Modifier.highlight("conscious_gate_feel_every_second", highlightKey),
@@ -297,7 +297,7 @@ fun ConsciousGateSettingsUI(
         RoundedCardContainer(modifier = Modifier) {
             ConsciousGateTextFieldRow(
                 value = title,
-                onValueChange = { viewModel.setConsciousGateTitle(it) },
+                onValueChange = { viewModel.consciousGate.setTitle(it) },
                 label = stringResource(R.string.conscious_gate_title_label),
                 placeholder = stringResource(R.string.conscious_gate_default_title),
                 singleLine = true,
@@ -305,7 +305,7 @@ fun ConsciousGateSettingsUI(
 
             ConsciousGateTextFieldRow(
                 value = message,
-                onValueChange = { viewModel.setConsciousGateMessage(it) },
+                onValueChange = { viewModel.consciousGate.setMessage(it) },
                 label = stringResource(R.string.conscious_gate_message_label),
                 placeholder = stringResource(R.string.conscious_gate_default_message),
             )
