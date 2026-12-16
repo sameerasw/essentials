@@ -110,6 +110,7 @@ import com.sameerasw.essentials.utils.UpdateNotificationHelper
 import com.sameerasw.essentials.island.service.IslandStatusBarHider
 import com.sameerasw.essentials.utils.overlay.writeTo
 import com.sameerasw.essentials.viewmodels.state.DashSettings
+import com.sameerasw.essentials.viewmodels.state.KeyboardSettings
 import com.sameerasw.essentials.viewmodels.state.RippleSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -683,18 +684,7 @@ class MainViewModel : ViewModel() {
     val isPowerSaveModeEnabled = mutableStateOf(false)
     private var powerSaveReceiver: BroadcastReceiver? = null
 
-    // Keyboard Customization
-    val keyboardHeight = mutableFloatStateOf(54f)
-    val keyboardBottomPadding = mutableFloatStateOf(0f)
-    val keyboardRoundness = mutableFloatStateOf(24f)
-    val isKeyboardHapticsEnabled = mutableStateOf(true)
-    val isKeyboardFunctionsBottom = mutableStateOf(false)
-    val keyboardFunctionsPadding = mutableFloatStateOf(0f)
-    val keyboardHapticStrength = mutableFloatStateOf(0.5f)
-    val keyboardShape = mutableIntStateOf(0) // 0=Round, 1=Flat, 2=Inverse
-    val isKeyboardAlwaysDark = mutableStateOf(false)
-    val isKeyboardPitchBlack = mutableStateOf(false)
-    val isKeyboardClipboardEnabled = mutableStateOf(true)
+    val keyboard = KeyboardSettings { settingsRepository }
     val isKeyboardEnabled = mutableStateOf(false)
     val isKeyboardSelected = mutableStateOf(false)
     val isWriteSettingsEnabled = mutableStateOf(false)
@@ -705,8 +695,6 @@ class MainViewModel : ViewModel() {
     val isUserDictionaryEnabled = mutableStateOf(false)
     val userDictionaryWords = mutableStateOf<Map<String, Long>>(emptyMap())
     val isUserDictionarySheetVisible = mutableStateOf(false)
-    val isLongPressSymbolsEnabled = mutableStateOf(false)
-    val isAccentedCharactersEnabled = mutableStateOf(false)
     val isTextSnippetsEnabled = mutableStateOf(false)
     val snippetPrefix = mutableStateOf(";")
     val textSnippets = mutableStateOf<List<Snippet>>(emptyList())
@@ -1375,57 +1363,7 @@ class MainViewModel : ViewModel() {
                             settingsRepository.isSecureSensitiveTilesEnabled()
                     }
 
-                    SettingsRepository.KEY_KEYBOARD_HEIGHT ->
-                        keyboardHeight.floatValue =
-                            settingsRepository.getFloat(key, 54f)
-
-                    SettingsRepository.KEY_KEYBOARD_BOTTOM_PADDING ->
-                        keyboardBottomPadding.floatValue =
-                            settingsRepository.getFloat(key, 0f)
-
-                    SettingsRepository.KEY_KEYBOARD_ROUNDNESS ->
-                        keyboardRoundness.floatValue =
-                            settingsRepository.getFloat(key, 24f)
-
-                    SettingsRepository.KEY_KEYBOARD_HAPTICS_ENABLED ->
-                        isKeyboardHapticsEnabled.value =
-                            settingsRepository.getBoolean(key)
-
-                    SettingsRepository.KEY_KEYBOARD_FUNCTIONS_BOTTOM ->
-                        isKeyboardFunctionsBottom.value =
-                            settingsRepository.getBoolean(key)
-
-                    SettingsRepository.KEY_KEYBOARD_FUNCTIONS_PADDING ->
-                        keyboardFunctionsPadding.floatValue =
-                            settingsRepository.getFloat(key, 0f)
-
-                    SettingsRepository.KEY_KEYBOARD_HAPTIC_STRENGTH ->
-                        keyboardHapticStrength.floatValue =
-                            settingsRepository.getFloat(key, 0.5f)
-
-                    SettingsRepository.KEY_KEYBOARD_SHAPE ->
-                        keyboardShape.intValue =
-                            settingsRepository.getInt(key, 0)
-
-                    SettingsRepository.KEY_KEYBOARD_ALWAYS_DARK ->
-                        isKeyboardAlwaysDark.value =
-                            settingsRepository.getBoolean(key, false)
-
-                    SettingsRepository.KEY_KEYBOARD_PITCH_BLACK ->
-                        isKeyboardPitchBlack.value =
-                            settingsRepository.getBoolean(key, false)
-
-                    SettingsRepository.KEY_KEYBOARD_CLIPBOARD_ENABLED ->
-                        isKeyboardClipboardEnabled.value =
-                            settingsRepository.getBoolean(key, true)
-
-                    SettingsRepository.KEY_KEYBOARD_LONG_PRESS_SYMBOLS ->
-                        isLongPressSymbolsEnabled.value =
-                            settingsRepository.getBoolean(key, false)
-
-                    SettingsRepository.KEY_KEYBOARD_ACCENTED_CHARACTERS ->
-                        isAccentedCharactersEnabled.value =
-                            settingsRepository.getBoolean(key, false)
+                    in KeyboardSettings.KEYS -> keyboard.load()
 
                     SettingsRepository.KEY_AIRSYNC_CONNECTION_ENABLED ->
                         isAirSyncConnectionEnabled.value =
@@ -2952,36 +2890,9 @@ class MainViewModel : ViewModel() {
         isShowLegacyFeatures.value = settingsRepository.isShowLegacyFeatures()
         isSecureSensitiveTilesEnabled.value = settingsRepository.isSecureSensitiveTilesEnabled()
 
-        keyboardHeight.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_HEIGHT, 54f)
-        keyboardBottomPadding.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_BOTTOM_PADDING, 0f)
-        keyboardRoundness.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_ROUNDNESS, 24f)
-        isKeyboardHapticsEnabled.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_HAPTICS_ENABLED, true)
-        isKeyboardFunctionsBottom.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_FUNCTIONS_BOTTOM, false)
-        keyboardFunctionsPadding.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_FUNCTIONS_PADDING, 0f)
-        keyboardHapticStrength.floatValue =
-            settingsRepository.getFloat(SettingsRepository.KEY_KEYBOARD_HAPTIC_STRENGTH, 0.5f)
-        keyboardShape.intValue = settingsRepository.getInt(SettingsRepository.KEY_KEYBOARD_SHAPE, 0)
-        isKeyboardAlwaysDark.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_ALWAYS_DARK, false)
-        isKeyboardPitchBlack.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_PITCH_BLACK, false)
-        isKeyboardClipboardEnabled.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_CLIPBOARD_ENABLED, true)
+        keyboard.load()
         isUserDictionaryEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_USER_DICTIONARY_ENABLED, false)
-        isLongPressSymbolsEnabled.value =
-            settingsRepository.getBoolean(SettingsRepository.KEY_KEYBOARD_LONG_PRESS_SYMBOLS, false)
-        isAccentedCharactersEnabled.value =
-            settingsRepository.getBoolean(
-                SettingsRepository.KEY_KEYBOARD_ACCENTED_CHARACTERS,
-                false,
-            )
 
         isAirSyncConnectionEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_AIRSYNC_CONNECTION_ENABLED)
@@ -3665,34 +3576,6 @@ class MainViewModel : ViewModel() {
     ) {
         isUserDictionaryEnabled.value = enabled
         settingsRepository.setUserDictionaryEnabled(enabled)
-    }
-
-    /**
-     * Executes the set long press symbols enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setLongPressSymbolsEnabled(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isLongPressSymbolsEnabled.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_LONG_PRESS_SYMBOLS, enabled)
-    }
-
-    /**
-     * Executes the set accented characters enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setAccentedCharactersEnabled(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isAccentedCharactersEnabled.value = enabled
-        settingsRepository.setAccentedCharactersEnabled(enabled)
     }
 
     /**
@@ -8696,160 +8579,6 @@ class MainViewModel : ViewModel() {
         selectedAppIcon.value = appIcon
         settingsRepository.setAppIcon(appIcon)
         AppIconUtil.setAppIcon(context, appIcon)
-    }
-
-    /**
-     * Executes the set keyboard height operation.
-     *
-     * @param height [Float] Target height.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardHeight(
-        height: Float,
-        context: Context,
-    ) {
-        keyboardHeight.floatValue = height
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_HEIGHT, height)
-    }
-
-    /**
-     * Executes the set keyboard bottom padding operation.
-     *
-     * @param padding [Float] Target padding.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardBottomPadding(
-        padding: Float,
-        context: Context,
-    ) {
-        keyboardBottomPadding.floatValue = padding
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_BOTTOM_PADDING, padding)
-    }
-
-    /**
-     * Executes the set keyboard roundness operation.
-     *
-     * @param roundness [Float] Target roundness.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardRoundness(
-        roundness: Float,
-        context: Context,
-    ) {
-        keyboardRoundness.floatValue = roundness
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_ROUNDNESS, roundness)
-    }
-
-    /**
-     * Executes the set keyboard haptics enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardHapticsEnabled(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isKeyboardHapticsEnabled.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_HAPTICS_ENABLED, enabled)
-    }
-
-    /**
-     * Executes the set keyboard functions bottom operation.
-     *
-     * @param isBottom [Boolean] Target is bottom.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardFunctionsBottom(
-        isBottom: Boolean,
-        context: Context,
-    ) {
-        isKeyboardFunctionsBottom.value = isBottom
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_FUNCTIONS_BOTTOM, isBottom)
-    }
-
-    /**
-     * Executes the set keyboard functions padding operation.
-     *
-     * @param padding [Float] Target padding.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardFunctionsPadding(
-        padding: Float,
-        context: Context,
-    ) {
-        keyboardFunctionsPadding.floatValue = padding
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_FUNCTIONS_PADDING, padding)
-    }
-
-    /**
-     * Executes the set keyboard haptic strength operation.
-     *
-     * @param strength [Float] Target strength.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardHapticStrength(
-        strength: Float,
-        context: Context,
-    ) {
-        keyboardHapticStrength.floatValue = strength
-        settingsRepository.putFloat(SettingsRepository.KEY_KEYBOARD_HAPTIC_STRENGTH, strength)
-    }
-
-    /**
-     * Executes the set keyboard shape operation.
-     *
-     * @param shape [Int] Target shape.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardShape(
-        shape: Int,
-        context: Context,
-    ) {
-        keyboardShape.intValue = shape
-        settingsRepository.putInt(SettingsRepository.KEY_KEYBOARD_SHAPE, shape)
-    }
-
-    /**
-     * Executes the set keyboard always dark operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardAlwaysDark(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isKeyboardAlwaysDark.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_ALWAYS_DARK, enabled)
-    }
-
-    /**
-     * Executes the set keyboard pitch black operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardPitchBlack(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isKeyboardPitchBlack.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_PITCH_BLACK, enabled)
-    }
-
-    /**
-     * Executes the set keyboard clipboard enabled operation.
-     *
-     * @param enabled [Boolean] Target enabled.
-     * @param context [Context] Target context.
-     */
-    fun setKeyboardClipboardEnabled(
-        enabled: Boolean,
-        context: Context,
-    ) {
-        isKeyboardClipboardEnabled.value = enabled
-        settingsRepository.putBoolean(SettingsRepository.KEY_KEYBOARD_CLIPBOARD_ENABLED, enabled)
     }
 
     /**
