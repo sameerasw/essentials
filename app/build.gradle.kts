@@ -17,8 +17,9 @@ val sentryAuthToken: String? =
     } ?: System.getenv("SENTRY_AUTH_TOKEN")
 
 sentry {
-    org.set("sameeraswcom")
-    projectName.set("essentials")
+    org.set("655085")
+    projectName.set("2978356")
+    url.set("https://ap-sng-8-sourcemaps.betterstackdata.com")
     authToken.set(sentryAuthToken)
 
     ignoredBuildTypes.set(setOf("debug"))
