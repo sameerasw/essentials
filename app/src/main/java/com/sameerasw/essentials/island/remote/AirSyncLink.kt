@@ -3,7 +3,6 @@ package com.sameerasw.essentials.island.remote
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import androidx.core.net.toUri
 
 object AirSyncLink {
     const val PACKAGE = "com.sameerasw.airsync"
@@ -24,6 +23,6 @@ object AirSyncLink {
     }
 
     fun openInstallPage(context: Context) {
-        context.startActivity(Intent(Intent.ACTION_VIEW, INSTALL_URL.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        InlineInstall.install(context, PACKAGE, INSTALL_URL)
     }
 }

@@ -1,11 +1,9 @@
 package com.sameerasw.essentials.island.remote
 
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.core.net.toUri
 import com.sameerasw.essentials.R
 
 data class KnownProvider(
@@ -23,13 +21,7 @@ data class KnownProvider(
         }
 
     fun open(context: Context) {
-        val intent =
-            if (isInstalled(context)) {
-                context.packageManager.getLaunchIntentForPackage(packageName)
-            } else {
-                Intent(Intent.ACTION_VIEW, installUrl.toUri())
-            } ?: return
-        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        InlineInstall.openOrInstall(context, packageName, installUrl)
     }
 }
 
