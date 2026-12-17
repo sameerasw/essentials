@@ -1465,6 +1465,7 @@ object FeatureRegistry {
                 category = R.string.cat_system,
                 description = R.string.feat_live_updates_desc,
                 isBeta = true,
+                animationRes = R.raw.live_updates_motion,
                 permissionKeys = listOf("NOTIFICATION_LISTENER", "POST_NOTIFICATIONS"),
                 searchableSettings =
                     listOf(
