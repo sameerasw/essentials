@@ -164,6 +164,10 @@ object QsTileRegistry {
                 R.drawable.rounded_upcoming_24,
                 IslandTileService::class.java,
             ),
+            QsTileEntry(
+                R.drawable.rounded_health_and_safety_24,
+                ShutUpTileService::class.java,
+            ),
         )
 
     private val tilesMapByClassName: Map<String, QsTileEntry> by lazy {

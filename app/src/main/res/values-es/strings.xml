@@ -1496,6 +1496,8 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="feat_disable_rotation_suggestion_title">Desactivar sugerencia de rotación</string>
     <string name="feat_disable_rotation_suggestion_desc">No mostrar el botón de rotación cuando la rotación automática esté desactivada</string>
     <string name="shut_up_toast_active">La aplicación fue silenciada</string>
+    <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
+    <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">Las funciones de Cállate han regresado</string>
     <string name="shut_up_custom_settings">Custom settings</string>
     <string name="shut_up_custom_setting_add">Add setting</string>

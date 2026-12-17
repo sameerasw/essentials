@@ -1510,6 +1510,8 @@ Sử dụng các phím tắt tùy chỉnh để đảm bảo các cài đặt đ
     <string name="feat_disable_rotation_suggestion_title">Tắt gợi ý xoay</string>
     <string name="feat_disable_rotation_suggestion_desc">Không hiển thị nút xoay màn hình khi chế độ tự động xoay màn hình bị tắt</string>
     <string name="shut_up_toast_active">App got shut up</string>
+    <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
+    <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">Shut up features returned</string>
     <string name="shut_up_custom_settings">Custom settings</string>
     <string name="shut_up_custom_setting_add">Add setting</string>

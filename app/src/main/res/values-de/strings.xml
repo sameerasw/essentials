@@ -1546,6 +1546,8 @@ Für einige Einstellungen benötigen bestimmte Apps möglicherweise erweiterte B
     <string name="feat_disable_rotation_suggestion_title">Drehvorschlag deaktivieren</string>
     <string name="feat_disable_rotation_suggestion_desc">Die Rotationstaste nicht anzeigen, wenn die automatische Drehung deaktiviert ist</string>
     <string name="shut_up_toast_active">App got shut up</string>
+    <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
+    <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">Shut up features returned</string>
     <string name="shut_up_custom_settings">Custom settings</string>
     <string name="shut_up_custom_setting_add">Add setting</string>

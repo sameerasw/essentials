@@ -26,6 +26,13 @@ data class ShutUpAppConfig(
 ) {
     val activeCustomSettings: List<ShutUpCustomSetting>
         get() = customSettings.orEmpty().filter { it.isEnabled && it.key.isNotBlank() }
+
+    val isTile: Boolean
+        get() = packageName == TILE_PACKAGE
+
+    companion object {
+        const val TILE_PACKAGE = "essentials.shutup.tile"
+    }
 }
 
 @Keep

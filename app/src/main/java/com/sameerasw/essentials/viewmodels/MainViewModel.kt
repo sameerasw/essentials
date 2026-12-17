@@ -1887,8 +1887,17 @@ class MainViewModel : ViewModel() {
                     it.packageName,
                 )
             }
-        settingsRepository.saveShutUpConfigs(newConfigs)
+        val tileConfig = currentConfigs[com.sameerasw.essentials.domain.model.ShutUpAppConfig.TILE_PACKAGE]
+        settingsRepository.saveShutUpConfigs(listOfNotNull(tileConfig) + newConfigs)
         loadShutUpConfigs()
+    }
+
+    fun ensureShutUpTileConfig() {
+        val tilePackage = com.sameerasw.essentials.domain.model.ShutUpAppConfig.TILE_PACKAGE
+        if (settingsRepository.loadShutUpConfigs().none { it.packageName == tilePackage }) {
+            settingsRepository.updateShutUpConfig(com.sameerasw.essentials.domain.model.ShutUpAppConfig(tilePackage))
+            loadShutUpConfigs()
+        }
     }
 
     fun createShutUpShortcut(
@@ -10174,7 +10183,7 @@ class MainViewModel : ViewModel() {
         settingsRepository.savePrivateDnsPresets(current)
     }
 
-    private fun updateAddedQSTiles(context: Context) {
+    fun updateAddedQSTiles(context: Context) {
         var tilesString = ""
         try {
             tilesString = Settings.Secure.getString(context.contentResolver, "sysui_qs_tiles") ?: ""

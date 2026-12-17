@@ -68,6 +68,8 @@ fun ShutUpPerAppSettingsSheet(
     onConfigChanged: (ShutUpAppConfig) -> Unit,
     onCreateShortcut: (ShutUpAppConfig) -> Unit,
     isFrozen: Boolean,
+    isTileAdded: Boolean = true,
+    onAddTile: () -> Unit = {},
     viewModel: MainViewModel = viewModel(),
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -207,21 +209,23 @@ fun ShutUpPerAppSettingsSheet(
                     },
                     modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_restore_keyboard"),
                 )
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_snowflake_24,
-                    title = stringResource(R.string.shut_up_auto_archive_notif_title),
-                    isChecked = currentConfig.autoArchive,
-                    onCheckedChange = {
-                        if (it && !isAttemptShizukuRestart && currentConfig.disableWirelessDebugging) {
-                            showShizukuRestartWarning = true
-                        } else {
-                            val newConfig = currentConfig.copy(autoArchive = it)
-                            currentConfig = newConfig
-                            onConfigChanged(newConfig)
-                        }
-                    },
-                    modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_auto_archive_notif_title"),
-                )
+                if (!currentConfig.isTile) {
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_snowflake_24,
+                        title = stringResource(R.string.shut_up_auto_archive_notif_title),
+                        isChecked = currentConfig.autoArchive,
+                        onCheckedChange = {
+                            if (it && !isAttemptShizukuRestart && currentConfig.disableWirelessDebugging) {
+                                showShizukuRestartWarning = true
+                            } else {
+                                val newConfig = currentConfig.copy(autoArchive = it)
+                                currentConfig = newConfig
+                                onConfigChanged(newConfig)
+                            }
+                        },
+                        modifier = Modifier.highlight("shut_up_per_app_settings_shut_up_auto_archive_notif_title"),
+                    )
+                }
             }
 
             ShutUpCustomSettingsSection(
@@ -233,26 +237,50 @@ fun ShutUpPerAppSettingsSheet(
                 },
             )
 
-            Button(
-                onClick = {
-                    onCreateShortcut(currentConfig)
-                    onDismissRequest()
-                },
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                shape = MaterialTheme.shapes.extraLarge,
-            ) {
-                Icon(
-                    painter =
-                        androidx.compose.ui.res
-                            .painterResource(id = R.drawable.rounded_open_in_new_24),
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                TranslatableText(stringResId = R.string.action_create_shortcut)
+            if (currentConfig.isTile && !isTileAdded) {
+                Button(
+                    onClick = {
+                        onAddTile()
+                        onDismissRequest()
+                    },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
+                ) {
+                    Icon(
+                        painter = androidx.compose.ui.res.painterResource(id = R.drawable.rounded_health_and_safety_24),
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(androidx.compose.ui.res.stringResource(R.string.shut_up_add_qs_tile))
+                }
+            }
+
+            if (!currentConfig.isTile) {
+                Button(
+                    onClick = {
+                        onCreateShortcut(currentConfig)
+                        onDismissRequest()
+                    },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
+                ) {
+                    Icon(
+                        painter =
+                            androidx.compose.ui.res
+                                .painterResource(id = R.drawable.rounded_open_in_new_24),
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    TranslatableText(stringResId = R.string.action_create_shortcut)
+                }
             }
 
             Spacer(modifier = Modifier.height(32.dp))

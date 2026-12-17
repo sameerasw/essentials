@@ -1910,6 +1910,8 @@
     <string name="shut_up_disable_accessibility">تعطيل خدمات إمكانية الوصول</string>
     <string name="shut_up_shortcut_created">تم إنشاء اختصار كتم الإشعارات لـ %s</string>
     <string name="shut_up_toast_active">تم كتم التطبيق</string>
+    <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
+    <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">تمت استعادة الإشعارات</string>
     <string name="shut_up_custom_settings">Custom settings</string>
     <string name="shut_up_custom_setting_add">Add setting</string>
