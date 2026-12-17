@@ -63,7 +63,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
 import kotlinx.coroutines.withTimeoutOrNull
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -422,7 +424,7 @@ fun EssentialsFloatingToolbar(
                                                         constraints.copy(minWidth = visible + start + end, maxWidth = visible + start + end),
                                                     )
                                                 layout(visible, placeable.height) {
-                                                    placeable.place(-start, 0)
+                                                    placeable.placeRelative(-start, 0)
                                                 }
                                             }
                                             .graphicsLayer {
@@ -533,14 +535,14 @@ fun EssentialsFloatingToolbar(
                             var rowSize by remember { mutableStateOf(IntSize.Zero) }
                             var pillPosition by remember { mutableStateOf(Offset.Zero) }
                             Box(
-                                contentAlignment = Alignment.CenterStart,
+                                contentAlignment = AbsoluteAlignment.CenterLeft,
                                 modifier = Modifier.onSizeChanged { rowSize = it },
                             ) {
                                 if (pillPlaced) {
                                     Box(
                                         modifier =
                                             Modifier
-                                                .offset { IntOffset(pillLeft.value.roundToInt(), 0) }
+                                                .absoluteOffset { IntOffset(pillLeft.value.roundToInt(), 0) }
                                                 .sharedBounds(
                                                     rememberSharedContentState(key = "toolbar_pill"),
                                                     this@AnimatedContent,
@@ -662,7 +664,7 @@ fun EssentialsFloatingToolbar(
                                                                         val gap = (LABEL_START_PADDING - LABEL_END_PADDING).roundToPx()
                                                                         val width = ((placeable.width + gap) * iconSlot().coerceIn(0f, 1f)).roundToInt()
                                                                         layout(width, placeable.height) {
-                                                                            placeable.place(width - placeable.width, 0)
+                                                                            placeable.placeRelative(width - placeable.width, 0)
                                                                         }
                                                                     }
                                                                 } else {
