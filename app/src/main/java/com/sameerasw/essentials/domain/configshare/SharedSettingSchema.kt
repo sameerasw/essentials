@@ -128,6 +128,7 @@ object SharedSettingSchema {
                 "backdrop_blur_radius" to FloatRange(5f, 120f),
                 "border_outline_thickness" to FloatRange(0.5f, 5f),
                 "border_outline_color" to HexColor(),
+                "shadow_when" to choice("always", "compact", "expanded"),
                 "shadow_blur" to FloatRange(0f, 48f),
                 "shadow_spread" to FloatRange(0f, 24f),
                 "shadow_offset_y" to FloatRange(-8f, 16f),

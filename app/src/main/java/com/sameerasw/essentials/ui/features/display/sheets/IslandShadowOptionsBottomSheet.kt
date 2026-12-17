@@ -13,6 +13,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
@@ -47,6 +49,28 @@ fun IslandShadowOptionsBottomSheet(
             )
 
             RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+                val alwaysLabel = stringResource(R.string.island_shadow_when_always)
+                val compactLabel = stringResource(R.string.island_shadow_when_compact)
+                val expandedLabel = stringResource(R.string.island_shadow_when_expanded)
+                SegmentedPicker(
+                    items = listOf(
+                        SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS,
+                        SettingsRepository.ISLAND_SHADOW_WHEN_COMPACT,
+                        SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED,
+                    ),
+                    selectedItem = viewModel.islandShadowWhen.value,
+                    onItemSelected = { viewModel.setIslandShadowWhen(it) },
+                    labelProvider = {
+                        when (it) {
+                            SettingsRepository.ISLAND_SHADOW_WHEN_COMPACT -> compactLabel
+                            SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED -> expandedLabel
+                            else -> alwaysLabel
+                        }
+                    },
+                    title = R.string.island_shadow_when_title,
+                    modifier = Modifier.fillMaxWidth().highlight("island_shadow_options_island_shadow_when_title"),
+                )
+
                 ConfigSliderItem(
                     title = stringResource(R.string.island_shadow_blur_title),
                     value = viewModel.islandShadowBlur.floatValue,

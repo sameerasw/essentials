@@ -2255,4 +2255,8 @@
     <string name="island_shadow_offset_y_title">Vertical offset</string>
     <string name="island_shadow_opacity_title">Opacity</string>
     <string name="island_shadow_dynamic_title">Use accent color</string>
+    <string name="island_shadow_when_title">Show shadow</string>
+    <string name="island_shadow_when_always">Always</string>
+    <string name="island_shadow_when_compact">Compact</string>
+    <string name="island_shadow_when_expanded">Expanded</string>
 </resources>

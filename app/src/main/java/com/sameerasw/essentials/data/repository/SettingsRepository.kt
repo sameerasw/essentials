@@ -993,6 +993,10 @@ class SettingsRepository(
         const val KEY_ISLAND_SHADOW_OFFSET_Y = "island_shadow_offset_y"
         const val KEY_ISLAND_SHADOW_OPACITY = "island_shadow_opacity"
         const val KEY_ISLAND_SHADOW_DYNAMIC = "island_shadow_dynamic"
+        const val KEY_ISLAND_SHADOW_WHEN = "island_shadow_when"
+        const val ISLAND_SHADOW_WHEN_ALWAYS = "always"
+        const val ISLAND_SHADOW_WHEN_COMPACT = "compact"
+        const val ISLAND_SHADOW_WHEN_EXPANDED = "expanded"
         const val KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION = "island_pulse_shadow_on_notification"
         const val KEY_ISLAND_PULSE_SHADOW_BLUR = "island_pulse_shadow_blur"
         const val KEY_ISLAND_PULSE_SHADOW_SPREAD_DP = "island_pulse_shadow_spread_dp"
@@ -4793,6 +4797,13 @@ class SettingsRepository(
 
     fun getIslandShadowOpacity(): Float = getFloat(KEY_ISLAND_SHADOW_OPACITY, 0.5f)
     fun setIslandShadowOpacity(value: Float) = putFloat(KEY_ISLAND_SHADOW_OPACITY, value)
+
+    fun getIslandShadowWhen(): String =
+        when (val stored = getString(KEY_ISLAND_SHADOW_WHEN, null)) {
+            ISLAND_SHADOW_WHEN_COMPACT, ISLAND_SHADOW_WHEN_EXPANDED -> stored
+            else -> ISLAND_SHADOW_WHEN_ALWAYS
+        }
+    fun setIslandShadowWhen(value: String) = putString(KEY_ISLAND_SHADOW_WHEN, value)
 
     fun isIslandShadowDynamicEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW_DYNAMIC, false)
     fun setIslandShadowDynamicEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW_DYNAMIC, enabled)

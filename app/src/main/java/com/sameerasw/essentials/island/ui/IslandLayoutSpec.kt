@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.island.ui
 
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.state.CameraAnchor
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
@@ -59,6 +60,7 @@ data class IslandLayoutSpec(
     val shadowOffsetY: Dp = 4.dp,
     val shadowOpacity: Float = 0.5f,
     val shadowDynamic: Boolean = false,
+    val shadowWhen: String = SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS,
     val pulseShadow: Boolean = false,
     val pulseBlur: Dp = 20.dp,
     val pulseSpread: Dp = 6.dp,

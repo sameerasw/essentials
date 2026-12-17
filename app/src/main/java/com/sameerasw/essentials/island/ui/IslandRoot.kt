@@ -99,6 +99,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.animation.animateColorAsState
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
@@ -326,6 +327,16 @@ private fun IslandRootContent(
     val shadowBlur = remember(spec.shadowBlur, density) {
         with(density) { spec.shadowBlur.toPx() }.takeIf { it > 0f }?.let { BlurMaskFilter(it * 0.866f, BlurMaskFilter.Blur.NORMAL) }
     }
+    val shadowFactor = animateFloatAsState(
+        when {
+            !spec.shadow -> 0f
+            spec.shadowWhen == SettingsRepository.ISLAND_SHADOW_WHEN_COMPACT -> if (stage == IslandStage.Expanded) 0f else 1f
+            spec.shadowWhen == SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED -> if (stage == IslandStage.Expanded) 1f else 0f
+            else -> 1f
+        },
+        animationSpec = tween(250),
+        label = "islandShadowFactor",
+    )
     val shadowAccent by animateColorAsState(
         if (spec.shadowDynamic) pulseAccent ?: compactOutline ?: Color.Black else Color.Black,
         label = "islandShadowColor",
@@ -1236,6 +1247,7 @@ private fun IslandRootContent(
                     }
                 val queueModifier = Modifier
                     .queueSlot(1f, 0.6f) { k -> (1f - k * 2f).coerceIn(0f, 1f) }
+                    .pillShadow(spec, { shadowAccent }, { shadowFactor.value })
                     .pointerInput(Unit) {
                         detectTapGestures {
                             if (currentState.stage != IslandStage.Line) return@detectTapGestures
@@ -1271,6 +1283,7 @@ private fun IslandRootContent(
                         onInteraction = actions::onInteraction,
                         modifier = Modifier
                             .queueSlot(0.5f, 1f, slides = true) { k -> ((k - 0.3f) / 0.7f).coerceIn(0f, 1f) }
+                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value })
                             .onSizeChanged { pillSize = it },
                     )
                 }
@@ -1429,6 +1442,7 @@ private fun IslandRootContent(
                                 transformOrigin = TransformOrigin(leftOrigin + (gatherX - leftOrigin) * slot.side(), 0.5f)
                                 if (dismissPull.value >= DISMISS_TUCKED) alpha = 0f
                             }
+                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value })
                             .pointerInput(Unit) {
                                 detectTapGestures {
                                     IslandHaptics.tap(context)
@@ -1592,7 +1606,7 @@ private fun IslandRootContent(
                 }
                 .drawBehind {
                     if (!spec.shadow || !visible) return@drawBehind
-                    val shown = if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f
+                    val shown = (if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f) * shadowFactor.value
                     if (shown <= 0f) return@drawBehind
                     val spread = spec.shadowSpread.toPx()
                     val dy = spec.shadowOffsetY.toPx()
