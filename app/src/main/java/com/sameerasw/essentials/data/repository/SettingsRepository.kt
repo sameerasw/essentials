@@ -953,6 +953,7 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_FILTER_APPS = "island_notif_filter_apps"
         const val KEY_ISLAND_NOTIF_FILTER_APPS_LIST = "island_notif_filter_apps_list"
         const val KEY_ISLAND_NOTIF_EXPAND_APPS_LIST = "island_notif_expand_apps_list"
+        const val KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST = "island_notif_skip_chat_picture_apps_list"
         const val KEY_ISLAND_SHOW_NOTIFICATIONS = "island_show_notifications"
         const val KEY_ISLAND_NOTIF_HUB = "island_notif_hub"
         const val KEY_ISLAND_NOTIF_HUB_ICONS = "island_notif_hub_icons"
@@ -5368,6 +5369,11 @@ class SettingsRepository(
     fun saveIslandNotifExpandApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST, apps)
     fun updateIslandNotifExpandAppSelection(packageName: String, enabled: Boolean) =
         updateAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST, packageName, enabled)
+
+    fun loadIslandNotifSkipChatPictureApps() = loadAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST)
+    fun saveIslandNotifSkipChatPictureApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST, apps)
+    fun updateIslandNotifSkipChatPictureAppSelection(packageName: String, enabled: Boolean) =
+        updateAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST, packageName, enabled)
 
     fun loadIslandNotifFilterApps() = loadAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST)
     fun saveIslandNotifFilterApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST, apps)

@@ -6528,6 +6528,16 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandNotifFilterAppsEnabled(enabled)
     }
 
+    fun loadIslandNotifSkipChatPictureApps(): List<AppSelection> = settingsRepository.loadIslandNotifSkipChatPictureApps()
+
+    fun saveIslandNotifSkipChatPictureApps(apps: List<AppSelection>) {
+        settingsRepository.saveIslandNotifSkipChatPictureApps(apps)
+    }
+
+    fun updateIslandNotifSkipChatPictureApp(packageName: String, enabled: Boolean) {
+        settingsRepository.updateIslandNotifSkipChatPictureAppSelection(packageName, enabled)
+    }
+
     fun loadIslandNotifExpandApps(): List<AppSelection> = settingsRepository.loadIslandNotifExpandApps()
 
     fun saveIslandNotifExpandApps(apps: List<AppSelection>) {

@@ -2434,8 +2434,12 @@ class NotificationListener : NotificationListenerService() {
         val groupName =
             if (isGroupConversation) groupNameFrom(conversationTitle, title, messageSender) else null
 
+        val skipChatPicture =
+            SettingsRepository(this).loadIslandNotifSkipChatPictureApps().any { it.isEnabled && it.packageName == sbn.packageName }
         val chatIcon =
-            if (groupName != null) {
+            if (skipChatPicture) {
+                null
+            } else if (groupName != null) {
                 conversationIcon ?: conversationShortcutIcon(sbn) ?: largeIconBitmap?.takeIf { large -> personAvatar?.let { !large.sameAs(it) } ?: true }
             } else {
                 val shortcutIcon = if (conversationIcon == null && personAvatar == null && largeIconBitmap == null) conversationShortcutIcon(sbn) else null
@@ -2449,8 +2453,8 @@ class NotificationListener : NotificationListenerService() {
             }
         }
 
-        var bitmap: Bitmap? = if (groupName != null) chatIcon else personAvatar
-        if (bitmap == null) {
+        var bitmap: Bitmap? = if (skipChatPicture) null else if (groupName != null) chatIcon else personAvatar
+        if (bitmap == null && !skipChatPicture) {
             try {
                 val largeIcon = notif.getLargeIcon()
                 if (largeIcon != null) {

@@ -1926,4 +1926,5 @@
     <string name="island_section_compact_layout">Compact layout</string>
     <string name="diy_action_clear_recents">Clear recents</string>
     <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
 </resources>

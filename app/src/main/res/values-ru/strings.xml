@@ -2794,4 +2794,5 @@
     <string name="label_top_contributors">Лучшие авторы</string>
     <string name="action_licenses_and_credits">Лицензии</string>
     <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
 </resources>
