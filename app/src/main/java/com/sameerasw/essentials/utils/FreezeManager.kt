@@ -13,6 +13,8 @@ import android.content.Context
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuBinderWrapper
@@ -20,6 +22,25 @@ import rikka.shizuku.SystemServiceHelper
 import com.sameerasw.essentials.R
 
 object FreezeManager {
+    private const val RECENT_PREFS = "freeze_recent_prefs"
+
+    val recentRevision = MutableStateFlow(0)
+
+    fun recentTimestamps(context: Context): Map<String, Long> =
+        context.getSharedPreferences(RECENT_PREFS, Context.MODE_PRIVATE).all.mapNotNull { (k, v) -> (v as? Long)?.let { k to it } }.toMap()
+
+    private fun markRecent(
+        context: Context,
+        packageName: String,
+        success: Boolean,
+    ): Boolean {
+        if (success) {
+            context.getSharedPreferences(RECENT_PREFS, Context.MODE_PRIVATE).edit().putLong(packageName, System.currentTimeMillis()).apply()
+            recentRevision.update { it + 1 }
+        }
+        return success
+    }
+
     private const val TAG = "FreezeManager"
 
     // Hidden API constants
@@ -40,15 +61,17 @@ object FreezeManager {
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         val mode = prefs.getInt("freeze_mode", 0) // 0: FREEZE, 1: SUSPEND
 
-        return if (mode == 1) {
-            suspendApp(context, packageName)
-        } else {
-            setApplicationEnabledSetting(
-                context,
-                packageName,
-                COMPONENT_ENABLED_STATE_DISABLED_USER,
-            )
-        }
+        val success =
+            if (mode == 1) {
+                suspendApp(context, packageName)
+            } else {
+                setApplicationEnabledSetting(
+                    context,
+                    packageName,
+                    COMPONENT_ENABLED_STATE_DISABLED_USER,
+                )
+            }
+        return markRecent(context, packageName, success)
     }
 
     /**
@@ -62,11 +85,13 @@ object FreezeManager {
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         val mode = prefs.getInt("freeze_mode", 0)
 
-        return if (mode == 1) {
-            unsuspendApp(context, packageName)
-        } else {
-            setApplicationEnabledSetting(context, packageName, COMPONENT_ENABLED_STATE_ENABLED)
-        }
+        val success =
+            if (mode == 1) {
+                unsuspendApp(context, packageName)
+            } else {
+                setApplicationEnabledSetting(context, packageName, COMPONENT_ENABLED_STATE_ENABLED)
+            }
+        return markRecent(context, packageName, success)
     }
 
     /**

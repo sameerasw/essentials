@@ -1554,6 +1554,7 @@ fun IslandNotificationSettingsUI(
     val view = LocalView.current
     var showFilterAppsSheet by remember { mutableStateOf(false) }
     var showExpandAppsSheet by remember { mutableStateOf(false) }
+    var showSkipChatPicturesSheet by remember { mutableStateOf(false) }
     var showHubSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_notification_hub_options_") == true) }
     var showOtpPermissions by remember { mutableStateOf(false) }
     var lockedDisabled by remember {
@@ -1724,6 +1725,16 @@ fun IslandNotificationSettingsUI(
                         modifier = Modifier.highlight("island_notif_expand_apps", highlightSetting),
                     )
                 }
+
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_person_24,
+                    title = stringResource(R.string.island_notif_skip_chat_pictures_title),
+                    showToggle = false,
+                    onClick = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        showSkipChatPicturesSheet = true
+                    },
+                )
             }
         }
 
@@ -1914,6 +1925,17 @@ fun IslandNotificationSettingsUI(
             onLoadApps = { viewModel.loadIslandNotifExpandApps() },
             onSaveApps = { _, apps -> viewModel.saveIslandNotifExpandApps(apps) },
             onAppToggle = { _, pkg, enabled -> viewModel.updateIslandNotifExpandApp(pkg, enabled) },
+            context = context,
+        )
+    }
+
+    if (showSkipChatPicturesSheet) {
+        AppSelectionSheet(
+            title = stringResource(R.string.island_notif_skip_chat_pictures_title),
+            onDismissRequest = { showSkipChatPicturesSheet = false },
+            onLoadApps = { viewModel.loadIslandNotifSkipChatPictureApps() },
+            onSaveApps = { _, apps -> viewModel.saveIslandNotifSkipChatPictureApps(apps) },
+            onAppToggle = { _, pkg, enabled -> viewModel.updateIslandNotifSkipChatPictureApp(pkg, enabled) },
             context = context,
         )
     }

@@ -92,6 +92,12 @@ class AnimatedWallpaperPlayer(
     private var playing = false
     private var finished = false
 
+    var loop = false
+        set(value) {
+            field = value
+            (drawable as? AnimatedImageDrawable)?.repeatCount = if (value) AnimatedImageDrawable.REPEAT_INFINITE else 0
+        }
+
     fun play() {
         playing = true
         if (!finished) (drawable as? AnimatedImageDrawable)?.start()
@@ -145,7 +151,7 @@ class AnimatedWallpaperPlayer(
         next.setBounds(0, 0, bitmap.width, bitmap.height)
         next.callback = this
         if (next is AnimatedImageDrawable) {
-            next.repeatCount = 0
+            next.repeatCount = if (loop) AnimatedImageDrawable.REPEAT_INFINITE else 0
             next.registerAnimationCallback(
                 object : Animatable2.AnimationCallback() {
                     override fun onAnimationEnd(ended: Drawable?) {

@@ -1463,9 +1463,6 @@ Für einige Einstellungen benötigen bestimmte Apps möglicherweise erweiterte B
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Beschreibe das Problem oder gib Feedback…</string>
     <string name="bug_report_contact_email_label">Kontakt-E-Mail</string>
-    <string name="action_send_feedback">Feedback senden</string>
-    <string name="msg_feedback_sent">Dein Feedback wurde erfolgreich gesendet! Vielen Dank, dass du uns dabei hilfst, die App zu verbessern.</string>
-    <string name="label_alternatively">Alternativ</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Diagnose</string>
     <string name="label_device_check">Geräteprüfung</string>
@@ -1492,6 +1489,7 @@ Für einige Einstellungen benötigen bestimmte Apps möglicherweise erweiterte B
     <string name="live_wallpaper_playback_trigger_title">Abspielen, wenn</string>
     <string name="live_wallpaper_trigger_unlock">Entsperren</string>
     <string name="live_wallpaper_trigger_screen_on">Screen on</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>
@@ -1549,6 +1547,8 @@ Für einige Einstellungen benötigen bestimmte Apps möglicherweise erweiterte B
     <string name="feat_disable_rotation_suggestion_title">Drehvorschlag deaktivieren</string>
     <string name="feat_disable_rotation_suggestion_desc">Die Rotationstaste nicht anzeigen, wenn die automatische Drehung deaktiviert ist</string>
     <string name="shut_up_toast_active">App got shut up</string>
+    <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
+    <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">Shut up features returned</string>
     <string name="shut_up_custom_settings">Custom settings</string>
     <string name="shut_up_custom_setting_add">Add setting</string>
@@ -2646,6 +2646,13 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="watchface_promo_step3_desc">Öffne den Play Store-Eintrag direkt auf deiner Smartwatch, um die Installation durchzuführen.</string>
     <string name="button_remap_add_action">Aktion hinzufügen </string>
     <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="feat_media_chip_title">Media chip</string>
+    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
+    <string name="media_chip_new_track">New track</string>
+    <string name="media_chip_resume">Resume</string>
+    <string name="media_chip_duration">Duration</string>
+    <string name="media_chip_undo">Undo</string>
     <string name="live_updates_enable_title">Enable Live updates</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
@@ -2737,6 +2744,7 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_brief_app_search_title">Auf der Kurzübersicht nach unten wischen, um Apps zu suchen</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Apps suchen</string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Update der Uhr-App</string>
@@ -2786,4 +2794,14 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="btn_wallpaper_both">Beide</string>
     <string name="title_snooze_durations">Schlummerzeiten</string>
     <string name="setting_hidden_debugging_title">Versteckte Debug Unterstützung</string>
+    <string name="diy_action_clear_recents">Clear recents</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
+    <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
+    <string name="duo_island_combine_mode_title">Combined mode</string>
+    <string name="duo_island_combine_mode_single">Single</string>
+    <string name="duo_island_combine_mode_dynamic">Dynamic</string>
+    <string name="app_sort_recent">Recent</string>
+    <string name="freeze_save_last_selection_title">Save last selection</string>
+    <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
 </resources>

@@ -1569,9 +1569,6 @@
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Describe the issue or provide feedback…</string>
     <string name="bug_report_contact_email_label">Contact email</string>
-    <string name="action_send_feedback">Send Feedback</string>
-    <string name="msg_feedback_sent">Feedback sent successfully! Thanks for helping us improve the app.</string>
-    <string name="label_alternatively">Alternatively</string>
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Diagnostics</string>
     <string name="label_device_check">Device Check</string>
@@ -1598,6 +1595,7 @@
     <string name="live_wallpaper_playback_trigger_title">Play when</string>
     <string name="live_wallpaper_trigger_unlock">Unlock</string>
     <string name="live_wallpaper_trigger_screen_on">Screen on</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>
@@ -1659,6 +1657,8 @@
     <string name="feat_pixel_searchbar_desc">Set Essentials as the default search provider for the home screen search bar in Pixel Launcher.</string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="shut_up_toast_active">App got shut up</string>
+    <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
+    <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">Shut up features returned</string>
     <string name="shut_up_custom_settings">Custom settings</string>
     <string name="shut_up_custom_setting_add">Add setting</string>
@@ -2081,6 +2081,13 @@
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="feat_media_chip_title">Media chip</string>
+    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
+    <string name="media_chip_new_track">New track</string>
+    <string name="media_chip_resume">Resume</string>
+    <string name="media_chip_duration">Duration</string>
+    <string name="media_chip_undo">Undo</string>
     <string name="live_updates_enable_title">Enable Live updates</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
@@ -2122,6 +2129,7 @@
     <string name="island_brief_only_title">Mostrar apenas no resumo</string>
     <string name="island_swipe_switch_bubbles_title">Deslizar para trocar de bolha</string>
     <string name="island_brief_app_search_title">Deslize para baixo no resumo para pesquisar aplicações</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Pesquisar aplicações</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
@@ -2151,4 +2159,14 @@
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="diy_action_clear_recents">Clear recents</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
+    <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
+    <string name="duo_island_combine_mode_title">Combined mode</string>
+    <string name="duo_island_combine_mode_single">Single</string>
+    <string name="duo_island_combine_mode_dynamic">Dynamic</string>
+    <string name="app_sort_recent">Recent</string>
+    <string name="freeze_save_last_selection_title">Save last selection</string>
+    <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
 </resources>

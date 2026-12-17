@@ -8,7 +8,9 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.sameerasw.essentials.utils.FreezeManager
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -31,6 +33,7 @@ import java.io.File
 fun AppSortChip(
     selected: AppSort,
     onSelect: (AppSort) -> Unit,
+    sorts: List<AppSort> = AppSort.entries.filter { it != AppSort.RECENT },
 ) {
     val view = LocalView.current
     var expanded by remember { mutableStateOf(false) }
@@ -55,7 +58,7 @@ fun AppSortChip(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
-            AppSort.entries.forEach { sort ->
+            sorts.forEach { sort ->
                 SegmentedDropdownMenuItem(
                     text = { Text(stringResource(sort.titleRes)) },
                     onClick = {
@@ -86,11 +89,17 @@ fun rememberAppComparator(
 ): Comparator<NotificationApp> {
     val context = LocalContext.current
     val packageNames = remember(apps) { apps.map { it.packageName } }
-    val keys by produceState(emptyMap<String, Long>(), packageNames, sort) {
+    val revision by FreezeManager.recentRevision.collectAsState()
+    val keys by produceState(emptyMap<String, Long>(), packageNames, sort, if (sort == AppSort.RECENT) revision else 0) {
         value = withContext(Dispatchers.IO) { appSortKeys(context, packageNames, sort) }
     }
-    return remember(keys) {
-        compareByDescending<NotificationApp> { keys[it.packageName] ?: 0L }.thenBy { it.appName.lowercase() }
+    return remember(keys, packageNames, sort) {
+        if (sort == AppSort.RECENT) {
+            val added = packageNames.withIndex().associate { it.value to it.index }
+            compareByDescending<NotificationApp> { keys[it.packageName] ?: 0L }.thenBy { added[it.packageName] ?: Int.MAX_VALUE }
+        } else {
+            compareByDescending<NotificationApp> { keys[it.packageName] ?: 0L }.thenBy { it.appName.lowercase() }
+        }
     }
 }
 
@@ -100,6 +109,7 @@ private fun appSortKeys(
     sort: AppSort,
 ): Map<String, Long> {
     if (sort == AppSort.NAME) return emptyMap()
+    if (sort == AppSort.RECENT) return FreezeManager.recentTimestamps(context)
     val pm = context.packageManager
     return packageNames.associateWith { packageName ->
         runCatching {

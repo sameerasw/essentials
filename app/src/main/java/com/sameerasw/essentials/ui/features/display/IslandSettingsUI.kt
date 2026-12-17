@@ -701,6 +701,7 @@ fun IslandSettingsUI(
                     },
                     modifier = Modifier.highlight("duo_island_combined", highlightSetting),
                 )
+                DuoIslandCombineModePicker(viewModel)
             }
         }
 

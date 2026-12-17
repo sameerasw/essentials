@@ -472,6 +472,7 @@ class ScreenOffAccessibilityService :
             LiveUpdateSnoozer.onIslandVisibility(this, it)
         }
         islandOverlayHandler.onCameraOccupiedChanged = { duoOverlayHandler.setIslandVisible(it) }
+        islandOverlayHandler.onExpandedChanged = { duoOverlayHandler.setIslandExpanded(it) }
         duoOverlayHandler.openBrief = { islandOverlayHandler.openBrief() }
         islandOverlayHandler.onDismissedChanged = { duoOverlayHandler.setIslandDismissed(it) }
         duoOverlayHandler.showIsland = { islandOverlayHandler.showDismissed() }

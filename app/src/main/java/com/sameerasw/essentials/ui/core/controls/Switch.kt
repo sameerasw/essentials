@@ -18,6 +18,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
@@ -31,8 +32,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.sameerasw.essentials.R
 import com.sameerasw.essentials.ui.theme.LocalUiDesign
 import com.sameerasw.essentials.ui.theme.UiDesign
 import androidx.compose.material3.Switch as MaterialSwitch
@@ -57,7 +60,18 @@ fun Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
             modifier = modifier,
-            thumbContent = thumbContent,
+            thumbContent =
+                thumbContent ?: if (checked) {
+                    {
+                        Icon(
+                            painter = painterResource(R.drawable.rounded_check_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize),
+                        )
+                    }
+                } else {
+                    null
+                },
             enabled = enabled,
             colors = colors,
             interactionSource = interactionSource,

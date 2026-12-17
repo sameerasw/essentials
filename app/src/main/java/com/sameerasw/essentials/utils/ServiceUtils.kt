@@ -116,7 +116,7 @@ object ServiceUtils {
             }
 
         val shutUpConfigs = settingsRepository.loadShutUpConfigs()
-        val hasShutUpApps = shutUpConfigs.any { it.isEnabled }
+        val hasShutUpApps = shutUpConfigs.any { it.isEnabled && !it.isTile }
 
         val shouldRun =
             (

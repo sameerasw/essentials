@@ -7,6 +7,7 @@ enum class AppSort(@StringRes val titleRes: Int) {
     NAME(R.string.app_sort_name),
     SIZE(R.string.label_size),
     INSTALL_TIME(R.string.app_sort_install_time),
+    RECENT(R.string.app_sort_recent),
     ;
 
     companion object {

@@ -231,6 +231,7 @@ fun WallpaperScreen(
     var availableVideos by remember { mutableStateOf(repository.getLiveWallpaperAvailableVideos()) }
     var selectedVideo by remember { mutableStateOf(repository.getLiveWallpaperSelectedVideo()) }
     var playbackTrigger by remember { mutableStateOf(repository.getLiveWallpaperPlaybackTrigger()) }
+    var loopEnabled by remember { mutableStateOf(repository.isLiveWallpaperLoopEnabled()) }
     var progressiveBlurEnabled by remember { mutableStateOf(repository.isLiveWallpaperProgressiveBlurEnabled()) }
     var liveImageSource by remember { mutableStateOf(repository.getLiveWallpaperImageSource()) }
     var liveCustomImage by remember { mutableStateOf(LiveWallpaperService.customImageFile(context)) }
@@ -1528,6 +1529,17 @@ fun WallpaperScreen(
                                 containerColor = Color.Transparent,
                                 contentPadding = PaddingValues(0.dp),
                                 modifier = Modifier.fillMaxWidth().highlight("live_wallpaper_trigger_screen_on_picker_2"),
+                            )
+
+                            WallpaperSwitchRow(
+                                titleRes = R.string.live_wallpaper_loop,
+                                checked = loopEnabled,
+                                onCheckedChange = { checked ->
+                                    HapticUtil.performUIHaptic(view)
+                                    loopEnabled = checked
+                                    repository.setLiveWallpaperLoopEnabled(checked)
+                                },
+                                modifier = Modifier.highlight("live_wallpaper_loop"),
                             )
                         }
                     }

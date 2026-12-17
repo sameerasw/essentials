@@ -416,6 +416,8 @@ class SettingsRepository(
         const val KEY_FREEZE_SHOW_IN_LAUNCHER = "freeze_show_in_launcher"
         const val KEY_FREEZE_TAGS = "freeze_tags"
         const val KEY_FREEZE_SORT = "freeze_sort"
+        const val KEY_FREEZE_SAVE_LAST_SELECTION = "freeze_save_last_selection"
+        const val KEY_FREEZE_SELECTED_TAG = "freeze_selected_tag"
         const val KEY_APP_PICKER_SORT = "app_picker_sort"
         const val KEY_FREEZE_APP_TAG_MAP = "freeze_app_tag_map"
         const val KEY_FREEZE_TAG_COLOR_CODED_ENABLED = "freeze_tag_color_coded_enabled"
@@ -579,6 +581,9 @@ class SettingsRepository(
         // Duo
         const val KEY_DUO_ENABLED = "duo_enabled"
         const val KEY_DUO_ISLAND_COMBINED = "duo_island_combined"
+        const val KEY_DUO_ISLAND_COMBINED_MODE = "duo_island_combined_mode"
+        const val DUO_ISLAND_COMBINED_MODE_SINGLE = "single"
+        const val DUO_ISLAND_COMBINED_MODE_DYNAMIC = "dynamic"
         const val KEY_DUO_TAP_FOR_BRIEF = "duo_tap_for_brief"
         const val KEY_DUO_HIDE_ON_SHADE = "duo_hide_on_shade"
         const val KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED = "duo_show_when_island_dismissed"
@@ -780,9 +785,11 @@ class SettingsRepository(
         const val KEY_ISLAND_SECONDARY_BUBBLE = "island_secondary_bubble"
         const val KEY_ISLAND_MAX_ITEMS = "island_max_items"
         const val KEY_ISLAND_ALWAYS_GESTURES = "island_always_gestures"
+        const val KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY = "island_always_gestures_portrait_only"
         const val KEY_ISLAND_DISMISSIBLE = "island_dismissible"
         const val KEY_ISLAND_DISMISS_ON_OUTSIDE = "island_dismiss_on_outside"
         const val KEY_ISLAND_BRIEF_APP_SEARCH = "island_brief_app_search"
+        const val KEY_ISLAND_BRIEF_APP_SEARCH_BUBBLES = "island_brief_app_search_bubbles"
         const val KEY_ISLAND_GESTURE_HINTS = "island_gesture_hints"
         const val KEY_ISLAND_HIDE_LIVE_UPDATES = "island_hide_live_updates"
         const val KEY_ISLAND_HIDE_STATUS_BAR_INSETS = "island_hide_status_bar_insets"
@@ -888,6 +895,12 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
+        const val KEY_MEDIA_CHIP_ENABLED = "media_chip_enabled"
+        const val KEY_MEDIA_CHIP_NEW_TRACK = "media_chip_new_track"
+        const val KEY_MEDIA_CHIP_RESUME = "media_chip_resume"
+        const val KEY_MEDIA_CHIP_UNDO = "media_chip_undo"
+        const val KEY_MEDIA_CHIP_DURATION = "media_chip_duration"
+        const val MEDIA_CHIP_DEFAULT_DURATION = 5
         const val KEY_LIVE_UPDATES_PRIORITY_ORDER = "live_updates_priority_order"
         const val KEY_LIVE_UPDATES_PLUGIN_PREFIX = "live_updates_plugin_"
         const val KEY_LIVE_UPDATES_BATTERY_CHARGING = "live_updates_battery_charging"
@@ -946,6 +959,7 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_FILTER_APPS = "island_notif_filter_apps"
         const val KEY_ISLAND_NOTIF_FILTER_APPS_LIST = "island_notif_filter_apps_list"
         const val KEY_ISLAND_NOTIF_EXPAND_APPS_LIST = "island_notif_expand_apps_list"
+        const val KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST = "island_notif_skip_chat_picture_apps_list"
         const val KEY_ISLAND_SHOW_NOTIFICATIONS = "island_show_notifications"
         const val KEY_ISLAND_NOTIF_HUB = "island_notif_hub"
         const val KEY_ISLAND_NOTIF_HUB_ICONS = "island_notif_hub_icons"
@@ -1022,6 +1036,7 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_DEFAULT_VIDEO = "my_video"
         const val LIVE_WALLPAPER_TRIGGER_UNLOCK = "unlock"
         const val LIVE_WALLPAPER_TRIGGER_SCREEN_ON = "screen_on"
+        const val KEY_LIVE_WALLPAPER_LOOP = "loop"
         const val LIVE_WALLPAPER_DAILY_IMAGE = "daily_wallpaper"
         const val KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR = "progressive_blur"
         const val KEY_LIVE_WALLPAPER_IMAGE_SOURCE = "image_source"
@@ -3287,6 +3302,10 @@ class SettingsRepository(
     fun saveLiveWallpaperPlaybackTrigger(trigger: String) =
         liveWallpaperPrefs.edit().putString(KEY_LIVE_WALLPAPER_PLAYBACK_TRIGGER, trigger).apply()
 
+    fun isLiveWallpaperLoopEnabled(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_LOOP, false)
+
+    fun setLiveWallpaperLoopEnabled(enabled: Boolean) = liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_LOOP, enabled).apply()
+
     /**
      * Executes the get live wallpaper custom videos operation.
      * @return The resulting List<String> data.
@@ -4315,7 +4334,8 @@ class SettingsRepository(
     fun setDuoShowWhenIslandDismissedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, enabled)
 
     fun isDuoOnlyWhenIslandDismissed(): Boolean =
-        isDuoEnabled() && isIslandEnabled() && isIslandDismissibleEnabled() && isDuoShowWhenIslandDismissedEnabled()
+        isDuoEnabled() && isIslandEnabled() && isIslandDismissibleEnabled() && isDuoShowWhenIslandDismissedEnabled() &&
+            !isDuoIslandCombinedSetting()
 
     fun isDuoKeepInFullscreenEnabled(): Boolean = getBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, false)
 
@@ -4325,6 +4345,11 @@ class SettingsRepository(
 
     fun setDuoDisableInteractionsInFullscreenEnabled(enabled: Boolean) = putBoolean(KEY_DUO_DISABLE_INTERACTIONS_IN_FULLSCREEN, enabled)
     fun setDuoIslandCombined(enabled: Boolean) = putBoolean(KEY_DUO_ISLAND_COMBINED, enabled)
+
+    fun getDuoIslandCombinedMode(): String =
+        if (getString(KEY_DUO_ISLAND_COMBINED_MODE, null) == DUO_ISLAND_COMBINED_MODE_DYNAMIC) DUO_ISLAND_COMBINED_MODE_DYNAMIC else DUO_ISLAND_COMBINED_MODE_SINGLE
+
+    fun setDuoIslandCombinedMode(mode: String) = putString(KEY_DUO_ISLAND_COMBINED_MODE, mode)
 
     // Only effective while both features are on
     fun isDuoIslandCombined(): Boolean = isDuoIslandCombinedSetting() && isDuoEnabled() && isIslandEnabled()
@@ -5012,6 +5037,9 @@ class SettingsRepository(
     fun isLiveUpdatesEnabled(): Boolean = getBoolean(KEY_LIVE_UPDATES_ENABLED, false)
     fun setLiveUpdatesEnabled(enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_ENABLED, enabled)
 
+    fun isMediaChipEnabled(): Boolean = getBoolean(KEY_MEDIA_CHIP_ENABLED, false)
+    fun setMediaChipEnabled(enabled: Boolean) = putBoolean(KEY_MEDIA_CHIP_ENABLED, enabled)
+
     fun getLiveUpdatesPriorityOrder(): List<String>? =
         getString(KEY_LIVE_UPDATES_PRIORITY_ORDER, null)?.split(",")?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }
     fun setLiveUpdatesPriorityOrder(order: List<String>?) = putString(KEY_LIVE_UPDATES_PRIORITY_ORDER, order?.joinToString(","))
@@ -5078,6 +5106,7 @@ class SettingsRepository(
     fun setIslandDismissOnOutsideEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DISMISS_ON_OUTSIDE, enabled)
     fun isIslandBriefAppSearchEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_APP_SEARCH, false)
     fun setIslandBriefAppSearchEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_APP_SEARCH, enabled)
+    fun isIslandBriefAppSearchBubblesEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_APP_SEARCH_BUBBLES, false)
 
     fun isIslandGestureHintsEnabled(): Boolean = getBoolean(KEY_ISLAND_GESTURE_HINTS, true)
     fun setIslandGestureHintsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_GESTURE_HINTS, enabled)
@@ -5104,6 +5133,10 @@ class SettingsRepository(
     fun isIslandAlwaysGesturesEnabled(): Boolean = getBoolean(KEY_ISLAND_ALWAYS_GESTURES, false)
 
     fun setIslandAlwaysGesturesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALWAYS_GESTURES, enabled)
+
+    fun isIslandAlwaysGesturesPortraitOnlyEnabled(): Boolean = getBoolean(KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY, false)
+
+    fun setIslandAlwaysGesturesPortraitOnlyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY, enabled)
 
     fun isIslandDismissibleEnabled(): Boolean = getBoolean(KEY_ISLAND_DISMISSIBLE, true)
 
@@ -5352,6 +5385,11 @@ class SettingsRepository(
     fun saveIslandNotifExpandApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST, apps)
     fun updateIslandNotifExpandAppSelection(packageName: String, enabled: Boolean) =
         updateAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST, packageName, enabled)
+
+    fun loadIslandNotifSkipChatPictureApps() = loadAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST)
+    fun saveIslandNotifSkipChatPictureApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST, apps)
+    fun updateIslandNotifSkipChatPictureAppSelection(packageName: String, enabled: Boolean) =
+        updateAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST, packageName, enabled)
 
     fun loadIslandNotifFilterApps() = loadAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST)
     fun saveIslandNotifFilterApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST, apps)

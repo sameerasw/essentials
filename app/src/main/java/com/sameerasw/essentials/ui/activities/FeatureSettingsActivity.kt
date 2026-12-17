@@ -11,6 +11,7 @@ package com.sameerasw.essentials
 
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.ui.features.liveupdates.LiveUpdatesSettingsUI
+import com.sameerasw.essentials.ui.features.mediachip.MediaChipSettingsUI
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.navigation.LocalSelectedFeatureIds
@@ -767,6 +768,7 @@ private fun FeatureSettingsContent(
                                                 ),
                                                 listOf(
                                                     LiveUpdatesNotifier.FEATURE_ID,
+                                                    "Media chip",
                                                 ),
                                                 listOf(
                                                     "Notification snoozing",
@@ -1109,6 +1111,14 @@ private fun FeatureSettingsContent(
 
                             LiveUpdatesNotifier.FEATURE_ID -> {
                                 LiveUpdatesSettingsUI(
+                                    viewModel = viewModel,
+                                    modifier = Modifier.padding(top = 16.dp),
+                                    highlightSetting = highlightSetting,
+                                )
+                            }
+
+                            "Media chip" -> {
+                                MediaChipSettingsUI(
                                     viewModel = viewModel,
                                     modifier = Modifier.padding(top = 16.dp),
                                     highlightSetting = highlightSetting,

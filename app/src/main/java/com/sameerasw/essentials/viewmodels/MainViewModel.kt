@@ -187,6 +187,7 @@ class MainViewModel : ViewModel() {
 
     val isDuoEnabled = mutableStateOf(false)
     val isDuoIslandCombined = mutableStateOf(false)
+    val duoIslandCombinedMode = mutableStateOf(SettingsRepository.DUO_ISLAND_COMBINED_MODE_SINGLE)
     val isDuoTapForBrief = mutableStateOf(false)
     val isDuoHideOnShade = mutableStateOf(false)
     val isDuoShowWhenIslandDismissed = mutableStateOf(false)
@@ -288,6 +289,7 @@ class MainViewModel : ViewModel() {
     val isIslandSecondaryBubble = mutableStateOf(true)
     val islandMaxItems = mutableStateOf(2)
     val isIslandAlwaysGestures = mutableStateOf(false)
+    val isIslandAlwaysGesturesPortraitOnly = mutableStateOf(false)
     val isIslandDismissible = mutableStateOf(true)
     val isIslandSwipeSwitchBubbles = mutableStateOf(true)
     val isIslandExpandedBubbles = mutableStateOf(false)
@@ -325,6 +327,7 @@ class MainViewModel : ViewModel() {
     val isIslandShowDevices = mutableStateOf(true)
     val isIslandBriefEnabled = mutableStateOf(false)
     val isLiveUpdatesEnabled = mutableStateOf(false)
+    val isMediaChipEnabled = mutableStateOf(false)
     val isIslandBriefShowAlarm = mutableStateOf(true)
     val islandBriefEventCount = mutableIntStateOf(1)
     val islandDevicesBatteryOrder = mutableStateOf<List<String>>(emptyList())
@@ -618,6 +621,8 @@ class MainViewModel : ViewModel() {
     val freezeAppTagMap = mutableStateOf<Map<String, List<String>>>(emptyMap())
     val isFreezeTagColorCodedEnabled = mutableStateOf(false)
     val freezeSort = mutableStateOf(com.sameerasw.essentials.domain.model.AppSort.NAME)
+    val isFreezeSaveLastSelection = mutableStateOf(false)
+    val freezeSelectedTagId = mutableStateOf<String?>(null)
 
     // Search state
     val searchQuery = mutableStateOf("")
@@ -1887,8 +1892,17 @@ class MainViewModel : ViewModel() {
                     it.packageName,
                 )
             }
-        settingsRepository.saveShutUpConfigs(newConfigs)
+        val tileConfig = currentConfigs[com.sameerasw.essentials.domain.model.ShutUpAppConfig.TILE_PACKAGE]
+        settingsRepository.saveShutUpConfigs(listOfNotNull(tileConfig) + newConfigs)
         loadShutUpConfigs()
+    }
+
+    fun ensureShutUpTileConfig() {
+        val tilePackage = com.sameerasw.essentials.domain.model.ShutUpAppConfig.TILE_PACKAGE
+        if (settingsRepository.loadShutUpConfigs().none { it.packageName == tilePackage }) {
+            settingsRepository.updateShutUpConfig(com.sameerasw.essentials.domain.model.ShutUpAppConfig(tilePackage))
+            loadShutUpConfigs()
+        }
     }
 
     fun createShutUpShortcut(
@@ -2605,6 +2619,7 @@ class MainViewModel : ViewModel() {
         isIslandSecondaryBubble.value = settingsRepository.isIslandSecondaryBubbleEnabled()
         islandMaxItems.value = settingsRepository.getIslandMaxItems()
         isIslandAlwaysGestures.value = settingsRepository.isIslandAlwaysGesturesEnabled()
+        isIslandAlwaysGesturesPortraitOnly.value = settingsRepository.isIslandAlwaysGesturesPortraitOnlyEnabled()
         isIslandDismissible.value = settingsRepository.isIslandDismissibleEnabled()
         isIslandSwipeSwitchBubbles.value = settingsRepository.isIslandSwipeSwitchBubblesEnabled()
         isIslandExpandedBubbles.value = settingsRepository.isIslandLiveUpdatesExpandedEnabled()
@@ -2630,6 +2645,7 @@ class MainViewModel : ViewModel() {
         islandAlarmWindowHours.intValue = settingsRepository.getIslandAlarmWindowHours()
         isIslandShowTravel.value = settingsRepository.isIslandShowTravelEnabled()
         isDuoIslandCombined.value = settingsRepository.isDuoIslandCombinedSetting()
+        duoIslandCombinedMode.value = settingsRepository.getDuoIslandCombinedMode()
         isDuoTapForBrief.value = settingsRepository.isDuoTapForBriefEnabled()
         isDuoHideOnShade.value = settingsRepository.isDuoHideOnShadeEnabled()
         isDuoShowWhenIslandDismissed.value = settingsRepository.isDuoShowWhenIslandDismissedEnabled()
@@ -2648,6 +2664,7 @@ class MainViewModel : ViewModel() {
         isIslandShowDevices.value = settingsRepository.isIslandShowDevicesEnabled()
         isIslandBriefEnabled.value = settingsRepository.isIslandBriefEnabled()
         isLiveUpdatesEnabled.value = settingsRepository.isLiveUpdatesEnabled()
+        isMediaChipEnabled.value = settingsRepository.isMediaChipEnabled()
         isIslandBriefShowAlarm.value = settingsRepository.isIslandBriefShowAlarmEnabled()
         islandBriefEventCount.intValue = settingsRepository.getIslandBriefEventCount()
         islandDevicesBatteryOrder.value = settingsRepository.getIslandDevicesBatteryOrder()
@@ -2906,10 +2923,18 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_SHOW_IN_LAUNCHER, true)
         freezeTags.value = settingsRepository.getFreezeTags()
         freezeAppTagMap.value = settingsRepository.getFreezeAppTagMap()
+        isFreezeSaveLastSelection.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_SAVE_LAST_SELECTION, false)
         freezeSort.value =
-            com.sameerasw.essentials.domain.model.AppSort.fromName(
-                settingsRepository.getString(SettingsRepository.KEY_FREEZE_SORT),
-            )
+            if (isFreezeSaveLastSelection.value) {
+                com.sameerasw.essentials.domain.model.AppSort.fromName(
+                    settingsRepository.getString(SettingsRepository.KEY_FREEZE_SORT),
+                )
+            } else {
+                com.sameerasw.essentials.domain.model.AppSort.NAME
+            }
+        freezeSelectedTagId.value =
+            if (isFreezeSaveLastSelection.value) settingsRepository.getString(SettingsRepository.KEY_FREEZE_SELECTED_TAG) else null
         isFreezeTagColorCodedEnabled.value =
             settingsRepository.getBoolean(
                 SettingsRepository.KEY_FREEZE_TAG_COLOR_CODED_ENABLED,
@@ -5848,6 +5873,11 @@ class MainViewModel : ViewModel() {
         settingsRepository.setDuoTapForBriefEnabled(enabled)
     }
 
+    fun setDuoIslandCombinedMode(mode: String) {
+        duoIslandCombinedMode.value = mode
+        settingsRepository.setDuoIslandCombinedMode(mode)
+    }
+
     fun setDuoIslandCombined(enabled: Boolean) {
         isDuoIslandCombined.value = enabled
         settingsRepository.setDuoIslandCombined(enabled)
@@ -5957,6 +5987,11 @@ class MainViewModel : ViewModel() {
     fun setIslandBriefEnabled(enabled: Boolean) {
         isIslandBriefEnabled.value = enabled
         settingsRepository.setIslandBriefEnabled(enabled)
+    }
+
+    fun setMediaChipEnabled(enabled: Boolean) {
+        isMediaChipEnabled.value = enabled
+        settingsRepository.setMediaChipEnabled(enabled)
     }
 
     fun setLiveUpdatesEnabled(enabled: Boolean) {
@@ -6183,6 +6218,11 @@ class MainViewModel : ViewModel() {
     fun setIslandAlwaysGestures(enabled: Boolean) {
         isIslandAlwaysGestures.value = enabled
         settingsRepository.setIslandAlwaysGesturesEnabled(enabled)
+    }
+
+    fun setIslandAlwaysGesturesPortraitOnly(enabled: Boolean) {
+        isIslandAlwaysGesturesPortraitOnly.value = enabled
+        settingsRepository.setIslandAlwaysGesturesPortraitOnlyEnabled(enabled)
     }
 
     fun setIslandMaxItems(value: Int) {
@@ -6510,6 +6550,16 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifFilterApps(enabled: Boolean) {
         isIslandNotifFilterApps.value = enabled
         settingsRepository.setIslandNotifFilterAppsEnabled(enabled)
+    }
+
+    fun loadIslandNotifSkipChatPictureApps(): List<AppSelection> = settingsRepository.loadIslandNotifSkipChatPictureApps()
+
+    fun saveIslandNotifSkipChatPictureApps(apps: List<AppSelection>) {
+        settingsRepository.saveIslandNotifSkipChatPictureApps(apps)
+    }
+
+    fun updateIslandNotifSkipChatPictureApp(packageName: String, enabled: Boolean) {
+        settingsRepository.updateIslandNotifSkipChatPictureAppSelection(packageName, enabled)
     }
 
     fun loadIslandNotifExpandApps(): List<AppSelection> = settingsRepository.loadIslandNotifExpandApps()
@@ -8994,7 +9044,19 @@ class MainViewModel : ViewModel() {
 
     fun setFreezeSort(sort: com.sameerasw.essentials.domain.model.AppSort) {
         freezeSort.value = sort
-        settingsRepository.putString(SettingsRepository.KEY_FREEZE_SORT, sort.name)
+        if (isFreezeSaveLastSelection.value) settingsRepository.putString(SettingsRepository.KEY_FREEZE_SORT, sort.name)
+    }
+
+    fun setFreezeSelectedTag(tagId: String?) {
+        freezeSelectedTagId.value = tagId
+        if (isFreezeSaveLastSelection.value) settingsRepository.putString(SettingsRepository.KEY_FREEZE_SELECTED_TAG, tagId.orEmpty())
+    }
+
+    fun setFreezeSaveLastSelection(enabled: Boolean) {
+        isFreezeSaveLastSelection.value = enabled
+        settingsRepository.putBoolean(SettingsRepository.KEY_FREEZE_SAVE_LAST_SELECTION, enabled)
+        settingsRepository.putString(SettingsRepository.KEY_FREEZE_SORT, if (enabled) freezeSort.value.name else "")
+        settingsRepository.putString(SettingsRepository.KEY_FREEZE_SELECTED_TAG, if (enabled) freezeSelectedTagId.value.orEmpty() else "")
     }
 
     private fun sameFreezeApps(
@@ -10174,7 +10236,7 @@ class MainViewModel : ViewModel() {
         settingsRepository.savePrivateDnsPresets(current)
     }
 
-    private fun updateAddedQSTiles(context: Context) {
+    fun updateAddedQSTiles(context: Context) {
         var tilesString = ""
         try {
             tilesString = Settings.Secure.getString(context.contentResolver, "sysui_qs_tiles") ?: ""

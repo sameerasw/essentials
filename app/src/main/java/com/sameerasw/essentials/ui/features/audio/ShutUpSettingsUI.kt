@@ -14,7 +14,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -59,6 +63,14 @@ fun ShutUpSettingsUI(
     var selectedConfigForEditing by remember { mutableStateOf<ShutUpAppConfig?>(null) }
 
     val configs by viewModel.shutUpConfigs
+    val tileClassName = com.sameerasw.essentials.services.tiles.ShutUpTileService::class.java.name
+    val addedTiles by viewModel.addedQSTiles
+    val isTileAdded = addedTiles.any { it.contains(tileClassName) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        viewModel.ensureShutUpTileConfig()
+        viewModel.updateAddedQSTiles(context)
+    }
+    val addTile = { requestShutUpTile(context, tileClassName, viewModel) }
 
     Column(
         modifier =
@@ -145,9 +157,10 @@ fun ShutUpSettingsUI(
             spacing = 2.dp,
             cornerRadius = 24.dp,
         ) {
-            configs.forEach { config ->
+            configs.sortedBy { it.isTile }.forEach { config ->
                 val appName =
                     remember(config.packageName) {
+                        if (config.isTile) return@remember context.getString(R.string.shut_up_tile_config_title)
                         try {
                             val appInfo =
                                 context.packageManager.getApplicationInfo(config.packageName, 0)
@@ -159,6 +172,7 @@ fun ShutUpSettingsUI(
 
                 val appIconPainter =
                     remember(config.packageName) {
+                        if (config.isTile) return@remember null
                         try {
                             val drawable = context.packageManager.getApplicationIcon(config.packageName)
                             androidx.compose.ui.graphics.painter.BitmapPainter(
@@ -171,17 +185,24 @@ fun ShutUpSettingsUI(
 
                 FeatureCard(
                     title = appName,
-                    description = config.packageName,
+                    description = if (config.isTile) null else config.packageName,
                     isEnabled = true,
                     onToggle = {},
                     onClick = { selectedConfigForEditing = config },
+                    iconRes =
+                        when {
+                            config.isTile -> R.drawable.rounded_health_and_safety_24
+                            appIconPainter == null -> R.drawable.rounded_help_24
+                            else -> null
+                        },
                     iconPainter = appIconPainter,
                     showToggle = false,
                     hasMoreSettings = true,
-                    customTrailingContent = {
+                    customTrailingContent = if (config.isTile && isTileAdded) null else {
+                        {
                         IconButton(
                             onClick = {
-                                viewModel.createShutUpShortcut(context, config)
+                                if (config.isTile) addTile() else viewModel.createShutUpShortcut(context, config)
                             },
                         ) {
                             Icon(
@@ -190,8 +211,9 @@ fun ShutUpSettingsUI(
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                         }
+                        }
                     },
-                    additionalMenuItems = { onDismiss ->
+                    additionalMenuItems = if (config.isTile) null else { onDismiss ->
                         SegmentedDropdownMenuItem(
                             text = { TranslatableText(R.string.action_remove) },
                             onClick = {
@@ -242,8 +264,45 @@ fun ShutUpSettingsUI(
                 onConfigChanged = { viewModel.updateShutUpConfig(it) },
                 onCreateShortcut = { viewModel.createShutUpShortcut(context, it) },
                 isFrozen = isFrozen,
+                isTileAdded = isTileAdded,
+                onAddTile = addTile,
                 viewModel = viewModel,
             )
+        }
+    }
+}
+
+private fun requestShutUpTile(
+    context: android.content.Context,
+    tileClassName: String,
+    viewModel: MainViewModel,
+) {
+    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
+        android.widget.Toast
+            .makeText(context, context.getString(R.string.qs_tile_requires_android_13), android.widget.Toast.LENGTH_SHORT)
+            .show()
+        return
+    }
+    val serviceClass = com.sameerasw.essentials.services.tiles.ShutUpTileService::class.java
+    context.getSystemService(android.app.StatusBarManager::class.java).requestAddTileService(
+        android.content.ComponentName(context, serviceClass),
+        context.getString(R.string.feat_shut_up_title),
+        android.graphics.drawable.Icon.createWithResource(context, R.drawable.rounded_health_and_safety_24),
+        context.mainExecutor,
+    ) { result ->
+        if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+            result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED
+        ) {
+            context.getSharedPreferences("essentials_prefs", android.content.Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean("${tileClassName}_is_added", true)
+                .apply()
+            viewModel.addedQSTiles.value = viewModel.addedQSTiles.value + tileClassName
+        }
+        if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
+            android.widget.Toast
+                .makeText(context, context.getString(R.string.qs_tile_already_added), android.widget.Toast.LENGTH_SHORT)
+                .show()
         }
     }
 }

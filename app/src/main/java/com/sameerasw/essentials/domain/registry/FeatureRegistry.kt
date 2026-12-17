@@ -1493,6 +1493,33 @@ object FeatureRegistry {
                 ) = viewModel.setLiveUpdatesEnabled(enabled)
             },
             object : Feature(
+                id = "Media chip",
+                title = R.string.feat_media_chip_title,
+                iconRes = R.drawable.rounded_music_note_24,
+                category = R.string.cat_system,
+                description = R.string.feat_media_chip_desc,
+                aboutDescription = R.string.about_desc_media_chip,
+                isBeta = true,
+                permissionKeys = listOf("SHIZUKU", "NOTIFICATION_LISTENER"),
+                showToggle = true,
+                parentFeatureId = "Notifications",
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = viewModel.isMediaChipEnabled.value
+
+                override fun isDeviceSupported(context: Context) = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+
+                override fun isToggleEnabled(
+                    viewModel: MainViewModel,
+                    context: Context,
+                ) = viewModel.isShizukuPermissionGranted.value && viewModel.isNotificationListenerEnabled.value
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) = viewModel.setMediaChipEnabled(enabled)
+            },
+            object : Feature(
                 id = "Hilight",
                 contributors = listOf("jawzf"),
                 title = R.string.feat_hilight_title,

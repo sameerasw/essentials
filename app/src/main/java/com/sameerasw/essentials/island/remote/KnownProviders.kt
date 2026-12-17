@@ -52,5 +52,11 @@ object KnownProviders {
                 iconRes = R.drawable.ic_synced,
                 installUrl = "https://github.com/isaacsa51/Synced/releases",
             ),
+            KnownProvider(
+                packageName = "pl.nes0x.taskerislandintergration",
+                nameRes = R.string.app_tasker_island,
+                iconRes = R.drawable.rounded_bolt_24,
+                installUrl = "https://github.com/Nes0x/TaskerIslandIntegration/releases",
+            ),
         )
 }

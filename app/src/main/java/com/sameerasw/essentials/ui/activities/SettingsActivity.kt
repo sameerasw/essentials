@@ -1537,6 +1537,8 @@ fun SettingsContent(
 
                 com.sameerasw.essentials.ui.components.WhatsNewToggleItem()
 
+                com.sameerasw.essentials.ui.components.ForceMobileLayoutToggleItem()
+
                 Column(
                     modifier =
                         Modifier

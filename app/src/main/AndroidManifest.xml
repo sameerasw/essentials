@@ -1204,6 +1204,19 @@
                 android:value="android.service.quicksettings.CATEGORY_DISPLAY" />
         </service>
         <service
+            android:name=".services.tiles.ShutUpTileService"
+            android:exported="true"
+            android:icon="@drawable/rounded_health_and_safety_24"
+            android:label="@string/feat_shut_up_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TILE_CATEGORY"
+                android:value="android.service.quicksettings.CATEGORY_UTILITIES" />
+        </service>
+        <service
             android:name=".services.tiles.IslandTileService"
             android:exported="true"
             android:icon="@drawable/rounded_upcoming_24"

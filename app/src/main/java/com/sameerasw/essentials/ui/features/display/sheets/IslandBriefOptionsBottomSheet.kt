@@ -101,6 +101,15 @@ fun IslandBriefOptionsBottomSheet(
                     modifier = Modifier.highlight("island_brief_app_search", highlightSetting),
                 )
 
+                if (viewModel.isIslandBriefAppSearch.value) {
+                    IslandPrefToggle(
+                        settingKey = SettingsRepository.KEY_ISLAND_BRIEF_APP_SEARCH_BUBBLES,
+                        iconRes = R.drawable.rounded_bubble_24,
+                        title = stringResource(R.string.island_brief_app_search_bubbles_title),
+                        modifier = Modifier.highlight("island_brief_app_search_bubbles", highlightSetting),
+                    )
+                }
+
                 ConfigSliderItem(
                     modifier = Modifier.whatsNewSetting("island_brief_event_count").highlight("island_brief_event_count_title", highlightSetting),
                     title = stringResource(R.string.island_brief_event_count_title),

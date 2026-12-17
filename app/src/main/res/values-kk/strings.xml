@@ -1934,9 +1934,6 @@
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Мәселені сипаттаңыз немесе кері байланыс беріңіз...</string>
     <string name="bug_report_contact_email_label">Пошта мекенжайы</string>
-    <string name="action_send_feedback">Пікір жіберу</string>
-    <string name="msg_feedback_sent">Пікір жіберілді! Қолданбаны жақсартуға көмектескеніңіз үшін рахмет.</string>
-    <string name="label_alternatively">Балама</string>
 
     <!-- Pixel Diagnostics -->
     <string name="label_diagnostics">Диагностика</string>
@@ -1966,6 +1963,7 @@
     <string name="live_wallpaper_playback_trigger_title">Қашан ойнаңыз</string>
     <string name="live_wallpaper_trigger_unlock">Құлыпты ашу</string>
     <string name="live_wallpaper_trigger_screen_on">Экран қосулы</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>
@@ -2066,6 +2064,8 @@
     <string name="feat_pixel_searchbar_desc">Pixel Launcher ішіндегі стандартты іздеу виджетін ауыстырады</string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="shut_up_toast_active">Қолданба өшірілді</string>
+    <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
+    <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">Өшіру мүмкіндіктері қайтарылды</string>
     <string name="shut_up_custom_settings">Custom settings</string>
     <string name="shut_up_custom_setting_add">Add setting</string>
@@ -3153,6 +3153,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="diy_action_toggle_vibrate">Дірілдеуді ауыстырып-қосқыш</string>
     <string name="diy_action_open_now_playing_app">Қазір ойнатылатын қолданбаны ашыңыз</string>
     <string name="diy_action_split_screen">Бөлінген экранды қосу/өшіру</string>
+    <string name="diy_action_clear_recents">Clear recents</string>
     <string name="diy_action_duo_turnon">Duo-ны қосыңыз</string>
     <string name="diy_action_duo_turnoff">Duo қолданбасын өшіріңіз</string>
     <string name="diy_action_duo_toggle">Duo қолданбасын қосу/өшіру</string>
@@ -4386,6 +4387,13 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="app_sort_name">Атауы</string>
     <string name="app_sort_install_time">Орнатылған уақыты</string>
     <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="feat_media_chip_title">Media chip</string>
+    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
+    <string name="media_chip_new_track">New track</string>
+    <string name="media_chip_resume">Resume</string>
+    <string name="media_chip_duration">Duration</string>
+    <string name="media_chip_undo">Undo</string>
     <string name="live_updates_enable_title">Enable Live updates</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
@@ -4422,6 +4430,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
     <string name="island_brief_app_search_title">Қолданбаларды іздеу үшін шолуды төмен сырғытыңыз</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Қолданбаларды іздеу</string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Сағат қолданбасының жаңартуы</string>
@@ -4441,4 +4450,13 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
+    <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
+    <string name="duo_island_combine_mode_title">Combined mode</string>
+    <string name="duo_island_combine_mode_single">Single</string>
+    <string name="duo_island_combine_mode_dynamic">Dynamic</string>
+    <string name="app_sort_recent">Recent</string>
+    <string name="freeze_save_last_selection_title">Save last selection</string>
+    <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
 </resources>
