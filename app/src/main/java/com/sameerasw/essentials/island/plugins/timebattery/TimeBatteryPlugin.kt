@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.utils.ClockLauncher
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.InteractionOverrides
@@ -355,14 +356,7 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         publish(listOfNotNull(timeItem.takeIf { showTime }, batteryItem.takeIf { showBattery }))
     }
 
-    private fun openClock() {
-        val samsungClock = SAMSUNG_CLOCK_PACKAGES.firstNotNullOfOrNull { context.packageManager.getLaunchIntentForPackage(it) }
-        try {
-            val intent = samsungClock ?: Intent(AlarmClock.ACTION_SHOW_ALARMS)
-            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (_: Exception) {
-        }
-    }
+    private fun openClock() = ClockLauncher.open(context)
 
     private fun idleColor(): Color? = batteryIdleColor(settings)
 
@@ -371,6 +365,5 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
     private companion object {
         const val BATTERY_KEY = "battery"
         const val EFFECT_MIN_MS = 3400L
-        val SAMSUNG_CLOCK_PACKAGES = listOf("com.sec.android.app.clockpackage", "com.samsung.android.app.clockface")
     }
 }

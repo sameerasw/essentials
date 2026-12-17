@@ -15,6 +15,7 @@ import com.sameerasw.essentials.island.ui.motionSpring
 import com.sameerasw.essentials.island.ui.motionTween
 
 import com.sameerasw.essentials.island.IslandTimeFormat
+import com.sameerasw.essentials.utils.ClockLauncher
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
 import androidx.compose.foundation.layout.fillMaxSize
@@ -560,6 +561,12 @@ private fun BriefOverview(
     val batteryColor = remember(battery, accent) { battery?.let { batteryStateColor(timeSettings, it) ?: batteryIdleColor(timeSettings) } ?: accent }
     val date = remember(now) { BriefDevicesCache.dateFormat().format(Date(now)) }
 
+    val openClock = {
+        IslandHaptics.button(context)
+        scope.collapse()
+        ClockLauncher.open(context)
+    }
+
     val artwork = remember(media?.artwork) { media?.artwork?.asImageBitmap() }
     Box(propagateMinConstraints = true) {
         
@@ -568,10 +575,15 @@ private fun BriefOverview(
             val headerPadding = spec.expandedPadding + spec.expandedCorner * 0.35f
             scope.CameraRow(
                 start = {
-                    RollingText(time, style = IslandTextStyles.title.copy(fontSize = 20.sp))
-                    if (!twoLineHeader) {
-                        Spacer(Modifier.width(8.dp))
-                        Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    Row(
+                        modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(10.dp)).clickable(onClick = openClock).padding(vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RollingText(time, style = IslandTextStyles.title.copy(fontSize = 20.sp))
+                        if (!twoLineHeader) {
+                            Spacer(Modifier.width(8.dp))
+                            Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        }
                     }
                 },
                 end = {
@@ -619,7 +631,8 @@ private fun BriefOverview(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = headerPadding).padding(top = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(10.dp)).clickable(onClick = openClock))
+                    Spacer(Modifier.weight(1f))
                     alarm?.let { BriefAlarmChip(NextAlarm.format(context, it.triggerTime, withPeriod = false), accent) }
                     sound?.takeIf { it.modeName != null }?.let {
                         Spacer(Modifier.width(8.dp))
