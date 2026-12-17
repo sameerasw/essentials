@@ -337,6 +337,18 @@ fun FreezeSettingsUI(
                 enabled = true,
                 modifier = Modifier.highlight("freeze_show_in_launcher_title", highlightKey),
             )
+
+            IconToggleItem(
+                iconRes = R.drawable.rounded_history_24,
+                title = stringResource(R.string.freeze_save_last_selection_title),
+                subtitle = stringResource(R.string.freeze_save_last_selection_desc),
+                isChecked = viewModel.isFreezeSaveLastSelection.value,
+                onCheckedChange = { enabled ->
+                    viewModel.setFreezeSaveLastSelection(enabled)
+                },
+                enabled = true,
+                modifier = Modifier.highlight("freeze_save_last_selection_title", highlightKey),
+            )
         }
 
         TranslatableText(

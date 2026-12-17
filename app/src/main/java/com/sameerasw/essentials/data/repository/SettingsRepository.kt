@@ -416,6 +416,8 @@ class SettingsRepository(
         const val KEY_FREEZE_SHOW_IN_LAUNCHER = "freeze_show_in_launcher"
         const val KEY_FREEZE_TAGS = "freeze_tags"
         const val KEY_FREEZE_SORT = "freeze_sort"
+        const val KEY_FREEZE_SAVE_LAST_SELECTION = "freeze_save_last_selection"
+        const val KEY_FREEZE_SELECTED_TAG = "freeze_selected_tag"
         const val KEY_APP_PICKER_SORT = "app_picker_sort"
         const val KEY_FREEZE_APP_TAG_MAP = "freeze_app_tag_map"
         const val KEY_FREEZE_TAG_COLOR_CODED_ENABLED = "freeze_tag_color_coded_enabled"

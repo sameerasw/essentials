@@ -1952,4 +1952,6 @@
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
+    <string name="freeze_save_last_selection_title">Save last selection</string>
+    <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
 </resources>

@@ -621,6 +621,8 @@ class MainViewModel : ViewModel() {
     val freezeAppTagMap = mutableStateOf<Map<String, List<String>>>(emptyMap())
     val isFreezeTagColorCodedEnabled = mutableStateOf(false)
     val freezeSort = mutableStateOf(com.sameerasw.essentials.domain.model.AppSort.NAME)
+    val isFreezeSaveLastSelection = mutableStateOf(false)
+    val freezeSelectedTagId = mutableStateOf<String?>(null)
 
     // Search state
     val searchQuery = mutableStateOf("")
@@ -2921,10 +2923,18 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_SHOW_IN_LAUNCHER, true)
         freezeTags.value = settingsRepository.getFreezeTags()
         freezeAppTagMap.value = settingsRepository.getFreezeAppTagMap()
+        isFreezeSaveLastSelection.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_SAVE_LAST_SELECTION, false)
         freezeSort.value =
-            com.sameerasw.essentials.domain.model.AppSort.fromName(
-                settingsRepository.getString(SettingsRepository.KEY_FREEZE_SORT),
-            )
+            if (isFreezeSaveLastSelection.value) {
+                com.sameerasw.essentials.domain.model.AppSort.fromName(
+                    settingsRepository.getString(SettingsRepository.KEY_FREEZE_SORT),
+                )
+            } else {
+                com.sameerasw.essentials.domain.model.AppSort.NAME
+            }
+        freezeSelectedTagId.value =
+            if (isFreezeSaveLastSelection.value) settingsRepository.getString(SettingsRepository.KEY_FREEZE_SELECTED_TAG) else null
         isFreezeTagColorCodedEnabled.value =
             settingsRepository.getBoolean(
                 SettingsRepository.KEY_FREEZE_TAG_COLOR_CODED_ENABLED,
@@ -9034,7 +9044,19 @@ class MainViewModel : ViewModel() {
 
     fun setFreezeSort(sort: com.sameerasw.essentials.domain.model.AppSort) {
         freezeSort.value = sort
-        settingsRepository.putString(SettingsRepository.KEY_FREEZE_SORT, sort.name)
+        if (isFreezeSaveLastSelection.value) settingsRepository.putString(SettingsRepository.KEY_FREEZE_SORT, sort.name)
+    }
+
+    fun setFreezeSelectedTag(tagId: String?) {
+        freezeSelectedTagId.value = tagId
+        if (isFreezeSaveLastSelection.value) settingsRepository.putString(SettingsRepository.KEY_FREEZE_SELECTED_TAG, tagId.orEmpty())
+    }
+
+    fun setFreezeSaveLastSelection(enabled: Boolean) {
+        isFreezeSaveLastSelection.value = enabled
+        settingsRepository.putBoolean(SettingsRepository.KEY_FREEZE_SAVE_LAST_SELECTION, enabled)
+        settingsRepository.putString(SettingsRepository.KEY_FREEZE_SORT, if (enabled) freezeSort.value.name else "")
+        settingsRepository.putString(SettingsRepository.KEY_FREEZE_SELECTED_TAG, if (enabled) freezeSelectedTagId.value.orEmpty() else "")
     }
 
     private fun sameFreezeApps(

@@ -156,7 +156,10 @@ fun FreezeGridUI(
     val freezeAppTagMap by viewModel.freezeAppTagMap
     val isTagColorCodedEnabled by viewModel.isFreezeTagColorCodedEnabled
 
-    var selectedTagId by rememberSaveable { mutableStateOf<String?>(null) }
+    val saveLastSelection by viewModel.isFreezeSaveLastSelection
+    var localTagId by rememberSaveable { mutableStateOf<String?>(null) }
+    val savedTagId by viewModel.freezeSelectedTagId
+    val selectedTagId = (if (saveLastSelection) savedTagId else localTagId)?.takeIf { id -> freezeTags.any { it.id == id } }
 
     val freezeSort by viewModel.freezeSort
     val appComparator = rememberAppComparator(pickedApps, freezeSort)
@@ -430,7 +433,8 @@ fun FreezeGridUI(
                                 selected = isSelected,
                                 onClick = {
                                     HapticUtil.performVirtualKeyHaptic(view)
-                                    selectedTagId = if (isSelected) null else tag.id
+                                    val next = if (isSelected) null else tag.id
+                                    if (saveLastSelection) viewModel.setFreezeSelectedTag(next) else localTagId = next
                                 },
                                 label = { Text(tag.name) },
                                 shape = if (isSelected) CircleShape else androidx.compose.material3.FilterChipDefaults.shape,
