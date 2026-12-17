@@ -2598,4 +2598,7 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
     <string name="island_live_order_priority">Priority</string>
+    <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
+    <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
+    <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
 </resources>

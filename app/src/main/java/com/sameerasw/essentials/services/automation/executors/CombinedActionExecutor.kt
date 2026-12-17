@@ -23,6 +23,8 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.location.LocationManager
 import androidx.core.location.LocationManagerCompat
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
@@ -940,6 +942,11 @@ object CombinedActionExecutor {
                             ).show()
                     }
                 }
+                is Action.TurnOnBluetooth -> setBluetoothEnabled(context, true)
+                is Action.TurnOffBluetooth -> setBluetoothEnabled(context, false)
+                is Action.ToggleBluetooth ->
+                    isBluetoothEnabled(context)?.let { setBluetoothEnabled(context, !it) }
+                        ?: showStateUnknown(context, R.string.diy_action_bluetooth_toggle)
                 is Action.TurnOnWifi -> setWifiEnabled(context, true)
                 is Action.TurnOffWifi -> setWifiEnabled(context, false)
                 is Action.ToggleWifi ->
@@ -1142,6 +1149,30 @@ object CombinedActionExecutor {
         } catch (_: Exception) {
             null
         }
+
+    internal fun isBluetoothEnabled(context: Context): Boolean? =
+        try {
+            val adapter = (context.applicationContext.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter
+            when (adapter?.state) {
+                BluetoothAdapter.STATE_ON, BluetoothAdapter.STATE_TURNING_ON -> true
+                BluetoothAdapter.STATE_OFF, BluetoothAdapter.STATE_TURNING_OFF -> false
+                else -> null
+            }
+        } catch (_: Exception) {
+            null
+        }
+
+    private fun setBluetoothEnabled(
+        context: Context,
+        enabled: Boolean,
+    ) {
+        val state = if (enabled) "enable" else "disable"
+        ShellUtils.runCommand(
+            context,
+            "cmd bluetooth_manager $state || svc bluetooth $state",
+            featureName = context.getString(if (enabled) R.string.diy_action_bluetooth_on else R.string.diy_action_bluetooth_off),
+        )
+    }
 
     private fun setWifiEnabled(
         context: Context,
