@@ -1186,7 +1186,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_HIDE_PORTRAIT,
             SettingsRepository.KEY_ISLAND_HIDE_LANDSCAPE -> updateState()
             SettingsRepository.KEY_ISLAND_ALWAYS_GESTURES, SettingsRepository.KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY, SettingsRepository.KEY_DUO_ENABLED,
-            SettingsRepository.KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED -> syncGestureHitbox()
+            SettingsRepository.KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, SettingsRepository.KEY_DUO_ISLAND_COMBINED -> syncGestureHitbox()
             SettingsRepository.KEY_ISLAND_DISMISSIBLE -> {
                 if (!settings.isIslandDismissibleEnabled()) controller.restoreIsland()
                 if (running) applyConfig()

@@ -4332,7 +4332,8 @@ class SettingsRepository(
     fun setDuoShowWhenIslandDismissedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, enabled)
 
     fun isDuoOnlyWhenIslandDismissed(): Boolean =
-        isDuoEnabled() && isIslandEnabled() && isIslandDismissibleEnabled() && isDuoShowWhenIslandDismissedEnabled()
+        isDuoEnabled() && isIslandEnabled() && isIslandDismissibleEnabled() && isDuoShowWhenIslandDismissedEnabled() &&
+            !isDuoIslandCombinedSetting()
 
     fun isDuoKeepInFullscreenEnabled(): Boolean = getBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, false)
 
