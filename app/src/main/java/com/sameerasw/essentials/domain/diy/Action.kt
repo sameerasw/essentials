@@ -384,6 +384,13 @@ sealed interface Action {
     }
 
     @Keep
+    data object ClearRecents : Action {
+        override val title: Int = R.string.diy_action_clear_recents
+        override val icon: Int = R.drawable.rounded_cleaning_services_24
+        override val permissions: List<String> = listOf("shizuku", "root")
+    }
+
+    @Keep
     data object SplitScreen : Action {
         override val title: Int = R.string.diy_action_split_screen
         override val icon: Int = R.drawable.rounded_splitscreen_24

@@ -602,6 +602,13 @@ object CombinedActionExecutor {
 
                 is Action.SplitScreen -> SplitScreenUtil.toggle(context)
 
+                is Action.ClearRecents ->
+                    ShellUtils.runCommand(
+                        context,
+                        "cmd statusbar wmshell-passthrough recents clearAll",
+                        context.getString(R.string.diy_action_clear_recents),
+                    )
+
                 is Action.EssentialSearch -> {
                     try {
                         val intent = Intent(context, PixelSearchResultsActivity::class.java).apply {

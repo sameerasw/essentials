@@ -325,6 +325,7 @@ class MainViewModel : ViewModel() {
     val isIslandShowDevices = mutableStateOf(true)
     val isIslandBriefEnabled = mutableStateOf(false)
     val isLiveUpdatesEnabled = mutableStateOf(false)
+    val isMediaChipEnabled = mutableStateOf(false)
     val isIslandBriefShowAlarm = mutableStateOf(true)
     val islandBriefEventCount = mutableIntStateOf(1)
     val islandDevicesBatteryOrder = mutableStateOf<List<String>>(emptyList())
@@ -2657,6 +2658,7 @@ class MainViewModel : ViewModel() {
         isIslandShowDevices.value = settingsRepository.isIslandShowDevicesEnabled()
         isIslandBriefEnabled.value = settingsRepository.isIslandBriefEnabled()
         isLiveUpdatesEnabled.value = settingsRepository.isLiveUpdatesEnabled()
+        isMediaChipEnabled.value = settingsRepository.isMediaChipEnabled()
         isIslandBriefShowAlarm.value = settingsRepository.isIslandBriefShowAlarmEnabled()
         islandBriefEventCount.intValue = settingsRepository.getIslandBriefEventCount()
         islandDevicesBatteryOrder.value = settingsRepository.getIslandDevicesBatteryOrder()
@@ -5966,6 +5968,11 @@ class MainViewModel : ViewModel() {
     fun setIslandBriefEnabled(enabled: Boolean) {
         isIslandBriefEnabled.value = enabled
         settingsRepository.setIslandBriefEnabled(enabled)
+    }
+
+    fun setMediaChipEnabled(enabled: Boolean) {
+        isMediaChipEnabled.value = enabled
+        settingsRepository.setMediaChipEnabled(enabled)
     }
 
     fun setLiveUpdatesEnabled(enabled: Boolean) {

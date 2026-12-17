@@ -601,6 +601,10 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="feat_media_chip_title">Media chip</string>
+    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="media_chip_new_track">New track</string>
+    <string name="media_chip_resume">Resume</string>
     <string name="live_updates_enable_title">Enable Live updates</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
@@ -675,4 +679,5 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
     <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="live_wallpaper_loop">Loop</string>
+    <string name="diy_action_clear_recents">Clear recents</string>
 </resources>

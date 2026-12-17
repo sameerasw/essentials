@@ -2137,6 +2137,10 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="settings_permissions_all">Toutes les permissions</string>
     <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="feat_media_chip_title">Media chip</string>
+    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="media_chip_new_track">New track</string>
+    <string name="media_chip_resume">Resume</string>
     <string name="live_updates_enable_title">Enable Live updates</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
@@ -2207,4 +2211,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
+    <string name="diy_action_clear_recents">Clear recents</string>
 </resources>

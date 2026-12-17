@@ -75,6 +75,7 @@ object ActionRegistry {
                 Action.FreezeTag(),
                 Action.PinApp,
                 Action.SplitScreen,
+                Action.ClearRecents,
                 Action.Keyboard(),
                 Action.OpenCamera,
                 Action.OpenVideoCamera,

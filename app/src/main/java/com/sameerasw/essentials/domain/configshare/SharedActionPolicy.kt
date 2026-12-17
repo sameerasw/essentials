@@ -29,6 +29,7 @@ object SharedActionPolicy {
             Action.OpenVideoCamera,
             Action.OpenQrScanner,
             Action.SplitScreen,
+            Action.ClearRecents,
             Action.TurnOnDarkTheme,
             Action.TurnOffDarkTheme,
             Action.ToggleDarkTheme,

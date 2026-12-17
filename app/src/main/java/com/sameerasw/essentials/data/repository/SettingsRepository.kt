@@ -889,6 +889,9 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
+        const val KEY_MEDIA_CHIP_ENABLED = "media_chip_enabled"
+        const val KEY_MEDIA_CHIP_NEW_TRACK = "media_chip_new_track"
+        const val KEY_MEDIA_CHIP_RESUME = "media_chip_resume"
         const val KEY_LIVE_UPDATES_PRIORITY_ORDER = "live_updates_priority_order"
         const val KEY_LIVE_UPDATES_PLUGIN_PREFIX = "live_updates_plugin_"
         const val KEY_LIVE_UPDATES_BATTERY_CHARGING = "live_updates_battery_charging"
@@ -5017,6 +5020,9 @@ class SettingsRepository(
 
     fun isLiveUpdatesEnabled(): Boolean = getBoolean(KEY_LIVE_UPDATES_ENABLED, false)
     fun setLiveUpdatesEnabled(enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_ENABLED, enabled)
+
+    fun isMediaChipEnabled(): Boolean = getBoolean(KEY_MEDIA_CHIP_ENABLED, false)
+    fun setMediaChipEnabled(enabled: Boolean) = putBoolean(KEY_MEDIA_CHIP_ENABLED, enabled)
 
     fun getLiveUpdatesPriorityOrder(): List<String>? =
         getString(KEY_LIVE_UPDATES_PRIORITY_ORDER, null)?.split(",")?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }

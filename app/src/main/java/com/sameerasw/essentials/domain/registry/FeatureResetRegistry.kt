@@ -33,6 +33,7 @@ object FeatureResetRegistry {
             "Lock screen shortcuts" to listOf("lockscreen_shortcut"),
             "Text Snippets" to listOf("text_snippets_"),
             "Live updates" to listOf("live_updates_"),
+            "Media chip" to listOf("media_chip_"),
         )
 
     fun prefixesFor(featureId: String): List<String>? = prefixes[featureId]
