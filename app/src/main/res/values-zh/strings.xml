@@ -1933,6 +1933,11 @@
     <string name="island_notif_filter_apps_title">筛选应用</string>
     <string name="island_notif_expand_apps_title">始终展开的应用</string>
     <string name="island_notif_skip_silent_title">跳过静音通知</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_follow_dnd_title">跟随勿扰模式</string>
     <string name="island_media_use_art_color_title">Advertise album art color</string>
     <string name="island_media_player_style_title">Player style</string>

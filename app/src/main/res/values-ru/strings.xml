@@ -2163,6 +2163,11 @@
     <string name="island_notif_expand_apps_title">Всегда разворачивать для</string>
     <string name="island_notif_filter_apps_desc">Показ уведомлений только из приложений, которые вы выбираете </string>
     <string name="island_notif_skip_silent_title">Пропускать уведомления без звука</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_skip_silent_desc">Игнорируйте уведомления, которые приходят без звука </string>
     <string name="island_notif_follow_dnd_title">Режим \"Не беспокоить\"</string>
     <string name="island_notif_follow_dnd_desc">Скрыть уведомления, которые не отображаются в режиме \"Не беспокоить\"</string>

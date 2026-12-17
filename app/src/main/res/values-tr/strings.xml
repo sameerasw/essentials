@@ -2132,6 +2132,11 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_notif_expand_apps_title">Her zaman genişletilecekler</string>
     <string name="island_notif_filter_apps_desc">Sadece seçtiğin uygulamalardan gelen bildirimleri göster</string>
     <string name="island_notif_skip_silent_title">Sessiz bildirimleri atla</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_skip_silent_desc">Ses çıkarmadan gelen bildirimleri yok say</string>
     <string name="island_notif_follow_dnd_title">\"Rahatsız Etmeyin\" modunu takip edin</string>
     <string name="island_notif_follow_dnd_desc">“Rahatsız Etmeyin” modunun sessize aldığı bildirimleri gizle</string>

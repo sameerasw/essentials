@@ -2389,6 +2389,11 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_notif_filter_apps_desc">選択したアプリからの通知のみを表示</string>
     <string name="island_notif_section_sources">通知の絞り込み</string>
     <string name="island_notif_skip_silent_title">サイレント通知を無視</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_skip_silent_desc">音なしで届く通知を無視します</string>
     <string name="island_notif_follow_dnd_title">マナーモードに従う</string>
     <string name="island_notif_follow_dnd_desc">おやすみモードがオンになっている通知を非表示にする</string>

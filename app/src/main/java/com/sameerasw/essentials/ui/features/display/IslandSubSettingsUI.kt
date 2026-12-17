@@ -1695,6 +1695,17 @@ fun IslandNotificationSettingsUI(
             )
 
             IconToggleItem(
+                iconRes = R.drawable.rounded_schedule_24,
+                title = stringResource(R.string.island_notif_show_time_title),
+                isChecked = viewModel.isIslandNotifShowTime.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandNotifShowTime(checked)
+                },
+                modifier = Modifier.highlight("island_notif_show_time", highlightSetting),
+            )
+
+            IconToggleItem(
                 iconRes = R.drawable.rounded_do_not_disturb_on_24,
                 title = stringResource(R.string.island_notif_follow_dnd_title),
                 description = stringResource(R.string.island_notif_follow_dnd_desc),

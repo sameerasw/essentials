@@ -4009,6 +4009,11 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="face_unlock_trigger_unlock_title">Реакция құлпын ашу</string>
     <string name="face_unlock_light_tint_title">Ашық көлеңке</string>
     <string name="island_notif_skip_silent_title">Үнсіз хабарландыруларды өткізіп жіберу</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_filter_apps_title">Қолданбаны сүзу</string>
     <string name="island_notif_expand_apps_title">Әрқашан кеңейтілетіндер</string>
     <string name="island_notif_condensed_info_title">Пик стилі</string>

@@ -2270,6 +2270,11 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_notif_follow_dnd_title">Theo dõi chế độ Không làm phiền</string>
     <string name="island_notif_follow_dnd_desc">Ẩn các thông báo bị chế độ Không làm phiền tắt tiếng</string>
     <string name="island_notif_skip_silent_title">Bỏ qua thông báo im lặng</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_skip_silent_desc">Bỏ qua các thông báo không phát ra âm thanh</string>
     <string name="island_notif_filter_apps_title">Lọc ứng dụng</string>
     <string name="island_notif_expand_apps_title">Luôn mở rộng cho</string>

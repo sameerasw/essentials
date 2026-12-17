@@ -1272,6 +1272,11 @@ object FeatureRegistry {
                             "island_notif_skip_silent",
                         ),
                         SearchSetting(
+                            R.string.island_notif_show_time_title,
+                            R.string.island_notif_show_time_title,
+                            "island_notif_show_time",
+                        ),
+                        SearchSetting(
                             R.string.island_notif_follow_dnd_title,
                             R.string.island_notif_follow_dnd_desc,
                             "island_notif_follow_dnd",

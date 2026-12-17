@@ -2134,6 +2134,11 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_notif_filter_apps_title">Filtrar aplicaciones</string>
     <string name="island_notif_expand_apps_title">Expandir siempre para</string>
     <string name="island_notif_skip_silent_title">Saltar notificaciones silenciosas</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_skip_silent_desc">Ignorar notificaciones que no tienen sonido</string>
     <string name="island_notif_follow_dnd_title">Seguir el modo No Molestar</string>
     <string name="island_notif_follow_dnd_desc">Ocultar notificaciones si el modo No Molestar las silencia</string>

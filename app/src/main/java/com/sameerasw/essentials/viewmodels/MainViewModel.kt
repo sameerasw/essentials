@@ -359,6 +359,7 @@ class MainViewModel : ViewModel() {
     val isIslandSecondaryBubbleSplit = mutableStateOf(false)
     val islandLiveOrder = mutableStateOf(SettingsRepository.ISLAND_LIVE_ORDER_RECENT)
     val isIslandNotifSkipSilent = mutableStateOf(true)
+    val isIslandNotifShowTime = mutableStateOf(true)
     val isIslandNotifFollowDnd = mutableStateOf(true)
     val isIslandNotifFilterApps = mutableStateOf(false)
     val isIslandShowNotifications = mutableStateOf(true)
@@ -1084,6 +1085,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NOTIF_SKIP_SILENT ->
                         isIslandNotifSkipSilent.value = settingsRepository.isIslandNotifSkipSilentEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_SHOW_TIME ->
+                        isIslandNotifShowTime.value = settingsRepository.isIslandNotifShowTimeEnabled()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_FOLLOW_DND ->
                         isIslandNotifFollowDnd.value = settingsRepository.isIslandNotifFollowDndEnabled()
@@ -2715,6 +2719,7 @@ class MainViewModel : ViewModel() {
         isIslandSecondaryBubbleSplit.value = settingsRepository.isIslandSecondaryBubbleSplitEnabled()
         islandLiveOrder.value = settingsRepository.getIslandLiveOrder()
         isIslandNotifSkipSilent.value = settingsRepository.isIslandNotifSkipSilentEnabled()
+        isIslandNotifShowTime.value = settingsRepository.isIslandNotifShowTimeEnabled()
         isIslandNotifFollowDnd.value = settingsRepository.isIslandNotifFollowDndEnabled()
         isIslandNotifFilterApps.value = settingsRepository.isIslandNotifFilterAppsEnabled()
         isIslandShowNotifications.value = settingsRepository.isIslandShowNotificationsEnabled()
@@ -6564,6 +6569,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifSkipSilent(enabled: Boolean) {
         isIslandNotifSkipSilent.value = enabled
         settingsRepository.setIslandNotifSkipSilentEnabled(enabled)
+    }
+
+    fun setIslandNotifShowTime(enabled: Boolean) {
+        isIslandNotifShowTime.value = enabled
+        settingsRepository.setIslandNotifShowTimeEnabled(enabled)
     }
 
     fun setIslandNotifFollowDnd(enabled: Boolean) {
