@@ -2192,6 +2192,7 @@ object FeatureRegistry {
                 aboutDescription = R.string.about_desc_app_volume,
                 permissionKeys = listOf("SHIZUKU", "ACCESSIBILITY"),
                 showToggle = true,
+                animationRes = R.raw.app_vol_motion,
                 searchableSettings =
                     listOf(
                         SearchSetting(
