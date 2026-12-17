@@ -40,7 +40,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import com.sameerasw.essentials.ui.state.ForceMobileLayoutState
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -62,11 +65,16 @@ private val MIN_DETAIL_WIDTH = 280.dp
 
 @Composable
 fun rememberPaneLayout(): PaneLayout? {
-    val windowWidth = LocalConfiguration.current.screenWidthDp.dp
+    val configuration = LocalConfiguration.current
+    val windowWidth = configuration.screenWidthDp.dp
+    val landscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val context = LocalContext.current
+    remember(context) { ForceMobileLayoutState.init(context) }
+    val forceMobile = ForceMobileLayoutState.enabled && !landscape
     val hinges = currentWindowAdaptiveInfoV2().windowPosture.hingeList
     val density = LocalDensity.current
-    return remember<PaneLayout?>(windowWidth, hinges, density) {
-        if (windowWidth < MIN_TWO_PANE_WIDTH) return@remember null
+    return remember<PaneLayout?>(windowWidth, hinges, density, forceMobile) {
+        if (forceMobile || windowWidth < MIN_TWO_PANE_WIDTH) return@remember null
         val hinge = hinges.firstOrNull { it.isVertical }
         if (hinge != null) {
             val left = with(density) { hinge.bounds.left.toDp() }

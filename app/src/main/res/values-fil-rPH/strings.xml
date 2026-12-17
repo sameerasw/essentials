@@ -2181,4 +2181,5 @@
     <string name="setting_show_legacy_features_desc">Maaaring hindi makatanggap ng mga update sa hinaharap ang mga feature na ito dahil sa mga limitasyong teknikal o dahil hindi ito mahalaga. </string>
     <string name="label_online_help_media">Media ng tulong online</string>
     <string name="diy_action_clear_recents">Clear recents</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
 </resources>

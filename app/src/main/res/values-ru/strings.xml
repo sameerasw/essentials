@@ -2793,4 +2793,5 @@
     <string name="subreddit_description">Это место для обсуждения Essentials и других моих приложений. Присоединяйтесь к сообществу, вносите свой вклад в проекты, получайте помощь и узнавайте что-нибудь новое. ( ´ ▽ ` )ﾉ</string>
     <string name="label_top_contributors">Лучшие авторы</string>
     <string name="action_licenses_and_credits">Лицензии</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
 </resources>

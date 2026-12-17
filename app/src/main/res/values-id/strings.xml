@@ -683,4 +683,5 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="live_wallpaper_loop">Loop</string>
     <string name="diy_action_clear_recents">Clear recents</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
 </resources>

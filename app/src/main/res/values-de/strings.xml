@@ -2795,4 +2795,5 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="title_snooze_durations">Schlummerzeiten</string>
     <string name="setting_hidden_debugging_title">Versteckte Debug Unterstützung</string>
     <string name="diy_action_clear_recents">Clear recents</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
 </resources>

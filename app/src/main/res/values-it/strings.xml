@@ -2239,4 +2239,5 @@
     <string name="watch_controls_long_press_hint">Tieni premuto per abilitare o disabilitare i pulsanti</string>
     <string name="watch_controls_reorder_title">Riordina controlli orologio</string>
     <string name="diy_action_clear_recents">Clear recents</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
 </resources>
