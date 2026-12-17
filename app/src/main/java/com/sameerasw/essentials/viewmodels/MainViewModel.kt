@@ -288,6 +288,7 @@ class MainViewModel : ViewModel() {
     val isIslandSecondaryBubble = mutableStateOf(true)
     val islandMaxItems = mutableStateOf(2)
     val isIslandAlwaysGestures = mutableStateOf(false)
+    val isIslandAlwaysGesturesPortraitOnly = mutableStateOf(false)
     val isIslandDismissible = mutableStateOf(true)
     val isIslandSwipeSwitchBubbles = mutableStateOf(true)
     val isIslandExpandedBubbles = mutableStateOf(false)
@@ -2615,6 +2616,7 @@ class MainViewModel : ViewModel() {
         isIslandSecondaryBubble.value = settingsRepository.isIslandSecondaryBubbleEnabled()
         islandMaxItems.value = settingsRepository.getIslandMaxItems()
         isIslandAlwaysGestures.value = settingsRepository.isIslandAlwaysGesturesEnabled()
+        isIslandAlwaysGesturesPortraitOnly.value = settingsRepository.isIslandAlwaysGesturesPortraitOnlyEnabled()
         isIslandDismissible.value = settingsRepository.isIslandDismissibleEnabled()
         isIslandSwipeSwitchBubbles.value = settingsRepository.isIslandSwipeSwitchBubblesEnabled()
         isIslandExpandedBubbles.value = settingsRepository.isIslandLiveUpdatesExpandedEnabled()
@@ -6199,6 +6201,11 @@ class MainViewModel : ViewModel() {
     fun setIslandAlwaysGestures(enabled: Boolean) {
         isIslandAlwaysGestures.value = enabled
         settingsRepository.setIslandAlwaysGesturesEnabled(enabled)
+    }
+
+    fun setIslandAlwaysGesturesPortraitOnly(enabled: Boolean) {
+        isIslandAlwaysGesturesPortraitOnly.value = enabled
+        settingsRepository.setIslandAlwaysGesturesPortraitOnlyEnabled(enabled)
     }
 
     fun setIslandMaxItems(value: Int) {

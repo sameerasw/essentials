@@ -211,15 +211,18 @@ class IslandCoordinator(
 
     private val hiddenGestures = HiddenGestureDetector(
         context = service,
-        gestures = { if (settings.isIslandAlwaysGesturesEnabled()) compactGestures else CompactGestures.None },
+        gestures = { if (alwaysGesturesActive()) compactGestures else CompactGestures.None },
         onTap = { showDismissed() },
         onFeedback = { controller.setFeedbackActive(it) },
     )
 
+    private fun alwaysGesturesActive() =
+        settings.isIslandAlwaysGesturesEnabled() && !(settings.isIslandAlwaysGesturesPortraitOnlyEnabled() && isLandscape)
+
     private fun syncGestureHitbox() {
         val duoTakesTap = settings.isDuoOnlyWhenIslandDismissed() &&
             !(settings.isFoldableDevice() && settings.isDuoHiddenInCurrentOrientation())
-        val wanted = settings.isIslandAlwaysGesturesEnabled() || (controller.isDismissed && !duoTakesTap)
+        val wanted = alwaysGesturesActive() || (controller.isDismissed && !duoTakesTap)
         windowHost.setAlwaysGestures(running && wanted && !isContentSuppressed)
     }
 
@@ -568,6 +571,7 @@ class IslandCoordinator(
             isLandscape = landscape
             applyVisibilityRules()
             updateState()
+            syncGestureHitbox()
         } else if (running) {
             applyConfig()
         }
@@ -1172,7 +1176,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_KEEP_IN_FULLSCREEN, SettingsRepository.KEY_ISLAND_DISABLE_INTERACTIONS_IN_FULLSCREEN -> updateState()
             SettingsRepository.KEY_ISLAND_HIDE_PORTRAIT,
             SettingsRepository.KEY_ISLAND_HIDE_LANDSCAPE -> updateState()
-            SettingsRepository.KEY_ISLAND_ALWAYS_GESTURES, SettingsRepository.KEY_DUO_ENABLED,
+            SettingsRepository.KEY_ISLAND_ALWAYS_GESTURES, SettingsRepository.KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY, SettingsRepository.KEY_DUO_ENABLED,
             SettingsRepository.KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED -> syncGestureHitbox()
             SettingsRepository.KEY_ISLAND_DISMISSIBLE -> {
                 if (!settings.isIslandDismissibleEnabled()) controller.restoreIsland()

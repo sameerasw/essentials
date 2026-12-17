@@ -780,6 +780,7 @@ class SettingsRepository(
         const val KEY_ISLAND_SECONDARY_BUBBLE = "island_secondary_bubble"
         const val KEY_ISLAND_MAX_ITEMS = "island_max_items"
         const val KEY_ISLAND_ALWAYS_GESTURES = "island_always_gestures"
+        const val KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY = "island_always_gestures_portrait_only"
         const val KEY_ISLAND_DISMISSIBLE = "island_dismissible"
         const val KEY_ISLAND_DISMISS_ON_OUTSIDE = "island_dismiss_on_outside"
         const val KEY_ISLAND_BRIEF_APP_SEARCH = "island_brief_app_search"
@@ -5121,6 +5122,10 @@ class SettingsRepository(
     fun isIslandAlwaysGesturesEnabled(): Boolean = getBoolean(KEY_ISLAND_ALWAYS_GESTURES, false)
 
     fun setIslandAlwaysGesturesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALWAYS_GESTURES, enabled)
+
+    fun isIslandAlwaysGesturesPortraitOnlyEnabled(): Boolean = getBoolean(KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY, false)
+
+    fun setIslandAlwaysGesturesPortraitOnlyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY, enabled)
 
     fun isIslandDismissibleEnabled(): Boolean = getBoolean(KEY_ISLAND_DISMISSIBLE, true)
 
