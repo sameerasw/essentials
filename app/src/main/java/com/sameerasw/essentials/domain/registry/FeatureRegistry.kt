@@ -2757,6 +2757,7 @@ object FeatureRegistry {
                 showToggle = false,
                 hasMoreSettings = true,
                 parentFeatureId = "Widgets",
+                animationRes = R.raw.widget_stacks_motion,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
