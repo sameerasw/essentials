@@ -62,6 +62,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
@@ -324,9 +325,7 @@ private fun IslandRootContent(
     val compactOutline = state.items[MediaPlugin.ITEM_KEY]?.accent
         ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.let { it.outlineAccent ?: it.accent } }
     val shadowPaint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG) }
-    val shadowBlur = remember(spec.shadowBlur, density) {
-        with(density) { spec.shadowBlur.toPx() }.takeIf { it > 0f }?.let { BlurMaskFilter(it * 0.866f, BlurMaskFilter.Blur.NORMAL) }
-    }
+    val shadowBlurCache = remember { ShadowBlurCache() }
     val shadowFactor = animateFloatAsState(
         when {
             !spec.shadow -> 0f
@@ -334,7 +333,7 @@ private fun IslandRootContent(
             spec.shadowWhen == SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED -> if (stage == IslandStage.Expanded) 1f else 0f
             else -> 1f
         },
-        animationSpec = tween(250),
+        animationSpec = tween(380, easing = FastOutSlowInEasing),
         label = "islandShadowFactor",
     )
     val shadowAccent by animateColorAsState(
@@ -1605,14 +1604,15 @@ private fun IslandRootContent(
                     drawPath(right, Color.Black)
                 }
                 .drawBehind {
-                    if (!spec.shadow || !visible) return@drawBehind
-                    val shown = (if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f) * shadowFactor.value
+                    if (!visible) return@drawBehind
+                    val bloom = shadowFactor.value
+                    val shown = (if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f) * bloom
                     if (shown <= 0f) return@drawBehind
-                    val spread = spec.shadowSpread.toPx()
-                    val dy = spec.shadowOffsetY.toPx()
+                    val spread = spec.shadowSpread.toPx() * bloom
+                    val dy = spec.shadowOffsetY.toPx() * bloom
                     val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx) + spread
                     shadowPaint.color = shadowAccent.copy(alpha = spec.shadowOpacity * shown).toArgb()
-                    shadowPaint.maskFilter = shadowBlur
+                    shadowPaint.maskFilter = shadowBlurCache.filter(spec.shadowBlur.toPx() * bloom)
                     drawContext.canvas.nativeCanvas.drawRoundRect(
                         -spread, -spread + dy, size.width + spread, size.height + spread + dy, r, r, shadowPaint,
                     )
