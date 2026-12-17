@@ -70,9 +70,8 @@ object LiveWallpaperClock {
         height: Int,
         offsetY: Float,
         out: Path,
-        layoutText: String = text,
     ) {
-        val origin = origin(paint, layoutText, style, width, height)
+        val origin = origin(paint, text, style, width, height)
         val x = origin.x + paint.measureText(text, 0, index)
         out.reset()
         paint.getTextPath(text, index, index + 1, x, origin.y + offsetY, out)
@@ -90,8 +89,10 @@ object LiveWallpaperClock {
         paint.fontFeatureSettings = "'tnum'"
         paint.textScaleX = style.stretch
         paint.letterSpacing = style.letterSpacing
+        // centre on a digit-independent reference so the layout doesn't shift when digits change
+        val reference = text.map { if (it.isDigit()) '0' else it }.joinToString("")
         val bounds = Rect()
-        paint.getTextBounds(text, 0, text.length, bounds)
+        paint.getTextBounds(reference, 0, reference.length, bounds)
         return PointF(width * style.xFraction - bounds.exactCenterX(), height * style.yFraction - bounds.exactCenterY())
     }
 }

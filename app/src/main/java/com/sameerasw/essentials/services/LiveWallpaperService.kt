@@ -1274,7 +1274,7 @@ class LiveWallpaperService : WallpaperService() {
                     continue
                 }
                 if (index < previous.length) {
-                    LiveWallpaperClock.buildCharPath(clockPaint, previous, index, style, width, height, enterOffset - rise * t, clockCharPath, text)
+                    LiveWallpaperClock.buildCharPath(clockPaint, previous, index, style, width, height, enterOffset - rise * t, clockCharPath)
                     drawGlass(canvas, clockCharPath, glass, reveal * (1f - t), width, height)
                 }
                 LiveWallpaperClock.buildCharPath(clockPaint, text, index, style, width, height, enterOffset + rise * (1f - t), clockCharPath)
