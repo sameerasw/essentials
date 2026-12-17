@@ -37,6 +37,7 @@ internal fun Modifier.pillShadow(
     spec: IslandLayoutSpec,
     color: () -> Color,
     factor: () -> Float,
+    intensity: () -> Float = { 1f },
 ): Modifier =
     drawWithCache {
         val cache = ShadowBlurCache()
@@ -46,7 +47,7 @@ internal fun Modifier.pillShadow(
         val dy = spec.shadowOffsetY.toPx()
         onDrawBehind {
             val bloom = factor()
-            val alpha = spec.shadowOpacity * bloom
+            val alpha = spec.shadowOpacity * bloom * intensity()
             if (alpha <= 0f) return@onDrawBehind
             paint.color = color().copy(alpha = alpha).toArgb()
             paint.maskFilter = cache.filter(blurPx * bloom)

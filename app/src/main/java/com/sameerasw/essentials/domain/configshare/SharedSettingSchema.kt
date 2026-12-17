@@ -67,7 +67,7 @@ object SharedSettingSchema {
             "notif_hub_group", "notif_force_dismiss_on_open", "notif_tap_to_open", "tap_to_open_expanded",
             "otp_enabled", "otp_tap_to_copy", "otp_dismiss_after_copy", "otp_bypass_filter",
             "border_outline_enabled", "border_outline_dynamic", "border_outline_hide_expanded",
-            "pulse_shadow_on_notification", "battery_idle_color_enabled", "shadow", "shadow_dynamic",
+            "pulse_shadow_on_notification", "battery_idle_color_enabled", "shadow", "shadow_dynamic", "shadow_invert_dark",
         )
 
     private val duoToggles =

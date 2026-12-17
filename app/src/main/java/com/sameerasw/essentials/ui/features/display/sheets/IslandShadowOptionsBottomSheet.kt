@@ -137,6 +137,17 @@ fun IslandShadowOptionsBottomSheet(
                     },
                     modifier = Modifier.highlight("island_shadow_options_island_shadow_dynamic_title"),
                 )
+
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_invert_colors_24,
+                    title = stringResource(R.string.island_shadow_invert_dark_title),
+                    isChecked = viewModel.isIslandShadowInvertDark.value,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandShadowInvertDark(it)
+                    },
+                    modifier = Modifier.highlight("island_shadow_options_island_shadow_invert_dark_title"),
+                )
             }
         }
     }

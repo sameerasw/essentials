@@ -60,6 +60,7 @@ data class IslandLayoutSpec(
     val shadowOffsetY: Dp = 4.dp,
     val shadowOpacity: Float = 0.5f,
     val shadowDynamic: Boolean = false,
+    val shadowInvertDark: Boolean = false,
     val shadowWhen: String = SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS,
     val pulseShadow: Boolean = false,
     val pulseBlur: Dp = 20.dp,

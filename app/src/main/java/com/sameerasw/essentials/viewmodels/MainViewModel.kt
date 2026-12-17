@@ -393,6 +393,7 @@ class MainViewModel : ViewModel() {
     val islandShadowOffsetY = mutableFloatStateOf(4f)
     val islandShadowOpacity = mutableFloatStateOf(0.5f)
     val isIslandShadowDynamic = mutableStateOf(false)
+    val isIslandShadowInvertDark = mutableStateOf(false)
     val islandShadowWhen = mutableStateOf(SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS)
     val isIslandPulseShadow = mutableStateOf(false)
     val islandPulseShadowBlur = mutableFloatStateOf(20f)
@@ -2749,6 +2750,7 @@ class MainViewModel : ViewModel() {
         islandShadowOffsetY.floatValue = settingsRepository.getIslandShadowOffsetY()
         islandShadowOpacity.floatValue = settingsRepository.getIslandShadowOpacity()
         isIslandShadowDynamic.value = settingsRepository.isIslandShadowDynamicEnabled()
+        isIslandShadowInvertDark.value = settingsRepository.isIslandShadowInvertDarkEnabled()
         islandShadowWhen.value = settingsRepository.getIslandShadowWhen()
         isIslandPulseShadow.value = settingsRepository.isIslandPulseShadowEnabled()
         islandPulseShadowBlur.floatValue = settingsRepository.getIslandPulseShadowBlur()
@@ -6724,6 +6726,11 @@ class MainViewModel : ViewModel() {
     fun setIslandShadowWhen(value: String) {
         islandShadowWhen.value = value
         settingsRepository.setIslandShadowWhen(value)
+    }
+
+    fun setIslandShadowInvertDark(enabled: Boolean) {
+        isIslandShadowInvertDark.value = enabled
+        settingsRepository.setIslandShadowInvertDarkEnabled(enabled)
     }
 
     fun setIslandShadowDynamic(enabled: Boolean) {

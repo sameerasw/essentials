@@ -2611,4 +2611,5 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="island_shadow_when_always">Always</string>
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
+    <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
 </resources>

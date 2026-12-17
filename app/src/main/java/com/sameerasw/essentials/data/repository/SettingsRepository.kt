@@ -994,6 +994,7 @@ class SettingsRepository(
         const val KEY_ISLAND_SHADOW_OPACITY = "island_shadow_opacity"
         const val KEY_ISLAND_SHADOW_DYNAMIC = "island_shadow_dynamic"
         const val KEY_ISLAND_SHADOW_WHEN = "island_shadow_when"
+        const val KEY_ISLAND_SHADOW_INVERT_DARK = "island_shadow_invert_dark"
         const val ISLAND_SHADOW_WHEN_ALWAYS = "always"
         const val ISLAND_SHADOW_WHEN_COMPACT = "compact"
         const val ISLAND_SHADOW_WHEN_EXPANDED = "expanded"
@@ -4804,6 +4805,9 @@ class SettingsRepository(
             else -> ISLAND_SHADOW_WHEN_ALWAYS
         }
     fun setIslandShadowWhen(value: String) = putString(KEY_ISLAND_SHADOW_WHEN, value)
+
+    fun isIslandShadowInvertDarkEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW_INVERT_DARK, false)
+    fun setIslandShadowInvertDarkEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW_INVERT_DARK, enabled)
 
     fun isIslandShadowDynamicEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW_DYNAMIC, false)
     fun setIslandShadowDynamicEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW_DYNAMIC, enabled)
