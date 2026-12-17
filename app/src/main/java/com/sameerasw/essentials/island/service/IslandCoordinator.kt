@@ -219,10 +219,13 @@ class IslandCoordinator(
     private fun alwaysGesturesActive() =
         settings.isIslandAlwaysGesturesEnabled() && !(settings.isIslandAlwaysGesturesPortraitOnlyEnabled() && isLandscape)
 
+    private fun gesturesBlockedByOrientation() =
+        settings.isIslandAlwaysGesturesEnabled() && settings.isIslandAlwaysGesturesPortraitOnlyEnabled() && isLandscape
+
     private fun syncGestureHitbox() {
         val duoTakesTap = settings.isDuoOnlyWhenIslandDismissed() &&
             !(settings.isFoldableDevice() && settings.isDuoHiddenInCurrentOrientation())
-        val wanted = alwaysGesturesActive() || (controller.isDismissed && !duoTakesTap)
+        val wanted = alwaysGesturesActive() || (controller.isDismissed && !duoTakesTap && !gesturesBlockedByOrientation())
         windowHost.setAlwaysGestures(running && wanted && !isContentSuppressed)
     }
 
