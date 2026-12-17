@@ -2650,6 +2650,5 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
-    <string name="island_glow_rim_title">Rim light</string>
     <string name="btn_wallpaper_both">Ambos</string>
 </resources>
