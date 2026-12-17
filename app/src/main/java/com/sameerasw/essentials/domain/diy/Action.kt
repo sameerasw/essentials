@@ -693,6 +693,27 @@ sealed interface Action {
     }
 
     @Keep
+    data object TurnOnBluetooth : Action {
+        override val title: Int = R.string.diy_action_bluetooth_on
+        override val icon: Int = R.drawable.rounded_bluetooth_24
+        override val permissions: List<String> = listOf("SHIZUKU", "ROOT")
+    }
+
+    @Keep
+    data object TurnOffBluetooth : Action {
+        override val title: Int = R.string.diy_action_bluetooth_off
+        override val icon: Int = R.drawable.rounded_bluetooth_24
+        override val permissions: List<String> = listOf("SHIZUKU", "ROOT")
+    }
+
+    @Keep
+    data object ToggleBluetooth : Action {
+        override val title: Int = R.string.diy_action_bluetooth_toggle
+        override val icon: Int = R.drawable.rounded_bluetooth_24
+        override val permissions: List<String> = listOf("SHIZUKU", "ROOT")
+    }
+
+    @Keep
     data object TurnOnWifi : Action {
         override val title: Int = R.string.diy_action_wifi_on
         override val icon: Int = R.drawable.rounded_android_wifi_4_bar_plus_24

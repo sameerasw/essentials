@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.island.ui
 
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.state.CameraAnchor
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
@@ -40,7 +41,6 @@ data class IslandLayoutSpec(
     val neuralExpressiveAlways: Boolean = false,
     val glowIntensity: Float = 1f,
     val glowSize: Float = 1f,
-    val glowRim: Boolean = true,
     val glowColor: Color? = null,
     val transparency: Boolean = true,
     val transparencyIntensity: Float = 1f,
@@ -53,6 +53,14 @@ data class IslandLayoutSpec(
     val outlineDynamic: Boolean = false,
     val outlineThickness: Dp = 1.dp,
     val outlineHiddenWhenExpanded: Boolean = false,
+    val shadow: Boolean = false,
+    val shadowBlur: Dp = 16.dp,
+    val shadowSpread: Dp = 0.dp,
+    val shadowOffsetY: Dp = 4.dp,
+    val shadowOpacity: Float = 0.5f,
+    val shadowDynamic: Boolean = false,
+    val shadowInvertDark: Boolean = false,
+    val shadowWhen: String = SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS,
     val pulseShadow: Boolean = false,
     val pulseBlur: Dp = 20.dp,
     val pulseSpread: Dp = 6.dp,

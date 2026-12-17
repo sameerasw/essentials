@@ -2351,7 +2351,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_neural_expressive_always_title">Кеңейткенде әрдайым көрсету</string>
     <string name="island_glow_intensity_title">Жарқыл қарқындылығы</string>
     <string name="island_glow_size_title">Жарқыл өлшемі</string>
-    <string name="island_glow_rim_title">Жиек жарығы</string>
     <string name="duo_match_island_colors_title">Арал түстеріне сәйкестендіру</string>
     <string name="duo_adaptive_contrast_title">Бейімделгіш контраст</string>
     <string name="duo_adaptive_contrast_info">Duo сақинасы әдетте жүйенің ашық немесе қараңғы тақырыбына сәйкес болады, сондықтан артындағы қолданбаға сіңіп кетуі мүмкін. Бейімделгіш контраст сақинаның артында нақты не тұрғанына қарай ашық не қараны таңдайды.\n\nAndroid навигация жолағындағыдай сол аймақтың орташа жарықтығын ғана өлшейді. Скриншот түсірілмейді және экран мазмұны қолданбаға жетпейді.\n\nAndroid 12 немесе жаңарақ және Shizuku, Porter не root қажет (Dhizuku емес). Секундына ең көбі бір рет жаңарады, экран өшкенде тоқтайды, Duo контуры қосулы кезде әсер етпейді.</string>
@@ -4010,6 +4009,11 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="face_unlock_trigger_unlock_title">Реакция құлпын ашу</string>
     <string name="face_unlock_light_tint_title">Ашық көлеңке</string>
     <string name="island_notif_skip_silent_title">Үнсіз хабарландыруларды өткізіп жіберу</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_filter_apps_title">Қолданбаны сүзу</string>
     <string name="island_notif_expand_apps_title">Әрқашан кеңейтілетіндер</string>
     <string name="island_notif_condensed_info_title">Пик стилі</string>
@@ -4459,4 +4463,21 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="app_sort_recent">Recent</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
+    <string name="island_live_order_title">Ordering</string>
+    <string name="island_live_order_recent">Recent</string>
+    <string name="island_live_order_priority">Priority</string>
+    <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
+    <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
+    <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
+    <string name="island_shadow_title">Island shadow</string>
+    <string name="island_shadow_blur_title">Blur</string>
+    <string name="island_shadow_spread_title">Spread</string>
+    <string name="island_shadow_offset_y_title">Vertical offset</string>
+    <string name="island_shadow_opacity_title">Opacity</string>
+    <string name="island_shadow_dynamic_title">Use accent color</string>
+    <string name="island_shadow_when_title">Show shadow</string>
+    <string name="island_shadow_when_always">Always</string>
+    <string name="island_shadow_when_compact">Compact</string>
+    <string name="island_shadow_when_expanded">Expanded</string>
+    <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
 </resources>

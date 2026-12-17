@@ -65,6 +65,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -111,6 +112,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -2086,7 +2088,8 @@ private fun PreviewDock(
         Box(
             modifier =
                 Modifier
-                    .offset { IntOffset(container.left.roundToInt(), container.top.roundToInt() + shiftY()) }
+                    .align(AbsoluteAlignment.TopLeft)
+                    .absoluteOffset { IntOffset(container.left.roundToInt(), container.top.roundToInt() + shiftY()) }
                     .size(with(density) { container.width.toDp() }, with(density) { container.height.toDp() })
                     .clip(shape),
         ) {

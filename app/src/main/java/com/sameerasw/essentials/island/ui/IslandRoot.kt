@@ -62,6 +62,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
@@ -99,6 +100,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.ui.platform.LocalConfiguration
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
@@ -322,6 +325,29 @@ private fun IslandRootContent(
     }
     val compactOutline = state.items[MediaPlugin.ITEM_KEY]?.accent
         ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.let { it.outlineAccent ?: it.accent } }
+    val shadowPaint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG) }
+    val shadowBlurCache = remember { ShadowBlurCache() }
+    val shadowFactor = animateFloatAsState(
+        when {
+            !spec.shadow -> 0f
+            spec.shadowWhen == SettingsRepository.ISLAND_SHADOW_WHEN_COMPACT -> if (stage == IslandStage.Expanded) 0f else 1f
+            spec.shadowWhen == SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED -> if (stage == IslandStage.Expanded) 1f else 0f
+            else -> 1f
+        },
+        animationSpec = tween(750, easing = FastOutSlowInEasing),
+        label = "islandShadowFactor",
+    )
+    val glowInDark = spec.shadowInvertDark &&
+        (LocalConfiguration.current.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+    val shadowIntensity = animateFloatAsState(if (glowInDark) 0.3f else 1f, animationSpec = tween(750, easing = FastOutSlowInEasing), label = "islandShadowIntensity")
+    val shadowAccent by animateColorAsState(
+        when {
+            spec.shadowDynamic -> pulseAccent ?: compactOutline ?: if (glowInDark) Color.White else Color.Black
+            glowInDark -> Color.White
+            else -> Color.Black
+        },
+        label = "islandShadowColor",
+    )
     val dynamicOutline: Color? = if (spec.outlineDynamic) {
         val focused = state.items[state.focusedKey]
         (focused?.outlineAccent ?: focused?.accent) ?: compactOutline
@@ -1166,7 +1192,7 @@ private fun IslandRootContent(
                 if (spec.backdropBlur) {
                     IslandBackdropBlur({ visualFrame() }, with(density) { spec.backdropBlurRadius.toPx() }, Modifier.matchParentSize())
                 }
-                MediaSurface(glow, spec.expandedCorner, { visualFrame().pulse }, geometry, camera, Modifier.matchParentSize(), transparent = spec.transparency, transparencyIntensity = spec.transparencyIntensity, progressiveBlur = spec.progressiveBlur, glowIntensity = spec.glowIntensity, glowSize = spec.glowSize, glowRim = spec.glowRim)
+                MediaSurface(glow, spec.expandedCorner, { visualFrame().pulse }, geometry, camera, Modifier.matchParentSize(), transparent = spec.transparency, transparencyIntensity = spec.transparencyIntensity, progressiveBlur = spec.progressiveBlur, glowIntensity = spec.glowIntensity, glowSize = spec.glowSize)
                 if (spec.neuralExpressive && (spec.neuralExpressiveAlways || ownerItem?.expandedParticles == true)) {
                     GeminiParticlePill(
                         modifier = Modifier.matchParentSize(),
@@ -1228,6 +1254,7 @@ private fun IslandRootContent(
                     }
                 val queueModifier = Modifier
                     .queueSlot(1f, 0.6f) { k -> (1f - k * 2f).coerceIn(0f, 1f) }
+                    .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
                     .pointerInput(Unit) {
                         detectTapGestures {
                             if (currentState.stage != IslandStage.Line) return@detectTapGestures
@@ -1263,6 +1290,7 @@ private fun IslandRootContent(
                         onInteraction = actions::onInteraction,
                         modifier = Modifier
                             .queueSlot(0.5f, 1f, slides = true) { k -> ((k - 0.3f) / 0.7f).coerceIn(0f, 1f) }
+                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
                             .onSizeChanged { pillSize = it },
                     )
                 }
@@ -1421,6 +1449,7 @@ private fun IslandRootContent(
                                 transformOrigin = TransformOrigin(leftOrigin + (gatherX - leftOrigin) * slot.side(), 0.5f)
                                 if (dismissPull.value >= DISMISS_TUCKED) alpha = 0f
                             }
+                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
                             .pointerInput(Unit) {
                                 detectTapGestures {
                                     IslandHaptics.tap(context)
@@ -1581,6 +1610,20 @@ private fun IslandRootContent(
                     }
                     drawPath(left, Color.Black)
                     drawPath(right, Color.Black)
+                }
+                .drawBehind {
+                    if (!visible) return@drawBehind
+                    val bloom = shadowFactor.value
+                    val shown = (if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f) * bloom * shadowIntensity.value
+                    if (shown <= 0f) return@drawBehind
+                    val spread = spec.shadowSpread.toPx() * bloom
+                    val dy = spec.shadowOffsetY.toPx() * bloom
+                    val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx) + spread
+                    shadowPaint.color = shadowAccent.copy(alpha = spec.shadowOpacity * shown).toArgb()
+                    shadowPaint.maskFilter = shadowBlurCache.filter(spec.shadowBlur.toPx() * bloom)
+                    drawContext.canvas.nativeCanvas.drawRoundRect(
+                        -spread, -spread + dy, size.width + spread, size.height + spread + dy, r, r, shadowPaint,
+                    )
                 }
                 .drawBehind {
                     val effectP = effectShadow.value * sweepAlpha.value

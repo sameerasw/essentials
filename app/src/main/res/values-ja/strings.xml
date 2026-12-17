@@ -1895,7 +1895,6 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_show_glow_title">展開時にアクセントグロー</string>
     <string name="island_glow_intensity_title">グロー強度</string>
     <string name="island_glow_size_title">グローの大きさ</string>
-    <string name="island_glow_rim_title">リムライト</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
@@ -2390,6 +2389,11 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_notif_filter_apps_desc">選択したアプリからの通知のみを表示</string>
     <string name="island_notif_section_sources">通知の絞り込み</string>
     <string name="island_notif_skip_silent_title">サイレント通知を無視</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
     <string name="island_notif_skip_silent_desc">音なしで届く通知を無視します</string>
     <string name="island_notif_follow_dnd_title">マナーモードに従う</string>
     <string name="island_notif_follow_dnd_desc">おやすみモードがオンになっている通知を非表示にする</string>
@@ -3081,4 +3085,21 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="app_sort_recent">Recent</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
+    <string name="island_live_order_title">Ordering</string>
+    <string name="island_live_order_recent">Recent</string>
+    <string name="island_live_order_priority">Priority</string>
+    <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
+    <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
+    <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
+    <string name="island_shadow_title">Island shadow</string>
+    <string name="island_shadow_blur_title">Blur</string>
+    <string name="island_shadow_spread_title">Spread</string>
+    <string name="island_shadow_offset_y_title">Vertical offset</string>
+    <string name="island_shadow_opacity_title">Opacity</string>
+    <string name="island_shadow_dynamic_title">Use accent color</string>
+    <string name="island_shadow_when_title">Show shadow</string>
+    <string name="island_shadow_when_always">Always</string>
+    <string name="island_shadow_when_compact">Compact</string>
+    <string name="island_shadow_when_expanded">Expanded</string>
+    <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
 </resources>

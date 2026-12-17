@@ -1596,7 +1596,6 @@
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_glow_intensity_title">Glow intensity</string>
     <string name="island_glow_size_title">Glow size</string>
-    <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
     <string name="duo_adaptive_contrast_title">Adaptive contrast</string>
     <string name="duo_adaptive_contrast_info">The Duo ring normally follows the system light or dark theme, so it can blend into the app behind it. Adaptive contrast picks light or dark from what is actually behind the ring.\n\nAndroid measures only the average brightness of that area, as it does for the navigation bar. No screenshot is taken and no screen content reaches the app.\n\nNeeds Android 12 or newer with Shizuku, Porter or root (not Dhizuku). Updates at most once a second, pauses while the screen is off and has no effect while a Duo outline is on.</string>
@@ -1916,4 +1915,26 @@
     <string name="app_sort_recent">Recent</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
+    <string name="island_live_order_title">Ordering</string>
+    <string name="island_live_order_recent">Recent</string>
+    <string name="island_live_order_priority">Priority</string>
+    <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
+    <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
+    <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
+    <string name="island_shadow_title">Island shadow</string>
+    <string name="island_shadow_blur_title">Blur</string>
+    <string name="island_shadow_spread_title">Spread</string>
+    <string name="island_shadow_offset_y_title">Vertical offset</string>
+    <string name="island_shadow_opacity_title">Opacity</string>
+    <string name="island_shadow_dynamic_title">Use accent color</string>
+    <string name="island_shadow_when_title">Show shadow</string>
+    <string name="island_shadow_when_always">Always</string>
+    <string name="island_shadow_when_compact">Compact</string>
+    <string name="island_shadow_when_expanded">Expanded</string>
+    <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_notif_show_time_title">Show time</string>
+    <string name="island_time_ago_now">now</string>
+    <string name="island_time_ago_min">%d min</string>
+    <string name="island_time_ago_hr">%d hr</string>
+    <string name="island_time_ago_day">%d d</string>
 </resources>

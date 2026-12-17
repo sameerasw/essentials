@@ -50,7 +50,7 @@ object ConfigShareRegistry {
 
     private val islandVisualPrefixes =
         listOf(
-            "show_glow", "glow_", "border_outline_", "pulse_shadow_", "transparency", "backdrop_blur",
+            "show_glow", "glow_", "border_outline_", "pulse_shadow_", "shadow", "transparency", "backdrop_blur",
             "progressive_blur", "themed_", "icon_color_", "icon_material_you", "neural_expressive",
             "battery_idle_color", "expanded_roundness", "expanded_scale", "carousel_scale",
         )

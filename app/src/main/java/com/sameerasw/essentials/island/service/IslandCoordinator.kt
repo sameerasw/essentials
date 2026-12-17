@@ -947,7 +947,6 @@ class IslandCoordinator(
             neuralExpressiveAlways = settings.isIslandNeuralExpressiveAlwaysEnabled(),
             glowIntensity = if (settings.isIslandShowGlowEnabled()) settings.getIslandGlowIntensity().coerceIn(0f, 2f) else 0f,
             glowSize = settings.getIslandGlowSize().coerceIn(0.25f, 2f),
-            glowRim = settings.isIslandGlowRimEnabled(),
             glowColor = if (settings.isIslandGlowDynamicEnabled()) null else {
                 runCatching { Color(AndroidColor.parseColor(settings.getIslandGlowColor())) }.getOrNull()
             },
@@ -966,6 +965,14 @@ class IslandCoordinator(
             outlineDynamic = settings.isIslandBorderOutlineDynamicEnabled(),
             outlineThickness = settings.getIslandBorderOutlineThickness().coerceIn(0.5f, 5f).dp,
             outlineHiddenWhenExpanded = settings.isIslandBorderOutlineHiddenWhenExpanded(),
+            shadow = settings.isIslandShadowEnabled(),
+            shadowBlur = settings.getIslandShadowBlur().coerceIn(0f, 48f).dp,
+            shadowSpread = settings.getIslandShadowSpread().coerceIn(0f, 24f).dp,
+            shadowOffsetY = settings.getIslandShadowOffsetY().coerceIn(-8f, 16f).dp,
+            shadowOpacity = settings.getIslandShadowOpacity().coerceIn(0.1f, 1f),
+            shadowDynamic = settings.isIslandShadowDynamicEnabled(),
+            shadowInvertDark = settings.isIslandShadowInvertDarkEnabled(),
+            shadowWhen = settings.getIslandShadowWhen(),
             pulseShadow = settings.isIslandPulseShadowEnabled(),
             pulseBlur = settings.getIslandPulseShadowBlur().coerceIn(0f, 48f).dp,
             pulseSpread = settings.getIslandPulseShadowSpread().coerceIn(0f, 24f).dp,
@@ -1000,6 +1007,7 @@ class IslandCoordinator(
         controller.expandedBubbles = settings.isIslandLiveUpdatesExpandedEnabled()
         controller.bubbleOnRight = settings.getIslandSecondaryBubbleSide() == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT
         controller.splitBubbles = settings.isIslandSecondaryBubbleSplitEnabled()
+        controller.liveByPriority = settings.getIslandLiveOrder() == SettingsRepository.ISLAND_LIVE_ORDER_PRIORITY
         controller.swipeSwitch = settings.isIslandSwipeSwitchBubblesEnabled()
         controller.relayout()
         controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
@@ -1244,6 +1252,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_NOTIF_THEMED_BUBBLE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
+            SettingsRepository.KEY_ISLAND_LIVE_ORDER,
             SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
             SettingsRepository.KEY_ISLAND_LIVE_UPDATES_EXPANDED,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
@@ -1266,6 +1275,14 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_BORDER_OUTLINE_DYNAMIC,
             SettingsRepository.KEY_ISLAND_BORDER_OUTLINE_THICKNESS,
             SettingsRepository.KEY_ISLAND_BORDER_OUTLINE_HIDE_EXPANDED,
+            SettingsRepository.KEY_ISLAND_SHADOW,
+            SettingsRepository.KEY_ISLAND_SHADOW_BLUR,
+            SettingsRepository.KEY_ISLAND_SHADOW_SPREAD,
+            SettingsRepository.KEY_ISLAND_SHADOW_OFFSET_Y,
+            SettingsRepository.KEY_ISLAND_SHADOW_OPACITY,
+            SettingsRepository.KEY_ISLAND_SHADOW_DYNAMIC,
+            SettingsRepository.KEY_ISLAND_SHADOW_INVERT_DARK,
+            SettingsRepository.KEY_ISLAND_SHADOW_WHEN,
             SettingsRepository.KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION,
             SettingsRepository.KEY_ISLAND_PULSE_SHADOW_BLUR,
             SettingsRepository.KEY_ISLAND_PULSE_SHADOW_SPREAD_DP,
@@ -1306,13 +1323,13 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_SHOW_GLOW,
             SettingsRepository.KEY_ISLAND_GLOW_INTENSITY,
             SettingsRepository.KEY_ISLAND_GLOW_SIZE,
-            SettingsRepository.KEY_ISLAND_GLOW_RIM,
             SettingsRepository.KEY_ISLAND_GLOW_DYNAMIC,
             SettingsRepository.KEY_ISLAND_GLOW_COLOR,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
             SettingsRepository.KEY_ISLAND_NOTIF_HUB_ICONS,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
+            SettingsRepository.KEY_ISLAND_LIVE_ORDER,
             SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
             SettingsRepository.KEY_ISLAND_LIVE_UPDATES_EXPANDED,
             SettingsRepository.KEY_ISLAND_MAX_ITEMS,

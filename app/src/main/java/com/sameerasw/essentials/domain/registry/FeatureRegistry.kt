@@ -1272,6 +1272,11 @@ object FeatureRegistry {
                             "island_notif_skip_silent",
                         ),
                         SearchSetting(
+                            R.string.island_notif_show_time_title,
+                            R.string.island_notif_show_time_title,
+                            "island_notif_show_time",
+                        ),
+                        SearchSetting(
                             R.string.island_notif_follow_dnd_title,
                             R.string.island_notif_follow_dnd_desc,
                             "island_notif_follow_dnd",
@@ -1465,6 +1470,7 @@ object FeatureRegistry {
                 category = R.string.cat_system,
                 description = R.string.feat_live_updates_desc,
                 isBeta = true,
+                animationRes = R.raw.live_updates_motion,
                 permissionKeys = listOf("NOTIFICATION_LISTENER", "POST_NOTIFICATIONS"),
                 searchableSettings =
                     listOf(
@@ -1530,6 +1536,7 @@ object FeatureRegistry {
                 aboutDescription = R.string.about_desc_hilight,
                 parentFeatureId = "Notifications",
                 showToggle = false,
+                animationRes = R.raw.flash_animation,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
@@ -2150,6 +2157,7 @@ object FeatureRegistry {
                 aboutDescription = R.string.about_desc_volume_steps,
                 permissionKeys = listOf("ACCESSIBILITY"),
                 showToggle = true,
+                animationRes = R.raw.vol_steps_motion,
                 searchableSettings =
                     listOf(
                         SearchSetting(
@@ -2189,6 +2197,7 @@ object FeatureRegistry {
                 aboutDescription = R.string.about_desc_app_volume,
                 permissionKeys = listOf("SHIZUKU", "ACCESSIBILITY"),
                 showToggle = true,
+                animationRes = R.raw.app_vol_motion,
                 searchableSettings =
                     listOf(
                         SearchSetting(
@@ -2753,6 +2762,7 @@ object FeatureRegistry {
                 showToggle = false,
                 hasMoreSettings = true,
                 parentFeatureId = "Widgets",
+                animationRes = R.raw.widget_stacks_motion,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 

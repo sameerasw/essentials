@@ -690,7 +690,6 @@ class SettingsRepository(
         const val KEY_ISLAND_SHOW_GLOW = "island_show_glow"
         const val KEY_ISLAND_GLOW_INTENSITY = "island_glow_intensity"
         const val KEY_ISLAND_GLOW_SIZE = "island_glow_size"
-        const val KEY_ISLAND_GLOW_RIM = "island_glow_rim"
         const val KEY_ISLAND_GLOW_DYNAMIC = "island_glow_dynamic"
         const val KEY_ISLAND_GLOW_COLOR = "island_glow_color"
         const val KEY_ISLAND_EXPANDED_DARK_NOTICE_DISMISSED = "island_expanded_dark_notice_dismissed"
@@ -954,7 +953,11 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_QUEUE = "island_notif_queue"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SIDE = "island_secondary_bubble_side"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SPLIT = "island_secondary_bubble_split"
+        const val KEY_ISLAND_LIVE_ORDER = "island_live_order"
+        const val ISLAND_LIVE_ORDER_RECENT = "recent"
+        const val ISLAND_LIVE_ORDER_PRIORITY = "priority"
         const val KEY_ISLAND_NOTIF_SKIP_SILENT = "island_notif_skip_silent"
+        const val KEY_ISLAND_NOTIF_SHOW_TIME = "island_notif_show_time"
         const val KEY_ISLAND_NOTIF_FOLLOW_DND = "island_notif_follow_dnd"
         const val KEY_ISLAND_NOTIF_FILTER_APPS = "island_notif_filter_apps"
         const val KEY_ISLAND_NOTIF_FILTER_APPS_LIST = "island_notif_filter_apps_list"
@@ -984,6 +987,17 @@ class SettingsRepository(
         const val KEY_ISLAND_BORDER_OUTLINE_DYNAMIC = "island_border_outline_dynamic"
         const val KEY_ISLAND_BORDER_OUTLINE_THICKNESS = "island_border_outline_thickness"
         const val KEY_ISLAND_BORDER_OUTLINE_HIDE_EXPANDED = "island_border_outline_hide_expanded"
+        const val KEY_ISLAND_SHADOW = "island_shadow"
+        const val KEY_ISLAND_SHADOW_BLUR = "island_shadow_blur"
+        const val KEY_ISLAND_SHADOW_SPREAD = "island_shadow_spread"
+        const val KEY_ISLAND_SHADOW_OFFSET_Y = "island_shadow_offset_y"
+        const val KEY_ISLAND_SHADOW_OPACITY = "island_shadow_opacity"
+        const val KEY_ISLAND_SHADOW_DYNAMIC = "island_shadow_dynamic"
+        const val KEY_ISLAND_SHADOW_WHEN = "island_shadow_when"
+        const val KEY_ISLAND_SHADOW_INVERT_DARK = "island_shadow_invert_dark"
+        const val ISLAND_SHADOW_WHEN_ALWAYS = "always"
+        const val ISLAND_SHADOW_WHEN_COMPACT = "compact"
+        const val ISLAND_SHADOW_WHEN_EXPANDED = "expanded"
         const val KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION = "island_pulse_shadow_on_notification"
         const val KEY_ISLAND_PULSE_SHADOW_BLUR = "island_pulse_shadow_blur"
         const val KEY_ISLAND_PULSE_SHADOW_SPREAD_DP = "island_pulse_shadow_spread_dp"
@@ -4770,6 +4784,34 @@ class SettingsRepository(
     fun getIslandBorderOutlineThickness(): Float = getDisplayFloat(KEY_ISLAND_BORDER_OUTLINE_THICKNESS, 1f)
     fun setIslandBorderOutlineThickness(value: Float) = putDisplayFloat(KEY_ISLAND_BORDER_OUTLINE_THICKNESS, value)
 
+    fun isIslandShadowEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW, false)
+    fun setIslandShadowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW, enabled)
+
+    fun getIslandShadowBlur(): Float = getFloat(KEY_ISLAND_SHADOW_BLUR, 16f)
+    fun setIslandShadowBlur(value: Float) = putFloat(KEY_ISLAND_SHADOW_BLUR, value)
+
+    fun getIslandShadowSpread(): Float = getFloat(KEY_ISLAND_SHADOW_SPREAD, 0f)
+    fun setIslandShadowSpread(value: Float) = putFloat(KEY_ISLAND_SHADOW_SPREAD, value)
+
+    fun getIslandShadowOffsetY(): Float = getFloat(KEY_ISLAND_SHADOW_OFFSET_Y, 4f)
+    fun setIslandShadowOffsetY(value: Float) = putFloat(KEY_ISLAND_SHADOW_OFFSET_Y, value)
+
+    fun getIslandShadowOpacity(): Float = getFloat(KEY_ISLAND_SHADOW_OPACITY, 0.5f)
+    fun setIslandShadowOpacity(value: Float) = putFloat(KEY_ISLAND_SHADOW_OPACITY, value)
+
+    fun getIslandShadowWhen(): String =
+        when (val stored = getString(KEY_ISLAND_SHADOW_WHEN, null)) {
+            ISLAND_SHADOW_WHEN_COMPACT, ISLAND_SHADOW_WHEN_EXPANDED -> stored
+            else -> ISLAND_SHADOW_WHEN_ALWAYS
+        }
+    fun setIslandShadowWhen(value: String) = putString(KEY_ISLAND_SHADOW_WHEN, value)
+
+    fun isIslandShadowInvertDarkEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW_INVERT_DARK, false)
+    fun setIslandShadowInvertDarkEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW_INVERT_DARK, enabled)
+
+    fun isIslandShadowDynamicEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW_DYNAMIC, false)
+    fun setIslandShadowDynamicEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW_DYNAMIC, enabled)
+
     fun isIslandPulseShadowEnabled(): Boolean = getBoolean(KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION, false)
     fun setIslandPulseShadowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION, enabled)
 
@@ -4794,8 +4836,6 @@ class SettingsRepository(
     fun setIslandGlowIntensity(value: Float) = putFloat(KEY_ISLAND_GLOW_INTENSITY, value)
     fun getIslandGlowSize(): Float = getFloat(KEY_ISLAND_GLOW_SIZE, 1f)
     fun setIslandGlowSize(value: Float) = putFloat(KEY_ISLAND_GLOW_SIZE, value)
-    fun isIslandGlowRimEnabled(): Boolean = getBoolean(KEY_ISLAND_GLOW_RIM, true)
-    fun setIslandGlowRimEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_GLOW_RIM, enabled)
     fun isIslandGlowDynamicEnabled(): Boolean = getBoolean(KEY_ISLAND_GLOW_DYNAMIC, true)
     fun setIslandGlowDynamicEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_GLOW_DYNAMIC, enabled)
     fun getIslandGlowColor(): String =
@@ -5324,6 +5364,10 @@ class SettingsRepository(
         else ISLAND_CAMERA_POSITION_LEFT
     fun setIslandSecondaryBubbleSide(side: String) = putString(KEY_ISLAND_SECONDARY_BUBBLE_SIDE, side)
 
+    fun getIslandLiveOrder(): String =
+        if (getString(KEY_ISLAND_LIVE_ORDER, null) == ISLAND_LIVE_ORDER_PRIORITY) ISLAND_LIVE_ORDER_PRIORITY else ISLAND_LIVE_ORDER_RECENT
+    fun setIslandLiveOrder(order: String) = putString(KEY_ISLAND_LIVE_ORDER, order)
+
     fun isIslandSecondaryBubbleSplitEnabled(): Boolean = getBoolean(KEY_ISLAND_SECONDARY_BUBBLE_SPLIT, false)
     fun setIslandSecondaryBubbleSplitEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SECONDARY_BUBBLE_SPLIT, enabled)
 
@@ -5374,6 +5418,8 @@ class SettingsRepository(
 
     fun isIslandNotifSkipSilentEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_SKIP_SILENT, true)
     fun setIslandNotifSkipSilentEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_SKIP_SILENT, enabled)
+    fun isIslandNotifShowTimeEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_SHOW_TIME, true)
+    fun setIslandNotifShowTimeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_SHOW_TIME, enabled)
 
     fun isIslandNotifFollowDndEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_FOLLOW_DND, true)
     fun setIslandNotifFollowDndEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_FOLLOW_DND, enabled)

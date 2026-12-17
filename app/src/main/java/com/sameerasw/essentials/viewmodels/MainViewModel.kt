@@ -357,7 +357,9 @@ class MainViewModel : ViewModel() {
     val isIslandNotifQueue = mutableStateOf(true)
     val islandSecondaryBubbleSide = mutableStateOf(SettingsRepository.ISLAND_CAMERA_POSITION_LEFT)
     val isIslandSecondaryBubbleSplit = mutableStateOf(false)
+    val islandLiveOrder = mutableStateOf(SettingsRepository.ISLAND_LIVE_ORDER_RECENT)
     val isIslandNotifSkipSilent = mutableStateOf(true)
+    val isIslandNotifShowTime = mutableStateOf(true)
     val isIslandNotifFollowDnd = mutableStateOf(true)
     val isIslandNotifFilterApps = mutableStateOf(false)
     val isIslandShowNotifications = mutableStateOf(true)
@@ -377,7 +379,6 @@ class MainViewModel : ViewModel() {
     val isIslandShowGlow = mutableStateOf(true)
     val islandGlowIntensity = mutableFloatStateOf(1f)
     val islandGlowSize = mutableFloatStateOf(1f)
-    val isIslandGlowRim = mutableStateOf(true)
     val isIslandGlowDynamic = mutableStateOf(true)
     val islandGlowColor = mutableStateOf(SettingsRepository.ISLAND_GLOW_DEFAULT_COLOR)
     val isIslandNotifThemedBubble = mutableStateOf(false)
@@ -386,6 +387,14 @@ class MainViewModel : ViewModel() {
     val isIslandBorderOutlineDynamic = mutableStateOf(false)
     val islandBorderOutlineThickness = mutableFloatStateOf(1f)
     val isIslandBorderOutlineHiddenWhenExpanded = mutableStateOf(false)
+    val isIslandShadow = mutableStateOf(false)
+    val islandShadowBlur = mutableFloatStateOf(16f)
+    val islandShadowSpread = mutableFloatStateOf(0f)
+    val islandShadowOffsetY = mutableFloatStateOf(4f)
+    val islandShadowOpacity = mutableFloatStateOf(0.5f)
+    val isIslandShadowDynamic = mutableStateOf(false)
+    val isIslandShadowInvertDark = mutableStateOf(false)
+    val islandShadowWhen = mutableStateOf(SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS)
     val isIslandPulseShadow = mutableStateOf(false)
     val islandPulseShadowBlur = mutableFloatStateOf(20f)
     val islandPulseShadowSpread = mutableFloatStateOf(6f)
@@ -1071,8 +1080,14 @@ class MainViewModel : ViewModel() {
                     SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT ->
                         isIslandSecondaryBubbleSplit.value = settingsRepository.isIslandSecondaryBubbleSplitEnabled()
 
+                    SettingsRepository.KEY_ISLAND_LIVE_ORDER ->
+                        islandLiveOrder.value = settingsRepository.getIslandLiveOrder()
+
                     SettingsRepository.KEY_ISLAND_NOTIF_SKIP_SILENT ->
                         isIslandNotifSkipSilent.value = settingsRepository.isIslandNotifSkipSilentEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_SHOW_TIME ->
+                        isIslandNotifShowTime.value = settingsRepository.isIslandNotifShowTimeEnabled()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_FOLLOW_DND ->
                         isIslandNotifFollowDnd.value = settingsRepository.isIslandNotifFollowDndEnabled()
@@ -2702,7 +2717,9 @@ class MainViewModel : ViewModel() {
         isIslandNotifQueue.value = settingsRepository.isIslandNotifQueueEnabled()
         islandSecondaryBubbleSide.value = settingsRepository.getIslandSecondaryBubbleSide()
         isIslandSecondaryBubbleSplit.value = settingsRepository.isIslandSecondaryBubbleSplitEnabled()
+        islandLiveOrder.value = settingsRepository.getIslandLiveOrder()
         isIslandNotifSkipSilent.value = settingsRepository.isIslandNotifSkipSilentEnabled()
+        isIslandNotifShowTime.value = settingsRepository.isIslandNotifShowTimeEnabled()
         isIslandNotifFollowDnd.value = settingsRepository.isIslandNotifFollowDndEnabled()
         isIslandNotifFilterApps.value = settingsRepository.isIslandNotifFilterAppsEnabled()
         isIslandShowNotifications.value = settingsRepository.isIslandShowNotificationsEnabled()
@@ -2722,7 +2739,6 @@ class MainViewModel : ViewModel() {
         isIslandShowGlow.value = settingsRepository.isIslandShowGlowEnabled()
         islandGlowIntensity.floatValue = settingsRepository.getIslandGlowIntensity()
         islandGlowSize.floatValue = settingsRepository.getIslandGlowSize()
-        isIslandGlowRim.value = settingsRepository.isIslandGlowRimEnabled()
         isIslandGlowDynamic.value = settingsRepository.isIslandGlowDynamicEnabled()
         islandGlowColor.value = settingsRepository.getIslandGlowColor()
         isIslandNotifThemedBubble.value = settingsRepository.isIslandNotifThemedBubbleEnabled()
@@ -2731,6 +2747,14 @@ class MainViewModel : ViewModel() {
         isIslandBorderOutlineDynamic.value = settingsRepository.isIslandBorderOutlineDynamicEnabled()
         islandBorderOutlineThickness.floatValue = settingsRepository.getIslandBorderOutlineThickness()
         isIslandBorderOutlineHiddenWhenExpanded.value = settingsRepository.isIslandBorderOutlineHiddenWhenExpanded()
+        isIslandShadow.value = settingsRepository.isIslandShadowEnabled()
+        islandShadowBlur.floatValue = settingsRepository.getIslandShadowBlur()
+        islandShadowSpread.floatValue = settingsRepository.getIslandShadowSpread()
+        islandShadowOffsetY.floatValue = settingsRepository.getIslandShadowOffsetY()
+        islandShadowOpacity.floatValue = settingsRepository.getIslandShadowOpacity()
+        isIslandShadowDynamic.value = settingsRepository.isIslandShadowDynamicEnabled()
+        isIslandShadowInvertDark.value = settingsRepository.isIslandShadowInvertDarkEnabled()
+        islandShadowWhen.value = settingsRepository.getIslandShadowWhen()
         isIslandPulseShadow.value = settingsRepository.isIslandPulseShadowEnabled()
         islandPulseShadowBlur.floatValue = settingsRepository.getIslandPulseShadowBlur()
         islandPulseShadowSpread.floatValue = settingsRepository.getIslandPulseShadowSpread()
@@ -6526,6 +6550,11 @@ class MainViewModel : ViewModel() {
         setIslandExpandedBubbles(enabled)
     }
 
+    fun setIslandLiveOrder(order: String) {
+        islandLiveOrder.value = order
+        settingsRepository.setIslandLiveOrder(order)
+    }
+
     fun setIslandSecondaryBubbleSide(side: String) {
         islandSecondaryBubbleSide.value = side
         settingsRepository.setIslandSecondaryBubbleSide(side)
@@ -6540,6 +6569,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifSkipSilent(enabled: Boolean) {
         isIslandNotifSkipSilent.value = enabled
         settingsRepository.setIslandNotifSkipSilentEnabled(enabled)
+    }
+
+    fun setIslandNotifShowTime(enabled: Boolean) {
+        isIslandNotifShowTime.value = enabled
+        settingsRepository.setIslandNotifShowTimeEnabled(enabled)
     }
 
     fun setIslandNotifFollowDnd(enabled: Boolean) {
@@ -6627,11 +6661,6 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandGlowSize(value)
     }
 
-    fun setIslandGlowRim(enabled: Boolean) {
-        isIslandGlowRim.value = enabled
-        settingsRepository.setIslandGlowRimEnabled(enabled)
-    }
-
     fun setIslandGlowDynamic(enabled: Boolean) {
         isIslandGlowDynamic.value = enabled
         settingsRepository.setIslandGlowDynamicEnabled(enabled)
@@ -6670,6 +6699,46 @@ class MainViewModel : ViewModel() {
     fun setIslandBorderOutlineHiddenWhenExpanded(hidden: Boolean) {
         isIslandBorderOutlineHiddenWhenExpanded.value = hidden
         settingsRepository.setIslandBorderOutlineHiddenWhenExpanded(hidden)
+    }
+
+    fun setIslandShadow(enabled: Boolean) {
+        isIslandShadow.value = enabled
+        settingsRepository.setIslandShadowEnabled(enabled)
+    }
+
+    fun setIslandShadowBlur(value: Float) {
+        islandShadowBlur.floatValue = value
+        settingsRepository.setIslandShadowBlur(value)
+    }
+
+    fun setIslandShadowSpread(value: Float) {
+        islandShadowSpread.floatValue = value
+        settingsRepository.setIslandShadowSpread(value)
+    }
+
+    fun setIslandShadowOffsetY(value: Float) {
+        islandShadowOffsetY.floatValue = value
+        settingsRepository.setIslandShadowOffsetY(value)
+    }
+
+    fun setIslandShadowOpacity(value: Float) {
+        islandShadowOpacity.floatValue = value
+        settingsRepository.setIslandShadowOpacity(value)
+    }
+
+    fun setIslandShadowWhen(value: String) {
+        islandShadowWhen.value = value
+        settingsRepository.setIslandShadowWhen(value)
+    }
+
+    fun setIslandShadowInvertDark(enabled: Boolean) {
+        isIslandShadowInvertDark.value = enabled
+        settingsRepository.setIslandShadowInvertDarkEnabled(enabled)
+    }
+
+    fun setIslandShadowDynamic(enabled: Boolean) {
+        isIslandShadowDynamic.value = enabled
+        settingsRepository.setIslandShadowDynamicEnabled(enabled)
     }
 
     fun setIslandPulseShadow(enabled: Boolean) {

@@ -50,6 +50,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.ui.res.stringResource
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.KeyboardActions
@@ -112,6 +115,7 @@ fun NotificationExpanded(
     sender: String,
     message: String,
     showGlow: Boolean,
+    showTime: Boolean,
     onAction: (NotificationActionItem) -> Unit,
     onReply: (NotificationActionItem, String) -> Unit,
     scope: IslandExpandedScope,
@@ -152,6 +156,13 @@ fun NotificationExpanded(
                         IslandBitmap(alert.chatIcon ?: alert.appIcon ?: alert.icon, spec.cellSize, fallbackRes = R.drawable.rounded_notifications_unread_24)
                     },
                     end = {
+                        if (showTime) {
+                            Text(
+                                text = rememberTimeAgo(alert.timestamp),
+                                style = IslandTextStyles.body.copy(fontSize = 12.sp, fontFeatureSettings = "tnum"),
+                                maxLines = 1,
+                            )
+                        }
                         val appIcon = alert.appIcon
                         if (alert.chatIcon != null && appIcon != null) {
                             IslandBitmap(appIcon, spec.cellSize, circle = true)
@@ -399,3 +410,22 @@ private fun ReplyInput(
 private val ACTION_HEIGHT = 44.dp
 private val IME_MARGIN = 12.dp
 private val REPLY_HEIGHT = 52.dp
+
+@Composable
+private fun rememberTimeAgo(timestamp: Long): String {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(timestamp) {
+        while (true) {
+            delay(15_000)
+            now = System.currentTimeMillis()
+        }
+    }
+    val minutes = ((now - timestamp) / 60_000L).coerceAtLeast(0)
+    val hours = minutes / 60
+    return when {
+        minutes < 1 -> stringResource(R.string.island_time_ago_now)
+        minutes < 60 -> stringResource(R.string.island_time_ago_min, minutes.toInt())
+        hours <= 30 -> stringResource(R.string.island_time_ago_hr, hours.toInt())
+        else -> stringResource(R.string.island_time_ago_day, (hours / 24).toInt())
+    }
+}
