@@ -70,8 +70,9 @@ object LiveWallpaperClock {
         height: Int,
         offsetY: Float,
         out: Path,
+        layoutText: String = text,
     ) {
-        val origin = origin(paint, text, style, width, height)
+        val origin = origin(paint, layoutText, style, width, height)
         val x = origin.x + paint.measureText(text, 0, index)
         out.reset()
         paint.getTextPath(text, index, index + 1, x, origin.y + offsetY, out)
