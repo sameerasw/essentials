@@ -1850,7 +1850,6 @@
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_glow_intensity_title">Glow intensity</string>
     <string name="island_glow_size_title">Glow size</string>
-    <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
     <string name="duo_adaptive_contrast_title">Adaptiver Kontrast</string>
     <string name="duo_adaptive_contrast_info">Der Duo-Ring folgt normalerweise dem hellen oder dunklen Systemdesign und kann so in der App dahinter untergehen. Der adaptive Kontrast wählt hell oder dunkel danach, was tatsächlich hinter dem Ring liegt.\n\nAndroid misst nur die durchschnittliche Helligkeit dieses Bereichs, wie bei der Navigationsleiste. Es wird kein Screenshot erstellt und kein Bildschirminhalt erreicht die App.\n\nBenötigt Android 12 oder neuer mit Shizuku, Porter oder Root (nicht Dhizuku). Aktualisiert höchstens einmal pro Sekunde, pausiert bei ausgeschaltetem Bildschirm und wirkt nicht, solange eine Duo-Kontur aktiv ist.</string>

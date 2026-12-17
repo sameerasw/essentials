@@ -947,7 +947,6 @@ class IslandCoordinator(
             neuralExpressiveAlways = settings.isIslandNeuralExpressiveAlwaysEnabled(),
             glowIntensity = if (settings.isIslandShowGlowEnabled()) settings.getIslandGlowIntensity().coerceIn(0f, 2f) else 0f,
             glowSize = settings.getIslandGlowSize().coerceIn(0.25f, 2f),
-            glowRim = settings.isIslandGlowRimEnabled(),
             glowColor = if (settings.isIslandGlowDynamicEnabled()) null else {
                 runCatching { Color(AndroidColor.parseColor(settings.getIslandGlowColor())) }.getOrNull()
             },
@@ -1324,7 +1323,6 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_SHOW_GLOW,
             SettingsRepository.KEY_ISLAND_GLOW_INTENSITY,
             SettingsRepository.KEY_ISLAND_GLOW_SIZE,
-            SettingsRepository.KEY_ISLAND_GLOW_RIM,
             SettingsRepository.KEY_ISLAND_GLOW_DYNAMIC,
             SettingsRepository.KEY_ISLAND_GLOW_COLOR,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,

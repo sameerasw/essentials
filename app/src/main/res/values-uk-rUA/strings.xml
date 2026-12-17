@@ -1850,7 +1850,6 @@
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_glow_intensity_title">Glow intensity</string>
     <string name="island_glow_size_title">Glow size</string>
-    <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Match island colors</string>
     <string name="duo_adaptive_contrast_title">Адаптивний контраст</string>
     <string name="duo_adaptive_contrast_info">Кільце Duo зазвичай наслідує світлу або темну тему системи, тому може зливатися із застосунком за ним. Адаптивний контраст обирає світлий чи темний колір за тим, що насправді є за кільцем.\n\nAndroid вимірює лише середню яскравість цієї ділянки, як для панелі навігації. Знімок екрана не робиться, і вміст екрана не потрапляє до застосунку.\n\nПотрібен Android 12 або новіший і Shizuku, Porter чи root (не Dhizuku). Оновлюється не частіше ніж раз на секунду, призупиняється з вимкненим екраном і не діє, коли ввімкнено контур Duo.</string>

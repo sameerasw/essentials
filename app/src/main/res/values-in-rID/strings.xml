@@ -1918,7 +1918,6 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_glow_intensity_title">Intensitas kilau</string>
     <string name="island_glow_size_title">Ukuran kilau</string>
-    <string name="island_glow_rim_title">Rim light</string>
     <string name="duo_match_island_colors_title">Samakan dengan warna island</string>
     <string name="duo_adaptive_contrast_title">Kontras adaptif</string>
     <string name="duo_adaptive_contrast_info">Cincin Duo biasanya mengikuti tema terang atau gelap sistem, sehingga bisa menyatu dengan aplikasi di belakangnya. Kontras adaptif memilih terang atau gelap berdasarkan apa yang sebenarnya ada di belakang cincin.\n\nAndroid hanya mengukur kecerahan rata-rata area itu, seperti pada bilah navigasi. Tidak ada tangkapan layar dan tidak ada isi layar yang sampai ke aplikasi.\n\nMemerlukan Android 12 atau lebih baru dengan Shizuku, Porter, atau root (bukan Dhizuku). Diperbarui paling banyak sekali per detik, berhenti saat layar mati, dan tidak berpengaruh saat garis luar Duo aktif.</string>

@@ -86,17 +86,6 @@ fun IslandGlowOptionsBottomSheet(
                 )
 
                 IconToggleItem(
-                    iconRes = R.drawable.rounded_line_weight_24,
-                    title = stringResource(R.string.island_glow_rim_title),
-                    isChecked = viewModel.isIslandGlowRim.value,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandGlowRim(it)
-                    },
-                    modifier = Modifier.highlight("island_glow_options_island_glow_rim_title"),
-                )
-
-                IconToggleItem(
                     iconRes = R.drawable.rounded_palette_24,
                     title = stringResource(R.string.island_border_outline_dynamic_title),
                     isChecked = viewModel.isIslandGlowDynamic.value,

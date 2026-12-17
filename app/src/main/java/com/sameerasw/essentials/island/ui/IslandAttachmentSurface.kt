@@ -79,24 +79,22 @@ internal fun IslandAttachmentSurface(
                         fromBottom = false,
                         hsv = hsv,
                     )
-                    if (spec.glowRim) {
-                        rimPaint.shader = android.graphics.LinearGradient(
-                            0f, 0f, 0f, h * 0.6f,
-                            color.copy(alpha = ((if (frame.onBeat) 0.45f + 0.45f * frame.pulse else 0.7f) * strength).coerceAtMost(1f)).toArgb(),
-                            0,
-                            android.graphics.Shader.TileMode.CLAMP,
-                        )
-                        val inset = rimWidth / 2f
-                        val rimCorner = (cornerPx - inset).coerceAtLeast(0f)
-                        val rimTop = (topCorner().coerceAtMost(minOf(w, h) / 2f) - inset).coerceAtLeast(0f)
-                        rimPath.rewind()
-                        rimPath.addRoundRect(
-                            inset, inset, w - inset, h - inset,
-                            floatArrayOf(rimTop, rimTop, rimTop, rimTop, rimCorner, rimCorner, rimCorner, rimCorner),
-                            android.graphics.Path.Direction.CW,
-                        )
-                        drawContext.canvas.nativeCanvas.drawPath(rimPath, rimPaint)
-                    }
+                    rimPaint.shader = android.graphics.LinearGradient(
+                        0f, 0f, 0f, h * 0.6f,
+                        color.copy(alpha = ((if (frame.onBeat) 0.45f + 0.45f * frame.pulse else 0.7f) * strength).coerceAtMost(1f)).toArgb(),
+                        0,
+                        android.graphics.Shader.TileMode.CLAMP,
+                    )
+                    val inset = rimWidth / 2f
+                    val rimCorner = (cornerPx - inset).coerceAtLeast(0f)
+                    val rimTop = (topCorner().coerceAtMost(minOf(w, h) / 2f) - inset).coerceAtLeast(0f)
+                    rimPath.rewind()
+                    rimPath.addRoundRect(
+                        inset, inset, w - inset, h - inset,
+                        floatArrayOf(rimTop, rimTop, rimTop, rimTop, rimCorner, rimCorner, rimCorner, rimCorner),
+                        android.graphics.Path.Direction.CW,
+                    )
+                    drawContext.canvas.nativeCanvas.drawPath(rimPath, rimPaint)
                 }
             },
     )

@@ -34,7 +34,7 @@ object SharedSettingSchema {
             "compact_hide_status_bar", "hide_icons_enabled", "hide_when_screen_off", "notif_conceal_locked",
             "notif_disable_locked", "notif_conceal_chat_pictures", "calendar_hide_locked", "calendar_compact_time",
             "calendar_icon_only", "calendar_hide_now", "calendar_show_ongoing", "time_hide_locked",
-            "battery_hide_locked", "timeout_after_marquee", "show_glow", "glow_rim", "glow_dynamic", "prefer_still",
+            "battery_hide_locked", "timeout_after_marquee", "show_glow", "glow_dynamic", "prefer_still",
             "still_hide_media_icon", "notif_themed_bubble", "catch_up_enabled", "show_media", "show_calendar",
             "show_conscious_gate", "show_time_battery", "time_show_seconds", "themed_text", "themed_app_icons",
             "chips", "time_chip", "icon_material_you", "time_leading_zero", "time_day_suffix",

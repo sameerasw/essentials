@@ -378,7 +378,6 @@ class MainViewModel : ViewModel() {
     val isIslandShowGlow = mutableStateOf(true)
     val islandGlowIntensity = mutableFloatStateOf(1f)
     val islandGlowSize = mutableFloatStateOf(1f)
-    val isIslandGlowRim = mutableStateOf(true)
     val isIslandGlowDynamic = mutableStateOf(true)
     val islandGlowColor = mutableStateOf(SettingsRepository.ISLAND_GLOW_DEFAULT_COLOR)
     val isIslandNotifThemedBubble = mutableStateOf(false)
@@ -2735,7 +2734,6 @@ class MainViewModel : ViewModel() {
         isIslandShowGlow.value = settingsRepository.isIslandShowGlowEnabled()
         islandGlowIntensity.floatValue = settingsRepository.getIslandGlowIntensity()
         islandGlowSize.floatValue = settingsRepository.getIslandGlowSize()
-        isIslandGlowRim.value = settingsRepository.isIslandGlowRimEnabled()
         isIslandGlowDynamic.value = settingsRepository.isIslandGlowDynamicEnabled()
         islandGlowColor.value = settingsRepository.getIslandGlowColor()
         isIslandNotifThemedBubble.value = settingsRepository.isIslandNotifThemedBubbleEnabled()
@@ -6651,11 +6649,6 @@ class MainViewModel : ViewModel() {
     fun setIslandGlowSize(value: Float) {
         islandGlowSize.floatValue = value
         settingsRepository.setIslandGlowSize(value)
-    }
-
-    fun setIslandGlowRim(enabled: Boolean) {
-        isIslandGlowRim.value = enabled
-        settingsRepository.setIslandGlowRimEnabled(enabled)
     }
 
     fun setIslandGlowDynamic(enabled: Boolean) {

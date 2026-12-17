@@ -41,7 +41,6 @@ data class IslandLayoutSpec(
     val neuralExpressiveAlways: Boolean = false,
     val glowIntensity: Float = 1f,
     val glowSize: Float = 1f,
-    val glowRim: Boolean = true,
     val glowColor: Color? = null,
     val transparency: Boolean = true,
     val transparencyIntensity: Float = 1f,

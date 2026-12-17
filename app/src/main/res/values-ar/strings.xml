@@ -2330,7 +2330,6 @@
     <string name="island_neural_expressive_always_title">الإظهار دائمًا عند التوسيع</string>
     <string name="island_glow_intensity_title">شدة التوهج</string>
     <string name="island_glow_size_title">حجم التوهج</string>
-    <string name="island_glow_rim_title">إضاءة الحافة</string>
     <string name="island_expanded_dark_theme_warning">السمة الداكنة للتوسيع مفعّلة. إذا بدا نص الجزيرة أو ألوانها غير صحيحة، فاستبعد Essentials منها في إعدادات العرض.</string>
     <string name="island_expanded_dark_theme_action">فتح إعدادات العرض</string>
     <string name="settings_reset_all_hold">اضغط مطولًا لإعادة تعيين جميع البيانات</string>
