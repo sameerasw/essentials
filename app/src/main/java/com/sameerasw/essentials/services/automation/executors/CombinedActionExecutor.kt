@@ -337,20 +337,14 @@ object CombinedActionExecutor {
                 }
 
                 is Action.SoundMode -> {
-                    val audioManager =
-                        context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
                     val ringerMode =
                         when (action.mode) {
                             Action.SoundModeType.SOUND -> AudioManager.RINGER_MODE_NORMAL
                             Action.SoundModeType.VIBRATE -> AudioManager.RINGER_MODE_VIBRATE
                             Action.SoundModeType.SILENT -> AudioManager.RINGER_MODE_SILENT
                         }
-                    try {
-                        audioManager.ringerMode = ringerMode
-                        if (ringerMode == AudioManager.RINGER_MODE_VIBRATE) vibrateModeHaptic(context)
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
+                    val applied = com.sameerasw.essentials.services.handlers.SoundModeHandler(context).setMode(ringerMode)
+                    if (applied == AudioManager.RINGER_MODE_VIBRATE) vibrateModeHaptic(context)
                 }
 
                 is Action.ScreenOff -> {
@@ -553,34 +547,22 @@ object CombinedActionExecutor {
 
                 is Action.ToggleMute -> {
                     val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-                    val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
-                    if (nm.isNotificationPolicyAccessGranted) {
-                        try {
-                            am.ringerMode =
-                                if (am.ringerMode == AudioManager.RINGER_MODE_SILENT) {
-                                    AudioManager.RINGER_MODE_NORMAL
-                                } else {
-                                    AudioManager.RINGER_MODE_SILENT
-                                }
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    }
+                    com.sameerasw.essentials.services.handlers.SoundModeHandler(context).setMode(
+                        if (am.ringerMode == AudioManager.RINGER_MODE_SILENT) {
+                            AudioManager.RINGER_MODE_NORMAL
+                        } else {
+                            AudioManager.RINGER_MODE_SILENT
+                        },
+                    )
                 }
 
                 is Action.ToggleVibrate -> {
                     val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-                    val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
-                    if (nm.isNotificationPolicyAccessGranted) {
-                        try {
-                            val enteringVibrate = am.ringerMode != AudioManager.RINGER_MODE_VIBRATE
-                            am.ringerMode =
-                                if (enteringVibrate) AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL
-                            if (enteringVibrate) vibrateModeHaptic(context)
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    }
+                    val enteringVibrate = am.ringerMode != AudioManager.RINGER_MODE_VIBRATE
+                    com.sameerasw.essentials.services.handlers.SoundModeHandler(context).setMode(
+                        if (enteringVibrate) AudioManager.RINGER_MODE_VIBRATE else AudioManager.RINGER_MODE_NORMAL,
+                    )
+                    if (enteringVibrate) vibrateModeHaptic(context)
                 }
 
                 is Action.LikeCurrentSong -> {
