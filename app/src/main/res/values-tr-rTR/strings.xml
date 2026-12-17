@@ -2084,6 +2084,7 @@
     <string name="feat_live_updates_desc">Your info in the status bar chip</string>
     <string name="feat_media_chip_title">Media chip</string>
     <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
     <string name="media_chip_new_track">New track</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>

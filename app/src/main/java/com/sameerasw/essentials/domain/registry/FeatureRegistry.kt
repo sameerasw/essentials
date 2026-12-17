@@ -1498,6 +1498,7 @@ object FeatureRegistry {
                 iconRes = R.drawable.rounded_music_note_24,
                 category = R.string.cat_system,
                 description = R.string.feat_media_chip_desc,
+                aboutDescription = R.string.about_desc_media_chip,
                 isBeta = true,
                 permissionKeys = listOf("SHIZUKU", "NOTIFICATION_LISTENER"),
                 showToggle = true,
