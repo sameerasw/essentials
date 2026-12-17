@@ -17,31 +17,59 @@ import com.sameerasw.essentials.utils.ShizukuUtils
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.shizuku.ShizukuBinderWrapper
 import rikka.shizuku.SystemServiceHelper
-import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledFuture
+import java.util.concurrent.ScheduledThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
 object MediaChip {
     private const val TAG = "MediaChip"
     private const val STATE_RECEIVER_TRIGGERED = 2
     private const val STATE_RECEIVER_SUCCEEDED = 4
-    private const val STEP_DELAY_MS = 500L
+    private const val STATE_FAR_FROM_RECEIVER = 8
 
-    private val executor = Executors.newSingleThreadExecutor { Thread(it, "media-chip") }
+    // The chip expires on its own after about 5 seconds, resending the succeeded state refreshes that
+    private const val KEEP_ALIVE_MS = 4000L
+
+    // Sent back to back the spinner never renders, so the chip fades in once
+    private const val STEP_DELAY_MS = 60L
+
+    private val executor =
+        ScheduledThreadPoolExecutor(1) { Thread(it, "media-chip") }.apply { removeOnCancelPolicy = true }
+    private var pending: List<ScheduledFuture<*>> = emptyList()
 
     fun show(
         context: Context,
         packageName: String,
         title: String,
+        durationMs: Long,
     ) {
         val appContext = context.applicationContext
         executor.execute {
+            pending.forEach { it.cancel(false) }
             runCatching {
                 if (!ShizukuUtils.hasPermission()) return@runCatching
                 val name = "${appLabel(appContext, packageName)} · $title"
                 send(STATE_RECEIVER_TRIGGERED, name, packageName)
                 Thread.sleep(STEP_DELAY_MS)
                 send(STATE_RECEIVER_SUCCEEDED, name, packageName)
+                pending = schedule(name, packageName, durationMs)
             }.onFailure { Log.w(TAG, "Could not show media chip", it) }
         }
+    }
+
+    private fun schedule(
+        name: String,
+        packageName: String,
+        durationMs: Long,
+    ): List<ScheduledFuture<*>> {
+        val tasks = mutableListOf<ScheduledFuture<*>>()
+        var at = KEEP_ALIVE_MS
+        while (at < durationMs) {
+            tasks += executor.schedule({ runCatching { send(STATE_RECEIVER_SUCCEEDED, name, packageName) } }, at, TimeUnit.MILLISECONDS)
+            at += KEEP_ALIVE_MS
+        }
+        tasks += executor.schedule({ runCatching { send(STATE_FAR_FROM_RECEIVER, name, packageName) } }, durationMs, TimeUnit.MILLISECONDS)
+        return tasks
     }
 
     private fun appLabel(
