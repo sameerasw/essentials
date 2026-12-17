@@ -363,6 +363,7 @@ class DuoOverlayHandler(
         private set
 
     private var isIslandVisible = false
+    private var isIslandExpanded = false
     private var isIslandDismissed = false
     private var isShadeExpanded = false
 
@@ -374,6 +375,11 @@ class DuoOverlayHandler(
     }
 
     private fun shouldHideForShade(): Boolean = isShadeExpanded && settingsRepository.isDuoHideOnShadeEnabled()
+
+    fun setIslandExpanded(expanded: Boolean) {
+        isIslandExpanded = expanded
+        mainHandler.post { overlayView?.isYieldingToIsland = shouldYieldToIsland() }
+    }
 
     fun setIslandVisible(visible: Boolean) {
         isIslandVisible = visible
@@ -412,7 +418,8 @@ class DuoOverlayHandler(
         }
 
     private fun shouldYieldToIsland(): Boolean =
-        (isIslandVisible && settingsRepository.isDuoIslandCombined()) ||
+        (settingsRepository.isDuoIslandCombined() &&
+            if (settingsRepository.getDuoIslandCombinedMode() == SettingsRepository.DUO_ISLAND_COMBINED_MODE_DYNAMIC) isIslandExpanded else isIslandVisible) ||
             (settingsRepository.isDuoOnlyWhenIslandDismissed() && !isIslandDismissed)
 
     fun setFullscreen(fullscreen: Boolean) {

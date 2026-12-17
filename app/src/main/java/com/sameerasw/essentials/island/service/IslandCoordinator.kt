@@ -310,6 +310,12 @@ class IslandCoordinator(
             windowHost.onStageChanged(stage)
             syncStatusBar()
             reportVisibility(stage != IslandStage.Hidden)
+            (stage == IslandStage.Expanded).let { expanded ->
+                if (expanded != lastExpanded) {
+                    lastExpanded = expanded
+                    onExpandedChanged?.invoke(expanded)
+                }
+            }
         }
         controller.onStateChanged = { state ->
             reportCameraOccupied(state.stage != IslandStage.Hidden && !(state.stage == IslandStage.Compact && state.arrangement.visibleItems.isEmpty()))
@@ -324,6 +330,9 @@ class IslandCoordinator(
     // Fires with true while the island has anything on screen
     var onVisibilityChanged: ((Boolean) -> Unit)? = null
     private var lastVisible = false
+
+    var onExpandedChanged: ((Boolean) -> Unit)? = null
+    private var lastExpanded = false
 
     var onCameraOccupiedChanged: ((Boolean) -> Unit)? = null
     private var lastCameraOccupied = false

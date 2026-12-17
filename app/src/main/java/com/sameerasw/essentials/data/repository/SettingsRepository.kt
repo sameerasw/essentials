@@ -579,6 +579,9 @@ class SettingsRepository(
         // Duo
         const val KEY_DUO_ENABLED = "duo_enabled"
         const val KEY_DUO_ISLAND_COMBINED = "duo_island_combined"
+        const val KEY_DUO_ISLAND_COMBINED_MODE = "duo_island_combined_mode"
+        const val DUO_ISLAND_COMBINED_MODE_SINGLE = "single"
+        const val DUO_ISLAND_COMBINED_MODE_DYNAMIC = "dynamic"
         const val KEY_DUO_TAP_FOR_BRIEF = "duo_tap_for_brief"
         const val KEY_DUO_HIDE_ON_SHADE = "duo_hide_on_shade"
         const val KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED = "duo_show_when_island_dismissed"
@@ -4339,6 +4342,11 @@ class SettingsRepository(
 
     fun setDuoDisableInteractionsInFullscreenEnabled(enabled: Boolean) = putBoolean(KEY_DUO_DISABLE_INTERACTIONS_IN_FULLSCREEN, enabled)
     fun setDuoIslandCombined(enabled: Boolean) = putBoolean(KEY_DUO_ISLAND_COMBINED, enabled)
+
+    fun getDuoIslandCombinedMode(): String =
+        if (getString(KEY_DUO_ISLAND_COMBINED_MODE, null) == DUO_ISLAND_COMBINED_MODE_DYNAMIC) DUO_ISLAND_COMBINED_MODE_DYNAMIC else DUO_ISLAND_COMBINED_MODE_SINGLE
+
+    fun setDuoIslandCombinedMode(mode: String) = putString(KEY_DUO_ISLAND_COMBINED_MODE, mode)
 
     // Only effective while both features are on
     fun isDuoIslandCombined(): Boolean = isDuoIslandCombinedSetting() && isDuoEnabled() && isIslandEnabled()

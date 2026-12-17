@@ -187,6 +187,7 @@ class MainViewModel : ViewModel() {
 
     val isDuoEnabled = mutableStateOf(false)
     val isDuoIslandCombined = mutableStateOf(false)
+    val duoIslandCombinedMode = mutableStateOf(SettingsRepository.DUO_ISLAND_COMBINED_MODE_SINGLE)
     val isDuoTapForBrief = mutableStateOf(false)
     val isDuoHideOnShade = mutableStateOf(false)
     val isDuoShowWhenIslandDismissed = mutableStateOf(false)
@@ -2642,6 +2643,7 @@ class MainViewModel : ViewModel() {
         islandAlarmWindowHours.intValue = settingsRepository.getIslandAlarmWindowHours()
         isIslandShowTravel.value = settingsRepository.isIslandShowTravelEnabled()
         isDuoIslandCombined.value = settingsRepository.isDuoIslandCombinedSetting()
+        duoIslandCombinedMode.value = settingsRepository.getDuoIslandCombinedMode()
         isDuoTapForBrief.value = settingsRepository.isDuoTapForBriefEnabled()
         isDuoHideOnShade.value = settingsRepository.isDuoHideOnShadeEnabled()
         isDuoShowWhenIslandDismissed.value = settingsRepository.isDuoShowWhenIslandDismissedEnabled()
@@ -5859,6 +5861,11 @@ class MainViewModel : ViewModel() {
     fun setDuoTapForBrief(enabled: Boolean) {
         isDuoTapForBrief.value = enabled
         settingsRepository.setDuoTapForBriefEnabled(enabled)
+    }
+
+    fun setDuoIslandCombinedMode(mode: String) {
+        duoIslandCombinedMode.value = mode
+        settingsRepository.setDuoIslandCombinedMode(mode)
     }
 
     fun setDuoIslandCombined(enabled: Boolean) {

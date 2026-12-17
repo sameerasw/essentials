@@ -2163,4 +2163,7 @@
     <string name="setting_force_mobile_layout_title">Force mobile layout</string>
     <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
     <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
+    <string name="duo_island_combine_mode_title">Combined mode</string>
+    <string name="duo_island_combine_mode_single">Single</string>
+    <string name="duo_island_combine_mode_dynamic">Dynamic</string>
 </resources>
