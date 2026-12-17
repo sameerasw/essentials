@@ -357,6 +357,7 @@ class MainViewModel : ViewModel() {
     val isIslandNotifQueue = mutableStateOf(true)
     val islandSecondaryBubbleSide = mutableStateOf(SettingsRepository.ISLAND_CAMERA_POSITION_LEFT)
     val isIslandSecondaryBubbleSplit = mutableStateOf(false)
+    val islandLiveOrder = mutableStateOf(SettingsRepository.ISLAND_LIVE_ORDER_RECENT)
     val isIslandNotifSkipSilent = mutableStateOf(true)
     val isIslandNotifFollowDnd = mutableStateOf(true)
     val isIslandNotifFilterApps = mutableStateOf(false)
@@ -1070,6 +1071,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT ->
                         isIslandSecondaryBubbleSplit.value = settingsRepository.isIslandSecondaryBubbleSplitEnabled()
+
+                    SettingsRepository.KEY_ISLAND_LIVE_ORDER ->
+                        islandLiveOrder.value = settingsRepository.getIslandLiveOrder()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_SKIP_SILENT ->
                         isIslandNotifSkipSilent.value = settingsRepository.isIslandNotifSkipSilentEnabled()
@@ -2702,6 +2706,7 @@ class MainViewModel : ViewModel() {
         isIslandNotifQueue.value = settingsRepository.isIslandNotifQueueEnabled()
         islandSecondaryBubbleSide.value = settingsRepository.getIslandSecondaryBubbleSide()
         isIslandSecondaryBubbleSplit.value = settingsRepository.isIslandSecondaryBubbleSplitEnabled()
+        islandLiveOrder.value = settingsRepository.getIslandLiveOrder()
         isIslandNotifSkipSilent.value = settingsRepository.isIslandNotifSkipSilentEnabled()
         isIslandNotifFollowDnd.value = settingsRepository.isIslandNotifFollowDndEnabled()
         isIslandNotifFilterApps.value = settingsRepository.isIslandNotifFilterAppsEnabled()
@@ -6524,6 +6529,11 @@ class MainViewModel : ViewModel() {
         isIslandSecondaryBubbleSplit.value = enabled
         settingsRepository.setIslandSecondaryBubbleSplitEnabled(enabled)
         setIslandExpandedBubbles(enabled)
+    }
+
+    fun setIslandLiveOrder(order: String) {
+        islandLiveOrder.value = order
+        settingsRepository.setIslandLiveOrder(order)
     }
 
     fun setIslandSecondaryBubbleSide(side: String) {

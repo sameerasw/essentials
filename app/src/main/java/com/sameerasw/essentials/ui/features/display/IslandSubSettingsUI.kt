@@ -585,6 +585,22 @@ fun IslandPlacementSettingsUI(
                 },
                 modifier = Modifier.highlight("island_move_live_activities", highlightSetting),
             )
+            val recentLabel = stringResource(R.string.island_live_order_recent)
+            val priorityLabel = stringResource(R.string.island_live_order_priority)
+            AnimatedVisibility(
+                visible = viewModel.isIslandSecondaryBubbleSplit.value || viewModel.isIslandExpandedBubbles.value,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically(),
+            ) {
+                SegmentedPicker(
+                    items = listOf(SettingsRepository.ISLAND_LIVE_ORDER_RECENT, SettingsRepository.ISLAND_LIVE_ORDER_PRIORITY),
+                    selectedItem = viewModel.islandLiveOrder.value,
+                    onItemSelected = { viewModel.setIslandLiveOrder(it) },
+                    labelProvider = { if (it == SettingsRepository.ISLAND_LIVE_ORDER_PRIORITY) priorityLabel else recentLabel },
+                    title = R.string.island_live_order_title,
+                    modifier = Modifier.fillMaxWidth().highlight("island_live_order_picker", highlightSetting),
+                )
+            }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

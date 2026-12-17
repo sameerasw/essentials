@@ -954,6 +954,9 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_QUEUE = "island_notif_queue"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SIDE = "island_secondary_bubble_side"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SPLIT = "island_secondary_bubble_split"
+        const val KEY_ISLAND_LIVE_ORDER = "island_live_order"
+        const val ISLAND_LIVE_ORDER_RECENT = "recent"
+        const val ISLAND_LIVE_ORDER_PRIORITY = "priority"
         const val KEY_ISLAND_NOTIF_SKIP_SILENT = "island_notif_skip_silent"
         const val KEY_ISLAND_NOTIF_FOLLOW_DND = "island_notif_follow_dnd"
         const val KEY_ISLAND_NOTIF_FILTER_APPS = "island_notif_filter_apps"
@@ -5323,6 +5326,10 @@ class SettingsRepository(
         if (getString(KEY_ISLAND_SECONDARY_BUBBLE_SIDE, null) == ISLAND_CAMERA_POSITION_RIGHT) ISLAND_CAMERA_POSITION_RIGHT
         else ISLAND_CAMERA_POSITION_LEFT
     fun setIslandSecondaryBubbleSide(side: String) = putString(KEY_ISLAND_SECONDARY_BUBBLE_SIDE, side)
+
+    fun getIslandLiveOrder(): String =
+        if (getString(KEY_ISLAND_LIVE_ORDER, null) == ISLAND_LIVE_ORDER_PRIORITY) ISLAND_LIVE_ORDER_PRIORITY else ISLAND_LIVE_ORDER_RECENT
+    fun setIslandLiveOrder(order: String) = putString(KEY_ISLAND_LIVE_ORDER, order)
 
     fun isIslandSecondaryBubbleSplitEnabled(): Boolean = getBoolean(KEY_ISLAND_SECONDARY_BUBBLE_SPLIT, false)
     fun setIslandSecondaryBubbleSplitEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SECONDARY_BUBBLE_SPLIT, enabled)

@@ -1000,6 +1000,7 @@ class IslandCoordinator(
         controller.expandedBubbles = settings.isIslandLiveUpdatesExpandedEnabled()
         controller.bubbleOnRight = settings.getIslandSecondaryBubbleSide() == SettingsRepository.ISLAND_CAMERA_POSITION_RIGHT
         controller.splitBubbles = settings.isIslandSecondaryBubbleSplitEnabled()
+        controller.liveByPriority = settings.getIslandLiveOrder() == SettingsRepository.ISLAND_LIVE_ORDER_PRIORITY
         controller.swipeSwitch = settings.isIslandSwipeSwitchBubblesEnabled()
         controller.relayout()
         controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
@@ -1244,6 +1245,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_NOTIF_THEMED_BUBBLE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
+            SettingsRepository.KEY_ISLAND_LIVE_ORDER,
             SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
             SettingsRepository.KEY_ISLAND_LIVE_UPDATES_EXPANDED,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
@@ -1313,6 +1315,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_NOTIF_HUB_ICONS,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
             SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
+            SettingsRepository.KEY_ISLAND_LIVE_ORDER,
             SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
             SettingsRepository.KEY_ISLAND_LIVE_UPDATES_EXPANDED,
             SettingsRepository.KEY_ISLAND_MAX_ITEMS,

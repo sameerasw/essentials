@@ -3,6 +3,7 @@ package com.sameerasw.essentials.island.state
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.IslandItem
+import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.model.PluginRequest
 import com.sameerasw.essentials.island.model.QueueOverflow
@@ -61,10 +62,12 @@ class IslandController(
     var expandedBubbles: Boolean = false
     var bubbleOnRight: Boolean = false
     var splitBubbles: Boolean = false
+    var liveByPriority: Boolean = false
     var swipeSwitch: Boolean = true
     private var bubbledSources: Set<String> = emptySet()
     private val liveOrder = mutableListOf<String>()
     private val liveUrgent = mutableSetOf<String>()
+    private var liveSortedByPriority = false
     private var rotation: QueueRotation? = null
 
     fun setBubbledSources(sources: Set<String>) {
@@ -565,12 +568,23 @@ class IslandController(
         onStateChanged?.invoke(_state.value)
     }
 
-    private class LiveEntry(val key: String, val narrow: StackIcon, val wide: StackIcon?, val urgent: Boolean = false)
+    private class LiveEntry(val key: String, val narrow: StackIcon, val wide: StackIcon?, val urgent: Boolean = false, val priority: Int = IslandPriority.DEFAULT)
 
     private fun ordered(live: List<LiveEntry>): List<LiveEntry> {
         val byKey = live.associateBy { it.key }
         liveOrder.retainAll(byKey.keys)
-        liveOrder.addAll(0, byKey.keys.filter { it !in liveOrder })
+        val added = byKey.keys.filter { it !in liveOrder }
+        if (liveByPriority) {
+            if (!liveSortedByPriority) liveOrder.sortBy { byKey.getValue(it).priority }
+            added.sortedBy { byKey.getValue(it).priority }.forEach { key ->
+                val priority = byKey.getValue(key).priority
+                val at = liveOrder.indexOfFirst { byKey.getValue(it).priority > priority }
+                liveOrder.add(if (at < 0) liveOrder.size else at, key)
+            }
+        } else {
+            liveOrder.addAll(0, added)
+        }
+        liveSortedByPriority = liveByPriority
         liveUrgent.retainAll(live.filter { it.urgent }.mapTo(HashSet()) { it.key })
         live.asReversed().forEach {
             if (it.urgent && liveUrgent.add(it.key)) {
@@ -584,16 +598,18 @@ class IslandController(
     private fun mergedBubble(items: Map<String, IslandItem>, owner: IslandItem?, media: SideBubble?, chips: List<IslandItem>): SideBubble? {
         if (!secondaryBubbleEnabled) return null
         val progress = items.values
-            .mapNotNull { it.sideBubble }
-            .filter { it.priority == SideBubblePriority.PROGRESS && !it.whenOccupiedOnly && it.icons.isNotEmpty() }
+            .filter { item -> item.sideBubble?.let { it.priority == SideBubblePriority.PROGRESS && !it.whenOccupiedOnly && it.icons.isNotEmpty() } == true }
         val entries = buildList {
-            progress.forEach { bubble ->
-                bubble.icons.forEachIndexed { index, icon -> add(LiveEntry(icon.key, icon, bubble.soloIcons?.getOrNull(index))) }
+            progress.forEach { item ->
+                val bubble = item.sideBubble ?: return@forEach
+                bubble.icons.forEachIndexed { index, icon ->
+                    add(LiveEntry(icon.key, icon, bubble.soloIcons?.getOrNull(index), priority = item.effectivePriority))
+                }
             }
-            media?.icons?.firstOrNull()?.let { add(LiveEntry(it.key, it, media.soloIcons?.firstOrNull())) }
+            media?.icons?.firstOrNull()?.let { add(LiveEntry(it.key, it, media.soloIcons?.firstOrNull(), priority = items.values.firstOrNull { item -> item.sideBubble === media }?.effectivePriority ?: IslandPriority.MEDIA)) }
             chips.forEach { item ->
                 val (narrow, wide) = activityBubbleIcons(item) { onTap(item.key) }
-                add(LiveEntry(item.key, narrow, wide, item.priorityOverride != null || item.priority < 0))
+                add(LiveEntry(item.key, narrow, wide, item.priorityOverride != null || item.priority < 0, item.effectivePriority))
             }
         }
         if (entries.isEmpty()) return null
