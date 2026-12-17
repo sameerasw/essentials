@@ -1940,4 +1940,10 @@
     <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
     <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
     <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
+    <string name="island_shadow_title">Island shadow</string>
+    <string name="island_shadow_blur_title">Blur</string>
+    <string name="island_shadow_spread_title">Spread</string>
+    <string name="island_shadow_offset_y_title">Vertical offset</string>
+    <string name="island_shadow_opacity_title">Opacity</string>
+    <string name="island_shadow_dynamic_title">Use accent color</string>
 </resources>

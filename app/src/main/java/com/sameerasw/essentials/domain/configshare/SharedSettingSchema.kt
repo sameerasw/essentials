@@ -67,7 +67,7 @@ object SharedSettingSchema {
             "notif_hub_group", "notif_force_dismiss_on_open", "notif_tap_to_open", "tap_to_open_expanded",
             "otp_enabled", "otp_tap_to_copy", "otp_dismiss_after_copy", "otp_bypass_filter",
             "border_outline_enabled", "border_outline_dynamic", "border_outline_hide_expanded",
-            "pulse_shadow_on_notification", "battery_idle_color_enabled",
+            "pulse_shadow_on_notification", "battery_idle_color_enabled", "shadow", "shadow_dynamic",
         )
 
     private val duoToggles =
@@ -128,6 +128,10 @@ object SharedSettingSchema {
                 "backdrop_blur_radius" to FloatRange(5f, 120f),
                 "border_outline_thickness" to FloatRange(0.5f, 5f),
                 "border_outline_color" to HexColor(),
+                "shadow_blur" to FloatRange(0f, 48f),
+                "shadow_spread" to FloatRange(0f, 24f),
+                "shadow_offset_y" to FloatRange(-8f, 16f),
+                "shadow_opacity" to FloatRange(0.1f, 1f),
                 "pulse_shadow_blur" to FloatRange(0f, 48f),
                 "pulse_shadow_spread_dp" to FloatRange(0f, 24f),
                 "pulse_shadow_offset_y" to FloatRange(-8f, 16f),

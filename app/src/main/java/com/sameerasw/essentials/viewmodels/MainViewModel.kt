@@ -387,6 +387,12 @@ class MainViewModel : ViewModel() {
     val isIslandBorderOutlineDynamic = mutableStateOf(false)
     val islandBorderOutlineThickness = mutableFloatStateOf(1f)
     val isIslandBorderOutlineHiddenWhenExpanded = mutableStateOf(false)
+    val isIslandShadow = mutableStateOf(false)
+    val islandShadowBlur = mutableFloatStateOf(16f)
+    val islandShadowSpread = mutableFloatStateOf(0f)
+    val islandShadowOffsetY = mutableFloatStateOf(4f)
+    val islandShadowOpacity = mutableFloatStateOf(0.5f)
+    val isIslandShadowDynamic = mutableStateOf(false)
     val isIslandPulseShadow = mutableStateOf(false)
     val islandPulseShadowBlur = mutableFloatStateOf(20f)
     val islandPulseShadowSpread = mutableFloatStateOf(6f)
@@ -2736,6 +2742,12 @@ class MainViewModel : ViewModel() {
         isIslandBorderOutlineDynamic.value = settingsRepository.isIslandBorderOutlineDynamicEnabled()
         islandBorderOutlineThickness.floatValue = settingsRepository.getIslandBorderOutlineThickness()
         isIslandBorderOutlineHiddenWhenExpanded.value = settingsRepository.isIslandBorderOutlineHiddenWhenExpanded()
+        isIslandShadow.value = settingsRepository.isIslandShadowEnabled()
+        islandShadowBlur.floatValue = settingsRepository.getIslandShadowBlur()
+        islandShadowSpread.floatValue = settingsRepository.getIslandShadowSpread()
+        islandShadowOffsetY.floatValue = settingsRepository.getIslandShadowOffsetY()
+        islandShadowOpacity.floatValue = settingsRepository.getIslandShadowOpacity()
+        isIslandShadowDynamic.value = settingsRepository.isIslandShadowDynamicEnabled()
         isIslandPulseShadow.value = settingsRepository.isIslandPulseShadowEnabled()
         islandPulseShadowBlur.floatValue = settingsRepository.getIslandPulseShadowBlur()
         islandPulseShadowSpread.floatValue = settingsRepository.getIslandPulseShadowSpread()
@@ -6680,6 +6692,36 @@ class MainViewModel : ViewModel() {
     fun setIslandBorderOutlineHiddenWhenExpanded(hidden: Boolean) {
         isIslandBorderOutlineHiddenWhenExpanded.value = hidden
         settingsRepository.setIslandBorderOutlineHiddenWhenExpanded(hidden)
+    }
+
+    fun setIslandShadow(enabled: Boolean) {
+        isIslandShadow.value = enabled
+        settingsRepository.setIslandShadowEnabled(enabled)
+    }
+
+    fun setIslandShadowBlur(value: Float) {
+        islandShadowBlur.floatValue = value
+        settingsRepository.setIslandShadowBlur(value)
+    }
+
+    fun setIslandShadowSpread(value: Float) {
+        islandShadowSpread.floatValue = value
+        settingsRepository.setIslandShadowSpread(value)
+    }
+
+    fun setIslandShadowOffsetY(value: Float) {
+        islandShadowOffsetY.floatValue = value
+        settingsRepository.setIslandShadowOffsetY(value)
+    }
+
+    fun setIslandShadowOpacity(value: Float) {
+        islandShadowOpacity.floatValue = value
+        settingsRepository.setIslandShadowOpacity(value)
+    }
+
+    fun setIslandShadowDynamic(enabled: Boolean) {
+        isIslandShadowDynamic.value = enabled
+        settingsRepository.setIslandShadowDynamicEnabled(enabled)
     }
 
     fun setIslandPulseShadow(enabled: Boolean) {

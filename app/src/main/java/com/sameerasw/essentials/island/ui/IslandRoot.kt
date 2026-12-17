@@ -322,6 +322,14 @@ private fun IslandRootContent(
     }
     val compactOutline = state.items[MediaPlugin.ITEM_KEY]?.accent
         ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.let { it.outlineAccent ?: it.accent } }
+    val shadowPaint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG) }
+    val shadowBlur = remember(spec.shadowBlur, density) {
+        with(density) { spec.shadowBlur.toPx() }.takeIf { it > 0f }?.let { BlurMaskFilter(it * 0.866f, BlurMaskFilter.Blur.NORMAL) }
+    }
+    val shadowAccent by animateColorAsState(
+        if (spec.shadowDynamic) pulseAccent ?: compactOutline ?: Color.Black else Color.Black,
+        label = "islandShadowColor",
+    )
     val dynamicOutline: Color? = if (spec.outlineDynamic) {
         val focused = state.items[state.focusedKey]
         (focused?.outlineAccent ?: focused?.accent) ?: compactOutline
@@ -1581,6 +1589,19 @@ private fun IslandRootContent(
                     }
                     drawPath(left, Color.Black)
                     drawPath(right, Color.Black)
+                }
+                .drawBehind {
+                    if (!spec.shadow || !visible) return@drawBehind
+                    val shown = if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f
+                    if (shown <= 0f) return@drawBehind
+                    val spread = spec.shadowSpread.toPx()
+                    val dy = spec.shadowOffsetY.toPx()
+                    val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx) + spread
+                    shadowPaint.color = shadowAccent.copy(alpha = spec.shadowOpacity * shown).toArgb()
+                    shadowPaint.maskFilter = shadowBlur
+                    drawContext.canvas.nativeCanvas.drawRoundRect(
+                        -spread, -spread + dy, size.width + spread, size.height + spread + dy, r, r, shadowPaint,
+                    )
                 }
                 .drawBehind {
                     val effectP = effectShadow.value * sweepAlpha.value

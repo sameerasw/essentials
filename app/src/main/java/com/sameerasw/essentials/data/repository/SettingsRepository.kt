@@ -987,6 +987,12 @@ class SettingsRepository(
         const val KEY_ISLAND_BORDER_OUTLINE_DYNAMIC = "island_border_outline_dynamic"
         const val KEY_ISLAND_BORDER_OUTLINE_THICKNESS = "island_border_outline_thickness"
         const val KEY_ISLAND_BORDER_OUTLINE_HIDE_EXPANDED = "island_border_outline_hide_expanded"
+        const val KEY_ISLAND_SHADOW = "island_shadow"
+        const val KEY_ISLAND_SHADOW_BLUR = "island_shadow_blur"
+        const val KEY_ISLAND_SHADOW_SPREAD = "island_shadow_spread"
+        const val KEY_ISLAND_SHADOW_OFFSET_Y = "island_shadow_offset_y"
+        const val KEY_ISLAND_SHADOW_OPACITY = "island_shadow_opacity"
+        const val KEY_ISLAND_SHADOW_DYNAMIC = "island_shadow_dynamic"
         const val KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION = "island_pulse_shadow_on_notification"
         const val KEY_ISLAND_PULSE_SHADOW_BLUR = "island_pulse_shadow_blur"
         const val KEY_ISLAND_PULSE_SHADOW_SPREAD_DP = "island_pulse_shadow_spread_dp"
@@ -4772,6 +4778,24 @@ class SettingsRepository(
 
     fun getIslandBorderOutlineThickness(): Float = getDisplayFloat(KEY_ISLAND_BORDER_OUTLINE_THICKNESS, 1f)
     fun setIslandBorderOutlineThickness(value: Float) = putDisplayFloat(KEY_ISLAND_BORDER_OUTLINE_THICKNESS, value)
+
+    fun isIslandShadowEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW, false)
+    fun setIslandShadowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW, enabled)
+
+    fun getIslandShadowBlur(): Float = getFloat(KEY_ISLAND_SHADOW_BLUR, 16f)
+    fun setIslandShadowBlur(value: Float) = putFloat(KEY_ISLAND_SHADOW_BLUR, value)
+
+    fun getIslandShadowSpread(): Float = getFloat(KEY_ISLAND_SHADOW_SPREAD, 0f)
+    fun setIslandShadowSpread(value: Float) = putFloat(KEY_ISLAND_SHADOW_SPREAD, value)
+
+    fun getIslandShadowOffsetY(): Float = getFloat(KEY_ISLAND_SHADOW_OFFSET_Y, 4f)
+    fun setIslandShadowOffsetY(value: Float) = putFloat(KEY_ISLAND_SHADOW_OFFSET_Y, value)
+
+    fun getIslandShadowOpacity(): Float = getFloat(KEY_ISLAND_SHADOW_OPACITY, 0.5f)
+    fun setIslandShadowOpacity(value: Float) = putFloat(KEY_ISLAND_SHADOW_OPACITY, value)
+
+    fun isIslandShadowDynamicEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW_DYNAMIC, false)
+    fun setIslandShadowDynamicEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW_DYNAMIC, enabled)
 
     fun isIslandPulseShadowEnabled(): Boolean = getBoolean(KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION, false)
     fun setIslandPulseShadowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION, enabled)

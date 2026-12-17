@@ -79,6 +79,7 @@ import com.sameerasw.essentials.ui.features.display.sheets.IslandCallOptionsBott
 import com.sameerasw.essentials.ui.features.display.sheets.IslandDevicesBatteryBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandPrefToggle
 import com.sameerasw.essentials.ui.features.display.sheets.IslandPulseShadowOptionsBottomSheet
+import com.sameerasw.essentials.ui.features.display.sheets.IslandShadowOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandTimeOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandTimerOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.StatusGlanceCalendarOptionsBottomSheet
@@ -792,6 +793,7 @@ fun IslandVisualsSettingsUI(
     val view = LocalView.current
     var showBorderOutlineSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_border_outline_options_") == true) }
     var showGlowSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_glow_options_") == true) }
+    var showShadowSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_shadow_options_") == true) }
     var showPulseShadowSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_pulse_shadow_options_") == true) }
     var showBackdropBlurInfo by remember { mutableStateOf(false) }
     var windowBlurEnabled by remember { mutableStateOf(IslandBackdropBlurSupport.windowBlurEnabled(context)) }
@@ -1013,6 +1015,18 @@ fun IslandVisualsSettingsUI(
             )
 
             IconToggleItem(
+                iconRes = R.drawable.rounded_opacity_24,
+                title = stringResource(R.string.island_shadow_title),
+                isChecked = viewModel.isIslandShadow.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandShadow(checked)
+                },
+                onSettingsClick = { showShadowSheet = true },
+                modifier = Modifier.highlight("island_shadow", highlightSetting),
+            )
+
+            IconToggleItem(
                 iconRes = R.drawable.rounded_blur_on_24,
                 title = stringResource(R.string.island_pulse_shadow_title),
                 isChecked = viewModel.isIslandPulseShadow.value,
@@ -1187,6 +1201,13 @@ fun IslandVisualsSettingsUI(
                 }
             }
         }
+    }
+
+    if (showShadowSheet) {
+        IslandShadowOptionsBottomSheet(
+            viewModel = viewModel,
+            onDismissRequest = { showShadowSheet = false },
+        )
     }
 
     if (showPulseShadowSheet) {
