@@ -673,4 +673,5 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_section_compact_layout">Compact layout</string>
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
     <string name="shut_up_tile_config_title">Quick settings tile</string>
+    <string name="live_wallpaper_loop">Loop</string>
 </resources>

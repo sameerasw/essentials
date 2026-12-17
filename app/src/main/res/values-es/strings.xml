@@ -1439,6 +1439,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="live_wallpaper_playback_trigger_title">Reproducir cuando</string>
     <string name="live_wallpaper_trigger_unlock">Desbloquear</string>
     <string name="live_wallpaper_trigger_screen_on">Pantalla encendida</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>

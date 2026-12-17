@@ -60,6 +60,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.services.LiveWallpaperService
 import com.sameerasw.essentials.translation.TranslatableText
@@ -88,6 +89,7 @@ fun LiveWallpaperSettingsUI(
     var availableVideos by remember { mutableStateOf(repository.getLiveWallpaperAvailableVideos()) }
     var selectedVideo by remember { mutableStateOf(repository.getLiveWallpaperSelectedVideo()) }
     var playbackTrigger by remember { mutableStateOf(repository.getLiveWallpaperPlaybackTrigger()) }
+    var loopEnabled by remember { mutableStateOf(repository.isLiveWallpaperLoopEnabled()) }
 
     val coroutineScope = rememberCoroutineScope()
     val pickerLauncher =
@@ -192,6 +194,19 @@ fun LiveWallpaperSettingsUI(
                 },
                 labelProvider = { it.second },
                 modifier = Modifier.fillMaxWidth().highlight("live_wallpaper_trigger_screen_on_picker", highlightSetting),
+            )
+        }
+
+        RoundedCardContainer {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_repeat_24,
+                title = stringResource(R.string.live_wallpaper_loop),
+                isChecked = loopEnabled,
+                onCheckedChange = {
+                    loopEnabled = it
+                    repository.setLiveWallpaperLoopEnabled(it)
+                },
+                modifier = Modifier.highlight("live_wallpaper_loop", highlightSetting),
             )
         }
 

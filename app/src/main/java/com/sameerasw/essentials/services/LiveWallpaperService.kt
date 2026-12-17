@@ -163,6 +163,12 @@ class LiveWallpaperService : WallpaperService() {
         private var clockEnterAnimator: ValueAnimator? = null
         private val clockEasing = PathInterpolator(0.2f, 0f, 0f, 1f)
 
+        private fun applyLoop() {
+            val loop = repository.isLiveWallpaperLoopEnabled()
+            exoPlayer?.repeatMode = if (loop) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
+            animatedPlayer?.loop = loop
+        }
+
         private fun play() {
             exoPlayer?.play()
             animatedPlayer?.play()
@@ -183,6 +189,7 @@ class LiveWallpaperService : WallpaperService() {
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
                 when (key) {
                     SettingsRepository.KEY_LIVE_WALLPAPER_SELECTED_VIDEO -> applyMode()
+                    SettingsRepository.KEY_LIVE_WALLPAPER_LOOP -> applyLoop()
                     SettingsRepository.KEY_LIVE_WALLPAPER_IMAGE_SOURCE,
                     SettingsRepository.KEY_LIVE_WALLPAPER_CUSTOM_IMAGE_VERSION,
                     -> {
@@ -537,6 +544,7 @@ class LiveWallpaperService : WallpaperService() {
             val uri = Uri.parse(repository.getLiveWallpaperSelectedVideo())
             val player = AnimatedWallpaperPlayer(applicationContext, scope, uri, holder) { isVisible }
             animatedPlayer = player
+            player.loop = repository.isLiveWallpaperLoopEnabled()
             player.load()
             if (shouldPlayNow()) player.play()
         }
@@ -553,7 +561,7 @@ class LiveWallpaperService : WallpaperService() {
 
             player.apply {
                 setVideoSurfaceHolder(holder)
-                repeatMode = Player.REPEAT_MODE_OFF
+                repeatMode = if (repository.isLiveWallpaperLoopEnabled()) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
                 volume = 0f
                 videoScalingMode = C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
                 loadSelectedVideo()

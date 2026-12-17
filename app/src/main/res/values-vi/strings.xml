@@ -1451,6 +1451,7 @@ Một số cài đặt có thể cần quyền nâng cao hoặc phải khởi đ
     <string name="live_wallpaper_playback_trigger_title">Play when</string>
     <string name="live_wallpaper_trigger_unlock">Mở khoá</string>
     <string name="live_wallpaper_trigger_screen_on">Màn hình bật</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>

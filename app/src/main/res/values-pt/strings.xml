@@ -1431,6 +1431,7 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="live_wallpaper_playback_trigger_title">Play when</string>
     <string name="live_wallpaper_trigger_unlock">Unlock</string>
     <string name="live_wallpaper_trigger_screen_on">tela ligada</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>

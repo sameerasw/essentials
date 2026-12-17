@@ -1489,6 +1489,7 @@ Für einige Einstellungen benötigen bestimmte Apps möglicherweise erweiterte B
     <string name="live_wallpaper_playback_trigger_title">Abspielen, wenn</string>
     <string name="live_wallpaper_trigger_unlock">Entsperren</string>
     <string name="live_wallpaper_trigger_screen_on">Screen on</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>

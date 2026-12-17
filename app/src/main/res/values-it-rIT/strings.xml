@@ -1595,6 +1595,7 @@
     <string name="live_wallpaper_playback_trigger_title">Riproduci</string>
     <string name="live_wallpaper_trigger_unlock">Sblocco</string>
     <string name="live_wallpaper_trigger_screen_on">Schermo acceso</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>

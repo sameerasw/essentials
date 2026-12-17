@@ -1022,6 +1022,7 @@ class SettingsRepository(
         const val LIVE_WALLPAPER_DEFAULT_VIDEO = "my_video"
         const val LIVE_WALLPAPER_TRIGGER_UNLOCK = "unlock"
         const val LIVE_WALLPAPER_TRIGGER_SCREEN_ON = "screen_on"
+        const val KEY_LIVE_WALLPAPER_LOOP = "loop"
         const val LIVE_WALLPAPER_DAILY_IMAGE = "daily_wallpaper"
         const val KEY_LIVE_WALLPAPER_PROGRESSIVE_BLUR = "progressive_blur"
         const val KEY_LIVE_WALLPAPER_IMAGE_SOURCE = "image_source"
@@ -3286,6 +3287,10 @@ class SettingsRepository(
      */
     fun saveLiveWallpaperPlaybackTrigger(trigger: String) =
         liveWallpaperPrefs.edit().putString(KEY_LIVE_WALLPAPER_PLAYBACK_TRIGGER, trigger).apply()
+
+    fun isLiveWallpaperLoopEnabled(): Boolean = liveWallpaperPrefs.getBoolean(KEY_LIVE_WALLPAPER_LOOP, false)
+
+    fun setLiveWallpaperLoopEnabled(enabled: Boolean) = liveWallpaperPrefs.edit().putBoolean(KEY_LIVE_WALLPAPER_LOOP, enabled).apply()
 
     /**
      * Executes the get live wallpaper custom videos operation.
