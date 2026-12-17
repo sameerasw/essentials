@@ -21,6 +21,7 @@ class SharedSettingSchemaTest {
             "island_timers_selected_apps",
             "island_notif_filter_apps_list",
             "island_notif_expand_apps_list",
+            "island_notif_skip_chat_picture_apps_list",
             "island_providers",
             "island_providers_hidden",
             "island_providers_launcher_only",
