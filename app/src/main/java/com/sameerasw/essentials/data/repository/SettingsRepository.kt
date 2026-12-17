@@ -892,7 +892,7 @@ class SettingsRepository(
         const val KEY_MEDIA_CHIP_ENABLED = "media_chip_enabled"
         const val KEY_MEDIA_CHIP_NEW_TRACK = "media_chip_new_track"
         const val KEY_MEDIA_CHIP_RESUME = "media_chip_resume"
-        const val KEY_MEDIA_CHIP_HAPTICS = "media_chip_haptics"
+        const val KEY_MEDIA_CHIP_UNDO = "media_chip_undo"
         const val KEY_MEDIA_CHIP_DURATION = "media_chip_duration"
         const val MEDIA_CHIP_DEFAULT_DURATION = 5
         const val KEY_LIVE_UPDATES_PRIORITY_ORDER = "live_updates_priority_order"

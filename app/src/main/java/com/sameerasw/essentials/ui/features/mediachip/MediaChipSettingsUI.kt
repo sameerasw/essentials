@@ -88,11 +88,11 @@ fun MediaChipSettingsUI(
                 modifier = Modifier.highlight(SettingsRepository.KEY_MEDIA_CHIP_DURATION, highlightSetting),
             )
             IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_MEDIA_CHIP_HAPTICS,
-                iconRes = R.drawable.rounded_mobile_vibrate_24,
-                title = stringResource(R.string.media_chip_haptics),
-                defaultValue = true,
-                modifier = Modifier.highlight(SettingsRepository.KEY_MEDIA_CHIP_HAPTICS, highlightSetting),
+                settingKey = SettingsRepository.KEY_MEDIA_CHIP_UNDO,
+                iconRes = R.drawable.rounded_pause_24,
+                title = stringResource(R.string.media_chip_undo),
+                defaultValue = false,
+                modifier = Modifier.highlight(SettingsRepository.KEY_MEDIA_CHIP_UNDO, highlightSetting),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_app_registration_24,

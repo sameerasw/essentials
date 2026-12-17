@@ -1851,7 +1851,7 @@
     <string name="media_chip_new_track">New track</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>
-    <string name="media_chip_haptics">Haptics</string>
+    <string name="media_chip_undo">Undo</string>
     <string name="live_updates_enable_title">Enable Live updates</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>

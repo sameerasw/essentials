@@ -22,9 +22,7 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.services.NotificationListener
-import com.sameerasw.essentials.utils.HapticUtil
 
 object MediaChipController {
     private const val SETTLE_MS = 500L
@@ -178,10 +176,13 @@ object MediaChipController {
         val now = SystemClock.elapsedRealtime()
         if (!interactive || now - lastShownAt < COOLDOWN_MS) return
         lastShownAt = now
-        if (repo.getBoolean(SettingsRepository.KEY_MEDIA_CHIP_HAPTICS, true)) {
-            HapticUtil.performHapticForService(ctx, HapticFeedbackType.CLICK)
-        }
         val seconds = repo.getInt(SettingsRepository.KEY_MEDIA_CHIP_DURATION, SettingsRepository.MEDIA_CHIP_DEFAULT_DURATION)
-        MediaChip.show(ctx, playing.packageName, title, seconds * 1000L)
+        val onUndo: (() -> Unit)? =
+            if (repo.getBoolean(SettingsRepository.KEY_MEDIA_CHIP_UNDO, false)) {
+                { handler.post { runCatching { playing.transportControls.pause() } } }
+            } else {
+                null
+            }
+        MediaChip.show(ctx, playing.packageName, title, seconds * 1000L, onUndo)
     }
 }
