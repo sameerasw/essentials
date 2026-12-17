@@ -189,7 +189,12 @@ fun ShutUpSettingsUI(
                     isEnabled = true,
                     onToggle = {},
                     onClick = { selectedConfigForEditing = config },
-                    iconRes = if (config.isTile) R.drawable.rounded_health_and_safety_24 else null,
+                    iconRes =
+                        when {
+                            config.isTile -> R.drawable.rounded_health_and_safety_24
+                            appIconPainter == null -> R.drawable.rounded_help_24
+                            else -> null
+                        },
                     iconPainter = appIconPainter,
                     showToggle = false,
                     hasMoreSettings = true,
