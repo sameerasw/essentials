@@ -1531,6 +1531,7 @@ object FeatureRegistry {
                 aboutDescription = R.string.about_desc_hilight,
                 parentFeatureId = "Notifications",
                 showToggle = false,
+                animationRes = R.raw.flash_animation,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
