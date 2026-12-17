@@ -852,7 +852,7 @@ fun IslandVisualsSettingsUI(
             )
 
             IconToggleItem(
-                iconRes = R.drawable.rounded_swap_vert_24,
+                iconRes = R.drawable.rounded_hdr_strong_24,
                 title = stringResource(R.string.island_persistent_order_title),
                 isChecked = viewModel.isIslandPersistentOrder.value,
                 onCheckedChange = { checked ->
@@ -904,7 +904,7 @@ fun IslandVisualsSettingsUI(
                 cornerRadius = 24.dp,
             ) {
                 IconToggleItem(
-                    iconRes = R.drawable.rounded_blur_on_24,
+                    iconRes = R.drawable.rounded_opacity_24,
                     title = stringResource(R.string.island_transparency_title),
                     isChecked = viewModel.isIslandTransparency.value,
                     onCheckedChange = { checked ->
@@ -928,7 +928,7 @@ fun IslandVisualsSettingsUI(
                         },
                         valueRange = 0.25f..5f,
                         increment = 0.05f,
-                        iconRes = R.drawable.rounded_blur_on_24,
+                        iconRes = R.drawable.rounded_opacity_24,
                         valueFormatter = { "%d%%".format((it * 100).roundToInt()) },
                         allowDecimals = true,
                         modifier = Modifier.highlight("island_transparency_intensity", highlightSetting),
@@ -1015,7 +1015,7 @@ fun IslandVisualsSettingsUI(
             )
 
             IconToggleItem(
-                iconRes = R.drawable.rounded_opacity_24,
+                iconRes = R.drawable.rounded_tonality_24,
                 title = stringResource(R.string.island_shadow_title),
                 isChecked = viewModel.isIslandShadow.value,
                 onCheckedChange = { checked ->
@@ -1027,7 +1027,7 @@ fun IslandVisualsSettingsUI(
             )
 
             IconToggleItem(
-                iconRes = R.drawable.rounded_blur_on_24,
+                iconRes = R.drawable.rounded_filter_tilt_shift_24,
                 title = stringResource(R.string.island_pulse_shadow_title),
                 isChecked = viewModel.isIslandPulseShadow.value,
                 onCheckedChange = { checked ->
@@ -1039,7 +1039,7 @@ fun IslandVisualsSettingsUI(
             )
 
             IconToggleItem(
-                iconRes = R.drawable.rounded_blur_on_24,
+                iconRes = R.drawable.rounded_blur_linear_24,
                 title = stringResource(R.string.island_progressive_blur_title),
                 isChecked = viewModel.isIslandProgressiveBlur.value,
                 enabled = viewModel.isIslandTransparency.value,
@@ -1051,7 +1051,7 @@ fun IslandVisualsSettingsUI(
             )
 
             IconToggleItem(
-                iconRes = R.drawable.rounded_grain_24,
+                iconRes = R.drawable.rounded_deblur_24,
                 title = stringResource(R.string.island_neural_expressive_title),
                 isChecked = viewModel.isIslandNeuralExpressive.value,
                 enabled = viewModel.isIslandTransparency.value,
