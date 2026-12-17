@@ -2152,6 +2152,7 @@ object FeatureRegistry {
                 aboutDescription = R.string.about_desc_volume_steps,
                 permissionKeys = listOf("ACCESSIBILITY"),
                 showToggle = true,
+                animationRes = R.raw.vol_steps_motion,
                 searchableSettings =
                     listOf(
                         SearchSetting(
