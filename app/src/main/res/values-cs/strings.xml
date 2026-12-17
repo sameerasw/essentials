@@ -1918,4 +1918,5 @@
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
+    <string name="app_sort_recent">Recent</string>
 </resources>

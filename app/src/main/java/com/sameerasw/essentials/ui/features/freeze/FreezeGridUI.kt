@@ -415,7 +415,7 @@ fun FreezeGridUI(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         item(key = "sort") {
-                            AppSortChip(selected = freezeSort, onSelect = { viewModel.setFreezeSort(it) })
+                            AppSortChip(selected = freezeSort, onSelect = { viewModel.setFreezeSort(it) }, sorts = com.sameerasw.essentials.domain.model.AppSort.entries)
                         }
                         items(freezeTags) { tag ->
                             val isSelected = selectedTagId == tag.id
