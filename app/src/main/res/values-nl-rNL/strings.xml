@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">Alleen in overzicht tonen</string>
     <string name="island_swipe_switch_bubbles_title">Vegen om van bubbel te wisselen</string>
     <string name="island_brief_app_search_title">Veeg omlaag op het overzicht om apps te zoeken</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Apps zoeken</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

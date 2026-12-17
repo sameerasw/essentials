@@ -1869,6 +1869,7 @@
     <string name="island_brief_only_title">Afișează doar în rezumat</string>
     <string name="island_swipe_switch_bubbles_title">Glisează pentru a schimba balonul</string>
     <string name="island_brief_app_search_title">Glisați în jos pe rezumat pentru a căuta aplicații</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Căutați aplicații</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

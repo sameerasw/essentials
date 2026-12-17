@@ -1869,6 +1869,7 @@
     <string name="island_brief_only_title">Wys slegs in opsomming</string>
     <string name="island_swipe_switch_bubbles_title">Swiep om borrels te wissel</string>
     <string name="island_brief_app_search_title">Swiep af op die opsomming om programme te soek</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Soek programme</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

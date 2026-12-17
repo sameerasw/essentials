@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">Показывать только в сводке</string>
     <string name="island_swipe_switch_bubbles_title">Смахивание для смены пузырьков</string>
     <string name="island_brief_app_search_title">Проведите вниз по сводке для поиска приложений</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Поиск приложений</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">ബ്രീഫിൽ മാത്രം കാണിക്കുക</string>
     <string name="island_swipe_switch_bubbles_title">ബബിൾ മാറ്റാൻ സ്വൈപ്പ് ചെയ്യുക</string>
     <string name="island_brief_app_search_title">ആപ്പുകൾ തിരയാൻ ബ്രീഫിൽ താഴേക്ക് സ്വൈപ്പ് ചെയ്യുക</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">ആപ്പുകൾ തിരയുക</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

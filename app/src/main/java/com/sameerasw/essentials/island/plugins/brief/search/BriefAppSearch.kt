@@ -10,7 +10,8 @@ import android.os.UserHandle
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -75,6 +76,7 @@ import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import com.sameerasw.essentials.island.ui.islandTextColor
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.utils.AppBubble
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.FreezeManager
 import kotlinx.coroutines.CoroutineScope
@@ -131,7 +133,7 @@ private fun loadAppIcon(context: Context, app: BriefApp): ImageBitmap {
     return AppUtil.drawableToBitmap(icon).asImageBitmap()
 }
 
-private fun launchBriefApp(context: Context, app: BriefApp) {
+private fun launchBriefApp(context: Context, app: BriefApp, bubble: Boolean = false) {
     briefLaunchScope.launch {
         if (app.user == Process.myUserHandle()) {
             val unfrozen = withContext(Dispatchers.IO) {
@@ -140,6 +142,7 @@ private fun launchBriefApp(context: Context, app: BriefApp) {
             }
             if (unfrozen) delay(100L)
         }
+        if (bubble && app.user == Process.myUserHandle() && AppBubble.open(context, app.component.packageName)) return@launch
         runCatching {
             context.getSystemService(LauncherApps::class.java).startMainActivity(app.component, app.user, null, null)
         }
@@ -188,11 +191,22 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
         val labels = apps.map { it.label }
         derivedStateOf { matchApps(labels, query).map { apps[it] } }
     }
-    fun launch(app: BriefApp) {
+    val bubbleAvailable = remember { AppBubble.isAvailable(context) }
+    val bubblesByDefault = remember { bubbleAvailable && SettingsRepository(context).isIslandBriefAppSearchBubblesEnabled() }
+    fun launch(app: BriefApp, bubble: Boolean = bubblesByDefault) {
         IslandHaptics.button(context)
         keyboard?.hide()
-        launchBriefApp(context.applicationContext, app)
+        launchBriefApp(context.applicationContext, app, bubble)
         scope.collapse()
+    }
+    fun launchAlternate(app: BriefApp) {
+        if (bubblesByDefault) {
+            IslandHaptics.longPress(context)
+            launch(app, bubble = false)
+        } else if (bubbleAvailable) {
+            IslandHaptics.longPress(context)
+            launch(app, bubble = true)
+        }
     }
     val sidePadding = spec.expandedPadding * 0.6f + spec.expandedCorner * 0.25f
     Column(Modifier.fillMaxWidth().padding(spec.expandedOutset).padding(bottom = spec.expandedBottomPadding)) {
@@ -239,7 +253,7 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
         }
         results.forEachIndexed { index, app ->
             Spacer(Modifier.height(4.dp))
-            BriefAppRow(app, index == 0, accent, Modifier.padding(horizontal = sidePadding)) { launch(app) }
+            BriefAppRow(app, index == 0, accent, Modifier.padding(horizontal = sidePadding), onClick = { launch(app) }, onLongClick = { launchAlternate(app) })
         }
     }
 }
@@ -247,7 +261,15 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
 private val grayscale = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
 
 @Composable
-private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifier: Modifier, onClick: () -> Unit) {
+@OptIn(ExperimentalFoundationApi::class)
+private fun BriefAppRow(
+    app: BriefApp,
+    selected: Boolean,
+    accent: Color,
+    modifier: Modifier,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+) {
     val context = LocalContext.current
     val icon by produceState<ImageBitmap?>(null, app.component, app.user) {
         value = withContext(Dispatchers.IO) { runCatching { loadAppIcon(context, app) }.getOrNull() }
@@ -263,7 +285,7 @@ private fun BriefAppRow(app: BriefApp, selected: Boolean, accent: Color, modifie
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(accent.copy(alpha = accent.alpha * selection))
-            .clickable(onClick = onClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 8.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

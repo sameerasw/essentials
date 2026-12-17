@@ -2178,6 +2178,7 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_brief_only_title">Afficher uniquement dans le résumé</string>
     <string name="island_swipe_switch_bubbles_title">Balayer pour changer de bulle</string>
     <string name="island_brief_app_search_title">Balayer le résumé vers le bas pour rechercher des applis</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Rechercher des applis</string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Mise à jour de l\'appli montre</string>

@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">শুধু ব্রিফে দেখান</string>
     <string name="island_swipe_switch_bubbles_title">বাবল বদলাতে সোয়াইপ করুন</string>
     <string name="island_brief_app_search_title">অ্যাপ খুঁজতে ব্রিফে নিচের দিকে সোয়াইপ করুন</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">অ্যাপ খুঁজুন</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

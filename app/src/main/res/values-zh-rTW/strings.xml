@@ -1910,6 +1910,7 @@
     <string name="island_brief_only_title">僅在簡報中顯示</string>
     <string name="island_swipe_switch_bubbles_title">滑動切換泡泡</string>
     <string name="island_brief_app_search_title">在簡報上向下滑動以搜尋應用程式</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">搜尋應用程式</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">Nur im Briefing anzeigen</string>
     <string name="island_swipe_switch_bubbles_title">Wischen zum Wechseln der Blasen</string>
     <string name="island_brief_app_search_title">Auf der Kurzübersicht nach unten wischen, um Apps zu suchen</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Apps suchen</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

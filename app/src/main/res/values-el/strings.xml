@@ -1907,6 +1907,7 @@
     <string name="island_brief_only_title">Εμφάνιση μόνο στη σύνοψη</string>
     <string name="island_swipe_switch_bubbles_title">Σάρωση για εναλλαγή φυσαλίδων</string>
     <string name="island_brief_app_search_title">Σύρετε προς τα κάτω στη σύνοψη για αναζήτηση εφαρμογών</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Αναζήτηση εφαρμογών</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

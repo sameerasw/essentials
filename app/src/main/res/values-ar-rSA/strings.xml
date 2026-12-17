@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">العرض في الملخص فقط</string>
     <string name="island_swipe_switch_bubbles_title">اسحب للتبديل بين الفقاعات</string>
     <string name="island_brief_app_search_title">اسحب للأسفل على الموجز للبحث عن التطبيقات</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">البحث عن التطبيقات</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

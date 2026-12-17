@@ -2031,6 +2031,7 @@
     <string name="island_brief_only_title">Mostra només al resum</string>
     <string name="island_swipe_switch_bubbles_title">Llisca per canviar de bombolla</string>
     <string name="island_brief_app_search_title">Llisca cap avall al resum per cercar aplicacions</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Cerca aplicacions</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

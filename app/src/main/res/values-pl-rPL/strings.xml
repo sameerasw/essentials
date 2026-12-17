@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">Pokazuj tylko w podsumowaniu</string>
     <string name="island_swipe_switch_bubbles_title">Przesuń, aby zmienić dymek</string>
     <string name="island_brief_app_search_title">Przesuń w dół na skrócie, aby wyszukać aplikacje</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Szukaj aplikacji</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

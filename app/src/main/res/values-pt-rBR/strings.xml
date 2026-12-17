@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">Mostrar somente no resumo</string>
     <string name="island_swipe_switch_bubbles_title">Deslizar para alternar bolhas</string>
     <string name="island_brief_app_search_title">Deslize para baixo no resumo para buscar apps</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Buscar apps</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

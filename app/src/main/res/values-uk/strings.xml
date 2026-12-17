@@ -1935,6 +1935,7 @@
     <string name="island_brief_only_title">Показувати лише в огляді</string>
     <string name="island_swipe_switch_bubbles_title">Проведіть, щоб змінити бульбашку</string>
     <string name="island_brief_app_search_title">Проведіть униз по зведенню для пошуку застосунків</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Пошук застосунків</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

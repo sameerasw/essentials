@@ -1869,6 +1869,7 @@
     <string name="island_brief_only_title">Visa bara i översikten</string>
     <string name="island_swipe_switch_bubbles_title">Svep för att byta bubbla</string>
     <string name="island_brief_app_search_title">Svep nedåt på översikten för att söka efter appar</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Sök appar</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

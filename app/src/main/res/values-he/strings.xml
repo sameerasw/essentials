@@ -1869,6 +1869,7 @@
     <string name="island_brief_only_title">הצגה רק בתקציר</string>
     <string name="island_swipe_switch_bubbles_title">החלקה להחלפת בועות</string>
     <string name="island_brief_app_search_title">החלקה למטה על התקציר לחיפוש אפליקציות</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">חיפוש אפליקציות</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

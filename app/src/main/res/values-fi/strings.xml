@@ -1869,6 +1869,7 @@
     <string name="island_brief_only_title">Näytä vain koosteessa</string>
     <string name="island_swipe_switch_bubbles_title">Vaihda kuplaa pyyhkäisemällä</string>
     <string name="island_brief_app_search_title">Etsi sovelluksia pyyhkäisemällä alas yhteenvedossa</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Etsi sovelluksia</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

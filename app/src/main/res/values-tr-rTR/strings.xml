@@ -2123,6 +2123,7 @@
     <string name="island_brief_only_title">Yalnızca özette göster</string>
     <string name="island_swipe_switch_bubbles_title">Baloncuk değiştirmek için kaydır</string>
     <string name="island_brief_app_search_title">Uygulama aramak için özette aşağı kaydır</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Uygulama ara</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

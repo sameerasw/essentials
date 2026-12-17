@@ -2122,6 +2122,7 @@
     <string name="island_brief_only_title">Прикажи само у прегледу</string>
     <string name="island_swipe_switch_bubbles_title">Превуците за промену балончића</string>
     <string name="island_brief_app_search_title">Превуците надоле на прегледу да претражите апликације</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Претрага апликација</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

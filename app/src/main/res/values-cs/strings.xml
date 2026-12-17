@@ -1874,6 +1874,7 @@
     <string name="island_brief_only_title">Zobrazit jen v přehledu</string>
     <string name="island_swipe_switch_bubbles_title">Přejetím přepínat bubliny</string>
     <string name="island_brief_app_search_title">Přejetím dolů po přehledu vyhledáte aplikace</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Hledat aplikace</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>

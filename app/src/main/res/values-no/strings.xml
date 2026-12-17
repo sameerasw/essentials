@@ -1994,6 +1994,7 @@
     <string name="island_brief_only_title">Vis bare i oversikten</string>
     <string name="island_swipe_switch_bubbles_title">Sveip for å bytte boble</string>
     <string name="island_brief_app_search_title">Sveip ned på oversikten for å søke etter apper</string>
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Søk etter apper</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
