@@ -66,6 +66,7 @@ import com.sameerasw.essentials.island.ui.components.MarqueeText
 import android.provider.CalendarContract
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.Spring
 import com.sameerasw.essentials.island.ui.IslandMotion
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
@@ -303,7 +304,7 @@ private fun BriefExpanded(
                         (slideOutHorizontally(targetOffsetX = { if (forward) -it / 3 else it / 3 }) + fadeOut())
                 }
                 content using
-                    SizeTransform(clip = false) { _, _ -> motionSpring(stiffness = IslandMotion.STIFFNESS, dampingRatio = IslandMotion.DAMPING) }
+                    SizeTransform(clip = false) { _, _ -> motionSpring(stiffness = IslandMotion.STIFFNESS, dampingRatio = Spring.DampingRatioNoBouncy) }
             },
             label = "brief",
         ) { target ->

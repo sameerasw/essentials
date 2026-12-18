@@ -1626,6 +1626,8 @@ private fun IslandRootContent(
                 if (stage == IslandStage.Expanded) 1f - collapseMix() else 0f,
             )
         }
+        // Matches how the surface itself is centred, so content stays put while the width animates
+        fun centeredX(space: Int, child: Int): Int = ((windowWidth - child) / 2f).roundToInt() - ((windowWidth - space) / 2f).roundToInt()
         fun compactFloorWidth(): Int =
             if (collapse.value > 0f && previewCompactSize[0] > 0) previewCompactSize[0] else collapseEnd.width
         Box(
@@ -1783,7 +1785,7 @@ private fun IslandRootContent(
                     liveSurfaceWidth.intValue = w
                     val range = (expandedHeight[0] - minSurfaceHeight).toFloat()
                     val p = if (range > 0f) ((h - minSurfaceHeight) / range).coerceIn(0f, 1f) else 0f
-                    edgeShift.floatValue = outsetPx * p
+                    edgeShift.floatValue = (outsetPx * p).roundToInt().toFloat()
                     val dw = growTarget[0] - growFrom[0]
                     val dh = growTarget[1] - growFrom[1]
                     if (!growFlags[0] && growFrom[0] > 0 && (abs(dw) > 2 || abs(dh) > 2)) {
@@ -1800,7 +1802,7 @@ private fun IslandRootContent(
                     val childX = when {
                         spec.growDirection > 0 -> 0
                         spec.growDirection < 0 -> w - child.width
-                        else -> (w - child.width) / 2
+                        else -> centeredX(w, child.width)
                     }
                     val heldX = childX + ((restingShiftPx() + spec.growDirection * (w - cameraSlotPx) / 2f) * pulled).roundToInt()
                     layout(w, h) { child.place(heldX, 0) }
@@ -1811,11 +1813,12 @@ private fun IslandRootContent(
                     val floorW = if (stage == IslandStage.Compact) maxOf(minSurfaceWidth, compactFloorWidth()) else minSurfaceWidth
                     val w = p.width.coerceAtLeast(floorW)
                     val h = p.height.coerceAtLeast(minSurfaceHeight)
-                    layout(w, h) { p.place((w - p.width) / 2, 0) }
+                    layout(w, h) { p.place(centeredX(w, p.width), 0) }
                 }
                 .animateContentSize(
                     animationSpec = when {
                         IslandLiveResize.active || (stage == IslandStage.Compact && bubblesResizing) -> snap()
+                        stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY -> IslandMotion.sizeSteady
                         stage == IslandStage.Expanded || stage == IslandStage.Line -> IslandMotion.size
                         stage == IslandStage.Compact && compactSettled -> IslandMotion.compactSize
                         else -> IslandMotion.collapseSize
@@ -1823,7 +1826,7 @@ private fun IslandRootContent(
                     alignment = when {
                         spec.growDirection > 0 -> Alignment.TopStart
                         spec.growDirection < 0 -> Alignment.TopEnd
-                        else -> Alignment.TopCenter
+                        else -> Alignment { size, space, _ -> IntOffset(centeredX(space.width, size.width), 0) }
                     },
                     finishedListener = { _, _ ->
                         if (dragCommitted && currentState.stage != IslandStage.Expanded && currentState.stage != IslandStage.Line) {

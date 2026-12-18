@@ -8,6 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalDensity
 import com.sameerasw.essentials.island.model.IslandExpandedScope
 import androidx.compose.foundation.background
@@ -93,6 +98,7 @@ private fun WideTemplate(card: RemoteBriefCard) {
     }
 }
 
+private const val TEMPLATE_FALLBACK_MS = 1500L
 private val CardCorner = 24.dp
 private val CardShape = RoundedCornerShape(CardCorner)
 private val WideHeight = 64.dp
@@ -156,7 +162,13 @@ private fun CardSlot(
             val live = rememberSurfaceLive(scope)
             val snapshot = card.handler.snapshot(card.contentKey)
             LaunchedEffect(scope.spec, density.density, accent) { card.handler.onLayout(scope.spec, density.density, accent) }
-            if (snapshot == null && !(live && session.hasSurface)) template()
+            // The template looks different from the app's own drawing, so only fall back to it if nothing ever arrives
+            var waited by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                delay(TEMPLATE_FALLBACK_MS)
+                waited = true
+            }
+            if (waited && snapshot == null && !session.hasSurface) template()
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 RemoteSurfaceBox(
                     session = session,
@@ -166,7 +178,7 @@ private fun CardSlot(
                     showLive = live && session.hasSurface,
                     snapshot = snapshot,
                     modifier = Modifier.fillMaxSize(),
-                    aboveHost = true,
+                    holdSnapshot = true,
                 )
             }
         }

@@ -113,6 +113,7 @@ internal fun RemoteSurfaceBox(
     snapshot: ImageBitmap?,
     modifier: Modifier = Modifier,
     aboveHost: Boolean = false,
+    holdSnapshot: Boolean = false,
 ) {
     val fade by animateFloatAsState(if (showLive) 1f else 0f, if (showLive) motionTween(160) else snap(), label = "remoteFade")
     val current = remember { intArrayOf(0, 0) }
@@ -123,7 +124,13 @@ internal fun RemoteSurfaceBox(
             bitmap = it,
             contentDescription = null,
             contentScale = ContentScale.FillBounds,
-            modifier = Modifier.matchParentSize().graphicsLayer { alpha = if (aboveHost) 1f - fade else 1f },
+            modifier = Modifier.matchParentSize().graphicsLayer {
+                alpha = when {
+                    holdSnapshot -> if (fade < 1f) 1f else 0f
+                    aboveHost -> 1f - fade
+                    else -> 1f
+                }
+            },
         )
     }
     AndroidView(
