@@ -2159,4 +2159,5 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_brief_carousel_hidden_items">Ukryte elementy</string>
     <string name="island_devices_alerts_title">Pokazuj alerty połączenia dla</string>
     <string name="island_devices_alerts_new">Nowe urządzenia</string>
+    <string name="island_providers_new">Nowe</string>
 </resources>

@@ -2836,4 +2836,5 @@
     <string name="island_brief_carousel_hidden_items">Скрытые элементы</string>
     <string name="island_devices_alerts_title">Показывать уведомления о подключении для</string>
     <string name="island_devices_alerts_new">Новые устройства</string>
+    <string name="island_providers_new">Новое</string>
 </resources>

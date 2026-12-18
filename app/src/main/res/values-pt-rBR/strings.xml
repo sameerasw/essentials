@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Itens ocultos</string>
     <string name="island_devices_alerts_title">Mostrar alertas de conexão de</string>
     <string name="island_devices_alerts_new">Novos dispositivos</string>
+    <string name="island_providers_new">Novo</string>
 </resources>

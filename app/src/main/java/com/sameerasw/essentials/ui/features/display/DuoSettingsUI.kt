@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.features.display.sheets.IslandShadowOptionsBottomSheet
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.diy.ActionRegistry
@@ -105,6 +106,10 @@ fun DuoSettingsUI(
     var showNetworkOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("duo_network_options_") == true) }
     var showTimeOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("duo_time_options_") == true) }
     var showMediaAppSelectionSheet by remember { mutableStateOf(false) }
+    var showShadowSheet by remember { mutableStateOf(false) }
+    if (showShadowSheet) {
+        IslandShadowOptionsBottomSheet(viewModel = viewModel, onDismissRequest = { showShadowSheet = false }, showWhen = false)
+    }
 
     var pickingActionForGesture by remember { mutableStateOf<String?>(null) }
     var activeConfigGesture by remember { mutableStateOf<String?>(null) }
@@ -384,6 +389,17 @@ fun DuoSettingsUI(
                     viewModel.setDuoOutline(checked)
                 },
                 modifier = Modifier.highlight("duo_outline", highlightSetting),
+            )
+            IconToggleItem(
+                iconRes = R.drawable.rounded_tonality_24,
+                title = stringResource(R.string.island_shadow_title),
+                isChecked = viewModel.isDuoShadow.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setDuoShadow(checked)
+                },
+                onSettingsClick = { showShadowSheet = true },
+                modifier = Modifier.highlight("duo_shadow", highlightSetting),
             )
             AnimatedVisibility(
                 visible = viewModel.isDuoOutline.value,

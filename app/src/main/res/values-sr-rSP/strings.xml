@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Скривене ставке</string>
     <string name="island_devices_alerts_title">Прикажи обавештења о повезивању за</string>
     <string name="island_devices_alerts_new">Нови уређаји</string>
+    <string name="island_providers_new">Ново</string>
 </resources>

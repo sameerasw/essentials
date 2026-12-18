@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Приховані елементи</string>
     <string name="island_devices_alerts_title">Показувати сповіщення про підключення для</string>
     <string name="island_devices_alerts_new">Нові пристрої</string>
+    <string name="island_providers_new">Нове</string>
 </resources>

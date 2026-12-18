@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Piilotetut kohteet</string>
     <string name="island_devices_alerts_title">Näytä yhteysilmoitukset laitteille</string>
     <string name="island_devices_alerts_new">Uudet laitteet</string>
+    <string name="island_providers_new">Uusi</string>
 </resources>

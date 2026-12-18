@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Verborgen items</string>
     <string name="island_devices_alerts_title">Verbindingsmeldingen tonen voor</string>
     <string name="island_devices_alerts_new">Nieuwe apparaten</string>
+    <string name="island_providers_new">Nieuw</string>
 </resources>

@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Mục bị ẩn</string>
     <string name="island_devices_alerts_title">Hiện cảnh báo kết nối cho</string>
     <string name="island_devices_alerts_new">Thiết bị mới</string>
+    <string name="island_providers_new">Mới</string>
 </resources>

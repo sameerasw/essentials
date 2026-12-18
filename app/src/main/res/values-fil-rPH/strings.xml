@@ -2225,4 +2225,5 @@
     <string name="island_brief_carousel_hidden_items">Mga nakatagong item</string>
     <string name="island_devices_alerts_title">Ipakita ang alerto ng koneksyon para sa</string>
     <string name="island_devices_alerts_new">Mga bagong device</string>
+    <string name="island_providers_new">Bago</string>
 </resources>

@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">非表示の項目</string>
     <string name="island_devices_alerts_title">接続通知を表示する機器</string>
     <string name="island_devices_alerts_new">新しいデバイス</string>
+    <string name="island_providers_new">新着</string>
 </resources>

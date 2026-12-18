@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">숨겨진 항목</string>
     <string name="island_devices_alerts_title">연결 알림을 표시할 기기</string>
     <string name="island_devices_alerts_new">새 기기</string>
+    <string name="island_providers_new">새 항목</string>
 </resources>

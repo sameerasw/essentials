@@ -390,6 +390,7 @@ class ScreenOffAccessibilityService :
             ) {
                 lockWallpaperAlbumArtHandler.updateState()
             } else if (key?.startsWith("duo_") == true ||
+                key?.startsWith(SettingsRepository.KEY_ISLAND_SHADOW) == true ||
                 key == SettingsRepository.KEY_DUO_ENABLED ||
                 key == SettingsRepository.KEY_ISLAND_ENABLED ||
                 key == SettingsRepository.KEY_ISLAND_DISMISSIBLE ||

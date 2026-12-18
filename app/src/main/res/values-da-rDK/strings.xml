@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Skjulte elementer</string>
     <string name="island_devices_alerts_title">Vis forbindelsesadvarsler for</string>
     <string name="island_devices_alerts_new">Nye enheder</string>
+    <string name="island_providers_new">Ny</string>
 </resources>

@@ -100,7 +100,7 @@ object ConfigShareRegistry {
 
     private val duoVisuals =
         setOf(
-            "outline_enabled", "outline_thickness", "outline_opacity",
+            "outline_enabled", "outline_thickness", "outline_opacity", "shadow",
             "arc_thickness", "dot_size", "ring_radius", "time_text_scale", "use_material_you",
             "match_island_colors", "adaptive_contrast", "custom_color", "rotate_album_art", "differentiate_wifi",
         )

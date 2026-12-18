@@ -30,6 +30,7 @@ import kotlin.math.roundToInt
 fun IslandShadowOptionsBottomSheet(
     viewModel: MainViewModel,
     onDismissRequest: () -> Unit,
+    showWhen: Boolean = true,
 ) {
     val view = LocalView.current
 
@@ -52,24 +53,26 @@ fun IslandShadowOptionsBottomSheet(
                 val alwaysLabel = stringResource(R.string.island_shadow_when_always)
                 val compactLabel = stringResource(R.string.island_shadow_when_compact)
                 val expandedLabel = stringResource(R.string.island_shadow_when_expanded)
-                SegmentedPicker(
-                    items = listOf(
-                        SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS,
-                        SettingsRepository.ISLAND_SHADOW_WHEN_COMPACT,
-                        SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED,
-                    ),
-                    selectedItem = viewModel.islandShadowWhen.value,
-                    onItemSelected = { viewModel.setIslandShadowWhen(it) },
-                    labelProvider = {
-                        when (it) {
-                            SettingsRepository.ISLAND_SHADOW_WHEN_COMPACT -> compactLabel
-                            SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED -> expandedLabel
-                            else -> alwaysLabel
-                        }
-                    },
-                    title = R.string.island_shadow_when_title,
-                    modifier = Modifier.fillMaxWidth().highlight("island_shadow_options_island_shadow_when_title"),
-                )
+                if (showWhen) {
+                    SegmentedPicker(
+                        items = listOf(
+                            SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS,
+                            SettingsRepository.ISLAND_SHADOW_WHEN_COMPACT,
+                            SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED,
+                        ),
+                        selectedItem = viewModel.islandShadowWhen.value,
+                        onItemSelected = { viewModel.setIslandShadowWhen(it) },
+                        labelProvider = {
+                            when (it) {
+                                SettingsRepository.ISLAND_SHADOW_WHEN_COMPACT -> compactLabel
+                                SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED -> expandedLabel
+                                else -> alwaysLabel
+                            }
+                        },
+                        title = R.string.island_shadow_when_title,
+                        modifier = Modifier.fillMaxWidth().highlight("island_shadow_options_island_shadow_when_title"),
+                    )
+                }
 
                 ConfigSliderItem(
                     title = stringResource(R.string.island_shadow_blur_title),

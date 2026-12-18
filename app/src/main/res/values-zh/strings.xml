@@ -2458,4 +2458,5 @@
     <string name="island_brief_carousel_hidden_items">隐藏项目</string>
     <string name="island_devices_alerts_title">显示以下设备的连接提醒</string>
     <string name="island_devices_alerts_new">新设备</string>
+    <string name="island_providers_new">新</string>
 </resources>

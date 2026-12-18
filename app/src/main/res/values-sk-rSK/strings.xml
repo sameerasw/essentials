@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Skryté položky</string>
     <string name="island_devices_alerts_title">Zobrazovať upozornenia na pripojenie pre</string>
     <string name="island_devices_alerts_new">Nové zariadenia</string>
+    <string name="island_providers_new">Nové</string>
 </resources>

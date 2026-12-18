@@ -14,6 +14,8 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.ui.ShadowBlurCache
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
@@ -114,6 +116,20 @@ class DuoOverlayView(context: Context) : View(context) {
                 invalidate()
             }
         }
+
+    // Amounts are shared with the island's shadow
+    var isShadowEnabled: Boolean = false
+    var shadowBlurPx: Float = 0f
+    var shadowSpreadPx: Float = 0f
+    var shadowOffsetYPx: Float = 0f
+    var shadowOpacity: Float = 0f
+    var shadowColor: Int = Color.BLACK
+    var islandShadowWhen: String? = null
+
+    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val shadowFilter = ShadowBlurCache()
+    private val shadowHole = Path()
+    private val islandShadowPath = Path()
 
     private val islandDiscPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val islandStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
@@ -1699,6 +1715,8 @@ class DuoOverlayView(context: Context) : View(context) {
         if (cameraCenterX <= 0 && cameraCenterY <= 0) return
         if (animatedVisibilityAlpha <= 0.005f) return
 
+        drawShadow(canvas)
+
         val islandColor = islandOutlineColor
         val hasOutline = isOutlineEnabled && outlineThicknessPx > 0f && outlineOpacity > 0f
         if (islandColor != null || hasOutline) {
@@ -1719,6 +1737,36 @@ class DuoOverlayView(context: Context) : View(context) {
             }
         }
         drawIndicator(canvas)
+    }
+
+    private fun drawShadow(canvas: Canvas) {
+        val alpha = (255 * shadowOpacity * animatedVisibilityAlpha).toInt().coerceIn(0, 255)
+        if (!isShadowEnabled || alpha <= 0) return
+        val ring = (cameraRadiusPx + 14f * density) * ringRadiusScale * animatedScaleBounce * tapBounceScale
+        val stroke = if (hasElementStroke || islandOutlineColor != null) outlineThicknessPx else 0f
+        val radius = (ring + arcThicknessPx / 2f + stroke) * animatedVisibilityScale
+        val cx = cameraCenterX
+        val cy = cameraCenterY + pullDownOffsetY
+
+        canvas.save()
+        shadowHole.rewind()
+        shadowHole.addCircle(cx, cy, radius, Path.Direction.CW)
+        clipOut(canvas, shadowHole)
+        // Where the island casts its own shadow it covers its whole reach, so the two never stack
+        val reach = if (islandCastsShadow()) shadowBlurPx + shadowSpreadPx + abs(shadowOffsetYPx) else 0f
+        if (buildIslandPath(islandShadowPath, -reach)) clipOut(canvas, islandShadowPath)
+        shadowPaint.color = shadowColor
+        shadowPaint.alpha = alpha
+        shadowPaint.maskFilter = shadowFilter.filter(shadowBlurPx)
+        canvas.drawCircle(cx, cy + shadowOffsetYPx, radius + shadowSpreadPx, shadowPaint)
+        canvas.restore()
+    }
+
+    private fun islandCastsShadow(): Boolean {
+        val shownWhen = islandShadowWhen ?: return false
+        if (shownWhen == SettingsRepository.ISLAND_SHADOW_WHEN_ALWAYS) return true
+        val expanded = com.sameerasw.essentials.island.ui.IslandSurfaceBridge.expansion > 0f
+        return (shownWhen == SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED) == expanded
     }
 
     private fun drawDuoOutline(canvas: Canvas, matchIsland: Boolean) {

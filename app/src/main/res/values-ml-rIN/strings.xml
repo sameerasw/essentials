@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">മറഞ്ഞ ഇനങ്ങൾ</string>
     <string name="island_devices_alerts_title">കണക്ഷൻ അലേർട്ടുകൾ കാണിക്കേണ്ടവ</string>
     <string name="island_devices_alerts_new">പുതിയ ഉപകരണങ്ങൾ</string>
+    <string name="island_providers_new">പുതിയത്</string>
 </resources>

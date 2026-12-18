@@ -2838,4 +2838,5 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="island_brief_carousel_hidden_items">Ausgeblendete Elemente</string>
     <string name="island_devices_alerts_title">Verbindungshinweise anzeigen für</string>
     <string name="island_devices_alerts_new">Neue Geräte</string>
+    <string name="island_providers_new">Neu</string>
 </resources>

@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Dolda objekt</string>
     <string name="island_devices_alerts_title">Visa anslutningsaviseringar för</string>
     <string name="island_devices_alerts_new">Nya enheter</string>
+    <string name="island_providers_new">Ny</string>
 </resources>

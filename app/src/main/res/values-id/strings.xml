@@ -727,4 +727,5 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_brief_carousel_hidden_items">Item tersembunyi</string>
     <string name="island_devices_alerts_title">Tampilkan notifikasi koneksi untuk</string>
     <string name="island_devices_alerts_new">Perangkat baru</string>
+    <string name="island_providers_new">Baru</string>
 </resources>

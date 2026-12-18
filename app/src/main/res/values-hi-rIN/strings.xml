@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">छिपे हुए आइटम</string>
     <string name="island_devices_alerts_title">इनके कनेक्शन अलर्ट दिखाएँ</string>
     <string name="island_devices_alerts_new">नए डिवाइस</string>
+    <string name="island_providers_new">नया</string>
 </resources>

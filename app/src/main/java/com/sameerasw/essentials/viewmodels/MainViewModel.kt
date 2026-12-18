@@ -203,6 +203,7 @@ class MainViewModel : ViewModel() {
     val duoCameraSize = mutableFloatStateOf(1.0f)
     val duoArcThickness = mutableFloatStateOf(4f)
     val isDuoOutline = mutableStateOf(false)
+    val isDuoShadow = mutableStateOf(false)
     val duoOutlineThickness = mutableFloatStateOf(1.5f)
     val duoOutlineOpacity = mutableFloatStateOf(0.8f)
     val duoOutlineColorMode = mutableIntStateOf(0)
@@ -2551,6 +2552,7 @@ class MainViewModel : ViewModel() {
         duoCameraSize.floatValue = settingsRepository.getDuoCameraSize()
         duoArcThickness.floatValue = settingsRepository.getDuoArcThickness()
         isDuoOutline.value = settingsRepository.isDuoOutlineEnabled()
+        isDuoShadow.value = settingsRepository.isDuoShadowEnabled()
         duoOutlineThickness.floatValue = settingsRepository.getDuoOutlineThickness()
         duoOutlineOpacity.floatValue = settingsRepository.getDuoOutlineOpacity()
         duoOutlineColorMode.intValue = settingsRepository.getDuoOutlineColorMode()
@@ -5669,6 +5671,11 @@ class MainViewModel : ViewModel() {
     fun setIslandHiddenInCurrentOrientation(hidden: Boolean) {
         settingsRepository.setIslandHiddenInCurrentOrientation(hidden)
         isIslandHiddenInCurrentOrientation.value = hidden
+    }
+
+    fun setDuoShadow(enabled: Boolean) {
+        isDuoShadow.value = enabled
+        settingsRepository.setDuoShadowEnabled(enabled)
     }
 
     fun setDuoOutline(enabled: Boolean) {

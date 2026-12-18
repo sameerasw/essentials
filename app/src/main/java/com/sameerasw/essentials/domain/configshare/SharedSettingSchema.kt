@@ -77,7 +77,7 @@ object SharedSettingSchema {
         listOf(
             "island_combined", "tap_for_brief", "hide_on_shade", "show_when_island_dismissed", "keep_in_fullscreen",
             "disable_interactions_in_fullscreen", "use_auto_detect", "orientation_profiles", "hide_portrait",
-            "hide_landscape", "outline_enabled", "show_battery", "show_battery_percentage",
+            "hide_landscape", "outline_enabled", "shadow", "show_battery", "show_battery_percentage",
             "battery_percentage_only_colored", "battery_charging_color_enabled", "battery_charging_animation_loop",
             "battery_power_save_color_enabled", "battery_low_color_enabled", "battery_critical_color_enabled",
             "show_networks", "differentiate_wifi", "show_time", "hide_time_on_launcher", "show_media",

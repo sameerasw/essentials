@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">লুকানো আইটেম</string>
     <string name="island_devices_alerts_title">যেগুলোর সংযোগ সতর্কতা দেখাবে</string>
     <string name="island_devices_alerts_new">নতুন ডিভাইস</string>
+    <string name="island_providers_new">নতুন</string>
 </resources>

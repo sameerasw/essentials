@@ -2259,4 +2259,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_brief_carousel_hidden_items">Éléments masqués</string>
     <string name="island_devices_alerts_title">Afficher les alertes de connexion pour</string>
     <string name="island_devices_alerts_new">Nouveaux appareils</string>
+    <string name="island_providers_new">Nouveau</string>
 </resources>

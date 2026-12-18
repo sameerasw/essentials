@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">Κρυφά στοιχεία</string>
     <string name="island_devices_alerts_title">Εμφάνιση ειδοποιήσεων σύνδεσης για</string>
     <string name="island_devices_alerts_new">Νέες συσκευές</string>
+    <string name="island_providers_new">Νέο</string>
 </resources>

@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">العناصر المخفية</string>
     <string name="island_devices_alerts_title">إظهار تنبيهات الاتصال لـ</string>
     <string name="island_devices_alerts_new">الأجهزة الجديدة</string>
+    <string name="island_providers_new">جديد</string>
 </resources>

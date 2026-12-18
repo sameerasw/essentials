@@ -2205,4 +2205,5 @@
     <string name="island_brief_carousel_hidden_items">Gizli öğeler</string>
     <string name="island_devices_alerts_title">Bağlantı uyarısı gösterilecekler</string>
     <string name="island_devices_alerts_new">Yeni cihazlar</string>
+    <string name="island_providers_new">Yeni</string>
 </resources>

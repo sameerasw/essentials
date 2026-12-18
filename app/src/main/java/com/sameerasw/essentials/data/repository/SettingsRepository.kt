@@ -602,6 +602,7 @@ class SettingsRepository(
         const val KEY_DUO_OUTLINE_ENABLED = "duo_outline_enabled"
         const val KEY_DUO_OUTLINE_THICKNESS = "duo_outline_thickness"
         const val KEY_DUO_OUTLINE_OPACITY = "duo_outline_opacity"
+        const val KEY_DUO_SHADOW = "duo_shadow"
         const val KEY_DUO_OUTLINE_COLOR_MODE = "duo_outline_color_mode"
         const val DUO_OUTLINE_AUTO = 0
         const val DUO_OUTLINE_DARK = 1
@@ -896,6 +897,8 @@ class SettingsRepository(
         const val KEY_ISLAND_DEVICES_ALERTS_MUTED = "island_devices_alerts_muted"
         const val KEY_ISLAND_DEVICES_ALERTS_KNOWN = "island_devices_alerts_known"
         const val KEY_ISLAND_DEVICES_ALERTS_NEW = "island_devices_alerts_new"
+        const val KEY_ISLAND_APPS_EXPANDED = "island_apps_expanded"
+        const val KEY_ISLAND_APPS_SEEN = "island_apps_seen"
         const val KEY_ISLAND_BRIEF_WIDE_FONT = "island_brief_wide_font"
         const val KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX = "island_provider_card_shapes_"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
@@ -4613,6 +4616,9 @@ class SettingsRepository(
 
     fun isDuoHideWhenLockedEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_WHEN_LOCKED, false)
     fun setDuoHideWhenLockedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_WHEN_LOCKED, enabled)
+
+    fun isDuoShadowEnabled(): Boolean = getBoolean(KEY_DUO_SHADOW, false)
+    fun setDuoShadowEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHADOW, enabled)
 
     fun isDuoOutlineEnabled(): Boolean = getBoolean(KEY_DUO_OUTLINE_ENABLED, false)
     fun setDuoOutlineEnabled(enabled: Boolean) = putBoolean(KEY_DUO_OUTLINE_ENABLED, enabled)

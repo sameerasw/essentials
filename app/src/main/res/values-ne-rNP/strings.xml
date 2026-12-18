@@ -2204,4 +2204,5 @@
     <string name="island_brief_carousel_hidden_items">लुकाइएका वस्तुहरू</string>
     <string name="island_devices_alerts_title">यिनको जडान सूचना देखाउनुहोस्</string>
     <string name="island_devices_alerts_new">नयाँ उपकरणहरू</string>
+    <string name="island_providers_new">नयाँ</string>
 </resources>
