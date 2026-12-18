@@ -122,8 +122,19 @@ fun IslandSettingsUI(
     val prioritySettings = remember { SettingsRepository(context) }
     var reorderMode by remember { mutableStateOf(false) }
     var providerVersion by remember { mutableIntStateOf(0) }
-    var providerOptionsFor by remember { mutableStateOf<Pair<String, String>?>(null) }
-    var entryOptionsFor by remember { mutableStateOf<String?>(null) }
+    var providerOptionsFor by remember {
+        val linked = highlightSetting?.removePrefix("island_visibility_")
+            ?.takeIf { it != highlightSetting && IslandPriorityEntries.isProvider(it) }
+            ?.let { IslandPriorityEntries.providerPackage(it).substringBefore("_island_") }
+            ?.removeSuffix("_lock")?.removeSuffix("_launcher")?.removeSuffix("_rotation")
+        mutableStateOf(linked?.let { packageName -> ProviderDiscovery.find(context, packageName)?.let { packageName to it.label } })
+    }
+    var entryOptionsFor by remember {
+        mutableStateOf(
+            listOf("flashlight", "conscious_gate", "travel", "hotspot", "device_state")
+                .firstOrNull { highlightSetting?.startsWith("island_visibility_${it}_") == true },
+        )
+    }
     val providerEntries = remember(providerVersion) { ProviderPriorities.entries(context, prioritySettings) }
     var savedRaw by remember { mutableStateOf(prioritySettings.getIslandPriorityOrder().orEmpty()) }
     val savedOrder = remember(savedRaw, providerEntries) { IslandPriorityEntries.normalize(savedRaw, providerEntries) }

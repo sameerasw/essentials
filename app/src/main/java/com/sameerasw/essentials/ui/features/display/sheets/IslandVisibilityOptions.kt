@@ -56,7 +56,7 @@ fun IslandVisibilityOptions(
         IslandModeDropdownItem(
             iconRes = R.drawable.rounded_lock_24,
             title = stringResource(lockTitleRes),
-            modifier = Modifier.whatsNewSetting("island_lock_mode", "Island"),
+            modifier = Modifier.highlight("island_visibility_${entryId}_lock").whatsNewSetting("island_lock_mode", "Island"),
             selected = lockMode,
             options =
                 listOf(
@@ -74,6 +74,7 @@ fun IslandVisibilityOptions(
         IslandModeDropdownItem(
             iconRes = R.drawable.rounded_home_24,
             title = stringResource(R.string.island_launcher_mode_title),
+            modifier = Modifier.highlight("island_visibility_${entryId}_launcher"),
             selected = launcherMode,
             options =
                 listOf(
@@ -89,6 +90,7 @@ fun IslandVisibilityOptions(
         IslandModeDropdownItem(
             iconRes = R.drawable.rounded_mobile_rotate_24,
             title = stringResource(R.string.island_rotation_mode_title),
+            modifier = Modifier.highlight("island_visibility_${entryId}_rotation"),
             selected = rotationMode,
             options =
                 listOf(
