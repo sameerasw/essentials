@@ -96,6 +96,9 @@ import com.sameerasw.essentials.utils.BluetoothBatteryUtils
 import com.sameerasw.essentials.utils.BluetoothDeviceIcons
 import com.sameerasw.essentials.utils.BluetoothDeviceOrder
 import android.text.format.DateFormat
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -758,6 +761,11 @@ private fun BriefEventRow(
     val whenText = remember(event, now) { briefWhen(context, timeSettings, event, now) }
     val color = event.calendarColor?.let { Color(soften(it)) } ?: accent
     val icon = remember(event.calendarId) { timeSettings.getIslandCalendarIcons()[event.calendarId] }
+    val pastel = Color.White.copy(alpha = 0.45f).compositeOver(color)
+    val ongoing = event.startTimeMillis <= now
+    val length = remember(event, ongoing) {
+        if (ongoing || event.allDay) null else eventLength(event.endTimeMillis - event.startTimeMillis)
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -770,7 +778,7 @@ private fun BriefEventRow(
         Box(
             Modifier
                 .size(36.dp)
-                .background(Color.White.copy(alpha = 0.45f).compositeOver(color), CircleShape),
+                .background(pastel, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             CompositionLocalProvider(LocalIslandIconColor provides null) {
@@ -791,6 +799,11 @@ private fun BriefEventRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+        }
+        if (ongoing) {
+            Box(Modifier.padding(start = 12.dp, end = 4.dp).size(10.dp).background(pastel, CircleShape))
+        } else if (length != null) {
+            Text(length, style = IslandTextStyles.body, maxLines = 1, modifier = Modifier.padding(start = 12.dp, end = 4.dp))
         }
     }
 }
@@ -871,6 +884,20 @@ private fun BriefPlayerButton(
             IslandIcon(icon, tint = tint, size = iconSize)
         }
     }
+}
+
+private fun eventLength(millis: Long): String? {
+    val minutes = (millis / 60_000L).toInt()
+    if (minutes <= 0) return null
+    val measures = if (minutes >= 24 * 60) {
+        listOf(Measure(minutes / (24 * 60), MeasureUnit.DAY))
+    } else {
+        listOfNotNull(
+            (minutes / 60).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.HOUR) },
+            (minutes % 60).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.MINUTE) },
+        )
+    }
+    return MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.NARROW).formatMeasures(*measures.toTypedArray())
 }
 
 private fun briefWhen(context: Context, timeSettings: SettingsRepository, event: UpcomingCalendarEvent, now: Long): String {
