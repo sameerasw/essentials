@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Toch opslaan</string>
     <string name="island_brief_availability_title">Beschikbaarheid</string>
     <string name="island_brief_carousel_hidden_items">Verborgen items</string>
+    <string name="island_devices_alerts_title">Verbindingsmeldingen tonen voor</string>
+    <string name="island_devices_alerts_new">Nieuwe apparaten</string>
 </resources>

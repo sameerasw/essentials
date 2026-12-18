@@ -2813,4 +2813,6 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_brief_square_save_anyway">Vẫn lưu</string>
     <string name="island_brief_availability_title">Khả dụng</string>
     <string name="island_brief_carousel_hidden_items">Mục bị ẩn</string>
+    <string name="island_devices_alerts_title">Hiện cảnh báo kết nối cho</string>
+    <string name="island_devices_alerts_new">Thiết bị mới</string>
 </resources>

@@ -2662,4 +2662,6 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_brief_square_save_anyway">Guardar igualmente</string>
     <string name="island_brief_availability_title">Disponibilidad</string>
     <string name="island_brief_carousel_hidden_items">Elementos ocultos</string>
+    <string name="island_devices_alerts_title">Mostrar alertas de conexión de</string>
+    <string name="island_devices_alerts_new">Dispositivos nuevos</string>
 </resources>

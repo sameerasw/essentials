@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Gem alligevel</string>
     <string name="island_brief_availability_title">Tilgængelighed</string>
     <string name="island_brief_carousel_hidden_items">Skjulte elementer</string>
+    <string name="island_devices_alerts_title">Vis forbindelsesadvarsler for</string>
+    <string name="island_devices_alerts_new">Nye enheder</string>
 </resources>

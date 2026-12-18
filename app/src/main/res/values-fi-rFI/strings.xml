@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Tallenna silti</string>
     <string name="island_brief_availability_title">Saatavuus</string>
     <string name="island_brief_carousel_hidden_items">Piilotetut kohteet</string>
+    <string name="island_devices_alerts_title">Näytä yhteysilmoitukset laitteille</string>
+    <string name="island_devices_alerts_new">Uudet laitteet</string>
 </resources>

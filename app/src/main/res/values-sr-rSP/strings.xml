@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Ипак сачувај</string>
     <string name="island_brief_availability_title">Доступност</string>
     <string name="island_brief_carousel_hidden_items">Скривене ставке</string>
+    <string name="island_devices_alerts_title">Прикажи обавештења о повезивању за</string>
+    <string name="island_devices_alerts_new">Нови уређаји</string>
 </resources>

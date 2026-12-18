@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Mentés mindenképp</string>
     <string name="island_brief_availability_title">Elérhetőség</string>
     <string name="island_brief_carousel_hidden_items">Rejtett elemek</string>
+    <string name="island_devices_alerts_title">Csatlakozási értesítések ezekhez</string>
+    <string name="island_devices_alerts_new">Új eszközök</string>
 </resources>

@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Zapisz mimo to</string>
     <string name="island_brief_availability_title">Dostępność</string>
     <string name="island_brief_carousel_hidden_items">Ukryte elementy</string>
+    <string name="island_devices_alerts_title">Pokazuj alerty połączenia dla</string>
+    <string name="island_devices_alerts_new">Nowe urządzenia</string>
 </resources>

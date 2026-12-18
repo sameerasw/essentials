@@ -1949,4 +1949,6 @@
     <string name="island_brief_square_save_anyway">Salvează oricum</string>
     <string name="island_brief_availability_title">Disponibilitate</string>
     <string name="island_brief_carousel_hidden_items">Elemente ascunse</string>
+    <string name="island_devices_alerts_title">Afișează alerte de conectare pentru</string>
+    <string name="island_devices_alerts_new">Dispozitive noi</string>
 </resources>

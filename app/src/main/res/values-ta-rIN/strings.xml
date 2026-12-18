@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">இருப்பினும் சேமி</string>
     <string name="island_brief_availability_title">கிடைக்கும் நிலை</string>
     <string name="island_brief_carousel_hidden_items">மறைக்கப்பட்ட உருப்படிகள்</string>
+    <string name="island_devices_alerts_title">இணைப்பு விழிப்பூட்டல்களைக் காட்ட வேண்டியவை</string>
+    <string name="island_devices_alerts_new">புதிய சாதனங்கள்</string>
 </resources>

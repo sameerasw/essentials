@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">എന്നാലും സേവ് ചെയ്യുക</string>
     <string name="island_brief_availability_title">ലഭ്യത</string>
     <string name="island_brief_carousel_hidden_items">മറഞ്ഞ ഇനങ്ങൾ</string>
+    <string name="island_devices_alerts_title">കണക്ഷൻ അലേർട്ടുകൾ കാണിക്കേണ്ടവ</string>
+    <string name="island_devices_alerts_new">പുതിയ ഉപകരണങ്ങൾ</string>
 </resources>

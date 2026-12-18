@@ -2074,4 +2074,6 @@
     <string name="island_brief_square_save_anyway">Lagre likevel</string>
     <string name="island_brief_availability_title">Tilgjengelighet</string>
     <string name="island_brief_carousel_hidden_items">Skjulte elementer</string>
+    <string name="island_devices_alerts_title">Vis tilkoblingsvarsler for</string>
+    <string name="island_devices_alerts_new">Nye enheter</string>
 </resources>

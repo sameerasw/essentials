@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Всё равно сохранить</string>
     <string name="island_brief_availability_title">Доступность</string>
     <string name="island_brief_carousel_hidden_items">Скрытые элементы</string>
+    <string name="island_devices_alerts_title">Показывать уведомления о подключении для</string>
+    <string name="island_devices_alerts_new">Новые устройства</string>
 </resources>

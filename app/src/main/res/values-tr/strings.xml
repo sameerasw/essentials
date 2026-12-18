@@ -2769,4 +2769,6 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_brief_square_save_anyway">Yine de kaydet</string>
     <string name="island_brief_availability_title">Kullanılabilirlik</string>
     <string name="island_brief_carousel_hidden_items">Gizli öğeler</string>
+    <string name="island_devices_alerts_title">Bağlantı uyarısı gösterilecekler</string>
+    <string name="island_devices_alerts_new">Yeni cihazlar</string>
 </resources>

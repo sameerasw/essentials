@@ -4276,4 +4276,6 @@
     <string name="island_brief_square_save_anyway">حفظ على أي حال</string>
     <string name="island_brief_availability_title">التوفر</string>
     <string name="island_brief_carousel_hidden_items">العناصر المخفية</string>
+    <string name="island_devices_alerts_title">إظهار تنبيهات الاتصال لـ</string>
+    <string name="island_devices_alerts_new">الأجهزة الجديدة</string>
 </resources>

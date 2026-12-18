@@ -2281,4 +2281,6 @@
     <string name="island_brief_square_save_anyway">Salva comunque</string>
     <string name="island_brief_availability_title">Disponibilità</string>
     <string name="island_brief_carousel_hidden_items">Elementi nascosti</string>
+    <string name="island_devices_alerts_title">Mostra avvisi di connessione per</string>
+    <string name="island_devices_alerts_new">Nuovi dispositivi</string>
 </resources>

@@ -2223,4 +2223,6 @@
     <string name="island_brief_square_save_anyway">I-save pa rin</string>
     <string name="island_brief_availability_title">Availability</string>
     <string name="island_brief_carousel_hidden_items">Mga nakatagong item</string>
+    <string name="island_devices_alerts_title">Ipakita ang alerto ng koneksyon para sa</string>
+    <string name="island_devices_alerts_new">Mga bagong device</string>
 </resources>

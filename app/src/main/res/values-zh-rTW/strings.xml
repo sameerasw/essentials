@@ -1990,4 +1990,6 @@
     <string name="island_brief_square_save_anyway">仍要儲存</string>
     <string name="island_brief_availability_title">可用性</string>
     <string name="island_brief_carousel_hidden_items">隱藏項目</string>
+    <string name="island_devices_alerts_title">顯示以下裝置的連線提醒</string>
+    <string name="island_devices_alerts_new">新裝置</string>
 </resources>

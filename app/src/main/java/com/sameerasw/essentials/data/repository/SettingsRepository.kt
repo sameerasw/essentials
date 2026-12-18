@@ -893,6 +893,9 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_CARD_SHAPES = "island_brief_card_shapes"
         const val KEY_ISLAND_BRIEF_TRANSLUCENT_CARDS = "island_brief_translucent_cards"
         const val KEY_ISLAND_BRIEF_KEEP_EXPANDED = "island_brief_keep_expanded"
+        const val KEY_ISLAND_DEVICES_ALERTS_MUTED = "island_devices_alerts_muted"
+        const val KEY_ISLAND_DEVICES_ALERTS_KNOWN = "island_devices_alerts_known"
+        const val KEY_ISLAND_DEVICES_ALERTS_NEW = "island_devices_alerts_new"
         const val KEY_ISLAND_BRIEF_WIDE_FONT = "island_brief_wide_font"
         const val KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX = "island_provider_card_shapes_"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
@@ -5016,6 +5019,32 @@ class SettingsRepository(
         KEY_ISLAND_BRIEF_CARD_SHAPES,
         (getIslandBriefCardShapes() + (packageName to shape)).entries.joinToString(",") { "${it.key}=${it.value}" },
     )
+
+    private fun getAddresses(key: String): Set<String> =
+        getString(key, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
+
+    // Devices listed when the choice was last made count as known, anything else is new
+    fun isIslandDeviceAlertEnabled(address: String): Boolean {
+        if (address in getAddresses(KEY_ISLAND_DEVICES_ALERTS_MUTED)) return false
+        val known = getAddresses(KEY_ISLAND_DEVICES_ALERTS_KNOWN)
+        return known.isEmpty() || address in known || isIslandDeviceAlertNewEnabled()
+    }
+
+    fun isIslandDeviceAlertNewEnabled(): Boolean = getBoolean(KEY_ISLAND_DEVICES_ALERTS_NEW, true)
+
+    fun setIslandDeviceAlert(address: String, enabled: Boolean, listed: List<String>) {
+        val muted = getAddresses(KEY_ISLAND_DEVICES_ALERTS_MUTED)
+        putString(KEY_ISLAND_DEVICES_ALERTS_MUTED, (if (enabled) muted - address else muted + address).joinToString(","))
+        rememberIslandAlertDevices(listed)
+    }
+
+    fun setIslandDeviceAlertNew(enabled: Boolean, listed: List<String>) {
+        putBoolean(KEY_ISLAND_DEVICES_ALERTS_NEW, enabled)
+        rememberIslandAlertDevices(listed)
+    }
+
+    private fun rememberIslandAlertDevices(listed: List<String>) =
+        putString(KEY_ISLAND_DEVICES_ALERTS_KNOWN, (getAddresses(KEY_ISLAND_DEVICES_ALERTS_KNOWN) + listed).joinToString(","))
 
     fun getIslandProviderCardShapes(packageName: String): Set<String> =
         getString(KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX + packageName, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()

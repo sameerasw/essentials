@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Spara ändå</string>
     <string name="island_brief_availability_title">Tillgänglighet</string>
     <string name="island_brief_carousel_hidden_items">Dolda objekt</string>
+    <string name="island_devices_alerts_title">Visa anslutningsaviseringar för</string>
+    <string name="island_devices_alerts_new">Nya enheter</string>
 </resources>

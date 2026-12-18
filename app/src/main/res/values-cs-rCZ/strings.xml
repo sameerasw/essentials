@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Přesto uložit</string>
     <string name="island_brief_availability_title">Dostupnost</string>
     <string name="island_brief_carousel_hidden_items">Skryté položky</string>
+    <string name="island_devices_alerts_title">Zobrazit upozornění na připojení pro</string>
+    <string name="island_devices_alerts_new">Nová zařízení</string>
 </resources>

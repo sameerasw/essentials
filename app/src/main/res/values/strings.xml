@@ -4424,4 +4424,6 @@
     <string name="island_brief_square_save_anyway">Save anyway</string>
     <string name="island_brief_availability_title">Availability</string>
     <string name="island_brief_carousel_hidden_items">Hidden items</string>
+    <string name="island_devices_alerts_title">Show connection alerts for</string>
+    <string name="island_devices_alerts_new">New devices</string>
 </resources>

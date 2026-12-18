@@ -1987,4 +1987,6 @@
     <string name="island_brief_square_save_anyway">Αποθήκευση ούτως ή άλλως</string>
     <string name="island_brief_availability_title">Διαθεσιμότητα</string>
     <string name="island_brief_carousel_hidden_items">Κρυφά στοιχεία</string>
+    <string name="island_devices_alerts_title">Εμφάνιση ειδοποιήσεων σύνδεσης για</string>
+    <string name="island_devices_alerts_new">Νέες συσκευές</string>
 </resources>

@@ -2589,4 +2589,6 @@
     <string name="island_brief_square_save_anyway">仍然保存</string>
     <string name="island_brief_availability_title">可用性</string>
     <string name="island_brief_carousel_hidden_items">隐藏项目</string>
+    <string name="island_devices_alerts_title">显示以下设备的连接提醒</string>
+    <string name="island_devices_alerts_new">新设备</string>
 </resources>

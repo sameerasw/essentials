@@ -1967,4 +1967,6 @@
     <string name="island_brief_square_save_anyway">කෙසේ වුවත් සුරකින්න</string>
     <string name="island_brief_availability_title">ලබා ගත හැකි බව</string>
     <string name="island_brief_carousel_hidden_items">සැඟවුණු අයිතම</string>
+    <string name="island_devices_alerts_title">සම්බන්ධතා ඇඟවීම් පෙන්විය යුත්තේ</string>
+    <string name="island_devices_alerts_new">නව උපාංග</string>
 </resources>

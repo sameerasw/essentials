@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">לשמור בכל זאת</string>
     <string name="island_brief_availability_title">זמינות</string>
     <string name="island_brief_carousel_hidden_items">פריטים מוסתרים</string>
+    <string name="island_devices_alerts_title">הצגת התראות חיבור עבור</string>
+    <string name="island_devices_alerts_new">מכשירים חדשים</string>
 </resources>

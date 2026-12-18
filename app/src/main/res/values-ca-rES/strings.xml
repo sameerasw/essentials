@@ -2202,4 +2202,6 @@
     <string name="island_brief_square_save_anyway">Desa igualment</string>
     <string name="island_brief_availability_title">Disponibilitat</string>
     <string name="island_brief_carousel_hidden_items">Elements amagats</string>
+    <string name="island_devices_alerts_title">Mostra alertes de connexió de</string>
+    <string name="island_devices_alerts_new">Dispositius nous</string>
 </resources>

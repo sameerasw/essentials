@@ -3113,4 +3113,6 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_brief_square_save_anyway">このまま保存</string>
     <string name="island_brief_availability_title">表示条件</string>
     <string name="island_brief_carousel_hidden_items">非表示の項目</string>
+    <string name="island_devices_alerts_title">接続通知を表示する機器</string>
+    <string name="island_devices_alerts_new">新しいデバイス</string>
 </resources>
