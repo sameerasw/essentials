@@ -423,7 +423,7 @@ fun IslandPlacementSettingsUI(
                         HapticUtil.performUIHaptic(view)
                         viewModel.setIslandCarouselScale(it)
                     },
-                    valueRange = 1f..1.6f,
+                    valueRange = 0.6f..1.6f,
                     increment = 0.05f,
                     iconRes = R.drawable.rounded_magnify_fullscreen_24,
                     valueFormatter = { "${(it * 100).roundToInt()}%" },
