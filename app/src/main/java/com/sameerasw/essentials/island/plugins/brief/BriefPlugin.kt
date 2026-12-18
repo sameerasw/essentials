@@ -43,6 +43,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.EnterExitState
 import androidx.compose.runtime.CompositionLocalProvider
@@ -80,6 +81,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import com.sameerasw.essentials.island.plugins.calendar.CalendarExpanded
+import com.sameerasw.essentials.island.plugins.calendar.CalendarGlyph
 import com.sameerasw.essentials.island.plugins.soften
 import com.sameerasw.essentials.island.plugins.signal.IslandSignalState
 import com.sameerasw.essentials.island.plugins.signal.SignalPlugin
@@ -755,6 +757,7 @@ private fun BriefEventRow(
     val context = LocalContext.current
     val whenText = remember(event, now) { briefWhen(context, timeSettings, event, now) }
     val color = event.calendarColor?.let { Color(soften(it)) } ?: accent
+    val icon = remember(event.calendarId) { timeSettings.getIslandCalendarIcons()[event.calendarId] }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -766,10 +769,14 @@ private fun BriefEventRow(
     ) {
         Box(
             Modifier
-                .width(4.dp)
-                .height(32.dp)
-                .background(color, RoundedCornerShape(2.dp)),
-        )
+                .size(36.dp)
+                .background(Color.White.copy(alpha = 0.45f).compositeOver(color), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            CompositionLocalProvider(LocalIslandIconColor provides null) {
+                CalendarGlyph(icon, size = 18.dp, tint = Color.Black.copy(alpha = 0.8f))
+            }
+        }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
