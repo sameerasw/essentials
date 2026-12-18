@@ -78,7 +78,6 @@ import com.sameerasw.essentials.ui.features.display.sheets.IslandAlarmOptionsBot
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAppOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBatteryOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBorderOutlineOptionsBottomSheet
-import com.sameerasw.essentials.ui.features.display.sheets.IslandBriefOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandCaffeinateOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandCallOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandDevicesBatteryBottomSheet

@@ -2245,4 +2245,8 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Sections</string>
+    <string name="island_brief_section_cards">Cartes des plugins</string>
+    <string name="island_brief_phone_battery_title">Batterie du téléphone avec celles des appareils</string>
+    <string name="island_brief_wifi_name_title">Afficher le nom du Wi-Fi</string>
 </resources>

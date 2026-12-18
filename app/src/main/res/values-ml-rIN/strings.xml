@@ -2190,4 +2190,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">വിഭാഗങ്ങൾ</string>
+    <string name="island_brief_section_cards">പ്ലഗിൻ കാർഡുകൾ</string>
+    <string name="island_brief_phone_battery_title">ഉപകരണ ബാറ്ററിയിൽ ഫോൺ ബാറ്ററി</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi പേര് കാണിക്കുക</string>
 </resources>

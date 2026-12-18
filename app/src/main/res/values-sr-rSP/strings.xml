@@ -2190,4 +2190,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Одељци</string>
+    <string name="island_brief_section_cards">Картице додатака</string>
+    <string name="island_brief_phone_battery_title">Батерија телефона међу батеријама уређаја</string>
+    <string name="island_brief_wifi_name_title">Прикажи назив Wi-Fi мреже</string>
 </resources>

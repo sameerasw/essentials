@@ -2190,4 +2190,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Mục</string>
+    <string name="island_brief_section_cards">Thẻ plugin</string>
+    <string name="island_brief_phone_battery_title">Pin điện thoại trong pin thiết bị</string>
+    <string name="island_brief_wifi_name_title">Hiện tên Wi-Fi</string>
 </resources>

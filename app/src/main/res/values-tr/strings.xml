@@ -2757,4 +2757,8 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Bölümler</string>
+    <string name="island_brief_section_cards">Eklenti kartları</string>
+    <string name="island_brief_phone_battery_title">Telefon pili cihaz pilleri arasında</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi adını göster</string>
 </resources>

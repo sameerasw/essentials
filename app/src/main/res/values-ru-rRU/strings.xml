@@ -2190,4 +2190,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Разделы</string>
+    <string name="island_brief_section_cards">Карточки плагинов</string>
+    <string name="island_brief_phone_battery_title">Батарея телефона среди батарей устройств</string>
+    <string name="island_brief_wifi_name_title">Показывать имя сети Wi-Fi</string>
 </resources>

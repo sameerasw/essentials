@@ -82,6 +82,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import com.sameerasw.essentials.island.plugins.brief.BriefCarouselItem
+import com.sameerasw.essentials.island.plugins.brief.BriefMore
+import com.sameerasw.essentials.island.plugins.brief.BriefMoreRow
+import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.island.plugins.media.MediaPlugin
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import androidx.compose.runtime.compositionLocalOf
@@ -997,10 +1001,16 @@ private fun IslandRootContent(
         foreignStack.isNotEmpty() -> fullStack
         else -> focusedItem?.queued ?: fullStack.filterNot { it.current }
     }
+    val briefMore = if (stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY) BriefMore.items else emptyList()
+    val pillWanted = queuedIcons.isNotEmpty() || briefMore.isNotEmpty()
     val inlineLineQueue = spec.queueInline && stage == IslandStage.Line && queuedIcons.isNotEmpty()
-    val queueShown = (stage == IslandStage.Expanded || (stage == IslandStage.Line && !spec.queueInline)) && queuedIcons.isNotEmpty()
+    val queueShown = (stage == IslandStage.Expanded || (stage == IslandStage.Line && !spec.queueInline)) && pillWanted
     var lastFullStack by remember { mutableStateOf(emptyList<StackIcon>()) }
-    if (queuedIcons.isNotEmpty()) lastFullStack = fullStack
+    var lastBriefMore by remember { mutableStateOf(emptyList<BriefCarouselItem>()) }
+    if (pillWanted) {
+        lastFullStack = fullStack
+        lastBriefMore = briefMore
+    }
     var pillSize by remember { mutableStateOf(IntSize.Zero) }
     var lastQueuedIcons by remember { mutableStateOf(emptyList<StackIcon>()) }
     if (queuedIcons.isNotEmpty()) lastQueuedIcons = queuedIcons
@@ -1301,23 +1311,40 @@ private fun IslandRootContent(
                 )
                 val baseDensity = LocalDensity.current
                 CompositionLocalProvider(LocalDensity provides Density(baseDensity.density * spec.carouselScale, baseDensity.fontScale)) {
-                    IslandStackPill(
-                        icons = lastFullStack,
-                        selectedKey = lastFullStack.firstOrNull { it.current }?.key,
-                        iconSize = 30.dp,
-                        interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
-                        outlineColor = outlineFor(1f),
-                        outlineThickness = spec.outlineThickness,
-                        accent = focusedItem?.queueAccent,
-                        reversed = bubbleRight,
-                        onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
-                        onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
-                        onInteraction = actions::onInteraction,
-                        modifier = Modifier
-                            .queueSlot(0.5f, 1f, slides = true) { k -> ((k - 0.3f) / 0.7f).coerceIn(0f, 1f) }
-                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
-                            .onSizeChanged { pillSize = it },
-                    )
+                    val slot = Modifier
+                        .queueSlot(0.5f, 1f, slides = true) { k -> ((k - 0.3f) / 0.7f).coerceIn(0f, 1f) }
+                        .onSizeChanged { pillSize = it }
+                    val stackPill: @Composable (Modifier) -> Unit = { modifier ->
+                        IslandStackPill(
+                            icons = lastFullStack,
+                            selectedKey = lastFullStack.firstOrNull { it.current }?.key,
+                            iconSize = 30.dp,
+                            interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
+                            outlineColor = outlineFor(1f),
+                            outlineThickness = spec.outlineThickness,
+                            accent = focusedItem?.queueAccent,
+                            reversed = bubbleRight,
+                            onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
+                            onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
+                            onInteraction = actions::onInteraction,
+                            modifier = modifier
+                                .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value }),
+                        )
+                    }
+                    if (lastBriefMore.isEmpty()) {
+                        stackPill(slot)
+                    } else {
+                        Box(slot) {
+                            BriefMoreRow(
+                                items = lastBriefMore,
+                                maxWidth = with(LocalDensity.current) { (spec.expandedWidth.value * baseDensity.density).toDp() },
+                                outlineColor = outlineFor(1f),
+                                outlineThickness = spec.outlineThickness,
+                                onInteraction = actions::onInteraction,
+                                stack = if (lastFullStack.isEmpty()) null else ({ stackPill(Modifier) }),
+                            )
+                        }
+                    }
                 }
             }
         }

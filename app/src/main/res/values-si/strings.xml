@@ -1955,4 +1955,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">කොටස්</string>
+    <string name="island_brief_section_cards">ප්ලගින කාඩ්පත්</string>
+    <string name="island_brief_phone_battery_title">උපාංග බැටරි අතර දුරකථන බැටරිය</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi නම පෙන්වන්න</string>
 </resources>

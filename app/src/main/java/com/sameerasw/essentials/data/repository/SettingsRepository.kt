@@ -889,9 +889,12 @@ class SettingsRepository(
         const val KEY_ISLAND_STARLINK_STATUS_COLOR = "island_starlink_status_color"
         const val KEY_ISLAND_BRIEF_ENABLED = "island_brief_enabled"
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
-        const val KEY_ISLAND_BRIEF_TWO_LINE_HEADER = "island_brief_two_line_header"
         const val KEY_ISLAND_BRIEF_SHOW_SECONDS = "island_brief_show_seconds"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
+        const val KEY_ISLAND_BRIEF_SECTION_ORDER = "island_brief_section_order"
+        const val KEY_ISLAND_BRIEF_HIDDEN_SECTIONS = "island_brief_hidden_sections"
+        const val KEY_ISLAND_BRIEF_PHONE_BATTERY = "island_brief_phone_battery"
+        const val KEY_ISLAND_BRIEF_WIFI_NAME = "island_brief_wifi_name"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
         const val KEY_MEDIA_CHIP_ENABLED = "media_chip_enabled"
@@ -5105,6 +5108,13 @@ class SettingsRepository(
 
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
+
+    fun getIslandBriefSectionOrder(): List<String> =
+        getString(KEY_ISLAND_BRIEF_SECTION_ORDER, null)?.split(",")?.filter { it.isNotBlank() }.orEmpty()
+    fun setIslandBriefSectionOrder(order: List<String>) = putString(KEY_ISLAND_BRIEF_SECTION_ORDER, order.joinToString(","))
+    fun getIslandBriefHiddenSections(): Set<String> =
+        getString(KEY_ISLAND_BRIEF_HIDDEN_SECTIONS, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
+    fun setIslandBriefHiddenSections(ids: Set<String>) = putString(KEY_ISLAND_BRIEF_HIDDEN_SECTIONS, ids.joinToString(","))
 
     fun getIslandBriefEventCount(): Int = getInt(KEY_ISLAND_BRIEF_EVENT_COUNT, 1).coerceIn(1, 5)
     fun setIslandBriefEventCount(count: Int) = putInt(KEY_ISLAND_BRIEF_EVENT_COUNT, count)

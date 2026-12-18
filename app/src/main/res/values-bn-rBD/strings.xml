@@ -2190,4 +2190,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">বিভাগ</string>
+    <string name="island_brief_section_cards">প্লাগইন কার্ড</string>
+    <string name="island_brief_phone_battery_title">ডিভাইস ব্যাটারিতে ফোনের ব্যাটারি</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi এর নাম দেখান</string>
 </resources>

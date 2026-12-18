@@ -1947,4 +1947,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Sections</string>
+    <string name="island_brief_section_cards">Plugin cards</string>
+    <string name="island_brief_phone_battery_title">Phone battery in device battery</string>
+    <string name="island_brief_wifi_name_title">Show Wi-Fi name</string>
 </resources>

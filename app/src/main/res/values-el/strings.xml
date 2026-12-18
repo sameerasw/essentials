@@ -1975,4 +1975,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Ενότητες</string>
+    <string name="island_brief_section_cards">Κάρτες προσθέτων</string>
+    <string name="island_brief_phone_battery_title">Μπαταρία τηλεφώνου στις μπαταρίες συσκευών</string>
+    <string name="island_brief_wifi_name_title">Εμφάνιση ονόματος Wi-Fi</string>
 </resources>

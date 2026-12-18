@@ -3822,7 +3822,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_call_show_compact">Ықшам</string>
     <string name="island_call_sticky_title">Автоматты түрде құлатпаңыз</string>
     <string name="duo_hide_when_locked_title">Блокталған кезде жасыру</string>
-    <string name="island_brief_two_line_header_title">2 жолдық тақырып</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_preview_ring_title">Туралау туралы кеңесті көрсету</string>
     <string name="island_preview_stage_title">Алдын ала қарау режимі</string>
@@ -4480,4 +4479,8 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Бөлімдер</string>
+    <string name="island_brief_section_cards">Плагин карталары</string>
+    <string name="island_brief_phone_battery_title">Телефон батареясы құрылғы батареяларымен</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi атауын көрсету</string>
 </resources>

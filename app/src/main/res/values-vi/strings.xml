@@ -2038,7 +2038,6 @@ Nút Tiếp tục sẽ bị vô hiệu hóa trong vài giây để bạn có th�
     <string name="island_show_when_screen_on">Màn hình bật</string>
     <string name="island_show_when_always">Luôn luôn</string>
     <string name="island_brief_show_alarm_title">Hiển thị báo thức sắp tới</string>
-    <string name="island_brief_two_line_header_title">Tiêu đề 2 dòng</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="diy_action_wifi_toggle">Bật/Tắt WiFi</string>
     <string name="diy_action_cellular_toggle">Bật/Tắt Dữ liệu di động</string>
@@ -2802,4 +2801,8 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Mục</string>
+    <string name="island_brief_section_cards">Thẻ plugin</string>
+    <string name="island_brief_phone_battery_title">Pin điện thoại trong pin thiết bị</string>
+    <string name="island_brief_wifi_name_title">Hiện tên Wi-Fi</string>
 </resources>

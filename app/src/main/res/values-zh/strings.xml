@@ -2272,7 +2272,6 @@
     <string name="stb_hide_entire_status_bar_title">隱藏狀態欄</string>
     <string name="island_hide_status_bar_title">隱藏狀態欄</string>
     <string name="island_brief_show_alarm_title">顯示即將到來的事情</string>
-    <string name="island_brief_two_line_header_title">兩行標題</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_max_items_title">顯示最大項目數量</string>
     <string name="duo_section_what_to_show">顯示</string>
@@ -2445,4 +2444,8 @@
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">版块</string>
+    <string name="island_brief_section_cards">插件卡片</string>
+    <string name="island_brief_phone_battery_title">将手机电量放入设备电量</string>
+    <string name="island_brief_wifi_name_title">显示 Wi-Fi 名称</string>
 </resources>

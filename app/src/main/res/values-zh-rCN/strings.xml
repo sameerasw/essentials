@@ -2577,4 +2577,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">版块</string>
+    <string name="island_brief_section_cards">插件卡片</string>
+    <string name="island_brief_phone_battery_title">将手机电量放入设备电量</string>
+    <string name="island_brief_wifi_name_title">显示 Wi-Fi 名称</string>
 </resources>

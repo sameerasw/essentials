@@ -2192,4 +2192,8 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Secciones</string>
+    <string name="island_brief_section_cards">Tarjetas de complementos</string>
+    <string name="island_brief_phone_battery_title">Batería del teléfono con las de dispositivos</string>
+    <string name="island_brief_wifi_name_title">Mostrar nombre de la red Wi-Fi</string>
 </resources>

@@ -2190,4 +2190,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Seksjoner</string>
+    <string name="island_brief_section_cards">Programtilleggskort</string>
+    <string name="island_brief_phone_battery_title">Telefonbatteriet blant enhetsbatteriene</string>
+    <string name="island_brief_wifi_name_title">Vis Wi-Fi-navn</string>
 </resources>

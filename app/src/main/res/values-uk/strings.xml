@@ -2003,4 +2003,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Розділи</string>
+    <string name="island_brief_section_cards">Картки плагінів</string>
+    <string name="island_brief_phone_battery_title">Батарея телефону серед батарей пристроїв</string>
+    <string name="island_brief_wifi_name_title">Показувати назву Wi-Fi</string>
 </resources>

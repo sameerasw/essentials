@@ -3622,7 +3622,6 @@
     <string name="island_call_show_compact">مدمجة</string>
     <string name="island_call_sticky_title">عدم الطي التلقائي</string>
     <string name="duo_hide_when_locked_title">الإخفاء عند القفل</string>
-    <string name="island_brief_two_line_header_title">ترويسة من سطرين</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_preview_ring_title">إظهار تلميح المحاذاة</string>
     <string name="island_preview_stage_title">مرحلة المعاينة</string>
@@ -4265,4 +4264,8 @@
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">الأقسام</string>
+    <string name="island_brief_section_cards">بطاقات الإضافات</string>
+    <string name="island_brief_phone_battery_title">بطارية الهاتف ضمن بطاريات الأجهزة</string>
+    <string name="island_brief_wifi_name_title">إظهار اسم شبكة Wi-Fi</string>
 </resources>

@@ -2253,7 +2253,6 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_signal_show_mode_title">Netzmodus anzeigen</string>
     <string name="diy_volume_channel_alarm">Wecker</string>
     <string name="island_brief_show_alarm_title">Nächsten Wecker anzeigen</string>
-    <string name="island_brief_two_line_header_title">Zweizeiliger Header</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="duo_slide_mirror_direction_title">Richtungen spiegeln</string>
     <string name="island_combine_with_duo">Kombinieren mit Duo</string>
@@ -2825,4 +2824,8 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Abschnitte</string>
+    <string name="island_brief_section_cards">Plugin-Karten</string>
+    <string name="island_brief_phone_battery_title">Handyakku bei den Geräteakkus</string>
+    <string name="island_brief_wifi_name_title">WLAN-Namen anzeigen</string>
 </resources>

@@ -82,7 +82,6 @@ import androidx.compose.ui.platform.LocalDensity
 import com.sameerasw.essentials.island.plugins.calendar.CalendarExpanded
 import com.sameerasw.essentials.island.plugins.soften
 import com.sameerasw.essentials.island.plugins.signal.IslandSignalState
-import com.sameerasw.essentials.island.plugins.signal.SignalIndicator
 import com.sameerasw.essentials.island.plugins.signal.SignalPlugin
 import com.sameerasw.essentials.island.plugins.soundmode.IslandSoundState
 import com.sameerasw.essentials.island.plugins.soundmode.SoundModePlugin
@@ -126,6 +125,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.island.plugins.notifications.NotificationsPlugin
+import com.sameerasw.essentials.ui.activities.BatteryDetailsActivity
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
@@ -136,15 +137,12 @@ import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.IslandTextStyles
 import com.sameerasw.essentials.island.ui.islandTextColor
-import com.sameerasw.essentials.island.ui.components.BatteryGlyph
 import com.sameerasw.essentials.island.plugins.timebattery.BatteryStatus
 import com.sameerasw.essentials.island.state.IslandItemEntry
 import com.sameerasw.essentials.island.state.IslandItemsState
 import com.sameerasw.essentials.island.plugins.timebattery.batteryIdleColor
 import com.sameerasw.essentials.island.plugins.timebattery.batteryStateColor
 import com.sameerasw.essentials.island.plugins.timebattery.readBatteryStatus
-import com.sameerasw.essentials.island.ui.components.BatteryRing
-import com.sameerasw.essentials.island.ui.components.CameraRow
 import com.sameerasw.essentials.utils.CalendarEventUtil
 import com.sameerasw.essentials.utils.UpcomingCalendarEvent
 import kotlinx.coroutines.Dispatchers
@@ -168,7 +166,10 @@ class BriefPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_STATUS_GLANCE_CALENDAR_SHOW_ALL_DAY,
         SettingsRepository.KEY_ISLAND_SHOW_CALENDAR,
         SettingsRepository.KEY_ISLAND_BRIEF_SHOW_ALARM,
-        SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER,
+        SettingsRepository.KEY_ISLAND_BRIEF_SECTION_ORDER,
+        SettingsRepository.KEY_ISLAND_BRIEF_HIDDEN_SECTIONS,
+        SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY,
+        SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME,
         SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
         SettingsRepository.KEY_ISLAND_BRIEF_EVENT_COUNT,
         SettingsRepository.KEY_ISLAND_ALARM_WINDOW_HOURS,
@@ -182,7 +183,6 @@ class BriefPlugin : BaseIslandPlugin() {
         }
         val statusIcon = settings.isIslandBatteryStatusIconEnabled()
         val iconStyle = settings.getIslandBatteryStyle() == SettingsRepository.ISLAND_BATTERY_STYLE_ICON
-        val devicesIconStyle = settings.getIslandDevicesBatteryStyle() == SettingsRepository.ISLAND_BATTERY_STYLE_ICON
         val alarmHours = if (settings.isIslandBriefShowAlarmEnabled()) settings.getIslandAlarmWindowHours() else null
         val calendarIds = settings.getStatusGlanceCalendarSelectedCalendars().mapNotNull { it.toLongOrNull() }.toSet()
         val showAllDay = settings.isStatusGlanceCalendarShowAllDayEnabled()
@@ -190,7 +190,10 @@ class BriefPlugin : BaseIslandPlugin() {
         val eventCount = settings.getIslandBriefEventCount()
         val calendarEnabled = settings.isIslandShowCalendarEnabled() &&
             context.checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
-        val twoLineHeader = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER, false)
+        val sections = BriefSection.visible(settings)
+        val phoneInSection = BriefSection.BATTERY in sections && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY, false)
+        val wifiName = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME, false)
+        val showPercentage = settings.isBatteryShowPercentageEnabled()
         val showSeconds = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS, false)
         val appSearch = settings.isIslandBriefAppSearchEnabled()
         ctx?.scope?.launch(Dispatchers.IO) {
@@ -209,7 +212,8 @@ class BriefPlugin : BaseIslandPlugin() {
                 compact = listOf(CompactCell("brief.placeholder") {}),
                 expanded = ExpandedContent { scope ->
                     BriefExpanded(
-                        scope, iconStyle, devicesIconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, twoLineHeader, showSeconds, appSearch,
+                        scope, iconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, showSeconds, appSearch,
+                        sections, phoneInSection, wifiName, showPercentage,
                         onRequestExpand = { ctx?.request?.invoke(PluginRequest.Expand(it)) },
                     ) { open ->
                         pageOpen = open
@@ -231,7 +235,6 @@ class BriefPlugin : BaseIslandPlugin() {
 private fun BriefExpanded(
     scope: IslandExpandedScope,
     iconStyle: Boolean,
-    devicesIconStyle: Boolean,
     statusIcon: Boolean,
     alarmHours: Int?,
     calendarEnabled: Boolean,
@@ -239,9 +242,12 @@ private fun BriefExpanded(
     showAllDay: Boolean,
     eventCount: Int,
     showGlow: Boolean,
-    twoLineHeader: Boolean,
     showSeconds: Boolean,
     appSearch: Boolean,
+    sections: List<BriefSection>,
+    phoneInSection: Boolean,
+    wifiName: Boolean,
+    showPercentage: Boolean,
     onRequestExpand: (String) -> Unit,
     onPageOpenChanged: ((() -> Unit)?) -> Unit,
 ) {
@@ -298,7 +304,6 @@ private fun BriefExpanded(
                     BriefPage.Overview -> PullToSearch(searchAllowed, scope, searchMorph, leaving = transition.targetState == EnterExitState.PostExit, onOpen = { page = BriefPage.Search }) { BriefOverview(
                         scope = scope,
                         iconStyle = iconStyle,
-                        devicesIconStyle = devicesIconStyle,
                         statusIcon = statusIcon,
                         alarmHours = alarmHours,
                         calendarEnabled = calendarEnabled,
@@ -306,7 +311,10 @@ private fun BriefExpanded(
                         showAllDay = showAllDay,
                         eventCount = eventCount,
                         media = media,
-                        twoLineHeader = twoLineHeader,
+                        sections = sections,
+                        phoneInSection = phoneInSection,
+                        wifiName = wifiName,
+                        showPercentage = showPercentage,
                         showSeconds = showSeconds,
                         onEventClick = { page = BriefPage.Event(it) },
                         onPlayerClick = { IslandMediaState.expandPlayer?.invoke() },
@@ -470,7 +478,6 @@ private fun openEvent(context: Context, event: UpcomingCalendarEvent) {
 private fun BriefOverview(
     scope: IslandExpandedScope,
     iconStyle: Boolean,
-    devicesIconStyle: Boolean,
     statusIcon: Boolean,
     alarmHours: Int?,
     calendarEnabled: Boolean,
@@ -478,7 +485,10 @@ private fun BriefOverview(
     showAllDay: Boolean,
     eventCount: Int,
     media: MediaSnapshot?,
-    twoLineHeader: Boolean,
+    sections: List<BriefSection>,
+    phoneInSection: Boolean,
+    wifiName: Boolean,
+    showPercentage: Boolean,
     showSeconds: Boolean,
     onEventClick: (UpcomingCalendarEvent) -> Unit,
     onPlayerClick: () -> Unit,
@@ -568,115 +578,80 @@ private fun BriefOverview(
     }
 
     val artwork = remember(media?.artwork) { media?.artwork?.asImageBitmap() }
+    val macEntry = allItemEntries.firstOrNull { it.item.key == AirSyncLink.DEVICE_ITEM_KEY }
+    val tiles = remember(devices, battery, batteryColor, phoneInSection) {
+        val phone = battery?.takeIf { phoneInSection }?.let {
+            BriefDevice(BluetoothDeviceOrder.PHONE, R.drawable.rounded_mobile_24, it.level, it.charging, it.limited, batteryColor)
+        }
+        BluetoothDeviceOrder.apply(context, listOfNotNull(phone) + devices) { it.key }.take(timeSettings.getBatteryWidgetMaxDevices())
+    }
+    val batteryShown = BriefSection.BATTERY in sections && tiles.isNotEmpty()
+    val hasMacTile = batteryShown && tiles.any { it.key == BluetoothDeviceOrder.MAC }
+    val moreItems = remember(itemEntries, hasMacTile, signal != null, sound != null, accent) { itemEntries.filter {
+        !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) &&
+            !(signal != null && it.item.key == SignalPlugin.KEY) &&
+            !(sound != null && it.item.key == SoundModePlugin.ITEM_KEY) &&
+            it.item.key != NotificationsPlugin.ITEM_KEY
+    }.map { entry ->
+        BriefCarouselItem(entry.item.key, { onItemClick(entry) }, entry.item.accent ?: accent) {
+            entry.item.compact.forEach { it.content() }
+        }
+    } }
+    SideEffect { BriefMore.items = moreItems }
+    DisposableEffect(Unit) { onDispose { BriefMore.clear() } }
+
     Box(propagateMinConstraints = true) {
-        
         Column(Modifier.fillMaxWidth().padding(spec.expandedOutset).padding(bottom = spec.expandedBottomPadding)) {
             Spacer(Modifier.height(spec.expandedTopPadding))
-            val headerPadding = spec.expandedPadding + spec.expandedCorner * 0.35f
-            scope.CameraRow(
-                start = {
-                    Row(
-                        modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(10.dp)).clickable(onClick = openClock).padding(vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RollingText(time, style = IslandTextStyles.title.copy(fontSize = 20.sp))
-                        if (!twoLineHeader) {
-                            Spacer(Modifier.width(8.dp))
-                            Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                        }
-                    }
-                },
-                end = {
-                    if (!twoLineHeader) {
-                        alarm?.let {
-                            BriefAlarmChip(NextAlarm.format(context, it.triggerTime, withPeriod = false), accent)
-                        }
-                    }
-                    sound?.let {
-                        IslandIcon(it.ringerIcon, tint = accent, size = 18.dp)
-                    }
-                    signal?.let {
-                        SignalIndicator(
-                            it.wifiLevel,
-                            it.mobileLevel,
-                            accent,
-                            it.label,
-                            modifier =
-                                Modifier
-                                    .clip(CircleShape)
-                                    .clickable {
-                                        IslandHaptics.button(context)
-                                        scope.collapse()
-                                        runCatching {
-                                            context.startActivity(
-                                                Intent("android.settings.panel.action.INTERNET_CONNECTIVITY")
-                                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                                            )
-                                        }
-                                    }.padding(horizontal = 4.dp, vertical = 2.dp),
+            val shownBattery = battery?.takeUnless { phoneInSection }
+            BriefHeader(
+                scope = scope,
+                time = time,
+                date = date,
+                accent = accent,
+                alarm = alarm?.let { NextAlarm.format(context, it.triggerTime, withPeriod = false) },
+                sound = sound,
+                signal = signal,
+                battery = shownBattery,
+                batteryColor = batteryColor,
+                iconStyle = iconStyle,
+                statusIcon = statusIcon,
+                wifiName = wifiName,
+                onClockClick = openClock,
+                onSignalClick = {
+                    IslandHaptics.button(context)
+                    scope.collapse()
+                    runCatching {
+                        context.startActivity(
+                            Intent("android.settings.panel.action.INTERNET_CONNECTIVITY")
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                         )
-                    }
-                    if (battery != null) {
-                        if (iconStyle) {
-                            BatteryGlyph(battery.level, batteryColor, showLevel = true, charging = battery.charging && statusIcon, powerSave = battery.powerSave && statusIcon, limited = battery.limited && statusIcon)
-                        } else {
-                            BatteryRing(battery.level, batteryColor, showLevel = true, charging = battery.charging && statusIcon, powerSave = battery.powerSave && statusIcon, limited = battery.limited && statusIcon)
-                        }
                     }
                 },
             )
 
-            if (twoLineHeader) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = headerPadding).padding(top = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(10.dp)).clickable(onClick = openClock))
-                    Spacer(Modifier.weight(1f))
-                    alarm?.let { BriefAlarmChip(NextAlarm.format(context, it.triggerTime, withPeriod = false), accent) }
-                    sound?.takeIf { it.modeName != null }?.let {
-                        Spacer(Modifier.width(8.dp))
-                        BriefModeLabel(it, accent)
-                    }
-                }
-            } else {
-                sound?.takeIf { it.modeName != null }?.let {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = headerPadding).padding(top = 2.dp),
-                        horizontalArrangement = Arrangement.End,
-                    ) {
-                        BriefModeLabel(it, accent)
-                    }
-                }
-            }
-
             val blockPadding = sidePadding
-            val macEntry = allItemEntries.firstOrNull { it.item.key == AirSyncLink.DEVICE_ITEM_KEY }
-            val hasMacTile = devices.any { it.key == BluetoothDeviceOrder.MAC }
-            val carouselItems = itemEntries.filter {
-                !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) &&
-                    !(signal != null && it.item.key == SignalPlugin.KEY) &&
-                    !(sound != null && it.item.key == SoundModePlugin.ITEM_KEY)
-            }.map { entry ->
-                BriefCarouselItem(entry.item.key, { onItemClick(entry) }, entry.item.accent ?: accent) {
-                    entry.item.compact.forEach { it.content() }
-                }
-            } + devices.map { device ->
-                val open = macEntry?.takeIf { device.key == BluetoothDeviceOrder.MAC }?.let { entry -> { onItemClick(entry) } }
-                BriefCarouselItem(device.key, open) {
-                    IslandIcon(device.iconRes, tint = accent, size = 18.dp)
-                    Spacer(Modifier.width(6.dp))
-                    if (devicesIconStyle) {
-                        BatteryGlyph(device.level, accent, showLevel = true)
-                    } else {
-                        BatteryRing(device.level, accent, showLevel = true)
-                    }
-                }
-            }
-            val itemsBlock: @Composable () -> Unit = {
-                if (carouselItems.isNotEmpty()) {
+            val batteryBlock: @Composable () -> Unit = {
+                if (batteryShown) {
                     Spacer(Modifier.height(12.dp))
-                    BriefItemsCarousel(carouselItems, spec.compactHeight, Modifier.padding(horizontal = blockPadding))
+                    BriefBatterySection(
+                        devices = tiles,
+                        accent = accent,
+                        showPercentage = showPercentage,
+                        onClick = { device ->
+                            IslandHaptics.button(context)
+                            val mac = macEntry?.takeIf { device.key == BluetoothDeviceOrder.MAC }
+                            if (mac != null) {
+                                onItemClick(mac)
+                            } else {
+                                scope.collapse()
+                                runCatching {
+                                    context.startActivity(Intent(context, BatteryDetailsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                }
+                            }
+                        },
+                        modifier = Modifier.padding(horizontal = blockPadding),
+                    )
                 }
             }
             val cardsBlock: @Composable () -> Unit = {
@@ -701,24 +676,23 @@ private fun BriefOverview(
                     }
                 }
             }
-            val playerBlock: @Composable () -> Unit = {
-                if (media != null) {
-                    Spacer(Modifier.height(8.dp))
-                    BriefPlayer(media, artwork, onPlayerClick, Modifier.padding(horizontal = blockPadding))
-                }
-            }
-            itemsBlock()
             if (spec.landscape) {
+                if (BriefSection.BATTERY in sections) batteryBlock()
                 val landscapeItems = buildList<@Composable () -> Unit> {
-                    remoteCards.forEach { card ->
-                        add { RemoteBriefCardRow(card, { if (card.hasPage) onCardClick(card.key) }) }
-                    }
-                    if (calendarEnabled) {
-                        val list = events
-                        when {
-                            list == null -> Unit
-                            list.isEmpty() -> add { TranslatableText(R.string.island_brief_no_events, style = IslandTextStyles.body) }
-                            else -> add { BriefEventList(list, now, accent, timeSettings, onEventClick) }
+                    sections.forEach { section ->
+                        when (section) {
+                            BriefSection.BATTERY -> Unit
+                            BriefSection.CARDS -> remoteCards.forEach { card ->
+                                add { RemoteBriefCardRow(card, { if (card.hasPage) onCardClick(card.key) }) }
+                            }
+                            BriefSection.CALENDAR -> if (calendarEnabled) {
+                                val list = events
+                                when {
+                                    list == null -> Unit
+                                    list.isEmpty() -> add { TranslatableText(R.string.island_brief_no_events, style = IslandTextStyles.body) }
+                                    else -> add { BriefEventList(list, now, accent, timeSettings, onEventClick) }
+                                }
+                            }
                         }
                     }
                 }
@@ -730,22 +704,20 @@ private fun BriefOverview(
                         columnGap = 8.dp,
                     ) { landscapeItems.forEach { it() } }
                 }
-                playerBlock()
             } else {
-                cardsBlock()
-                calendarBlock()
-                playerBlock()
+                sections.forEach { section ->
+                    when (section) {
+                        BriefSection.BATTERY -> batteryBlock()
+                        BriefSection.CARDS -> cardsBlock()
+                        BriefSection.CALENDAR -> calendarBlock()
+                    }
+                }
+            }
+            if (media != null) {
+                Spacer(Modifier.height(8.dp))
+                BriefPlayer(media, artwork, onPlayerClick, Modifier.padding(horizontal = blockPadding))
             }
         }
-    }
-}
-
-@Composable
-private fun BriefModeLabel(status: SoundStatus, accent: Color) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(status.modeName.orEmpty(), style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Spacer(Modifier.width(4.dp))
-        IslandIcon(status.modeIcon, tint = accent, size = 16.dp)
     }
 }
 
@@ -924,8 +896,6 @@ private fun isSameDay(a: Long, b: Long): Boolean {
         ca.get(java.util.Calendar.DAY_OF_YEAR) == cb.get(java.util.Calendar.DAY_OF_YEAR)
 }
 
-private data class BriefDevice(val key: String, val iconRes: Int, val level: Int)
-
 private object BriefDevicesCache {
     @Volatile
     var devices: List<BriefDevice> = emptyList()
@@ -961,7 +931,7 @@ private fun readDevices(context: Context): List<BriefDevice> {
         settings.getBoolean(SettingsRepository.KEY_AIRSYNC_MAC_CONNECTED) &&
         macLevel >= 0
     ) {
-        devices += BriefDevice(BluetoothDeviceOrder.MAC, R.drawable.rounded_laptop_mac_24, macLevel)
+        devices += BriefDevice(BluetoothDeviceOrder.MAC, R.drawable.rounded_laptop_mac_24, macLevel, settings.getBoolean(SettingsRepository.KEY_MAC_BATTERY_IS_CHARGING))
     }
     val hasPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
         context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
@@ -976,22 +946,7 @@ private fun readDevices(context: Context): List<BriefDevice> {
             }
         }
     }
-    return BluetoothDeviceOrder.apply(context, devices) { it.key }.take(settings.getBatteryWidgetMaxDevices())
-}
-
-@Composable
-private fun BriefAlarmChip(time: String, accent: Color) {
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(islandSectionBackground(accent))
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IslandIcon(R.drawable.rounded_alarm_24, tint = accent, size = 16.dp)
-        Spacer(Modifier.width(4.dp))
-        Text(time, style = IslandTextStyles.compact.copy(fontSize = 13.sp))
-    }
+    return devices
 }
 
 @Composable

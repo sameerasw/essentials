@@ -2099,4 +2099,8 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Seccions</string>
+    <string name="island_brief_section_cards">Targetes de connectors</string>
+    <string name="island_brief_phone_battery_title">Bateria del telèfon amb les dels dispositius</string>
+    <string name="island_brief_wifi_name_title">Mostra el nom de la Wi-Fi</string>
 </resources>

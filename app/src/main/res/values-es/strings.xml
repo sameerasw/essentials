@@ -1861,7 +1861,6 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_section_experimental">Experimental</string>
     <string name="island_section_placement">Posicion</string>
     <string name="island_brief_show_alarm_title">Mostrar las siguientes alarmas</string>
-    <string name="island_brief_two_line_header_title">Encabezado de 2 líneas</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="diy_volume_channel_alarm">Alarmas</string>
     <string name="island_launcher_mode_title">Launcher</string>
@@ -2651,4 +2650,8 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
     <string name="btn_wallpaper_both">Ambos</string>
+    <string name="island_brief_sections_title">Secciones</string>
+    <string name="island_brief_section_cards">Tarjetas de complementos</string>
+    <string name="island_brief_phone_battery_title">Batería del teléfono con las de dispositivos</string>
+    <string name="island_brief_wifi_name_title">Mostrar nombre de la red Wi-Fi</string>
 </resources>
