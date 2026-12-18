@@ -2195,4 +2195,6 @@
     <string name="island_brief_section_cards">Eklenti kartları</string>
     <string name="island_brief_phone_battery_title">Telefon pili cihaz pilleri arasında</string>
     <string name="island_brief_wifi_name_title">Wi-Fi adını göster</string>
+    <string name="island_brief_carousel_prefers_title">Özet döngüsü tercihi</string>
+    <string name="island_brief_carousel_last">Son</string>
 </resources>

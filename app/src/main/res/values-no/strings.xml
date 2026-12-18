@@ -2066,4 +2066,6 @@
     <string name="island_brief_section_cards">Programtilleggskort</string>
     <string name="island_brief_phone_battery_title">Telefonbatteriet blant enhetsbatteriene</string>
     <string name="island_brief_wifi_name_title">Vis Wi-Fi-navn</string>
+    <string name="island_brief_carousel_prefers_title">Oversiktskarusellen foretrekker</string>
+    <string name="island_brief_carousel_last">Siste</string>
 </resources>

@@ -1959,4 +1959,6 @@
     <string name="island_brief_section_cards">ප්ලගින කාඩ්පත්</string>
     <string name="island_brief_phone_battery_title">උපාංග බැටරි අතර දුරකථන බැටරිය</string>
     <string name="island_brief_wifi_name_title">Wi-Fi නම පෙන්වන්න</string>
+    <string name="island_brief_carousel_prefers_title">සාරාංශ කැරොසලයේ මනාපය</string>
+    <string name="island_brief_carousel_last">අවසන්</string>
 </resources>

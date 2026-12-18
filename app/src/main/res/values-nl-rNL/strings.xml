@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">Plug-inkaarten</string>
     <string name="island_brief_phone_battery_title">Telefoonbatterij bij apparaatbatterijen</string>
     <string name="island_brief_wifi_name_title">Wi-Fi-naam tonen</string>
+    <string name="island_brief_carousel_prefers_title">Voorkeur van overzichtscarrousel</string>
+    <string name="island_brief_carousel_last">Laatste</string>
 </resources>

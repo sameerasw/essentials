@@ -717,4 +717,6 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_brief_section_cards">Kartu plugin</string>
     <string name="island_brief_phone_battery_title">Baterai ponsel di baterai perangkat</string>
     <string name="island_brief_wifi_name_title">Tampilkan nama Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Preferensi carousel ringkasan</string>
+    <string name="island_brief_carousel_last">Terakhir</string>
 </resources>

@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">Inprop-kaarte</string>
     <string name="island_brief_phone_battery_title">Foonbattery by toestelbatterye</string>
     <string name="island_brief_wifi_name_title">Wys Wi-Fi-naam</string>
+    <string name="island_brief_carousel_prefers_title">Brief-karrousel verkies</string>
+    <string name="island_brief_carousel_last">Laaste</string>
 </resources>

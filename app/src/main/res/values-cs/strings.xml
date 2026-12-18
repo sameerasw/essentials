@@ -1946,4 +1946,6 @@
     <string name="island_brief_section_cards">Karty pluginů</string>
     <string name="island_brief_phone_battery_title">Baterie telefonu mezi bateriemi zařízení</string>
     <string name="island_brief_wifi_name_title">Zobrazit název Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Karusel přehledu upřednostňuje</string>
+    <string name="island_brief_carousel_last">Poslední</string>
 </resources>

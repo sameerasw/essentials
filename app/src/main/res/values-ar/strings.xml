@@ -4268,4 +4268,6 @@
     <string name="island_brief_section_cards">بطاقات الإضافات</string>
     <string name="island_brief_phone_battery_title">بطارية الهاتف ضمن بطاريات الأجهزة</string>
     <string name="island_brief_wifi_name_title">إظهار اسم شبكة Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">تفضيل شريط الملخّص</string>
+    <string name="island_brief_carousel_last">الأخير</string>
 </resources>

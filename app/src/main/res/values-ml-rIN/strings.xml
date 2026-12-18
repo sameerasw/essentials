@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">പ്ലഗിൻ കാർഡുകൾ</string>
     <string name="island_brief_phone_battery_title">ഉപകരണ ബാറ്ററിയിൽ ഫോൺ ബാറ്ററി</string>
     <string name="island_brief_wifi_name_title">Wi-Fi പേര് കാണിക്കുക</string>
+    <string name="island_brief_carousel_prefers_title">ബ്രീഫ് കറൗസലിന്റെ മുൻഗണന</string>
+    <string name="island_brief_carousel_last">അവസാനത്തേത്</string>
 </resources>

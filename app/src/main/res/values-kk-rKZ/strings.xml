@@ -4483,4 +4483,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_brief_section_cards">Плагин карталары</string>
     <string name="island_brief_phone_battery_title">Телефон батареясы құрылғы батареяларымен</string>
     <string name="island_brief_wifi_name_title">Wi-Fi атауын көрсету</string>
+    <string name="island_brief_carousel_prefers_title">Шолу каруселінің басымдығы</string>
+    <string name="island_brief_carousel_last">Соңғы</string>
 </resources>

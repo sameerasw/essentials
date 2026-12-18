@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">플러그인 카드</string>
     <string name="island_brief_phone_battery_title">기기 배터리에 휴대전화 배터리 표시</string>
     <string name="island_brief_wifi_name_title">Wi-Fi 이름 표시</string>
+    <string name="island_brief_carousel_prefers_title">브리프 캐러셀 우선 표시</string>
+    <string name="island_brief_carousel_last">마지막</string>
 </resources>

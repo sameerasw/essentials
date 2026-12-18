@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">プラグインカード</string>
     <string name="island_brief_phone_battery_title">デバイスのバッテリーに電話を含める</string>
     <string name="island_brief_wifi_name_title">Wi-Fi名を表示</string>
+    <string name="island_brief_carousel_prefers_title">ブリーフのカルーセルの優先表示</string>
+    <string name="island_brief_carousel_last">前回</string>
 </resources>

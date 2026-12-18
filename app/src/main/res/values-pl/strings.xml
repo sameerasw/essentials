@@ -2149,4 +2149,6 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_brief_section_cards">Karty wtyczek</string>
     <string name="island_brief_phone_battery_title">Bateria telefonu wśród baterii urządzeń</string>
     <string name="island_brief_wifi_name_title">Pokaż nazwę Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Karuzela skrótu preferuje</string>
+    <string name="island_brief_carousel_last">Ostatnio używane</string>
 </resources>

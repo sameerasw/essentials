@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">செருகுநிரல் அட்டைகள்</string>
     <string name="island_brief_phone_battery_title">சாதன பேட்டரிகளில் ஃபோன் பேட்டரி</string>
     <string name="island_brief_wifi_name_title">Wi-Fi பெயரைக் காட்டு</string>
+    <string name="island_brief_carousel_prefers_title">சுருக்கச் சுழல்பட்டையின் விருப்பம்</string>
+    <string name="island_brief_carousel_last">கடைசி</string>
 </resources>

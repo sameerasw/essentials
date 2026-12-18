@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">Liitännäiskortit</string>
     <string name="island_brief_phone_battery_title">Puhelimen akku laiteakkujen joukossa</string>
     <string name="island_brief_wifi_name_title">Näytä Wi-Fi-verkon nimi</string>
+    <string name="island_brief_carousel_prefers_title">Koosteen karuselli suosii</string>
+    <string name="island_brief_carousel_last">Viimeisin</string>
 </resources>

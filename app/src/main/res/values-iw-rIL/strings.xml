@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">כרטיסי תוספים</string>
     <string name="island_brief_phone_battery_title">סוללת הטלפון בין סוללות המכשירים</string>
     <string name="island_brief_wifi_name_title">הצגת שם ה-Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">העדפת הקרוסלה בתקציר</string>
+    <string name="island_brief_carousel_last">אחרון</string>
 </resources>

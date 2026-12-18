@@ -598,7 +598,10 @@ private fun BriefOverview(
         }
     } }
     SideEffect { BriefMore.items = moreItems }
-    DisposableEffect(Unit) { onDispose { BriefMore.clear() } }
+    DisposableEffect(Unit) {
+        BriefMore.open = timeSettings.isIslandBriefCarouselOpensHidden()
+        onDispose { BriefMore.clear() }
+    }
 
     Box(propagateMinConstraints = true) {
         Column(Modifier.fillMaxWidth().padding(spec.expandedOutset).padding(bottom = spec.expandedBottomPadding)) {

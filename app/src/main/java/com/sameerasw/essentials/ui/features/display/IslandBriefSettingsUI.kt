@@ -46,6 +46,7 @@ import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.features.display.sheets.IslandModeDropdownItem
 import com.sameerasw.essentials.ui.features.display.sheets.IslandPrefToggle
 import com.sameerasw.essentials.ui.features.display.sheets.IslandVisibilityOptions
 import com.sameerasw.essentials.ui.modifiers.highlight
@@ -69,6 +70,7 @@ fun IslandBriefSettingsUI(
     val context = LocalContext.current
     val settings = remember { SettingsRepository(context) }
     var wifiName by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME, false)) }
+    var carouselPrefers by remember { mutableStateOf(settings.getIslandBriefCarouselPrefers()) }
     var requestingLocation by remember { mutableStateOf(false) }
 
     if (requestingLocation) {
@@ -143,6 +145,21 @@ fun IslandBriefSettingsUI(
                     }
                 },
                 modifier = Modifier.highlight("island_brief_wifi_name", highlightSetting),
+            )
+            IslandModeDropdownItem(
+                iconRes = R.drawable.rounded_add_24,
+                title = stringResource(R.string.island_brief_carousel_prefers_title),
+                selected = carouselPrefers,
+                options = listOf(
+                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_LAST to stringResource(R.string.island_brief_carousel_last),
+                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS to stringResource(R.string.island_section_notifications),
+                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_HIDDEN to stringResource(R.string.island_notif_lock_hidden_title),
+                ),
+                onSelected = {
+                    carouselPrefers = it
+                    settings.setIslandBriefCarouselPrefers(it)
+                },
+                modifier = Modifier.highlight("island_brief_carousel_prefers", highlightSetting),
             )
             ConfigSliderItem(
                 modifier = Modifier.whatsNewSetting("island_brief_event_count").highlight("island_brief_event_count_title", highlightSetting),

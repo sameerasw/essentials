@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.ui.IslandHaptics
 import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.island.ui.components.IslandIcon
@@ -67,6 +68,7 @@ internal fun BriefMoreRow(
         IslandHaptics.button(context)
         onInteraction()
         BriefMore.open = value
+        SettingsRepository(context).putBoolean(SettingsRepository.KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN, value)
     }
 
     Row(horizontalArrangement = Arrangement.spacedBy(Gap), verticalAlignment = Alignment.CenterVertically) {

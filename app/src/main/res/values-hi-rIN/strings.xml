@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">प्लगइन कार्ड</string>
     <string name="island_brief_phone_battery_title">डिवाइस बैटरी में फ़ोन की बैटरी</string>
     <string name="island_brief_wifi_name_title">Wi-Fi का नाम दिखाएँ</string>
+    <string name="island_brief_carousel_prefers_title">ब्रीफ़ कैरोसेल की प्राथमिकता</string>
+    <string name="island_brief_carousel_last">पिछला</string>
 </resources>

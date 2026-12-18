@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">Targetes de connectors</string>
     <string name="island_brief_phone_battery_title">Bateria del telèfon amb les dels dispositius</string>
     <string name="island_brief_wifi_name_title">Mostra el nom de la Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Preferència del carrusel del resum</string>
+    <string name="island_brief_carousel_last">Últim</string>
 </resources>

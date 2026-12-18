@@ -1982,4 +1982,6 @@
     <string name="island_brief_section_cards">外掛程式卡片</string>
     <string name="island_brief_phone_battery_title">將手機電量放入裝置電量</string>
     <string name="island_brief_wifi_name_title">顯示 Wi-Fi 名稱</string>
+    <string name="island_brief_carousel_prefers_title">摘要輪播優先顯示</string>
+    <string name="island_brief_carousel_last">上次</string>
 </resources>

@@ -1979,4 +1979,6 @@
     <string name="island_brief_section_cards">Κάρτες προσθέτων</string>
     <string name="island_brief_phone_battery_title">Μπαταρία τηλεφώνου στις μπαταρίες συσκευών</string>
     <string name="island_brief_wifi_name_title">Εμφάνιση ονόματος Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Προτίμηση καρουζέλ σύνοψης</string>
+    <string name="island_brief_carousel_last">Τελευταίο</string>
 </resources>

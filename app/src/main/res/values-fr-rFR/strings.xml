@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">Cartes des plugins</string>
     <string name="island_brief_phone_battery_title">Batterie du téléphone avec celles des appareils</string>
     <string name="island_brief_wifi_name_title">Afficher le nom du Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Le carrousel du résumé privilégie</string>
+    <string name="island_brief_carousel_last">Dernier</string>
 </resources>

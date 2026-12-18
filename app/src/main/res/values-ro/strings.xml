@@ -1941,4 +1941,6 @@
     <string name="island_brief_section_cards">Carduri de pluginuri</string>
     <string name="island_brief_phone_battery_title">Bateria telefonului lângă cele ale dispozitivelor</string>
     <string name="island_brief_wifi_name_title">Afișează numele Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Caruselul rezumatului preferă</string>
+    <string name="island_brief_carousel_last">Ultimul</string>
 </resources>

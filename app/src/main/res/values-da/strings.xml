@@ -1941,4 +1941,6 @@
     <string name="island_brief_section_cards">Pluginkort</string>
     <string name="island_brief_phone_battery_title">Telefonens batteri blandt enhedsbatterier</string>
     <string name="island_brief_wifi_name_title">Vis Wi-Fi-navn</string>
+    <string name="island_brief_carousel_prefers_title">Oversigtens karrusel foretrækker</string>
+    <string name="island_brief_carousel_last">Seneste</string>
 </resources>

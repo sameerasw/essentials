@@ -165,6 +165,7 @@ object SharedSettingSchema {
                 "signal_network_modes" to CsvList(networkTypes),
                 "priority_order" to CsvList(islandEntries + IslandPriorityEntries.HIDE_LINE),
                 "hidden_entries" to CsvList(islandEntries),
+                "brief_carousel_prefers" to choice("last", "notifications", "hidden"),
                 "brief_section_order" to CsvList(briefSections),
                 "brief_hidden_sections" to CsvList(briefSections),
             ) +

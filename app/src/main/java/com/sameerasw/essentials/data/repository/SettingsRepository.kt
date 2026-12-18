@@ -895,6 +895,11 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_HIDDEN_SECTIONS = "island_brief_hidden_sections"
         const val KEY_ISLAND_BRIEF_PHONE_BATTERY = "island_brief_phone_battery"
         const val KEY_ISLAND_BRIEF_WIFI_NAME = "island_brief_wifi_name"
+        const val KEY_ISLAND_BRIEF_CAROUSEL_PREFERS = "island_brief_carousel_prefers"
+        const val KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN = "island_brief_carousel_last_hidden"
+        const val ISLAND_BRIEF_CAROUSEL_LAST = "last"
+        const val ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS = "notifications"
+        const val ISLAND_BRIEF_CAROUSEL_HIDDEN = "hidden"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
         const val KEY_MEDIA_CHIP_ENABLED = "media_chip_enabled"
@@ -5115,6 +5120,15 @@ class SettingsRepository(
     fun getIslandBriefHiddenSections(): Set<String> =
         getString(KEY_ISLAND_BRIEF_HIDDEN_SECTIONS, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
     fun setIslandBriefHiddenSections(ids: Set<String>) = putString(KEY_ISLAND_BRIEF_HIDDEN_SECTIONS, ids.joinToString(","))
+
+    fun getIslandBriefCarouselPrefers(): String =
+        getString(KEY_ISLAND_BRIEF_CAROUSEL_PREFERS, null) ?: ISLAND_BRIEF_CAROUSEL_LAST
+    fun setIslandBriefCarouselPrefers(value: String) = putString(KEY_ISLAND_BRIEF_CAROUSEL_PREFERS, value)
+    fun isIslandBriefCarouselOpensHidden(): Boolean = when (getIslandBriefCarouselPrefers()) {
+        ISLAND_BRIEF_CAROUSEL_HIDDEN -> true
+        ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS -> false
+        else -> getBoolean(KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN, false)
+    }
 
     fun getIslandBriefEventCount(): Int = getInt(KEY_ISLAND_BRIEF_EVENT_COUNT, 1).coerceIn(1, 5)
     fun setIslandBriefEventCount(count: Int) = putInt(KEY_ISLAND_BRIEF_EVENT_COUNT, count)

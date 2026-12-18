@@ -2826,4 +2826,6 @@
     <string name="island_brief_section_cards">Карточки плагинов</string>
     <string name="island_brief_phone_battery_title">Батарея телефона среди батарей устройств</string>
     <string name="island_brief_wifi_name_title">Показывать имя сети Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Приоритет карусели сводки</string>
+    <string name="island_brief_carousel_last">Последнее</string>
 </resources>

@@ -1941,4 +1941,6 @@
     <string name="island_brief_section_cards">Insticksmodulkort</string>
     <string name="island_brief_phone_battery_title">Telefonens batteri bland enhetsbatterier</string>
     <string name="island_brief_wifi_name_title">Visa Wi-Fi-namn</string>
+    <string name="island_brief_carousel_prefers_title">Översiktens karusell föredrar</string>
+    <string name="island_brief_carousel_last">Senaste</string>
 </resources>

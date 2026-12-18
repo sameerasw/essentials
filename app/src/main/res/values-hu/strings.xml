@@ -2028,4 +2028,6 @@
     <string name="island_brief_section_cards">Bővítménykártyák</string>
     <string name="island_brief_phone_battery_title">Telefon akkumulátora az eszközök között</string>
     <string name="island_brief_wifi_name_title">Wi-Fi nevének megjelenítése</string>
+    <string name="island_brief_carousel_prefers_title">Az összefoglaló körhintájának elsőbbsége</string>
+    <string name="island_brief_carousel_last">Utolsó</string>
 </resources>

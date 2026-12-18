@@ -2805,4 +2805,6 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_brief_section_cards">Thẻ plugin</string>
     <string name="island_brief_phone_battery_title">Pin điện thoại trong pin thiết bị</string>
     <string name="island_brief_wifi_name_title">Hiện tên Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Băng chuyền tóm tắt ưu tiên</string>
+    <string name="island_brief_carousel_last">Lần trước</string>
 </resources>

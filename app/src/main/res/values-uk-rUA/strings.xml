@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">Картки плагінів</string>
     <string name="island_brief_phone_battery_title">Батарея телефону серед батарей пристроїв</string>
     <string name="island_brief_wifi_name_title">Показувати назву Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Пріоритет каруселі зведення</string>
+    <string name="island_brief_carousel_last">Останнє</string>
 </resources>

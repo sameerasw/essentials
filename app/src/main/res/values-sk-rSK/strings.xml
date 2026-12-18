@@ -2194,4 +2194,6 @@
     <string name="island_brief_section_cards">Karty doplnkov</string>
     <string name="island_brief_phone_battery_title">Batéria telefónu medzi batériami zariadení</string>
     <string name="island_brief_wifi_name_title">Zobraziť názov Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Karusel prehľadu uprednostňuje</string>
+    <string name="island_brief_carousel_last">Posledné</string>
 </resources>

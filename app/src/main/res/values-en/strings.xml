@@ -1951,4 +1951,6 @@
     <string name="island_brief_section_cards">Plugin cards</string>
     <string name="island_brief_phone_battery_title">Phone battery in device battery</string>
     <string name="island_brief_wifi_name_title">Show Wi-Fi name</string>
+    <string name="island_brief_carousel_prefers_title">Brief carousel prefers</string>
+    <string name="island_brief_carousel_last">Last</string>
 </resources>

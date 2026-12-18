@@ -2654,4 +2654,6 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_brief_section_cards">Tarjetas de complementos</string>
     <string name="island_brief_phone_battery_title">Batería del teléfono con las de dispositivos</string>
     <string name="island_brief_wifi_name_title">Mostrar nombre de la red Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">El carrusel del resumen prefiere</string>
+    <string name="island_brief_carousel_last">Último</string>
 </resources>
