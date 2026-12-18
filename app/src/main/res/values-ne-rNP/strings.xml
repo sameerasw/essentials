@@ -2196,4 +2196,5 @@
     <string name="island_brief_wifi_name_title">Wi-Fi को नाम देखाउनुहोस्</string>
     <string name="island_brief_carousel_prefers_title">ब्रिफ क्यारोसेलको प्राथमिकता</string>
     <string name="island_brief_carousel_last">अन्तिम</string>
+    <string name="island_brief_wide_font_title">चौडा फन्ट</string>
 </resources>

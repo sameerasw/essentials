@@ -2656,4 +2656,5 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_brief_wifi_name_title">Mostrar nombre de la red Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">El carrusel del resumen prefiere</string>
     <string name="island_brief_carousel_last">Último</string>
+    <string name="island_brief_wide_font_title">Fuente ancha</string>
 </resources>

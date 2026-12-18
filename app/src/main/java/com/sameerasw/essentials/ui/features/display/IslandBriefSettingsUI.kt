@@ -107,6 +107,12 @@ fun IslandBriefSettingsUI(
                 iconRes = R.drawable.rounded_schedule_24,
                 title = stringResource(R.string.island_time_show_seconds_title),
             )
+            IslandPrefToggle(
+                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT,
+                iconRes = R.drawable.rounded_format_size_24,
+                title = stringResource(R.string.island_brief_wide_font_title),
+                modifier = Modifier.highlight("island_brief_wide_font", highlightSetting),
+            )
             IconToggleItem(
                 iconRes = R.drawable.rounded_search_24,
                 title = stringResource(R.string.island_brief_app_search_title),

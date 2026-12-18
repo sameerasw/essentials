@@ -1948,4 +1948,5 @@
     <string name="island_brief_wifi_name_title">Zobrazit název Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Karusel přehledu upřednostňuje</string>
     <string name="island_brief_carousel_last">Poslední</string>
+    <string name="island_brief_wide_font_title">Široké písmo</string>
 </resources>

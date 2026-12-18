@@ -26,6 +26,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
@@ -56,11 +61,25 @@ private val WifiNameMaxWidth = 104.dp
 private const val CLOCK_SIZE = 46f
 private const val CLOCK_SECONDS_SIZE = 36f
 
+@OptIn(ExperimentalTextApi::class)
+private val WideClockFont = FontFamily(
+    Font(
+        R.font.google_sans_flex,
+        weight = FontWeight.ExtraLight,
+        variationSettings = FontVariation.Settings(
+            FontVariation.width(125f),
+            FontVariation.weight(200),
+            FontVariation.Setting("ROND", 100f),
+        ),
+    ),
+)
+
 @Composable
 internal fun BriefHeader(
     scope: IslandExpandedScope,
     time: String,
     seconds: Boolean,
+    wideFont: Boolean,
     date: String,
     accent: Color,
     alarm: String?,
@@ -93,7 +112,7 @@ internal fun BriefHeader(
                 .clickable(onClick = onClockClick),
             verticalArrangement = Arrangement.Center,
         ) {
-            BriefClock(time, if (seconds) CLOCK_SECONDS_SIZE else CLOCK_SIZE)
+            BriefClock(time, if (seconds) CLOCK_SECONDS_SIZE else CLOCK_SIZE, wideFont)
             Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (!cameraLeft && !cameraRight) Spacer(Modifier.width(spec.cameraSlotWidth))
@@ -170,10 +189,11 @@ internal fun BriefHeader(
 }
 
 @Composable
-private fun BriefClock(time: String, size: Float) {
+private fun BriefClock(time: String, size: Float, wide: Boolean) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val measurer = rememberTextMeasurer()
-        val base = IslandTextStyles.title.copy(fontSize = size.sp, lineHeight = size.sp)
+        val title = IslandTextStyles.title
+        val base = title.copy(fontSize = size.sp, lineHeight = size.sp, fontFamily = if (wide) WideClockFont else title.fontFamily, fontWeight = if (wide) FontWeight.ExtraLight else title.fontWeight)
         val natural = measurer.measure(time, base, maxLines = 1, softWrap = false).size.width
         val scale = if (natural > constraints.maxWidth && natural > 0) constraints.maxWidth.toFloat() / natural else 1f
         RollingText(time, style = base.copy(fontSize = (size * scale).sp, lineHeight = (size * scale).sp))

@@ -2196,4 +2196,5 @@
     <string name="island_brief_wifi_name_title">WLAN-Namen anzeigen</string>
     <string name="island_brief_carousel_prefers_title">Brief-Karussell bevorzugt</string>
     <string name="island_brief_carousel_last">Zuletzt</string>
+    <string name="island_brief_wide_font_title">Breite Schrift</string>
 </resources>

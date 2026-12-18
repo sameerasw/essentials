@@ -2828,4 +2828,5 @@
     <string name="island_brief_wifi_name_title">Показывать имя сети Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Приоритет карусели сводки</string>
     <string name="island_brief_carousel_last">Последнее</string>
+    <string name="island_brief_wide_font_title">Широкий шрифт</string>
 </resources>

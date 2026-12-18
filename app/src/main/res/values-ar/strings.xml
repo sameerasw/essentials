@@ -4270,4 +4270,5 @@
     <string name="island_brief_wifi_name_title">إظهار اسم شبكة Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">تفضيل شريط الملخّص</string>
     <string name="island_brief_carousel_last">الأخير</string>
+    <string name="island_brief_wide_font_title">خط عريض</string>
 </resources>

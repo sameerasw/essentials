@@ -2009,4 +2009,5 @@
     <string name="island_brief_wifi_name_title">Показувати назву Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Пріоритет каруселі зведення</string>
     <string name="island_brief_carousel_last">Останнє</string>
+    <string name="island_brief_wide_font_title">Широкий шрифт</string>
 </resources>

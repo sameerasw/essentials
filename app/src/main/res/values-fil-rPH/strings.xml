@@ -2217,4 +2217,5 @@
     <string name="island_brief_wifi_name_title">Ipakita ang pangalan ng Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Gusto ng carousel ng Brief</string>
     <string name="island_brief_carousel_last">Huli</string>
+    <string name="island_brief_wide_font_title">Malapad na font</string>
 </resources>

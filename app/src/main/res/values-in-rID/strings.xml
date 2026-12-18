@@ -2525,4 +2525,5 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_brief_wifi_name_title">Tampilkan nama Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Preferensi carousel ringkasan</string>
     <string name="island_brief_carousel_last">Terakhir</string>
+    <string name="island_brief_wide_font_title">Font lebar</string>
 </resources>

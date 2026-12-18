@@ -1943,4 +1943,5 @@
     <string name="island_brief_wifi_name_title">Näytä Wi-Fi-verkon nimi</string>
     <string name="island_brief_carousel_prefers_title">Koosteen karuselli suosii</string>
     <string name="island_brief_carousel_last">Viimeisin</string>
+    <string name="island_brief_wide_font_title">Leveä fontti</string>
 </resources>

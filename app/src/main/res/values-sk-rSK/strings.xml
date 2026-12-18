@@ -2196,4 +2196,5 @@
     <string name="island_brief_wifi_name_title">Zobraziť názov Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Karusel prehľadu uprednostňuje</string>
     <string name="island_brief_carousel_last">Posledné</string>
+    <string name="island_brief_wide_font_title">Široké písmo</string>
 </resources>

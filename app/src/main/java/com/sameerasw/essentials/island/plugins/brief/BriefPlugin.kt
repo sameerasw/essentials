@@ -176,6 +176,7 @@ class BriefPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY,
         SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME,
         SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
+        SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT,
         SettingsRepository.KEY_ISLAND_BRIEF_EVENT_COUNT,
         SettingsRepository.KEY_ISLAND_ALARM_WINDOW_HOURS,
         SettingsRepository.KEY_ISLAND_BRIEF_APP_SEARCH,
@@ -200,6 +201,7 @@ class BriefPlugin : BaseIslandPlugin() {
         val wifiName = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME, false)
         val showPercentage = settings.isBatteryShowPercentageEnabled()
         val showSeconds = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS, false)
+        val wideFont = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT, false)
         val appSearch = settings.isIslandBriefAppSearchEnabled()
         ctx?.scope?.launch(Dispatchers.IO) {
             BriefDevicesCache.dateFormat()
@@ -218,7 +220,7 @@ class BriefPlugin : BaseIslandPlugin() {
                 expanded = ExpandedContent { scope ->
                     BriefExpanded(
                         scope, iconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, showSeconds, appSearch,
-                        sections, phoneInSection, wifiName, showPercentage,
+                        sections, phoneInSection, wifiName, showPercentage, wideFont,
                         onRequestExpand = { ctx?.request?.invoke(PluginRequest.Expand(it)) },
                     ) { open ->
                         pageOpen = open
@@ -253,6 +255,7 @@ private fun BriefExpanded(
     phoneInSection: Boolean,
     wifiName: Boolean,
     showPercentage: Boolean,
+    wideFont: Boolean,
     onRequestExpand: (String) -> Unit,
     onPageOpenChanged: ((() -> Unit)?) -> Unit,
 ) {
@@ -320,6 +323,7 @@ private fun BriefExpanded(
                         phoneInSection = phoneInSection,
                         wifiName = wifiName,
                         showPercentage = showPercentage,
+                        wideFont = wideFont,
                         showSeconds = showSeconds,
                         onEventClick = { page = BriefPage.Event(it) },
                         onPlayerClick = { IslandMediaState.expandPlayer?.invoke() },
@@ -494,6 +498,7 @@ private fun BriefOverview(
     phoneInSection: Boolean,
     wifiName: Boolean,
     showPercentage: Boolean,
+    wideFont: Boolean,
     showSeconds: Boolean,
     onEventClick: (UpcomingCalendarEvent) -> Unit,
     onPlayerClick: () -> Unit,
@@ -616,6 +621,7 @@ private fun BriefOverview(
                 scope = scope,
                 time = time,
                 seconds = showSeconds,
+                wideFont = wideFont,
                 date = date,
                 accent = accent,
                 alarm = alarm?.let { NextAlarm.format(context, it.triggerTime, withPeriod = false) },

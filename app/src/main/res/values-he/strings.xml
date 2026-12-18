@@ -1943,4 +1943,5 @@
     <string name="island_brief_wifi_name_title">הצגת שם ה-Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">העדפת הקרוסלה בתקציר</string>
     <string name="island_brief_carousel_last">אחרון</string>
+    <string name="island_brief_wide_font_title">גופן רחב</string>
 </resources>
