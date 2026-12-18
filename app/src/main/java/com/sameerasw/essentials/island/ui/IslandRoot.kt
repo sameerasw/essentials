@@ -913,7 +913,7 @@ private fun IslandRootContent(
     }
     fun sideShiftPx(width: Int): Int {
         if (currentState.stage == IslandStage.Hidden) return (shiftHold[0] * (1f - widthProgress())).roundToInt()
-        shiftHold[0] = (lineShift.value + restingShiftPx()) * centering()
+        shiftHold[0] = (lineShift.value * (1f - collapse.value.coerceIn(0f, 1f)) + restingShiftPx()) * centering()
         val shift = shiftHold[0].roundToInt()
         if (currentState.stage != IslandStage.Compact || spec.growDirection != 0 || cameraSlotPx == 0) return shift
         val limit = ((width - cameraSlotPx) / 2 - CompactCellWidths.nearSide).coerceAtLeast(0)
