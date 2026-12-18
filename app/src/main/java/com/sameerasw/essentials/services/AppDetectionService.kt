@@ -23,18 +23,25 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
-import android.os.Handler
 import android.os.IBinder
-import android.os.Looper
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.services.handlers.AppFlowHandler
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class AppDetectionService : Service() {
     private lateinit var appFlowHandler: AppFlowHandler
-    private val handler = Handler(Looper.getMainLooper())
-    private var isPolling = false
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var pollJob: Job? = null
     private var lastPackageName: String? = null
 
     companion object {
@@ -120,31 +127,23 @@ class AppDetectionService : Service() {
             return START_NOT_STICKY
         }
 
-        if (!isPolling) {
-            isPolling = true
-            startPolling()
-        }
+        if (pollJob == null) startPolling()
 
         return START_STICKY
     }
 
     private fun startPolling() {
-        handler.postDelayed(
-            object : Runnable {
-                override fun run() {
-                    if (!isPolling) return
-
-                    val currentPackage = getForegroundPackage()
+        pollJob =
+            scope.launch {
+                while (isActive) {
+                    delay(POLL_INTERVAL)
+                    val currentPackage = withContext(Dispatchers.IO) { getForegroundPackage() }
                     if (currentPackage != null && currentPackage != lastPackageName) {
                         lastPackageName = currentPackage
                         appFlowHandler.onPackageChanged(currentPackage, isFromUsageStats = true)
                     }
-
-                    handler.postDelayed(this, POLL_INTERVAL)
                 }
-            },
-            POLL_INTERVAL,
-        )
+            }
     }
 
     private fun getForegroundPackage(): String? {
@@ -178,8 +177,7 @@ class AppDetectionService : Service() {
 
     override fun onDestroy() {
         isRunning = false
-        isPolling = false
-        handler.removeCallbacksAndMessages(null)
+        scope.cancel()
         try {
             unregisterReceiver(authReceiver)
         } catch (_: Exception) {
