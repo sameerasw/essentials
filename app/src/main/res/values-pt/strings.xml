@@ -2632,4 +2632,5 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="island_devices_alerts_new">Novos dispositivos</string>
     <string name="island_providers_new">Novo</string>
     <string name="island_timers_peek_on_start_title">Mostrar prévia ao iniciar</string>
+    <string name="duo_shadow_title">Sombra</string>
 </resources>

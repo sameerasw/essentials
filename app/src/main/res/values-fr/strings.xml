@@ -2261,4 +2261,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_devices_alerts_new">Nouveaux appareils</string>
     <string name="island_providers_new">Nouveau</string>
     <string name="island_timers_peek_on_start_title">Aperçu au démarrage</string>
+    <string name="duo_shadow_title">Ombre</string>
 </resources>

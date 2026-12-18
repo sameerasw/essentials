@@ -43,7 +43,7 @@ fun IslandShadowOptionsBottomSheet(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             TranslatableText(
-                stringResId = R.string.island_shadow_title,
+                stringResId = if (showWhen) R.string.island_shadow_title else R.string.duo_shadow_title,
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(start = 8.dp, bottom = 4.dp),

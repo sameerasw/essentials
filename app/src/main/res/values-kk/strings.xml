@@ -4495,4 +4495,5 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_devices_alerts_new">Жаңа құрылғылар</string>
     <string name="island_providers_new">Жаңа</string>
     <string name="island_timers_peek_on_start_title">Басталғанда қысқа көрсету</string>
+    <string name="duo_shadow_title">Көлеңке</string>
 </resources>

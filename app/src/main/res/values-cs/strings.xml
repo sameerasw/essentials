@@ -1958,4 +1958,5 @@
     <string name="island_devices_alerts_new">Nová zařízení</string>
     <string name="island_providers_new">Nové</string>
     <string name="island_timers_peek_on_start_title">Krátce zobrazit při spuštění</string>
+    <string name="duo_shadow_title">Stín</string>
 </resources>

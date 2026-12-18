@@ -4280,4 +4280,5 @@
     <string name="island_devices_alerts_new">الأجهزة الجديدة</string>
     <string name="island_providers_new">جديد</string>
     <string name="island_timers_peek_on_start_title">إظهار لمحة عند البدء</string>
+    <string name="duo_shadow_title">الظل</string>
 </resources>

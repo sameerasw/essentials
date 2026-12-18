@@ -729,4 +729,5 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_devices_alerts_new">Perangkat baru</string>
     <string name="island_providers_new">Baru</string>
     <string name="island_timers_peek_on_start_title">Tampilkan sekilas saat mulai</string>
+    <string name="duo_shadow_title">Bayangan</string>
 </resources>

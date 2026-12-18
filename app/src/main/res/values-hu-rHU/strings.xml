@@ -2206,4 +2206,5 @@
     <string name="island_devices_alerts_new">Új eszközök</string>
     <string name="island_providers_new">Új</string>
     <string name="island_timers_peek_on_start_title">Felvillanás indításkor</string>
+    <string name="duo_shadow_title">Árnyék</string>
 </resources>

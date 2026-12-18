@@ -2078,4 +2078,5 @@
     <string name="island_devices_alerts_new">Nye enheter</string>
     <string name="island_providers_new">Ny</string>
     <string name="island_timers_peek_on_start_title">Vis kort ved start</string>
+    <string name="duo_shadow_title">Skygge</string>
 </resources>

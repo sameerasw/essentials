@@ -2206,4 +2206,5 @@
     <string name="island_devices_alerts_new">מכשירים חדשים</string>
     <string name="island_providers_new">חדש</string>
     <string name="island_timers_peek_on_start_title">הצצה בעת ההתחלה</string>
+    <string name="duo_shadow_title">צל</string>
 </resources>

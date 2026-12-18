@@ -392,7 +392,7 @@ fun DuoSettingsUI(
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_tonality_24,
-                title = stringResource(R.string.island_shadow_title),
+                title = stringResource(R.string.duo_shadow_title),
                 isChecked = viewModel.isDuoShadow.value,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)

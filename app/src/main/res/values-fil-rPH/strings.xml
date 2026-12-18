@@ -2227,4 +2227,5 @@
     <string name="island_devices_alerts_new">Mga bagong device</string>
     <string name="island_providers_new">Bago</string>
     <string name="island_timers_peek_on_start_title">Sumilip sa pagsisimula</string>
+    <string name="duo_shadow_title">Anino</string>
 </resources>

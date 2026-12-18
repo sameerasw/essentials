@@ -2206,4 +2206,5 @@
     <string name="island_devices_alerts_new">Nya enheter</string>
     <string name="island_providers_new">Ny</string>
     <string name="island_timers_peek_on_start_title">Visa kort vid start</string>
+    <string name="duo_shadow_title">Skugga</string>
 </resources>

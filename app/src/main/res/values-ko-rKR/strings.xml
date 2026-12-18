@@ -2206,4 +2206,5 @@
     <string name="island_devices_alerts_new">새 기기</string>
     <string name="island_providers_new">새 항목</string>
     <string name="island_timers_peek_on_start_title">시작 시 잠깐 표시</string>
+    <string name="duo_shadow_title">그림자</string>
 </resources>

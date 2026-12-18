@@ -1953,4 +1953,5 @@
     <string name="island_devices_alerts_new">Нови уређаји</string>
     <string name="island_providers_new">Ново</string>
     <string name="island_timers_peek_on_start_title">Кратко прикажи при покретању</string>
+    <string name="duo_shadow_title">Сенка</string>
 </resources>

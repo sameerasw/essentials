@@ -2817,4 +2817,5 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_devices_alerts_new">Thiết bị mới</string>
     <string name="island_providers_new">Mới</string>
     <string name="island_timers_peek_on_start_title">Hiện nhanh khi bắt đầu</string>
+    <string name="duo_shadow_title">Đổ bóng</string>
 </resources>

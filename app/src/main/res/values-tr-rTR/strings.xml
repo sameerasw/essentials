@@ -2207,4 +2207,5 @@
     <string name="island_devices_alerts_new">Yeni cihazlar</string>
     <string name="island_providers_new">Yeni</string>
     <string name="island_timers_peek_on_start_title">Başlarken kısaca göster</string>
+    <string name="duo_shadow_title">Gölge</string>
 </resources>

@@ -2206,4 +2206,5 @@
     <string name="island_devices_alerts_new">Nové zariadenia</string>
     <string name="island_providers_new">Nové</string>
     <string name="island_timers_peek_on_start_title">Krátko zobraziť pri spustení</string>
+    <string name="duo_shadow_title">Tieň</string>
 </resources>

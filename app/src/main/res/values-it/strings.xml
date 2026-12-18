@@ -2285,4 +2285,5 @@
     <string name="island_devices_alerts_new">Nuovi dispositivi</string>
     <string name="island_providers_new">Nuovo</string>
     <string name="island_timers_peek_on_start_title">Anteprima all’avvio</string>
+    <string name="duo_shadow_title">Ombra</string>
 </resources>
