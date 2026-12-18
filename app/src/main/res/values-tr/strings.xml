@@ -97,7 +97,7 @@
     <string name="setting_use_system_font_title">Sistem fontunu kullan</string>
     <string name="app_color_variant_soft">Yumuşak</string>
     <string name="app_color_variant_bright">Parlak</string>
-    <string name="app_color_variant_neutral">Nötr</string>
+    <string name="app_color_variant_neutral">Doğal</string>
     <string name="setting_pitch_black_theme_desc">Karanlık modda saf siyah arka plan kullanın</string>
     <string name="settings_section_haptic">Dokunsal Geri Bildirim</string>
     <string name="button_remap_section_long_press">Uzun Basmayı Yeniden Eşle</string>
@@ -1615,7 +1615,7 @@ Ve ayarın etkili olması için birden fazla kez uygulanması gerekebilir.</stri
     <string name="setting_swipe_tabs_desc">Ana ekranda</string>
     <string name="setting_enable_unsupported_features_title">Desteklenmeyen özellikleri etkinleştir</string>
     <string name="setting_enable_unsupported_features_desc">Varsayılan olarak gizlenmiş olan, OEM\'e özgü veya gereksiz özellikleri göster.</string>
-    <string name="settings_translated_texts">Çevirildi</string>
+    <string name="settings_translated_texts">Çevrildi</string>
     <string name="settings_translated_texts_desc">%d düzenleme beklemede — göndermek veya iptal etmek için dokunun</string>
     <string name="settings_translate_mode">Çeviri Modu</string>
     <string name="settings_translate_mode_desc">Çeviri yapmak ve topluluğa katkıda bulunmak için herhangi bir metne uzun basın</string>
@@ -2231,7 +2231,7 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_notif_lock_hidden_title">Saklı</string>
     <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
     <string name="label_developer_options">Geliştirici Seçenekleri</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="setting_show_whats_new_title">Günün yeniliklerini belirt</string>
     <string name="auto_backup_title">Otomatik yedekleme yapılandırmaları</string>
     <string name="translation_logged_in_as">%1$s olarak oturum açıldı</string>
     <string name="setting_privileged_mode_title">Ayrıcalıklı erişim</string>
@@ -2454,7 +2454,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="tour_bug_report_fab">Something not right? Report a bug from here</string>
     <string name="tour_help_fab">Use this anytime for help</string>
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
-    <string name="action_reset_tour">Reset tour</string>
+    <string name="action_reset_tour">Turu sıfırla</string>
     <string name="tour_reset_toast">Tour reset</string>
     <string name="instruction_section_backup_title">Yedekleme &amp; Geri Yükleme</string>
     <string name="instruction_section_genai_title">Cihaz Üzerinde GenAI (Gemini Nano)</string>
@@ -2774,4 +2774,5 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_providers_new">Yeni</string>
     <string name="island_timers_peek_on_start_title">Başlarken kısaca göster</string>
     <string name="duo_shadow_title">Gölge</string>
+    <string name="downloading_update_progress">Güncelleme indiriliyor (%1$d%%)</string>
 </resources>
