@@ -1947,4 +1947,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Sections</string>
+    <string name="island_brief_section_cards">Plugin cards</string>
+    <string name="island_brief_phone_battery_title">Phone battery in device battery</string>
+    <string name="island_brief_wifi_name_title">Show Wi-Fi name</string>
+    <string name="island_brief_carousel_prefers_title">Brief carousel prefers</string>
+    <string name="island_brief_carousel_last">Last selection</string>
+    <string name="island_brief_wide_font_title">Wide clock font</string>
+    <string name="island_brief_translucent_cards_title">Translucent cards</string>
+    <string name="island_brief_square_alone_message">Square cards look best in pairs. Add one more, or this one sits alone.</string>
+    <string name="island_brief_square_save_anyway">Save anyway</string>
+    <string name="island_brief_availability_title">Availability</string>
+    <string name="island_brief_carousel_hidden_items">Hidden items</string>
+    <string name="island_devices_alerts_title">Show connection alerts for</string>
+    <string name="island_devices_alerts_new">New devices</string>
+    <string name="island_providers_new">New</string>
+    <string name="island_timers_peek_on_start_title">Peek on start</string>
+    <string name="duo_shadow_title">Shadow</string>
 </resources>

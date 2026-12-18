@@ -3530,7 +3530,6 @@
     <string name="island_battery_charging_anim_title">Animate outline when charging</string>
     <string name="island_battery_critical_anim_title">Pulse outline at critical battery</string>
     <string name="duo_hide_when_locked_title">Hide when locked</string>
-    <string name="island_brief_two_line_header_title">2 line header</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_preview_ring_title">Show alignment hint</string>
     <string name="island_preview_stage_title">Preview stage</string>
@@ -4413,4 +4412,21 @@
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Sections</string>
+    <string name="island_brief_section_cards">Plugin cards</string>
+    <string name="island_brief_phone_battery_title">Phone battery in device battery</string>
+    <string name="island_brief_wifi_name_title">Show Wi-Fi name</string>
+    <string name="island_brief_carousel_prefers_title">Brief carousel prefers</string>
+    <string name="island_brief_carousel_last">Last selection</string>
+    <string name="island_brief_wide_font_title">Wide clock font</string>
+    <string name="island_brief_translucent_cards_title">Translucent cards</string>
+    <string name="island_brief_square_alone_message">Square cards look best in pairs. Add one more, or this one sits alone.</string>
+    <string name="island_brief_square_save_anyway">Save anyway</string>
+    <string name="island_brief_availability_title">Availability</string>
+    <string name="island_brief_carousel_hidden_items">Hidden items</string>
+    <string name="island_devices_alerts_title">Show connection alerts for</string>
+    <string name="island_devices_alerts_new">New devices</string>
+    <string name="island_providers_new">New</string>
+    <string name="island_timers_peek_on_start_title">Peek on start</string>
+    <string name="duo_shadow_title">Shadow</string>
 </resources>

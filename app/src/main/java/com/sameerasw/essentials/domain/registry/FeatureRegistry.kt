@@ -11,6 +11,7 @@ package com.sameerasw.essentials.domain.registry
 
 import com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
@@ -915,11 +916,6 @@ object FeatureRegistry {
                             "island_brief_enabled",
                         ),
                         SearchSetting(
-                            R.string.island_brief_app_search_title,
-                            R.string.island_brief_options_title,
-                            "island_brief_app_search",
-                        ),
-                        SearchSetting(
                             R.string.island_show_devices_title,
                             R.string.island_devices_connected,
                             "island_show_devices",
@@ -1153,6 +1149,37 @@ object FeatureRegistry {
                             R.string.island_gesture_hints_title,
                             R.string.island_section_interactions,
                             "island_gesture_hints",
+                        ),
+                    ),
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = true
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) {}
+            },
+            object : Feature(
+                id = ISLAND_BRIEF_FEATURE_ID,
+                title = R.string.island_brief_title,
+                iconRes = R.drawable.rounded_calendar_today_24,
+                category = R.string.cat_interface,
+                description = R.string.island_brief_desc,
+                showToggle = false,
+                parentFeatureId = "Island",
+                isVisibleInMain = false,
+                searchableSettings =
+                    listOf(
+                        SearchSetting(
+                            R.string.island_brief_app_search_title,
+                            R.string.island_brief_options_title,
+                            "island_brief_app_search",
+                        ),
+                        SearchSetting(
+                            R.string.island_brief_sections_title,
+                            R.string.island_brief_options_title,
+                            "island_brief_section_order",
                         ),
                     ),
             ) {

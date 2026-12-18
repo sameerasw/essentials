@@ -2039,7 +2039,6 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_sound_mode_keep_icon_title">アイコンの表示を維持する</string>
     <string name="island_alarm_window_title">表示するアラームの範囲</string>
     <string name="island_brief_show_alarm_title">次のアラームを表示</string>
-    <string name="island_brief_two_line_header_title">2行ヘッダー</string>
     <string name="island_brief_event_count_title">カレンダーイベント</string>
     <string name="setting_hidden_debugging_title">デバッグ非表示をサポート</string>
     <string name="island_keep_on_landscape_title">横向きでも表示</string>
@@ -3102,4 +3101,21 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">セクション</string>
+    <string name="island_brief_section_cards">プラグインカード</string>
+    <string name="island_brief_phone_battery_title">デバイスのバッテリーに電話を含める</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi名を表示</string>
+    <string name="island_brief_carousel_prefers_title">ブリーフのカルーセルの優先表示</string>
+    <string name="island_brief_carousel_last">前回の選択</string>
+    <string name="island_brief_wide_font_title">ワイドな時計フォント</string>
+    <string name="island_brief_translucent_cards_title">半透明のカード</string>
+    <string name="island_brief_square_alone_message">正方形カードはペアがおすすめです。もう1つ追加しないと、このカードは単独になります。</string>
+    <string name="island_brief_square_save_anyway">このまま保存</string>
+    <string name="island_brief_availability_title">表示条件</string>
+    <string name="island_brief_carousel_hidden_items">非表示の項目</string>
+    <string name="island_devices_alerts_title">接続通知を表示する機器</string>
+    <string name="island_devices_alerts_new">新しいデバイス</string>
+    <string name="island_providers_new">新着</string>
+    <string name="island_timers_peek_on_start_title">開始時に一瞬表示</string>
+    <string name="duo_shadow_title">影</string>
 </resources>

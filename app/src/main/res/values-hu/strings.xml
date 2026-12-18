@@ -2024,4 +2024,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Szakaszok</string>
+    <string name="island_brief_section_cards">Bővítménykártyák</string>
+    <string name="island_brief_phone_battery_title">Telefon akkumulátora az eszközök között</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi nevének megjelenítése</string>
+    <string name="island_brief_carousel_prefers_title">Az összefoglaló körhintájának elsőbbsége</string>
+    <string name="island_brief_carousel_last">Utolsó választás</string>
+    <string name="island_brief_wide_font_title">Széles óra-betűtípus</string>
+    <string name="island_brief_translucent_cards_title">Áttetsző kártyák</string>
+    <string name="island_brief_square_alone_message">A négyzetes kártyák párban mutatnak a legjobban. Adj hozzá még egyet, különben ez egyedül marad.</string>
+    <string name="island_brief_square_save_anyway">Mentés mindenképp</string>
+    <string name="island_brief_availability_title">Elérhetőség</string>
+    <string name="island_brief_carousel_hidden_items">Rejtett elemek</string>
+    <string name="island_devices_alerts_title">Csatlakozási értesítések ezekhez</string>
+    <string name="island_devices_alerts_new">Új eszközök</string>
+    <string name="island_providers_new">Új</string>
+    <string name="island_timers_peek_on_start_title">Felvillanás indításkor</string>
+    <string name="duo_shadow_title">Árnyék</string>
 </resources>

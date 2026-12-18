@@ -2192,4 +2192,21 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Secciones</string>
+    <string name="island_brief_section_cards">Tarjetas de complementos</string>
+    <string name="island_brief_phone_battery_title">Batería del teléfono con las de dispositivos</string>
+    <string name="island_brief_wifi_name_title">Mostrar nombre de la red Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">El carrusel del resumen prefiere</string>
+    <string name="island_brief_carousel_last">Última selección</string>
+    <string name="island_brief_wide_font_title">Fuente ancha del reloj</string>
+    <string name="island_brief_translucent_cards_title">Tarjetas translúcidas</string>
+    <string name="island_brief_square_alone_message">Las tarjetas cuadradas quedan mejor en pareja. Añade otra o esta quedará sola.</string>
+    <string name="island_brief_square_save_anyway">Guardar igualmente</string>
+    <string name="island_brief_availability_title">Disponibilidad</string>
+    <string name="island_brief_carousel_hidden_items">Elementos ocultos</string>
+    <string name="island_devices_alerts_title">Mostrar alertas de conexión de</string>
+    <string name="island_devices_alerts_new">Dispositivos nuevos</string>
+    <string name="island_providers_new">Nuevo</string>
+    <string name="island_timers_peek_on_start_title">Mostrar vistazo al iniciar</string>
+    <string name="duo_shadow_title">Sombra</string>
 </resources>

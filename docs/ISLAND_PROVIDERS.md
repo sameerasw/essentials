@@ -170,6 +170,14 @@ Requests over the limits are silently dropped.
 
 Provide `briefCards = listOf(BriefCardPayload(...))` in the payload to appear in the Brief overview. A card has a title, subtitle, icon, optional trailing icon and text, and an optional `pageHeightDp`. With a page height, tapping the card opens a page whose surface key is `IslandSurfaceKey.brief(card.key)`; return content for it from `ExpandedContent` the same way as for items.
 
+Set `shape = IslandCardShape.SQUARE` for a half-width square card. Two squares next to each other in your card order share a row, and a lone one keeps to half the width. The user orders each provider's cards in Brief settings and can pick either shape there, so write titles and subtitles that read well in both. Hosts that predate shapes show every card as wide.
+
+Older hosts ignore `shape` and `drawsContent`. `HostInfo.supportsCardShapes` is true on hosts that understand them, if a card only makes sense there.
+
+A card with `onTap` runs that action instead of opening a page. `IslandAction(IslandActionType.OPEN_APP, "your.intent.ACTION")` opens the activity in your package that declares the action; without a target, or on older hosts, your launcher opens.
+
+Set `drawsContent = true` to draw the card yourself. The host only provides a rounded slot (64dp tall when wide, 1:1 when square) and asks for the surface `IslandSurfaceKey.card(key, shape)`; use `isCard`, `cardKey` and `cardShape` to tell it apart in `ExpandedContent`. Keep the background transparent. Taps are handled by the host. The title, subtitle and icons are still shown until your first frame arrives.
+
 ### 7. Attachments
 
 An attachment is a small shape that the host draws below another expanded view, joined to it like the queue pill. Only the `IslandAnchor.MEDIA` anchor exists today: the attachment shows under the media player while the user has it expanded.

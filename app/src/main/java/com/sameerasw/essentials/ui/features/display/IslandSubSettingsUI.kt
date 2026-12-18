@@ -74,7 +74,6 @@ import com.sameerasw.essentials.ui.features.display.sheets.IslandAlarmOptionsBot
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBorderOutlineOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandGlowOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandNotificationHubOptionsBottomSheet
-import com.sameerasw.essentials.ui.features.display.sheets.IslandBriefOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandCallOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandDevicesBatteryBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandPrefToggle
@@ -103,6 +102,7 @@ const val ISLAND_BEHAVIOR_FEATURE_ID = "Island behavior"
 const val ISLAND_INTERACTIONS_FEATURE_ID = "Island interactions"
 const val ISLAND_NOTIFICATIONS_FEATURE_ID = "Island notifications"
 const val ISLAND_MEDIA_FEATURE_ID = "Island media"
+const val ISLAND_BRIEF_FEATURE_ID = "Island brief"
 
 val ISLAND_SUB_PAGE_IDS = setOf(
     ISLAND_PLACEMENT_FEATURE_ID,
@@ -112,6 +112,7 @@ val ISLAND_SUB_PAGE_IDS = setOf(
     ISLAND_INTERACTIONS_FEATURE_ID,
     ISLAND_NOTIFICATIONS_FEATURE_ID,
     ISLAND_MEDIA_FEATURE_ID,
+    ISLAND_BRIEF_FEATURE_ID,
 )
 
 internal val ISLAND_SUB_PAGES = listOf(

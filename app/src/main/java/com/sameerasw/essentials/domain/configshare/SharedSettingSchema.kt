@@ -12,6 +12,7 @@ import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.LongRange
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.NameSet
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.model.QueueOverflow
+import com.sameerasw.essentials.island.plugins.brief.BriefSections
 import com.sameerasw.essentials.island.plugins.media.MediaPlayerStyle
 import com.sameerasw.essentials.ui.core.pickers.NetworkType
 
@@ -23,6 +24,8 @@ object SharedSettingSchema {
     private val slideModes = choice("none", "volume", "brightness", "sound_mode")
     private val networkTypes = NetworkType.entries.map { it.name }.toSet()
     private val islandEntries = IslandPriorityEntries.all.flatMap { it.pluginIds + it.id }.toSet()
+
+    private val briefSections = BriefSections.SHAREABLE
 
     // Covers "key@1080x2400" and "key@1080x2400@portrait"
     internal val displaySuffix = Regex("^(default|[0-9]{2,5}x[0-9]{2,5})(@(portrait|landscape))?$")
@@ -49,7 +52,7 @@ object SharedSettingSchema {
             "bubble_flashlight", "bubble_sound_mode", "bubble_devices", "bubble_travel", "bubble_navigation", "bubble_call", "always_gestures", "always_gestures_portrait_only", "dismissible", "dismiss_on_outside", "gesture_hints",
             "hide_live_updates", "hide_status_bar_insets", "orientation_profiles", "hide_portrait", "hide_landscape",
             "preview_ring", "show_calls", "call_sticky", "call_ring_shake", "sound_mode_vibrate_shake",
-            "battery_charging_anim", "battery_critical_anim", "show_timers", "timers_show_screen_recorder",
+            "battery_charging_anim", "battery_critical_anim", "show_timers", "timers_show_screen_recorder", "timers_peek_on_start",
             "timers_filter_apps", "show_network", "show_signal", "network_activity", "network_vpn", "signal_wifi",
             "signal_low_only", "signal_show_mode", "show_sound_mode", "sound_mode_keep_icon", "show_alarm",
             "time_battery_launcher_only", "calendar_launcher_only", "alarm_launcher_only", "alarm_hide_time",
@@ -57,8 +60,8 @@ object SharedSettingSchema {
             "show_navigation", "navigation_peek_after_expand", "navigation_hide_while_driving",
             "navigation_hide_in_app", "show_hotspot", "show_device_state", "device_state_keep_until_dismiss",
             "show_starlink", "starlink_compact", "starlink_speeds", "starlink_hide_unit", "starlink_hide_arrow",
-            "starlink_chip", "starlink_status_color", "brief_enabled", "brief_show_alarm", "brief_two_line_header",
-            "brief_show_seconds", "brief_app_search", "brief_app_search_bubbles", "line_stage_enabled", "media_peek_song_change", "media_keep_when_paused",
+            "starlink_chip", "starlink_status_color", "brief_enabled", "brief_phone_battery", "brief_wifi_name", "brief_show_alarm",
+            "brief_show_seconds", "brief_wide_font", "brief_keep_expanded", "brief_translucent_cards", "brief_app_search", "brief_app_search_bubbles", "line_stage_enabled", "media_peek_song_change", "media_keep_when_paused",
             "media_show_previous", "media_use_art_color", "media_bubble", "attachments",
             "media_bubble_fill_art", "media_keep_expanded", "media_show_like", "media_show_other_actions", "media_button_shuffle", "media_button_repeat", "media_button_dislike",
             "media_button_playlist", "media_button_radio", "notif_condensed_info",
@@ -74,7 +77,7 @@ object SharedSettingSchema {
         listOf(
             "island_combined", "tap_for_brief", "hide_on_shade", "show_when_island_dismissed", "keep_in_fullscreen",
             "disable_interactions_in_fullscreen", "use_auto_detect", "orientation_profiles", "hide_portrait",
-            "hide_landscape", "outline_enabled", "show_battery", "show_battery_percentage",
+            "hide_landscape", "outline_enabled", "shadow", "show_battery", "show_battery_percentage",
             "battery_percentage_only_colored", "battery_charging_color_enabled", "battery_charging_animation_loop",
             "battery_power_save_color_enabled", "battery_low_color_enabled", "battery_critical_color_enabled",
             "show_networks", "differentiate_wifi", "show_time", "hide_time_on_launcher", "show_media",
@@ -162,6 +165,9 @@ object SharedSettingSchema {
                 "signal_network_modes" to CsvList(networkTypes),
                 "priority_order" to CsvList(islandEntries + IslandPriorityEntries.HIDE_LINE),
                 "hidden_entries" to CsvList(islandEntries),
+                "brief_carousel_prefers" to choice("last", "notifications", "hidden"),
+                "brief_section_order" to CsvList(briefSections),
+                "brief_hidden_sections" to CsvList(briefSections),
             ) +
             islandEntries.flatMap { id ->
                 listOf(

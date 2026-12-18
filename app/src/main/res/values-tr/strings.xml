@@ -2757,4 +2757,21 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Bölümler</string>
+    <string name="island_brief_section_cards">Eklenti kartları</string>
+    <string name="island_brief_phone_battery_title">Telefon pili cihaz pilleri arasında</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi adını göster</string>
+    <string name="island_brief_carousel_prefers_title">Özet döngüsü tercihi</string>
+    <string name="island_brief_carousel_last">Son seçim</string>
+    <string name="island_brief_wide_font_title">Geniş saat yazı tipi</string>
+    <string name="island_brief_translucent_cards_title">Yarı saydam kartlar</string>
+    <string name="island_brief_square_alone_message">Kare kartlar çiftler halinde daha iyi görünür. Bir tane daha ekleyin, yoksa bu tek kalır.</string>
+    <string name="island_brief_square_save_anyway">Yine de kaydet</string>
+    <string name="island_brief_availability_title">Kullanılabilirlik</string>
+    <string name="island_brief_carousel_hidden_items">Gizli öğeler</string>
+    <string name="island_devices_alerts_title">Bağlantı uyarısı gösterilecekler</string>
+    <string name="island_devices_alerts_new">Yeni cihazlar</string>
+    <string name="island_providers_new">Yeni</string>
+    <string name="island_timers_peek_on_start_title">Başlarken kısaca göster</string>
+    <string name="duo_shadow_title">Gölge</string>
 </resources>

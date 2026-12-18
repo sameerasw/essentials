@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">अनुभाग</string>
+    <string name="island_brief_section_cards">प्लगइन कार्ड</string>
+    <string name="island_brief_phone_battery_title">डिवाइस बैटरी में फ़ोन की बैटरी</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi का नाम दिखाएँ</string>
+    <string name="island_brief_carousel_prefers_title">ब्रीफ़ कैरोसेल की प्राथमिकता</string>
+    <string name="island_brief_carousel_last">पिछला चयन</string>
+    <string name="island_brief_wide_font_title">चौड़ा घड़ी फ़ॉन्ट</string>
+    <string name="island_brief_translucent_cards_title">पारभासी कार्ड</string>
+    <string name="island_brief_square_alone_message">वर्गाकार कार्ड जोड़े में अच्छे लगते हैं। एक और जोड़ें, वरना यह अकेला रहेगा।</string>
+    <string name="island_brief_square_save_anyway">फिर भी सहेजें</string>
+    <string name="island_brief_availability_title">उपलब्धता</string>
+    <string name="island_brief_carousel_hidden_items">छिपे हुए आइटम</string>
+    <string name="island_devices_alerts_title">इनके कनेक्शन अलर्ट दिखाएँ</string>
+    <string name="island_devices_alerts_new">नए डिवाइस</string>
+    <string name="island_providers_new">नया</string>
+    <string name="island_timers_peek_on_start_title">शुरू होने पर झलक दिखाएँ</string>
+    <string name="duo_shadow_title">छाया</string>
 </resources>

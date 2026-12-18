@@ -221,6 +221,7 @@ class DevicesPlugin : BaseIslandPlugin() {
         val c = ctx ?: return
         if (!settings.isIslandShowDevicesEnabled() || !settings.isIslandLineStageEnabled() || !hasPermission()) return
         if (isComputer(device) || device.address !in visibleBondedAddresses()) return
+        if (!settings.isIslandDeviceAlertEnabled(device.address)) return
         val name = nameOf(device)
         val battery = if (connected) batteryOf(device) else -1
         event = DeviceEvent(device.address, connected, name, iconFor(device, name), battery)

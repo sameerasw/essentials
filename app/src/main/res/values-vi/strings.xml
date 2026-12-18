@@ -2038,7 +2038,6 @@ Nút Tiếp tục sẽ bị vô hiệu hóa trong vài giây để bạn có th�
     <string name="island_show_when_screen_on">Màn hình bật</string>
     <string name="island_show_when_always">Luôn luôn</string>
     <string name="island_brief_show_alarm_title">Hiển thị báo thức sắp tới</string>
-    <string name="island_brief_two_line_header_title">Tiêu đề 2 dòng</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="diy_action_wifi_toggle">Bật/Tắt WiFi</string>
     <string name="diy_action_cellular_toggle">Bật/Tắt Dữ liệu di động</string>
@@ -2802,4 +2801,21 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Mục</string>
+    <string name="island_brief_section_cards">Thẻ plugin</string>
+    <string name="island_brief_phone_battery_title">Pin điện thoại trong pin thiết bị</string>
+    <string name="island_brief_wifi_name_title">Hiện tên Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Băng chuyền tóm tắt ưu tiên</string>
+    <string name="island_brief_carousel_last">Lựa chọn gần nhất</string>
+    <string name="island_brief_wide_font_title">Phông đồng hồ rộng</string>
+    <string name="island_brief_translucent_cards_title">Thẻ trong mờ</string>
+    <string name="island_brief_square_alone_message">Thẻ vuông đẹp nhất khi đi theo cặp. Thêm một thẻ nữa, nếu không thẻ này sẽ đứng một mình.</string>
+    <string name="island_brief_square_save_anyway">Vẫn lưu</string>
+    <string name="island_brief_availability_title">Khả dụng</string>
+    <string name="island_brief_carousel_hidden_items">Mục bị ẩn</string>
+    <string name="island_devices_alerts_title">Hiện cảnh báo kết nối cho</string>
+    <string name="island_devices_alerts_new">Thiết bị mới</string>
+    <string name="island_providers_new">Mới</string>
+    <string name="island_timers_peek_on_start_title">Hiện nhanh khi bắt đầu</string>
+    <string name="duo_shadow_title">Đổ bóng</string>
 </resources>

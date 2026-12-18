@@ -2577,4 +2577,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">版块</string>
+    <string name="island_brief_section_cards">插件卡片</string>
+    <string name="island_brief_phone_battery_title">将手机电量放入设备电量</string>
+    <string name="island_brief_wifi_name_title">显示 Wi-Fi 名称</string>
+    <string name="island_brief_carousel_prefers_title">简报轮播优先显示</string>
+    <string name="island_brief_carousel_last">上次选择</string>
+    <string name="island_brief_wide_font_title">宽时钟字体</string>
+    <string name="island_brief_translucent_cards_title">半透明卡片</string>
+    <string name="island_brief_square_alone_message">方形卡片成对显示效果最好。请再添加一张，否则这张将单独显示。</string>
+    <string name="island_brief_square_save_anyway">仍然保存</string>
+    <string name="island_brief_availability_title">可用性</string>
+    <string name="island_brief_carousel_hidden_items">隐藏项目</string>
+    <string name="island_devices_alerts_title">显示以下设备的连接提醒</string>
+    <string name="island_devices_alerts_new">新设备</string>
+    <string name="island_providers_new">新</string>
+    <string name="island_timers_peek_on_start_title">开始时短暂显示</string>
+    <string name="duo_shadow_title">阴影</string>
 </resources>

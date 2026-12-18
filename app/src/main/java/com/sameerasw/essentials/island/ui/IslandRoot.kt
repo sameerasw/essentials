@@ -82,6 +82,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import com.sameerasw.essentials.island.plugins.brief.BriefCarouselItem
+import com.sameerasw.essentials.island.plugins.brief.BriefMore
+import com.sameerasw.essentials.island.plugins.brief.BriefMoreRow
+import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.island.plugins.media.MediaPlugin
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import androidx.compose.runtime.compositionLocalOf
@@ -909,7 +913,7 @@ private fun IslandRootContent(
     }
     fun sideShiftPx(width: Int): Int {
         if (currentState.stage == IslandStage.Hidden) return (shiftHold[0] * (1f - widthProgress())).roundToInt()
-        shiftHold[0] = (lineShift.value + restingShiftPx()) * centering()
+        shiftHold[0] = (lineShift.value * (1f - collapse.value.coerceIn(0f, 1f)) + restingShiftPx()) * centering()
         val shift = shiftHold[0].roundToInt()
         if (currentState.stage != IslandStage.Compact || spec.growDirection != 0 || cameraSlotPx == 0) return shift
         val limit = ((width - cameraSlotPx) / 2 - CompactCellWidths.nearSide).coerceAtLeast(0)
@@ -997,10 +1001,16 @@ private fun IslandRootContent(
         foreignStack.isNotEmpty() -> fullStack
         else -> focusedItem?.queued ?: fullStack.filterNot { it.current }
     }
+    val briefMore = if (stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY) BriefMore.items else emptyList()
+    val pillWanted = queuedIcons.isNotEmpty() || briefMore.isNotEmpty()
     val inlineLineQueue = spec.queueInline && stage == IslandStage.Line && queuedIcons.isNotEmpty()
-    val queueShown = (stage == IslandStage.Expanded || (stage == IslandStage.Line && !spec.queueInline)) && queuedIcons.isNotEmpty()
+    val queueShown = (stage == IslandStage.Expanded || (stage == IslandStage.Line && !spec.queueInline)) && pillWanted
     var lastFullStack by remember { mutableStateOf(emptyList<StackIcon>()) }
-    if (queuedIcons.isNotEmpty()) lastFullStack = fullStack
+    var lastBriefMore by remember { mutableStateOf(emptyList<BriefCarouselItem>()) }
+    if (pillWanted) {
+        lastFullStack = fullStack
+        lastBriefMore = briefMore
+    }
     var pillSize by remember { mutableStateOf(IntSize.Zero) }
     var lastQueuedIcons by remember { mutableStateOf(emptyList<StackIcon>()) }
     if (queuedIcons.isNotEmpty()) lastQueuedIcons = queuedIcons
@@ -1301,23 +1311,41 @@ private fun IslandRootContent(
                 )
                 val baseDensity = LocalDensity.current
                 CompositionLocalProvider(LocalDensity provides Density(baseDensity.density * spec.carouselScale, baseDensity.fontScale)) {
-                    IslandStackPill(
-                        icons = lastFullStack,
-                        selectedKey = lastFullStack.firstOrNull { it.current }?.key,
-                        iconSize = 30.dp,
-                        interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
-                        outlineColor = outlineFor(1f),
-                        outlineThickness = spec.outlineThickness,
-                        accent = focusedItem?.queueAccent,
-                        reversed = bubbleRight,
-                        onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
-                        onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
-                        onInteraction = actions::onInteraction,
-                        modifier = Modifier
-                            .queueSlot(0.5f, 1f, slides = true) { k -> ((k - 0.3f) / 0.7f).coerceIn(0f, 1f) }
-                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
-                            .onSizeChanged { pillSize = it },
-                    )
+                    val slot = Modifier
+                        .queueSlot(0.5f, 1f, slides = true) { k -> ((k - 0.3f) / 0.7f).coerceIn(0f, 1f) }
+                        .onSizeChanged { pillSize = it }
+                    val stackPill: @Composable (Modifier) -> Unit = { modifier ->
+                        IslandStackPill(
+                            icons = lastFullStack,
+                            selectedKey = lastFullStack.firstOrNull { it.current }?.key,
+                            iconSize = 30.dp,
+                            interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
+                            outlineColor = outlineFor(1f),
+                            outlineThickness = spec.outlineThickness,
+                            accent = focusedItem?.queueAccent,
+                            reversed = bubbleRight,
+                            onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
+                            onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
+                            onInteraction = actions::onInteraction,
+                            modifier = modifier,
+                        )
+                    }
+                    val shadow = Modifier.pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
+                    if (lastBriefMore.isEmpty()) {
+                        stackPill(slot.then(shadow))
+                    } else {
+                        Box(slot) {
+                            BriefMoreRow(
+                                items = lastBriefMore,
+                                maxWidth = with(LocalDensity.current) { (spec.expandedWidth.value * baseDensity.density).toDp() },
+                                shadow = shadow,
+                                outlineColor = outlineFor(1f),
+                                outlineThickness = spec.outlineThickness,
+                                onInteraction = actions::onInteraction,
+                                stack = if (lastFullStack.isEmpty()) null else ({ stackPill(Modifier) }),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -1598,6 +1626,8 @@ private fun IslandRootContent(
                 if (stage == IslandStage.Expanded) 1f - collapseMix() else 0f,
             )
         }
+        // Matches how the surface itself is centred, so content stays put while the width animates
+        fun centeredX(space: Int, child: Int): Int = ((windowWidth - child) / 2f).roundToInt() - ((windowWidth - space) / 2f).roundToInt()
         fun compactFloorWidth(): Int =
             if (collapse.value > 0f && previewCompactSize[0] > 0) previewCompactSize[0] else collapseEnd.width
         Box(
@@ -1755,7 +1785,7 @@ private fun IslandRootContent(
                     liveSurfaceWidth.intValue = w
                     val range = (expandedHeight[0] - minSurfaceHeight).toFloat()
                     val p = if (range > 0f) ((h - minSurfaceHeight) / range).coerceIn(0f, 1f) else 0f
-                    edgeShift.floatValue = outsetPx * p
+                    edgeShift.floatValue = (outsetPx * p).roundToInt().toFloat()
                     val dw = growTarget[0] - growFrom[0]
                     val dh = growTarget[1] - growFrom[1]
                     if (!growFlags[0] && growFrom[0] > 0 && (abs(dw) > 2 || abs(dh) > 2)) {
@@ -1772,7 +1802,7 @@ private fun IslandRootContent(
                     val childX = when {
                         spec.growDirection > 0 -> 0
                         spec.growDirection < 0 -> w - child.width
-                        else -> (w - child.width) / 2
+                        else -> centeredX(w, child.width)
                     }
                     val heldX = childX + ((restingShiftPx() + spec.growDirection * (w - cameraSlotPx) / 2f) * pulled).roundToInt()
                     layout(w, h) { child.place(heldX, 0) }
@@ -1783,11 +1813,12 @@ private fun IslandRootContent(
                     val floorW = if (stage == IslandStage.Compact) maxOf(minSurfaceWidth, compactFloorWidth()) else minSurfaceWidth
                     val w = p.width.coerceAtLeast(floorW)
                     val h = p.height.coerceAtLeast(minSurfaceHeight)
-                    layout(w, h) { p.place((w - p.width) / 2, 0) }
+                    layout(w, h) { p.place(centeredX(w, p.width), 0) }
                 }
                 .animateContentSize(
                     animationSpec = when {
                         IslandLiveResize.active || (stage == IslandStage.Compact && bubblesResizing) -> snap()
+                        stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY -> IslandMotion.sizeSteady
                         stage == IslandStage.Expanded || stage == IslandStage.Line -> IslandMotion.size
                         stage == IslandStage.Compact && compactSettled -> IslandMotion.compactSize
                         else -> IslandMotion.collapseSize
@@ -1795,7 +1826,7 @@ private fun IslandRootContent(
                     alignment = when {
                         spec.growDirection > 0 -> Alignment.TopStart
                         spec.growDirection < 0 -> Alignment.TopEnd
-                        else -> Alignment.TopCenter
+                        else -> Alignment { size, space, _ -> IntOffset(centeredX(space.width, size.width), 0) }
                     },
                     finishedListener = { _, _ ->
                         if (dragCommitted && currentState.stage != IslandStage.Expanded && currentState.stage != IslandStage.Line) {

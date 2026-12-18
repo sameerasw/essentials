@@ -3822,7 +3822,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_call_show_compact">Ықшам</string>
     <string name="island_call_sticky_title">Автоматты түрде құлатпаңыз</string>
     <string name="duo_hide_when_locked_title">Блокталған кезде жасыру</string>
-    <string name="island_brief_two_line_header_title">2 жолдық тақырып</string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_preview_ring_title">Туралау туралы кеңесті көрсету</string>
     <string name="island_preview_stage_title">Алдын ала қарау режимі</string>
@@ -4480,4 +4479,21 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Бөлімдер</string>
+    <string name="island_brief_section_cards">Плагин карталары</string>
+    <string name="island_brief_phone_battery_title">Телефон батареясы құрылғы батареяларымен</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi атауын көрсету</string>
+    <string name="island_brief_carousel_prefers_title">Шолу каруселінің басымдығы</string>
+    <string name="island_brief_carousel_last">Соңғы таңдау</string>
+    <string name="island_brief_wide_font_title">Кең сағат қарпі</string>
+    <string name="island_brief_translucent_cards_title">Жартылай мөлдір карталар</string>
+    <string name="island_brief_square_alone_message">Шаршы карталар жұппен жақсы көрінеді. Тағы біреуін қосыңыз, әйтпесе бұл жалғыз қалады.</string>
+    <string name="island_brief_square_save_anyway">Бәрібір сақтау</string>
+    <string name="island_brief_availability_title">Қолжетімділік</string>
+    <string name="island_brief_carousel_hidden_items">Жасырын элементтер</string>
+    <string name="island_devices_alerts_title">Қосылу хабарландырулары көрсетілетіндер</string>
+    <string name="island_devices_alerts_new">Жаңа құрылғылар</string>
+    <string name="island_providers_new">Жаңа</string>
+    <string name="island_timers_peek_on_start_title">Басталғанда қысқа көрсету</string>
+    <string name="duo_shadow_title">Көлеңке</string>
 </resources>

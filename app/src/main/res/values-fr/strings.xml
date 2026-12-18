@@ -2245,4 +2245,21 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Sections</string>
+    <string name="island_brief_section_cards">Cartes des plugins</string>
+    <string name="island_brief_phone_battery_title">Batterie du téléphone avec celles des appareils</string>
+    <string name="island_brief_wifi_name_title">Afficher le nom du Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Le carrousel du résumé privilégie</string>
+    <string name="island_brief_carousel_last">Dernière sélection</string>
+    <string name="island_brief_wide_font_title">Police d’horloge large</string>
+    <string name="island_brief_translucent_cards_title">Cartes translucides</string>
+    <string name="island_brief_square_alone_message">Les cartes carrées rendent mieux par deux. Ajoutez-en une, sinon celle-ci restera seule.</string>
+    <string name="island_brief_square_save_anyway">Enregistrer quand même</string>
+    <string name="island_brief_availability_title">Disponibilité</string>
+    <string name="island_brief_carousel_hidden_items">Éléments masqués</string>
+    <string name="island_devices_alerts_title">Afficher les alertes de connexion pour</string>
+    <string name="island_devices_alerts_new">Nouveaux appareils</string>
+    <string name="island_providers_new">Nouveau</string>
+    <string name="island_timers_peek_on_start_title">Aperçu au démarrage</string>
+    <string name="duo_shadow_title">Ombre</string>
 </resources>

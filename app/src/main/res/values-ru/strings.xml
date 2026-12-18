@@ -1901,7 +1901,6 @@
     <string name="duo_hide_when_locked_title">Скрывать когда заблокировано</string>
     <string name="island_preview_ring_title">Показывать подсказку выравнивания</string>
     <string name="diy_volume_channel_alarm">Будильник</string>
-    <string name="island_brief_two_line_header_title">2-линейный заголовок </string>
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="island_brief_show_alarm_title">Показать время наступления </string>
     <string name="island_call_sticky_title">Не сворачиваться автоматически </string>
@@ -2823,4 +2822,21 @@
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
     <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_brief_sections_title">Разделы</string>
+    <string name="island_brief_section_cards">Карточки плагинов</string>
+    <string name="island_brief_phone_battery_title">Батарея телефона среди батарей устройств</string>
+    <string name="island_brief_wifi_name_title">Показывать имя сети Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Приоритет карусели сводки</string>
+    <string name="island_brief_carousel_last">Последний выбор</string>
+    <string name="island_brief_wide_font_title">Широкий шрифт часов</string>
+    <string name="island_brief_translucent_cards_title">Полупрозрачные карточки</string>
+    <string name="island_brief_square_alone_message">Квадратные карточки лучше смотрятся парами. Добавьте ещё одну, иначе эта будет одна.</string>
+    <string name="island_brief_square_save_anyway">Всё равно сохранить</string>
+    <string name="island_brief_availability_title">Доступность</string>
+    <string name="island_brief_carousel_hidden_items">Скрытые элементы</string>
+    <string name="island_devices_alerts_title">Показывать уведомления о подключении для</string>
+    <string name="island_devices_alerts_new">Новые устройства</string>
+    <string name="island_providers_new">Новое</string>
+    <string name="island_timers_peek_on_start_title">Показывать при запуске</string>
+    <string name="duo_shadow_title">Тень</string>
 </resources>

@@ -1978,4 +1978,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">區塊</string>
+    <string name="island_brief_section_cards">外掛程式卡片</string>
+    <string name="island_brief_phone_battery_title">將手機電量放入裝置電量</string>
+    <string name="island_brief_wifi_name_title">顯示 Wi-Fi 名稱</string>
+    <string name="island_brief_carousel_prefers_title">摘要輪播優先顯示</string>
+    <string name="island_brief_carousel_last">上次選擇</string>
+    <string name="island_brief_wide_font_title">寬時鐘字型</string>
+    <string name="island_brief_translucent_cards_title">半透明卡片</string>
+    <string name="island_brief_square_alone_message">方形卡片成對顯示效果最好。請再新增一張，否則這張將單獨顯示。</string>
+    <string name="island_brief_square_save_anyway">仍要儲存</string>
+    <string name="island_brief_availability_title">可用性</string>
+    <string name="island_brief_carousel_hidden_items">隱藏項目</string>
+    <string name="island_devices_alerts_title">顯示以下裝置的連線提醒</string>
+    <string name="island_devices_alerts_new">新裝置</string>
+    <string name="island_providers_new">新</string>
+    <string name="island_timers_peek_on_start_title">開始時短暫顯示</string>
+    <string name="duo_shadow_title">陰影</string>
 </resources>

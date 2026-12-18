@@ -87,7 +87,6 @@ import com.sameerasw.essentials.ui.features.display.actions.horizontalSlideDescr
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAlarmOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBatteryOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBorderOutlineOptionsBottomSheet
-import com.sameerasw.essentials.ui.features.display.sheets.IslandBriefOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAppOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandCallOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandDevicesBatteryBottomSheet
@@ -123,8 +122,19 @@ fun IslandSettingsUI(
     val prioritySettings = remember { SettingsRepository(context) }
     var reorderMode by remember { mutableStateOf(false) }
     var providerVersion by remember { mutableIntStateOf(0) }
-    var providerOptionsFor by remember { mutableStateOf<Pair<String, String>?>(null) }
-    var entryOptionsFor by remember { mutableStateOf<String?>(null) }
+    var providerOptionsFor by remember {
+        val linked = highlightSetting?.removePrefix("island_visibility_")
+            ?.takeIf { it != highlightSetting && IslandPriorityEntries.isProvider(it) }
+            ?.let { IslandPriorityEntries.providerPackage(it).substringBefore("_island_") }
+            ?.removeSuffix("_lock")?.removeSuffix("_launcher")?.removeSuffix("_rotation")
+        mutableStateOf(linked?.let { packageName -> ProviderDiscovery.find(context, packageName)?.let { packageName to it.label } })
+    }
+    var entryOptionsFor by remember {
+        mutableStateOf(
+            listOf("flashlight", "conscious_gate", "travel", "hotspot", "device_state")
+                .firstOrNull { highlightSetting?.startsWith("island_visibility_${it}_") == true },
+        )
+    }
     val providerEntries = remember(providerVersion) { ProviderPriorities.entries(context, prioritySettings) }
     var savedRaw by remember { mutableStateOf(prioritySettings.getIslandPriorityOrder().orEmpty()) }
     val savedOrder = remember(savedRaw, providerEntries) { IslandPriorityEntries.normalize(savedRaw, providerEntries) }
@@ -170,7 +180,21 @@ fun IslandSettingsUI(
     var showSignalOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_signal_options_") == true || highlightSetting?.startsWith("island_visibility_network_") == true) }
     var showAlarmOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_alarm_options_") == true || highlightSetting?.startsWith("island_visibility_alarm_") == true) }
     var showNavigationOptionsSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_navigation_options_") == true || highlightSetting?.startsWith("island_visibility_navigation_") == true) }
-    var showBriefOptionsSheet by remember { mutableStateOf(highlightSetting == "island_brief_show_alarm" || highlightSetting == "island_brief_app_search" || highlightSetting?.startsWith("island_brief_options_") == true || highlightSetting?.startsWith("island_visibility_brief_") == true) }
+
+    val openBriefSettings: (String?) -> Unit = { highlight ->
+        context.startActivity(
+            Intent(context, FeatureSettingsActivity::class.java).apply {
+                putExtra("feature", ISLAND_BRIEF_FEATURE_ID)
+                highlight?.let { putExtra("highlight_setting", it) }
+            },
+        )
+    }
+    LaunchedEffect(Unit) {
+        val briefSetting = highlightSetting?.takeIf {
+            it == "island_brief_show_alarm" || it.startsWith("island_brief_options_") || it.startsWith("island_visibility_brief_")
+        }
+        if (briefSetting != null) openBriefSettings(briefSetting)
+    }
 
     if (requestingPermissionsFor != null) {
         val (titleRes, permKeys) = requestingPermissionsFor!!
@@ -252,7 +276,10 @@ fun IslandSettingsUI(
                     HapticUtil.performVirtualKeyHaptic(view)
                     viewModel.setIslandBriefEnabled(checked)
                 },
-                onSettingsClick = { showBriefOptionsSheet = true },
+                onSettingsClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    openBriefSettings(null)
+                },
                 modifier = Modifier.highlight("island_brief_enabled", highlightSetting),
             )
         }
@@ -706,14 +733,6 @@ fun IslandSettingsUI(
         }
 
         Spacer(modifier = Modifier.height(32.dp))
-    }
-
-    if (showBriefOptionsSheet) {
-        IslandBriefOptionsBottomSheet(
-            viewModel = viewModel,
-            onDismissRequest = { showBriefOptionsSheet = false },
-            highlightSetting = highlightSetting,
-        )
     }
 
     if (showLiveUpdatesOptionsSheet) {

@@ -2062,4 +2062,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Seksjoner</string>
+    <string name="island_brief_section_cards">Programtilleggskort</string>
+    <string name="island_brief_phone_battery_title">Telefonbatteriet blant enhetsbatteriene</string>
+    <string name="island_brief_wifi_name_title">Vis Wi-Fi-navn</string>
+    <string name="island_brief_carousel_prefers_title">Oversiktskarusellen foretrekker</string>
+    <string name="island_brief_carousel_last">Siste valg</string>
+    <string name="island_brief_wide_font_title">Bred klokkeskrift</string>
+    <string name="island_brief_translucent_cards_title">Gjennomskinnelige kort</string>
+    <string name="island_brief_square_alone_message">Kvadratiske kort ser best ut i par. Legg til ett til, ellers står dette alene.</string>
+    <string name="island_brief_square_save_anyway">Lagre likevel</string>
+    <string name="island_brief_availability_title">Tilgjengelighet</string>
+    <string name="island_brief_carousel_hidden_items">Skjulte elementer</string>
+    <string name="island_devices_alerts_title">Vis tilkoblingsvarsler for</string>
+    <string name="island_devices_alerts_new">Nye enheter</string>
+    <string name="island_providers_new">Ny</string>
+    <string name="island_timers_peek_on_start_title">Vis kort ved start</string>
+    <string name="duo_shadow_title">Skygge</string>
 </resources>

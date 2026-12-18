@@ -602,6 +602,7 @@ class SettingsRepository(
         const val KEY_DUO_OUTLINE_ENABLED = "duo_outline_enabled"
         const val KEY_DUO_OUTLINE_THICKNESS = "duo_outline_thickness"
         const val KEY_DUO_OUTLINE_OPACITY = "duo_outline_opacity"
+        const val KEY_DUO_SHADOW = "duo_shadow"
         const val KEY_DUO_OUTLINE_COLOR_MODE = "duo_outline_color_mode"
         const val DUO_OUTLINE_AUTO = 0
         const val DUO_OUTLINE_DARK = 1
@@ -889,9 +890,28 @@ class SettingsRepository(
         const val KEY_ISLAND_STARLINK_STATUS_COLOR = "island_starlink_status_color"
         const val KEY_ISLAND_BRIEF_ENABLED = "island_brief_enabled"
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
-        const val KEY_ISLAND_BRIEF_TWO_LINE_HEADER = "island_brief_two_line_header"
         const val KEY_ISLAND_BRIEF_SHOW_SECONDS = "island_brief_show_seconds"
+        const val KEY_ISLAND_BRIEF_CARD_SHAPES = "island_brief_card_shapes"
+        const val KEY_ISLAND_BRIEF_TRANSLUCENT_CARDS = "island_brief_translucent_cards"
+        const val KEY_ISLAND_BRIEF_KEEP_EXPANDED = "island_brief_keep_expanded"
+        const val KEY_ISLAND_DEVICES_ALERTS_MUTED = "island_devices_alerts_muted"
+        const val KEY_ISLAND_DEVICES_ALERTS_KNOWN = "island_devices_alerts_known"
+        const val KEY_ISLAND_DEVICES_ALERTS_NEW = "island_devices_alerts_new"
+        const val KEY_ISLAND_APPS_EXPANDED = "island_apps_expanded"
+        const val KEY_ISLAND_APPS_SEEN = "island_apps_seen"
+        const val KEY_ISLAND_TIMERS_PEEK_ON_START = "island_timers_peek_on_start"
+        const val KEY_ISLAND_BRIEF_WIDE_FONT = "island_brief_wide_font"
+        const val KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX = "island_provider_card_shapes_"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
+        const val KEY_ISLAND_BRIEF_SECTION_ORDER = "island_brief_section_order"
+        const val KEY_ISLAND_BRIEF_HIDDEN_SECTIONS = "island_brief_hidden_sections"
+        const val KEY_ISLAND_BRIEF_PHONE_BATTERY = "island_brief_phone_battery"
+        const val KEY_ISLAND_BRIEF_WIFI_NAME = "island_brief_wifi_name"
+        const val KEY_ISLAND_BRIEF_CAROUSEL_PREFERS = "island_brief_carousel_prefers"
+        const val KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN = "island_brief_carousel_last_hidden"
+        const val ISLAND_BRIEF_CAROUSEL_LAST = "last"
+        const val ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS = "notifications"
+        const val ISLAND_BRIEF_CAROUSEL_HIDDEN = "hidden"
         const val KEY_ISLAND_DEVICES_BATTERY_ORDER = "island_devices_battery_order"
         const val KEY_LIVE_UPDATES_ENABLED = "live_updates_enabled"
         const val KEY_MEDIA_CHIP_ENABLED = "media_chip_enabled"
@@ -4598,6 +4618,9 @@ class SettingsRepository(
     fun isDuoHideWhenLockedEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_WHEN_LOCKED, false)
     fun setDuoHideWhenLockedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_WHEN_LOCKED, enabled)
 
+    fun isDuoShadowEnabled(): Boolean = getBoolean(KEY_DUO_SHADOW, false)
+    fun setDuoShadowEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHADOW, enabled)
+
     fun isDuoOutlineEnabled(): Boolean = getBoolean(KEY_DUO_OUTLINE_ENABLED, false)
     fun setDuoOutlineEnabled(enabled: Boolean) = putBoolean(KEY_DUO_OUTLINE_ENABLED, enabled)
     fun getDuoOutlineThickness(): Float = getFloat(KEY_DUO_OUTLINE_THICKNESS, 1.5f)
@@ -4996,6 +5019,45 @@ class SettingsRepository(
     fun setIslandNetworkVpnEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NETWORK_VPN, enabled)
     fun isIslandSignalLowOnlyEnabled(): Boolean = getBoolean(KEY_ISLAND_SIGNAL_LOW_ONLY, false)
     fun setIslandSignalLowOnlyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SIGNAL_LOW_ONLY, enabled)
+    fun getIslandBriefCardShapes(): Map<String, String> =
+        getString(KEY_ISLAND_BRIEF_CARD_SHAPES, null)?.split(",")?.filter { "=" in it }
+            ?.associate { it.substringBefore("=") to it.substringAfter("=") }.orEmpty()
+    fun setIslandBriefCardShape(packageName: String, shape: String) = putString(
+        KEY_ISLAND_BRIEF_CARD_SHAPES,
+        (getIslandBriefCardShapes() + (packageName to shape)).entries.joinToString(",") { "${it.key}=${it.value}" },
+    )
+
+    private fun getAddresses(key: String): Set<String> =
+        getString(key, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
+
+    // Devices listed when the choice was last made count as known, anything else is new
+    fun isIslandDeviceAlertEnabled(address: String): Boolean {
+        if (address in getAddresses(KEY_ISLAND_DEVICES_ALERTS_MUTED)) return false
+        val known = getAddresses(KEY_ISLAND_DEVICES_ALERTS_KNOWN)
+        return known.isEmpty() || address in known || isIslandDeviceAlertNewEnabled()
+    }
+
+    fun isIslandDeviceAlertNewEnabled(): Boolean = getBoolean(KEY_ISLAND_DEVICES_ALERTS_NEW, true)
+
+    fun setIslandDeviceAlert(address: String, enabled: Boolean, listed: List<String>) {
+        val muted = getAddresses(KEY_ISLAND_DEVICES_ALERTS_MUTED)
+        putString(KEY_ISLAND_DEVICES_ALERTS_MUTED, (if (enabled) muted - address else muted + address).joinToString(","))
+        rememberIslandAlertDevices(listed)
+    }
+
+    fun setIslandDeviceAlertNew(enabled: Boolean, listed: List<String>) {
+        putBoolean(KEY_ISLAND_DEVICES_ALERTS_NEW, enabled)
+        rememberIslandAlertDevices(listed)
+    }
+
+    private fun rememberIslandAlertDevices(listed: List<String>) =
+        putString(KEY_ISLAND_DEVICES_ALERTS_KNOWN, (getAddresses(KEY_ISLAND_DEVICES_ALERTS_KNOWN) + listed).joinToString(","))
+
+    fun getIslandProviderCardShapes(packageName: String): Set<String> =
+        getString(KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX + packageName, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
+    fun setIslandProviderCardShapes(packageName: String, shapes: Set<String>) =
+        putString(KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX + packageName, shapes.sorted().joinToString(","))
+
     fun getIslandPriorityOrder(): List<String>? =
         getString(KEY_ISLAND_PRIORITY_ORDER, null)?.split(",")?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }
     fun setIslandPriorityOrder(order: List<String>?) = putString(KEY_ISLAND_PRIORITY_ORDER, order?.joinToString(","))
@@ -5105,6 +5167,22 @@ class SettingsRepository(
 
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
+
+    fun getIslandBriefSectionOrder(): List<String> =
+        getString(KEY_ISLAND_BRIEF_SECTION_ORDER, null)?.split(",")?.filter { it.isNotBlank() }.orEmpty()
+    fun setIslandBriefSectionOrder(order: List<String>) = putString(KEY_ISLAND_BRIEF_SECTION_ORDER, order.joinToString(","))
+    fun getIslandBriefHiddenSections(): Set<String> =
+        getString(KEY_ISLAND_BRIEF_HIDDEN_SECTIONS, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
+    fun setIslandBriefHiddenSections(ids: Set<String>) = putString(KEY_ISLAND_BRIEF_HIDDEN_SECTIONS, ids.joinToString(","))
+
+    fun getIslandBriefCarouselPrefers(): String =
+        getString(KEY_ISLAND_BRIEF_CAROUSEL_PREFERS, null) ?: ISLAND_BRIEF_CAROUSEL_LAST
+    fun setIslandBriefCarouselPrefers(value: String) = putString(KEY_ISLAND_BRIEF_CAROUSEL_PREFERS, value)
+    fun isIslandBriefCarouselOpensHidden(): Boolean = when (getIslandBriefCarouselPrefers()) {
+        ISLAND_BRIEF_CAROUSEL_HIDDEN -> true
+        ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS -> false
+        else -> getBoolean(KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN, false)
+    }
 
     fun getIslandBriefEventCount(): Int = getInt(KEY_ISLAND_BRIEF_EVENT_COUNT, 1).coerceIn(1, 5)
     fun setIslandBriefEventCount(count: Int) = putInt(KEY_ISLAND_BRIEF_EVENT_COUNT, count)

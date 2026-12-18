@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Розділи</string>
+    <string name="island_brief_section_cards">Картки плагінів</string>
+    <string name="island_brief_phone_battery_title">Батарея телефону серед батарей пристроїв</string>
+    <string name="island_brief_wifi_name_title">Показувати назву Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Пріоритет каруселі зведення</string>
+    <string name="island_brief_carousel_last">Останній вибір</string>
+    <string name="island_brief_wide_font_title">Широкий шрифт годинника</string>
+    <string name="island_brief_translucent_cards_title">Напівпрозорі картки</string>
+    <string name="island_brief_square_alone_message">Квадратні картки найкраще виглядають парами. Додайте ще одну, інакше ця буде сама.</string>
+    <string name="island_brief_square_save_anyway">Усе одно зберегти</string>
+    <string name="island_brief_availability_title">Доступність</string>
+    <string name="island_brief_carousel_hidden_items">Приховані елементи</string>
+    <string name="island_devices_alerts_title">Показувати сповіщення про підключення для</string>
+    <string name="island_devices_alerts_new">Нові пристрої</string>
+    <string name="island_providers_new">Нове</string>
+    <string name="island_timers_peek_on_start_title">Показувати під час запуску</string>
+    <string name="duo_shadow_title">Тінь</string>
 </resources>

@@ -1975,4 +1975,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Ενότητες</string>
+    <string name="island_brief_section_cards">Κάρτες προσθέτων</string>
+    <string name="island_brief_phone_battery_title">Μπαταρία τηλεφώνου στις μπαταρίες συσκευών</string>
+    <string name="island_brief_wifi_name_title">Εμφάνιση ονόματος Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Προτίμηση καρουζέλ σύνοψης</string>
+    <string name="island_brief_carousel_last">Τελευταία επιλογή</string>
+    <string name="island_brief_wide_font_title">Πλατιά γραμματοσειρά ρολογιού</string>
+    <string name="island_brief_translucent_cards_title">Ημιδιαφανείς κάρτες</string>
+    <string name="island_brief_square_alone_message">Οι τετράγωνες κάρτες φαίνονται καλύτερα ανά ζεύγη. Προσθέστε άλλη μία, αλλιώς θα μείνει μόνη.</string>
+    <string name="island_brief_square_save_anyway">Αποθήκευση ούτως ή άλλως</string>
+    <string name="island_brief_availability_title">Διαθεσιμότητα</string>
+    <string name="island_brief_carousel_hidden_items">Κρυφά στοιχεία</string>
+    <string name="island_devices_alerts_title">Εμφάνιση ειδοποιήσεων σύνδεσης για</string>
+    <string name="island_devices_alerts_new">Νέες συσκευές</string>
+    <string name="island_providers_new">Νέο</string>
+    <string name="island_timers_peek_on_start_title">Σύντομη προβολή κατά την έναρξη</string>
+    <string name="duo_shadow_title">Σκιά</string>
 </resources>

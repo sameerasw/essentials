@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">섹션</string>
+    <string name="island_brief_section_cards">플러그인 카드</string>
+    <string name="island_brief_phone_battery_title">기기 배터리에 휴대전화 배터리 표시</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi 이름 표시</string>
+    <string name="island_brief_carousel_prefers_title">브리프 캐러셀 우선 표시</string>
+    <string name="island_brief_carousel_last">마지막 선택</string>
+    <string name="island_brief_wide_font_title">넓은 시계 글꼴</string>
+    <string name="island_brief_translucent_cards_title">반투명 카드</string>
+    <string name="island_brief_square_alone_message">정사각형 카드는 두 개일 때 가장 좋습니다. 하나 더 추가하지 않으면 혼자 표시됩니다.</string>
+    <string name="island_brief_square_save_anyway">그래도 저장</string>
+    <string name="island_brief_availability_title">표시 조건</string>
+    <string name="island_brief_carousel_hidden_items">숨겨진 항목</string>
+    <string name="island_devices_alerts_title">연결 알림을 표시할 기기</string>
+    <string name="island_devices_alerts_new">새 기기</string>
+    <string name="island_providers_new">새 항목</string>
+    <string name="island_timers_peek_on_start_title">시작 시 잠깐 표시</string>
+    <string name="duo_shadow_title">그림자</string>
 </resources>

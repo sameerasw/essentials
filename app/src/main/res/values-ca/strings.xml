@@ -2099,4 +2099,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Seccions</string>
+    <string name="island_brief_section_cards">Targetes de connectors</string>
+    <string name="island_brief_phone_battery_title">Bateria del telèfon amb les dels dispositius</string>
+    <string name="island_brief_wifi_name_title">Mostra el nom de la Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Preferència del carrusel del resum</string>
+    <string name="island_brief_carousel_last">Última selecció</string>
+    <string name="island_brief_wide_font_title">Tipus de lletra ample del rellotge</string>
+    <string name="island_brief_translucent_cards_title">Targetes translúcides</string>
+    <string name="island_brief_square_alone_message">Les targetes quadrades queden millor en parelles. Afegeix-ne una altra o aquesta quedarà sola.</string>
+    <string name="island_brief_square_save_anyway">Desa igualment</string>
+    <string name="island_brief_availability_title">Disponibilitat</string>
+    <string name="island_brief_carousel_hidden_items">Elements amagats</string>
+    <string name="island_devices_alerts_title">Mostra alertes de connexió de</string>
+    <string name="island_devices_alerts_new">Dispositius nous</string>
+    <string name="island_providers_new">Nou</string>
+    <string name="island_timers_peek_on_start_title">Mostra un avanç en començar</string>
+    <string name="duo_shadow_title">Ombra</string>
 </resources>

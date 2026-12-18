@@ -2211,4 +2211,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Mga seksyon</string>
+    <string name="island_brief_section_cards">Mga card ng plugin</string>
+    <string name="island_brief_phone_battery_title">Baterya ng telepono kasama ng sa mga device</string>
+    <string name="island_brief_wifi_name_title">Ipakita ang pangalan ng Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Gusto ng carousel ng Brief</string>
+    <string name="island_brief_carousel_last">Huling pinili</string>
+    <string name="island_brief_wide_font_title">Malapad na font ng orasan</string>
+    <string name="island_brief_translucent_cards_title">Mga translucent na card</string>
+    <string name="island_brief_square_alone_message">Mas maganda ang mga parisukat na card kapag pares. Magdagdag pa ng isa, o mag-isa ito.</string>
+    <string name="island_brief_square_save_anyway">I-save pa rin</string>
+    <string name="island_brief_availability_title">Availability</string>
+    <string name="island_brief_carousel_hidden_items">Mga nakatagong item</string>
+    <string name="island_devices_alerts_title">Ipakita ang alerto ng koneksyon para sa</string>
+    <string name="island_devices_alerts_new">Mga bagong device</string>
+    <string name="island_providers_new">Bago</string>
+    <string name="island_timers_peek_on_start_title">Sumilip sa pagsisimula</string>
+    <string name="duo_shadow_title">Anino</string>
 </resources>

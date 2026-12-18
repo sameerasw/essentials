@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Одељци</string>
+    <string name="island_brief_section_cards">Картице додатака</string>
+    <string name="island_brief_phone_battery_title">Батерија телефона међу батеријама уређаја</string>
+    <string name="island_brief_wifi_name_title">Прикажи назив Wi-Fi мреже</string>
+    <string name="island_brief_carousel_prefers_title">Карусел прегледа приказује</string>
+    <string name="island_brief_carousel_last">Последњи избор</string>
+    <string name="island_brief_wide_font_title">Широк фонт сата</string>
+    <string name="island_brief_translucent_cards_title">Полупровидне картице</string>
+    <string name="island_brief_square_alone_message">Квадратне картице најбоље изгледају у пару. Додајте још једну или ће ова стајати сама.</string>
+    <string name="island_brief_square_save_anyway">Ипак сачувај</string>
+    <string name="island_brief_availability_title">Доступност</string>
+    <string name="island_brief_carousel_hidden_items">Скривене ставке</string>
+    <string name="island_devices_alerts_title">Прикажи обавештења о повезивању за</string>
+    <string name="island_devices_alerts_new">Нови уређаји</string>
+    <string name="island_providers_new">Ново</string>
+    <string name="island_timers_peek_on_start_title">Кратко прикажи при покретању</string>
+    <string name="duo_shadow_title">Сенка</string>
 </resources>

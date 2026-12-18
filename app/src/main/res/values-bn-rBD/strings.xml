@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">বিভাগ</string>
+    <string name="island_brief_section_cards">প্লাগইন কার্ড</string>
+    <string name="island_brief_phone_battery_title">ডিভাইস ব্যাটারিতে ফোনের ব্যাটারি</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi এর নাম দেখান</string>
+    <string name="island_brief_carousel_prefers_title">ব্রিফ ক্যারোসেলের পছন্দ</string>
+    <string name="island_brief_carousel_last">শেষ নির্বাচন</string>
+    <string name="island_brief_wide_font_title">প্রশস্ত ঘড়ির ফন্ট</string>
+    <string name="island_brief_translucent_cards_title">আধা-স্বচ্ছ কার্ড</string>
+    <string name="island_brief_square_alone_message">বর্গাকার কার্ড জোড়ায় ভালো দেখায়। আরেকটি যোগ করুন, নইলে এটি একা থাকবে।</string>
+    <string name="island_brief_square_save_anyway">তবুও সংরক্ষণ করুন</string>
+    <string name="island_brief_availability_title">উপলভ্যতা</string>
+    <string name="island_brief_carousel_hidden_items">লুকানো আইটেম</string>
+    <string name="island_devices_alerts_title">যেগুলোর সংযোগ সতর্কতা দেখাবে</string>
+    <string name="island_devices_alerts_new">নতুন ডিভাইস</string>
+    <string name="island_providers_new">নতুন</string>
+    <string name="island_timers_peek_on_start_title">শুরু হলে এক ঝলক দেখান</string>
+    <string name="duo_shadow_title">ছায়া</string>
 </resources>

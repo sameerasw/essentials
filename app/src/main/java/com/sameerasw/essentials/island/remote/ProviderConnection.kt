@@ -229,6 +229,10 @@ class ProviderConnection(
         val siblings = decoded.payload.items.map { it.key }.toSet()
         _items.value = decoded.payload.items.mapNotNull { RemoteItemMapper.map(it, decoded.assets, siblings, this) }
         RemoteBriefCards.set(info.packageName, decoded.payload.briefCards.map { RemoteBriefCard(info.packageName, it, decoded.assets, this) })
+        val shapes = decoded.payload.briefCards.map { it.shape }.toSet()
+        if (shapes.isNotEmpty() && shapes != settings.getIslandProviderCardShapes(info.packageName)) {
+            settings.setIslandProviderCardShapes(info.packageName, shapes)
+        }
         val attachmentsAllowed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
             settings.isIslandAttachmentsEnabled() &&
             info.packageName !in ProviderTrustStore(settings).attachmentsBlocked()
@@ -264,6 +268,7 @@ class ProviderConnection(
             cornerPx = snapshot?.cornerPx ?: 0,
             powerSave = DeviceUtils.isPowerSaveMode(context),
             supportsAttachments = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R,
+            supportsCardShapes = true,
         )
     }
 
@@ -297,8 +302,11 @@ class ProviderConnection(
         return true
     }
 
-    private fun openApp() {
-        val launch = context.packageManager.getLaunchIntentForPackage(info.packageName) ?: return
+    // A target names an activity action, resolved only inside the provider's own package
+    private fun openApp(action: String? = null) {
+        val named = action?.let { Intent(it).setPackage(info.packageName) }
+            ?.takeIf { it.resolveActivity(context.packageManager) != null }
+        val launch = named ?: context.packageManager.getLaunchIntentForPackage(info.packageName) ?: return
         try {
             context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
@@ -313,7 +321,7 @@ class ProviderConnection(
 
     override fun invoke(action: IslandAction, itemKey: String, siblings: Set<String>): Boolean {
         when (action.type) {
-            IslandActionType.OPEN_APP -> openApp()
+            IslandActionType.OPEN_APP -> openApp(action.target)
             IslandActionType.CALLBACK -> {
                 val id = action.target ?: return false
                 try {

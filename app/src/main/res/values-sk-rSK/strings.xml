@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Sekcie</string>
+    <string name="island_brief_section_cards">Karty doplnkov</string>
+    <string name="island_brief_phone_battery_title">Batéria telefónu medzi batériami zariadení</string>
+    <string name="island_brief_wifi_name_title">Zobraziť názov Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Karusel prehľadu uprednostňuje</string>
+    <string name="island_brief_carousel_last">Posledný výber</string>
+    <string name="island_brief_wide_font_title">Široké písmo hodín</string>
+    <string name="island_brief_translucent_cards_title">Priesvitné karty</string>
+    <string name="island_brief_square_alone_message">Štvorcové karty vyzerajú najlepšie vo dvojici. Pridajte ďalšiu, inak táto zostane sama.</string>
+    <string name="island_brief_square_save_anyway">Aj tak uložiť</string>
+    <string name="island_brief_availability_title">Dostupnosť</string>
+    <string name="island_brief_carousel_hidden_items">Skryté položky</string>
+    <string name="island_devices_alerts_title">Zobrazovať upozornenia na pripojenie pre</string>
+    <string name="island_devices_alerts_new">Nové zariadenia</string>
+    <string name="island_providers_new">Nové</string>
+    <string name="island_timers_peek_on_start_title">Krátko zobraziť pri spustení</string>
+    <string name="duo_shadow_title">Tieň</string>
 </resources>

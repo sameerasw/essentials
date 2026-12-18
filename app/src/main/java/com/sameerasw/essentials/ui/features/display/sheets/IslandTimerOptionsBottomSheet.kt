@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
@@ -78,6 +79,13 @@ fun IslandTimerOptionsBottomSheet(
                         viewModel.setIslandTimersShowScreenRecorder(checked)
                     },
                     modifier = Modifier.highlight("island_timer_options_island_timers_show_screen_recorder_title"),
+                )
+                IslandPrefToggle(
+                    settingKey = SettingsRepository.KEY_ISLAND_TIMERS_PEEK_ON_START,
+                    iconRes = R.drawable.rounded_timer_24,
+                    title = stringResource(R.string.island_timers_peek_on_start_title),
+                    defaultValue = true,
+                    modifier = Modifier.highlight("island_timer_options_island_timers_peek_on_start_title"),
                 )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_apps_24,

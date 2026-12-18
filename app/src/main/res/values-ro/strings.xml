@@ -1937,4 +1937,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Secțiuni</string>
+    <string name="island_brief_section_cards">Carduri de pluginuri</string>
+    <string name="island_brief_phone_battery_title">Bateria telefonului lângă cele ale dispozitivelor</string>
+    <string name="island_brief_wifi_name_title">Afișează numele Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">Caruselul rezumatului preferă</string>
+    <string name="island_brief_carousel_last">Ultima selecție</string>
+    <string name="island_brief_wide_font_title">Font lat pentru ceas</string>
+    <string name="island_brief_translucent_cards_title">Carduri translucide</string>
+    <string name="island_brief_square_alone_message">Cardurile pătrate arată cel mai bine în pereche. Adaugă încă unul, altfel acesta rămâne singur.</string>
+    <string name="island_brief_square_save_anyway">Salvează oricum</string>
+    <string name="island_brief_availability_title">Disponibilitate</string>
+    <string name="island_brief_carousel_hidden_items">Elemente ascunse</string>
+    <string name="island_devices_alerts_title">Afișează alerte de conectare pentru</string>
+    <string name="island_devices_alerts_new">Dispozitive noi</string>
+    <string name="island_providers_new">Nou</string>
+    <string name="island_timers_peek_on_start_title">Previzualizare la pornire</string>
+    <string name="duo_shadow_title">Umbră</string>
 </resources>

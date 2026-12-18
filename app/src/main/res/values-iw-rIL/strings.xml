@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">מדורים</string>
+    <string name="island_brief_section_cards">כרטיסי תוספים</string>
+    <string name="island_brief_phone_battery_title">סוללת הטלפון בין סוללות המכשירים</string>
+    <string name="island_brief_wifi_name_title">הצגת שם ה-Wi-Fi</string>
+    <string name="island_brief_carousel_prefers_title">העדפת הקרוסלה בתקציר</string>
+    <string name="island_brief_carousel_last">הבחירה האחרונה</string>
+    <string name="island_brief_wide_font_title">גופן שעון רחב</string>
+    <string name="island_brief_translucent_cards_title">כרטיסים שקופים למחצה</string>
+    <string name="island_brief_square_alone_message">כרטיסים ריבועיים נראים טוב יותר בזוגות. הוסיפו עוד אחד, אחרת זה יישאר לבד.</string>
+    <string name="island_brief_square_save_anyway">לשמור בכל זאת</string>
+    <string name="island_brief_availability_title">זמינות</string>
+    <string name="island_brief_carousel_hidden_items">פריטים מוסתרים</string>
+    <string name="island_devices_alerts_title">הצגת התראות חיבור עבור</string>
+    <string name="island_devices_alerts_new">מכשירים חדשים</string>
+    <string name="island_providers_new">חדש</string>
+    <string name="island_timers_peek_on_start_title">הצצה בעת ההתחלה</string>
+    <string name="duo_shadow_title">צל</string>
 </resources>

@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">खण्डहरू</string>
+    <string name="island_brief_section_cards">प्लगइन कार्डहरू</string>
+    <string name="island_brief_phone_battery_title">उपकरण ब्याट्रीमा फोनको ब्याट्री</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi को नाम देखाउनुहोस्</string>
+    <string name="island_brief_carousel_prefers_title">ब्रिफ क्यारोसेलको प्राथमिकता</string>
+    <string name="island_brief_carousel_last">अन्तिम छनोट</string>
+    <string name="island_brief_wide_font_title">चौडा घडी फन्ट</string>
+    <string name="island_brief_translucent_cards_title">पारदर्शी कार्डहरू</string>
+    <string name="island_brief_square_alone_message">वर्गाकार कार्ड जोडीमा राम्रो देखिन्छन्। अर्को थप्नुहोस्, नत्र यो एक्लै रहनेछ।</string>
+    <string name="island_brief_square_save_anyway">जसरी पनि सुरक्षित गर्नुहोस्</string>
+    <string name="island_brief_availability_title">उपलब्धता</string>
+    <string name="island_brief_carousel_hidden_items">लुकाइएका वस्तुहरू</string>
+    <string name="island_devices_alerts_title">यिनको जडान सूचना देखाउनुहोस्</string>
+    <string name="island_devices_alerts_new">नयाँ उपकरणहरू</string>
+    <string name="island_providers_new">नयाँ</string>
+    <string name="island_timers_peek_on_start_title">सुरु हुँदा झलक देखाउनुहोस्</string>
+    <string name="duo_shadow_title">छाया</string>
 </resources>

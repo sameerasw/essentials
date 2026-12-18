@@ -2190,4 +2190,21 @@
     <string name="island_time_ago_min">%d min</string>
     <string name="island_time_ago_hr">%d hr</string>
     <string name="island_time_ago_day">%d d</string>
+    <string name="island_brief_sections_title">Secties</string>
+    <string name="island_brief_section_cards">Plug-inkaarten</string>
+    <string name="island_brief_phone_battery_title">Telefoonbatterij bij apparaatbatterijen</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi-naam tonen</string>
+    <string name="island_brief_carousel_prefers_title">Voorkeur van overzichtscarrousel</string>
+    <string name="island_brief_carousel_last">Laatste keuze</string>
+    <string name="island_brief_wide_font_title">Breed kloklettertype</string>
+    <string name="island_brief_translucent_cards_title">Doorschijnende kaarten</string>
+    <string name="island_brief_square_alone_message">Vierkante kaarten staan het mooist in paren. Voeg er nog een toe, anders staat deze alleen.</string>
+    <string name="island_brief_square_save_anyway">Toch opslaan</string>
+    <string name="island_brief_availability_title">Beschikbaarheid</string>
+    <string name="island_brief_carousel_hidden_items">Verborgen items</string>
+    <string name="island_devices_alerts_title">Verbindingsmeldingen tonen voor</string>
+    <string name="island_devices_alerts_new">Nieuwe apparaten</string>
+    <string name="island_providers_new">Nieuw</string>
+    <string name="island_timers_peek_on_start_title">Kort tonen bij start</string>
+    <string name="duo_shadow_title">Schaduw</string>
 </resources>

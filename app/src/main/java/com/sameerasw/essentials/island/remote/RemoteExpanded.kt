@@ -68,21 +68,10 @@ fun RemoteExpanded(
     }
     val widthPx = with(density) { width.roundToPx() }
     val heightPx = heightPxResolved
-    var revealed by remember { mutableStateOf(false) }
-    LaunchedEffect(scope.current) {
-        if (scope.current) {
-            delay(REVEAL_DELAY_MS)
-            revealed = true
-        } else {
-            revealed = false
-        }
-    }
-    val collapse = LocalIslandCollapse.current
-    val paused = LocalRemotePaused.current
-    val dragging by remember { derivedStateOf { collapse() > 0.02f || paused() } }
-    val showLive = revealed && !dragging && session.hasSurface
+    val live = rememberSurfaceLive(scope)
+    val showLive = live && session.hasSurface
     val cornerPx = with(density) { scope.spec.expandedCorner.toPx() }
-    val interactive by rememberUpdatedState(revealed && !dragging)
+    val interactive by rememberUpdatedState(live)
     RemoteSurfaceBox(
         session = session,
         widthPx = widthPx,
@@ -96,6 +85,23 @@ fun RemoteExpanded(
     )
 }
 
+@Composable
+internal fun rememberSurfaceLive(scope: IslandExpandedScope): Boolean {
+    var revealed by remember { mutableStateOf(false) }
+    LaunchedEffect(scope.current) {
+        if (scope.current) {
+            delay(REVEAL_DELAY_MS)
+            revealed = true
+        } else {
+            revealed = false
+        }
+    }
+    val collapse = LocalIslandCollapse.current
+    val paused = LocalRemotePaused.current
+    val dragging by remember(collapse, paused) { derivedStateOf { collapse() > 0.02f || paused() } }
+    return revealed && !dragging
+}
+
 @RequiresApi(Build.VERSION_CODES.R)
 @Composable
 internal fun RemoteSurfaceBox(
@@ -107,6 +113,7 @@ internal fun RemoteSurfaceBox(
     snapshot: ImageBitmap?,
     modifier: Modifier = Modifier,
     aboveHost: Boolean = false,
+    holdSnapshot: Boolean = false,
 ) {
     val fade by animateFloatAsState(if (showLive) 1f else 0f, if (showLive) motionTween(160) else snap(), label = "remoteFade")
     val current = remember { intArrayOf(0, 0) }
@@ -117,7 +124,13 @@ internal fun RemoteSurfaceBox(
             bitmap = it,
             contentDescription = null,
             contentScale = ContentScale.FillBounds,
-            modifier = Modifier.matchParentSize().graphicsLayer { alpha = if (aboveHost) 1f - fade else 1f },
+            modifier = Modifier.matchParentSize().graphicsLayer {
+                alpha = when {
+                    holdSnapshot -> if (fade < 1f) 1f else 0f
+                    aboveHost -> 1f - fade
+                    else -> 1f
+                }
+            },
         )
     }
     AndroidView(
