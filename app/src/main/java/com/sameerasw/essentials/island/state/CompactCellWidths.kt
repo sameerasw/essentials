@@ -7,6 +7,9 @@ object CompactCellWidths {
     private val widths = ConcurrentHashMap<String, Int>()
 
     @Volatile
+    var nearSide = 0
+
+    @Volatile
     var onChange: (() -> Unit)? = null
 
     fun record(cellKeys: List<String>, unitWidth: Int) {

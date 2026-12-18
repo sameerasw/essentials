@@ -137,6 +137,7 @@ import com.sameerasw.essentials.island.model.IslandShake
 import com.sameerasw.essentials.island.model.OutlineEffect
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import com.sameerasw.essentials.island.model.SideBubble
+import com.sameerasw.essentials.island.state.CompactCellWidths
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.state.IslandUiState
@@ -725,14 +726,24 @@ private fun IslandRootContent(
                 return@LaunchedEffect
             }
             if (slot.shown) {
-                withTimeoutOrNull(IslandMotion.COLLAPSE_MS * 2L) {
-                    snapshotFlow { surfaceSize.width to compactSize.width }
-                        .first { (live, target) -> target > 0 && abs(live - target) <= 6 }
+                if (slot.tucking && !bubbleOnlyLayout) {
+                    slot.absorbing = false
+                    val roomJob = launch { slot.room.animateTo(1f, IslandMotion.collapseFloat()) }
+                    delay(IslandMotion.BUBBLE_POP_DELAY_MS.toLong())
+                    slot.catchUp.animateTo(1f, IslandMotion.smoothSpatial())
+                    roomJob.join()
+                } else {
+                    withTimeoutOrNull(IslandMotion.COLLAPSE_MS * 2L) {
+                        snapshotFlow { surfaceSize.width to compactSize.width }
+                            .first { (live, target) -> target > 0 && abs(live - target) <= 6 }
+                    }
+                    slot.catchUp.animateTo(1f, IslandMotion.showBubble())
                 }
-                slot.catchUp.animateTo(1f, IslandMotion.showBubble())
                 slot.tucking = false
+                slot.room.snapTo(0f)
                 slot.absorbing = false
             } else {
+                launch { slot.room.animateTo(0f, IslandMotion.sizeFloat()) }
                 slot.catchUp.animateTo(
                     0f,
                     when (stage) {
@@ -747,16 +758,16 @@ private fun IslandRootContent(
                 }
             }
         }
-        LaunchedEffect(stage) {
+        LaunchedEffect(stage, bubbleOnlyLayout) {
             if (inspection || (stage != IslandStage.Line && stage != IslandStage.Expanded)) return@LaunchedEffect
             var driven = false
             snapshotFlow { collapse.value }.collect { c ->
                 if (c > 0.001f && current() != null) {
                     driven = true
-                    slot.catchUp.snapTo(((c - 0.2f) / 0.5f).coerceIn(0f, 1f))
+                    if (bubbleOnlyLayout) slot.catchUp.snapTo(((c - 0.2f) / 0.5f).coerceIn(0f, 1f)) else slot.room.snapTo(c.coerceIn(0f, 1f))
                 } else if (driven) {
                     driven = false
-                    slot.catchUp.snapTo(0f)
+                    if (bubbleOnlyLayout) slot.catchUp.snapTo(0f) else slot.room.snapTo(0f)
                 }
             }
         }
@@ -804,6 +815,9 @@ private fun IslandRootContent(
     val mainSlot = rememberBubbleSlot("sideBubble", state.sideBubble, state.sideBubbleKey, bubbleRight, compactNeed.intValue) { currentState.sideBubble }
     val splitSlot = rememberBubbleSlot("splitBubble", state.splitBubble, state.splitBubbleKey, !bubbleRight, compactNeedSplit.intValue) { currentState.splitBubble }
     val slots = listOf(mainSlot, splitSlot)
+    val bubblesResizing by remember {
+        derivedStateOf { listOf(mainSlot, splitSlot).any { !it.tucking && (it.catchUp.isRunning || it.widthAnim.isRunning) } }
+    }
     fun bubblesProgress(): Float = slots.maxOf { it.catchUp.value }.coerceIn(0f, 1f)
     val liquidField = remember { LiquidField() }
     liquidField.reach = with(density) { spec.contentGap.toPx() } * 0.8f
@@ -839,12 +853,19 @@ private fun IslandRootContent(
     fun balanceSign(): Float = if (spec.balanceCompact && spec.growDirection == 0) 1f - 2f * mainSlot.side() else 1f
     val bubbleGapPx = with(density) { (spec.contentGap + 4.dp).roundToPx() }
     fun slotProgress(slot: IslandBubbleSlot): Float =
-        if (spec.growDirection == 0 && (hasCompactCells || stage == IslandStage.Hidden)) slot.catchUp.value.coerceIn(0f, 1f) else 0f
+        if (spec.growDirection == 0 && (hasCompactCells || stage == IslandStage.Hidden)) {
+            maxOf(slot.catchUp.value, if (slot.tucking) slot.room.value else 0f).coerceIn(0f, 1f)
+        } else {
+            0f
+        }
     val bubblesBesideCells = spec.growDirection == 0 && (hasCompactCells || stage == IslandStage.Hidden)
     @Composable
     fun rememberCompactBubble(slot: IslandBubbleSlot): CompactBubble = remember(slot, bubblesBesideCells, bubbleGapPx) {
         CompactBubble(
-            progress = { if (bubblesBesideCells) slot.catchUp.value.coerceIn(0f, 1f) else 0f },
+            progress = {
+                val reserved = slot.tucking && (slot.shown || slot.room.value > 0f)
+                if (!bubblesBesideCells) 0f else if (reserved) 1f else slot.catchUp.value.coerceIn(0f, 1f)
+            },
             side = slot::side,
             extent = { bubbleGapPx + slot.widthLive() },
         )
@@ -885,10 +906,13 @@ private fun IslandRootContent(
         val collapsing = if (currentState.arrangement.visibleItems.isEmpty()) collapse.value else 0f
         return 1f - maxOf(dismissPull.value, widthProgress(), collapsing).coerceIn(0f, 1f)
     }
-    fun sideShiftPx(): Int {
+    fun sideShiftPx(width: Int): Int {
         if (currentState.stage == IslandStage.Hidden) return (shiftHold[0] * (1f - widthProgress())).roundToInt()
         shiftHold[0] = (lineShift.value + restingShiftPx()) * centering()
-        return shiftHold[0].roundToInt()
+        val shift = shiftHold[0].roundToInt()
+        if (currentState.stage != IslandStage.Compact || spec.growDirection != 0 || cameraSlotPx == 0) return shift
+        val limit = ((width - cameraSlotPx) / 2 - CompactCellWidths.nearSide).coerceAtLeast(0)
+        return shift.coerceIn(-limit, limit)
     }
     val liveSurfaceHeight = remember { mutableIntStateOf(0) }
     val liveSurfaceWidth = remember { mutableIntStateOf(0) }
@@ -897,7 +921,7 @@ private fun IslandRootContent(
     fun surfaceShiftFor(width: Int): Int =
         (spec.growDirection * (width - cameraSlotPx) / 2f * (1f - dismissPull.value.coerceIn(0f, 1f))).roundToInt()
     fun surfaceLeft(width: Int): Int = windowWidth / 2 - width / 2 + surfaceShiftFor(width) +
-        sideShiftPx()
+        sideShiftPx(width)
     // Bonded to the edge, the bubble closes the gap and slightly overlaps, so the liquid neck merges both into one body
     fun bondedGapPx(): Int = (bubbleGapPx * (1f - bond) - compactHeightPx * 0.08f * bond).roundToInt()
     fun lerpSide(slot: IslandBubbleSlot, left: Int, right: Int): Int = (left + (right - left) * slot.side()).roundToInt()
@@ -1577,7 +1601,7 @@ private fun IslandRootContent(
                 .layout { measurable, constraints ->
                     val p = measurable.measure(constraints)
                     layout(p.width, p.height) {
-                        val dx = surfaceShiftFor(p.width) + sideShiftPx()
+                        val dx = surfaceShiftFor(p.width) + sideShiftPx(p.width)
                         p.place(dx, 0)
                     }
                 }
@@ -1757,7 +1781,7 @@ private fun IslandRootContent(
                 }
                 .animateContentSize(
                     animationSpec = when {
-                        IslandLiveResize.active -> snap()
+                        IslandLiveResize.active || (stage == IslandStage.Compact && bubblesResizing) -> snap()
                         stage == IslandStage.Expanded || stage == IslandStage.Line -> IslandMotion.size
                         stage == IslandStage.Compact && compactSettled -> IslandMotion.compactSize
                         else -> IslandMotion.collapseSize
