@@ -9,6 +9,7 @@ import android.telecom.TelecomManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.concurrent.Executors
 
 enum class CallPhase { Ringing, Active }
 
@@ -43,16 +44,10 @@ object CallStateRepository {
     private val notificationCalls = LinkedHashMap<String, NotificationCall>()
     private val activeSince = HashMap<String, Long>()
 
-    private val worker = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "call-state") }
+    private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "call-state") }
+    private val contactLookup = Executors.newSingleThreadExecutor { r -> Thread(r, "caller-lookup") }
 
-    private fun offMain(block: () -> Unit) {
-        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) worker.execute(block) else block()
-    }
-
-    fun onCallStateChanged(context: Context, state: Int, number: String?) = offMain { handleCallStateChanged(context, state, number) }
-
-    @Synchronized
-    private fun handleCallStateChanged(context: Context, state: Int, number: String?) {
+    fun onCallStateChanged(context: Context, state: Int, number: String?) = worker.execute {
         val previous = telephony
         telephony = try {
             telephonySnapshot(context, state, number, previous)
@@ -61,6 +56,22 @@ object CallStateRepository {
         }
         if (telephony == null) dropDialerNotificationCalls(context)
         publish()
+        resolveContact(context.applicationContext)
+    }
+
+    private fun resolveContact(context: Context) {
+        val call = telephony ?: return
+        val number = call.number ?: return
+        if (call.name != null && call.photo != null) return
+        contactLookup.execute {
+            val name = CallerLookup.name(context, number)
+            val photo = CallerLookup.photo(context, number)
+            worker.execute {
+                val current = telephony?.takeIf { it.number == number } ?: return@execute
+                telephony = current.copy(name = name ?: current.name, photo = photo ?: current.photo)
+                publish()
+            }
+        }
     }
 
     private fun telephonySnapshot(context: Context, state: Int, number: String?, previous: CallSnapshot?): CallSnapshot? =
@@ -70,13 +81,12 @@ object CallStateRepository {
             else -> null
         }
 
-    @Synchronized
-    fun onCallNotificationPosted(context: Context, sbn: StatusBarNotification) {
+    fun onCallNotificationPosted(context: Context, sbn: StatusBarNotification) = worker.execute {
         val call = try {
             CallNotificationParser.parse(context, sbn)
         } catch (_: Exception) {
             null
-        } ?: return
+        } ?: return@execute
         if (!call.ringing) {
             val notified = call.startedAt
             if (notified != null) activeSince[call.key] = notified else activeSince.putIfAbsent(call.key, System.currentTimeMillis())
@@ -85,8 +95,7 @@ object CallStateRepository {
         publish()
     }
 
-    @Synchronized
-    fun onCallNotificationRemoved(key: String) {
+    fun onCallNotificationRemoved(key: String) = worker.execute {
         activeSince.remove(key)
         if (notificationCalls.remove(key) != null) publish()
     }
@@ -100,10 +109,7 @@ object CallStateRepository {
         }
     }
 
-    fun reconcile(context: Context, notificationKeys: Set<String>?) = offMain { handleReconcile(context, notificationKeys) }
-
-    @Synchronized
-    private fun handleReconcile(context: Context, notificationKeys: Set<String>?) {
+    fun reconcile(context: Context, notificationKeys: Set<String>?) = worker.execute {
         var changed = false
         if (notificationKeys != null) {
             val gone = notificationCalls.keys.filter { it !in notificationKeys }
@@ -128,8 +134,7 @@ object CallStateRepository {
         false
     }
 
-    @Synchronized
-    fun clearNotificationCalls() {
+    fun clearNotificationCalls() = worker.execute {
         notificationCalls.clear()
         activeSince.clear()
         publish()
@@ -178,8 +183,8 @@ object CallStateRepository {
         return CallSnapshot(
             phase = phase,
             number = resolvedNumber,
-            name = if (sameCall && previous?.name != null) previous.name else CallerLookup.name(context, resolvedNumber),
-            photo = if (sameCall && previous?.photo != null) previous.photo else CallerLookup.photo(context, resolvedNumber),
+            name = previous?.name.takeIf { sameCall },
+            photo = previous?.photo.takeIf { sameCall },
             incoming = incoming,
             startedAt = if (sameCall && previous?.phase == phase) previous.startedAt else System.currentTimeMillis(),
             packageName = defaultDialer(context),

@@ -2520,6 +2520,7 @@ internal fun SavedLiveWallpaperPreview(
     imageUrl: Any?,
     repository: SettingsRepository,
     onTap: () -> Unit,
+    allowDock: Boolean = true,
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
@@ -2540,7 +2541,7 @@ internal fun SavedLiveWallpaperPreview(
         imageUrl = imageUrl,
         progressiveBlurEnabled = remember { repository.isLiveWallpaperProgressiveBlurEnabled() },
         progressiveBlurHeight = remember { repository.getLiveWallpaperProgressiveBlurHeight() },
-        showDock = showDock,
+        showDock = showDock && allowDock,
         dockBounds = dockBounds,
         dockAnchorCenterYPx = { null },
         dockPaddingX = remember { repository.getLiveWallpaperDockPaddingX() },

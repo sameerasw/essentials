@@ -26,8 +26,11 @@ class WallpaperStagingRepository(
     private val gson = Gson()
     private val collectionId = "LqO9knU9z2A"
 
-    suspend fun fetchStagedWallpaper(): WallpaperInfo? =
+    suspend fun fetchStagedQueue(): List<WallpaperInfo> =
         withContext(Dispatchers.IO) {
+            githubToken()?.let { token ->
+                runCatching { readStagedFile(token) }.getOrNull()?.let { return@withContext it.second }
+            }
             val urls =
                 listOf(
                     "https://sameerasw.com/unsplash-next.json",
@@ -49,37 +52,41 @@ class WallpaperStagingRepository(
                     if (!body.trim().startsWith("{")) continue
 
                     val rawMap = gson.fromJson(body, Map::class.java) as? Map<*, *> ?: continue
-                    val mobileMap = rawMap["mobile"] as? Map<*, *> ?: continue
-
-                    val id = mobileMap["id"] as? String ?: continue
-                    if (id.isBlank()) continue
-
-                    val urlMobile = mobileMap["url"] as? String ?: ""
-                    val urlFull = mobileMap["url_full"] as? String ?: ""
-                    val author = mobileMap["author"] as? Map<*, *>
-                    val authorName = author?.get("name") as? String ?: ""
-                    val authorUsername = author?.get("username") as? String ?: ""
-                    val authorLink = author?.get("link") as? String ?: ""
-                    val link = mobileMap["link"] as? String ?: ""
-                    val updatedAt = mobileMap["updatedAt"] as? String ?: ""
-
-                    return@withContext WallpaperInfo(
-                        id = id,
-                        url = urlMobile,
-                        urlMobile = urlMobile,
-                        urlFull = urlFull,
-                        authorName = authorName,
-                        authorUsername = authorUsername,
-                        authorLink = authorLink,
-                        photoLink = link,
-                        updatedAt = updatedAt,
-                    )
+                    return@withContext parseStagedQueue(rawMap)
                 } catch (e: Exception) {
                     // Continue to next URL fallback
                 }
             }
-            null
+            emptyList()
         }
+
+    private fun parseStagedQueue(rawMap: Map<*, *>): List<WallpaperInfo> {
+        val entries = rawMap["queue"] as? List<*>
+        if (entries != null) {
+            return entries.filterIsInstance<Map<*, *>>().mapNotNull(::parseStagedEntry)
+        }
+        return listOfNotNull((rawMap["mobile"] as? Map<*, *>)?.let(::parseStagedEntry))
+    }
+
+    private fun parseStagedEntry(item: Map<*, *>): WallpaperInfo? {
+        val id = item["id"] as? String ?: return null
+        if (id.isBlank()) return null
+
+        val urlMobile = item["url"] as? String ?: ""
+        val author = item["author"] as? Map<*, *>
+
+        return WallpaperInfo(
+            id = id,
+            url = urlMobile,
+            urlMobile = urlMobile,
+            urlFull = item["url_full"] as? String ?: "",
+            authorName = author?.get("name") as? String ?: "",
+            authorUsername = author?.get("username") as? String ?: "",
+            authorLink = author?.get("link") as? String ?: "",
+            photoLink = item["link"] as? String ?: "",
+            updatedAt = item["updatedAt"] as? String ?: "",
+        )
+    }
 
     suspend fun fetchMobileHistory(): Set<String> =
         withContext(Dispatchers.IO) {
@@ -224,70 +231,70 @@ class WallpaperStagingRepository(
         )
     }
 
-    suspend fun stageTomorrowWallpaper(
-        info: WallpaperInfo?,
-    ): Boolean =
+    suspend fun stageWallpapers(picks: List<WallpaperInfo>): Boolean =
+        updateStagedQueue { queue ->
+            val now = java.time.Instant.now().toString()
+            queue +
+                picks
+                    .filter { pick -> queue.none { it.id == pick.id } }
+                    .distinctBy { it.id }
+                    .map { it.copy(updatedAt = it.updatedAt.ifBlank { now }) }
+        }
+
+    suspend fun clearStagedQueue(): Boolean = updateStagedQueue { emptyList() }
+
+    private fun githubToken(): String? =
+        (settingsRepository.getGitHubWorkflowToken() ?: settingsRepository.getGitHubToken())
+            ?.takeIf { it.isNotBlank() }
+
+    private fun stagedFileRequest(token: String): Request.Builder =
+        Request.Builder()
+            .url(STAGED_API_URL)
+            .header("Authorization", "Bearer $token")
+            .header("Accept", "application/vnd.github.v3+json")
+
+    private fun readStagedFile(token: String): Pair<String?, List<WallpaperInfo>>? {
+        val request = stagedFileRequest(token).header("Cache-Control", "no-cache").build()
+        return client.newCall(request).execute().use { response ->
+            if (response.code == 404) return null to emptyList()
+            if (!response.isSuccessful) return null
+            val map = gson.fromJson(response.body?.string(), Map::class.java) as? Map<*, *> ?: return null
+            val sha = map["sha"] as? String
+            val encoded = (map["content"] as? String)?.filterNot { it.isWhitespace() }
+            if (encoded.isNullOrEmpty()) return sha to emptyList()
+            val decoded = String(Base64.getDecoder().decode(encoded), Charsets.UTF_8)
+            val rawMap = gson.fromJson(decoded, Map::class.java) as? Map<*, *> ?: return null
+            sha to parseStagedQueue(rawMap)
+        }
+    }
+
+    private suspend fun updateStagedQueue(transform: (List<WallpaperInfo>) -> List<WallpaperInfo>): Boolean =
         withContext(Dispatchers.IO) {
-            val token = settingsRepository.getGitHubWorkflowToken() ?: settingsRepository.getGitHubToken()
-            if (token.isNullOrBlank()) {
-                return@withContext false
-            }
+            val token = githubToken() ?: return@withContext false
 
             try {
-                val owner = "sameerasw"
-                val repo = "sameerasw.com"
-                val path = "public/unsplash-next.json"
-                val apiUrl = "https://api.github.com/repos/$owner/$repo/contents/$path"
+                val (currentSha, currentQueue) = readStagedFile(token) ?: return@withContext false
 
-                // 1. Get current SHA if file exists
-                var currentSha: String? = null
-                val getRequest =
-                    Request.Builder()
-                        .url(apiUrl)
-                        .header("Authorization", "Bearer $token")
-                        .header("Accept", "application/vnd.github.v3+json")
-                        .build()
+                val updatedQueue = transform(currentQueue)
+                if (updatedQueue == currentQueue) return@withContext true
 
-                val getResponse = client.newCall(getRequest).execute()
-                if (getResponse.isSuccessful) {
-                    val getBody = getResponse.body?.string()
-                    if (getBody != null) {
-                        val map = gson.fromJson(getBody, Map::class.java) as? Map<*, *>
-                        currentSha = map?.get("sha") as? String
-                    }
-                }
-
-                // 2. Build content payload
-                val payloadMap: Map<String, Any?> =
-                    if (info == null) {
+                val payloadMap: Map<String, Any> =
+                    if (updatedQueue.isEmpty()) {
                         emptyMap()
                     } else {
                         mapOf(
-                            "mobile" to
-                                mapOf(
-                                    "id" to info.id,
-                                    "url" to info.urlMobile,
-                                    "url_full" to info.urlFull,
-                                    "author" to
-                                        mapOf(
-                                            "name" to info.authorName,
-                                            "username" to info.authorUsername,
-                                            "link" to info.authorLink,
-                                        ),
-                                    "link" to info.photoLink,
-                                    "updatedAt" to java.time.Instant.now().toString(),
-                                ),
+                            "mobile" to updatedQueue.first().toStagedPayload(),
+                            "queue" to updatedQueue.map { it.toStagedPayload() },
                         )
                     }
 
-                val jsonContent = gson.toJson(payloadMap)
-                val base64Content = Base64.getEncoder().encodeToString(jsonContent.toByteArray(Charsets.UTF_8))
+                val base64Content = Base64.getEncoder().encodeToString(gson.toJson(payloadMap).toByteArray(Charsets.UTF_8))
 
                 val commitMessage =
-                    if (info == null) {
-                        "chore: clear staged wallpaper for tomorrow"
+                    if (updatedQueue.isEmpty()) {
+                        "chore: clear staged wallpaper queue"
                     } else {
-                        "chore: stage tomorrow mobile wallpaper (${info.id})"
+                        "chore: stage mobile wallpaper (${updatedQueue.last().id}) in queue"
                     }
 
                 val putBodyMap =
@@ -299,18 +306,32 @@ class WallpaperStagingRepository(
                     }
 
                 val putRequest =
-                    Request.Builder()
-                        .url(apiUrl)
-                        .header("Authorization", "Bearer $token")
-                        .header("Accept", "application/vnd.github.v3+json")
+                    stagedFileRequest(token)
                         .put(gson.toJson(putBodyMap).toRequestBody("application/json".toMediaType()))
                         .build()
 
-                val putResponse = client.newCall(putRequest).execute()
-                putResponse.isSuccessful
+                client.newCall(putRequest).execute().use { it.isSuccessful }
             } catch (e: Exception) {
                 e.printStackTrace()
                 false
             }
         }
+
+    private fun WallpaperInfo.toStagedPayload(): Map<String, Any> =
+        mapOf(
+            "id" to id,
+            "url" to urlMobile,
+            "url_full" to urlFull,
+            "author" to
+                mapOf(
+                    "name" to authorName,
+                    "username" to authorUsername,
+                    "link" to authorLink,
+                ),
+            "link" to photoLink,
+            "updatedAt" to updatedAt,
+        )
 }
+
+private const val STAGED_API_URL =
+    "https://api.github.com/repos/sameerasw/sameerasw.com/contents/public/unsplash-next.json"

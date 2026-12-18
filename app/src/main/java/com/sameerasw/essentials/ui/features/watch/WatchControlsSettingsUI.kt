@@ -178,11 +178,9 @@ fun WatchControlsSettingsUI(
                             .fillMaxWidth()
                             .pointerInput(Unit) {
                                 detectTapGestures(onLongPress = {
-                                    if (activeControls.size > 1) {
-                                        val toDisable = activeControls[index]
-                                        activeControls =
-                                            activeControls.toMutableList().apply { removeAt(index) }
-                                        disabledControls = disabledControls + toDisable
+                                    if (activeControls.size > 1 && key in activeControls) {
+                                        activeControls = activeControls - key
+                                        disabledControls = disabledControls + key
                                     }
                                     save()
                                     hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -258,11 +256,11 @@ fun WatchControlsSettingsUI(
                             .fillMaxWidth()
                             .pointerInput(Unit) {
                                 detectTapGestures(onLongPress = {
-                                    val toEnable = disabledControls[index]
-                                    disabledControls =
-                                        disabledControls.toMutableList().apply { removeAt(index) }
-                                    activeControls = activeControls + toEnable
-                                    save()
+                                    if (key in disabledControls) {
+                                        disabledControls = disabledControls - key
+                                        activeControls = activeControls + key
+                                        save()
+                                    }
                                     hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                 })
                             },

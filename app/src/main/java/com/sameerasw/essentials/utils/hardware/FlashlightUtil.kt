@@ -19,9 +19,15 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 object FlashlightUtil {
     private const val TAG = "FlashlightUtil"
+
+    private val maxLevels = ConcurrentHashMap<String, Int>()
+
+    @Volatile
+    private var torchCameraId: String? = null
 
     private fun safeSetTorchMode(
         cameraManager: CameraManager,
@@ -62,33 +68,30 @@ object FlashlightUtil {
         return true
     }
 
+    suspend fun warmUp(context: Context): String? =
+        withContext(Dispatchers.IO) {
+            getCameraId(context)?.also { getMaxLevel(context, it) }
+        }
+
     fun isIntensitySupported(
         context: Context,
         cameraId: String,
-    ): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
-        val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
-        return try {
-            val characteristics = cameraManager.getCameraCharacteristics(cameraId)
-            val maxLevel =
-                characteristics.get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) ?: 0
-            maxLevel > 1
-        } catch (e: Exception) {
-            Log.e(TAG, "Error checking intensity support", e)
-            false
-        }
-    }
+    ): Boolean = getMaxLevel(context, cameraId) > 1
 
     fun getMaxLevel(
         context: Context,
         cameraId: String,
     ): Int {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return 1
+        maxLevels[cameraId]?.let { return it }
         val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
         return try {
             val characteristics = cameraManager.getCameraCharacteristics(cameraId)
-            characteristics.get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) ?: 1
+            val maxLevel = characteristics.get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) ?: 1
+            maxLevels[cameraId] = maxLevel
+            maxLevel
         } catch (e: Exception) {
+            Log.e(TAG, "Error reading max torch level", e)
             1
         }
     }
@@ -196,6 +199,7 @@ object FlashlightUtil {
     }
 
     fun getCameraId(context: Context): String? {
+        torchCameraId?.let { return it }
         val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
         try {
             var targetCameraId: String? = null
@@ -217,6 +221,7 @@ object FlashlightUtil {
                     }
                 }
             }
+            torchCameraId = targetCameraId
             return targetCameraId
         } catch (e: Exception) {
             Log.e(TAG, "Error getting camera ID", e)

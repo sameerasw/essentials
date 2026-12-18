@@ -95,20 +95,25 @@ import com.sameerasw.essentials.island.ui.IslandStackOverlap
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.utils.OwnAppForeground
+import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.utils.StatusBarLayoutUtil
 import com.sameerasw.essentials.utils.StatusBarManager
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class IslandCoordinator(
     private val service: AccessibilityService,
@@ -219,10 +224,13 @@ class IslandCoordinator(
     private fun alwaysGesturesActive() =
         settings.isIslandAlwaysGesturesEnabled() && !(settings.isIslandAlwaysGesturesPortraitOnlyEnabled() && isLandscape)
 
+    private fun gesturesBlockedByOrientation() =
+        settings.isIslandAlwaysGesturesEnabled() && settings.isIslandAlwaysGesturesPortraitOnlyEnabled() && isLandscape
+
     private fun syncGestureHitbox() {
         val duoTakesTap = settings.isDuoOnlyWhenIslandDismissed() &&
             !(settings.isFoldableDevice() && settings.isDuoHiddenInCurrentOrientation())
-        val wanted = alwaysGesturesActive() || (controller.isDismissed && !duoTakesTap)
+        val wanted = alwaysGesturesActive() || (controller.isDismissed && !duoTakesTap && !gesturesBlockedByOrientation())
         windowHost.setAlwaysGestures(running && wanted && !isContentSuppressed)
     }
 
@@ -876,7 +884,6 @@ class IslandCoordinator(
         }
         scope?.cancel()
         scope = null
-        mainHandler.removeCallbacks(statusBarPoll)
         mainHandler.removeCallbacks(widthRelayout)
         mainHandler.removeCallbacks(holdTick)
         controller.setUserHold(false)
@@ -1025,25 +1032,33 @@ class IslandCoordinator(
         return near(startContentEnd, other.startContentEnd) && near(endContentStart, other.endContentStart)
     }
 
-    private val statusBarPoll = object : Runnable {
-        override fun run() {
-            val stage = controller.state.value.stage
-            if (stage == IslandStage.Compact || stage == IslandStage.Hidden) {
-                val edges = StatusBarLayoutUtil.edges(service, settings.isIslandStatusBarIgnoreNotificationsEnabled())
-                val stable = edges.closeTo(pendingStatusBarEdges)
-                pendingStatusBarEdges = edges
-                if (stable && !edges.closeTo(statusBarEdges)) {
-                    statusBarEdges = edges
-                    controller.relayout()
-                    publishSideLimits()
-                }
+    private var statusBarPollJob: Job? = null
+
+    private fun startStatusBarPoll() {
+        statusBarPollJob = scope?.launch {
+            while (isActive) {
+                pollStatusBar()
+                delay(STATUS_BAR_POLL_MS)
             }
-            mainHandler.postDelayed(this, STATUS_BAR_POLL_MS)
+        }
+    }
+
+    private suspend fun pollStatusBar() {
+        val stage = controller.state.value.stage
+        if (stage != IslandStage.Compact && stage != IslandStage.Hidden) return
+        val ignoreNotifications = settings.isIslandStatusBarIgnoreNotificationsEnabled()
+        val edges = withContext(Dispatchers.IO) { StatusBarLayoutUtil.edges(service, ignoreNotifications) }
+        val stable = edges.closeTo(pendingStatusBarEdges)
+        pendingStatusBarEdges = edges
+        if (stable && !edges.closeTo(statusBarEdges)) {
+            statusBarEdges = edges
+            controller.relayout()
+            publishSideLimits()
         }
     }
 
     private fun applyStatusBarAwareWidth() {
-        mainHandler.removeCallbacks(statusBarPoll)
+        statusBarPollJob?.cancel()
         controller.compactFits = ::fitsCompactWidth
         controller.compactCellWidth = ::compactCellUnits
         controller.compactBubbleWidth = { cells, split ->
@@ -1062,7 +1077,7 @@ class IslandCoordinator(
         }
         publishSideLimits()
         StatusBarLayoutUtil.ensureFlags(service)
-        mainHandler.post(statusBarPoll)
+        startStatusBarPoll()
     }
 
     private var compactMaxWidthPx = Int.MAX_VALUE
@@ -1216,7 +1231,10 @@ class IslandCoordinator(
                 if (running) settings.applyHeadsUpSuppression(settings.isIslandSuppressSystemHeadsUpEnabled())
             in CONFIG_KEYS -> if (running) applyConfig()
         }
-        if (running) plugins.filter { key in it.settingKeys }.forEach { it.refresh() }
+        if (running) {
+            plugins.filter { key in it.settingKeys }.forEach { it.refresh() }
+            NotificationListener.instance?.refreshProgressNow()
+        }
     }
 
     private companion object {
