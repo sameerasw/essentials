@@ -2665,4 +2665,5 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_devices_alerts_title">Mostrar alertas de conexión de</string>
     <string name="island_devices_alerts_new">Dispositivos nuevos</string>
     <string name="island_providers_new">Nuevo</string>
+    <string name="island_timers_peek_on_start_title">Mostrar vistazo al iniciar</string>
 </resources>

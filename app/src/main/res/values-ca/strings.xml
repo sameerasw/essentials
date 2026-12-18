@@ -2114,4 +2114,5 @@
     <string name="island_devices_alerts_title">Mostra alertes de connexió de</string>
     <string name="island_devices_alerts_new">Dispositius nous</string>
     <string name="island_providers_new">Nou</string>
+    <string name="island_timers_peek_on_start_title">Mostra un avanç en començar</string>
 </resources>

@@ -2205,4 +2205,5 @@
     <string name="island_devices_alerts_title">Verbindungshinweise anzeigen für</string>
     <string name="island_devices_alerts_new">Neue Geräte</string>
     <string name="island_providers_new">Neu</string>
+    <string name="island_timers_peek_on_start_title">Beim Start kurz einblenden</string>
 </resources>

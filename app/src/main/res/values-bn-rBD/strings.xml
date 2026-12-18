@@ -2205,4 +2205,5 @@
     <string name="island_devices_alerts_title">যেগুলোর সংযোগ সতর্কতা দেখাবে</string>
     <string name="island_devices_alerts_new">নতুন ডিভাইস</string>
     <string name="island_providers_new">নতুন</string>
+    <string name="island_timers_peek_on_start_title">শুরু হলে এক ঝলক দেখান</string>
 </resources>

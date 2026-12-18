@@ -2205,4 +2205,5 @@
     <string name="island_devices_alerts_title">Pokazuj alerty połączenia dla</string>
     <string name="island_devices_alerts_new">Nowe urządzenia</string>
     <string name="island_providers_new">Nowe</string>
+    <string name="island_timers_peek_on_start_title">Pokaż na chwilę przy starcie</string>
 </resources>

@@ -74,7 +74,7 @@ class TimerPlugin : BaseIslandPlugin() {
                 seen.retainAll(next.map { it.key }.toSet())
                 next.forEach { seen += it.key }
                 render()
-                if (fresh != null && settings.isIslandShowTimersEnabled()) {
+                if (fresh != null && settings.isIslandShowTimersEnabled() && settings.getBoolean(SettingsRepository.KEY_ISLAND_TIMERS_PEEK_ON_START, true)) {
                     c.request(PluginRequest.Peek(itemKey(fresh), settings.getIslandPeekDurationMs()))
                 }
                 restartTicker()

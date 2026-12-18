@@ -2205,4 +2205,5 @@
     <string name="island_devices_alerts_title">Näytä yhteysilmoitukset laitteille</string>
     <string name="island_devices_alerts_new">Uudet laitteet</string>
     <string name="island_providers_new">Uusi</string>
+    <string name="island_timers_peek_on_start_title">Näytä vilaus aloitettaessa</string>
 </resources>

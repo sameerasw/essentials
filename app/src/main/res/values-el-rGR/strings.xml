@@ -2205,4 +2205,5 @@
     <string name="island_devices_alerts_title">Εμφάνιση ειδοποιήσεων σύνδεσης για</string>
     <string name="island_devices_alerts_new">Νέες συσκευές</string>
     <string name="island_providers_new">Νέο</string>
+    <string name="island_timers_peek_on_start_title">Σύντομη προβολή κατά την έναρξη</string>
 </resources>

@@ -1952,4 +1952,5 @@
     <string name="island_devices_alerts_title">Vis forbindelsesadvarsler for</string>
     <string name="island_devices_alerts_new">Nye enheder</string>
     <string name="island_providers_new">Ny</string>
+    <string name="island_timers_peek_on_start_title">Vis kort ved start</string>
 </resources>

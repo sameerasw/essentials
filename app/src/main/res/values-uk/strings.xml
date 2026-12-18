@@ -2018,4 +2018,5 @@
     <string name="island_devices_alerts_title">Показувати сповіщення про підключення для</string>
     <string name="island_devices_alerts_new">Нові пристрої</string>
     <string name="island_providers_new">Нове</string>
+    <string name="island_timers_peek_on_start_title">Показувати під час запуску</string>
 </resources>

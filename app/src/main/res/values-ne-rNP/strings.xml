@@ -2205,4 +2205,5 @@
     <string name="island_devices_alerts_title">यिनको जडान सूचना देखाउनुहोस्</string>
     <string name="island_devices_alerts_new">नयाँ उपकरणहरू</string>
     <string name="island_providers_new">नयाँ</string>
+    <string name="island_timers_peek_on_start_title">सुरु हुँदा झलक देखाउनुहोस्</string>
 </resources>

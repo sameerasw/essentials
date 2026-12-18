@@ -1952,4 +1952,5 @@
     <string name="island_devices_alerts_title">Wys verbindingswaarskuwings vir</string>
     <string name="island_devices_alerts_new">Nuwe toestelle</string>
     <string name="island_providers_new">Nuut</string>
+    <string name="island_timers_peek_on_start_title">Wys kortliks by begin</string>
 </resources>

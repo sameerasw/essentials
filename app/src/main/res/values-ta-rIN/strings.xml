@@ -2205,4 +2205,5 @@
     <string name="island_devices_alerts_title">இணைப்பு விழிப்பூட்டல்களைக் காட்ட வேண்டியவை</string>
     <string name="island_devices_alerts_new">புதிய சாதனங்கள்</string>
     <string name="island_providers_new">புதியது</string>
+    <string name="island_timers_peek_on_start_title">தொடங்கும்போது சிறிதாகக் காட்டு</string>
 </resources>

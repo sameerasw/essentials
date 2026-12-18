@@ -2226,4 +2226,5 @@
     <string name="island_devices_alerts_title">Ipakita ang alerto ng koneksyon para sa</string>
     <string name="island_devices_alerts_new">Mga bagong device</string>
     <string name="island_providers_new">Bago</string>
+    <string name="island_timers_peek_on_start_title">Sumilip sa pagsisimula</string>
 </resources>

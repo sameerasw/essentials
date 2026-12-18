@@ -4494,4 +4494,5 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_devices_alerts_title">Қосылу хабарландырулары көрсетілетіндер</string>
     <string name="island_devices_alerts_new">Жаңа құрылғылар</string>
     <string name="island_providers_new">Жаңа</string>
+    <string name="island_timers_peek_on_start_title">Басталғанда қысқа көрсету</string>
 </resources>

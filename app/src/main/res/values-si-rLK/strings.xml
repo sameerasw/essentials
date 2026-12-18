@@ -2205,4 +2205,5 @@
     <string name="island_devices_alerts_title">සම්බන්ධතා ඇඟවීම් පෙන්විය යුත්තේ</string>
     <string name="island_devices_alerts_new">නව උපාංග</string>
     <string name="island_providers_new">නව</string>
+    <string name="island_timers_peek_on_start_title">ආරම්භයේදී මොහොතකට පෙන්වන්න</string>
 </resources>
