@@ -47,6 +47,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -67,6 +68,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -76,7 +78,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import coil.compose.SubcomposeAsyncImage
@@ -93,6 +94,7 @@ import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.utils.HapticUtil
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -441,6 +443,11 @@ fun WallpaperStagingScreen(
                     val carouselState = rememberCarouselState(initialItem = currentIndex) { candidatePhotos.size }
 
                     LaunchedEffect(currentIndex) { carouselState.animateScrollToItem(currentIndex) }
+                    LaunchedEffect(carouselState) {
+                        snapshotFlow { carouselState.currentItem }
+                            .drop(1)
+                            .collect { HapticUtil.performSliderHaptic(view) }
+                    }
                     LaunchedEffect(carouselState.currentItem, candidatePhotos.size) {
                         if (candidatePhotos.size - carouselState.currentItem <= CAROUSEL_PREFETCH) fetchNextBatch()
                     }
@@ -500,22 +507,6 @@ fun WallpaperStagingScreen(
                     }
                 }
 
-                if (picks.isNotEmpty()) {
-                    Button(
-                        onClick = {
-                            HapticUtil.performHeavyHaptic(view)
-                            submitPicks()
-                        },
-                        enabled = !isCommitting,
-                    ) {
-                        if (isCommitting) {
-                            LoadingIndicator(modifier = Modifier.size(20.dp))
-                        } else {
-                            Text("${stringResource(R.string.translation_submit)} (${picks.size})")
-                        }
-                    }
-                }
-
                 Row(
                     modifier =
                         Modifier
@@ -526,28 +517,28 @@ fun WallpaperStagingScreen(
                 ) {
                     FilledTonalButton(
                         onClick = {
-                            HapticUtil.performUIHaptic(view)
+                            HapticUtil.performMediumHaptic(view)
                             showPrevious()
                         },
                         enabled = currentIndex > 0,
                         modifier =
                             Modifier
-                                .width(64.dp)
-                                .height(52.dp),
+                                .weight(1f)
+                                .height(72.dp),
                         shape = ButtonGroupDefaults.connectedLeadingButtonShapes().shape,
                         contentPadding = PaddingValues(0.dp),
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.rounded_arrow_back_24),
                             contentDescription = stringResource(R.string.action_back),
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier.size(28.dp),
                         )
                     }
 
                     Button(
                         onClick = {
                             if (currentPhoto == null || isCommitting || isCurrentStaged) return@Button
-                            HapticUtil.performHeavyHaptic(view)
+                            HapticUtil.performThumpHaptic(context)
                             picks =
                                 if (isCurrentPicked) {
                                     picks.filterNot { it.id == currentPhoto.id }
@@ -559,8 +550,9 @@ fun WallpaperStagingScreen(
                         modifier =
                             Modifier
                                 .weight(1f)
-                                .height(52.dp),
+                                .height(72.dp),
                         shape = MaterialTheme.shapes.extraSmall,
+                        contentPadding = PaddingValues(0.dp),
                         colors =
                             if (isCurrentStaged) {
                                 ButtonDefaults.buttonColors(
@@ -576,37 +568,34 @@ fun WallpaperStagingScreen(
                                 painterResource(
                                     id = if (isCurrentStaged || isCurrentPicked) R.drawable.rounded_check_24 else R.drawable.rounded_bookmark_24,
                                 ),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text =
-                                if (isCurrentStaged || isCurrentPicked) {
-                                    stringResource(R.string.wallpaper_staging_picked)
-                                } else {
-                                    stringResource(R.string.wallpaper_staging_stage)
-                                },
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            contentDescription =
+                                stringResource(
+                                    if (isCurrentStaged || isCurrentPicked) {
+                                        R.string.wallpaper_staging_picked
+                                    } else {
+                                        R.string.wallpaper_staging_stage
+                                    },
+                                ),
+                            modifier = Modifier.size(28.dp),
                         )
                     }
 
                     FilledTonalButton(
                         onClick = {
-                            HapticUtil.performUIHaptic(view)
+                            HapticUtil.performMediumHaptic(view)
                             showNext()
                         },
                         modifier =
                             Modifier
-                                .width(64.dp)
-                                .height(52.dp),
+                                .weight(1f)
+                                .height(72.dp),
                         shape = ButtonGroupDefaults.connectedTrailingButtonShapes().shape,
                         contentPadding = PaddingValues(0.dp),
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.rounded_arrow_forward_24),
                             contentDescription = stringResource(R.string.wallpaper_staging_next),
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier.size(28.dp),
                         )
                     }
                 }
@@ -756,25 +745,68 @@ fun WallpaperStagingScreen(
                     }
 
                     if (isOwner) {
-                        OutlinedTextField(
-                            value = tempApiKey,
-                            onValueChange = { tempApiKey = it },
-                            label = { TranslatableText(R.string.wallpaper_staging_set_api_key) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        RoundedCardContainer {
+                            Row(
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .background(MaterialTheme.colorScheme.surfaceBright)
+                                        .padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 12.dp),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                OutlinedTextField(
+                                    value = tempApiKey,
+                                    onValueChange = { tempApiKey = it },
+                                    label = { TranslatableText(R.string.wallpaper_staging_set_api_key) },
+                                    singleLine = true,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                FilledIconButton(
+                                    onClick = {
+                                        HapticUtil.performUIHaptic(view)
+                                        accessKey = tempApiKey.trim()
+                                        settingsRepository.setUnsplashAccessKey(accessKey)
+                                        showMenuSheet = false
+                                        loadData()
+                                    },
+                                    enabled = tempApiKey.trim() != accessKey,
+                                    modifier =
+                                        Modifier
+                                            .padding(top = 8.dp)
+                                            .size(52.dp),
+                                ) {
+                                    Icon(
+                                        painter = painterResource(id = R.drawable.rounded_save_24),
+                                        contentDescription = stringResource(R.string.action_save),
+                                    )
+                                }
+                            }
+                        }
+
                         Button(
                             onClick = {
-                                HapticUtil.performUIHaptic(view)
-                                accessKey = tempApiKey.trim()
-                                settingsRepository.setUnsplashAccessKey(accessKey)
-                                showMenuSheet = false
-                                loadData()
+                                HapticUtil.performThumpHaptic(context)
+                                submitPicks(onSuccess = { showMenuSheet = false })
                             },
-                            enabled = tempApiKey.trim() != accessKey,
-                            modifier = Modifier.fillMaxWidth(),
+                            enabled = picks.isNotEmpty() && !isCommitting,
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .height(56.dp),
                         ) {
-                            TranslatableText(R.string.action_save)
+                            if (isCommitting) {
+                                LoadingIndicator(modifier = Modifier.size(24.dp))
+                            } else {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.rounded_send_24),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                val submitLabel = stringResource(R.string.translation_submit)
+                                Text(if (picks.isEmpty()) submitLabel else "$submitLabel (${picks.size})")
+                            }
                         }
                     }
                 }

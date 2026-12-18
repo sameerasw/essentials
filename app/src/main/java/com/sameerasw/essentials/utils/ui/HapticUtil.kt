@@ -351,6 +351,28 @@ object HapticUtil {
         }
     }
 
+    fun performThumpHaptic(context: Context) {
+        if (!isAppHapticsEnabled.value) return
+        val vibrator = getVibrator(context)
+        if (!vibrator.hasVibrator()) return
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            vibrator.areAllPrimitivesSupported(
+                VibrationEffect.Composition.PRIMITIVE_THUD,
+                VibrationEffect.Composition.PRIMITIVE_CLICK,
+            )
+        ) {
+            val effect = VibrationEffect.startComposition()
+                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, 1.0f)
+                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_THUD, boost(0.8f), 20)
+                .compose()
+            vibrateWithTouchAttributes(vibrator, effect)
+            return
+        }
+
+        performStrongTickHaptic(context)
+    }
+
     fun performCustomHaptic(
         context: Context,
         strength: Float,
