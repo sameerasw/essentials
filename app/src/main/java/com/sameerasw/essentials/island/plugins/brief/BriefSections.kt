@@ -1,23 +1,40 @@
 package com.sameerasw.essentials.island.plugins.brief
 
-import com.sameerasw.essentials.R
-import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandPriorityEntries
 
-enum class BriefSection(val id: String, val titleRes: Int, val iconRes: Int) {
-    BATTERY("battery", R.string.island_devices_battery_title, R.drawable.rounded_battery_android_frame_alert_24),
-    CARDS("cards", R.string.island_brief_section_cards, R.drawable.rounded_bubble_24),
-    CALENDAR("calendar", R.string.diy_category_calendar, R.drawable.rounded_calendar_today_24),
-    ;
+object BriefSections {
+    const val BATTERY = "battery"
+    const val CALENDAR = "calendar"
 
-    companion object {
-        fun ordered(settings: SettingsRepository): List<BriefSection> {
-            val saved = settings.getIslandBriefSectionOrder().mapNotNull { id -> entries.firstOrNull { it.id == id } }
-            return (saved + entries).distinct()
+    // Saved by builds that kept every plugin card in one section
+    private const val LEGACY_CARDS = "cards"
+
+    val SHAREABLE = setOf(BATTERY, CALENDAR, LEGACY_CARDS)
+
+    fun ordered(saved: List<String>, packages: List<String>): List<String> {
+        val providers = packages.map(IslandPriorityEntries::providerId)
+        val defaults = listOf(BATTERY) + providers + CALENDAR
+        val result = saved.flatMap { if (it == LEGACY_CARDS) providers else listOf(it) }
+            .filter { it in defaults }
+            .distinct()
+            .toMutableList()
+        if (result.isEmpty()) return defaults
+        defaults.filterNot { it in result }.forEach { id ->
+            when {
+                id == BATTERY -> result.add(0, id)
+                id == CALENDAR -> result.add(id)
+                else -> result.add(result.indexOfLast { it == BATTERY || IslandPriorityEntries.isProvider(it) } + 1, id)
+            }
         }
-
-        fun visible(settings: SettingsRepository): List<BriefSection> {
-            val hidden = settings.getIslandBriefHiddenSections()
-            return ordered(settings).filterNot { it.id in hidden }
-        }
+        return result
     }
+
+    fun hidden(saved: Set<String>, packages: List<String>): Set<String> =
+        if (LEGACY_CARDS in saved) saved - LEGACY_CARDS + packages.map(IslandPriorityEntries::providerId) else saved
 }
+
+internal data class BriefLayout(
+    val order: List<String>,
+    val hidden: Set<String>,
+    val shapes: Map<String, String>,
+)

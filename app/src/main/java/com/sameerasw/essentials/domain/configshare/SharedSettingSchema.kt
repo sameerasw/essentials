@@ -12,7 +12,7 @@ import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.LongRange
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.NameSet
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.model.QueueOverflow
-import com.sameerasw.essentials.island.plugins.brief.BriefSection
+import com.sameerasw.essentials.island.plugins.brief.BriefSections
 import com.sameerasw.essentials.island.plugins.media.MediaPlayerStyle
 import com.sameerasw.essentials.ui.core.pickers.NetworkType
 
@@ -25,7 +25,7 @@ object SharedSettingSchema {
     private val networkTypes = NetworkType.entries.map { it.name }.toSet()
     private val islandEntries = IslandPriorityEntries.all.flatMap { it.pluginIds + it.id }.toSet()
 
-    private val briefSections = BriefSection.entries.map { it.id }.toSet()
+    private val briefSections = BriefSections.SHAREABLE
 
     // Covers "key@1080x2400" and "key@1080x2400@portrait"
     internal val displaySuffix = Regex("^(default|[0-9]{2,5}x[0-9]{2,5})(@(portrait|landscape))?$")

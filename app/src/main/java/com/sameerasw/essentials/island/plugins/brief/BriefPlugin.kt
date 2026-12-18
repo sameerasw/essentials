@@ -22,7 +22,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import com.sameerasw.essentials.island.remote.AirSyncLink
 import com.sameerasw.essentials.island.remote.RemoteBriefCardGroup
 import com.sameerasw.essentials.island.remote.toBriefRows
-import com.sameerasw.essentials.island.remote.ProviderPriorities
+import com.sameerasw.essentials.island.remote.RemoteBriefCard
+import com.sameerasw.essentials.island.remote.withShape
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.remote.RemoteBriefCards
 import com.sameerasw.essentials.island.remote.LocalRemotePaused
@@ -180,7 +181,7 @@ class BriefPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME,
         SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
         SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT,
-        SettingsRepository.KEY_ISLAND_PRIORITY_ORDER,
+        SettingsRepository.KEY_ISLAND_BRIEF_CARD_SHAPES,
         SettingsRepository.KEY_ISLAND_BRIEF_EVENT_COUNT,
         SettingsRepository.KEY_ISLAND_ALARM_WINDOW_HOURS,
         SettingsRepository.KEY_ISLAND_BRIEF_APP_SEARCH,
@@ -200,14 +201,13 @@ class BriefPlugin : BaseIslandPlugin() {
         val eventCount = settings.getIslandBriefEventCount()
         val calendarEnabled = settings.isIslandShowCalendarEnabled() &&
             context.checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
-        val sections = BriefSection.visible(settings)
-        val phoneInSection = BriefSection.BATTERY in sections && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY, false)
+        val layout = BriefLayout(settings.getIslandBriefSectionOrder(), settings.getIslandBriefHiddenSections(), settings.getIslandBriefCardShapes())
+        val phoneInSection = BriefSections.BATTERY !in layout.hidden && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY, false)
         val wifiName = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME, false)
         val showPercentage = settings.isBatteryShowPercentageEnabled()
         val showSeconds = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS, false)
         val wideFont = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT, false)
         val appSearch = settings.isIslandBriefAppSearchEnabled()
-        val providerOrder = IslandPriorityEntries.normalize(settings.getIslandPriorityOrder().orEmpty(), ProviderPriorities.entries(context, settings))
         ctx?.scope?.launch(Dispatchers.IO) {
             BriefDevicesCache.dateFormat()
             BriefDevicesCache.settings(context)
@@ -225,7 +225,7 @@ class BriefPlugin : BaseIslandPlugin() {
                 expanded = ExpandedContent { scope ->
                     BriefExpanded(
                         scope, iconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, showSeconds, appSearch,
-                        sections, phoneInSection, wifiName, showPercentage, wideFont, providerOrder,
+                        layout, phoneInSection, wifiName, showPercentage, wideFont,
                         onRequestExpand = { ctx?.request?.invoke(PluginRequest.Expand(it)) },
                     ) { open ->
                         pageOpen = open
@@ -256,12 +256,11 @@ private fun BriefExpanded(
     showGlow: Boolean,
     showSeconds: Boolean,
     appSearch: Boolean,
-    sections: List<BriefSection>,
+    layout: BriefLayout,
     phoneInSection: Boolean,
     wifiName: Boolean,
     showPercentage: Boolean,
     wideFont: Boolean,
-    providerOrder: List<String>,
     onRequestExpand: (String) -> Unit,
     onPageOpenChanged: ((() -> Unit)?) -> Unit,
 ) {
@@ -325,12 +324,11 @@ private fun BriefExpanded(
                         showAllDay = showAllDay,
                         eventCount = eventCount,
                         media = media,
-                        sections = sections,
+                        layout = layout,
                         phoneInSection = phoneInSection,
                         wifiName = wifiName,
                         showPercentage = showPercentage,
                         wideFont = wideFont,
-                        providerOrder = providerOrder,
                         showSeconds = showSeconds,
                         onEventClick = { page = BriefPage.Event(it) },
                         onPlayerClick = { IslandMediaState.expandPlayer?.invoke() },
@@ -501,12 +499,11 @@ private fun BriefOverview(
     showAllDay: Boolean,
     eventCount: Int,
     media: MediaSnapshot?,
-    sections: List<BriefSection>,
+    layout: BriefLayout,
     phoneInSection: Boolean,
     wifiName: Boolean,
     showPercentage: Boolean,
     wideFont: Boolean,
-    providerOrder: List<String>,
     showSeconds: Boolean,
     onEventClick: (UpcomingCalendarEvent) -> Unit,
     onPlayerClick: () -> Unit,
@@ -519,11 +516,27 @@ private fun BriefOverview(
     val sidePadding = spec.expandedPadding * 0.6f + spec.expandedCorner * 0.25f
     val accent = islandAccent()
     val cardsByPackage by RemoteBriefCards.cards.collectAsState()
-    val remoteCards = remember(cardsByPackage, providerOrder) {
-        cardsByPackage.values.flatten().sortedBy { card ->
-            providerOrder.indexOf(IslandPriorityEntries.providerId(card.packageName)).let { if (it < 0) Int.MAX_VALUE else it }
-        }
+    val cardPackages = remember(cardsByPackage) { cardsByPackage.filterValues { it.isNotEmpty() }.keys.sorted() }
+    val sections = remember(layout, cardPackages) {
+        val hidden = BriefSections.hidden(layout.hidden, cardPackages)
+        BriefSections.ordered(layout.order, cardPackages).filterNot { it in hidden }
     }
+    // Cards of neighbouring plugins are merged so their squares can share a row
+    val segments = remember(sections, cardsByPackage, layout.shapes) {
+        val result = mutableListOf<Pair<String?, MutableList<RemoteBriefCard>>>()
+        sections.forEach { id ->
+            if (!IslandPriorityEntries.isProvider(id)) {
+                result += id to mutableListOf()
+            } else {
+                val packageName = IslandPriorityEntries.providerPackage(id)
+                val cards = cardsByPackage[packageName].orEmpty().map { it.withShape(layout.shapes[packageName]) }
+                val last = result.lastOrNull()
+                if (last != null && last.first == null) last.second += cards else result += null to cards.toMutableList()
+            }
+        }
+        result
+    }
+    val airSyncCard = IslandPriorityEntries.providerId(AirSyncLink.PACKAGE) in sections
     val signal by IslandSignalState.current.collectAsState()
     val sound by IslandSoundState.current.collectAsState()
     val itemEntries = remember(allItemEntries, cardsByPackage) {
@@ -601,13 +614,14 @@ private fun BriefOverview(
 
     val artwork = remember(media?.artwork) { media?.artwork?.asImageBitmap() }
     val macEntry = allItemEntries.firstOrNull { it.item.key == AirSyncLink.DEVICE_ITEM_KEY }
-    val tiles = remember(devices, battery, batteryColor, phoneInSection) {
+    val tiles = remember(devices, battery, batteryColor, phoneInSection, airSyncCard) {
         val phone = battery?.takeIf { phoneInSection }?.let {
             BriefDevice(BluetoothDeviceOrder.PHONE, R.drawable.rounded_mobile_24, it.level, it.charging, it.limited, batteryColor)
         }
-        BluetoothDeviceOrder.apply(context, listOfNotNull(phone) + devices) { it.key }.take(timeSettings.getBatteryWidgetMaxDevices())
+        val all = listOfNotNull(phone) + devices.filterNot { airSyncCard && it.key == BluetoothDeviceOrder.MAC }
+        BluetoothDeviceOrder.apply(context, all) { it.key }.take(timeSettings.getBatteryWidgetMaxDevices())
     }
-    val batteryShown = BriefSection.BATTERY in sections && tiles.isNotEmpty()
+    val batteryShown = BriefSections.BATTERY in sections && tiles.isNotEmpty()
     val hasMacTile = batteryShown && tiles.any { it.key == BluetoothDeviceOrder.MAC }
     val moreItems = remember(itemEntries, hasMacTile, signal != null, sound != null, accent) { itemEntries.filter {
         !(hasMacTile && it.item.key == AirSyncLink.DEVICE_ITEM_KEY) &&
@@ -681,8 +695,8 @@ private fun BriefOverview(
                     )
                 }
             }
-            val cardsBlock: @Composable () -> Unit = {
-                remoteCards.toBriefRows().forEach { row ->
+            val cardsBlock: @Composable (List<RemoteBriefCard>) -> Unit = { cards ->
+                cards.toBriefRows().forEach { row ->
                     Spacer(Modifier.height(12.dp))
                     RemoteBriefCardGroup(row, { if (it.hasPage) onCardClick(it.key) }, Modifier.padding(horizontal = blockPadding))
                 }
@@ -704,15 +718,14 @@ private fun BriefOverview(
                 }
             }
             if (spec.landscape) {
-                if (BriefSection.BATTERY in sections) batteryBlock()
+                if (BriefSections.BATTERY in sections) batteryBlock()
                 val landscapeItems = buildList<@Composable () -> Unit> {
-                    sections.forEach { section ->
+                    segments.forEach { (section, cards) ->
                         when (section) {
-                            BriefSection.BATTERY -> Unit
-                            BriefSection.CARDS -> remoteCards.toBriefRows().forEach { row ->
+                            null -> cards.toBriefRows().forEach { row ->
                                 add { RemoteBriefCardGroup(row, { if (it.hasPage) onCardClick(it.key) }) }
                             }
-                            BriefSection.CALENDAR -> if (calendarEnabled) {
+                            BriefSections.CALENDAR -> if (calendarEnabled) {
                                 val list = events
                                 when {
                                     list == null -> Unit
@@ -732,11 +745,11 @@ private fun BriefOverview(
                     ) { landscapeItems.forEach { it() } }
                 }
             } else {
-                sections.forEach { section ->
+                segments.forEach { (section, cards) ->
                     when (section) {
-                        BriefSection.BATTERY -> batteryBlock()
-                        BriefSection.CARDS -> cardsBlock()
-                        BriefSection.CALENDAR -> calendarBlock()
+                        null -> cardsBlock(cards)
+                        BriefSections.BATTERY -> batteryBlock()
+                        BriefSections.CALENDAR -> calendarBlock()
                     }
                 }
             }

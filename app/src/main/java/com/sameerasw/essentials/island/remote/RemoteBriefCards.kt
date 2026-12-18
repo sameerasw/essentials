@@ -90,6 +90,9 @@ fun RemoteBriefCardRow(card: RemoteBriefCard, onClick: () -> Unit, modifier: Mod
 
 private val CardShape = RoundedCornerShape(16.dp)
 
+fun RemoteBriefCard.withShape(shape: String?): RemoteBriefCard =
+    if (shape == null || shape == payload.shape) this else RemoteBriefCard(packageName, payload.copy(shape = shape), assets, handler)
+
 fun List<RemoteBriefCard>.toBriefRows(): List<List<RemoteBriefCard>> {
     val rows = mutableListOf<MutableList<RemoteBriefCard>>()
     forEach { card ->

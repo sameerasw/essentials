@@ -890,6 +890,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_ENABLED = "island_brief_enabled"
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
         const val KEY_ISLAND_BRIEF_SHOW_SECONDS = "island_brief_show_seconds"
+        const val KEY_ISLAND_BRIEF_CARD_SHAPES = "island_brief_card_shapes"
         const val KEY_ISLAND_BRIEF_WIDE_FONT = "island_brief_wide_font"
         const val KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX = "island_provider_card_shapes_"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
@@ -5006,6 +5007,14 @@ class SettingsRepository(
     fun setIslandNetworkVpnEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NETWORK_VPN, enabled)
     fun isIslandSignalLowOnlyEnabled(): Boolean = getBoolean(KEY_ISLAND_SIGNAL_LOW_ONLY, false)
     fun setIslandSignalLowOnlyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SIGNAL_LOW_ONLY, enabled)
+    fun getIslandBriefCardShapes(): Map<String, String> =
+        getString(KEY_ISLAND_BRIEF_CARD_SHAPES, null)?.split(",")?.filter { "=" in it }
+            ?.associate { it.substringBefore("=") to it.substringAfter("=") }.orEmpty()
+    fun setIslandBriefCardShape(packageName: String, shape: String) = putString(
+        KEY_ISLAND_BRIEF_CARD_SHAPES,
+        (getIslandBriefCardShapes() + (packageName to shape)).entries.joinToString(",") { "${it.key}=${it.value}" },
+    )
+
     fun getIslandProviderCardShapes(packageName: String): Set<String> =
         getString(KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX + packageName, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
     fun setIslandProviderCardShapes(packageName: String, shapes: Set<String>) =

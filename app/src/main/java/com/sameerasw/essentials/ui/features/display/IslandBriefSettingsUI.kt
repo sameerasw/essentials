@@ -12,17 +12,21 @@ package com.sameerasw.essentials.ui.features.display
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -40,7 +44,10 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
-import com.sameerasw.essentials.island.plugins.brief.BriefSection
+import com.sameerasw.essentials.island.model.IslandPriorityEntries
+import com.sameerasw.essentials.island.plugins.brief.BriefSections
+import com.sameerasw.essentials.island.remote.ProviderDiscovery
+import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
@@ -55,6 +62,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import com.sameerasw.island.sdk.IslandCardShape
 import sh.calvin.reorderable.ReorderableColumn
 import kotlin.math.roundToInt
 
@@ -208,8 +216,17 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val view = LocalView.current
     val settings = remember { SettingsRepository(context) }
-    var saved by remember { mutableStateOf(BriefSection.ordered(settings).map { it.id }) }
-    var hidden by remember { mutableStateOf(settings.getIslandBriefHiddenSections()) }
+    val providers = remember {
+        val trust = ProviderTrustStore(settings)
+        ProviderDiscovery.query(context)
+            .filter { trust.isEnabled(it.packageName) && settings.getIslandProviderCardShapes(it.packageName).isNotEmpty() }
+            .sortedBy { it.packageName }
+            .associateBy { IslandPriorityEntries.providerId(it.packageName) }
+    }
+    val packages = remember { providers.values.map { it.packageName } }
+    var saved by remember { mutableStateOf(BriefSections.ordered(settings.getIslandBriefSectionOrder(), packages)) }
+    var hidden by remember { mutableStateOf(BriefSections.hidden(settings.getIslandBriefHiddenSections(), packages)) }
+    var shapes by remember { mutableStateOf(settings.getIslandBriefCardShapes()) }
     var editing by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(saved) }
 
@@ -223,35 +240,57 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
             ) { index, id, _ ->
                 key(id) {
                     ReorderableItem {
-                        val section = BriefSection.entries.firstOrNull { it.id == id }
-                        if (section == null) {
+                        if (id == HIDE_LINE) {
                             HideLine()
-                        } else {
-                            val below = editing && index > working.indexOf(HIDE_LINE)
-                            Box(Modifier.alpha(if (below) 0.45f else 1f)) {
+                            return@ReorderableItem
+                        }
+                        val provider = providers[id]
+                        val below = editing && index > working.indexOf(HIDE_LINE)
+                        val handle: @Composable () -> Unit = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (provider != null) {
+                                    val declared = remember { settings.getIslandProviderCardShapes(provider.packageName) }
+                                    CardShapePicker(
+                                        selected = shapes[provider.packageName]
+                                            ?: if (declared == setOf(IslandCardShape.SQUARE)) IslandCardShape.SQUARE else IslandCardShape.WIDE,
+                                        onSelected = {
+                                            settings.setIslandBriefCardShape(provider.packageName, it)
+                                            shapes = settings.getIslandBriefCardShapes()
+                                        },
+                                    )
+                                }
+                                IconButton(modifier = Modifier.draggableHandle(), onClick = {}) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.rounded_drag_handle_24),
+                                        contentDescription = stringResource(R.string.content_desc_drag_reorder),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(24.dp),
+                                    )
+                                }
+                            }
+                        }
+                        val onChecked = { checked: Boolean ->
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            hidden = if (checked) hidden - id else hidden + id
+                            settings.setIslandBriefHiddenSections(hidden)
+                        }
+                        Box(Modifier.alpha(if (below) 0.45f else 1f)) {
+                            if (provider != null) {
                                 IconToggleItem(
-                                    iconRes = section.iconRes,
-                                    title = stringResource(section.titleRes),
+                                    leadingIcon = ProviderAppIcon(provider.packageName),
+                                    title = provider.label,
                                     isChecked = id !in hidden,
-                                    onCheckedChange = { checked ->
-                                        HapticUtil.performVirtualKeyHaptic(view)
-                                        hidden = if (checked) hidden - id else hidden + id
-                                        settings.setIslandBriefHiddenSections(hidden)
-                                    },
-                                    dragHandle = if (editing) {
-                                        {
-                                            IconButton(modifier = Modifier.draggableHandle(), onClick = {}) {
-                                                Icon(
-                                                    painter = painterResource(R.drawable.rounded_drag_handle_24),
-                                                    contentDescription = stringResource(R.string.content_desc_drag_reorder),
-                                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                    modifier = Modifier.size(24.dp),
-                                                )
-                                            }
-                                        }
-                                    } else {
-                                        null
-                                    },
+                                    onCheckedChange = onChecked,
+                                    dragHandle = handle.takeIf { editing },
+                                )
+                            } else {
+                                val battery = id == BriefSections.BATTERY
+                                IconToggleItem(
+                                    iconRes = if (battery) R.drawable.rounded_battery_android_frame_alert_24 else R.drawable.rounded_calendar_today_24,
+                                    title = stringResource(if (battery) R.string.island_devices_battery_title else R.string.diy_category_calendar),
+                                    isChecked = id !in hidden,
+                                    onCheckedChange = onChecked,
+                                    dragHandle = handle.takeIf { editing },
                                 )
                             }
                         }
@@ -273,8 +312,34 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                 settings.setIslandBriefHiddenSections(hidden)
                 editing = false
             },
-            onReset = { working = BriefSection.entries.map { it.id } + HIDE_LINE },
+            onReset = { working = BriefSections.ordered(emptyList(), packages) + HIDE_LINE },
         )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CardShapePicker(selected: String, onSelected: (String) -> Unit) {
+    val view = LocalView.current
+    val options = listOf(
+        IslandCardShape.WIDE to R.drawable.rounded_crop_16_9_24,
+        IslandCardShape.SQUARE to R.drawable.rounded_check_box_outline_blank_24,
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+        options.forEachIndexed { index, (shape, iconRes) ->
+            ToggleButton(
+                checked = shape == selected,
+                onCheckedChange = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    onSelected(shape)
+                },
+                shapes = if (index == 0) ButtonGroupDefaults.connectedLeadingButtonShapes() else ButtonGroupDefaults.connectedTrailingButtonShapes(),
+                contentPadding = PaddingValues(horizontal = 10.dp),
+                modifier = Modifier.height(36.dp),
+            ) {
+                Icon(painterResource(iconRes), contentDescription = null, modifier = Modifier.size(18.dp))
+            }
+        }
     }
 }
 
