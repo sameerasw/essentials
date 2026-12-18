@@ -47,6 +47,7 @@ import com.sameerasw.essentials.domain.model.PixelSearchResultItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.cards.FeatureCard
 import com.sameerasw.essentials.utils.ColorUtil
+import com.sameerasw.essentials.utils.startActivityOrToast
 import com.sameerasw.essentials.utils.HapticUtil
 
 @Composable
@@ -136,7 +137,7 @@ fun PixelSearchContactActionSheet(
                             HapticUtil.performVirtualKeyHaptic(view)
                             val callIntent =
                                 Intent(Intent.ACTION_DIAL, Uri.parse("tel:${contactItem.phoneNumber}"))
-                            context.startActivity(callIntent)
+                            context.startActivityOrToast(callIntent)
                             onDismissRequest()
                         },
                         showToggle = false,
@@ -152,7 +153,7 @@ fun PixelSearchContactActionSheet(
                             HapticUtil.performVirtualKeyHaptic(view)
                             val smsIntent =
                                 Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:${contactItem.phoneNumber}"))
-                            context.startActivity(smsIntent)
+                            context.startActivityOrToast(smsIntent)
                             onDismissRequest()
                         },
                         showToggle = false,

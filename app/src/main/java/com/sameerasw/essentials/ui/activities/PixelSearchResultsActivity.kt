@@ -145,6 +145,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.ShortcutUtil
 import com.sameerasw.essentials.utils.WindowingUtils
+import com.sameerasw.essentials.utils.startActivityOrToast
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -594,7 +595,7 @@ fun PixelSearchResultsScreen(
             hasContacts -> {
                 contactResults.first().phoneNumber?.let {
                     val dialIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$it"))
-                    context.startActivity(dialIntent)
+                    context.startActivityOrToast(dialIntent)
                     onFinish()
                 } ?: run {
                     if (query.isNotBlank()) launchWebSearch(context, query, isBubblesWebEnabled, searchEngine)
@@ -860,7 +861,7 @@ fun PixelSearchResultsScreen(
                                         HapticUtil.performVirtualKeyHaptic(view)
                                         contact.phoneNumber?.let {
                                             val dialIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$it"))
-                                            context.startActivity(dialIntent)
+                                            context.startActivityOrToast(dialIntent)
                                             onFinish()
                                         }
                                     },
@@ -906,7 +907,7 @@ fun PixelSearchResultsScreen(
                                                 IconButton(onClick = {
                                                     HapticUtil.performVirtualKeyHaptic(view)
                                                     val callIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$num"))
-                                                    context.startActivity(callIntent)
+                                                    context.startActivityOrToast(callIntent)
                                                     onFinish()
                                                 }) {
                                                     Icon(
@@ -919,7 +920,7 @@ fun PixelSearchResultsScreen(
                                                 IconButton(onClick = {
                                                     HapticUtil.performVirtualKeyHaptic(view)
                                                     val smsIntent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$num"))
-                                                    context.startActivity(smsIntent)
+                                                    context.startActivityOrToast(smsIntent)
                                                     onFinish()
                                                 }) {
                                                     Icon(
