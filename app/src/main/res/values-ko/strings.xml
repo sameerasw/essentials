@@ -2101,4 +2101,5 @@
     <string name="island_brief_carousel_prefers_title">브리프 캐러셀 우선 표시</string>
     <string name="island_brief_carousel_last">마지막</string>
     <string name="island_brief_wide_font_title">넓은 글꼴</string>
+    <string name="island_brief_translucent_cards_title">반투명 카드</string>
 </resources>

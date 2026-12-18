@@ -1944,4 +1944,5 @@
     <string name="island_brief_carousel_prefers_title">Карусел прегледа приказује</string>
     <string name="island_brief_carousel_last">Последње</string>
     <string name="island_brief_wide_font_title">Широк фонт</string>
+    <string name="island_brief_translucent_cards_title">Полупровидне картице</string>
 </resources>

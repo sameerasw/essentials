@@ -1954,4 +1954,5 @@
     <string name="island_brief_carousel_prefers_title">Brief carousel prefers</string>
     <string name="island_brief_carousel_last">Last</string>
     <string name="island_brief_wide_font_title">Wide font</string>
+    <string name="island_brief_translucent_cards_title">Translucent cards</string>
 </resources>

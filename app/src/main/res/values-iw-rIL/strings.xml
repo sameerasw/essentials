@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">העדפת הקרוסלה בתקציר</string>
     <string name="island_brief_carousel_last">אחרון</string>
     <string name="island_brief_wide_font_title">גופן רחב</string>
+    <string name="island_brief_translucent_cards_title">כרטיסים שקופים למחצה</string>
 </resources>

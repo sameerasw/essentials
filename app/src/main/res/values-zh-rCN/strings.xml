@@ -2584,4 +2584,5 @@
     <string name="island_brief_carousel_prefers_title">简报轮播优先显示</string>
     <string name="island_brief_carousel_last">上次</string>
     <string name="island_brief_wide_font_title">宽字体</string>
+    <string name="island_brief_translucent_cards_title">半透明卡片</string>
 </resources>

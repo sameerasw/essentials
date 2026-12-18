@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">ব্রিফ ক্যারোসেলের পছন্দ</string>
     <string name="island_brief_carousel_last">সর্বশেষ</string>
     <string name="island_brief_wide_font_title">প্রশস্ত ফন্ট</string>
+    <string name="island_brief_translucent_cards_title">আধা-স্বচ্ছ কার্ড</string>
 </resources>

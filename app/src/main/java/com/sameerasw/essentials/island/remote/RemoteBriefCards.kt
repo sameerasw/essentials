@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalDensity
 import com.sameerasw.essentials.island.model.IslandExpandedScope
 import androidx.compose.foundation.background
 import com.sameerasw.essentials.island.ui.components.islandAccent
-import com.sameerasw.essentials.island.ui.components.islandSectionBackground
+import com.sameerasw.essentials.island.plugins.brief.briefCardColor
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -144,7 +144,7 @@ private fun CardSlot(
     Box(
         modifier
             .clip(CardShape)
-            .background(islandSectionBackground(islandAccent()))
+            .background(briefCardColor(islandAccent()))
             .clickable(onClick = onClick),
     ) {
         val session = if (card.payload.drawsContent) card.handler.surfaceSession(card.contentKey) else null

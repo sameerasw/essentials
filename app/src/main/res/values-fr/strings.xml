@@ -2252,4 +2252,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_brief_carousel_prefers_title">Le carrousel du résumé privilégie</string>
     <string name="island_brief_carousel_last">Dernier</string>
     <string name="island_brief_wide_font_title">Police large</string>
+    <string name="island_brief_translucent_cards_title">Cartes translucides</string>
 </resources>

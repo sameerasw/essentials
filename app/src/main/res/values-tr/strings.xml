@@ -2764,4 +2764,5 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_brief_carousel_prefers_title">Özet döngüsü tercihi</string>
     <string name="island_brief_carousel_last">Son</string>
     <string name="island_brief_wide_font_title">Geniş yazı tipi</string>
+    <string name="island_brief_translucent_cards_title">Yarı saydam kartlar</string>
 </resources>

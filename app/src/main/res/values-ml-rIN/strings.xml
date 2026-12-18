@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">ബ്രീഫ് കറൗസലിന്റെ മുൻഗണന</string>
     <string name="island_brief_carousel_last">അവസാനത്തേത്</string>
     <string name="island_brief_wide_font_title">വീതിയുള്ള ഫോണ്ട്</string>
+    <string name="island_brief_translucent_cards_title">അർദ്ധസുതാര്യ കാർഡുകൾ</string>
 </resources>

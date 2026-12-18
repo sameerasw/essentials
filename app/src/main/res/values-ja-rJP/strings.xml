@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">ブリーフのカルーセルの優先表示</string>
     <string name="island_brief_carousel_last">前回</string>
     <string name="island_brief_wide_font_title">ワイドフォント</string>
+    <string name="island_brief_translucent_cards_title">半透明のカード</string>
 </resources>

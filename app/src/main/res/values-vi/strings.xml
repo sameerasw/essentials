@@ -2808,4 +2808,5 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_brief_carousel_prefers_title">Băng chuyền tóm tắt ưu tiên</string>
     <string name="island_brief_carousel_last">Lần trước</string>
     <string name="island_brief_wide_font_title">Phông chữ rộng</string>
+    <string name="island_brief_translucent_cards_title">Thẻ trong mờ</string>
 </resources>

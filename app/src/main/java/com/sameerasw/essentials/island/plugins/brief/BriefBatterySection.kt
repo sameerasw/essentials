@@ -35,7 +35,6 @@ import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.island.ui.IslandTextStyles
 import com.sameerasw.essentials.island.ui.components.IslandIcon
-import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import com.sameerasw.essentials.island.ui.motionSpring
 
 internal data class BriefDevice(
@@ -102,7 +101,7 @@ private fun BatteryTile(device: BriefDevice, accent: Color, showPercentage: Bool
     }
     val gap = if (showPercentage || status != null) PERCENT_GAP_DEGREES else 0f
     val fraction by animateFloatAsState(device.level.coerceIn(0, 100) / 100f, motionSpring(), label = "briefBattery")
-    Box(modifier.background(islandSectionBackground(accent)).padding(10.dp), contentAlignment = Alignment.Center) {
+    Box(modifier.background(briefCardColor(accent)).padding(10.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val stroke = size.minDimension * 0.09f
             val diameter = size.minDimension - stroke

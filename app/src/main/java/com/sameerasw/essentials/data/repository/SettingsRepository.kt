@@ -891,6 +891,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
         const val KEY_ISLAND_BRIEF_SHOW_SECONDS = "island_brief_show_seconds"
         const val KEY_ISLAND_BRIEF_CARD_SHAPES = "island_brief_card_shapes"
+        const val KEY_ISLAND_BRIEF_TRANSLUCENT_CARDS = "island_brief_translucent_cards"
         const val KEY_ISLAND_BRIEF_WIDE_FONT = "island_brief_wide_font"
         const val KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX = "island_provider_card_shapes_"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"

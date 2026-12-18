@@ -37,4 +37,5 @@ internal data class BriefLayout(
     val order: List<String>,
     val hidden: Set<String>,
     val shapes: Map<String, String>,
+    val translucentCards: Boolean,
 )

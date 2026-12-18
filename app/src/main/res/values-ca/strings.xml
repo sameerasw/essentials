@@ -2106,4 +2106,5 @@
     <string name="island_brief_carousel_prefers_title">Preferència del carrusel del resum</string>
     <string name="island_brief_carousel_last">Últim</string>
     <string name="island_brief_wide_font_title">Tipus de lletra ample</string>
+    <string name="island_brief_translucent_cards_title">Targetes translúcides</string>
 </resources>

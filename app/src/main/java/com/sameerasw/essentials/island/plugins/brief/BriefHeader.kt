@@ -49,7 +49,6 @@ import com.sameerasw.essentials.island.ui.components.BatteryRing
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.island.ui.components.MarqueeText
 import com.sameerasw.essentials.island.ui.components.RollingText
-import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import com.sameerasw.essentials.island.ui.morphTag
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -206,7 +205,7 @@ private fun BriefChip(accent: Color, modifier: Modifier = Modifier, content: @Co
         modifier = Modifier
             .height(ChipHeight)
             .clip(RoundedCornerShape(50))
-            .background(islandSectionBackground(accent))
+            .background(briefCardColor(accent))
             .then(modifier)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

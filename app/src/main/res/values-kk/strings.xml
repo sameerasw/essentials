@@ -4486,4 +4486,5 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_brief_carousel_prefers_title">Шолу каруселінің басымдығы</string>
     <string name="island_brief_carousel_last">Соңғы</string>
     <string name="island_brief_wide_font_title">Кең қаріп</string>
+    <string name="island_brief_translucent_cards_title">Жартылай мөлдір карталар</string>
 </resources>

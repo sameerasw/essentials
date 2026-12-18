@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">تفضيل شريط الملخّص</string>
     <string name="island_brief_carousel_last">الأخير</string>
     <string name="island_brief_wide_font_title">خط عريض</string>
+    <string name="island_brief_translucent_cards_title">بطاقات شبه شفافة</string>
 </resources>

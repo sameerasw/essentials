@@ -2276,4 +2276,5 @@
     <string name="island_brief_carousel_prefers_title">Il carosello del riepilogo preferisce</string>
     <string name="island_brief_carousel_last">Ultimo</string>
     <string name="island_brief_wide_font_title">Carattere largo</string>
+    <string name="island_brief_translucent_cards_title">Schede traslucide</string>
 </resources>

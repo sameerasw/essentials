@@ -2152,4 +2152,5 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_brief_carousel_prefers_title">Karuzela skrótu preferuje</string>
     <string name="island_brief_carousel_last">Ostatnio używane</string>
     <string name="island_brief_wide_font_title">Szeroka czcionka</string>
+    <string name="island_brief_translucent_cards_title">Półprzezroczyste karty</string>
 </resources>

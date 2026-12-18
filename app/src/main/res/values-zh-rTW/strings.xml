@@ -1985,4 +1985,5 @@
     <string name="island_brief_carousel_prefers_title">摘要輪播優先顯示</string>
     <string name="island_brief_carousel_last">上次</string>
     <string name="island_brief_wide_font_title">寬字型</string>
+    <string name="island_brief_translucent_cards_title">半透明卡片</string>
 </resources>

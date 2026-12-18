@@ -2829,4 +2829,5 @@
     <string name="island_brief_carousel_prefers_title">Приоритет карусели сводки</string>
     <string name="island_brief_carousel_last">Последнее</string>
     <string name="island_brief_wide_font_title">Широкий шрифт</string>
+    <string name="island_brief_translucent_cards_title">Полупрозрачные карточки</string>
 </resources>

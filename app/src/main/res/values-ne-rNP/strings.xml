@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">ब्रिफ क्यारोसेलको प्राथमिकता</string>
     <string name="island_brief_carousel_last">अन्तिम</string>
     <string name="island_brief_wide_font_title">चौडा फन्ट</string>
+    <string name="island_brief_translucent_cards_title">पारदर्शी कार्डहरू</string>
 </resources>

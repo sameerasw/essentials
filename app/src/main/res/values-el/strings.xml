@@ -1982,4 +1982,5 @@
     <string name="island_brief_carousel_prefers_title">Προτίμηση καρουζέλ σύνοψης</string>
     <string name="island_brief_carousel_last">Τελευταίο</string>
     <string name="island_brief_wide_font_title">Πλατιά γραμματοσειρά</string>
+    <string name="island_brief_translucent_cards_title">Ημιδιαφανείς κάρτες</string>
 </resources>

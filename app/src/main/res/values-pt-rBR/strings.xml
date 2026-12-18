@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">Preferência do carrossel do resumo</string>
     <string name="island_brief_carousel_last">Último</string>
     <string name="island_brief_wide_font_title">Fonte larga</string>
+    <string name="island_brief_translucent_cards_title">Cartões translúcidos</string>
 </resources>

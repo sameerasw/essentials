@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">Voorkeur van overzichtscarrousel</string>
     <string name="island_brief_carousel_last">Laatste</string>
     <string name="island_brief_wide_font_title">Breed lettertype</string>
+    <string name="island_brief_translucent_cards_title">Doorschijnende kaarten</string>
 </resources>

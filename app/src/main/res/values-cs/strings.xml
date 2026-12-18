@@ -1949,4 +1949,5 @@
     <string name="island_brief_carousel_prefers_title">Karusel přehledu upřednostňuje</string>
     <string name="island_brief_carousel_last">Poslední</string>
     <string name="island_brief_wide_font_title">Široké písmo</string>
+    <string name="island_brief_translucent_cards_title">Průsvitné karty</string>
 </resources>

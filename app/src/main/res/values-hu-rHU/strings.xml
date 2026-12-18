@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">Az összefoglaló körhintájának elsőbbsége</string>
     <string name="island_brief_carousel_last">Utolsó</string>
     <string name="island_brief_wide_font_title">Széles betűtípus</string>
+    <string name="island_brief_translucent_cards_title">Áttetsző kártyák</string>
 </resources>

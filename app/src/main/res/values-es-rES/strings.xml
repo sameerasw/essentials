@@ -2199,4 +2199,5 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_brief_carousel_prefers_title">El carrusel del resumen prefiere</string>
     <string name="island_brief_carousel_last">Último</string>
     <string name="island_brief_wide_font_title">Fuente ancha</string>
+    <string name="island_brief_translucent_cards_title">Tarjetas translúcidas</string>
 </resources>

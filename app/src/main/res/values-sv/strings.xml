@@ -1944,4 +1944,5 @@
     <string name="island_brief_carousel_prefers_title">Översiktens karusell föredrar</string>
     <string name="island_brief_carousel_last">Senaste</string>
     <string name="island_brief_wide_font_title">Brett typsnitt</string>
+    <string name="island_brief_translucent_cards_title">Genomskinliga kort</string>
 </resources>

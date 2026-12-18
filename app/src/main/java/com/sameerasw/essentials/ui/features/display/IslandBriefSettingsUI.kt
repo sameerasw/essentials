@@ -121,6 +121,12 @@ fun IslandBriefSettingsUI(
                 title = stringResource(R.string.island_brief_wide_font_title),
                 modifier = Modifier.highlight("island_brief_wide_font", highlightSetting),
             )
+            IslandPrefToggle(
+                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_TRANSLUCENT_CARDS,
+                iconRes = R.drawable.rounded_palette_24,
+                title = stringResource(R.string.island_brief_translucent_cards_title),
+                modifier = Modifier.highlight("island_brief_translucent_cards", highlightSetting),
+            )
             IconToggleItem(
                 iconRes = R.drawable.rounded_search_24,
                 title = stringResource(R.string.island_brief_app_search_title),

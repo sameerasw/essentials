@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">Karusel prehľadu uprednostňuje</string>
     <string name="island_brief_carousel_last">Posledné</string>
     <string name="island_brief_wide_font_title">Široké písmo</string>
+    <string name="island_brief_translucent_cards_title">Priesvitné karty</string>
 </resources>

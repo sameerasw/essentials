@@ -2197,4 +2197,5 @@
     <string name="island_brief_carousel_prefers_title">சுருக்கச் சுழல்பட்டையின் விருப்பம்</string>
     <string name="island_brief_carousel_last">கடைசி</string>
     <string name="island_brief_wide_font_title">அகலமான எழுத்துரு</string>
+    <string name="island_brief_translucent_cards_title">ஒளிகசியும் அட்டைகள்</string>
 </resources>
