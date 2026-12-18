@@ -1327,17 +1327,18 @@ private fun IslandRootContent(
                             onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
                             onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
                             onInteraction = actions::onInteraction,
-                            modifier = modifier
-                                .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value }),
+                            modifier = modifier,
                         )
                     }
+                    val shadow = Modifier.pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
                     if (lastBriefMore.isEmpty()) {
-                        stackPill(slot)
+                        stackPill(slot.then(shadow))
                     } else {
                         Box(slot) {
                             BriefMoreRow(
                                 items = lastBriefMore,
                                 maxWidth = with(LocalDensity.current) { (spec.expandedWidth.value * baseDensity.density).toDp() },
+                                shadow = shadow,
                                 outlineColor = outlineFor(1f),
                                 outlineThickness = spec.outlineThickness,
                                 onInteraction = actions::onInteraction,
