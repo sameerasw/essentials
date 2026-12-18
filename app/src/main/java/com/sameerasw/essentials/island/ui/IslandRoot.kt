@@ -1392,6 +1392,11 @@ private fun IslandRootContent(
             val bubbleData = slot.data
             if (bubbleData != null && slot.present) {
                 val dragX = remember { Animatable(0f) }
+                val shadowIn = remember { Animatable(0f) }
+                val settled by remember(slot) { derivedStateOf { slot.catchUp.value > 0.99f } }
+                LaunchedEffect(settled) {
+                    shadowIn.animateTo(if (settled) 1f else 0f, motionTween(durationMillis = if (settled) 1200 else 150))
+                }
                 val liveBubble by rememberUpdatedState(bubbleData)
                 LaunchedEffect(bubbleData) { if (dragX.value != 0f) dragX.snapTo(0f) }
                 val bubbleBond = remember {
@@ -1473,7 +1478,7 @@ private fun IslandRootContent(
                                 transformOrigin = TransformOrigin(leftOrigin + (gatherX - leftOrigin) * slot.side(), 0.5f)
                                 if (dismissPull.value >= DISMISS_TUCKED) alpha = 0f
                             }
-                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
+                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value * shadowIn.value })
                             .pointerInput(Unit) {
                                 detectTapGestures {
                                     IslandHaptics.tap(context)
