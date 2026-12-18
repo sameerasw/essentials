@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -48,14 +49,12 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
@@ -78,7 +77,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import coil.compose.SubcomposeAsyncImage
@@ -89,6 +87,9 @@ import com.sameerasw.essentials.domain.model.WallpaperInfo
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.EssentialsFloatingToolbar
 import com.sameerasw.essentials.ui.composables.wallpaper.SavedLiveWallpaperPreview
+import com.sameerasw.essentials.ui.core.cards.IconToggleItem
+import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.utils.HapticUtil
@@ -107,7 +108,7 @@ fun WallpaperStagingScreen(
 
     val isOwner = remember { settingsRepository.getGitHubUser()?.login?.equals(OWNER_LOGIN, ignoreCase = true) == true }
     var accessKey by remember { mutableStateOf(settingsRepository.getUnsplashAccessKey() ?: "") }
-    var showApiKeyDialog by remember { mutableStateOf(isOwner && accessKey.isBlank()) }
+    var showMenuSheet by remember { mutableStateOf(isOwner && accessKey.isBlank()) }
     var tempApiKey by remember { mutableStateOf(accessKey) }
 
     var isLoading by remember { mutableStateOf(true) }
@@ -244,6 +245,12 @@ fun WallpaperStagingScreen(
         }
     }
 
+    fun showPrevious() {
+        if (currentIndex <= 0) return
+        markSeen(candidatePhotos.getOrNull(currentIndex))
+        currentIndex--
+    }
+
     fun loadData() {
         if (!isOwner) {
             isLoading = true
@@ -376,61 +383,6 @@ fun WallpaperStagingScreen(
                     )
                 }
 
-                // Top Credits & Status Chip
-                if (showControls) {
-                    Row(
-                        modifier =
-                            Modifier
-                                .align(Alignment.TopCenter)
-                                .padding(top = statusBarHeight + 16.dp, start = 20.dp, end = 20.dp)
-                                .background(
-                                    color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-                                    shape = CircleShape,
-                                )
-                                .padding(horizontal = 16.dp, vertical = 10.dp)
-                                .zIndex(3f),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        if (isCurrentStaged || isCurrentPicked) {
-                            Box(
-                                modifier =
-                                    Modifier
-                                        .background(MaterialTheme.colorScheme.primary, CircleShape)
-                                        .padding(horizontal = 8.dp, vertical = 3.dp),
-                            ) {
-                                Text(
-                                    text =
-                                        if (isCurrentStaged) {
-                                            "${stringResource(R.string.wallpaper_staging_staged_badge)} #${queuePosition + 1}"
-                                        } else {
-                                            "${stringResource(R.string.wallpaper_staging_picked)} #${stagedQueue.size + pickPosition + 1}"
-                                        },
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onPrimary,
-                                )
-                            }
-                        }
-
-                        TranslatableText(
-                            stringResId = R.string.wallpaper_photo_by,
-                            formatArgs = listOf(currentPhoto.authorName),
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier =
-                                Modifier
-                                    .clickable {
-                                        HapticUtil.performUIHaptic(view)
-                                        val url = currentPhoto.photoLink.ifBlank { currentPhoto.authorLink }
-                                        if (url.isNotBlank()) {
-                                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                                        }
-                                    },
-                        )
-                    }
-                }
             }
         } else {
             Box(
@@ -460,7 +412,7 @@ fun WallpaperStagingScreen(
                         Button(
                             onClick = {
                                 HapticUtil.performUIHaptic(view)
-                                showApiKeyDialog = true
+                                showMenuSheet = true
                             },
                         ) {
                             TranslatableText(R.string.wallpaper_staging_set_api_key)
@@ -478,161 +430,76 @@ fun WallpaperStagingScreen(
             modifier =
                 Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(horizontal = 24.dp)
                     .padding(bottom = 96.dp + bottomPadding)
                     .zIndex(2f),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-                verticalAlignment = Alignment.CenterVertically,
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                
-                if (stagedQueue.isNotEmpty()) {
-                    IconButton(
-                        onClick = {
-                            HapticUtil.performHeavyHaptic(view)
-                            isCommitting = true
-                            coroutineScope.launch {
-                                val success = stagingRepository.clearStagedQueue()
-                                isCommitting = false
-                                if (success) {
-                                    stagedQueue = emptyList()
-                                    Toast.makeText(
-                                        context,
-                                        R.string.wallpaper_staging_cleared_success,
-                                        Toast.LENGTH_SHORT,
-                                    ).show()
-                                }
-                            }
-                        },
+                if (candidatePhotos.isNotEmpty()) {
+                    val carouselState = rememberCarouselState(initialItem = currentIndex) { candidatePhotos.size }
+
+                    LaunchedEffect(currentIndex) { carouselState.animateScrollToItem(currentIndex) }
+                    LaunchedEffect(carouselState.currentItem, candidatePhotos.size) {
+                        if (candidatePhotos.size - carouselState.currentItem <= CAROUSEL_PREFETCH) fetchNextBatch()
+                    }
+
+                    HorizontalMultiBrowseCarousel(
+                        state = carouselState,
+                        preferredItemWidth = 80.dp,
+                        itemSpacing = 8.dp,
+                        contentPadding = PaddingValues(horizontal = 16.dp),
                         modifier =
                             Modifier
-                                .size(52.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                    ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.rounded_delete_24),
-                            contentDescription = stringResource(R.string.wallpaper_staging_clear),
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(22.dp),
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                }
-
-                
-                Button(
-                    onClick = {
-                        if (currentPhoto == null || isCommitting || isCurrentStaged) return@Button
-                        HapticUtil.performHeavyHaptic(view)
-                        picks =
-                            if (isCurrentPicked) {
-                                picks.filterNot { it.id == currentPhoto.id }
-                            } else {
-                                picks + currentPhoto
+                                .fillMaxWidth()
+                                .height(128.dp),
+                    ) { index ->
+                        val photo = candidatePhotos[index]
+                        val isSelected = index == currentIndex
+                        val isMarked = picks.any { it.id == photo.id } || stagedQueue.any { it.id == photo.id }
+                        Box(
+                            modifier =
+                                Modifier
+                                    .fillMaxSize()
+                                    .maskClip(MaterialTheme.shapes.large)
+                                    .clickable {
+                                        HapticUtil.performUIHaptic(view)
+                                        markSeen(currentPhoto)
+                                        currentIndex = index
+                                    },
+                        ) {
+                            SubcomposeAsyncImage(
+                                model = photo.urlMobile.replace("w=1080", "w=320"),
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            if (isSelected) {
+                                Box(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxSize()
+                                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
+                                )
                             }
-                    },
-                    enabled = !isCommitting && !isCurrentStaged,
-                    modifier =
-                        Modifier
-                            .weight(1.2f)
-                            .height(52.dp),
-                    shape = ButtonGroupDefaults.connectedLeadingButtonShapes().shape,
-                    colors =
-                        if (isCurrentStaged) {
-                            ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
-                            )
-                        } else {
-                            ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
-                            )
-                        },
-                ) {
-                    Icon(
-                        painter =
-                            painterResource(
-                                id = if (isCurrentStaged || isCurrentPicked) R.drawable.rounded_check_24 else R.drawable.rounded_bookmark_24,
-                            ),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text =
-                            if (isCurrentStaged || isCurrentPicked) {
-                                stringResource(R.string.wallpaper_staging_picked)
-                            } else {
-                                stringResource(R.string.wallpaper_staging_stage)
-                            },
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    )
+                            if (isMarked) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.rounded_check_24),
+                                    contentDescription = stringResource(R.string.wallpaper_staging_picked),
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    modifier =
+                                        Modifier
+                                            .align(Alignment.Center)
+                                            .background(MaterialTheme.colorScheme.primary, CircleShape)
+                                            .padding(4.dp)
+                                            .size(20.dp),
+                                )
+                            }
+                        }
+                    }
                 }
 
-                
-                FilledTonalButton(
-                    onClick = {
-                        HapticUtil.performUIHaptic(view)
-                        showNext()
-                    },
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .height(52.dp),
-                    shape = ButtonGroupDefaults.connectedTrailingButtonShapes().shape,
-                ) {
-                    TranslatableText(
-                        stringResId = R.string.wallpaper_staging_next,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Icon(
-                        painter = painterResource(id = R.drawable.rounded_arrow_forward_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-            }
-        }
-
-        
-        AnimatedVisibility(
-            visible = currentPhoto != null && !isLoading && showControls,
-            enter = fadeIn() + slideInVertically { it / 2 },
-            exit = fadeOut() + slideOutVertically { it / 2 },
-            modifier =
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = (if (isOwner) 160.dp else 96.dp) + bottomPadding)
-                    .zIndex(2f),
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                ToggleButton(
-                    checked = isLivePreview,
-                    onCheckedChange = { checked ->
-                        HapticUtil.performUIHaptic(view)
-                        isLivePreview = checked
-                        areControlsHidden = false
-                        settingsRepository.putBoolean(SettingsRepository.KEY_WALLPAPER_STAGING_LIVE_PREVIEW, checked)
-                    },
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.rounded_slow_motion_video_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    TranslatableText(R.string.wallpaper_staging_live_preview)
-                }
                 if (picks.isNotEmpty()) {
                     Button(
                         onClick = {
@@ -648,75 +515,98 @@ fun WallpaperStagingScreen(
                         }
                     }
                 }
-            }
-        }
 
-        AnimatedVisibility(
-            visible = isOwner && candidatePhotos.isNotEmpty() && !isLoading && showControls,
-            enter = fadeIn() + slideInVertically { it / 2 },
-            exit = fadeOut() + slideOutVertically { it / 2 },
-            modifier =
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 216.dp + bottomPadding)
-                    .zIndex(2f),
-        ) {
-            val carouselState = rememberCarouselState(initialItem = currentIndex) { candidatePhotos.size }
-
-            LaunchedEffect(currentIndex) { carouselState.animateScrollToItem(currentIndex) }
-            LaunchedEffect(carouselState.currentItem, candidatePhotos.size) {
-                if (candidatePhotos.size - carouselState.currentItem <= CAROUSEL_PREFETCH) fetchNextBatch()
-            }
-
-            HorizontalMultiBrowseCarousel(
-                state = carouselState,
-                preferredItemWidth = 80.dp,
-                itemSpacing = 8.dp,
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .height(128.dp),
-            ) { index ->
-                val photo = candidatePhotos[index]
-                val isSelected = index == currentIndex
-                val isMarked = picks.any { it.id == photo.id } || stagedQueue.any { it.id == photo.id }
-                Box(
+                Row(
                     modifier =
                         Modifier
-                            .fillMaxSize()
-                            .maskClip(MaterialTheme.shapes.large)
-                            .clickable {
-                                HapticUtil.performUIHaptic(view)
-                                markSeen(currentPhoto)
-                                currentIndex = index
-                            },
+                            .fillMaxWidth()
+                            .padding(horizontal = 24.dp),
+                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    SubcomposeAsyncImage(
-                        model = photo.urlMobile.replace("w=1080", "w=320"),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                    if (isSelected) {
-                        Box(
-                            modifier =
-                                Modifier
-                                    .fillMaxSize()
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
+                    FilledTonalButton(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            showPrevious()
+                        },
+                        enabled = currentIndex > 0,
+                        modifier =
+                            Modifier
+                                .width(64.dp)
+                                .height(52.dp),
+                        shape = ButtonGroupDefaults.connectedLeadingButtonShapes().shape,
+                        contentPadding = PaddingValues(0.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.rounded_arrow_back_24),
+                            contentDescription = stringResource(R.string.action_back),
+                            modifier = Modifier.size(22.dp),
                         )
                     }
-                    if (isMarked) {
+
+                    Button(
+                        onClick = {
+                            if (currentPhoto == null || isCommitting || isCurrentStaged) return@Button
+                            HapticUtil.performHeavyHaptic(view)
+                            picks =
+                                if (isCurrentPicked) {
+                                    picks.filterNot { it.id == currentPhoto.id }
+                                } else {
+                                    picks + currentPhoto
+                                }
+                        },
+                        enabled = !isCommitting && !isCurrentStaged,
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .height(52.dp),
+                        shape = MaterialTheme.shapes.extraSmall,
+                        colors =
+                            if (isCurrentStaged) {
+                                ButtonDefaults.buttonColors(
+                                    disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                                )
+                            } else {
+                                ButtonDefaults.buttonColors()
+                            },
+                    ) {
                         Icon(
-                            painter = painterResource(id = R.drawable.rounded_check_24),
-                            contentDescription = stringResource(R.string.wallpaper_staging_picked),
-                            tint = MaterialTheme.colorScheme.onPrimary,
-                            modifier =
-                                Modifier
-                                    .align(Alignment.Center)
-                                    .background(MaterialTheme.colorScheme.primary, CircleShape)
-                                    .padding(4.dp)
-                                    .size(20.dp),
+                            painter =
+                                painterResource(
+                                    id = if (isCurrentStaged || isCurrentPicked) R.drawable.rounded_check_24 else R.drawable.rounded_bookmark_24,
+                                ),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text =
+                                if (isCurrentStaged || isCurrentPicked) {
+                                    stringResource(R.string.wallpaper_staging_picked)
+                                } else {
+                                    stringResource(R.string.wallpaper_staging_stage)
+                                },
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        )
+                    }
+
+                    FilledTonalButton(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            showNext()
+                        },
+                        modifier =
+                            Modifier
+                                .width(64.dp)
+                                .height(52.dp),
+                        shape = ButtonGroupDefaults.connectedTrailingButtonShapes().shape,
+                        contentPadding = PaddingValues(0.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.rounded_arrow_forward_24),
+                            contentDescription = stringResource(R.string.wallpaper_staging_next),
+                            modifier = Modifier.size(22.dp),
                         )
                     }
                 }
@@ -730,17 +620,13 @@ fun WallpaperStagingScreen(
                     HapticUtil.performUIHaptic(view)
                     requestBack()
                 },
-                fabAction = if (isOwner) {
-                    {
-                        HapticUtil.performUIHaptic(view)
-                        tempApiKey = accessKey
-                        showApiKeyDialog = true
-                    }
-                } else {
-                    null
+                fabAction = {
+                    HapticUtil.performUIHaptic(view)
+                    tempApiKey = accessKey
+                    showMenuSheet = true
                 },
-                fabIconRes = R.drawable.rounded_vpn_key_24.takeIf { isOwner },
-                fabContentDescription = stringResource(R.string.wallpaper_staging_set_api_key),
+                fabIconRes = R.drawable.rounded_more_vert_24,
+                fabContentDescription = stringResource(R.string.content_desc_more_options),
                 modifier =
                     Modifier
                         .align(Alignment.BottomCenter)
@@ -799,46 +685,100 @@ fun WallpaperStagingScreen(
             )
         }
 
-        // API Key Modal Dialog
-        if (showApiKeyDialog) {
-            AlertDialog(
-                onDismissRequest = { showApiKeyDialog = false },
-                title = { TranslatableText(R.string.wallpaper_staging_set_api_key) },
-                text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TranslatableText(
-                            stringResId = R.string.wallpaper_staging_api_key_desc,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        if (showMenuSheet) {
+            EssentialsBottomSheet(
+                onDismissRequest = { showMenuSheet = false },
+                scrollState = rememberScrollState(),
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    currentPhoto?.let { photo ->
+                        RoundedCardContainer {
+                            IconToggleItem(
+                                iconRes = R.drawable.rounded_open_in_new_24,
+                                title = stringResource(R.string.wallpaper_photo_by, photo.authorName),
+                                subtitle =
+                                    when {
+                                        isCurrentStaged ->
+                                            "${stringResource(R.string.wallpaper_staging_staged_badge)} #${queuePosition + 1}"
+                                        isCurrentPicked ->
+                                            "${stringResource(R.string.wallpaper_staging_picked)} #${stagedQueue.size + pickPosition + 1}"
+                                        else -> null
+                                    },
+                                showToggle = false,
+                                onClick = {
+                                    HapticUtil.performUIHaptic(view)
+                                    val url = photo.photoLink.ifBlank { photo.authorLink }
+                                    if (url.isNotBlank()) {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                                    }
+                                },
+                            )
+                        }
+                    }
+
+                    RoundedCardContainer {
+                        IconToggleItem(
+                            iconRes = R.drawable.rounded_slow_motion_video_24,
+                            title = stringResource(R.string.wallpaper_staging_live_preview),
+                            isChecked = isLivePreview,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performUIHaptic(view)
+                                isLivePreview = checked
+                                areControlsHidden = false
+                                settingsRepository.putBoolean(SettingsRepository.KEY_WALLPAPER_STAGING_LIVE_PREVIEW, checked)
+                            },
                         )
+                        if (isOwner && stagedQueue.isNotEmpty()) {
+                            IconToggleItem(
+                                iconRes = R.drawable.rounded_delete_24,
+                                title = stringResource(R.string.wallpaper_staging_clear),
+                                showToggle = false,
+                                enabled = !isCommitting,
+                                onClick = {
+                                    HapticUtil.performHeavyHaptic(view)
+                                    isCommitting = true
+                                    coroutineScope.launch {
+                                        val success = stagingRepository.clearStagedQueue()
+                                        isCommitting = false
+                                        if (success) stagedQueue = emptyList()
+                                        Toast.makeText(
+                                            context,
+                                            if (success) R.string.wallpaper_staging_cleared_success else R.string.wallpaper_commit_failed,
+                                            Toast.LENGTH_SHORT,
+                                        ).show()
+                                    }
+                                },
+                            )
+                        }
+                    }
+
+                    if (isOwner) {
                         OutlinedTextField(
                             value = tempApiKey,
                             onValueChange = { tempApiKey = it },
-                            placeholder = { TranslatableText(R.string.wallpaper_staging_api_key_hint) },
+                            label = { TranslatableText(R.string.wallpaper_staging_set_api_key) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
+                        Button(
+                            onClick = {
+                                HapticUtil.performUIHaptic(view)
+                                accessKey = tempApiKey.trim()
+                                settingsRepository.setUnsplashAccessKey(accessKey)
+                                showMenuSheet = false
+                                loadData()
+                            },
+                            enabled = tempApiKey.trim() != accessKey,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            TranslatableText(R.string.action_save)
+                        }
                     }
-                },
-                confirmButton = {
-                    Button(
-                        onClick = {
-                            HapticUtil.performUIHaptic(view)
-                            accessKey = tempApiKey.trim()
-                            settingsRepository.setUnsplashAccessKey(accessKey)
-                            showApiKeyDialog = false
-                            loadData()
-                        },
-                    ) {
-                        TranslatableText(R.string.action_save)
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showApiKeyDialog = false }) {
-                        TranslatableText(R.string.action_cancel)
-                    }
-                },
-            )
+                }
+            }
         }
     }
 }
