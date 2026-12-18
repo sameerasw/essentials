@@ -760,14 +760,15 @@ private fun IslandRootContent(
         }
         LaunchedEffect(stage, bubbleOnlyLayout) {
             if (inspection || (stage != IslandStage.Line && stage != IslandStage.Expanded)) return@LaunchedEffect
+            val scrubsBubble = bubbleOnlyLayout || stage == IslandStage.Line
             var driven = false
             snapshotFlow { collapse.value }.collect { c ->
                 if (c > 0.001f && current() != null) {
                     driven = true
-                    if (bubbleOnlyLayout) slot.catchUp.snapTo(((c - 0.2f) / 0.5f).coerceIn(0f, 1f)) else slot.room.snapTo(c.coerceIn(0f, 1f))
+                    if (scrubsBubble) slot.catchUp.snapTo(((c - 0.2f) / 0.5f).coerceIn(0f, 1f)) else slot.room.snapTo(c.coerceIn(0f, 1f))
                 } else if (driven) {
                     driven = false
-                    if (bubbleOnlyLayout) slot.catchUp.snapTo(0f) else slot.room.snapTo(0f)
+                    if (scrubsBubble) slot.catchUp.snapTo(0f) else slot.room.snapTo(0f)
                 }
             }
         }
