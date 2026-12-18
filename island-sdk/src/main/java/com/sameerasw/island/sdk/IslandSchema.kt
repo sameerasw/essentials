@@ -38,6 +38,11 @@ object IslandTone {
     const val NONE = "none"
 }
 
+object IslandCardShape {
+    const val WIDE = "wide"
+    const val SQUARE = "square"
+}
+
 object IslandPlacement {
     const val PINNED = "pinned"
     const val DYNAMIC = "dynamic"

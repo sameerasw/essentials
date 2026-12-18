@@ -170,6 +170,8 @@ Requests over the limits are silently dropped.
 
 Provide `briefCards = listOf(BriefCardPayload(...))` in the payload to appear in the Brief overview. A card has a title, subtitle, icon, optional trailing icon and text, and an optional `pageHeightDp`. With a page height, tapping the card opens a page whose surface key is `IslandSurfaceKey.brief(card.key)`; return content for it from `ExpandedContent` the same way as for items.
 
+Set `shape = IslandCardShape.SQUARE` for a half-width square card. Two squares next to each other in your card order share a row, and a lone one keeps to half the width. Cards follow the user's plugin order. Hosts that predate shapes show every card as wide.
+
 ### 7. Attachments
 
 An attachment is a small shape that the host draws below another expanded view, joined to it like the queue pill. Only the `IslandAnchor.MEDIA` anchor exists today: the attachment shows under the media player while the user has it expanded.

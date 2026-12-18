@@ -20,7 +20,10 @@ import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
 import androidx.compose.foundation.layout.fillMaxSize
 import com.sameerasw.essentials.island.remote.AirSyncLink
-import com.sameerasw.essentials.island.remote.RemoteBriefCardRow
+import com.sameerasw.essentials.island.remote.RemoteBriefCardGroup
+import com.sameerasw.essentials.island.remote.toBriefRows
+import com.sameerasw.essentials.island.remote.ProviderPriorities
+import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.remote.RemoteBriefCards
 import com.sameerasw.essentials.island.remote.LocalRemotePaused
 import com.sameerasw.essentials.island.remote.RemoteExpanded
@@ -177,6 +180,7 @@ class BriefPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME,
         SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
         SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT,
+        SettingsRepository.KEY_ISLAND_PRIORITY_ORDER,
         SettingsRepository.KEY_ISLAND_BRIEF_EVENT_COUNT,
         SettingsRepository.KEY_ISLAND_ALARM_WINDOW_HOURS,
         SettingsRepository.KEY_ISLAND_BRIEF_APP_SEARCH,
@@ -203,6 +207,7 @@ class BriefPlugin : BaseIslandPlugin() {
         val showSeconds = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS, false)
         val wideFont = settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT, false)
         val appSearch = settings.isIslandBriefAppSearchEnabled()
+        val providerOrder = IslandPriorityEntries.normalize(settings.getIslandPriorityOrder().orEmpty(), ProviderPriorities.entries(context, settings))
         ctx?.scope?.launch(Dispatchers.IO) {
             BriefDevicesCache.dateFormat()
             BriefDevicesCache.settings(context)
@@ -220,7 +225,7 @@ class BriefPlugin : BaseIslandPlugin() {
                 expanded = ExpandedContent { scope ->
                     BriefExpanded(
                         scope, iconStyle, statusIcon, alarmHours, calendarEnabled, calendarIds, showAllDay, eventCount, showGlow, showSeconds, appSearch,
-                        sections, phoneInSection, wifiName, showPercentage, wideFont,
+                        sections, phoneInSection, wifiName, showPercentage, wideFont, providerOrder,
                         onRequestExpand = { ctx?.request?.invoke(PluginRequest.Expand(it)) },
                     ) { open ->
                         pageOpen = open
@@ -256,6 +261,7 @@ private fun BriefExpanded(
     wifiName: Boolean,
     showPercentage: Boolean,
     wideFont: Boolean,
+    providerOrder: List<String>,
     onRequestExpand: (String) -> Unit,
     onPageOpenChanged: ((() -> Unit)?) -> Unit,
 ) {
@@ -324,6 +330,7 @@ private fun BriefExpanded(
                         wifiName = wifiName,
                         showPercentage = showPercentage,
                         wideFont = wideFont,
+                        providerOrder = providerOrder,
                         showSeconds = showSeconds,
                         onEventClick = { page = BriefPage.Event(it) },
                         onPlayerClick = { IslandMediaState.expandPlayer?.invoke() },
@@ -499,6 +506,7 @@ private fun BriefOverview(
     wifiName: Boolean,
     showPercentage: Boolean,
     wideFont: Boolean,
+    providerOrder: List<String>,
     showSeconds: Boolean,
     onEventClick: (UpcomingCalendarEvent) -> Unit,
     onPlayerClick: () -> Unit,
@@ -511,7 +519,11 @@ private fun BriefOverview(
     val sidePadding = spec.expandedPadding * 0.6f + spec.expandedCorner * 0.25f
     val accent = islandAccent()
     val cardsByPackage by RemoteBriefCards.cards.collectAsState()
-    val remoteCards = remember(cardsByPackage) { cardsByPackage.values.flatten() }
+    val remoteCards = remember(cardsByPackage, providerOrder) {
+        cardsByPackage.values.flatten().sortedBy { card ->
+            providerOrder.indexOf(IslandPriorityEntries.providerId(card.packageName)).let { if (it < 0) Int.MAX_VALUE else it }
+        }
+    }
     val signal by IslandSignalState.current.collectAsState()
     val sound by IslandSoundState.current.collectAsState()
     val itemEntries = remember(allItemEntries, cardsByPackage) {
@@ -670,9 +682,9 @@ private fun BriefOverview(
                 }
             }
             val cardsBlock: @Composable () -> Unit = {
-                remoteCards.forEach { card ->
+                remoteCards.toBriefRows().forEach { row ->
                     Spacer(Modifier.height(12.dp))
-                    RemoteBriefCardRow(card, { if (card.hasPage) onCardClick(card.key) }, Modifier.padding(horizontal = blockPadding))
+                    RemoteBriefCardGroup(row, { if (it.hasPage) onCardClick(it.key) }, Modifier.padding(horizontal = blockPadding))
                 }
             }
             val calendarBlock: @Composable () -> Unit = {
@@ -697,8 +709,8 @@ private fun BriefOverview(
                     sections.forEach { section ->
                         when (section) {
                             BriefSection.BATTERY -> Unit
-                            BriefSection.CARDS -> remoteCards.forEach { card ->
-                                add { RemoteBriefCardRow(card, { if (card.hasPage) onCardClick(card.key) }) }
+                            BriefSection.CARDS -> remoteCards.toBriefRows().forEach { row ->
+                                add { RemoteBriefCardGroup(row, { if (it.hasPage) onCardClick(it.key) }) }
                             }
                             BriefSection.CALENDAR -> if (calendarEnabled) {
                                 val list = events

@@ -107,6 +107,7 @@ import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import com.sameerasw.island.sdk.IslandCardShape
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -612,7 +613,19 @@ fun IslandSettingsUI(
                 val presence = groups.mapNotNull { presenceMap[it] }.let { found ->
                     found.firstOrNull { it == IslandPresence.Shown } ?: found.firstOrNull()
                 }
-                CompositionLocalProvider(LocalIconToggleStatus provides { IslandPresenceDot(presence) }) { renderEntryBody(entryId, handle) }
+                val shapes = if (IslandPriorityEntries.isProvider(entryId)) {
+                prioritySettings.getIslandProviderCardShapes(IslandPriorityEntries.providerPackage(entryId))
+            } else {
+                emptySet()
+            }
+            CompositionLocalProvider(
+                LocalIconToggleStatus provides {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        CardShapeIcons(shapes)
+                        IslandPresenceDot(presence)
+                    }
+                },
+            ) { renderEntryBody(entryId, handle) }
             }
             renderEntry("calls", null)
             ReorderableColumn(
@@ -823,6 +836,21 @@ fun IslandSettingsUI(
             viewModel = viewModel,
             onDismissRequest = { showCalendarOptionsSheet = false },
             allowIconEdit = true,
+        )
+    }
+}
+
+@Composable
+private fun CardShapeIcons(shapes: Set<String>) {
+    listOf(
+        IslandCardShape.WIDE to R.drawable.rounded_crop_16_9_24,
+        IslandCardShape.SQUARE to R.drawable.rounded_check_box_outline_blank_24,
+    ).filter { it.first in shapes }.forEach { (_, iconRes) ->
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(18.dp),
         )
     }
 }

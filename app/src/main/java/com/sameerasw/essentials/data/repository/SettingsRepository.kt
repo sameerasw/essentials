@@ -891,6 +891,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_SHOW_ALARM = "island_brief_show_alarm"
         const val KEY_ISLAND_BRIEF_SHOW_SECONDS = "island_brief_show_seconds"
         const val KEY_ISLAND_BRIEF_WIDE_FONT = "island_brief_wide_font"
+        const val KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX = "island_provider_card_shapes_"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
         const val KEY_ISLAND_BRIEF_SECTION_ORDER = "island_brief_section_order"
         const val KEY_ISLAND_BRIEF_HIDDEN_SECTIONS = "island_brief_hidden_sections"
@@ -5005,6 +5006,11 @@ class SettingsRepository(
     fun setIslandNetworkVpnEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NETWORK_VPN, enabled)
     fun isIslandSignalLowOnlyEnabled(): Boolean = getBoolean(KEY_ISLAND_SIGNAL_LOW_ONLY, false)
     fun setIslandSignalLowOnlyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SIGNAL_LOW_ONLY, enabled)
+    fun getIslandProviderCardShapes(packageName: String): Set<String> =
+        getString(KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX + packageName, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
+    fun setIslandProviderCardShapes(packageName: String, shapes: Set<String>) =
+        putString(KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX + packageName, shapes.sorted().joinToString(","))
+
     fun getIslandPriorityOrder(): List<String>? =
         getString(KEY_ISLAND_PRIORITY_ORDER, null)?.split(",")?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }
     fun setIslandPriorityOrder(order: List<String>?) = putString(KEY_ISLAND_PRIORITY_ORDER, order?.joinToString(","))

@@ -1,6 +1,7 @@
 package com.sameerasw.essentials.island.remote
 
 import android.graphics.Bitmap
+import com.sameerasw.island.sdk.IslandCardShape
 import com.sameerasw.island.sdk.BriefCardPayload
 import com.sameerasw.island.sdk.DecodedPayload
 import com.sameerasw.island.sdk.IslandAction
@@ -111,6 +112,7 @@ object PayloadValidator {
         trailingText = card.trailingText?.take(16),
         trailingTone = tone(card.trailingTone),
         pageHeightDp = card.pageHeightDp?.coerceIn(MIN_HEIGHT_DP, MAX_HEIGHT_DP),
+        shape = if (card.shape == IslandCardShape.SQUARE) IslandCardShape.SQUARE else IslandCardShape.WIDE,
     )
 
     private fun attachment(attachment: IslandAttachmentPayload) = attachment.copy(

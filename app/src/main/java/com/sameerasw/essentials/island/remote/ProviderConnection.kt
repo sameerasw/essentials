@@ -229,6 +229,10 @@ class ProviderConnection(
         val siblings = decoded.payload.items.map { it.key }.toSet()
         _items.value = decoded.payload.items.mapNotNull { RemoteItemMapper.map(it, decoded.assets, siblings, this) }
         RemoteBriefCards.set(info.packageName, decoded.payload.briefCards.map { RemoteBriefCard(info.packageName, it, decoded.assets, this) })
+        val shapes = decoded.payload.briefCards.map { it.shape }.toSet()
+        if (shapes.isNotEmpty() && shapes != settings.getIslandProviderCardShapes(info.packageName)) {
+            settings.setIslandProviderCardShapes(info.packageName, shapes)
+        }
         val attachmentsAllowed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
             settings.isIslandAttachmentsEnabled() &&
             info.packageName !in ProviderTrustStore(settings).attachmentsBlocked()
