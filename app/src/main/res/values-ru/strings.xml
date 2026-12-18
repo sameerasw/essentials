@@ -63,8 +63,10 @@
 
 Режимы могут включаться сами по себе из расписания, календарных событий или вашего рабочего местоположения, Wi-Fi, Bluetooth, места, зарядки или Android Auto. Вы также можете связать существующие режимы системы, такие как время сна. </string>
     <string name="how_to_use_tab_modes">Нажмите +, чтобы создать режим или связать системный режим. Откройте режим, чтобы выбрать, что включает его и что он меняет. Используйте переключатель, чтобы включить его или выключить самостоятельно. </string>
-    <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
-    <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
+    <string name="about_desc_tab_diy">настрой свою автоматизацию 
+
+исполняй сиквенции когда что-то происходит, или что-то находится в определенном состоянии, когда ты открываешь приложение или по \"shortcut\"</string>
+    <string name="how_to_use_tab_diy">нажми на + чтобы создать  сиквенции, выбери что ее начинает, а после добавьте функции что она исполняет</string>
     <string name="about_desc_tab_your_android">С первого взгляда смотрите характеристики своего устройства и отслеживайте обновления приложений, за которыми вы следите на GitHub. </string>
     <string name="diy_calendar_match">Match</string>
     <string name="diy_calendar_title_contains">Event title contains</string>
@@ -87,7 +89,7 @@
     <string name="setting_use_usage_access_desc">Вместо специальных возможностей (Заморозка, блокировка приложения, динамическая ночная подсветка)</string>
     <!-- Button Remap -->
     <string name="button_remap_enable_title">Включить переназначение кнопок</string>
-    <string name="button_remap_use_shizuku_title">Использовать Shizuku или Root</string>
+    <string name="button_remap_use_shizuku_title">Использовать Shizuku</string>
     <string name="button_remap_use_shizuku_desc">Работает с выключенным экраном (рекомендуется)</string>
     <string name="shizuku_not_running_toast">Shizuku не запущен</string>
     <string name="shizuku_detected_prefix">Обнаружено %1$s</string>
@@ -1868,7 +1870,7 @@
     <string name="island_enable_title">Включить остров</string>
     <string name="island_show_calls_title">Звонки</string>
     <string name="island_devices_battery_section">Устройства</string>
-    <string name="duo_action_horizontal_slide_sound_mode">Режим звука</string>
+    <string name="duo_action_horizontal_slide_sound_mode">Режимы звука</string>
     <string name="island_brief_title">Брифинг</string>
     <string name="island_brief_desc">Быстро узнайте о происходящем сейчас</string>
     <string name="island_like_while_playing_title">Лайкнуть проигрываемый трек</string>
@@ -1920,7 +1922,7 @@
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
-    <string name="island_provider_chip_title">Show as a chip</string>
+    <string name="island_provider_chip_title">показать в виде чипса </string>
     <string name="status_glance_calendar_show_all_day_title">Показывать события на весь день </string>
     <string name="conscious_gate_delay_title">Длительность паузы</string>
     <string name="conscious_gate_reappear_desc">Снова показывать экран паузы при непрерывном использовании приложения</string>
@@ -1936,7 +1938,7 @@
     <string name="sound_mode_use_shizuku_desc">Использовать Shizuku для изменения режима звонка без активирования Не беспокоить</string>
     <string name="duo_action_horizontal_slide_track_desc">Активно только при воспроизведении медиа</string>
     <string name="island_preview_stage_title">Режим предпросмотра</string>
-    <string name="app_colors_auto">Авто</string>
+    <string name="app_colors_auto">авто</string>
     <string name="island_call_show_peek">Свёрнут</string>
     <string name="island_camera_position_title">Позиция камеры</string>
     <string name="island_max_width_title">Максимальная ширина</string>
@@ -2101,7 +2103,7 @@
     <string name="hilight_notifications_desc">Воспроизвести собственный эффект каждого приложения, когда приходят его уведомления </string>
     <string name="hilight_only_screen_off_title">Только когда экран выключен </string>
     <string name="app_icon_google">Спектрум</string>
-    <string name="app_icon_black">Динамический</string>
+    <string name="app_icon_black">Динамичный </string>
     <string name="app_icon_legacy">Наследие</string>
     <string name="app_icon_default">Обычный </string>
     <string name="app_volume_overlay_title">Оверлей управления</string>
@@ -2136,7 +2138,7 @@
     <string name="island_hide_status_bar_title">Скрыть строку состояния</string>
     <string name="island_themed_text_title">Тематический цвет текста</string>
     <string name="island_section_icon_color">Цвет иконок</string>
-    <string name="app_colors_custom">Свой</string>
+    <string name="app_colors_custom">свой</string>
     <string name="island_hide_in_fullscreen_title">Скрыть в полноэкранном режиме</string>
     <string name="lockscreen_shortcuts_enable_title">Включить быстрые действия на заблокированном экране </string>
     <string name="feat_back_gesture_desc">Ширина областей жеста «Назад» для приложений</string>
@@ -2144,7 +2146,7 @@
     <string name="feat_split_screen_gesture_desc">Проведите двумя пальцами вверх от нижнего края экрана, чтобы разделить или возобновить работу текущего приложения.</string>
     <string name="island_battery_only_low_title">Показывать только когда низкий заряд</string>
     <string name="island_battery_style_title">Стиль батареи </string>
-    <string name="battery_show_percentage_title">Показать процент </string>
+    <string name="battery_show_percentage_title">Показать проценты </string>
     <string name="duo_battery_low_level_title">Низкий заряд батареи </string>
     <string name="duo_battery_critical_color_title">Критически низкий заряд батареи</string>
     <string name="duo_battery_critical_level_title">Критический заряд батареи </string>
@@ -2287,7 +2289,16 @@
     <string name="island_animation_speed_title">Скорость анимации </string>
     <string name="app_icon_gta">6</string>
     <string name="island_notif_lock_hidden_title">Скрыт</string>
-    <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
+    <string name="text_snippets_how_to_use">1. Включите функцию «
+text snippets» и предоставьте разрешение на доступ к специальным возможностям, чтобы ярлыки могли разворачиваться в любом приложении.
+
+2. Выберите префикс триггера: ; : @@ или пробел.
+
+3. Нажмите кнопку «+», чтобы добавить фрагмент текста. Введите ключевое слово без пробелов и текст, в который оно должно развернуться.
+
+4. Введите префикс, за которым следует ключевое слово, например, ;brb, чтобы развернуть его. После пробела введите ключевое слово и нажмите пробел.
+
+Советы: ключевые слова расширяют только начало слова, поэтому URL-адреса и время остаются без изменений. Поля ввода пароля всегда игнорируются. Некоторые приложения не позволяют заменять текст и не расширяют фрагменты текста.</string>
     <string name="duo_section_what_to_show">Что показывать</string>
     <string name="island_progressive_blur_title">Прогрессивная анимация размытия </string>
     <string name="instruction_section_freezetags_title">Замораживание приложений и умное замораживание </string>
@@ -2724,7 +2735,7 @@
     <string name="stb_clock_position">Позиция часов</string>
     <string name="feat_live_updates_desc">ваша информация в строке состояния </string>
     <string name="feat_media_chip_title">Media chip</string>
-    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="feat_media_chip_desc">Отображайте приложение и трек в системной чипсе во время воспроизведения мультимедиа.</string>
     <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
     <string name="media_chip_new_track">New track</string>
     <string name="media_chip_resume">Resume</string>
@@ -2819,20 +2830,20 @@
     <string name="action_licenses_and_credits">Лицензии</string>
     <string name="setting_force_mobile_layout_title">Force mobile layout</string>
     <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
-    <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
+    <string name="island_always_gestures_portrait_only_title">только в портрете </string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
-    <string name="app_sort_recent">Recent</string>
+    <string name="app_sort_recent">недавний</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
-    <string name="island_live_order_priority">Priority</string>
-    <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
-    <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
-    <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
-    <string name="island_shadow_title">Island shadow</string>
+    <string name="island_live_order_priority">приоритетный </string>
+    <string name="diy_action_bluetooth_on">включить  Bluetooth</string>
+    <string name="diy_action_bluetooth_off">выключить Bluetooth</string>
+    <string name="diy_action_bluetooth_toggle">переключить  Bluetooth</string>
+    <string name="island_shadow_title">тень от острова</string>
     <string name="island_shadow_blur_title">Blur</string>
     <string name="island_shadow_spread_title">Spread</string>
     <string name="island_shadow_offset_y_title">Vertical offset</string>
@@ -2858,4 +2869,7 @@
     <string name="island_providers_new">Новое</string>
     <string name="island_timers_peek_on_start_title">Показывать при запуске</string>
     <string name="duo_shadow_title">Тень</string>
+    <string name="island_gesture_visuals_hint">Включите функцию «Время и заряд батареи», чтобы отслеживать изменения громкости, яркости и режима звука на острове</string>
+    <string name="island_battery_percentage_conditional_title">%o только при следующих условиях </string>
+    <string name="island_devices_manage_in_batteries">устройства </string>
 </resources>
