@@ -472,6 +472,7 @@ fun CompactTemplate(
             if (symmetric) mirrored else if (bubbleOnRight) needRight else needLeft,
             if (symmetric) mirrored else if (splitOnRight) needRight else needLeft,
         )
+        CompactCellWidths.nearSide = minOf(leftSide, rightSide)
         val width = leftSide + rightSide + cameraSlot
         layout(width, height) {
             val camera = leftSide + cameraSlot / 2f
