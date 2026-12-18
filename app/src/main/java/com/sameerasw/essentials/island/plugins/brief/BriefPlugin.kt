@@ -607,6 +607,7 @@ private fun BriefOverview(
             BriefHeader(
                 scope = scope,
                 time = time,
+                seconds = showSeconds,
                 date = date,
                 accent = accent,
                 alarm = alarm?.let { NextAlarm.format(context, it.triggerTime, withPeriod = false) },

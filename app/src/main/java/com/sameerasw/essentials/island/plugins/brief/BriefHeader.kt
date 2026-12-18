@@ -53,12 +53,14 @@ private val ChipHeight = 24.dp
 private val ChipGap = 4.dp
 private val ChipAreaHeight = ChipHeight * 2 + ChipGap
 private val WifiNameMaxWidth = 104.dp
-private const val CLOCK_SIZE = 52f
+private const val CLOCK_SIZE = 46f
+private const val CLOCK_SECONDS_SIZE = 36f
 
 @Composable
 internal fun BriefHeader(
     scope: IslandExpandedScope,
     time: String,
+    seconds: Boolean,
     date: String,
     accent: Color,
     alarm: String?,
@@ -91,7 +93,7 @@ internal fun BriefHeader(
                 .clickable(onClick = onClockClick),
             verticalArrangement = Arrangement.Center,
         ) {
-            BriefClock(time)
+            BriefClock(time, if (seconds) CLOCK_SECONDS_SIZE else CLOCK_SIZE)
             Text(date, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (!cameraLeft && !cameraRight) Spacer(Modifier.width(spec.cameraSlotWidth))
@@ -101,13 +103,13 @@ internal fun BriefHeader(
                 .padding(end = if (cameraRight) spec.cameraSlotWidth else 0.dp),
             horizontalAlignment = Alignment.End,
         ) {
-            Row(
-                Modifier.height(spec.compactHeight).morphTag(IslandMorph.END),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                sound?.let { IslandIcon(it.ringerIcon, tint = accent, size = 18.dp) }
-                if (!systemAsChips) {
+            if (!systemAsChips) {
+                Row(
+                    Modifier.height(spec.compactHeight).morphTag(IslandMorph.END),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    sound?.let { IslandIcon(it.ringerIcon, tint = accent, size = 18.dp) }
                     signal?.let {
                         SignalIndicator(
                             it.wifiLevel,
@@ -127,16 +129,25 @@ internal fun BriefHeader(
                 }
             }
             Column(
-                Modifier.height(ChipAreaHeight),
+                if (systemAsChips) {
+                    Modifier.height(spec.compactHeight + ChipAreaHeight).morphTag(IslandMorph.END)
+                } else {
+                    Modifier.height(ChipAreaHeight)
+                },
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(ChipGap, Alignment.CenterVertically),
             ) {
                 if (systemAsChips) {
                     signal?.let { WifiChip(it, accent, wifiName, onSignalClick) }
-                    battery?.let {
-                        BriefChip(accent) {
-                            BatteryRing(it.level, batteryColor, size = 14.dp, charging = it.charging && statusIcon, powerSave = it.powerSave && statusIcon, limited = it.limited && statusIcon)
-                            Text("${it.level}%", style = IslandTextStyles.compact.copy(fontSize = 13.sp), maxLines = 1)
+                    Row(horizontalArrangement = Arrangement.spacedBy(ChipGap)) {
+                        sound?.let {
+                            BriefChip(accent) { IslandIcon(it.ringerIcon, tint = accent, size = 14.dp) }
+                        }
+                        battery?.let {
+                            BriefChip(accent) {
+                                BatteryRing(it.level, batteryColor, size = 14.dp, charging = it.charging && statusIcon, powerSave = it.powerSave && statusIcon, limited = it.limited && statusIcon)
+                                Text("${it.level}%", style = IslandTextStyles.compact.copy(fontSize = 13.sp), maxLines = 1)
+                            }
                         }
                     }
                 } else {
@@ -159,13 +170,13 @@ internal fun BriefHeader(
 }
 
 @Composable
-private fun BriefClock(time: String) {
+private fun BriefClock(time: String, size: Float) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val measurer = rememberTextMeasurer()
-        val base = IslandTextStyles.title.copy(fontSize = CLOCK_SIZE.sp, lineHeight = CLOCK_SIZE.sp)
+        val base = IslandTextStyles.title.copy(fontSize = size.sp, lineHeight = size.sp)
         val natural = measurer.measure(time, base, maxLines = 1, softWrap = false).size.width
         val scale = if (natural > constraints.maxWidth && natural > 0) constraints.maxWidth.toFloat() / natural else 1f
-        RollingText(time, style = base.copy(fontSize = (CLOCK_SIZE * scale).sp, lineHeight = (CLOCK_SIZE * scale).sp))
+        RollingText(time, style = base.copy(fontSize = (size * scale).sp, lineHeight = (size * scale).sp))
     }
 }
 
