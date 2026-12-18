@@ -20,6 +20,9 @@ import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.utils.FlashlightUtil
 import com.sameerasw.essentials.utils.PlayServices
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 object DeviceInfoSyncManager {
     private const val TAG = "DeviceInfoSyncManager"
@@ -131,7 +134,10 @@ object DeviceInfoSyncManager {
         // Sync on flashlight change
         if (!com.sameerasw.essentials.utils.DeviceUtils.isTorchAccessRestricted()) {
             val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
-            cameraManager.registerTorchCallback(torchCallback, handler)
+            CoroutineScope(Dispatchers.Main).launch {
+                FlashlightUtil.warmUp(context.applicationContext)
+                cameraManager.registerTorchCallback(torchCallback, handler)
+            }
         }
 
         // Sync on AOD change
