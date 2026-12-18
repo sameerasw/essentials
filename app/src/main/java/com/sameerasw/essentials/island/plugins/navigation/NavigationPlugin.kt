@@ -74,6 +74,7 @@ class NavigationPlugin : BaseIslandPlugin() {
 
     override fun onStart() {
         NotificationListener.addNavigationNotificationListener(listener)
+        NotificationListener.instance?.refreshProgressNow()
         CarConnectionMonitor.addListener(carListener)
     }
 

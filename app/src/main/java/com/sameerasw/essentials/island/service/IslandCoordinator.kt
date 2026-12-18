@@ -95,6 +95,7 @@ import com.sameerasw.essentials.island.ui.IslandStackOverlap
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.utils.OwnAppForeground
+import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.utils.StatusBarLayoutUtil
 import com.sameerasw.essentials.utils.StatusBarManager
 import kotlin.math.abs
@@ -1230,7 +1231,10 @@ class IslandCoordinator(
                 if (running) settings.applyHeadsUpSuppression(settings.isIslandSuppressSystemHeadsUpEnabled())
             in CONFIG_KEYS -> if (running) applyConfig()
         }
-        if (running) plugins.filter { key in it.settingKeys }.forEach { it.refresh() }
+        if (running) {
+            plugins.filter { key in it.settingKeys }.forEach { it.refresh() }
+            NotificationListener.instance?.refreshProgressNow()
+        }
     }
 
     private companion object {

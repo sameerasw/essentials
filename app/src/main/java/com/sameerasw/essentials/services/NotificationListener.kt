@@ -110,6 +110,12 @@ class NotificationListener : NotificationListenerService() {
         const val ACTION_REQUEST_AMBIENT_GLANCE =
             "com.sameerasw.essentials.ACTION_REQUEST_AMBIENT_GLANCE"
 
+        @Volatile
+        private var latestProgress: List<ProgressNotificationData> = emptyList()
+
+        @Volatile
+        private var latestNavigation: NavigationNotificationData? = null
+
         private var latestArtBitmap: Bitmap? = null
         private var latestArtHash: Long = -1L
 
@@ -130,12 +136,12 @@ class NotificationListener : NotificationListenerService() {
         }
 
         fun notifyNavigationListeners(data: NavigationNotificationData?) {
+            latestNavigation = data
             val listenersCopy = synchronized(navigationListeners) { navigationListeners.toList() }
             listenersCopy.forEach { it.onNavigationNotificationUpdated(data) }
         }
 
-        fun getLatestNavigationNotification(): NavigationNotificationData? =
-            instance?.extractLatestNavigationNotification()
+        fun getLatestNavigationNotification(): NavigationNotificationData? = latestNavigation
 
         fun addNotificationAlertListener(listener: NotificationAlertListener) {
             synchronized(alertListeners) {
@@ -196,6 +202,7 @@ class NotificationListener : NotificationListenerService() {
         }
 
         fun notifyProgressListeners(all: List<ProgressNotificationData>) {
+            latestProgress = all
             val listenersCopy = synchronized(progressListeners) { progressListeners.toList() }
             val latest = all.firstOrNull()
             listenersCopy.forEach {
@@ -204,11 +211,9 @@ class NotificationListener : NotificationListenerService() {
             }
         }
 
-        fun getLatestProgressNotification(): ProgressNotificationData? =
-            instance?.extractLatestProgressNotification()
+        fun getLatestProgressNotification(): ProgressNotificationData? = latestProgress.firstOrNull()
 
-        fun getProgressNotifications(): List<ProgressNotificationData> =
-            instance?.extractProgressNotifications().orEmpty()
+        fun getProgressNotifications(): List<ProgressNotificationData> = latestProgress
 
         fun getCachedBitmap(hash: Long): Bitmap? = if (latestArtHash == hash) latestArtBitmap else null
 
@@ -390,6 +395,7 @@ class NotificationListener : NotificationListenerService() {
     override fun onListenerConnected() {
         super.onListenerConnected()
         instance = this
+        scheduleProgressRefresh()
         LiveUpdatesEngine.attach(this)
         MediaChipController.attach(this)
         val initialNotifications = safeActiveNotifications()
@@ -615,6 +621,8 @@ class NotificationListener : NotificationListenerService() {
     override fun onDestroy() {
         super.onDestroy()
         instance = null
+        latestProgress = emptyList()
+        latestNavigation = null
         LiveUpdatesEngine.detach()
         MediaChipController.detach()
         progressDestroyed = true
@@ -2060,8 +2068,6 @@ class NotificationListener : NotificationListenerService() {
 
     private fun isFakeLiveUpdate(sbn: StatusBarNotification): Boolean =
         com.sameerasw.essentials.BuildConfig.DEV_BUILD && sbn.packageName == packageName && sbn.tag == FAKE_LIVE_UPDATE_TAG
-
-    fun extractLatestProgressNotification(): ProgressNotificationData? = extractProgressNotifications().firstOrNull()
 
     fun extractProgressNotifications(): List<ProgressNotificationData> {
         val active = (safeActiveNotifications() ?: return emptyList()).toList() + LiveUpdateSnoozer.snoozedNotifications()
