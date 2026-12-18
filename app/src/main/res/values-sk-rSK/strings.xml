@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Batéria telefónu medzi batériami zariadení</string>
     <string name="island_brief_wifi_name_title">Zobraziť názov Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Karusel prehľadu uprednostňuje</string>
-    <string name="island_brief_carousel_last">Posledné</string>
-    <string name="island_brief_wide_font_title">Široké písmo</string>
+    <string name="island_brief_carousel_last">Posledný výber</string>
+    <string name="island_brief_wide_font_title">Široké písmo hodín</string>
     <string name="island_brief_translucent_cards_title">Priesvitné karty</string>
+    <string name="island_brief_square_alone_message">Štvorcové karty vyzerajú najlepšie vo dvojici. Pridajte ďalšiu, inak táto zostane sama.</string>
+    <string name="island_brief_square_save_anyway">Aj tak uložiť</string>
+    <string name="island_brief_availability_title">Dostupnosť</string>
+    <string name="island_brief_carousel_hidden_items">Skryté položky</string>
 </resources>

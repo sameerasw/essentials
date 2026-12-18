@@ -2621,7 +2621,11 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="island_brief_phone_battery_title">Bateria do telefone junto às dos dispositivos</string>
     <string name="island_brief_wifi_name_title">Mostrar nome do Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Preferência do carrossel do resumo</string>
-    <string name="island_brief_carousel_last">Último</string>
-    <string name="island_brief_wide_font_title">Fonte larga</string>
+    <string name="island_brief_carousel_last">Última seleção</string>
+    <string name="island_brief_wide_font_title">Fonte larga do relógio</string>
     <string name="island_brief_translucent_cards_title">Cartões translúcidos</string>
+    <string name="island_brief_square_alone_message">Cartões quadrados ficam melhores em pares. Adicione mais um ou este ficará sozinho.</string>
+    <string name="island_brief_square_save_anyway">Salvar mesmo assim</string>
+    <string name="island_brief_availability_title">Disponibilidade</string>
+    <string name="island_brief_carousel_hidden_items">Itens ocultos</string>
 </resources>

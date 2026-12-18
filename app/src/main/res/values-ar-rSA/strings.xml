@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">بطارية الهاتف ضمن بطاريات الأجهزة</string>
     <string name="island_brief_wifi_name_title">إظهار اسم شبكة Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">تفضيل شريط الملخّص</string>
-    <string name="island_brief_carousel_last">الأخير</string>
-    <string name="island_brief_wide_font_title">خط عريض</string>
+    <string name="island_brief_carousel_last">آخر اختيار</string>
+    <string name="island_brief_wide_font_title">خط ساعة عريض</string>
     <string name="island_brief_translucent_cards_title">بطاقات شبه شفافة</string>
+    <string name="island_brief_square_alone_message">تبدو البطاقات المربعة أفضل في أزواج. أضف واحدة أخرى وإلا ستبقى هذه وحدها.</string>
+    <string name="island_brief_square_save_anyway">حفظ على أي حال</string>
+    <string name="island_brief_availability_title">التوفر</string>
+    <string name="island_brief_carousel_hidden_items">العناصر المخفية</string>
 </resources>

@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Батарея телефона среди батарей устройств</string>
     <string name="island_brief_wifi_name_title">Показывать имя сети Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Приоритет карусели сводки</string>
-    <string name="island_brief_carousel_last">Последнее</string>
-    <string name="island_brief_wide_font_title">Широкий шрифт</string>
+    <string name="island_brief_carousel_last">Последний выбор</string>
+    <string name="island_brief_wide_font_title">Широкий шрифт часов</string>
     <string name="island_brief_translucent_cards_title">Полупрозрачные карточки</string>
+    <string name="island_brief_square_alone_message">Квадратные карточки лучше смотрятся парами. Добавьте ещё одну, иначе эта будет одна.</string>
+    <string name="island_brief_square_save_anyway">Всё равно сохранить</string>
+    <string name="island_brief_availability_title">Доступность</string>
+    <string name="island_brief_carousel_hidden_items">Скрытые элементы</string>
 </resources>

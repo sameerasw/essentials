@@ -718,7 +718,11 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_brief_phone_battery_title">Baterai ponsel di baterai perangkat</string>
     <string name="island_brief_wifi_name_title">Tampilkan nama Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Preferensi carousel ringkasan</string>
-    <string name="island_brief_carousel_last">Terakhir</string>
-    <string name="island_brief_wide_font_title">Font lebar</string>
+    <string name="island_brief_carousel_last">Pilihan terakhir</string>
+    <string name="island_brief_wide_font_title">Font jam lebar</string>
     <string name="island_brief_translucent_cards_title">Kartu tembus pandang</string>
+    <string name="island_brief_square_alone_message">Kartu persegi paling bagus berpasangan. Tambahkan satu lagi, atau kartu ini sendirian.</string>
+    <string name="island_brief_square_save_anyway">Tetap simpan</string>
+    <string name="island_brief_availability_title">Ketersediaan</string>
+    <string name="island_brief_carousel_hidden_items">Item tersembunyi</string>
 </resources>

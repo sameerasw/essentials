@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Batteria del telefono tra quelle dei dispositivi</string>
     <string name="island_brief_wifi_name_title">Mostra nome Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Il carosello del riepilogo preferisce</string>
-    <string name="island_brief_carousel_last">Ultimo</string>
-    <string name="island_brief_wide_font_title">Carattere largo</string>
+    <string name="island_brief_carousel_last">Ultima selezione</string>
+    <string name="island_brief_wide_font_title">Carattere largo dell’orologio</string>
     <string name="island_brief_translucent_cards_title">Schede traslucide</string>
+    <string name="island_brief_square_alone_message">Le schede quadrate stanno meglio in coppia. Aggiungine un\'altra o questa resterà sola.</string>
+    <string name="island_brief_square_save_anyway">Salva comunque</string>
+    <string name="island_brief_availability_title">Disponibilità</string>
+    <string name="island_brief_carousel_hidden_items">Elementi nascosti</string>
 </resources>

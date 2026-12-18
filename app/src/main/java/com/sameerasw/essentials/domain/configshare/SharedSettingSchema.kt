@@ -61,7 +61,7 @@ object SharedSettingSchema {
             "navigation_hide_in_app", "show_hotspot", "show_device_state", "device_state_keep_until_dismiss",
             "show_starlink", "starlink_compact", "starlink_speeds", "starlink_hide_unit", "starlink_hide_arrow",
             "starlink_chip", "starlink_status_color", "brief_enabled", "brief_phone_battery", "brief_wifi_name", "brief_show_alarm",
-            "brief_show_seconds", "brief_wide_font", "brief_translucent_cards", "brief_app_search", "brief_app_search_bubbles", "line_stage_enabled", "media_peek_song_change", "media_keep_when_paused",
+            "brief_show_seconds", "brief_wide_font", "brief_keep_expanded", "brief_translucent_cards", "brief_app_search", "brief_app_search_bubbles", "line_stage_enabled", "media_peek_song_change", "media_keep_when_paused",
             "media_show_previous", "media_use_art_color", "media_bubble", "attachments",
             "media_bubble_fill_art", "media_keep_expanded", "media_show_like", "media_show_other_actions", "media_button_shuffle", "media_button_repeat", "media_button_dislike",
             "media_button_playlist", "media_button_radio", "notif_condensed_info",

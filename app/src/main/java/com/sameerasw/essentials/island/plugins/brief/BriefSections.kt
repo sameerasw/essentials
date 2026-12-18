@@ -5,6 +5,7 @@ import com.sameerasw.essentials.island.model.IslandPriorityEntries
 object BriefSections {
     const val BATTERY = "battery"
     const val CALENDAR = "calendar"
+    const val SQUARES = "squares"
 
     // Saved by builds that kept every plugin card in one section
     private const val LEGACY_CARDS = "cards"
@@ -27,6 +28,16 @@ object BriefSections {
             }
         }
         return result
+    }
+
+    // Square cards share one block, so their sections stay together above the hide line
+    fun grouped(order: List<String>, squares: Set<String>, line: String? = null, anchor: String? = null): List<String> {
+        val members = order.takeWhile { it != line }.filter { it in squares }
+        if (members.size < 2) return order
+        val keep = anchor?.takeIf { it in members } ?: members.first()
+        val rest = order.filterNot { it in members && it != keep }
+        val at = rest.indexOf(keep)
+        return rest.subList(0, at) + members + rest.subList(at + 1, rest.size)
     }
 
     fun hidden(saved: Set<String>, packages: List<String>): Set<String> =

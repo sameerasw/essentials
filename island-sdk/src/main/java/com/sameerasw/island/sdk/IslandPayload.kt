@@ -36,6 +36,7 @@ data class BriefCardPayload(
     val pageHeightDp: Int? = null,
     val shape: String = IslandCardShape.WIDE,
     val drawsContent: Boolean = false,
+    val onTap: IslandAction? = null,
 )
 
 data class IslandItemPayload(

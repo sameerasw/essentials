@@ -1942,7 +1942,11 @@
     <string name="island_brief_phone_battery_title">Foonbattery by toestelbatterye</string>
     <string name="island_brief_wifi_name_title">Wys Wi-Fi-naam</string>
     <string name="island_brief_carousel_prefers_title">Brief-karrousel verkies</string>
-    <string name="island_brief_carousel_last">Laaste</string>
-    <string name="island_brief_wide_font_title">Breë lettertipe</string>
+    <string name="island_brief_carousel_last">Laaste keuse</string>
+    <string name="island_brief_wide_font_title">Breë horlosielettertipe</string>
     <string name="island_brief_translucent_cards_title">Deurskynende kaarte</string>
+    <string name="island_brief_square_alone_message">Vierkantige kaarte lyk die beste in pare. Voeg nog een by, anders staan hierdie een alleen.</string>
+    <string name="island_brief_square_save_anyway">Stoor in elk geval</string>
+    <string name="island_brief_availability_title">Beskikbaarheid</string>
+    <string name="island_brief_carousel_hidden_items">Versteekte items</string>
 </resources>

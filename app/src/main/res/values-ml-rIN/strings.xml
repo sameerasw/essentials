@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">ഉപകരണ ബാറ്ററിയിൽ ഫോൺ ബാറ്ററി</string>
     <string name="island_brief_wifi_name_title">Wi-Fi പേര് കാണിക്കുക</string>
     <string name="island_brief_carousel_prefers_title">ബ്രീഫ് കറൗസലിന്റെ മുൻഗണന</string>
-    <string name="island_brief_carousel_last">അവസാനത്തേത്</string>
-    <string name="island_brief_wide_font_title">വീതിയുള്ള ഫോണ്ട്</string>
+    <string name="island_brief_carousel_last">അവസാന തിരഞ്ഞെടുപ്പ്</string>
+    <string name="island_brief_wide_font_title">വീതിയുള്ള ക്ലോക്ക് ഫോണ്ട്</string>
     <string name="island_brief_translucent_cards_title">അർദ്ധസുതാര്യ കാർഡുകൾ</string>
+    <string name="island_brief_square_alone_message">ചതുര കാർഡുകൾ ജോഡിയായാണ് നല്ലത്. ഒന്നുകൂടി ചേർക്കൂ, അല്ലെങ്കിൽ ഇത് ഒറ്റയ്ക്കാകും.</string>
+    <string name="island_brief_square_save_anyway">എന്നാലും സേവ് ചെയ്യുക</string>
+    <string name="island_brief_availability_title">ലഭ്യത</string>
+    <string name="island_brief_carousel_hidden_items">മറഞ്ഞ ഇനങ്ങൾ</string>
 </resources>

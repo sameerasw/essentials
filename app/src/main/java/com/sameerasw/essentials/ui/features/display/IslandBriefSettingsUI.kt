@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -28,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -51,6 +54,7 @@ import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
+import com.sameerasw.essentials.ui.core.cards.LocalIconToggleStatus
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandModeDropdownItem
@@ -99,21 +103,13 @@ fun IslandBriefSettingsUI(
             .padding(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        SettingsHeading(R.string.island_section_visuals)
         RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
-            IconToggleItem(
-                iconRes = R.drawable.rounded_alarm_24,
-                title = stringResource(R.string.island_brief_show_alarm_title),
-                isChecked = viewModel.isIslandBriefShowAlarm.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandBriefShowAlarm(checked)
-                },
-                modifier = Modifier.highlight("island_brief_show_alarm", highlightSetting),
-            )
             IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
-                iconRes = R.drawable.rounded_schedule_24,
-                title = stringResource(R.string.island_time_show_seconds_title),
+                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_TRANSLUCENT_CARDS,
+                iconRes = R.drawable.rounded_palette_24,
+                title = stringResource(R.string.island_brief_translucent_cards_title),
+                modifier = Modifier.highlight("island_brief_translucent_cards", highlightSetting),
             )
             IslandPrefToggle(
                 settingKey = SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT,
@@ -121,11 +117,15 @@ fun IslandBriefSettingsUI(
                 title = stringResource(R.string.island_brief_wide_font_title),
                 modifier = Modifier.highlight("island_brief_wide_font", highlightSetting),
             )
+        }
+
+        SettingsHeading(R.string.island_section_behavior)
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
             IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_TRANSLUCENT_CARDS,
-                iconRes = R.drawable.rounded_palette_24,
-                title = stringResource(R.string.island_brief_translucent_cards_title),
-                modifier = Modifier.highlight("island_brief_translucent_cards", highlightSetting),
+                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED,
+                iconRes = R.drawable.rounded_timer_24,
+                title = stringResource(R.string.island_media_keep_expanded_title),
+                modifier = Modifier.highlight("island_brief_keep_expanded", highlightSetting),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_search_24,
@@ -145,10 +145,39 @@ fun IslandBriefSettingsUI(
                     modifier = Modifier.highlight("island_brief_app_search_bubbles", highlightSetting),
                 )
             }
+            IslandModeDropdownItem(
+                iconRes = R.drawable.rounded_add_24,
+                title = stringResource(R.string.island_brief_carousel_prefers_title),
+                selected = carouselPrefers,
+                options = listOf(
+                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_LAST to stringResource(R.string.island_brief_carousel_last),
+                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS to stringResource(R.string.island_section_notifications),
+                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_HIDDEN to stringResource(R.string.island_brief_carousel_hidden_items),
+                ),
+                onSelected = {
+                    carouselPrefers = it
+                    settings.setIslandBriefCarouselPrefers(it)
+                },
+                modifier = Modifier.highlight("island_brief_carousel_prefers", highlightSetting),
+            )
+        }
+
+        SettingsHeading(R.string.duo_section_what_to_show)
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
             IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY,
-                iconRes = R.drawable.rounded_mobile_24,
-                title = stringResource(R.string.island_brief_phone_battery_title),
+                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
+                iconRes = R.drawable.rounded_schedule_24,
+                title = stringResource(R.string.island_time_show_seconds_title),
+            )
+            IconToggleItem(
+                iconRes = R.drawable.rounded_alarm_24,
+                title = stringResource(R.string.island_brief_show_alarm_title),
+                isChecked = viewModel.isIslandBriefShowAlarm.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.setIslandBriefShowAlarm(checked)
+                },
+                modifier = Modifier.highlight("island_brief_show_alarm", highlightSetting),
             )
             IconToggleItem(
                 iconRes = R.drawable.rounded_android_wifi_3_bar_24,
@@ -166,20 +195,10 @@ fun IslandBriefSettingsUI(
                 },
                 modifier = Modifier.highlight("island_brief_wifi_name", highlightSetting),
             )
-            IslandModeDropdownItem(
-                iconRes = R.drawable.rounded_add_24,
-                title = stringResource(R.string.island_brief_carousel_prefers_title),
-                selected = carouselPrefers,
-                options = listOf(
-                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_LAST to stringResource(R.string.island_brief_carousel_last),
-                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS to stringResource(R.string.island_section_notifications),
-                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_HIDDEN to stringResource(R.string.island_notif_lock_hidden_title),
-                ),
-                onSelected = {
-                    carouselPrefers = it
-                    settings.setIslandBriefCarouselPrefers(it)
-                },
-                modifier = Modifier.highlight("island_brief_carousel_prefers", highlightSetting),
+            IslandPrefToggle(
+                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY,
+                iconRes = R.drawable.rounded_mobile_24,
+                title = stringResource(R.string.island_brief_phone_battery_title),
             )
             ConfigSliderItem(
                 modifier = Modifier.whatsNewSetting("island_brief_event_count").highlight("island_brief_event_count_title", highlightSetting),
@@ -199,14 +218,10 @@ fun IslandBriefSettingsUI(
             )
         }
 
-        TranslatableText(
-            stringResId = R.string.island_brief_sections_title,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 8.dp),
-        )
+        SettingsHeading(R.string.island_brief_sections_title)
         BriefSectionEditor(Modifier.highlight("island_brief_section_order", highlightSetting))
 
+        SettingsHeading(R.string.island_brief_availability_title)
         IslandVisibilityOptions(
             entryId = BriefPlugin.ITEM_KEY,
             showChip = false,
@@ -215,6 +230,16 @@ fun IslandBriefSettingsUI(
         )
         Spacer(Modifier.height(16.dp))
     }
+}
+
+@Composable
+private fun SettingsHeading(titleRes: Int) {
+    TranslatableText(
+        stringResId = titleRes,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 8.dp),
+    )
 }
 
 @Composable
@@ -235,12 +260,44 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
     var shapes by remember { mutableStateOf(settings.getIslandBriefCardShapes()) }
     var editing by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(saved) }
+    var confirmLoneSquare by remember { mutableStateOf(false) }
+
+    fun squaresFor(picked: Map<String, String>): Set<String> = providers.filterValues { provider ->
+        val shape = picked[provider.packageName]
+        if (shape != null) {
+            shape == IslandCardShape.SQUARE
+        } else {
+            settings.getIslandProviderCardShapes(provider.packageName) == setOf(IslandCardShape.SQUARE)
+        }
+    }.keys
+    val squares = squaresFor(shapes)
+
+    val commit = {
+        val line = working.indexOf(HIDE_LINE)
+        saved = working - HIDE_LINE
+        hidden = working.drop(line + 1).toSet()
+        settings.setIslandBriefSectionOrder(saved)
+        settings.setIslandBriefHiddenSections(hidden)
+        editing = false
+    }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
             ReorderableColumn(
-                list = if (editing) working else saved,
-                onSettle = { from, to -> working = working.toMutableList().apply { add(to, removeAt(from)) } },
+                list = if (editing) working else BriefSections.grouped(saved, squares - hidden),
+                onSettle = { from, to ->
+                    val moved = working[from]
+                    val wasShown = from < working.indexOf(HIDE_LINE)
+                    val next = working.toMutableList().apply { add(to, removeAt(from)) }
+                    val others = next.takeWhile { it != HIDE_LINE }.filter { it in squares && it != moved }
+                    // A square drags its group along, anything else steps over the whole group
+                    val anchor = if (moved in squares) {
+                        if (wasShown) moved else others.firstOrNull()
+                    } else {
+                        if (from > to) others.lastOrNull() else others.firstOrNull()
+                    }
+                    working = BriefSections.grouped(next, squares, HIDE_LINE, anchor)
+                },
                 verticalArrangement = Arrangement.spacedBy(2.dp),
                 onMove = { HapticUtil.performVirtualKeyHaptic(view) },
             ) { index, id, _ ->
@@ -262,6 +319,9 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                                         onSelected = {
                                             settings.setIslandBriefCardShape(provider.packageName, it)
                                             shapes = settings.getIslandBriefCardShapes()
+                                            val updated = squaresFor(shapes)
+                                            val anchor = working.takeWhile { entry -> entry != HIDE_LINE }.firstOrNull { entry -> entry in updated && entry != id }
+                                            working = BriefSections.grouped(working, updated, HIDE_LINE, anchor)
                                         },
                                     )
                                 }
@@ -282,13 +342,28 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                         }
                         Box(Modifier.alpha(if (below) 0.45f else 1f)) {
                             if (provider != null) {
-                                IconToggleItem(
-                                    leadingIcon = ProviderAppIcon(provider.packageName),
-                                    title = provider.label,
-                                    isChecked = id !in hidden,
-                                    onCheckedChange = onChecked,
-                                    dragHandle = handle.takeIf { editing },
-                                )
+                                val shapeIcon = if (id in squares) R.drawable.rounded_check_box_outline_blank_24 else R.drawable.rounded_crop_16_9_24
+                                val status: (@Composable () -> Unit)? = if (editing) {
+                                    null
+                                } else {
+                                    {
+                                        Icon(
+                                            painter = painterResource(shapeIcon),
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    }
+                                }
+                                CompositionLocalProvider(LocalIconToggleStatus provides status) {
+                                    IconToggleItem(
+                                        leadingIcon = ProviderAppIcon(provider.packageName),
+                                        title = provider.label,
+                                        isChecked = id !in hidden,
+                                        onCheckedChange = onChecked,
+                                        dragHandle = handle.takeIf { editing },
+                                    )
+                                }
                             } else {
                                 val battery = id == BriefSections.BATTERY
                                 IconToggleItem(
@@ -304,21 +379,37 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                 }
             }
         }
+        if (confirmLoneSquare) {
+            AlertDialog(
+                onDismissRequest = { confirmLoneSquare = false },
+                text = { Text(stringResource(R.string.island_brief_square_alone_message)) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        confirmLoneSquare = false
+                        commit()
+                    }) { Text(stringResource(R.string.island_brief_square_save_anyway)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        confirmLoneSquare = false
+                    }) { Text(stringResource(R.string.action_cancel)) }
+                },
+            )
+        }
         IslandPriorityActions(
             editing = editing,
             onStart = {
-                working = saved.filterNot { it in hidden } + HIDE_LINE + saved.filter { it in hidden }
+                val shown = BriefSections.grouped(saved.filterNot { it in hidden }, squares)
+                working = shown + HIDE_LINE + saved.filter { it in hidden }
                 editing = true
             },
             onSave = {
-                val line = working.indexOf(HIDE_LINE)
-                saved = working - HIDE_LINE
-                hidden = working.drop(line + 1).toSet()
-                settings.setIslandBriefSectionOrder(saved)
-                settings.setIslandBriefHiddenSections(hidden)
-                editing = false
+                val shownSquares = working.takeWhile { it != HIDE_LINE }.count { it in squares }
+                if (shownSquares == 1) confirmLoneSquare = true else commit()
             },
-            onReset = { working = BriefSections.ordered(emptyList(), packages) + HIDE_LINE },
+            onReset = { working = BriefSections.grouped(BriefSections.ordered(emptyList(), packages), squares) + HIDE_LINE },
         )
     }
 }

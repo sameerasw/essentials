@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Batterie du téléphone avec celles des appareils</string>
     <string name="island_brief_wifi_name_title">Afficher le nom du Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Le carrousel du résumé privilégie</string>
-    <string name="island_brief_carousel_last">Dernier</string>
-    <string name="island_brief_wide_font_title">Police large</string>
+    <string name="island_brief_carousel_last">Dernière sélection</string>
+    <string name="island_brief_wide_font_title">Police d’horloge large</string>
     <string name="island_brief_translucent_cards_title">Cartes translucides</string>
+    <string name="island_brief_square_alone_message">Les cartes carrées rendent mieux par deux. Ajoutez-en une, sinon celle-ci restera seule.</string>
+    <string name="island_brief_square_save_anyway">Enregistrer quand même</string>
+    <string name="island_brief_availability_title">Disponibilité</string>
+    <string name="island_brief_carousel_hidden_items">Éléments masqués</string>
 </resources>

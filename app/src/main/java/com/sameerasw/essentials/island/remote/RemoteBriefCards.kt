@@ -2,6 +2,17 @@ package com.sameerasw.essentials.island.remote
 
 import android.graphics.Bitmap
 import android.os.Build
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
+import androidx.compose.material3.carousel.rememberCarouselState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.graphics.drawable.toBitmap
+import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,7 +32,6 @@ import com.sameerasw.essentials.island.plugins.brief.briefCardColor
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -99,6 +109,10 @@ private fun WideTemplate(card: RemoteBriefCard) {
 }
 
 private const val TEMPLATE_FALLBACK_MS = 1500L
+private val SquareGap = 8.dp
+private val SquarePeek = 48.dp
+private const val COVER_SOLID_AT = 0.2f
+private const val COVER_GONE_AT = 0.6f
 private val CardCorner = 24.dp
 private val CardShape = RoundedCornerShape(CardCorner)
 private val WideHeight = 64.dp
@@ -106,17 +120,18 @@ private val WideHeight = 64.dp
 fun RemoteBriefCard.withShape(shape: String?): RemoteBriefCard =
     if (shape == null || shape == payload.shape) this else RemoteBriefCard(packageName, payload.copy(shape = shape), assets, handler)
 
-fun List<RemoteBriefCard>.toBriefRows(): List<List<RemoteBriefCard>> {
-    val rows = mutableListOf<MutableList<RemoteBriefCard>>()
-    forEach { card ->
-        val open = rows.lastOrNull()?.takeIf { card.isSquare && it.size == 1 && it.first().isSquare }
-        if (open != null) open += card else rows += mutableListOf(card)
+fun RemoteBriefCard.activate(scope: IslandExpandedScope, openPage: () -> Unit) {
+    val tap = payload.onTap
+    if (tap == null) {
+        if (hasPage) openPage()
+    } else if (handler.invoke(tap, payload.key, emptySet())) {
+        scope.collapse()
     }
-    return rows
 }
 
-private val RemoteBriefCard.isSquare: Boolean get() = payload.shape == IslandCardShape.SQUARE
+val RemoteBriefCard.isSquare: Boolean get() = payload.shape == IslandCardShape.SQUARE
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RemoteBriefCardGroup(
     cards: List<RemoteBriefCard>,
@@ -124,17 +139,62 @@ fun RemoteBriefCardGroup(
     onClick: (RemoteBriefCard) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val first = cards.first()
+    val first = cards.firstOrNull() ?: return
     if (!first.isSquare) {
         val height = if (first.payload.drawsContent) Modifier.height(WideHeight) else Modifier
-        CardSlot(first, scope, { onClick(first) }, modifier.fillMaxWidth().then(height)) { WideTemplate(first) }
+        CardSlot(first, scope, { onClick(first) }, modifier.fillMaxWidth().then(height).clip(CardShape)) { WideTemplate(first) }
         return
     }
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        cards.forEach { card ->
-            CardSlot(card, scope, { onClick(card) }, Modifier.weight(1f).aspectRatio(1f)) { SquareTemplate(card) }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        if (cards.size <= 2) {
+            val size = (maxWidth - SquareGap) / 2
+            Row(horizontalArrangement = Arrangement.spacedBy(SquareGap)) {
+                cards.forEach { card ->
+                    CardSlot(card, scope, { onClick(card) }, Modifier.size(size).clip(CardShape)) { SquareTemplate(card) }
+                }
+            }
+        } else {
+            // Two whole squares, with room left for a sliver of the next
+            val size = (maxWidth - SquareGap * 2 - SquarePeek) / 2
+            val state = rememberCarouselState { cards.size }
+            HorizontalMultiBrowseCarousel(
+                state = state,
+                modifier = Modifier.fillMaxWidth().height(size),
+                preferredItemWidth = size,
+                itemSpacing = SquareGap,
+                minSmallItemWidth = SquarePeek,
+                maxSmallItemWidth = SquarePeek,
+            ) { index ->
+                val card = cards.getOrNull(index) ?: return@HorizontalMultiBrowseCarousel
+                val info = carouselItemDrawInfo
+                val whole by remember(info) { derivedStateOf { info.size >= info.maxSize - 1f } }
+                val cover = {
+                    val range = info.maxSize - info.minSize
+                    val shown = if (range > 0f) (info.size - info.minSize) / range else 1f
+                    ((COVER_GONE_AT - shown) / (COVER_GONE_AT - COVER_SOLID_AT)).coerceIn(0f, 1f)
+                }
+                CardSlot(
+                    card = card,
+                    scope = scope,
+                    onClick = { onClick(card) },
+                    modifier = Modifier.fillMaxSize().maskClip(CardShape),
+                    whole = whole,
+                    moving = state.isScrollInProgress,
+                    cover = cover,
+                ) { SquareTemplate(card) }
+            }
         }
-        if (cards.size == 1) Spacer(Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun CardCover(packageName: String) {
+    val context = LocalContext.current
+    val icon = remember(packageName) {
+        runCatching { context.packageManager.getApplicationIcon(packageName).toBitmap(96, 96).asImageBitmap() }.getOrNull()
+    }
+    Box(Modifier.fillMaxSize().background(islandSectionBackground(islandAccent())), contentAlignment = Alignment.Center) {
+        icon?.let { Image(it, contentDescription = null, modifier = Modifier.size(28.dp)) }
     }
 }
 
@@ -145,11 +205,13 @@ private fun CardSlot(
     scope: IslandExpandedScope,
     onClick: () -> Unit,
     modifier: Modifier,
+    whole: Boolean = true,
+    moving: Boolean = false,
+    cover: (() -> Float)? = null,
     template: @Composable () -> Unit,
 ) {
     Box(
         modifier
-            .clip(CardShape)
             .background(briefCardColor(islandAccent()))
             .clickable(onClick = onClick),
     ) {
@@ -159,7 +221,7 @@ private fun CardSlot(
         } else {
             val density = LocalDensity.current
             val accent = scope.accent
-            val live = rememberSurfaceLive(scope)
+            val live = rememberSurfaceLive(scope) && whole && !moving
             val snapshot = card.handler.snapshot(card.contentKey)
             LaunchedEffect(scope.spec, density.density, accent) { card.handler.onLayout(scope.spec, density.density, accent) }
             // The template looks different from the app's own drawing, so only fall back to it if nothing ever arrives
@@ -181,6 +243,9 @@ private fun CardSlot(
                     holdSnapshot = true,
                 )
             }
+        }
+        if (cover != null) {
+            Box(Modifier.fillMaxSize().graphicsLayer { alpha = cover() }) { CardCover(card.packageName) }
         }
     }
 }

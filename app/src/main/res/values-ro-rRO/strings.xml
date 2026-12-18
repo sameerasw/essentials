@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Bateria telefonului lângă cele ale dispozitivelor</string>
     <string name="island_brief_wifi_name_title">Afișează numele Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Caruselul rezumatului preferă</string>
-    <string name="island_brief_carousel_last">Ultimul</string>
-    <string name="island_brief_wide_font_title">Font lat</string>
+    <string name="island_brief_carousel_last">Ultima selecție</string>
+    <string name="island_brief_wide_font_title">Font lat pentru ceas</string>
     <string name="island_brief_translucent_cards_title">Carduri translucide</string>
+    <string name="island_brief_square_alone_message">Cardurile pătrate arată cel mai bine în pereche. Adaugă încă unul, altfel acesta rămâne singur.</string>
+    <string name="island_brief_square_save_anyway">Salvează oricum</string>
+    <string name="island_brief_availability_title">Disponibilitate</string>
+    <string name="island_brief_carousel_hidden_items">Elemente ascunse</string>
 </resources>

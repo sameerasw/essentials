@@ -1018,7 +1018,10 @@ class IslandCoordinator(
         controller.swipeSwitch = settings.isIslandSwipeSwitchBubblesEnabled()
         controller.relayout()
         controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
-        controller.keepExpanded = { it == MediaPlugin.ITEM_KEY && settings.isIslandMediaKeepExpandedEnabled() }
+        controller.keepExpanded = {
+            (it == MediaPlugin.ITEM_KEY && settings.isIslandMediaKeepExpandedEnabled()) ||
+                (it == BriefPlugin.ITEM_KEY && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED, false))
+        }
         applyPreviewRing()
     }
 

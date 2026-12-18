@@ -2197,7 +2197,11 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_brief_phone_battery_title">Batería del teléfono con las de dispositivos</string>
     <string name="island_brief_wifi_name_title">Mostrar nombre de la red Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">El carrusel del resumen prefiere</string>
-    <string name="island_brief_carousel_last">Último</string>
-    <string name="island_brief_wide_font_title">Fuente ancha</string>
+    <string name="island_brief_carousel_last">Última selección</string>
+    <string name="island_brief_wide_font_title">Fuente ancha del reloj</string>
     <string name="island_brief_translucent_cards_title">Tarjetas translúcidas</string>
+    <string name="island_brief_square_alone_message">Las tarjetas cuadradas quedan mejor en pareja. Añade otra o esta quedará sola.</string>
+    <string name="island_brief_square_save_anyway">Guardar igualmente</string>
+    <string name="island_brief_availability_title">Disponibilidad</string>
+    <string name="island_brief_carousel_hidden_items">Elementos ocultos</string>
 </resources>

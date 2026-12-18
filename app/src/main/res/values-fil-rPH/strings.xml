@@ -2216,7 +2216,11 @@
     <string name="island_brief_phone_battery_title">Baterya ng telepono kasama ng sa mga device</string>
     <string name="island_brief_wifi_name_title">Ipakita ang pangalan ng Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Gusto ng carousel ng Brief</string>
-    <string name="island_brief_carousel_last">Huli</string>
-    <string name="island_brief_wide_font_title">Malapad na font</string>
+    <string name="island_brief_carousel_last">Huling pinili</string>
+    <string name="island_brief_wide_font_title">Malapad na font ng orasan</string>
     <string name="island_brief_translucent_cards_title">Mga translucent na card</string>
+    <string name="island_brief_square_alone_message">Mas maganda ang mga parisukat na card kapag pares. Magdagdag pa ng isa, o mag-isa ito.</string>
+    <string name="island_brief_square_save_anyway">I-save pa rin</string>
+    <string name="island_brief_availability_title">Availability</string>
+    <string name="island_brief_carousel_hidden_items">Mga nakatagong item</string>
 </resources>

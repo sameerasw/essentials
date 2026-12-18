@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">デバイスのバッテリーに電話を含める</string>
     <string name="island_brief_wifi_name_title">Wi-Fi名を表示</string>
     <string name="island_brief_carousel_prefers_title">ブリーフのカルーセルの優先表示</string>
-    <string name="island_brief_carousel_last">前回</string>
-    <string name="island_brief_wide_font_title">ワイドフォント</string>
+    <string name="island_brief_carousel_last">前回の選択</string>
+    <string name="island_brief_wide_font_title">ワイドな時計フォント</string>
     <string name="island_brief_translucent_cards_title">半透明のカード</string>
+    <string name="island_brief_square_alone_message">正方形カードはペアがおすすめです。もう1つ追加しないと、このカードは単独になります。</string>
+    <string name="island_brief_square_save_anyway">このまま保存</string>
+    <string name="island_brief_availability_title">表示条件</string>
+    <string name="island_brief_carousel_hidden_items">非表示の項目</string>
 </resources>

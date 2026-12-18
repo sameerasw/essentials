@@ -20,7 +20,8 @@ import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
 import androidx.compose.foundation.layout.fillMaxSize
 import com.sameerasw.essentials.island.remote.AirSyncLink
 import com.sameerasw.essentials.island.remote.RemoteBriefCardGroup
-import com.sameerasw.essentials.island.remote.toBriefRows
+import com.sameerasw.essentials.island.remote.isSquare
+import com.sameerasw.essentials.island.remote.activate
 import com.sameerasw.essentials.island.remote.RemoteBriefCard
 import com.sameerasw.essentials.island.remote.withShape
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
@@ -529,14 +530,23 @@ private fun BriefOverview(
     // Cards of neighbouring plugins are merged so their squares can share a row
     val segments = remember(sections, cardsByPackage, layout.shapes) {
         val result = mutableListOf<Pair<String?, MutableList<RemoteBriefCard>>>()
+        val cards = sections.filter(IslandPriorityEntries::isProvider).associateWith { id ->
+            val packageName = IslandPriorityEntries.providerPackage(id)
+            cardsByPackage[packageName].orEmpty().map { it.withShape(layout.shapes[packageName]) }
+        }
+        val squares = cards.values.flatten().filter { it.isSquare }.toMutableList()
         sections.forEach { id ->
-            if (!IslandPriorityEntries.isProvider(id)) {
+            val own = cards[id]
+            if (own == null) {
                 result += id to mutableListOf()
             } else {
-                val packageName = IslandPriorityEntries.providerPackage(id)
-                val cards = cardsByPackage[packageName].orEmpty().map { it.withShape(layout.shapes[packageName]) }
+                val wide = own.filterNot { it.isSquare }
                 val last = result.lastOrNull()
-                if (last != null && last.first == null) last.second += cards else result += null to cards.toMutableList()
+                if (last != null && last.first == null) last.second += wide else result += null to wide.toMutableList()
+                if (squares.isNotEmpty() && own.any { it.isSquare }) {
+                    result += BriefSections.SQUARES to squares.toMutableList()
+                    squares.clear()
+                }
             }
         }
         result
@@ -701,13 +711,13 @@ private fun BriefOverview(
                         )
                     }
                 }
-                val cardsBlock: @Composable (List<RemoteBriefCard>) -> Unit = { cards ->
-                    cards.toBriefRows().forEach { row ->
-                        Spacer(Modifier.height(12.dp))
-                        RemoteBriefCardGroup(row, scope, { if (it.hasPage) onCardClick(it.key) }, Modifier.padding(horizontal = blockPadding))
-                    }
+                val cardsBlock: @Composable (List<List<RemoteBriefCard>>) -> Unit = { blocks ->
+                blocks.forEach { block ->
+                    Spacer(Modifier.height(12.dp))
+                    RemoteBriefCardGroup(block, scope, { card -> card.activate(scope) { onCardClick(card.key) } }, Modifier.padding(horizontal = blockPadding))
                 }
-                val calendarBlock: @Composable () -> Unit = {
+            }
+            val calendarBlock: @Composable () -> Unit = {
                     if (calendarEnabled) {
                         Spacer(Modifier.height(12.dp))
                         val list = events
@@ -728,10 +738,11 @@ private fun BriefOverview(
                     val landscapeItems = buildList<@Composable () -> Unit> {
                         segments.forEach { (section, cards) ->
                             when (section) {
-                                null -> cards.toBriefRows().forEach { row ->
-                                    add { RemoteBriefCardGroup(row, scope, { if (it.hasPage) onCardClick(it.key) }) }
-                                }
-                                BriefSections.CALENDAR -> if (calendarEnabled) {
+                                null -> cards.forEach { card ->
+                                add { RemoteBriefCardGroup(listOf(card), scope, { card -> card.activate(scope) { onCardClick(card.key) } }) }
+                            }
+                            BriefSections.SQUARES -> add { RemoteBriefCardGroup(cards, scope, { card -> card.activate(scope) { onCardClick(card.key) } }) }
+                            BriefSections.CALENDAR -> if (calendarEnabled) {
                                     val list = events
                                     when {
                                         list == null -> Unit
@@ -753,7 +764,8 @@ private fun BriefOverview(
                 } else {
                     segments.forEach { (section, cards) ->
                         when (section) {
-                            null -> cardsBlock(cards)
+                            null -> cardsBlock(cards.map { listOf(it) })
+                        BriefSections.SQUARES -> cardsBlock(listOf(cards))
                             BriefSections.BATTERY -> batteryBlock()
                             BriefSections.CALENDAR -> calendarBlock()
                         }

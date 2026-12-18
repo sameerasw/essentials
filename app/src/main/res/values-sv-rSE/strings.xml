@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Telefonens batteri bland enhetsbatterier</string>
     <string name="island_brief_wifi_name_title">Visa Wi-Fi-namn</string>
     <string name="island_brief_carousel_prefers_title">Översiktens karusell föredrar</string>
-    <string name="island_brief_carousel_last">Senaste</string>
-    <string name="island_brief_wide_font_title">Brett typsnitt</string>
+    <string name="island_brief_carousel_last">Senaste valet</string>
+    <string name="island_brief_wide_font_title">Brett klocktypsnitt</string>
     <string name="island_brief_translucent_cards_title">Genomskinliga kort</string>
+    <string name="island_brief_square_alone_message">Kvadratiska kort gör sig bäst i par. Lägg till ett till, annars står detta ensamt.</string>
+    <string name="island_brief_square_save_anyway">Spara ändå</string>
+    <string name="island_brief_availability_title">Tillgänglighet</string>
+    <string name="island_brief_carousel_hidden_items">Dolda objekt</string>
 </resources>

@@ -104,6 +104,7 @@ object PayloadValidator {
 
     private fun card(card: BriefCardPayload) = card.copy(
         key = card.key.take(MAX_KEY),
+        onTap = card.onTap?.let(::action),
         title = card.title.take(MAX_CELL_TEXT),
         subtitle = card.subtitle?.take(MAX_LINE_TEXT),
         iconId = card.iconId?.take(MAX_KEY),

@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Handyakku bei den Geräteakkus</string>
     <string name="island_brief_wifi_name_title">WLAN-Namen anzeigen</string>
     <string name="island_brief_carousel_prefers_title">Brief-Karussell bevorzugt</string>
-    <string name="island_brief_carousel_last">Zuletzt</string>
-    <string name="island_brief_wide_font_title">Breite Schrift</string>
+    <string name="island_brief_carousel_last">Letzte Auswahl</string>
+    <string name="island_brief_wide_font_title">Breite Uhrschrift</string>
     <string name="island_brief_translucent_cards_title">Durchscheinende Karten</string>
+    <string name="island_brief_square_alone_message">Quadratische Karten wirken paarweise am besten. Füge eine weitere hinzu, sonst steht diese allein.</string>
+    <string name="island_brief_square_save_anyway">Trotzdem speichern</string>
+    <string name="island_brief_availability_title">Verfügbarkeit</string>
+    <string name="island_brief_carousel_hidden_items">Ausgeblendete Elemente</string>
 </resources>

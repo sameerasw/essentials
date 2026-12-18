@@ -174,6 +174,8 @@ Set `shape = IslandCardShape.SQUARE` for a half-width square card. Two squares n
 
 Older hosts ignore `shape` and `drawsContent`. `HostInfo.supportsCardShapes` is true on hosts that understand them, if a card only makes sense there.
 
+A card with `onTap` runs that action instead of opening a page. `IslandAction(IslandActionType.OPEN_APP, "your.intent.ACTION")` opens the activity in your package that declares the action; without a target, or on older hosts, your launcher opens.
+
 Set `drawsContent = true` to draw the card yourself. The host only provides a rounded slot (64dp tall when wide, 1:1 when square) and asks for the surface `IslandSurfaceKey.card(key, shape)`; use `isCard`, `cardKey` and `cardShape` to tell it apart in `ExpandedContent`. Keep the background transparent. Taps are handled by the host. The title, subtitle and icons are still shown until your first frame arrives.
 
 ### 7. Attachments

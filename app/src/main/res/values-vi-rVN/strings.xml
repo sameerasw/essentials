@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Pin điện thoại trong pin thiết bị</string>
     <string name="island_brief_wifi_name_title">Hiện tên Wi-Fi</string>
     <string name="island_brief_carousel_prefers_title">Băng chuyền tóm tắt ưu tiên</string>
-    <string name="island_brief_carousel_last">Lần trước</string>
-    <string name="island_brief_wide_font_title">Phông chữ rộng</string>
+    <string name="island_brief_carousel_last">Lựa chọn gần nhất</string>
+    <string name="island_brief_wide_font_title">Phông đồng hồ rộng</string>
     <string name="island_brief_translucent_cards_title">Thẻ trong mờ</string>
+    <string name="island_brief_square_alone_message">Thẻ vuông đẹp nhất khi đi theo cặp. Thêm một thẻ nữa, nếu không thẻ này sẽ đứng một mình.</string>
+    <string name="island_brief_square_save_anyway">Vẫn lưu</string>
+    <string name="island_brief_availability_title">Khả dụng</string>
+    <string name="island_brief_carousel_hidden_items">Mục bị ẩn</string>
 </resources>

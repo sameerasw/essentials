@@ -2582,7 +2582,11 @@
     <string name="island_brief_phone_battery_title">将手机电量放入设备电量</string>
     <string name="island_brief_wifi_name_title">显示 Wi-Fi 名称</string>
     <string name="island_brief_carousel_prefers_title">简报轮播优先显示</string>
-    <string name="island_brief_carousel_last">上次</string>
-    <string name="island_brief_wide_font_title">宽字体</string>
+    <string name="island_brief_carousel_last">上次选择</string>
+    <string name="island_brief_wide_font_title">宽时钟字体</string>
     <string name="island_brief_translucent_cards_title">半透明卡片</string>
+    <string name="island_brief_square_alone_message">方形卡片成对显示效果最好。请再添加一张，否则这张将单独显示。</string>
+    <string name="island_brief_square_save_anyway">仍然保存</string>
+    <string name="island_brief_availability_title">可用性</string>
+    <string name="island_brief_carousel_hidden_items">隐藏项目</string>
 </resources>

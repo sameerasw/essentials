@@ -2195,7 +2195,11 @@
     <string name="island_brief_phone_battery_title">Phone battery in device battery</string>
     <string name="island_brief_wifi_name_title">Show Wi-Fi name</string>
     <string name="island_brief_carousel_prefers_title">Brief carousel prefers</string>
-    <string name="island_brief_carousel_last">Last</string>
-    <string name="island_brief_wide_font_title">Wide font</string>
+    <string name="island_brief_carousel_last">Last selection</string>
+    <string name="island_brief_wide_font_title">Wide clock font</string>
     <string name="island_brief_translucent_cards_title">Translucent cards</string>
+    <string name="island_brief_square_alone_message">Square cards look best in pairs. Add one more, or this one sits alone.</string>
+    <string name="island_brief_square_save_anyway">Save anyway</string>
+    <string name="island_brief_availability_title">Availability</string>
+    <string name="island_brief_carousel_hidden_items">Hidden items</string>
 </resources>

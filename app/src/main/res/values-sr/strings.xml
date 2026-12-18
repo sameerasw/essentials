@@ -1942,7 +1942,11 @@
     <string name="island_brief_phone_battery_title">Батерија телефона међу батеријама уређаја</string>
     <string name="island_brief_wifi_name_title">Прикажи назив Wi-Fi мреже</string>
     <string name="island_brief_carousel_prefers_title">Карусел прегледа приказује</string>
-    <string name="island_brief_carousel_last">Последње</string>
-    <string name="island_brief_wide_font_title">Широк фонт</string>
+    <string name="island_brief_carousel_last">Последњи избор</string>
+    <string name="island_brief_wide_font_title">Широк фонт сата</string>
     <string name="island_brief_translucent_cards_title">Полупровидне картице</string>
+    <string name="island_brief_square_alone_message">Квадратне картице најбоље изгледају у пару. Додајте још једну или ће ова стајати сама.</string>
+    <string name="island_brief_square_save_anyway">Ипак сачувај</string>
+    <string name="island_brief_availability_title">Доступност</string>
+    <string name="island_brief_carousel_hidden_items">Скривене ставке</string>
 </resources>
