@@ -27,6 +27,7 @@ import com.sameerasw.essentials.data.repository.WidgetStackRepository
 import com.sameerasw.essentials.domain.model.WidgetStackConfig
 import com.sameerasw.essentials.ui.activities.WidgetStackConfigureActivity
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 
 class StackWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(
@@ -100,6 +101,7 @@ class StackWidgetProvider : AppWidgetProvider() {
         private const val ACTION_REVEAL = "com.sameerasw.essentials.action.WIDGET_STACK_REVEAL"
         private const val EXTRA_DELTA = "delta"
         private val forwardedSizes = ConcurrentHashMap<Int, Pair<Int, Int>>()
+        private val renderExecutor = Executors.newSingleThreadExecutor { r -> Thread(r, "widget-stack-render") }
 
         private const val CONTROLS_SPACE_DP = 32
 
@@ -120,6 +122,13 @@ class StackWidgetProvider : AppWidgetProvider() {
             stackWidgetId: Int,
             animate: Boolean = false,
             reverse: Boolean = false,
+        ) = renderExecutor.execute { renderNow(context, stackWidgetId, animate, reverse) }
+
+        private fun renderNow(
+            context: Context,
+            stackWidgetId: Int,
+            animate: Boolean,
+            reverse: Boolean,
         ) {
             val awm = AppWidgetManager.getInstance(context)
             if (stackWidgetId !in StackHost.visibleOnlyStacks) {
