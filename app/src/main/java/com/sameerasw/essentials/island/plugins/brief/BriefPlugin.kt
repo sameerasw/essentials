@@ -314,7 +314,10 @@ private fun BriefExpanded(
             )
             Box(propagateMinConstraints = true, modifier = Modifier.clip(pageShape)) {
                 when (target) {
-                    BriefPage.Overview -> PullToSearch(searchAllowed, scope, searchMorph, leaving = transition.targetState == EnterExitState.PostExit, onOpen = { page = BriefPage.Search }) { BriefOverview(
+                    BriefPage.Overview -> CompositionLocalProvider(
+                        LocalRemotePaused provides { !(transition.currentState == EnterExitState.Visible && transition.targetState == EnterExitState.Visible) },
+                    ) {
+                        PullToSearch(searchAllowed, scope, searchMorph, leaving = transition.targetState == EnterExitState.PostExit, onOpen = { page = BriefPage.Search }) { BriefOverview(
                         scope = scope,
                         iconStyle = iconStyle,
                         statusIcon = statusIcon,
@@ -338,6 +341,7 @@ private fun BriefExpanded(
                             if (item.expanded != null) onRequestExpand(item.key) else item.onOpen?.invoke()
                         },
                     ) }
+                    }
                     BriefPage.Search -> SwipeBackPage(scope, onBack = { page = BriefPage.Overview }) {
                         BriefAppSearch(scope, searchMorph, onBack = { page = BriefPage.Overview })
                     }
@@ -698,7 +702,7 @@ private fun BriefOverview(
             val cardsBlock: @Composable (List<RemoteBriefCard>) -> Unit = { cards ->
                 cards.toBriefRows().forEach { row ->
                     Spacer(Modifier.height(12.dp))
-                    RemoteBriefCardGroup(row, { if (it.hasPage) onCardClick(it.key) }, Modifier.padding(horizontal = blockPadding))
+                    RemoteBriefCardGroup(row, scope, { if (it.hasPage) onCardClick(it.key) }, Modifier.padding(horizontal = blockPadding))
                 }
             }
             val calendarBlock: @Composable () -> Unit = {
@@ -723,7 +727,7 @@ private fun BriefOverview(
                     segments.forEach { (section, cards) ->
                         when (section) {
                             null -> cards.toBriefRows().forEach { row ->
-                                add { RemoteBriefCardGroup(row, { if (it.hasPage) onCardClick(it.key) }) }
+                                add { RemoteBriefCardGroup(row, scope, { if (it.hasPage) onCardClick(it.key) }) }
                             }
                             BriefSections.CALENDAR -> if (calendarEnabled) {
                                 val list = events

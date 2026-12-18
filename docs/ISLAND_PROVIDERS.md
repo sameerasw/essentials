@@ -172,6 +172,10 @@ Provide `briefCards = listOf(BriefCardPayload(...))` in the payload to appear in
 
 Set `shape = IslandCardShape.SQUARE` for a half-width square card. Two squares next to each other in your card order share a row, and a lone one keeps to half the width. The user orders each provider's cards in Brief settings and can pick either shape there, so write titles and subtitles that read well in both. Hosts that predate shapes show every card as wide.
 
+Older hosts ignore `shape` and `drawsContent`. `HostInfo.supportsCardShapes` is true on hosts that understand them, if a card only makes sense there.
+
+Set `drawsContent = true` to draw the card yourself. The host only provides a rounded slot (64dp tall when wide, 1:1 when square) and asks for the surface `IslandSurfaceKey.card(key, shape)`; use `isCard`, `cardKey` and `cardShape` to tell it apart in `ExpandedContent`. Keep the background transparent. Taps are handled by the host. The title, subtitle and icons are still shown until your first frame arrives.
+
 ### 7. Attachments
 
 An attachment is a small shape that the host draws below another expanded view, joined to it like the queue pill. Only the `IslandAnchor.MEDIA` anchor exists today: the attachment shows under the media player while the user has it expanded.

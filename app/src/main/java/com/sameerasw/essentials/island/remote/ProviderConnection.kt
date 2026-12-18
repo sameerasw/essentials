@@ -268,6 +268,7 @@ class ProviderConnection(
             cornerPx = snapshot?.cornerPx ?: 0,
             powerSave = DeviceUtils.isPowerSaveMode(context),
             supportsAttachments = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R,
+            supportsCardShapes = true,
         )
     }
 

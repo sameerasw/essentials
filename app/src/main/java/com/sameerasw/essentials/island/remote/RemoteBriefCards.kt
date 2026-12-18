@@ -1,6 +1,15 @@
 package com.sameerasw.essentials.island.remote
 
 import android.graphics.Bitmap
+import android.os.Build
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalDensity
+import com.sameerasw.essentials.island.model.IslandExpandedScope
 import androidx.compose.foundation.background
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
@@ -40,6 +49,7 @@ class RemoteBriefCard(
 ) {
     val key: String get() = "$packageName:${payload.key}"
     val surfaceKey: String get() = IslandSurfaceKey.brief(payload.key)
+    val contentKey: String get() = IslandSurfaceKey.card(payload.key, payload.shape)
     val hasPage: Boolean get() = payload.pageHeightDp != null
 }
 
@@ -56,15 +66,10 @@ object RemoteBriefCards {
 }
 
 @Composable
-fun RemoteBriefCardRow(card: RemoteBriefCard, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun WideTemplate(card: RemoteBriefCard) {
     val payload = card.payload
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(CardShape)
-            .background(islandSectionBackground(islandAccent()))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = WideHeight).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RemoteIcon(payload.iconId?.let(card.assets::get), payload.tone, 36.dp)
@@ -88,7 +93,9 @@ fun RemoteBriefCardRow(card: RemoteBriefCard, onClick: () -> Unit, modifier: Mod
     }
 }
 
-private val CardShape = RoundedCornerShape(16.dp)
+private val CardCorner = 24.dp
+private val CardShape = RoundedCornerShape(CardCorner)
+private val WideHeight = 64.dp
 
 fun RemoteBriefCard.withShape(shape: String?): RemoteBriefCard =
     if (shape == null || shape == payload.shape) this else RemoteBriefCard(packageName, payload.copy(shape = shape), assets, handler)
@@ -105,44 +112,88 @@ fun List<RemoteBriefCard>.toBriefRows(): List<List<RemoteBriefCard>> {
 private val RemoteBriefCard.isSquare: Boolean get() = payload.shape == IslandCardShape.SQUARE
 
 @Composable
-fun RemoteBriefCardGroup(cards: List<RemoteBriefCard>, onClick: (RemoteBriefCard) -> Unit, modifier: Modifier = Modifier) {
+fun RemoteBriefCardGroup(
+    cards: List<RemoteBriefCard>,
+    scope: IslandExpandedScope,
+    onClick: (RemoteBriefCard) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val first = cards.first()
     if (!first.isSquare) {
-        RemoteBriefCardRow(first, { onClick(first) }, modifier)
+        val height = if (first.payload.drawsContent) Modifier.height(WideHeight) else Modifier
+        CardSlot(first, scope, { onClick(first) }, modifier.fillMaxWidth().then(height)) { WideTemplate(first) }
         return
     }
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        cards.forEach { card -> RemoteBriefCardSquare(card, { onClick(card) }, Modifier.weight(1f)) }
+        cards.forEach { card ->
+            CardSlot(card, scope, { onClick(card) }, Modifier.weight(1f).aspectRatio(1f)) { SquareTemplate(card) }
+        }
         if (cards.size == 1) Spacer(Modifier.weight(1f))
     }
 }
 
+// The app draws the slot when it can, the template covers the time before its first frame
 @Composable
-private fun RemoteBriefCardSquare(card: RemoteBriefCard, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val payload = card.payload
-    Column(
-        modifier = modifier
-            .aspectRatio(1f)
+private fun CardSlot(
+    card: RemoteBriefCard,
+    scope: IslandExpandedScope,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    template: @Composable () -> Unit,
+) {
+    Box(
+        modifier
             .clip(CardShape)
             .background(islandSectionBackground(islandAccent()))
-            .clickable(onClick = onClick)
-            .padding(14.dp),
+            .clickable(onClick = onClick),
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            RemoteIcon(payload.iconId?.let(card.assets::get), payload.tone, 36.dp)
-            Spacer(Modifier.weight(1f))
-            payload.trailingIconId?.let { id -> RemoteIcon(card.assets[id], payload.trailingTone, 16.dp) }
-            payload.trailingText?.let {
-                Spacer(Modifier.width(4.dp))
-                Text(it, style = IslandTextStyles.body.copy(fontSize = 12.sp), maxLines = 1)
+        val session = if (card.payload.drawsContent) card.handler.surfaceSession(card.contentKey) else null
+        if (session == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            template()
+        } else {
+            val density = LocalDensity.current
+            val accent = scope.accent
+            val live = rememberSurfaceLive(scope)
+            val snapshot = card.handler.snapshot(card.contentKey)
+            LaunchedEffect(scope.spec, density.density, accent) { card.handler.onLayout(scope.spec, density.density, accent) }
+            if (snapshot == null && !(live && session.hasSurface)) template()
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                RemoteSurfaceBox(
+                    session = session,
+                    widthPx = constraints.maxWidth,
+                    heightPx = constraints.maxHeight,
+                    cornerPx = with(density) { CardCorner.toPx() },
+                    showLive = live && session.hasSurface,
+                    snapshot = snapshot,
+                    modifier = Modifier.fillMaxSize(),
+                    aboveHost = true,
+                )
             }
         }
-        Spacer(Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun SquareTemplate(card: RemoteBriefCard) {
+    val payload = card.payload
+    Column(Modifier.fillMaxSize().padding(14.dp)) {
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                RemoteIcon(payload.iconId?.let(card.assets::get), payload.tone, minOf(maxWidth, maxHeight))
+            }
+            Row(Modifier.align(Alignment.TopEnd), verticalAlignment = Alignment.CenterVertically) {
+                payload.trailingIconId?.let { id -> RemoteIcon(card.assets[id], payload.trailingTone, 16.dp) }
+                payload.trailingText?.let {
+                    Spacer(Modifier.width(4.dp))
+                    Text(it, style = IslandTextStyles.body.copy(fontSize = 12.sp), maxLines = 1)
+                }
+            }
+        }
         Text(payload.title, style = IslandTextStyles.title.copy(fontSize = 28.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             text = payload.subtitle.orEmpty(),
             style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 14.sp),
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
     }

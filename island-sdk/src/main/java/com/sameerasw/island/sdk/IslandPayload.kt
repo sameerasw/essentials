@@ -35,6 +35,7 @@ data class BriefCardPayload(
     val trailingTone: String = IslandTone.ACCENT,
     val pageHeightDp: Int? = null,
     val shape: String = IslandCardShape.WIDE,
+    val drawsContent: Boolean = false,
 )
 
 data class IslandItemPayload(
