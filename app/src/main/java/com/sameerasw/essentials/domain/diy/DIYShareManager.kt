@@ -251,8 +251,12 @@ object DIYShareManager {
 
     // Shortcut intents can hold personal data and launch anything, so they never travel with a share
     private fun scrubExternalApp(action: Action.ExternalApp): Action.ExternalApp =
-        if (action.mode == Action.ExternalAppMode.BROADCAST && !action.broadcastAction.startsWith(BuildConfig.APPLICATION_ID)) {
-            action.copy(intentUri = "")
+        if (action.mode == Action.ExternalAppMode.BROADCAST &&
+            !action.broadcastAction.startsWith(BuildConfig.APPLICATION_ID) &&
+            action.packageName != BuildConfig.APPLICATION_ID
+        ) {
+            // Extra values and data often carry tokens, so only their keys are shared
+            action.copy(intentUri = "", data = "", extras = action.extras.map { it.copy(value = "") })
         } else {
             Action.ExternalApp()
         }
