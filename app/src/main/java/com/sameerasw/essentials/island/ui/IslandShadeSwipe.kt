@@ -38,15 +38,19 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
     private var dismissible = true
     private var threshold = 1f
     private var lastRumble = 0L
+    private var deadZone = 0f
+    private var felt = 0f
     private var idle: Job? = null
 
-    fun start(key: String, canDismiss: Boolean, thresholdPx: Float) {
+    fun start(key: String, canDismiss: Boolean, thresholdPx: Float, deadZonePx: Float) {
         frozen = null
         activeKey = key
         dismissible = canDismiss
         threshold = thresholdPx
         raw = 0f
         lastRumble = 0L
+        deadZone = deadZonePx
+        felt = 0f
         detached = false
         scope.launch {
             follow.snapTo(0f)
@@ -79,7 +83,11 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
                 rounding.snapTo((distance / threshold).coerceIn(0f, 1f))
             }
         }
-        if (!detached) rumble(context, (distance / threshold).coerceIn(0f, 1f))
+        // Finger jitter stays inside the dead zone, so a resting finger goes quiet
+        if (!detached && abs(raw - felt) >= deadZone) {
+            felt = raw
+            rumble(context, (distance / threshold).coerceIn(0f, 1f))
+        }
     }
 
     // One unbroken buzz whose strength follows the pull, ending shortly after the finger rests
@@ -158,7 +166,7 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
 
     private companion object {
         const val RUMBLE_UPDATE_MS = 40L
-        const val RUMBLE_IDLE_MS = 70L
+        const val RUMBLE_IDLE_MS = 110L
     }
 }
 

@@ -17,7 +17,6 @@ import com.sameerasw.essentials.island.model.ShadeSection
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -32,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -55,7 +53,7 @@ import com.sameerasw.essentials.island.model.IslandShade
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-private val LIST_CORNER = 28.dp
+private val SIDE_PADDING = 14.dp
 private val ITEM_GAP = 2.dp
 private val SECTION_GAP = 12.dp
 private val MAX_LIST_WIDTH = 560.dp
@@ -200,7 +198,7 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
             Column(
                 Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = restTop - windowTop, bottom = BOTTOM_GAP, start = 14.dp, end = 14.dp)
+                    .padding(top = restTop - windowTop, bottom = BOTTOM_GAP)
                     .widthIn(max = MAX_LIST_WIDTH)
                     .fillMaxWidth()
                     .graphicsLayer {
@@ -220,11 +218,10 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                 CompositionLocalProvider(LocalShadeViewport provides viewport, LocalShadeSwipe provides swipe) {
                     LazyColumn(
                         state = listState,
-                        contentPadding = PaddingValues(bottom = SCROLL_END_SPACE),
+                        contentPadding = PaddingValues(start = SIDE_PADDING, end = SIDE_PADDING, bottom = SCROLL_END_SPACE),
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
-                            .clip(RoundedCornerShape(LIST_CORNER))
                             .onGloballyPositioned { viewport.coordinates = it },
                     ) {
                         itemsIndexed(shown, key = { _, group -> group.key }) { index, group ->
@@ -256,7 +253,7 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                         item(key = "clearAll") { ShadeClearAll(SECTION_GAP) }
                     }
                 }
-                Box(Modifier.padding(top = ITEM_GAP * 3)) {
+                Box(Modifier.padding(top = ITEM_GAP * 3, start = SIDE_PADDING, end = SIDE_PADDING)) {
                     ShadeShelf(shown, listState)
                 }
             }
