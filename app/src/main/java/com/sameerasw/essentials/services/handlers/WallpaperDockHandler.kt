@@ -260,81 +260,18 @@ class WallpaperDockHandler(
         // (if any) so removing the dock folder keeps identical alignment.
         val fallbackIconSize = if (iconGraphic == null) findIconGraphic(root)?.height() else null
 
-        return computeVivoDockBounds(itemRects, iconGraphic, fallbackIconSize, qsbWidgetTop)
+        return VivoDockBoundsCalculator
+            .compute(
+                itemRects = itemRects.map { it.toDockRect() },
+                iconGraphic = iconGraphic?.toDockRect(),
+                fallbackIconSize = fallbackIconSize,
+                qsbWidgetTop = qsbWidgetTop,
+            )?.toAndroidRect()
     }
 
-    private fun computeVivoDockBounds(
-        itemRects: MutableList<Rect>,
-        iconGraphic: Rect?,
-        fallbackIconSize: Int?,
-        qsbWidgetTop: Int?,
-    ): Rect? {
-        if (itemRects.isEmpty()) return null
+    private fun Rect.toDockRect(): DockRect = DockRect(left, top, right, bottom)
 
-        itemRects.sortBy { it.left }
-        val union = Rect(itemRects.first())
-        for (i in 1 until itemRects.size) union.union(itemRects[i])
-
-        val medianWidth =
-            if (itemRects.size >= 2) {
-                val widths = itemRects.map { it.width() }.sorted()
-                widths[widths.size / 2]
-            } else {
-                union.width()
-            }
-
-        expandClippedEdges(itemRects, medianWidth, union)
-        tightenToIconBounds(union, medianWidth, iconGraphic, fallbackIconSize, qsbWidgetTop)
-
-        return if (union.isEmpty) null else union
-    }
-
-    // Expands edge cells clipped by an offset row container (e.g. OriginOS hotseat).
-    private fun expandClippedEdges(
-        itemRects: List<Rect>,
-        medianWidth: Int,
-        union: Rect,
-    ) {
-        if (itemRects.size < 2) return
-        val first = itemRects.first()
-        val last = itemRects.last()
-        if (first.width() < medianWidth * CLIPPED_EDGE_RATIO) {
-            union.left = minOf(union.left, first.right - medianWidth)
-        }
-        if (last.width() < medianWidth * CLIPPED_EDGE_RATIO) {
-            union.right = maxOf(union.right, last.left + medianWidth)
-        }
-    }
-
-    private fun tightenToIconBounds(
-        union: Rect,
-        cellWidth: Int,
-        iconGraphic: Rect?,
-        fallbackIconSize: Int?,
-        qsbWidgetTop: Int?,
-    ) {
-        if (iconGraphic != null && iconGraphic.height() < union.height() * LABEL_SPACE_RATIO) {
-            // Tighten bounds to the visual icon square when cells reserve empty label height.
-            val sideInset = ((cellWidth - iconGraphic.width()) / 2).coerceAtLeast(0)
-            union.top = iconGraphic.top
-            union.bottom = iconGraphic.bottom
-            union.left += sideInset
-            union.right -= sideInset
-        } else if (union.height() > cellWidth * VIVO_TALL_CELL_RATIO) {
-            val iconSize = fallbackIconSize ?: (cellWidth * VIVO_ICON_WIDTH_RATIO).toInt()
-            if (iconSize in 1 until union.height()) {
-                val sideInset = ((cellWidth - iconSize) / 2).coerceAtLeast(0)
-                val topInset = (iconSize * VIVO_ICON_TOP_OFFSET_RATIO).toInt()
-                union.top += topInset
-                union.bottom = union.top + iconSize
-                union.left += sideInset
-                union.right -= sideInset
-            }
-        } else if (qsbWidgetTop != null && union.bottom > qsbWidgetTop) {
-            val minBottom = union.top + (union.height() * 0.5f).toInt()
-            union.bottom = maxOf(minBottom, qsbWidgetTop)
-        }
-    }
+    private fun DockRect.toAndroidRect(): Rect = Rect(left, top, right, bottom)
 
     private fun isVivoFamily(): Boolean =
         Build.MANUFACTURER.equals("vivo", ignoreCase = true) ||
@@ -346,10 +283,85 @@ class WallpaperDockHandler(
         private const val MAX_NODES = 400
         private const val FOLDER_ICON_ID_SUFFIX = ":id/containerForIconInFolder"
         private const val WIDGET_LAYOUT_ID_SUFFIX = ":id/app_widget_view_layout"
-        private const val CLIPPED_EDGE_RATIO = 0.9f
-        private const val LABEL_SPACE_RATIO = 0.85f
-        private const val VIVO_TALL_CELL_RATIO = 1.05f
-        private const val VIVO_ICON_WIDTH_RATIO = 0.59f
-        private const val VIVO_ICON_TOP_OFFSET_RATIO = 0.107f
+    }
+}
+
+internal data class DockRect(
+    val left: Int,
+    val top: Int,
+    val right: Int,
+    val bottom: Int,
+) {
+    val width: Int get() = right - left
+    val height: Int get() = bottom - top
+    val isEmpty: Boolean get() = left >= right || top >= bottom
+}
+
+internal object VivoDockBoundsCalculator {
+    private const val CLIPPED_EDGE_RATIO = 0.9f
+    private const val LABEL_SPACE_RATIO = 0.85f
+    private const val VIVO_TALL_CELL_RATIO = 1.05f
+    private const val VIVO_ICON_WIDTH_RATIO = 0.59f
+    private const val VIVO_ICON_TOP_OFFSET_RATIO = 0.107f
+
+    fun compute(
+        itemRects: List<DockRect>,
+        iconGraphic: DockRect?,
+        fallbackIconSize: Int?,
+        qsbWidgetTop: Int?,
+    ): DockRect? {
+        if (itemRects.isEmpty()) return null
+
+        val sorted = itemRects.sortedBy { it.left }
+        var left = sorted.minOf { it.left }
+        var top = sorted.minOf { it.top }
+        var right = sorted.maxOf { it.right }
+        var bottom = sorted.maxOf { it.bottom }
+
+        val medianWidth =
+            if (sorted.size >= 2) {
+                val widths = sorted.map { it.width }.sorted()
+                widths[widths.size / 2]
+            } else {
+                right - left
+            }
+
+        // Expand edge cells clipped by an offset row container (e.g. OriginOS hotseat).
+        if (sorted.size >= 2) {
+            val first = sorted.first()
+            val last = sorted.last()
+            if (first.width < medianWidth * CLIPPED_EDGE_RATIO) {
+                left = minOf(left, first.right - medianWidth)
+            }
+            if (last.width < medianWidth * CLIPPED_EDGE_RATIO) {
+                right = maxOf(right, last.left + medianWidth)
+            }
+        }
+
+        val unionHeight = bottom - top
+        if (iconGraphic != null && iconGraphic.height < unionHeight * LABEL_SPACE_RATIO) {
+            // Tighten bounds to the visual icon square when cells reserve empty label height.
+            val sideInset = ((medianWidth - iconGraphic.width) / 2).coerceAtLeast(0)
+            top = iconGraphic.top
+            bottom = iconGraphic.bottom
+            left += sideInset
+            right -= sideInset
+        } else if (unionHeight > medianWidth * VIVO_TALL_CELL_RATIO) {
+            val iconSize = fallbackIconSize ?: (medianWidth * VIVO_ICON_WIDTH_RATIO).toInt()
+            if (iconSize in 1 until unionHeight) {
+                val sideInset = ((medianWidth - iconSize) / 2).coerceAtLeast(0)
+                val topInset = (iconSize * VIVO_ICON_TOP_OFFSET_RATIO).toInt().coerceAtLeast(0)
+                top += topInset
+                bottom = minOf(bottom, top + iconSize)
+                left += sideInset
+                right -= sideInset
+            }
+        } else if (qsbWidgetTop != null && bottom > qsbWidgetTop) {
+            val minBottom = top + (unionHeight * 0.5f).toInt()
+            bottom = maxOf(minBottom, qsbWidgetTop)
+        }
+
+        val result = DockRect(left, top, right, bottom)
+        return if (result.isEmpty) null else result
     }
 }
