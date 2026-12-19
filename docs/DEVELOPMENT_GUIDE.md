@@ -17,15 +17,15 @@ Architecture conventions, state management patterns, UI component reuse and serv
 
 ### Side-by-Side Debug Builds (Optional)
 
-If you already have the signed release build installed and want to test a debug build without uninstalling it or losing data, pass `-PsideBySide`:
+If you already have the signed release build installed and want to test a debug build without uninstalling it or losing data, select the **`sideBySide`** build variant in Android Studio or run:
 
 ```bash
-./gradlew :app:installDebug -PsideBySide
+./gradlew :app:installSideBySide
 ```
 
-This switches the debug package ID to `com.sameerasw.essentials.debug` and scopes the custom permission names in `AndroidManifest.xml` via `manifestPlaceholders` so both apps install side-by-side. You can also set `sideBySide=true` in your local `~/.gradle/gradle.properties` to keep it enabled in Android Studio.
+This builds with package ID `com.sameerasw.essentials.debug` and scopes the custom permission names in `AndroidManifest.xml` via `manifestPlaceholders` so both apps install side-by-side. It falls back to the `debug` variant for library modules (`:stub`, `:island-sdk`, `:island-sdk-compose`).
 
-Default debug builds (without `-PsideBySide`) and all release builds keep the original `com.sameerasw.essentials` package ID and permission names unchanged (including `com.sameerasw.permission.ESSENTIALS_AIRSYNC_BRIDGE`).
+The `debug` and `release` build types keep the original `com.sameerasw.essentials` package ID and permission names unchanged (including `com.sameerasw.permission.ESSENTIALS_AIRSYNC_BRIDGE`), and existing CI tasks like `assembleDebug` and `testDebugUnitTest` are unaffected. Note that signature-based integrations (such as AirSync and Wear OS companion pairing) won't match the `.debug` build unless paired with a matching build.
 
 ---
 
