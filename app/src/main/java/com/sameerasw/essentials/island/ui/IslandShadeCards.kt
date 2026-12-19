@@ -528,21 +528,21 @@ private fun ShelfSlot(width: Dp, presence: () -> Float, content: @Composable () 
 internal fun ShadeListActions(top: Dp) {
     Row(Modifier.fillMaxWidth().padding(top = top), verticalAlignment = Alignment.CenterVertically) {
         AnimatedVisibility(
-            visible = IslandShade.canUndo,
+            visible = IslandShade.undoCount > 0,
             enter = fadeIn(IslandMotion.contentIn()),
             exit = fadeOut(IslandMotion.contentOut()),
         ) {
-            ShadeButton(stringResource(R.string.screenshot_action_undo)) { IslandShade.host?.undo() }
+            ShadeButton(R.drawable.ic_undo, stringResource(R.string.screenshot_action_undo), IslandShade.undoCount) { IslandShade.host?.undo() }
         }
         Spacer(Modifier.weight(1f))
-        ShadeButton(stringResource(R.string.label_clear_all)) { IslandShade.host?.clearAll() }
+        ShadeButton(R.drawable.rounded_delete_24, stringResource(R.string.label_clear_all)) { IslandShade.host?.clearAll() }
     }
 }
 
 @Composable
-private fun ShadeButton(label: String, onClick: () -> Unit) {
+private fun ShadeButton(iconRes: Int, label: String, count: Int = 0, onClick: () -> Unit) {
     val context = LocalContext.current
-    Box(
+    Row(
         Modifier
             .height(40.dp)
             .clip(CircleShape)
@@ -551,9 +551,25 @@ private fun ShadeButton(label: String, onClick: () -> Unit) {
                 IslandHaptics.button(context)
                 onClick()
             }
-            .padding(horizontal = 20.dp),
-        contentAlignment = Alignment.Center,
+            .padding(start = 16.dp, end = if (count > 0) 8.dp else 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(label, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        val content = MaterialTheme.colorScheme.onSurface
+        Icon(painterResource(iconRes), contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
+        Text(label, color = content, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        if (count > 0) {
+            Box(
+                Modifier
+                    .height(24.dp)
+                    .widthIn(min = 24.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .padding(horizontal = 7.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("$count", color = content, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            }
+        }
     }
 }

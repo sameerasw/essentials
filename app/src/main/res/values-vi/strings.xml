@@ -2267,6 +2267,7 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="duo_tap_for_brief_title">Chạm để xem tóm tắt</string>
     <string name="island_notif_hub_title">Trung tâm thông báo</string>
     <string name="island_notif_dismiss_elasticity">Độ đàn hồi khi gạt bỏ</string>
+    <string name="island_notif_dismissal_undo">Hoàn tác khi gạt bỏ</string>
     <string name="island_notif_hub_desc">Thay thế các biểu tượng thông báo trên thanh trạng thái bằng island</string>
     <string name="island_notif_follow_dnd_title">Theo dõi chế độ Không làm phiền</string>
     <string name="island_notif_follow_dnd_desc">Ẩn các thông báo bị chế độ Không làm phiền tắt tiếng</string>

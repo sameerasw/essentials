@@ -222,14 +222,14 @@ class NotificationsPlugin : BaseIslandPlugin() {
 
     private fun hold(entry: Held) {
         held.add(entry)
-        IslandShade.canUndo = true
+        if (settings.isIslandNotifDismissalUndoEnabled()) syncShade() else commitHeld()
         syncShade()
     }
 
     private fun commitHeld() {
         val pending = held.toList()
         held.clear()
-        IslandShade.canUndo = false
+        IslandShade.undoCount = 0
         pending.forEach { entry ->
             entry.timestamps.forEach { (key, timestamp) ->
                 // A notification that updated after it was swiped away is new content, so it stays
@@ -278,8 +278,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
         }
 
         override fun undo() {
-            held.removeLastOrNull()
-            IslandShade.canUndo = held.isNotEmpty()
+            held.clear()
             syncShade()
         }
 
@@ -351,6 +350,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
 
     private fun syncShade() {
         if (!IslandShade.isOpen) return
+        IslandShade.undoCount = alerts.count(::isHeld)
         if (alerts.isEmpty() || lockedOut()) {
             IslandShade.close()
         } else {

@@ -3825,6 +3825,7 @@
     <string name="island_notif_hub_overflow_none">لا شيء</string>
     <string name="island_notif_hub_title">مركز الإشعارات</string>
     <string name="island_notif_dismiss_elasticity">قوة مرونة الإغلاق</string>
+    <string name="island_notif_dismissal_undo">التراجع عن الإغلاق</string>
     <string name="island_notif_hub_icons_auto">تلقائي</string>
     <string name="island_notif_hub_order_title">الترتيب</string>
     <string name="island_notif_hub_include_silent">تضمين الإشعارات الصامتة</string>
