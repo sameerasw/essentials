@@ -60,7 +60,26 @@ data class ChronometerEntry(
     val contentIntent: PendingIntent?,
     val postedAt: Long,
     val timers: List<ChronometerTimer> = emptyList(),
+    val fromGroup: Boolean = false,
 ) {
+    fun split(): List<ChronometerEntry> =
+        if (timers.isEmpty()) {
+            listOf(this)
+        } else {
+            timers.mapIndexed { index, timer ->
+                copy(
+                    key = "$key#$index",
+                    title = timer.label ?: title,
+                    countDown = timer.countDown,
+                    base = timer.base,
+                    running = timer.running,
+                    frozenMillis = timer.frozenMillis,
+                    timers = emptyList(),
+                    fromGroup = true,
+                )
+            }
+        }
+
     // One notification can carry several timers, so the entry follows whichever finishes next
     fun focused(expiredGraceMs: Long, now: Long = System.currentTimeMillis()): ChronometerEntry {
         val live = timers.filterNot { it.running && it.countDown && now - it.base > expiredGraceMs }

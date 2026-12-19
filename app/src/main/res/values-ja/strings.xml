@@ -2912,6 +2912,8 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="diy_share_copied">Copied to clipboard</string>
     <string name="diy_import_paste">Paste from clipboard</string>
     <string name="diy_paste_action_empty">No copied action to paste</string>
+    <string name="island_timers_stack_title">Stack individual timers</string>
+    <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
     <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
     <string name="diy_import_clipboard_empty">Clipboard is empty</string>
     <string name="diy_import_sheet_title">Import automation</string>

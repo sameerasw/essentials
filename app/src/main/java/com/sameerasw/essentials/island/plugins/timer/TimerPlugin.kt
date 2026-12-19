@@ -1,14 +1,19 @@
 package com.sameerasw.essentials.island.plugins.timer
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import com.sameerasw.essentials.island.state.IslandStillness
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
 import com.sameerasw.essentials.island.ui.components.IslandBitmap
@@ -58,6 +63,7 @@ class TimerPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_SHOW_TIMERS,
         SettingsRepository.KEY_ISLAND_TIMERS_SHOW_SCREEN_RECORDER,
         SettingsRepository.KEY_ISLAND_TIMERS_FILTER_APPS,
+        SettingsRepository.KEY_ISLAND_TIMERS_STACK,
         SettingsRepository.KEY_ISLAND_TIMERS_SELECTED_APPS,
         SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
         SettingsRepository.KEY_ISLAND_BUBBLE_PREFIX + "timer",
@@ -104,7 +110,8 @@ class TimerPlugin : BaseIslandPlugin() {
     }
 
     private fun visible(all: List<ChronometerEntry>): List<ChronometerEntry> {
-        val live = all.map { it.focused(EXPIRED_GRACE_MS) }.filterNot(::isExpired)
+        val stacked = settings.getBoolean(SettingsRepository.KEY_ISLAND_TIMERS_STACK, false)
+        val live = all.flatMap { if (stacked) listOf(it.focused(EXPIRED_GRACE_MS)) else it.split() }.filterNot(::isExpired)
         val byRecorder =
             if (settings.isIslandTimersShowScreenRecorderEnabled()) live else live.filterNot { isScreenRecorder(it.packageName) }
         if (!settings.isIslandTimersFilterAppsEnabled()) return byRecorder
@@ -135,10 +142,12 @@ class TimerPlugin : BaseIslandPlugin() {
     private fun separate(): Boolean =
         settings.isIslandSecondaryBubbleEnabled() && settings.isIslandShowInBubble(ITEM_KEY)
 
-    private fun itemKey(entry: ChronometerEntry): String = if (separate()) "$ITEM_KEY:${entry.key}" else ITEM_KEY
+    private fun individual(): Boolean = separate() || entries.any { it.fromGroup }
+
+    private fun itemKey(entry: ChronometerEntry): String = if (individual()) "$ITEM_KEY:${entry.key}" else ITEM_KEY
 
     private fun ticking(): List<ChronometerEntry> =
-        if (separate()) entries.filter { it.running } else listOfNotNull(primary()?.takeIf { it.running })
+        if (individual()) entries.filter { it.running } else listOfNotNull(primary()?.takeIf { it.running })
 
     private fun msUntilNextTick(): Long = ticking().minOfOrNull { msUntilNextTick(it) } ?: 1000L
 
@@ -173,7 +182,7 @@ class TimerPlugin : BaseIslandPlugin() {
             publish(null)
             return
         }
-        if (separate()) {
+        if (individual()) {
             publish(entries.sortedByDescending { it.postedAt }.map { itemFor(it, 0) })
         } else {
             publish(itemFor(main, entries.size - 1))
@@ -198,7 +207,12 @@ class TimerPlugin : BaseIslandPlugin() {
                 CompactCell("$key.icon") {
                     TimerGlyph(entry, icon, 18.dp, if (entry.running) islandAccent() else Color.White.copy(alpha = 0.6f))
                 },
-                CompactCell("$key.time", edgePadded = true) { RollingText(time) },
+                CompactCell("$key.time", edgePadded = true) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        RollingText(time)
+                        if (entry.timers.isNotEmpty()) Box(Modifier.size(6.dp).clip(CircleShape).background(islandAccent()))
+                    }
+                },
             ),
             line = LineContent(
                 icon = { TimerGlyph(entry, icon, 24.dp, islandAccent()) },
