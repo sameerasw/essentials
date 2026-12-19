@@ -272,6 +272,10 @@ class IslandCoordinator(
 
         override fun onAdvance(): Boolean = controller.advanceFocused()
 
+        override fun onExpandItem(itemKey: String) {
+            controller.expand(itemKey)
+        }
+
         override fun onOpenFocused() {
             controller.state.value.focused?.onOpen?.invoke()
             controller.collapse()

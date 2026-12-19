@@ -12,6 +12,9 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -30,6 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Constraints
@@ -85,7 +90,22 @@ internal fun BriefMoreRow(
         SettingsRepository(context).putBoolean(SettingsRepository.KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN, value)
     }
 
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    val interaction by rememberUpdatedState(onInteraction)
+    Row(
+        modifier = Modifier
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    do {
+                        interaction()
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                    } while (event.changes.any { it.pressed })
+                    interaction()
+                }
+            }
+            .pointerInput(Unit) { detectTapGestures {} },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         if (stack != null) {
             Capsule(
                 collapse = { progress },

@@ -4,6 +4,7 @@ import androidx.compose.animation.core.snap
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import com.sameerasw.essentials.island.plugins.brief.rememberSettledItems
 import com.sameerasw.essentials.island.service.islandDrawViewport
 import com.sameerasw.essentials.island.state.CameraGeometry
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -17,6 +18,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
+import com.sameerasw.essentials.island.state.IslandItemsState
 import com.sameerasw.essentials.translation.TranslatableText
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
@@ -169,6 +171,7 @@ interface IslandActions {
     fun onHold(held: Boolean) {}
     fun onTextInputChanged(active: Boolean)
     fun onAdvance(): Boolean
+    fun onExpandItem(itemKey: String) {}
     val compactGestures: CompactGestures get() = CompactGestures.None
 }
 
@@ -983,7 +986,21 @@ private fun IslandRootContent(
     fun attachmentSeam(): Float = attachmentPresence.value.coerceIn(0f, 1f)
     fun attachmentDrop(): Float = if (attachmentSize.height > 0) (attachmentSize.height + attachmentGapPx) * attachmentSeam() else 0f
     
-    val foreignStackOwner = if (focusedItem != null && focusedItem.stack.isEmpty()) {
+    val itemEntries by IslandItemsState.entries.collectAsState()
+    val liveFocused = stage == IslandStage.Expanded && itemEntries.any { it.item.key == focusedItem?.key }
+    val liveItems = rememberSettledItems(
+        itemEntries.filter { !it.hiddenFromIsland && it.item.compactVisible && it.item.compact.isNotEmpty() }.map { entry ->
+            val item = entry.item
+            BriefCarouselItem(
+                item.key,
+                { if (item.expanded != null) actions.onExpandItem(item.key) else item.onOpen?.invoke() },
+                item.accent,
+            ) {
+                item.compact.forEach { it.content() }
+            }
+        },
+    )
+    val foreignStackOwner = if (focusedItem != null && focusedItem.stack.isEmpty() && !liveFocused) {
         state.items.values.firstOrNull { it.key != focusedItem.key && it.stack.isNotEmpty() && !it.expandedQueueOnly }
     } else {
         null
@@ -996,7 +1013,12 @@ private fun IslandRootContent(
         foreignStack.isNotEmpty() -> fullStack
         else -> focusedItem?.queued ?: fullStack.filterNot { it.current }
     }
-    val briefMore = if (stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY) BriefMore.items else emptyList()
+    val briefFocused = stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY
+    val briefMore = when {
+        briefFocused -> BriefMore.items
+        liveFocused -> liveItems.filterNot { it.key == focusedItem?.key }
+        else -> emptyList()
+    }
     val pillWanted = queuedIcons.isNotEmpty() || briefMore.isNotEmpty()
     val inlineLineQueue = spec.queueInline && stage == IslandStage.Line && queuedIcons.isNotEmpty()
     val queueShown = (stage == IslandStage.Expanded || (stage == IslandStage.Line && !spec.queueInline)) && pillWanted
@@ -1004,7 +1026,7 @@ private fun IslandRootContent(
     var lastBriefMore by remember { mutableStateOf(emptyList<BriefCarouselItem>()) }
     var lastBriefPill by remember { mutableStateOf(false) }
     if (pillWanted) {
-        lastBriefPill = stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY
+        lastBriefPill = briefFocused || liveFocused
         lastFullStack = fullStack
         lastBriefMore = briefMore
     }
