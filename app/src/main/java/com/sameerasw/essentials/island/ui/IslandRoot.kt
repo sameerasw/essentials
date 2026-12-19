@@ -851,6 +851,8 @@ private fun IslandRootContent(
     }
     fun hideLift(): Float = if (spec.landscape) squash.value.coerceIn(0f, 1f) * (surfaceTopPx + compactHeightPx * 1.5f) else 0f
 
+    fun shadowPresence(): Float = (1f - maxOf(dismissPull.value, squash.value, vanish.value)).coerceIn(0f, 1f)
+
     fun balanceSign(): Float = if (spec.balanceCompact && spec.growDirection == 0) 1f - 2f * mainSlot.side() else 1f
     val bubbleGapPx = with(density) { (spec.contentGap + 4.dp).roundToPx() }
     fun slotProgress(slot: IslandBubbleSlot): Float =
@@ -1277,12 +1279,13 @@ private fun IslandRootContent(
                                 scaleX = s
                                 scaleY = s
                                 alpha = (if (slides) alphaOf(k) else alphaOf(k) * (1f - collapse.value).coerceIn(0f, 1f)) * (1f - lift)
+                                compositingStrategy = CompositingStrategy.ModulateAlpha
                             }
                         }
                     }
                 val queueModifier = Modifier
                     .queueSlot(1f, 0.6f) { k -> (1f - k * 2f).coerceIn(0f, 1f) }
-                    .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
+                    .pillShadow(spec, { shadowAccent }, { shadowFactor.value * shadowPresence() }, { shadowIntensity.value })
                     .pointerInput(Unit) {
                         detectTapGestures {
                             if (currentState.stage != IslandStage.Line) return@detectTapGestures
@@ -1323,7 +1326,7 @@ private fun IslandRootContent(
                             modifier = modifier,
                         )
                     }
-                    val shadow = Modifier.pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value })
+                    val shadow = Modifier.pillShadow(spec, { shadowAccent }, { shadowFactor.value * shadowPresence() }, { shadowIntensity.value })
                     if (lastBriefMore.isEmpty()) {
                         stackPill(slot.then(shadow))
                     } else {
@@ -1491,6 +1494,7 @@ private fun IslandRootContent(
                                     else -> 1f
                                 }
                                 alpha = (1f - (abs(dragX.value) / maxDrag).coerceIn(0f, 0.8f)) * appear
+                                compositingStrategy = CompositingStrategy.ModulateAlpha
                                 val appearScale = if (fades && !absorbing && dismissPull.value <= 0f) 0.6f + 0.4f * appear else 1f
                                 scaleX = appearScale
                                 scaleY = appearScale
@@ -1500,7 +1504,7 @@ private fun IslandRootContent(
                                 transformOrigin = TransformOrigin(leftOrigin + (gatherX - leftOrigin) * slot.side(), 0.5f)
                                 if (dismissPull.value >= DISMISS_TUCKED) alpha = 0f
                             }
-                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value }, { shadowIntensity.value * shadowIn.value })
+                            .pillShadow(spec, { shadowAccent }, { shadowFactor.value * shadowPresence() }, { shadowIntensity.value * shadowIn.value })
                             .pointerInput(Unit) {
                                 detectTapGestures {
                                     IslandHaptics.tap(context)
@@ -1666,7 +1670,7 @@ private fun IslandRootContent(
                 }
                 .drawBehind {
                     if (!visible) return@drawBehind
-                    val bloom = shadowFactor.value
+                    val bloom = shadowFactor.value * shadowPresence()
                     val shown = (if (bubbleOnlyLayout) 1f - bubblesProgress() else 1f) * bloom * shadowIntensity.value
                     if (shown <= 0f) return@drawBehind
                     val spread = spec.shadowSpread.toPx() * bloom
