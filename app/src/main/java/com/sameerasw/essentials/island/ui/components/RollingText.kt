@@ -69,6 +69,10 @@ fun RollingText(text: String, modifier: Modifier = Modifier, style: TextStyle = 
     }
 }
 
+private val CLOCK = Regex("""-?\p{Nd}{1,3}(:\p{Nd}{2}){1,2}""")
+
+val String.isClockTime: Boolean get() = CLOCK.matches(this)
+
 private fun String.isRtlText(): Boolean {
     val first = firstOrNull { !it.isWhitespace() } ?: return false
     if (first.isDigit()) return false

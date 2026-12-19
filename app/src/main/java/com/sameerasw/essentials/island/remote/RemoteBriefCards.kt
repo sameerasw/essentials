@@ -14,6 +14,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.graphics.drawable.toBitmap
 import com.sameerasw.essentials.island.model.IslandLiveCard
 import com.sameerasw.essentials.island.ui.ScrollTickHaptics
+import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.essentials.island.ui.components.isClockTime
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -211,7 +213,7 @@ private fun LiveSquare(tile: IslandLiveCard, modifier: Modifier) {
             .padding(14.dp),
     ) {
         Box(Modifier.fillMaxWidth().weight(1f)) { tile.icon() }
-        Text(tile.value, style = IslandTextStyles.title.copy(fontSize = 28.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        LiveValue(tile.value)
         Text(
             text = tile.label,
             style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 14.sp),
@@ -237,7 +239,7 @@ fun LiveWideCards(tiles: List<IslandLiveCard>, modifier: Modifier = Modifier) {
             ) {
                 tile.icon()
                 Spacer(Modifier.width(12.dp))
-                Text(tile.value, style = IslandTextStyles.title.copy(fontSize = 28.sp), maxLines = 1)
+                LiveValue(tile.value)
                 Spacer(Modifier.width(12.dp))
                 Text(
                     text = tile.label,
@@ -248,6 +250,16 @@ fun LiveWideCards(tiles: List<IslandLiveCard>, modifier: Modifier = Modifier) {
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun LiveValue(value: String) {
+    val style = IslandTextStyles.title.copy(fontSize = 28.sp)
+    if (value.isClockTime) {
+        RollingText(value, style = style)
+    } else {
+        Text(value, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

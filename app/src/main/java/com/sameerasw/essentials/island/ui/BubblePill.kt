@@ -26,6 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.island.ui.components.MarqueeText
+import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.essentials.island.ui.components.isClockTime
 
 const val BUBBLE_PILL_WIDTH = 2.3f
 
@@ -58,7 +60,9 @@ internal fun BubblePillContent(
             horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
         ) {
             icon?.invoke()
-            if (showText) {
+            if (showText && label.isClockTime) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { RollingText(label, style = style) }
+            } else if (showText) {
                 AnimatedContent(
                     targetState = label,
                     contentKey = { if (it.any(Char::isDigit)) "" else it },

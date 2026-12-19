@@ -67,6 +67,7 @@ class LineContent(
     val showLeftIcon: Boolean = true,
     // Icon + title only on line peek
     val condensed: Boolean = false,
+    val counter: Boolean = false,
 ) {
     val start: String = start.singleLine()
     val end: String = end.singleLine()
