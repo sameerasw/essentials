@@ -2389,7 +2389,6 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_summary_issues">Issue: %d</string>
     <string name="island_summary_reviews">レビュー: %d</string>
     <string name="island_summary_mentions">メンション: %d</string>
-    <string name="island_summary_from">%sから</string>
     <string name="island_notif_hub_desc">ステータスバーの通知アイコンを Island のアイコンに置き換える</string>
     <string name="island_notif_section_heads_up">ヘッドアップ</string>
     <string name="island_notif_condensed_info_title">ピークスタイル</string>

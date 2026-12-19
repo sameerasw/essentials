@@ -94,6 +94,7 @@ import com.sameerasw.essentials.island.model.IslandShade
 import com.sameerasw.essentials.island.model.ShadeEntry
 import com.sameerasw.essentials.island.model.ShadeGroup
 import com.sameerasw.essentials.island.plugins.notifications.ShadeSummaries
+import com.sameerasw.essentials.island.plugins.notifications.SummaryChip
 import com.sameerasw.essentials.island.plugins.notifications.rememberTimeAgo
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -177,7 +178,7 @@ private fun ExpandPill(expanded: Boolean, count: Int?, onClick: () -> Unit) {
             .height(24.dp)
             .widthIn(min = 30.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f))
             .clickable(onClick = onClick)
             .padding(horizontal = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -236,40 +237,41 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
                 exit = shrinkVertically(IslandMotion.expressiveDefaultSpatial()) + fadeOut(IslandMotion.contentOut()),
             ) {
                 val summary = ShadeSummaries.summaries[group.key]
-                if (summary != null) {
-                    Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (summary.ai) {
+                Column {
+                    if (summary?.chips?.isNotEmpty() == true) SummaryChips(summary.chips)
+                    if (summary?.ai == true) {
+                        Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Icon(
                                 painterResource(R.drawable.rounded_auto_awesome_24),
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(top = 2.dp).size(16.dp),
                             )
-                        }
-                        Text(
-                            text = summary.text,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontSize = 15.sp,
-                            lineHeight = 20.sp,
-                            fontStyle = if (summary.ai) FontStyle.Italic else FontStyle.Normal,
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                } else {
-                    Column {
-                        group.entries.take(PREVIEW_LINES).forEach { entry ->
                             Text(
-                                text = buildAnnotatedString {
-                                    withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(entry.title) }
-                                    if (entry.message.isNotBlank()) append("  ${entry.message.replace('\n', ' ')}")
-                                },
+                                text = summary.text,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontSize = 15.sp,
-                                maxLines = 1,
+                                lineHeight = 20.sp,
+                                fontStyle = FontStyle.Italic,
+                                maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(top = 4.dp),
                             )
+                        }
+                    } else {
+                        Column {
+                            group.entries.take(PREVIEW_LINES).forEach { entry ->
+                                Text(
+                                    text = buildAnnotatedString {
+                                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(entry.title) }
+                                        if (entry.message.isNotBlank()) append("  ${entry.message.replace('\n', ' ')}")
+                                    },
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontSize = 15.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(top = 4.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -692,6 +694,32 @@ private fun ShadeReply(onSend: (String) -> Unit, onCancel: () -> Unit) {
                 tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(18.dp),
             )
+        }
+    }
+}
+
+@Composable
+private fun SummaryChips(chips: List<SummaryChip>) {
+    Row(
+        Modifier.padding(top = 6.dp).horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        chips.forEach { chip ->
+            val container = if (chip.urgent) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer
+            val content = if (chip.urgent) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
+            Row(
+                Modifier.height(26.dp).clip(CircleShape).background(container).padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                Icon(
+                    painterResource(chip.icon),
+                    contentDescription = stringResource(chip.label, chip.count),
+                    tint = content,
+                    modifier = Modifier.size(14.dp),
+                )
+                Text("${chip.count}", color = content, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
         }
     }
 }

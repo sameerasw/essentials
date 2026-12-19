@@ -2167,7 +2167,6 @@
     <string name="island_summary_issues">Задачи: %d</string>
     <string name="island_summary_reviews">Ревью: %d</string>
     <string name="island_summary_mentions">Упоминания: %d</string>
-    <string name="island_summary_from">От: %s</string>
     <string name="island_notif_hub_desc">Замените значки уведомлений на панели статуса островом </string>
     <string name="island_notif_filter_apps_title">Фильтрация приложений </string>
     <string name="island_notif_expand_apps_title">Всегда разворачивать для</string>

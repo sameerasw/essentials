@@ -2275,7 +2275,6 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_summary_issues">Vấn đề: %d</string>
     <string name="island_summary_reviews">Đánh giá: %d</string>
     <string name="island_summary_mentions">Nhắc đến: %d</string>
-    <string name="island_summary_from">Từ %s</string>
     <string name="island_notif_hub_desc">Thay thế các biểu tượng thông báo trên thanh trạng thái bằng island</string>
     <string name="island_notif_follow_dnd_title">Theo dõi chế độ Không làm phiền</string>
     <string name="island_notif_follow_dnd_desc">Ẩn các thông báo bị chế độ Không làm phiền tắt tiếng</string>
