@@ -85,6 +85,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import com.sameerasw.essentials.island.plugins.brief.BriefCarouselItem
+import com.sameerasw.essentials.island.model.IslandShade
+import com.sameerasw.essentials.island.plugins.notifications.NotificationsPlugin
 import com.sameerasw.essentials.island.plugins.brief.BriefMore
 import com.sameerasw.essentials.island.plugins.brief.BriefMoreRow
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
@@ -1152,6 +1154,10 @@ private fun IslandRootContent(
         onTargetBoundsChanged(bounds)
     }
 
+    LaunchedEffect(stage) {
+        if (stage == IslandStage.Expanded) IslandShade.close()
+    }
+
     val queuePresence = animateFloatAsState(if (queueShown) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "queuePresence")
     val queueBond = remember {
         LiquidBond("queue", presence = {
@@ -1347,6 +1353,17 @@ private fun IslandRootContent(
                             onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
                             onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
                             onInteraction = actions::onInteraction,
+                            onExpandAll = if (
+                                stage == IslandStage.Expanded &&
+                                (foreignStackOwner?.key ?: focusedItem?.key) == NotificationsPlugin.ITEM_KEY
+                            ) {
+                                {
+                                    IslandShade.open(surfaceTopPx - edgeShift.floatValue + liveSurfaceHeight.intValue + pillGapPx)
+                                    actions.onCollapse()
+                                }
+                            } else {
+                                null
+                            },
                             modifier = modifier,
                         )
                     }
