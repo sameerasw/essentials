@@ -209,6 +209,7 @@ class IslandItem(
     val expandedParticles: Boolean = false,
     val chipLabel: String? = null,
     val chipProgress: Float? = null,
+    val chipStacked: Boolean = false,
 ) {
     var userPriority: Int? = null
 
@@ -254,6 +255,7 @@ class IslandItem(
         expandedParticles = expandedParticles,
         chipLabel = chipLabel,
         chipProgress = chipProgress,
+        chipStacked = chipStacked,
     ).also { it.userPriority = userPriority }
 
     fun withChip(value: Boolean) = IslandItem(
@@ -298,6 +300,7 @@ class IslandItem(
         expandedParticles = expandedParticles,
         chipLabel = chipLabel,
         chipProgress = chipProgress,
+        chipStacked = chipStacked,
     ).also { it.userPriority = userPriority }
 
     val effectivePriority: Int get() = priorityOverride ?: userPriority ?: priority

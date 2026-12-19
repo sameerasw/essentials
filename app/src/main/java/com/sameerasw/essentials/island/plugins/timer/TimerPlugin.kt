@@ -262,6 +262,7 @@ class TimerPlugin : BaseIslandPlugin() {
             },
             onOpen = { if (!sendPendingIntent(context, entry.contentIntent)) launchPackage(context, entry.packageName) },
             chipLabel = time,
+            chipStacked = entry.timers.isNotEmpty(),
             sourcePackage = entry.packageName,
         )
     }
