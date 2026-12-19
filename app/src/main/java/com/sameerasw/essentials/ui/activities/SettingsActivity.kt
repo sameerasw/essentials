@@ -132,6 +132,7 @@ import com.sameerasw.essentials.ui.core.pickers.LanguagePicker
 import com.sameerasw.essentials.ui.core.sheets.GitHubAuthSheet
 import com.sameerasw.essentials.ui.core.sheets.ImportConfigConfirmationSheet
 import com.sameerasw.essentials.ui.core.sheets.InstructionsBottomSheet
+import com.sameerasw.essentials.ui.core.sheets.NotificationReportBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PreReleaseConfirmationSheet
 import com.sameerasw.essentials.ui.core.sheets.ShakeForHelp
 import com.sameerasw.essentials.ui.core.sheets.UnsupportedFeaturesConfirmationSheet
@@ -256,6 +257,10 @@ fun SettingsContent(
     var showShizukuHelpBottomSheet by remember { mutableStateOf(false) }
     var showHiddenDebuggingHelpSheet by remember { mutableStateOf(false) }
     var showResetAllInfo by remember { mutableStateOf(false) }
+    var showNotificationReport by remember { mutableStateOf(false) }
+    if (showNotificationReport) {
+        NotificationReportBottomSheet(onDismissRequest = { showNotificationReport = false })
+    }
     var isDeviceAdminActive by remember { mutableStateOf(PermissionUtils.isDeviceAdminActive(context)) }
     LifecycleResumeEffect(Unit) {
         isDeviceAdminActive = PermissionUtils.isDeviceAdminActive(context)
@@ -1727,6 +1732,39 @@ fun SettingsContent(
                         Spacer(modifier = Modifier.width(8.dp))
                         TranslatableText(
                             stringResId = R.string.simulate_crash,
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
+                }
+
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .background(
+                                color = MaterialTheme.colorScheme.surfaceBright,
+                                shape = Shapes.extraSmall,
+                            ).padding(16.dp),
+                ) {
+                    Button(
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            showNotificationReport = true
+                        },
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .defaultMinSize(minHeight = 44.dp),
+                        shape = ButtonDefaults.shape,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.rounded_bug_report_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        TranslatableText(
+                            stringResId = R.string.action_extract_notification_data,
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }

@@ -1323,6 +1323,16 @@
     <string name="toast_onboarding_reset">Onboarding reset</string>
     <string name="toast_update_note_reset">Update note reset</string>
     <string name="label_developer_options">Developer Options</string>
+    <string name="action_extract_notification_data">Extract notification data</string>
+    <string name="notification_report_title">Notification data</string>
+    <string name="notification_report_privacy_notice">This may include personal or sensitive data such as messages, names, one-time codes and media titles. Select only what you need and review it before sharing.</string>
+    <string name="notification_report_unavailable">Notification access is not available. Grant it and try again.</string>
+    <string name="notification_report_empty">No active notifications or media</string>
+    <string name="notification_report_media">Media</string>
+    <string name="notification_report_notifications">Notifications</string>
+    <string name="notification_report_copy">Copy to clipboard</string>
+    <string name="notification_report_copied">Notification data copied</string>
+    <string name="notification_report_too_large">Too large to copy. Select fewer items.</string>
     <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
     <string name="label_wallpaper_update">Wallpaper Update</string>
     <string name="btn_wallpaper_desktop">Desktop</string>
