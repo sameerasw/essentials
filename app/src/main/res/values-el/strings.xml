@@ -1784,7 +1784,7 @@
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Stack individual timers</string>
     <string name="island_brief_live_activities_title">Live activities</string>
-    <string name="island_notif_peek_on_landscape_title">Like peek on landscape</string>
+    <string name="island_notif_peek_on_landscape_title">Line peek on landscape</string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
