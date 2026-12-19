@@ -732,10 +732,8 @@ private fun IslandRootContent(
             if (slot.shown) {
                 if (slot.tucking && !bubbleOnlyLayout) {
                     slot.absorbing = false
-                    val roomJob = launch { slot.room.animateTo(1f, IslandMotion.collapseFloat()) }
                     delay(IslandMotion.BUBBLE_POP_DELAY_MS.toLong())
                     slot.catchUp.animateTo(1f, IslandMotion.smoothSpatial())
-                    roomJob.join()
                 } else {
                     withTimeoutOrNull(IslandMotion.COLLAPSE_MS * 2L) {
                         snapshotFlow { surfaceSize.width to compactSize.width }
@@ -744,10 +742,8 @@ private fun IslandRootContent(
                     slot.catchUp.animateTo(1f, IslandMotion.showBubble())
                 }
                 slot.tucking = false
-                slot.room.snapTo(0f)
                 slot.absorbing = false
             } else {
-                launch { slot.room.animateTo(0f, IslandMotion.sizeFloat()) }
                 slot.catchUp.animateTo(
                     0f,
                     when (stage) {
@@ -763,16 +759,16 @@ private fun IslandRootContent(
             }
         }
         LaunchedEffect(stage, bubbleOnlyLayout) {
-            if (inspection || (stage != IslandStage.Line && stage != IslandStage.Expanded)) return@LaunchedEffect
             val scrubsBubble = bubbleOnlyLayout || stage == IslandStage.Line
+            if (inspection || !scrubsBubble || (stage != IslandStage.Line && stage != IslandStage.Expanded)) return@LaunchedEffect
             var driven = false
             snapshotFlow { collapse.value }.collect { c ->
                 if (c > 0.001f && current() != null) {
                     driven = true
-                    if (scrubsBubble) slot.catchUp.snapTo(((c - 0.2f) / 0.5f).coerceIn(0f, 1f)) else slot.room.snapTo(c.coerceIn(0f, 1f))
+                    slot.catchUp.snapTo(((c - 0.2f) / 0.5f).coerceIn(0f, 1f))
                 } else if (driven) {
                     driven = false
-                    if (scrubsBubble) slot.catchUp.snapTo(0f) else slot.room.snapTo(0f)
+                    slot.catchUp.snapTo(0f)
                 }
             }
         }
@@ -859,7 +855,7 @@ private fun IslandRootContent(
     val bubbleGapPx = with(density) { (spec.contentGap + 4.dp).roundToPx() }
     fun slotProgress(slot: IslandBubbleSlot): Float =
         if (spec.growDirection == 0 && (hasCompactCells || stage == IslandStage.Hidden)) {
-            maxOf(slot.catchUp.value, if (slot.tucking) slot.room.value else 0f).coerceIn(0f, 1f)
+            slot.catchUp.value.coerceIn(0f, 1f)
         } else {
             0f
         }
@@ -867,10 +863,7 @@ private fun IslandRootContent(
     @Composable
     fun rememberCompactBubble(slot: IslandBubbleSlot): CompactBubble = remember(slot, bubblesBesideCells, bubbleGapPx) {
         CompactBubble(
-            progress = {
-                val reserved = slot.tucking && (slot.shown || slot.room.value > 0f)
-                if (!bubblesBesideCells) 0f else if (reserved) 1f else slot.catchUp.value.coerceIn(0f, 1f)
-            },
+            progress = { if (bubblesBesideCells) slot.catchUp.value.coerceIn(0f, 1f) else 0f },
             side = slot::side,
             extent = { bubbleGapPx + slot.widthLive() },
         )
