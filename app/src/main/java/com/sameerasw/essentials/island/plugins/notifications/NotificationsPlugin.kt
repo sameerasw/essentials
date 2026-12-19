@@ -41,6 +41,7 @@ import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.plugins.launchPackage
 import com.sameerasw.essentials.island.plugins.sendPendingIntent
 import com.sameerasw.essentials.island.plugins.soften
+import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.island.ui.IslandStackOverlap
 import com.sameerasw.essentials.island.ui.components.IslandBitmap
 import com.sameerasw.essentials.island.ui.components.NotificationGlyph
@@ -245,16 +246,41 @@ class NotificationsPlugin : BaseIslandPlugin() {
         }
     }
 
+    // While the shade is open the island only shows what arrived after it was opened
+    private var openedWith = emptyMap<String, Long>()
+    private var hideListed = false
+    private val hideListedRunnable = Runnable {
+        hideListed = true
+        render()
+    }
+
+    private fun renderUnlisted() {
+        val fresh = alerts.filter { it.timestamp > (openedWith[it.key] ?: Long.MIN_VALUE) }.sortedByDescending { it.timestamp }
+        val newest = fresh.firstOrNull()
+        if (newest == null) {
+            publish(null)
+            return
+        }
+        val stack = fresh.map { stackIconFor(it, current = it === newest) }
+        publish(itemFor(newest).let { it.withStack(queue = null, stack = stack) })
+    }
+
     private val shadeHost = object : IslandShadeHost {
         override fun onShadeOpened() {
             cancelTimers()
             IslandShade.elasticity = settings.getIslandNotifDismissElasticity()
             IslandShade.tapToExpand = settings.isIslandNotifTapToExpandEnabled()
             IslandShade.groups = shadeGroups()
+            openedWith = alerts.associate { it.key to it.timestamp }
+            // Lets an open card finish collapsing before its item leaves the island
+            ctx?.mainHandler?.postDelayed(hideListedRunnable, IslandMotion.COLLAPSE_MS.toLong())
         }
 
         override fun onShadeClosed() {
+            ctx?.mainHandler?.removeCallbacks(hideListedRunnable)
+            hideListed = false
             commitHeld()
+            render()
             if (alerts.isNotEmpty()) scheduleTimeout()
         }
 
@@ -835,16 +861,17 @@ class NotificationsPlugin : BaseIslandPlugin() {
     }
 
     private fun updateSummaries() {
-        if (!settings.isIslandNotifSummariesEnabled() || !settings.isIslandNotifHubEnabled() || concealed()) {
+        if (concealed()) {
             ShadeSummaries.clear()
             return
         }
         val grouped = alerts.filter { !it.ongoing && !it.isConversation && !it.isSilent && otpCodeOf(it) == null }
             .groupBy { it.packageName }
             .filterValues { it.size >= SHADE_COLLAPSE_COUNT }
+        val ai = settings.isIslandNotifSummariesEnabled()
         grouped.forEach { (pkg, members) ->
             val lines = members.sortedByDescending { it.timestamp }.map { senderAndMessage(context, it) }
-            ShadeSummaries.update(context, "${ShadeSection.Normal}:$pkg", appNameFor(context, members.first()), lines)
+            ShadeSummaries.update(context, "${ShadeSection.Normal}:$pkg", pkg, appNameFor(context, members.first()), lines, ai)
         }
         ShadeSummaries.retain(grouped.keys.mapTo(HashSet()) { "${ShadeSection.Normal}:$it" })
     }
@@ -852,6 +879,10 @@ class NotificationsPlugin : BaseIslandPlugin() {
     private fun render() {
         updateSummaries()
         syncShade()
+        if (IslandShade.isOpen && hideListed) {
+            renderUnlisted()
+            return
+        }
         if (copiedKey != null) {
             publish(copiedItem())
             return

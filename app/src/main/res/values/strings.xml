@@ -3782,7 +3782,6 @@
     <string name="island_summary_issues">Issues: %d</string>
     <string name="island_summary_reviews">Reviews: %d</string>
     <string name="island_summary_mentions">Mentions: %d</string>
-    <string name="island_summary_from">From %s</string>
     <string name="island_notif_hub_icons_auto">Auto</string>
     <string name="island_notif_hub_order_title">Ordering</string>
     <string name="island_notif_hub_include_silent">Include silent notifications</string>
