@@ -124,6 +124,7 @@ object SharedSettingSchema {
                 "navigation_expand_distance" to IntRange(0, 500),
                 "brief_event_count" to IntRange(1, 5),
                 "notif_hub_icons" to IntRange(0, 8),
+                "notif_dismiss_elasticity" to FloatRange(0f, 2f),
                 "glow_intensity" to FloatRange(0.1f, 2f),
                 "glow_size" to FloatRange(0.25f, 2f),
                 "glow_color" to HexColor(),

@@ -369,6 +369,7 @@ class MainViewModel : ViewModel() {
     val islandNotifHubIcons = mutableIntStateOf(0)
     val isIslandNotifHubIncludeSilent = mutableStateOf(false)
     val isIslandNotifHubGroupByApps = mutableStateOf(false)
+    val islandNotifDismissElasticity = mutableFloatStateOf(1f)
     val isIslandNotifForceDismissOnOpen = mutableStateOf(false)
     val isIslandNotifHubPreferChatPictures = mutableStateOf(true)
     val islandNotifHubOrder = mutableStateOf(SettingsRepository.ISLAND_NOTIF_HUB_ORDER_DYNAMIC)
@@ -1109,6 +1110,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NOTIF_HUB_GROUP ->
                         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_DISMISS_ELASTICITY ->
+                        islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN ->
                         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
@@ -2734,6 +2738,7 @@ class MainViewModel : ViewModel() {
         islandNotifHubOrder.value = settingsRepository.getIslandNotifHubOrder()
         isIslandNotifHubIncludeSilent.value = settingsRepository.isIslandNotifHubIncludeSilent()
         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+        islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
         isIslandNotifHubPreferChatPictures.value = settingsRepository.isIslandNotifHubPreferChatPictures()
         islandNotifHubOverflow.value = settingsRepository.getIslandNotifHubOverflow()
@@ -6530,6 +6535,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifHubGroupByApps(enabled: Boolean) {
         isIslandNotifHubGroupByApps.value = enabled
         settingsRepository.setIslandNotifHubGroupByApps(enabled)
+    }
+
+    fun setIslandNotifDismissElasticity(value: Float) {
+        islandNotifDismissElasticity.floatValue = value
+        settingsRepository.setIslandNotifDismissElasticity(value)
     }
 
     fun setIslandNotifForceDismissOnOpen(enabled: Boolean) {

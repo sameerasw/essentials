@@ -216,6 +216,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
     private val shadeHost = object : IslandShadeHost {
         override fun onShadeOpened() {
             cancelTimers()
+            IslandShade.elasticity = settings.getIslandNotifDismissElasticity()
             IslandShade.groups = shadeGroups()
         }
 

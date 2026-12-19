@@ -2127,6 +2127,7 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_call_sticky_title">Otomatik olarak daraltma</string>
     <string name="island_notif_show_title">Bildirimleri göster</string>
     <string name="island_notif_hub_title">Bildirim Merkezi</string>
+    <string name="island_notif_dismiss_elasticity">Kapatma esneklik gücü</string>
     <string name="island_notif_hub_desc">Durum çubuğu bildirim ikonlarını ada içine taşı</string>
     <string name="island_notif_filter_apps_title">Uygulamaları filtrele</string>
     <string name="island_notif_expand_apps_title">Her zaman genişletilecekler</string>

@@ -2158,6 +2158,7 @@
     <string name="island_navigation_expand_title">Расширьте перед поворотом </string>
     <string name="island_navigation_on_new_title">Новая инструкция </string>
     <string name="island_notif_hub_title">Центр уведомлений </string>
+    <string name="island_notif_dismiss_elasticity">Сила упругости при смахивании</string>
     <string name="island_notif_hub_desc">Замените значки уведомлений на панели статуса островом </string>
     <string name="island_notif_filter_apps_title">Фильтрация приложений </string>
     <string name="island_notif_expand_apps_title">Всегда разворачивать для</string>
