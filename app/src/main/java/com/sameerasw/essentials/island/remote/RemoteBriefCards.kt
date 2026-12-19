@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.graphics.drawable.toBitmap
+import com.sameerasw.essentials.island.ui.ScrollTickHaptics
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -157,6 +158,7 @@ fun RemoteBriefCardGroup(
             // Two whole squares, with room left for a sliver of the next
             val size = (maxWidth - SquareGap * 2 - SquarePeek) / 2
             val state = rememberCarouselState { cards.size }
+            ScrollTickHaptics(state, { state.currentItem }, { state.isScrollInProgress })
             HorizontalMultiBrowseCarousel(
                 state = state,
                 modifier = Modifier.fillMaxWidth().height(size),

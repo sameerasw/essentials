@@ -580,6 +580,7 @@ private fun ClearActions(
                         if (snooze) {
                             val optionWidth = 56.dp
                             val slots = options.size.coerceAtMost(3)
+                            ScrollTickHaptics(snoozeState, { snoozeState.currentItem }, { snoozeState.isScrollInProgress })
                             HorizontalUncontainedCarousel(
                                 state = snoozeState,
                                 itemWidth = optionWidth,

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import com.sameerasw.essentials.island.ui.LocalIslandTextColor
+import com.sameerasw.essentials.island.ui.ScrollTickHaptics
 import com.sameerasw.essentials.island.ui.components.LocalIslandChipInk
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import com.sameerasw.essentials.island.ui.components.islandAccent
@@ -52,7 +54,10 @@ internal fun BriefItemsCarousel(
     height: Dp,
     modifier: Modifier = Modifier,
 ) {
+    val state = rememberLazyListState()
+    ScrollTickHaptics(state, { state.firstVisibleItemIndex }, { state.isScrollInProgress })
     LazyRow(
+        state = state,
         modifier = modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(50)),
         horizontalArrangement = Arrangement.spacedBy(PillGap, Alignment.CenterHorizontally),
     ) {
