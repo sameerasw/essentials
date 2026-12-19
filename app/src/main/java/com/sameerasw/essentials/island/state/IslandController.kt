@@ -510,9 +510,16 @@ class IslandController(
         val mediaBubble = mediaItem?.sideBubble?.takeIf { secondaryBubbleEnabled && (split || !liveProgress) }
         val bubbleOwner = if (split) notificationOwner else ownerFor(false)
         val chipKeys = chips.mapTo(HashSet()) { it.key }
-        val merged = mergedBubble(items, bubbleOwner.takeUnless { split }, mediaBubble, chips, single = inline != null)
+        val roomyMerged = mergedBubble(items, bubbleOwner.takeUnless { split }, mediaBubble, chips, single = false)
+        val shrink = inline != null && !inlineFits(
+            inline,
+            hub = if (split) bubbleOwner?.sideBubble else roomyMerged ?: bubbleOwner?.sideBubble,
+            activities = roomyMerged.takeIf { split },
+            hubOnRight = bubbleOnRight && center,
+        )
+        val merged = if (shrink) mergedBubble(items, bubbleOwner.takeUnless { split }, mediaBubble, chips, single = true) else roomyMerged
         val usesBubbleOnly = (split || merged == null) && bubbleOwner?.sideBubble?.whenOccupiedOnly == true
-        fun SideBubble?.fitted() = if (inline != null) this?.singleIcon() else this
+        fun SideBubble?.fitted() = if (shrink) this?.singleIcon() else this
         val hub = (if (split) bubbleOwner?.sideBubble else merged ?: bubbleOwner?.sideBubble).fitted()
         val activities = merged.takeIf { split }.fitted()
         val hubFactor = hub?.let { overlapMinFactor(it.icons) } ?: 0f
@@ -621,6 +628,22 @@ class IslandController(
             }
         }
         return liveOrder.mapNotNull(byKey::get)
+    }
+
+    private fun inlineFits(
+        inline: IslandItem,
+        hub: SideBubble?,
+        activities: SideBubble?,
+        hubOnRight: Boolean,
+    ): Boolean {
+        val fits = compactFits ?: return true
+        val hubFactor = hub?.let { overlapMinFactor(it.icons) } ?: 0f
+        val activityFactor = activities?.let { overlapMinFactor(it.icons) } ?: 0f
+        val left = if (hubOnRight) activityFactor else hubFactor
+        val right = if (hubOnRight) hubFactor else activityFactor
+        val first = inline.compact.take(1).map { it.key }
+        val rest = inline.compact.drop(1).map { it.key }
+        return fits(first, rest, left, right, false) != null || fits(rest, first, left, right, false) != null
     }
 
     private fun SideBubble.singleIcon(): SideBubble =

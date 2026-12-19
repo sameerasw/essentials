@@ -222,6 +222,7 @@ class SoundModePlugin : BaseIslandPlugin() {
                     icon = { IslandIcon(icon, tint = islandAccent()) },
                     start = title,
                     end = state,
+                    inlineText = title.takeIf { showZen },
                 ),
             ),
         )

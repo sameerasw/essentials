@@ -88,7 +88,8 @@ class IslandControllerTest {
         assertEquals(2, controller.state.value.items.getValue("battery").compact.size)
     }
 
-    @Test fun inlinePeekShrinksTheSideBubbleToOneIcon() {
+    @Test fun inlinePeekShrinksTheSideBubbleToOneIconWhenOutOfRoom() {
+        controller.compactFits = { _, _, leftHub, rightHub, _ -> if (leftHub + rightHub > 0f) null else 0 }
         val icons = listOf(StackIcon("first") { }, StackIcon("second") { })
         val notifications = IslandItem(
             key = "notifications",
@@ -115,6 +116,23 @@ class IslandControllerTest {
         controller.peek("devices", 3000)
         assertNull(controller.state.value.sideBubble)
         scheduler.runAll()
+        assertEquals(2, controller.state.value.sideBubble?.icons?.size)
+    }
+
+    @Test fun inlinePeekLeavesTheSideBubbleAloneWhenThereIsRoom() {
+        val icons = listOf(StackIcon("first") { }, StackIcon("second") { })
+        val notifications = IslandItem(
+            key = "notifications",
+            priority = 10,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("notifications.icon") {}),
+            compactVisible = false,
+            sideBubble = SideBubble(priority = SideBubblePriority.NOTIFICATION, onOpen = {}, icons = icons),
+        )
+        controller.compactFits = { _, _, _, _, _ -> 0 }
+        controller.setItems("notifications", listOf(notifications))
+        controller.setItems("sound", listOf(item("sound", 40).withInlinePeek()))
+        controller.peek("sound", 3000)
         assertEquals(2, controller.state.value.sideBubble?.icons?.size)
     }
 
