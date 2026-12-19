@@ -34,6 +34,15 @@ class SharedSettingSchemaTest {
             "island_lock_mode_",
             "island_chip_",
             "island_brief_only_",
+            "island_brief_recent_apps",
+            "island_brief_card_shapes",
+            "island_brief_carousel_last_hidden",
+            "island_provider_card_shapes_",
+            "island_devices_alerts_muted",
+            "island_devices_alerts_known",
+            "island_devices_alerts_new",
+            "island_apps_expanded",
+            "island_apps_seen",
             "island_bubble_",
         )
 
