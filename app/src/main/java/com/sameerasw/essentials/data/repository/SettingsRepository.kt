@@ -995,6 +995,7 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_HUB_OVERFLOW = "island_notif_hub_overflow"
         const val KEY_ISLAND_NOTIF_HUB_SILENT = "island_notif_hub_silent"
         const val KEY_ISLAND_NOTIF_HUB_GROUP = "island_notif_hub_group"
+        const val KEY_ISLAND_NOTIF_SUMMARIES = "island_notif_summaries"
         const val KEY_ISLAND_NOTIF_TAP_TO_EXPAND = "island_notif_tap_to_expand"
         const val KEY_ISLAND_NOTIF_DISMISSAL_UNDO = "island_notif_dismissal_undo"
         const val KEY_ISLAND_NOTIF_DISMISS_ELASTICITY = "island_notif_dismiss_elasticity"
@@ -5445,6 +5446,9 @@ class SettingsRepository(
     // 0 = fit to the available width
     fun getIslandNotifHubIcons(): Int = getInt(KEY_ISLAND_NOTIF_HUB_ICONS, 0).coerceIn(0, 8)
     fun setIslandNotifHubIcons(value: Int) = putInt(KEY_ISLAND_NOTIF_HUB_ICONS, value.coerceIn(0, 8))
+
+    fun isIslandNotifSummariesEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_SUMMARIES, false)
+    fun setIslandNotifSummariesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_SUMMARIES, enabled)
 
     fun isIslandNotifTapToExpandEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_TAP_TO_EXPAND, false)
     fun setIslandNotifTapToExpandEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_TAP_TO_EXPAND, enabled)

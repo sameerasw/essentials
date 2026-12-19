@@ -4039,6 +4039,13 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_notif_dismiss_elasticity">Жабудың серпімділік күші</string>
     <string name="island_notif_dismissal_undo">Жабуды болдырмау</string>
     <string name="island_notif_tap_to_expand">Жаю үшін түртіңіз</string>
+    <string name="island_notif_summaries">Топ қорытындылары</string>
+    <string name="island_summary_urgent">Шұғыл: %d</string>
+    <string name="island_summary_pulls">Pull request: %d</string>
+    <string name="island_summary_issues">Мәселелер: %d</string>
+    <string name="island_summary_reviews">Шолулар: %d</string>
+    <string name="island_summary_mentions">Аталымдар: %d</string>
+    <string name="island_summary_from">%s жіберген</string>
     <string name="island_notif_hub_icons_auto">Авто</string>
     <string name="island_notif_hub_order_title">Тапсырыс беру</string>
     <string name="island_notif_hub_include_silent">Үнсіз хабарландыруларды қосыңыз</string>

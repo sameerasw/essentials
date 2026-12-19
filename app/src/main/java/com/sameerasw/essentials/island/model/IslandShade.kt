@@ -43,6 +43,7 @@ interface IslandShadeHost {
     fun dismiss(key: String)
     fun snooze(key: String)
     fun undo()
+    fun reply(key: String, action: NotificationActionItem, text: String)
     fun runAction(key: String, action: NotificationActionItem)
     fun clearAll()
 }

@@ -283,14 +283,15 @@ class NotificationsPlugin : BaseIslandPlugin() {
             syncShade()
         }
 
+        override fun reply(key: String, action: NotificationActionItem, text: String) {
+            if (alerts.none { it.key == key }) return
+            val sent = !action.remoteInputs.isNullOrEmpty() && NotificationListener.instance?.performNotificationAction(action, text) == true
+            if (sent) Toast.makeText(context, R.string.island_reply_sent, Toast.LENGTH_SHORT).show() else open(key)
+        }
+
         override fun runAction(key: String, action: NotificationActionItem) {
             val alert = alerts.firstOrNull { it.key == key } ?: return
             HapticUtil.performStrongTickHaptic(context)
-            if (action.isQuickReply) {
-                IslandShade.close()
-                select(alert.key)
-                return
-            }
             if (action.pendingIntent != null) NotificationListener.instance?.performNotificationAction(action)
         }
 
@@ -371,6 +372,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
     override fun onStop() {
         IslandShade.close()
         held.clear()
+        ShadeSummaries.clear()
         IslandShade.host = null
         if (registered) {
             NotificationListener.removeNotificationAlertListener(listener)
@@ -832,7 +834,23 @@ class NotificationsPlugin : BaseIslandPlugin() {
         if (reExpand) ctx?.request?.invoke(PluginRequest.Expand(ITEM_KEY))
     }
 
+    private fun updateSummaries() {
+        if (!settings.isIslandNotifSummariesEnabled() || !settings.isIslandNotifHubEnabled() || concealed()) {
+            ShadeSummaries.clear()
+            return
+        }
+        val grouped = alerts.filter { !it.ongoing && !it.isConversation && !it.isSilent && otpCodeOf(it) == null }
+            .groupBy { it.packageName }
+            .filterValues { it.size >= SHADE_COLLAPSE_COUNT }
+        grouped.forEach { (pkg, members) ->
+            val lines = members.sortedByDescending { it.timestamp }.map { senderAndMessage(context, it) }
+            ShadeSummaries.update(context, "${ShadeSection.Normal}:$pkg", appNameFor(context, members.first()), lines)
+        }
+        ShadeSummaries.retain(grouped.keys.mapTo(HashSet()) { "${ShadeSection.Normal}:$it" })
+    }
+
     private fun render() {
+        updateSummaries()
         syncShade()
         if (copiedKey != null) {
             publish(copiedItem())

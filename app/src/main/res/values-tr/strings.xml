@@ -2130,6 +2130,13 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_notif_dismiss_elasticity">Kapatma esneklik gücü</string>
     <string name="island_notif_dismissal_undo">Kapatmayı geri alma</string>
     <string name="island_notif_tap_to_expand">Genişletmek için dokunun</string>
+    <string name="island_notif_summaries">Grup özetleri</string>
+    <string name="island_summary_urgent">Acil: %d</string>
+    <string name="island_summary_pulls">Çekme istekleri: %d</string>
+    <string name="island_summary_issues">Sorunlar: %d</string>
+    <string name="island_summary_reviews">İncelemeler: %d</string>
+    <string name="island_summary_mentions">Bahsetmeler: %d</string>
+    <string name="island_summary_from">Gönderen: %s</string>
     <string name="island_notif_hub_desc">Durum çubuğu bildirim ikonlarını ada içine taşı</string>
     <string name="island_notif_filter_apps_title">Uygulamaları filtrele</string>
     <string name="island_notif_expand_apps_title">Her zaman genişletilecekler</string>

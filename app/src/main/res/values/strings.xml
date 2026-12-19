@@ -3776,6 +3776,13 @@
     <string name="island_notif_dismiss_elasticity">Dismiss elastic strength</string>
     <string name="island_notif_dismissal_undo">Dismissal undo</string>
     <string name="island_notif_tap_to_expand">Tap to expand</string>
+    <string name="island_notif_summaries">Group summaries</string>
+    <string name="island_summary_urgent">Urgent: %d</string>
+    <string name="island_summary_pulls">Pull requests: %d</string>
+    <string name="island_summary_issues">Issues: %d</string>
+    <string name="island_summary_reviews">Reviews: %d</string>
+    <string name="island_summary_mentions">Mentions: %d</string>
+    <string name="island_summary_from">From %s</string>
     <string name="island_notif_hub_icons_auto">Auto</string>
     <string name="island_notif_hub_order_title">Ordering</string>
     <string name="island_notif_hub_include_silent">Include silent notifications</string>
