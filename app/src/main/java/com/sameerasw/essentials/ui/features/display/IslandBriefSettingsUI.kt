@@ -9,6 +9,11 @@
 
 package com.sameerasw.essentials.ui.features.display
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,9 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -260,7 +263,6 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
     var shapes by remember { mutableStateOf(settings.getIslandBriefCardShapes()) }
     var editing by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(saved) }
-    var confirmLoneSquare by remember { mutableStateOf(false) }
 
     fun squaresFor(picked: Map<String, String>): Set<String> = providers.filterValues { provider ->
         val shape = picked[provider.packageName]
@@ -269,7 +271,7 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
         } else {
             settings.getIslandProviderCardShapes(provider.packageName) == setOf(IslandCardShape.SQUARE)
         }
-    }.keys
+    }.keys + setOfNotNull(BriefSections.LIVE.takeIf { (picked[BriefSections.LIVE] ?: IslandCardShape.SQUARE) == IslandCardShape.SQUARE })
     val squares = squaresFor(shapes)
 
     val commit = {
@@ -282,6 +284,18 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
     }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        AnimatedVisibility(
+            visible = editing,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            Text(
+                text = stringResource(R.string.island_brief_square_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+        }
         RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
             ReorderableColumn(
                 list = if (editing) working else BriefSections.grouped(saved, squares - hidden),
@@ -309,20 +323,28 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                         }
                         val provider = providers[id]
                         val below = editing && index > working.indexOf(HIDE_LINE)
+                        val live = id == BriefSections.LIVE
+                        val pickShape = { key: String, shape: String ->
+                            settings.setIslandBriefCardShape(key, shape)
+                            shapes = settings.getIslandBriefCardShapes()
+                            val updated = squaresFor(shapes)
+                            val anchor = working.takeWhile { entry -> entry != HIDE_LINE }.firstOrNull { entry -> entry in updated && entry != id }
+                            working = BriefSections.grouped(working, updated, HIDE_LINE, anchor)
+                        }
                         val handle: @Composable () -> Unit = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (live) {
+                                    CardShapePicker(
+                                        selected = shapes[BriefSections.LIVE] ?: IslandCardShape.SQUARE,
+                                        onSelected = { pickShape(BriefSections.LIVE, it) },
+                                    )
+                                }
                                 if (provider != null) {
                                     val declared = remember { settings.getIslandProviderCardShapes(provider.packageName) }
                                     CardShapePicker(
                                         selected = shapes[provider.packageName]
                                             ?: if (declared == setOf(IslandCardShape.SQUARE)) IslandCardShape.SQUARE else IslandCardShape.WIDE,
-                                        onSelected = {
-                                            settings.setIslandBriefCardShape(provider.packageName, it)
-                                            shapes = settings.getIslandBriefCardShapes()
-                                            val updated = squaresFor(shapes)
-                                            val anchor = working.takeWhile { entry -> entry != HIDE_LINE }.firstOrNull { entry -> entry in updated && entry != id }
-                                            working = BriefSections.grouped(working, updated, HIDE_LINE, anchor)
-                                        },
+                                        onSelected = { pickShape(provider.packageName, it) },
                                     )
                                 }
                                 IconButton(modifier = Modifier.draggableHandle(), onClick = {}) {
@@ -364,6 +386,29 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                                         dragHandle = handle.takeIf { editing },
                                     )
                                 }
+                            } else if (live) {
+                                val shapeIcon = if (id in squares) R.drawable.rounded_check_box_outline_blank_24 else R.drawable.rounded_crop_16_9_24
+                                val status: (@Composable () -> Unit)? = if (editing) {
+                                    null
+                                } else {
+                                    {
+                                        Icon(
+                                            painter = painterResource(shapeIcon),
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    }
+                                }
+                                CompositionLocalProvider(LocalIconToggleStatus provides status) {
+                                    IconToggleItem(
+                                        iconRes = R.drawable.rounded_timer_24,
+                                        title = stringResource(R.string.island_brief_live_activities_title),
+                                        isChecked = id !in hidden,
+                                        onCheckedChange = onChecked,
+                                        dragHandle = handle.takeIf { editing },
+                                    )
+                                }
                             } else {
                                 val battery = id == BriefSections.BATTERY
                                 IconToggleItem(
@@ -379,25 +424,6 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                 }
             }
         }
-        if (confirmLoneSquare) {
-            AlertDialog(
-                onDismissRequest = { confirmLoneSquare = false },
-                text = { Text(stringResource(R.string.island_brief_square_alone_message)) },
-                confirmButton = {
-                    TextButton(onClick = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        confirmLoneSquare = false
-                        commit()
-                    }) { Text(stringResource(R.string.island_brief_square_save_anyway)) }
-                },
-                dismissButton = {
-                    TextButton(onClick = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        confirmLoneSquare = false
-                    }) { Text(stringResource(R.string.action_cancel)) }
-                },
-            )
-        }
         IslandPriorityActions(
             editing = editing,
             onStart = {
@@ -405,10 +431,7 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                 working = shown + HIDE_LINE + saved.filter { it in hidden }
                 editing = true
             },
-            onSave = {
-                val shownSquares = working.takeWhile { it != HIDE_LINE }.count { it in squares }
-                if (shownSquares == 1) confirmLoneSquare = true else commit()
-            },
+            onSave = { commit() },
             onReset = { working = BriefSections.grouped(BriefSections.ordered(emptyList(), packages), squares) + HIDE_LINE },
         )
     }

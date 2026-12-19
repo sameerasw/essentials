@@ -12,7 +12,10 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.graphics.drawable.toBitmap
+import com.sameerasw.essentials.island.model.IslandLiveCard
 import com.sameerasw.essentials.island.ui.ScrollTickHaptics
+import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.essentials.island.ui.components.isClockTime
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -139,25 +142,44 @@ fun RemoteBriefCardGroup(
     scope: IslandExpandedScope,
     onClick: (RemoteBriefCard) -> Unit,
     modifier: Modifier = Modifier,
+    tiles: List<IslandLiveCard> = emptyList(),
+    tilesAt: Int = cards.size,
 ) {
-    val first = cards.firstOrNull() ?: return
-    if (!first.isSquare) {
+    val first = cards.firstOrNull()
+    if (first == null && tiles.isEmpty()) return
+    if (first != null && !first.isSquare) {
         val height = if (first.payload.drawsContent) Modifier.height(WideHeight) else Modifier
         CardSlot(first, scope, { onClick(first) }, modifier.fillMaxWidth().then(height).clip(CardShape)) { WideTemplate(first) }
         return
     }
+    if (cards.size + tiles.size == 1) {
+        if (first == null) {
+            LiveWideCards(tiles, modifier)
+        } else {
+            val wide = first.withShape(IslandCardShape.WIDE)
+            RemoteBriefCardGroup(listOf(wide), scope, { onClick(first) }, modifier)
+        }
+        return
+    }
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        if (cards.size <= 2) {
+        val at = tilesAt.coerceIn(0, cards.size)
+        val slots: List<Any> = cards.take(at) + tiles + cards.drop(at)
+        val total = slots.size
+        if (total == 2) {
             val size = (maxWidth - SquareGap) / 2
             Row(horizontalArrangement = Arrangement.spacedBy(SquareGap)) {
-                cards.forEach { card ->
-                    CardSlot(card, scope, { onClick(card) }, Modifier.size(size).clip(CardShape)) { SquareTemplate(card) }
+                slots.forEach { slot ->
+                    val shape = Modifier.size(size).clip(CardShape)
+                    when (slot) {
+                        is RemoteBriefCard -> CardSlot(slot, scope, { onClick(slot) }, shape) { SquareTemplate(slot) }
+                        is IslandLiveCard -> LiveSquare(slot, shape)
+                    }
                 }
             }
         } else {
             // Two whole squares, with room left for a sliver of the next
             val size = (maxWidth - SquareGap * 2 - SquarePeek) / 2
-            val state = rememberCarouselState { cards.size }
+            val state = rememberCarouselState { total }
             ScrollTickHaptics(state, { state.currentItem }, { state.isScrollInProgress })
             HorizontalMultiBrowseCarousel(
                 state = state,
@@ -167,7 +189,9 @@ fun RemoteBriefCardGroup(
                 minSmallItemWidth = SquarePeek,
                 maxSmallItemWidth = SquarePeek,
             ) { index ->
-                val card = cards.getOrNull(index) ?: return@HorizontalMultiBrowseCarousel
+                val slot = slots.getOrNull(index)
+                if (slot is IslandLiveCard) LiveSquare(slot, Modifier.fillMaxSize().maskClip(CardShape))
+                val card = slot as? RemoteBriefCard ?: return@HorizontalMultiBrowseCarousel
                 val info = carouselItemDrawInfo
                 val whole by remember(info) { derivedStateOf { info.size >= info.maxSize - 1f } }
                 val cover = {
@@ -186,6 +210,65 @@ fun RemoteBriefCardGroup(
                 ) { SquareTemplate(card) }
             }
         }
+    }
+}
+
+@Composable
+private fun LiveSquare(tile: IslandLiveCard, modifier: Modifier) {
+    Column(
+        modifier
+            .background(briefCardColor(islandAccent()))
+            .clickable { tile.onClick?.invoke() }
+            .padding(14.dp),
+    ) {
+        Box(Modifier.fillMaxWidth().weight(1f)) { tile.icon() }
+        LiveValue(tile.value)
+        Text(
+            text = tile.label,
+            style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 14.sp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+fun LiveWideCards(tiles: List<IslandLiveCard>, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(SquareGap)) {
+        tiles.forEach { tile ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(CardShape)
+                    .background(briefCardColor(islandAccent()))
+                    .clickable { tile.onClick?.invoke() }
+                    .heightIn(min = WideHeight)
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                tile.icon()
+                Spacer(Modifier.width(12.dp))
+                LiveValue(tile.value)
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    text = tile.label,
+                    style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 14.sp),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiveValue(value: String) {
+    val style = IslandTextStyles.title.copy(fontSize = 28.sp)
+    if (value.isClockTime) {
+        RollingText(value, style = style)
+    } else {
+        Text(value, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -275,6 +275,8 @@ class NetworkPlugin : BaseIslandPlugin() {
             items += IslandItem(
                 key = WIFI_KEY,
                 priority = IslandPriority.NETWORK,
+                inlinePeek = true,
+                compactVisible = false,
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("network.wifi.icon") {
@@ -292,6 +294,7 @@ class NetworkPlugin : BaseIslandPlugin() {
             items += IslandItem(
                 key = AIRPLANE_KEY,
                 priority = IslandPriority.NETWORK,
+                inlinePeek = true,
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("network.airplane.icon") {
@@ -304,6 +307,7 @@ class NetworkPlugin : BaseIslandPlugin() {
             items += IslandItem(
                 key = VPN_KEY,
                 priority = IslandPriority.NETWORK,
+                inlinePeek = true,
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("network.vpn.icon") {

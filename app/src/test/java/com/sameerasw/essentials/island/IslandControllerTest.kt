@@ -7,6 +7,9 @@ import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.model.QueueInfo
+import com.sameerasw.essentials.island.model.SideBubble
+import com.sameerasw.essentials.island.model.SideBubblePriority
+import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.state.Cancellable
 import com.sameerasw.essentials.island.state.DelayScheduler
 import com.sameerasw.essentials.island.state.IslandController
@@ -38,6 +41,8 @@ class IslandControllerTest {
         onDismiss = dismissed,
     )
 
+    private fun IslandItem.withInlinePeek() = asInlinePeek(compact)
+
     private val stage get() = controller.state.value.stage
 
     @Test fun hiddenWithoutItems() = assertEquals(IslandStage.Hidden, stage)
@@ -57,6 +62,78 @@ class IslandControllerTest {
         assertEquals(IslandStage.Line, stage)
         scheduler.runAll()
         assertEquals(IslandStage.Compact, stage)
+    }
+
+    @Test fun inlinePeekTakesOverCompactAndGivesItBack() {
+        controller.setItems("media", listOf(item("media")))
+        controller.setItems("sound", listOf(item("sound", 40).withInlinePeek()))
+        controller.peek("sound", 3000)
+        assertEquals(IslandStage.Compact, stage)
+        assertEquals(setOf("sound"), controller.state.value.arrangement.visibleItems)
+        scheduler.runAll()
+        assertEquals(setOf("media", "sound"), controller.state.value.arrangement.visibleItems)
+    }
+
+    @Test fun inlinePeekWithAnEndSlotStaysWithinTheCellLimit() {
+        val alert = IslandItem(
+            key = "battery",
+            priority = 40,
+            placement = CompactPlacement.Pinned,
+            compact = listOf(CompactCell("battery") {}),
+            line = LineContent(icon = {}, start = "80%", end = "Charging", endSlot = {}),
+            inlinePeek = true,
+        )
+        controller.setItems("battery", listOf(alert))
+        controller.peek("battery", 3000)
+        assertEquals(2, controller.state.value.items.getValue("battery").compact.size)
+    }
+
+    @Test fun inlinePeekShrinksTheSideBubbleToOneIconWhenOutOfRoom() {
+        controller.compactFits = { _, _, leftHub, rightHub, _ -> if (leftHub + rightHub > 0f) null else 0 }
+        val icons = listOf(StackIcon("first") { }, StackIcon("second") { })
+        val notifications = IslandItem(
+            key = "notifications",
+            priority = 10,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("notifications.icon") {}),
+            compactVisible = false,
+            sideBubble = SideBubble(priority = SideBubblePriority.NOTIFICATION, onOpen = {}, icons = icons),
+        )
+        controller.secondaryBubbleEnabled = true
+        controller.setItems("notifications", listOf(notifications))
+        controller.setItems("sound", listOf(item("sound", 40).withInlinePeek()))
+        val before = controller.state.value.sideBubble?.icons?.size
+        controller.peek("sound", 3000)
+        assertEquals(1, controller.state.value.sideBubble?.icons?.size)
+        scheduler.runAll()
+        assertEquals(before, controller.state.value.sideBubble?.icons?.size)
+    }
+
+    @Test fun inlinePeekKeepsItsRelatedChipOutOfTheBubbleUntilItEnds() {
+        controller.secondaryBubbleEnabled = true
+        controller.setBubbledSources(setOf("devices"))
+        controller.setItems("devices", listOf(item("devices.battery"), item("devices", 40).withInlinePeek()))
+        controller.peek("devices", 3000)
+        assertNull(controller.state.value.sideBubble)
+        scheduler.runAll()
+        assertEquals(2, controller.state.value.sideBubble?.icons?.size)
+    }
+
+    @Test fun inlinePeekLeavesTheSideBubbleAloneWhenThereIsRoom() {
+        val icons = listOf(StackIcon("first") { }, StackIcon("second") { })
+        val notifications = IslandItem(
+            key = "notifications",
+            priority = 10,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("notifications.icon") {}),
+            compactVisible = false,
+            sideBubble = SideBubble(priority = SideBubblePriority.NOTIFICATION, onOpen = {}, icons = icons),
+        )
+        controller.compactFits = { _, _, _, _, _ -> 0 }
+        controller.setItems("notifications", listOf(notifications))
+        controller.setItems("sound", listOf(item("sound", 40).withInlinePeek()))
+        controller.peek("sound", 3000)
+        assertEquals(2, controller.state.value.sideBubble?.icons?.size)
     }
 
     @Test fun tapInLineExpands() {

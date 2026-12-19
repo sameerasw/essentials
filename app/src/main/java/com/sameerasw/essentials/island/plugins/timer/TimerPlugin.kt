@@ -8,8 +8,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import com.sameerasw.essentials.island.model.IslandLiveCard
 import com.sameerasw.essentials.island.state.IslandStillness
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
@@ -240,6 +243,7 @@ class TimerPlugin : BaseIslandPlugin() {
                 icon = { TimerGlyph(entry, icon, 24.dp, islandAccent()) },
                 start = label,
                 end = time,
+                counter = true,
             ),
             expanded = ExpandedContent { scope ->
                 val spec = scope.spec
@@ -286,6 +290,14 @@ class TimerPlugin : BaseIslandPlugin() {
             chipLabel = time,
             chipStacked = entry.timers.isNotEmpty(),
             holdsExpanded = entry.ringing,
+            liveCards = entry.timers.mapIndexed { index, timer ->
+                IslandLiveCard(
+                    key = "$key#$index",
+                    icon = { TimerGlyph(entry, icon, 36.dp, islandAccent()) },
+                    value = format(timer.displayMillis()),
+                    label = timer.label ?: label,
+                )
+            },
             bypassLauncherOnly = entry.ringing,
             sourcePackage = entry.packageName,
         )
@@ -293,9 +305,15 @@ class TimerPlugin : BaseIslandPlugin() {
 
     @androidx.compose.runtime.Composable
     private fun TimerList(timers: List<ChronometerTimer>, modifier: Modifier) {
+        val now by produceState(System.currentTimeMillis(), timers) {
+            while (true) {
+                value = System.currentTimeMillis()
+                delay(timers.filter { it.running }.minOfOrNull { msUntilNextSecond(it.displayMillis(value), it.countDown) } ?: 1000L)
+            }
+        }
         Column(modifier.heightIn(max = TIMER_LIST_MAX_HEIGHT).verticalScroll(rememberScrollState())) {
             timers.forEach { timer ->
-                val millis = timer.displayMillis()
+                val millis = timer.displayMillis(now)
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     MarqueeText(
                         timer.label ?: context.getString(if (timer.countDown) R.string.island_timer_default else R.string.island_stopwatch_default),

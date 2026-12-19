@@ -208,6 +208,8 @@ class SoundModePlugin : BaseIslandPlugin() {
             IslandItem(
                 key = ITEM_KEY,
                 priority = IslandPriority.SOUND_MODE,
+                inlinePeek = true,
+                compactVisible = settings.isIslandSoundModeKeepIconEnabled() || !settings.isIslandLineStageEnabled(),
                 placement = CompactPlacement.Dynamic,
                 shake = IslandShake.Once.takeIf {
                     announcing && !showZen && mode == AudioManager.RINGER_MODE_VIBRATE &&
@@ -220,6 +222,7 @@ class SoundModePlugin : BaseIslandPlugin() {
                     icon = { IslandIcon(icon, tint = islandAccent()) },
                     start = title,
                     end = state,
+                    inlineText = title.takeIf { showZen },
                 ),
             ),
         )

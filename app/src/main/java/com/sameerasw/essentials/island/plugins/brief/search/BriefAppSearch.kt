@@ -56,6 +56,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -87,7 +88,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private data class BriefApp(val label: String, val component: ComponentName, val user: UserHandle)
+private data class BriefApp(val label: String, val component: ComponentName, val user: UserHandle) {
+    val id: String get() = "${component.flattenToString()}#${user.hashCode()}"
+}
 
 private object BriefAppsCache {
     @Volatile
@@ -187,15 +190,26 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
     val apps by produceState(BriefAppsCache.apps.orEmpty()) {
         value = withContext(Dispatchers.IO) { loadLaunchableApps(context) }.also { BriefAppsCache.apps = it }
     }
-    val results by remember(apps) {
+    val settings = remember { SettingsRepository(context) }
+    val recentIds = remember { settings.getIslandBriefRecentApps() }
+    val recentLimit = ((LocalConfiguration.current.screenHeightDp / 2 - SEARCH_HEADER_DP) / SEARCH_ROW_DP).coerceIn(1, 5)
+    val results by remember(apps, recentLimit) {
         val labels = apps.map { it.label }
-        derivedStateOf { matchApps(labels, query).map { apps[it] } }
+        val byId = apps.associateBy { it.id }
+        derivedStateOf {
+            if (query.isBlank()) {
+                recentIds.mapNotNull(byId::get).take(recentLimit)
+            } else {
+                matchApps(labels, query).map { apps[it] }
+            }
+        }
     }
     val bubbleAvailable = remember { AppBubble.isAvailable(context) }
     val bubblesByDefault = remember { bubbleAvailable && SettingsRepository(context).isIslandBriefAppSearchBubblesEnabled() }
     fun launch(app: BriefApp, bubble: Boolean = bubblesByDefault) {
         IslandHaptics.button(context)
         keyboard?.hide()
+        settings.addIslandBriefRecentApp(app.id)
         launchBriefApp(context.applicationContext, app, bubble)
         scope.collapse()
     }
@@ -257,6 +271,9 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
         }
     }
 }
+
+private const val SEARCH_HEADER_DP = 130
+private const val SEARCH_ROW_DP = 52
 
 private val grayscale = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
 

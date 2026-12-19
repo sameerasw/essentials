@@ -1906,6 +1906,9 @@
     <string name="diy_import_paste">Paste from clipboard</string>
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Stack individual timers</string>
+    <string name="island_brief_live_activities_title">Live activities</string>
+    <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
+    <string name="island_notif_peek_on_landscape_title">Line peek on landscape</string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
@@ -2120,8 +2123,6 @@
     <string name="island_brief_carousel_last">마지막 선택</string>
     <string name="island_brief_wide_font_title">넓은 시계 글꼴</string>
     <string name="island_brief_translucent_cards_title">반투명 카드</string>
-    <string name="island_brief_square_alone_message">정사각형 카드는 두 개일 때 가장 좋습니다. 하나 더 추가하지 않으면 혼자 표시됩니다.</string>
-    <string name="island_brief_square_save_anyway">그래도 저장</string>
     <string name="island_brief_availability_title">표시 조건</string>
     <string name="island_brief_carousel_hidden_items">숨겨진 항목</string>
     <string name="island_devices_alerts_title">연결 알림을 표시할 기기</string>

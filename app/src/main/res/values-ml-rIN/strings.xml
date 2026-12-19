@@ -1998,6 +1998,9 @@
     <string name="diy_import_paste">Paste from clipboard</string>
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Stack individual timers</string>
+    <string name="island_brief_live_activities_title">Live activities</string>
+    <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
+    <string name="island_notif_peek_on_landscape_title">Line peek on landscape</string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
@@ -2216,8 +2219,6 @@
     <string name="island_brief_carousel_last">അവസാന തിരഞ്ഞെടുപ്പ്</string>
     <string name="island_brief_wide_font_title">വീതിയുള്ള ക്ലോക്ക് ഫോണ്ട്</string>
     <string name="island_brief_translucent_cards_title">അർദ്ധസുതാര്യ കാർഡുകൾ</string>
-    <string name="island_brief_square_alone_message">ചതുര കാർഡുകൾ ജോഡിയായാണ് നല്ലത്. ഒന്നുകൂടി ചേർക്കൂ, അല്ലെങ്കിൽ ഇത് ഒറ്റയ്ക്കാകും.</string>
-    <string name="island_brief_square_save_anyway">എന്നാലും സേവ് ചെയ്യുക</string>
     <string name="island_brief_availability_title">ലഭ്യത</string>
     <string name="island_brief_carousel_hidden_items">മറഞ്ഞ ഇനങ്ങൾ</string>
     <string name="island_devices_alerts_title">കണക്ഷൻ അലേർട്ടുകൾ കാണിക്കേണ്ടവ</string>
