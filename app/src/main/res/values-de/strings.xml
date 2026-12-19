@@ -2053,6 +2053,7 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="island_secondary_bubble_title">Sekundäre Blase</string>
     <string name="island_balance_compact_title">Visuell ausgewogene, kompakte Insel</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Neuronale ausdrucksstarke erweiterte Animationen</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_statusbar_aware_width_title">Statusbar aware width</string>

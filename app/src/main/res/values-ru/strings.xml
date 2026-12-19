@@ -2017,6 +2017,7 @@
     <string name="keep_in_full_screen_title">Держать в полном экране</string>
     <string name="disable_interactions_in_full_screen_title">Отключить жесты в полноэкранном режиме</string>
     <string name="island_balance_compact_title">Визуальная балансировка компактного острова</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Анимация при расширении</string>
     <string name="island_neural_expressive_always_title">Всегда показывать при расширении</string>
     <string name="island_statusbar_aware_width_title">Ширина панели состояния </string>

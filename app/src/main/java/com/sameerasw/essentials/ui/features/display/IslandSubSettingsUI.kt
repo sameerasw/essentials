@@ -836,15 +836,22 @@ fun IslandVisualsSettingsUI(
         IslandPreviewControls()
 
         IslandSettingsSection(R.string.island_section_compact_layout) {
+            val balanceForced = viewModel.isIslandSecondaryBubble.value && viewModel.isIslandSecondaryBubbleSplit.value
+            val balance = balanceForced || viewModel.isIslandBalanceCompact.value
+            val balanceForcedMessage = stringResource(R.string.island_balance_split_unavailable)
+            val context = LocalContext.current
+
             IslandCompactLayoutPreviewCard(
-                balance = viewModel.isIslandBalanceCompact.value,
+                balance = balance,
                 persistentOrder = viewModel.isIslandPersistentOrder.value,
             )
 
             IconToggleItem(
                 iconRes = R.drawable.rounded_format_align_center_24,
                 title = stringResource(R.string.island_balance_compact_title),
-                isChecked = viewModel.isIslandBalanceCompact.value,
+                isChecked = balance,
+                enabled = !balanceForced,
+                onDisabledClick = { Toast.makeText(context, balanceForcedMessage, Toast.LENGTH_SHORT).show() },
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)
                     viewModel.setIslandBalanceCompact(checked)

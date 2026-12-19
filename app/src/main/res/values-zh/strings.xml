@@ -1797,6 +1797,7 @@
     <string name="island_brief_only_title">仅在简报中显示</string>
     <string name="island_swipe_switch_bubbles_title">滑动切换气泡</string>
     <string name="island_balance_compact_title">视觉上居中对齐</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_glow_intensity_title">Glow intensity</string>

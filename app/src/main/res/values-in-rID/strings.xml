@@ -2186,6 +2186,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_font_scale_title">Ukuran font</string>
     <string name="island_animation_speed_title">Kecepatan animasi</string>
     <string name="island_balance_compact_title">Island dengan proporsi seimbang</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_show_glow_title">Aksen kilau pembesaran</string>
     <string name="island_border_outline_dynamic_title">Warna dinamis</string>
     <string name="action_got_it">Ya, Ya Aku paham</string>

@@ -2361,6 +2361,7 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_expanded_offset_y_title">展開時の垂直オフセット</string>
     <string name="island_animation_speed_title">アニメーション速度</string>
     <string name="island_balance_compact_title">視覚的にバランスの取れたコンパクトな Island</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_progressive_blur_title">プログレッシブぼかしアニメーション</string>
     <string name="island_section_icon_color">アイコンの色</string>
     <string name="app_colors_custom">カスタム</string>

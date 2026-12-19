@@ -1997,6 +1997,7 @@
     <string name="diy_share_copied">Copied to clipboard</string>
     <string name="diy_import_paste">Paste from clipboard</string>
     <string name="diy_paste_action_empty">No copied action to paste</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
     <string name="diy_import_clipboard_empty">Clipboard is empty</string>
     <string name="diy_import_sheet_title">Import automation</string>

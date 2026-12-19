@@ -1943,6 +1943,7 @@ Ela também pode acionar o desbloqueio para você. É necessário fornecer a per
     <string name="island_keep_on_landscape_title">manter no modo paisagem</string>
     <string name="island_secondary_bubble_title">bolha segundaria</string>
     <string name="island_balance_compact_title">visual balanceado para um ilha compacto</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_statusbar_aware_width_title">Consciência da largura da barra de status</string>

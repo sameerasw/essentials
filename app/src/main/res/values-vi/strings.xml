@@ -2106,6 +2106,7 @@ Cần có quyền truy cập trợ năng để hiển thị lớp phủ và cầ
     <string name="island_always_gestures_desc">Giữ cho vùng thao tác cử chỉ vẫn khả dụng ngay cả khi island đang ẩn đi </string>
     <string name="island_keep_on_landscape_title">Giữ ở chế độ ngang</string>
     <string name="island_balance_compact_title">Cân bằng trực quan island thu gọn</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Hoạt ảnh Neural Expressive mở rộng </string>
     <string name="island_neural_expressive_always_title">Luôn hiển thị khi mở rộng</string>
     <string name="island_statusbar_aware_width_title">Chiều rộng có tính đến thanh trạng thái</string>
