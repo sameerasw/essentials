@@ -213,6 +213,38 @@ class NotificationsPlugin : BaseIslandPlugin() {
         }
     }
 
+    // Dismissals made in the shade, held back until it closes so they can be undone
+    private class Held(val timestamps: Map<String, Long>, val snooze: Boolean = false, val clearedAll: Boolean = false)
+
+    private val held = ArrayList<Held>()
+
+    private fun isHeld(alert: ActiveNotificationAlert) = held.any { (it.timestamps[alert.key] ?: Long.MIN_VALUE) >= alert.timestamp }
+
+    private fun hold(entry: Held) {
+        held.add(entry)
+        IslandShade.canUndo = true
+        syncShade()
+    }
+
+    private fun commitHeld() {
+        val pending = held.toList()
+        held.clear()
+        IslandShade.canUndo = false
+        pending.forEach { entry ->
+            entry.timestamps.forEach { (key, timestamp) ->
+                // A notification that updated after it was swiped away is new content, so it stays
+                if (alerts.any { it.key == key && it.timestamp > timestamp }) return@forEach
+                if (entry.snooze) {
+                    runCatching { NotificationListener.instance?.snoozeNotification(key, SHADE_SNOOZE_MS) }
+                } else {
+                    NotificationListener.dismissNotification(key)
+                }
+                onRemoved(key)
+            }
+            if (entry.clearedAll) NotificationListener.dismissSilentNotifications()
+        }
+    }
+
     private val shadeHost = object : IslandShadeHost {
         override fun onShadeOpened() {
             cancelTimers()
@@ -221,6 +253,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
         }
 
         override fun onShadeClosed() {
+            commitHeld()
             if (alerts.isNotEmpty()) scheduleTimeout()
         }
 
@@ -228,17 +261,26 @@ class NotificationsPlugin : BaseIslandPlugin() {
             val alert = alerts.firstOrNull { it.key == key } ?: return
             IslandShade.close()
             if (!sendPendingIntent(context, alert.contentIntent)) launchPackage(context, alert.packageName)
-            if (!alert.ongoing && (alert.autoCancel || settings.isIslandNotifForceDismissOnOpen())) dismiss(key)
+            if (!alert.ongoing && (alert.autoCancel || settings.isIslandNotifForceDismissOnOpen())) {
+                NotificationListener.dismissNotification(key)
+                onRemoved(key)
+            }
         }
 
         override fun dismiss(key: String) {
-            NotificationListener.dismissNotification(key)
-            onRemoved(key)
+            val alert = alerts.firstOrNull { it.key == key } ?: return
+            hold(Held(mapOf(key to alert.timestamp)))
         }
 
         override fun snooze(key: String) {
-            runCatching { NotificationListener.instance?.snoozeNotification(key, SHADE_SNOOZE_MS) }
-            onRemoved(key)
+            val alert = alerts.firstOrNull { it.key == key } ?: return
+            hold(Held(mapOf(key to alert.timestamp), snooze = true))
+        }
+
+        override fun undo() {
+            held.removeLastOrNull()
+            IslandShade.canUndo = held.isNotEmpty()
+            syncShade()
         }
 
         override fun runAction(key: String, action: NotificationActionItem) {
@@ -252,11 +294,15 @@ class NotificationsPlugin : BaseIslandPlugin() {
             if (action.pendingIntent != null) NotificationListener.instance?.performNotificationAction(action)
         }
 
-        override fun clearAll() = dismissEverything()
+        override fun clearAll() {
+            val dismissible = alerts.filter { !it.ongoing && !isHeld(it) }
+            if (dismissible.isEmpty()) return
+            hold(Held(dismissible.associate { it.key to it.timestamp }, clearedAll = true))
+        }
     }
 
     private fun shadeGroups(): List<ShadeGroup> {
-        val (priority, others) = alerts.partition { it.ongoing || it.isConversation }
+        val (priority, others) = alerts.filterNot(::isHeld).partition { it.ongoing || it.isConversation }
         val (silent, normal) = others.partition { it.isSilent }
         val top = priority
             .sortedWith(compareByDescending<ActiveNotificationAlert> { it.isConversation }.thenByDescending { it.timestamp })
@@ -323,6 +369,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
 
     override fun onStop() {
         IslandShade.close()
+        held.clear()
         IslandShade.host = null
         if (registered) {
             NotificationListener.removeNotificationAlertListener(listener)

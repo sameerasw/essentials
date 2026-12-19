@@ -525,22 +525,35 @@ private fun ShelfSlot(width: Dp, presence: () -> Float, content: @Composable () 
 }
 
 @Composable
-internal fun ShadeClearAll(top: Dp) {
-    val context = LocalContext.current
-    Box(Modifier.fillMaxWidth().padding(top = top), contentAlignment = Alignment.CenterEnd) {
-        Box(
-            Modifier
-                .height(40.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .clickable {
-                    IslandHaptics.button(context)
-                    IslandShade.host?.clearAll()
-                }
-                .padding(horizontal = 20.dp),
-            contentAlignment = Alignment.Center,
+internal fun ShadeListActions(top: Dp) {
+    Row(Modifier.fillMaxWidth().padding(top = top), verticalAlignment = Alignment.CenterVertically) {
+        AnimatedVisibility(
+            visible = IslandShade.canUndo,
+            enter = fadeIn(IslandMotion.contentIn()),
+            exit = fadeOut(IslandMotion.contentOut()),
         ) {
-            Text(stringResource(R.string.label_clear_all), color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            ShadeButton(stringResource(R.string.screenshot_action_undo)) { IslandShade.host?.undo() }
         }
+        Spacer(Modifier.weight(1f))
+        ShadeButton(stringResource(R.string.label_clear_all)) { IslandShade.host?.clearAll() }
+    }
+}
+
+@Composable
+private fun ShadeButton(label: String, onClick: () -> Unit) {
+    val context = LocalContext.current
+    Box(
+        Modifier
+            .height(40.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable {
+                IslandHaptics.button(context)
+                onClick()
+            }
+            .padding(horizontal = 20.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }

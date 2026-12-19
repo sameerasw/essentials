@@ -41,6 +41,7 @@ interface IslandShadeHost {
     fun open(key: String)
     fun dismiss(key: String)
     fun snooze(key: String)
+    fun undo()
     fun runAction(key: String, action: NotificationActionItem)
     fun clearAll()
 }
@@ -54,6 +55,7 @@ object IslandShade {
     var backGesture by mutableStateOf<Float?>(null)
     var pull by mutableFloatStateOf(0f)
     var elasticity by mutableFloatStateOf(1f)
+    var canUndo by mutableStateOf(false)
     var host: IslandShadeHost? = null
     var onOpenChanged: ((Boolean) -> Unit)? = null
 
