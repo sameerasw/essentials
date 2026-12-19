@@ -132,12 +132,30 @@ android {
         buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "10")
         buildConfigField("boolean", "DEV_BUILD", "false")
 
+        manifestPlaceholders["airsyncBridgePermission"] = "com.sameerasw.permission.ESSENTIALS_AIRSYNC_BRIDGE"
+        manifestPlaceholders["externalControlPermissionGroup"] = "com.sameerasw.essentials.permission-group.EXTERNAL_CONTROL"
+        manifestPlaceholders["externalControlPermission"] = "com.sameerasw.essentials.permission.EXTERNAL_CONTROL"
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         debug {
             buildConfigField("boolean", "DEV_BUILD", "true")
+            val sideBySide =
+                providers
+                    .gradleProperty("sideBySide")
+                    .orNull
+                    ?.let { it.isEmpty() || it.equals("true", ignoreCase = true) } == true
+            if (sideBySide) {
+                applicationIdSuffix = ".debug"
+                manifestPlaceholders["airsyncBridgePermission"] =
+                    "com.sameerasw.essentials.debug.permission.ESSENTIALS_AIRSYNC_BRIDGE"
+                manifestPlaceholders["externalControlPermissionGroup"] =
+                    "com.sameerasw.essentials.debug.permission-group.EXTERNAL_CONTROL"
+                manifestPlaceholders["externalControlPermission"] =
+                    "com.sameerasw.essentials.debug.permission.EXTERNAL_CONTROL"
+            }
         }
 
 //        optimized dev build
