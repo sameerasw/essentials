@@ -229,7 +229,7 @@ object HapticUtil {
         vibrateWithTouchAttributes(vibrator, VibrationEffect.createOneShot(durationMs, amplitude))
     }
 
-    fun performDetachHaptic(context: Context) {
+    fun performDetachHaptic(context: Context, strength: Float = 1f) {
         if (!isAppHapticsEnabled.value) return
         val vibrator = getVibrator(context)
         if (!vibrator.hasVibrator()) return
@@ -240,13 +240,13 @@ object HapticUtil {
             )
         ) {
             val effect = VibrationEffect.startComposition()
-                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, boost(0.85f))
-                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_QUICK_FALL, boost(0.45f))
+                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, boost(0.85f * strength))
+                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_QUICK_FALL, boost(0.45f * strength))
                 .composeBoosted(vibrator)
             vibrateWithTouchAttributes(vibrator, effect)
             return
         }
-        performCustomHaptic(context, 0.85f)
+        performCustomHaptic(context, 0.85f * strength)
     }
 
     fun performRumbleHaptic(context: Context) {
