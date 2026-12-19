@@ -72,7 +72,7 @@ class LiquidField {
                 val frame = withFrameNanos { it }
                 val dt = if (last == 0L) FALLBACK_DT else ((frame - last) / NANOS).coerceAtMost(MAX_DT)
                 last = frame
-            } while (step(dt))
+            } while (step(dt * IslandMotion.liquidSpeed))
         }
     }
 
