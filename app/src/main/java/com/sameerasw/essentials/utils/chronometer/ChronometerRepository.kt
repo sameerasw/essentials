@@ -158,15 +158,21 @@ object ChronometerRepository {
     // Google Recorder posts a custom media-style view with no chronometer extras; `when` is the recording start.
     private const val RECORDER_PACKAGE = "com.google.android.apps.recorder"
     private const val RECORDER_CHANNEL = "Record"
+    private const val DESKCLOCK_PACKAGE = "com.google.android.deskclock"
 
     private fun isRecorderSession(sbn: StatusBarNotification): Boolean =
         sbn.packageName == RECORDER_PACKAGE && sbn.notification.channelId == RECORDER_CHANNEL && sbn.isOngoing
+
+    private fun isDeskClockCustom(sbn: StatusBarNotification): Boolean =
+        sbn.packageName == DESKCLOCK_PACKAGE &&
+            (sbn.notification.bigContentView != null || sbn.notification.contentView != null)
 
     fun isCandidate(sbn: StatusBarNotification): Boolean {
         val n = sbn.notification
         if (isRecorderSession(sbn)) return true
         if (CallNotificationParser.isCall(sbn) || n.category == Notification.CATEGORY_TRANSPORT) return false
         if (n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return false
+        if (isDeskClockCustom(sbn) && !hasProgress(n.extras)) return true
         val chronometer = n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER) || timeMetric(n.extras) != null
         
         return (chronometer && sbn.isOngoing && !hasProgress(n.extras)) || synchronized(this) { tracked.containsKey(sbn.key) }
@@ -181,7 +187,8 @@ object ChronometerRepository {
         val n = sbn.notification
         val extras = n.extras
         val previous = tracked[sbn.key]
-        if (!sbn.isOngoing || hasProgress(extras)) {
+        val deskClock = isDeskClockCustom(sbn)
+        if ((!sbn.isOngoing && !deskClock) || hasProgress(extras)) {
             remove(sbn.key)
             return
         }
@@ -192,8 +199,12 @@ object ChronometerRepository {
         val countDown: Boolean
         val base: Long
         val frozen: Long
-        val custom = if (recorder || n.actions.isNullOrEmpty()) inflateCustom(context, n) else null
+        val custom = if (recorder || deskClock || n.actions.isNullOrEmpty()) inflateCustom(context, n) else null
         val clock = custom?.let { findChronometer(it) }
+        if (deskClock && clock == null) {
+            remove(sbn.key)
+            return
+        }
         if (recorder && clock != null) {
             // The custom view's Chronometer is the real counter; `when` is reset on every pause/resume repost.
             val elapsed = (SystemClock.elapsedRealtime() - clock.base).coerceAtLeast(0L)
@@ -204,6 +215,16 @@ object ChronometerRepository {
                 running -> 0L
                 previous?.running == true -> previous.displayMillis(now)
                 else -> elapsed
+            }
+        } else if (deskClock && clock != null) {
+            val delta = clock.base - SystemClock.elapsedRealtime()
+            running = chronometerStarted(clock) ?: !(hasResumeAction(n.actions) || hasResumeButton(custom))
+            countDown = clock.isCountDown
+            base = now + delta
+            frozen = when {
+                running -> 0L
+                previous?.running == true -> previous.displayMillis(now)
+                else -> parseClockText(clock.text) ?: previous?.frozenMillis ?: (if (countDown) delta else -delta).coerceAtLeast(0L)
             }
         } else if (recorder) {
             running = previous?.running ?: true
@@ -265,6 +286,7 @@ object ChronometerRepository {
             glyph = glyph,
             title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.takeIf { it.isNotBlank() }
                 ?: metric?.label?.takeIf { it.isNotBlank() }
+                ?: custom?.let { customViewTitle(it) }
                 ?: context.getString(R.string.island_recording_default).takeIf { recorder },
             countDown = countDown,
             base = base,
@@ -313,6 +335,32 @@ object ChronometerRepository {
         return resume && !pause
     }
 
+    private fun hasResumeAction(actions: Array<Notification.Action>?): Boolean {
+        val labels = actions.orEmpty().mapNotNull { it.title?.toString()?.lowercase() }
+        val resume = labels.any { l -> RESUME_WORDS.any { l.contains(it) } || l == "start" }
+        val pause = labels.any { it.contains("pause") }
+        return resume && !pause
+    }
+
+    private fun customViewTitle(root: View): String? {
+        var fallback: String? = null
+        fun walk(v: View): String? {
+            if (v is TextView && v !is Chronometer && v.visibility == View.VISIBLE && !v.isClickable) {
+                val text = v.text?.toString()?.trim()?.takeIf { it.isNotBlank() }
+                if (text != null) {
+                    val entry = if (v.id != View.NO_ID) runCatching { v.resources.getResourceEntryName(v.id) }.getOrNull()?.lowercase() else null
+                    if (entry == "state" || entry == "title") return text
+                    if (fallback == null) fallback = text
+                }
+            }
+            if (v is ViewGroup) {
+                for (i in 0 until v.childCount) walk(v.getChildAt(i))?.let { return it }
+            }
+            return null
+        }
+        return walk(root) ?: fallback
+    }
+
     private fun customViewActions(root: View): List<ChronometerAction> {
         val found = ArrayList<ChronometerAction>()
         fun walk(v: View) {
@@ -353,6 +401,11 @@ object ChronometerRepository {
             extras.getCharSequence(Notification.EXTRA_TEXT),
             extras.getCharSequence(Notification.EXTRA_TITLE),
         ).joinToString(" ")
+        return parseClockText(text)
+    }
+
+    private fun parseClockText(text: CharSequence?): Long? {
+        if (text.isNullOrBlank()) return null
         val match = CLOCK_PATTERN.find(text) ?: return null
         val (a, b, c) = match.destructured
         val seconds = if (c.isNotEmpty()) number(a) * 3600 + number(b) * 60 + number(c) else number(a) * 60 + number(b)
