@@ -61,6 +61,7 @@ data class ChronometerEntry(
     val postedAt: Long,
     val timers: List<ChronometerTimer> = emptyList(),
     val fromGroup: Boolean = false,
+    val ringing: Boolean = false,
 ) {
     fun split(): List<ChronometerEntry> =
         if (timers.isEmpty()) {
@@ -82,7 +83,7 @@ data class ChronometerEntry(
 
     // One notification can carry several timers, so the entry follows whichever finishes next
     fun focused(expiredGraceMs: Long, now: Long = System.currentTimeMillis()): ChronometerEntry {
-        val live = timers.filterNot { it.running && it.countDown && now - it.base > expiredGraceMs }
+        val live = timers.filterNot { !ringing && it.running && it.countDown && now - it.base > expiredGraceMs }
         val next = live.filter { it.running }.minByOrNull { if (it.countDown) it.base else Long.MAX_VALUE }
             ?: live.firstOrNull()
             ?: return this
@@ -99,6 +100,7 @@ data class ChronometerEntry(
 
 object ChronometerRepository {
     private const val EXTRA_COUNT_DOWN = "android.chronometerCountDown"
+    private const val RINGING_SLACK_MS = 1_000L
 
     
     private const val EXTRA_METRICS = "android.metrics"
@@ -272,6 +274,7 @@ object ChronometerRepository {
             contentIntent = n.contentIntent,
             postedAt = sbn.postTime,
             timers = timers.takeIf { it.size > 1 }.orEmpty(),
+            ringing = n.category == Notification.CATEGORY_ALARM && countDown && running && base <= now + RINGING_SLACK_MS,
         )
         publish()
     }

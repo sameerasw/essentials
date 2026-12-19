@@ -260,6 +260,7 @@ class IslandController(
         when (request) {
             is PluginRequest.Peek -> peek(request.itemKey, request.durationMs, sticky = request.sticky)
             is PluginRequest.Expand -> {
+                if (expandedKey?.let { it != request.itemKey && holdsExpanded(it) } == true) return
                 expand(request.itemKey, request.sticky)
                 if (expandedKey == request.itemKey) onAutoExpand?.invoke()
             }
@@ -348,6 +349,8 @@ class IslandController(
         clearFocus()
         recompute()
     }
+
+    fun holdsExpanded(itemKey: String): Boolean = allItems(includeBriefOnly = true)[itemKey]?.holdsExpanded == true
 
     fun canExpand(itemKey: String): Boolean = !suppressed && allItems(includeBriefOnly = true)[itemKey]?.expanded != null
 

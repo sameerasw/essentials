@@ -73,6 +73,7 @@ class TimerPlugin : BaseIslandPlugin() {
 
     private var entries: List<ChronometerEntry> = emptyList()
     private val seen = HashSet<String>()
+    private val openedFor = HashMap<String, String>()
     private var observer: Job? = null
     private var ticker: Job? = null
 
@@ -163,7 +164,8 @@ class TimerPlugin : BaseIslandPlugin() {
 
     private fun primary(): ChronometerEntry? {
         val now = System.currentTimeMillis()
-        return entries.filter { it.running && it.countDown }.minByOrNull { it.displayMillis(now) }
+        return entries.firstOrNull { it.ringing }
+            ?: entries.filter { it.running && it.countDown }.minByOrNull { it.displayMillis(now) }
             ?: entries.filter { it.running }.maxByOrNull { it.postedAt }
             ?: entries.maxByOrNull { it.postedAt }
     }
@@ -172,11 +174,12 @@ class TimerPlugin : BaseIslandPlugin() {
         entry.running && entry.countDown && entry.displayMillis() <= URGENT_MS
 
     private fun isExpired(entry: ChronometerEntry): Boolean =
-        entry.running && entry.countDown && System.currentTimeMillis() - entry.base > EXPIRED_GRACE_MS
+        !entry.ringing && entry.running && entry.countDown && System.currentTimeMillis() - entry.base > EXPIRED_GRACE_MS
 
     private fun render() {
         entries = entries.map { it.focused(EXPIRED_GRACE_MS) }
         if (entries.any(::isExpired)) entries = entries.filterNot(::isExpired)
+        closeSilenced()
         val main = primary()
         if (ctx == null || main == null || !settings.isIslandShowTimersEnabled()) {
             publish(null)
@@ -187,11 +190,30 @@ class TimerPlugin : BaseIslandPlugin() {
         } else {
             publish(itemFor(main, entries.size - 1))
         }
+        openRinging()
+    }
+
+    private fun openRinging() {
+        val ringing = entries.firstOrNull { it.ringing && it.key !in openedFor } ?: return
+        val key = itemKey(ringing)
+        ctx?.request?.invoke(PluginRequest.Expand(key, sticky = true))
+        if (ctx?.focusedKey?.invoke() == key) openedFor[ringing.key] = key
+    }
+
+    private fun closeSilenced() {
+        val ringing = entries.filter { it.ringing }.map { it.key }.toSet()
+        val silenced = openedFor.filterKeys { it !in ringing }
+        silenced.forEach { (entryKey, itemKey) ->
+            openedFor.remove(entryKey)
+            if (ctx?.focusedKey?.invoke() == itemKey) ctx?.request?.invoke(PluginRequest.Collapse(itemKey))
+        }
     }
 
     private fun itemFor(entry: ChronometerEntry, more: Int): IslandItem {
         val key = itemKey(entry)
-        val time = if (IslandStillness.isStill && !isUrgent(entry)) {
+        val time = if (entry.ringing) {
+            "-" + format((System.currentTimeMillis() - entry.base).coerceAtLeast(0L))
+        } else if (IslandStillness.isStill && !isUrgent(entry)) {
             IslandStillness.coarse(entry.displayMillis(), entry.countDown)
         } else {
             format(entry.displayMillis())
@@ -263,6 +285,8 @@ class TimerPlugin : BaseIslandPlugin() {
             onOpen = { if (!sendPendingIntent(context, entry.contentIntent)) launchPackage(context, entry.packageName) },
             chipLabel = time,
             chipStacked = entry.timers.isNotEmpty(),
+            holdsExpanded = entry.ringing,
+            bypassLauncherOnly = entry.ringing,
             sourcePackage = entry.packageName,
         )
     }

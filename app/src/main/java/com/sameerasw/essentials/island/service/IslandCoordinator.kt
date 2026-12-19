@@ -1033,7 +1033,8 @@ class IslandCoordinator(
         controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
         controller.keepExpanded = {
             (it == MediaPlugin.ITEM_KEY && settings.isIslandMediaKeepExpandedEnabled()) ||
-                (it == BriefPlugin.ITEM_KEY && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED, false))
+                (it == BriefPlugin.ITEM_KEY && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED, false)) ||
+                controller.holdsExpanded(it)
         }
         applyPreviewRing()
     }
