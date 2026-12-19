@@ -451,10 +451,19 @@ class IslandCoordinator(
     private val applyForegroundPackage = Runnable {
         val packageName = pendingPackage ?: return@Runnable
         if (isTransientPackage(packageName) || foregroundPackage == packageName) return@Runnable
+        if (isExpandedCardOwner(packageName)) {
+            pendingPackage = null
+            return@Runnable
+        }
         foregroundPackage = packageName
         applyOwnerAppHiding()
         onLauncher = packageName in launcherPackages
         applyVisibilityRules()
+    }
+
+    private fun isExpandedCardOwner(packageName: String): Boolean {
+        val state = controller.state.value
+        return state.stage == IslandStage.Expanded && state.focusedKey?.startsWith("$packageName:") == true
     }
 
     fun onForegroundPackage(packageName: String) {

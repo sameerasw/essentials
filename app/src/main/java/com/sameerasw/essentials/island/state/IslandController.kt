@@ -211,6 +211,7 @@ class IslandController(
     private fun allowedByVisibilityRules(group: String, item: IslandItem): Boolean {
         val launcherOk =
             item.bypassLauncherOnly ||
+                item.key == expandedKey ||
                 when (launcherModes[group]) {
                     SettingsRepository.ISLAND_LAUNCHER_HIDE -> !onLauncher
                     SettingsRepository.ISLAND_LAUNCHER_ONLY -> onLauncher
@@ -432,10 +433,10 @@ class IslandController(
                 val visible = items
                     .filter { allowedByVisibilityRules(it.priorityGroup ?: source, it) }
                     .map { item -> chipOverrides[item.priorityGroup ?: source]?.takeIf { it != item.chip }?.let(item::withChip) ?: item }
-                    .filter { !isUpdateOnly(source, it) || it.key in revealTimers }
+                    .filter { !isUpdateOnly(source, it) || it.key in revealTimers || it.key == expandedKey }
                     .filter { includeBriefOnly || it.key == expandedKey || (it.priorityGroup ?: source) !in briefOnlySources }
                 val hideHere = hiddenPackage != null && hiddenSources?.contains(source) != false
-                if (hideHere) visible.filter { it.sourcePackage != hiddenPackage } else visible
+                if (hideHere) visible.filter { it.sourcePackage != hiddenPackage || it.key == expandedKey } else visible
             }
             .map(::inlineBubbleIfDisabled)
             .associateBy { it.key }
