@@ -1,0 +1,472 @@
+package com.sameerasw.essentials.island.ui
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.sameerasw.essentials.R
+import com.sameerasw.essentials.island.model.IslandShade
+import com.sameerasw.essentials.island.model.ShadeEntry
+import com.sameerasw.essentials.island.model.ShadeGroup
+import com.sameerasw.essentials.island.plugins.notifications.rememberTimeAgo
+import kotlinx.coroutines.launch
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+private val OUTER_CORNER = 24.dp
+private val INNER_CORNER = 4.dp
+private val ITEM_GAP = 2.dp
+private val GROUP_GAP = 10.dp
+private val FAN_STEP = 20.dp
+private const val FAN_ITEMS = 6
+
+private const val PREVIEW_LINES = 2
+private const val BLUR_SCRIM = 0.5f
+private const val SOLID_SCRIM = 0.9f
+private val SHEET_CORNER = 32.dp
+
+@Composable
+fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, onExited: () -> Unit) {
+    val open = IslandShade.isOpen
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(open) {
+        progress.animateTo(
+            if (open) 1f else 0f,
+            if (open) IslandMotion.expressiveDefaultSpatial() else IslandMotion.collapseFloat(),
+        )
+        if (!open) onExited()
+    }
+
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val restTop = spec.surfaceTop + spec.compactHeight + 12.dp
+    val restTopPx = with(density) { restTop.toPx() }
+    val cornerPx = with(density) { SHEET_CORNER.toPx() }
+    val blurRadiusPx = with(density) { spec.backdropBlurRadius.toPx() }
+    val blurred = remember { IslandBackdropBlurSupport.status(context) == IslandBackdropBlurSupport.Status.Available }
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    val groups = IslandShade.groups
+    val expandedGroups = remember { mutableStateMapOf<String, Boolean>() }
+    fun presence(): Float = progress.value.coerceIn(0f, 1f)
+    fun travel(): Float = (IslandShade.originPx - restTopPx) * (1f - progress.value)
+    fun sheetTop(): Float = travel().coerceAtLeast(0f)
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .onSizeChanged { size = it }
+            .pointerInput(Unit) { detectTapGestures { IslandShade.close() } },
+    ) {
+        if (blurred) {
+            IslandBackdropBlur(
+                frame = {
+                    IslandVisualFrame(
+                        bounds = Rect(0f, sheetTop(), size.width.toFloat(), size.height + cornerPx),
+                        cornerRadius = cornerPx,
+                        alpha = presence(),
+                        pulse = 0f,
+                        cameraCenter = Offset.Zero,
+                        cameraRadius = 0f,
+                    )
+                },
+                radiusPx = blurRadiusPx,
+                modifier = Modifier.matchParentSize(),
+                radiusScale = ::presence,
+            )
+        }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .drawBehind {
+                    drawRoundRect(
+                        color = Color.Black.copy(alpha = (if (blurred) BLUR_SCRIM else SOLID_SCRIM) * presence()),
+                        topLeft = Offset(0f, sheetTop()),
+                        size = Size(this.size.width, this.size.height - sheetTop() + cornerPx),
+                        cornerRadius = CornerRadius(cornerPx),
+                    )
+                },
+        )
+        Column(
+            Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = restTop - windowTop, bottom = 8.dp, start = 8.dp, end = 8.dp)
+                .width(spec.expandedWidth * spec.expandedScale)
+                .graphicsLayer {
+                    alpha = presence()
+                    translationY = travel()
+                },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).clip(RoundedCornerShape(OUTER_CORNER))) {
+                itemsIndexed(groups, key = { _, group -> group.key }) { index, group ->
+                    val position = index.coerceAtMost(FAN_ITEMS)
+                    Box(
+                        Modifier
+                            .animateItem(
+                                fadeInSpec = IslandMotion.expressiveDefaultEffects(),
+                                placementSpec = IslandMotion.expressiveDefaultSpatial(),
+                                fadeOutSpec = IslandMotion.expressiveFastEffects(),
+                            )
+                            .padding(top = if (index > 0) GROUP_GAP else 0.dp)
+                            .graphicsLayer { translationY = -FAN_STEP.toPx() * position * (1f - progress.value) },
+                    ) {
+                        ShadeGroupCards(
+                            group = group,
+                            expanded = expandedGroups[group.key] == true,
+                            onToggle = { expandedGroups[group.key] = expandedGroups[group.key] != true },
+                        )
+                    }
+                }
+            }
+            ShadeFooter()
+        }
+    }
+}
+
+@Composable
+private fun ShadeFooter() {
+    val context = LocalContext.current
+    Row(
+        Modifier.padding(top = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(ITEM_GAP),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val container = MaterialTheme.colorScheme.surfaceContainerHigh
+        val content = MaterialTheme.colorScheme.onSurface
+        Box(
+            Modifier
+                .height(48.dp)
+                .clip(RoundedCornerShape(OUTER_CORNER, INNER_CORNER, INNER_CORNER, OUTER_CORNER))
+                .background(container)
+                .clickable {
+                    IslandHaptics.button(context)
+                    IslandShade.host?.clearAll()
+                }
+                .padding(horizontal = 20.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(stringResource(R.string.label_clear_all), color = content, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        }
+        Box(
+            Modifier
+                .height(48.dp)
+                .width(56.dp)
+                .clip(RoundedCornerShape(INNER_CORNER, OUTER_CORNER, OUTER_CORNER, INNER_CORNER))
+                .background(container)
+                .clickable {
+                    IslandHaptics.button(context)
+                    IslandShade.close()
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(R.drawable.rounded_keyboard_arrow_up_24), contentDescription = null, tint = content)
+        }
+    }
+}
+
+@Composable
+private fun ShadeGroupCards(group: ShadeGroup, expanded: Boolean, onToggle: () -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        if (group.collapsible) {
+            ShadeGroupHeader(group, expanded, onToggle)
+            AnimatedVisibility(
+                visible = expanded,
+                enter = expandVertically(IslandMotion.expressiveDefaultSpatial()) + fadeIn(IslandMotion.contentIn()),
+                exit = shrinkVertically(IslandMotion.expressiveDefaultSpatial()) + fadeOut(IslandMotion.contentOut()),
+            ) {
+                Column {
+                    group.entries.forEachIndexed { index, entry ->
+                        key(entry.key) {
+                            Box(Modifier.padding(top = ITEM_GAP)) {
+                                ShadeCard(entry, first = false, last = index == group.entries.lastIndex)
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            group.entries.forEachIndexed { index, entry ->
+                key(entry.key) {
+                    Box(Modifier.padding(top = if (index > 0) ITEM_GAP else 0.dp)) {
+                        ShadeCard(entry, first = index == 0, last = index == group.entries.lastIndex)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ShadeGroupHeader(group: ShadeGroup, expanded: Boolean, onToggle: () -> Unit) {
+    val context = LocalContext.current
+    val newest = group.entries.firstOrNull() ?: return
+    val bottom by animateDpAsState(if (expanded) INNER_CORNER else OUTER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeGroupBottom")
+    val corner = bottom.coerceAtLeast(0.dp)
+    fun toggle() {
+        IslandHaptics.button(context)
+        onToggle()
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(OUTER_CORNER, OUTER_CORNER, corner, corner))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable { toggle() }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { newest.icon(36.dp) }
+        Column(Modifier.weight(1f).padding(horizontal = 12.dp).heightIn(min = 32.dp), verticalArrangement = Arrangement.Center) {
+            Text(
+                text = "${newest.appName} · ${group.entries.size}",
+                color = MaterialTheme.colorScheme.onSurface,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            AnimatedVisibility(
+                visible = !expanded,
+                enter = expandVertically(IslandMotion.expressiveDefaultSpatial()) + fadeIn(IslandMotion.contentIn()),
+                exit = shrinkVertically(IslandMotion.expressiveDefaultSpatial()) + fadeOut(IslandMotion.contentOut()),
+            ) {
+                Column {
+                    group.entries.take(PREVIEW_LINES).forEach { entry ->
+                        Text(
+                            text = listOf(entry.title, entry.message).filter { it.isNotBlank() }.joinToString("  "),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+        }
+        ShadeExpandButton(expanded) { toggle() }
+    }
+}
+
+@Composable
+private fun ShadeExpandButton(expanded: Boolean, onClick: () -> Unit) {
+    val arrow by animateFloatAsState(if (expanded) 180f else 0f, IslandMotion.expressiveDefaultSpatial(), label = "shadeArrow")
+    Box(
+        Modifier
+            .size(32.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painterResource(R.drawable.rounded_keyboard_arrow_down_24),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = arrow },
+        )
+    }
+}
+
+@Composable
+private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var expanded by remember { mutableStateOf(false) }
+    var widthPx by remember { mutableIntStateOf(0) }
+    val offset = remember { Animatable(0f) }
+    val height = remember { Animatable(1f) }
+    val top by animateDpAsState(if (first) OUTER_CORNER else INNER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeTop")
+    val bottom by animateDpAsState(if (last) OUTER_CORNER else INNER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeBottom")
+    val shape = RoundedCornerShape(top.coerceAtLeast(0.dp), top.coerceAtLeast(0.dp), bottom.coerceAtLeast(0.dp), bottom.coerceAtLeast(0.dp))
+    val drag = rememberDraggableState { delta ->
+        scope.launch { offset.snapTo(offset.value + if (entry.dismissible) delta else delta * 0.2f) }
+    }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, (placeable.height * height.value.coerceIn(0f, 1f)).roundToInt()) { placeable.place(0, 0) }
+            }
+            .onSizeChanged { widthPx = it.width }
+            .graphicsLayer {
+                translationX = offset.value
+                alpha = if (widthPx > 0) 1f - (abs(offset.value) / widthPx).coerceIn(0f, 1f) else 1f
+            }
+            .draggable(
+                state = drag,
+                orientation = Orientation.Horizontal,
+                onDragStopped = { velocity ->
+                    if (entry.dismissible && (abs(offset.value) > widthPx * 0.4f || abs(velocity) > 2500f)) {
+                        IslandHaptics.commit(context)
+                        offset.animateTo(if (offset.value >= 0f) widthPx.toFloat() else -widthPx.toFloat(), IslandMotion.fling())
+                        height.animateTo(0f, IslandMotion.collapseFloat())
+                        IslandShade.host?.dismiss(entry.key)
+                    } else {
+                        offset.animateTo(0f, IslandMotion.release())
+                    }
+                },
+            )
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable {
+                IslandHaptics.tap(context)
+                IslandShade.host?.open(entry.key)
+            }
+            .animateContentSize(IslandMotion.size)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.Top) {
+            Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { entry.icon(36.dp) }
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                val time = rememberTimeAgo(entry.timestamp)
+                Text(
+                    text = if (first) "${entry.appName} · $time" else time,
+                    color = entry.accent ?: MaterialTheme.colorScheme.primary,
+                    fontSize = 11.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = entry.title,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                val message = if (expanded) entry.fullMessage else entry.message
+                if (message.isNotBlank()) {
+                    Text(
+                        text = message,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        maxLines = if (expanded) 12 else 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            ShadeExpandButton(expanded) {
+                IslandHaptics.button(context)
+                expanded = !expanded
+            }
+        }
+        AnimatedVisibility(
+            visible = expanded && (entry.image != null || entry.actions.isNotEmpty()),
+            enter = fadeIn(IslandMotion.contentIn()) + expandVertically(IslandMotion.expressiveDefaultSpatial()),
+            exit = fadeOut(IslandMotion.contentOut()) + shrinkVertically(IslandMotion.expressiveDefaultSpatial()),
+        ) {
+            ShadeDetails(entry)
+        }
+    }
+}
+
+@Composable
+private fun ShadeDetails(entry: ShadeEntry) {
+    val context = LocalContext.current
+    Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+        entry.image?.let { picture ->
+            val image = remember(picture) { picture.asImageBitmap() }
+            Image(
+                bitmap = image,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().height(160.dp).clip(RoundedCornerShape(16.dp)),
+            )
+        }
+        if (entry.actions.isNotEmpty()) {
+            Row(
+                Modifier.padding(top = 8.dp).horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(ITEM_GAP),
+            ) {
+                entry.actions.forEachIndexed { index, action ->
+                    val start: Dp = if (index == 0) 18.dp else INNER_CORNER
+                    val end: Dp = if (index == entry.actions.lastIndex) 18.dp else INNER_CORNER
+                    Box(
+                        Modifier
+                            .height(36.dp)
+                            .clip(RoundedCornerShape(start, end, end, start))
+                            .background(MaterialTheme.colorScheme.secondaryContainer)
+                            .clickable {
+                                IslandHaptics.button(context)
+                                IslandShade.host?.runAction(entry.key, action)
+                            }
+                            .padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(action.title, color = MaterialTheme.colorScheme.onSecondaryContainer, fontSize = 13.sp, maxLines = 1)
+                    }
+                }
+            }
+        }
+    }
+}

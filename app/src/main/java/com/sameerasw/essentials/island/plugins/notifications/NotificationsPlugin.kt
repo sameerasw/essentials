@@ -4,6 +4,10 @@ import com.sameerasw.essentials.island.model.QueueOverflow
 
 import com.sameerasw.essentials.island.model.QueueInfo
 import com.sameerasw.essentials.island.model.StackIcon
+import com.sameerasw.essentials.island.model.IslandShade
+import com.sameerasw.essentials.island.model.IslandShadeHost
+import com.sameerasw.essentials.island.model.ShadeEntry
+import com.sameerasw.essentials.island.model.ShadeGroup
 import android.content.res.Configuration
 import android.widget.Toast
 import kotlin.math.ceil
@@ -182,8 +186,9 @@ class NotificationsPlugin : BaseIslandPlugin() {
     private var registered = false
     private var autoExpanded = false
 
-    private val timeoutRunnable = Runnable { onTimeout() }
+    private val timeoutRunnable = Runnable { if (!IslandShade.isOpen) onTimeout() }
     private val catchUpRunnable = Runnable {
+        if (IslandShade.isOpen) return@Runnable
         if (ctx?.isContentSuppressed?.invoke() == true) catchUpPaused = true else endSession()
     }
 
@@ -207,7 +212,89 @@ class NotificationsPlugin : BaseIslandPlugin() {
         }
     }
 
+    private val shadeHost = object : IslandShadeHost {
+        override fun onShadeOpened() {
+            cancelTimers()
+            IslandShade.groups = shadeGroups()
+        }
+
+        override fun onShadeClosed() {
+            if (alerts.isNotEmpty()) scheduleTimeout()
+        }
+
+        override fun open(key: String) {
+            val alert = alerts.firstOrNull { it.key == key } ?: return
+            IslandShade.close()
+            if (!sendPendingIntent(context, alert.contentIntent)) launchPackage(context, alert.packageName)
+            if (!alert.ongoing && (alert.autoCancel || settings.isIslandNotifForceDismissOnOpen())) dismiss(key)
+        }
+
+        override fun dismiss(key: String) {
+            NotificationListener.dismissNotification(key)
+            onRemoved(key)
+        }
+
+        override fun runAction(key: String, action: NotificationActionItem) {
+            val alert = alerts.firstOrNull { it.key == key } ?: return
+            HapticUtil.performStrongTickHaptic(context)
+            if (action.isQuickReply) {
+                IslandShade.close()
+                select(alert.key)
+                return
+            }
+            if (action.pendingIntent != null) NotificationListener.instance?.performNotificationAction(action)
+        }
+
+        override fun clearAll() = dismissEverything()
+    }
+
+    private fun shadeGroups(): List<ShadeGroup> =
+        alerts.groupBy { it.packageName to (it.ongoing || it.isConversation) }
+            .entries
+            .sortedWith(
+                compareBy<Map.Entry<Pair<String, Boolean>, List<ActiveNotificationAlert>>> { it.value.minOf(::priorityRank) }
+                    .thenByDescending { group -> group.value.maxOf { it.timestamp } },
+            )
+            .map { (id, members) ->
+                val (pkg, priority) = id
+                ShadeGroup(
+                    key = if (priority) "priority:$pkg" else pkg,
+                    entries = members.sortedByDescending { it.timestamp }.map(::shadeEntry),
+                    collapsible = !priority && members.size >= SHADE_COLLAPSE_COUNT,
+                )
+            }
+
+    private fun shadeEntry(alert: ActiveNotificationAlert): ShadeEntry {
+        val hidden = concealed()
+        val appName = appNameFor(context, alert)
+        val (sender, message) = if (hidden) appName to "" else senderAndMessage(context, alert)
+        val icon = if (hidden && hidesChatPictures()) alert.appIcon ?: alert.icon else alert.chatIcon ?: alert.appIcon ?: alert.icon
+        return ShadeEntry(
+            key = alert.key,
+            appName = appName,
+            title = sender,
+            message = message,
+            fullMessage = if (hidden) "" else alert.expandedText ?: message,
+            timestamp = alert.timestamp,
+            accent = alert.appColor?.let { Color(soften(it)) },
+            image = alert.image.takeUnless { hidden },
+            actions = if (hidden) emptyList() else alert.actions,
+            dismissible = !alert.ongoing,
+            icon = { size -> AlertIcon(alert, icon, size, circle = true) },
+        )
+    }
+
+    private fun syncShade() {
+        if (!IslandShade.isOpen) return
+        if (alerts.isEmpty() || lockedOut()) {
+            IslandShade.close()
+        } else {
+            IslandShade.groups = shadeGroups()
+        }
+    }
+
     override fun onStart() {
+        IslandShade.host = shadeHost
         if (!registered) {
             NotificationListener.addNotificationAlertListener(listener)
             registered = true
@@ -216,6 +303,8 @@ class NotificationsPlugin : BaseIslandPlugin() {
     }
 
     override fun onStop() {
+        IslandShade.close()
+        IslandShade.host = null
         if (registered) {
             NotificationListener.removeNotificationAlertListener(listener)
             registered = false
@@ -306,6 +395,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
     override fun onSuppressionChanged(suppressed: Boolean) {
         val c = ctx ?: return
         if (suppressed) {
+            IslandShade.close()
             if (catchingUp) {
                 c.mainHandler.removeCallbacks(catchUpRunnable)
                 catchUpPaused = true
@@ -398,7 +488,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
         }
         c.mainHandler.removeCallbacks(catchUpRunnable)
         catchingUp = false
-        if (queueEnabled() && showingHere()) {
+        if (IslandShade.isOpen || (queueEnabled() && showingHere())) {
             alerts.addLast(alert)
             while (alerts.size > maxQueue()) {
                 alerts.removeAt(if (currentIndex == 0) 1 else 0)
@@ -676,6 +766,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
     }
 
     private fun render() {
+        syncShade()
         if (copiedKey != null) {
             publish(copiedItem())
             return
@@ -1102,6 +1193,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
         private const val MAX_QUEUE = 20
         private const val HUB_MAX_QUEUE = 200
         private const val AUTO_CELL_ICONS = 4
+        private const val SHADE_COLLAPSE_COUNT = 3
         private const val COPIED_MS = 1_500L
         private const val REPLY_REPOST_WINDOW_MS = 10_000L
 
