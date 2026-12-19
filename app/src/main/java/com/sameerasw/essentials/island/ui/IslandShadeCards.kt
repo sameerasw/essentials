@@ -91,6 +91,7 @@ private val ICON_SIZE = 36.dp
 private const val PREVIEW_LINES = 2
 private const val SHELF_ICONS = 8
 private val DISMISS_DISTANCE = 104.dp
+private val RUMBLE_DEAD_ZONE = 3.dp
 private val SHELF_SLOT = 32.dp
 private val SHELF_REVEAL = 56.dp
 
@@ -245,6 +246,7 @@ private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExp
     val swipe = LocalShadeSwipe.current
     val density = LocalDensity.current
     val thresholdPx = with(density) { DISMISS_DISTANCE.toPx() }
+    val deadZonePx = with(density) { RUMBLE_DEAD_ZONE.toPx() }
     val height = remember { Animatable(1f) }
     val drag = rememberDraggableState { delta -> swipe?.drag(context, delta) }
     Row(
@@ -263,7 +265,7 @@ private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExp
             .draggable(
                 state = drag,
                 orientation = Orientation.Horizontal,
-                onDragStarted = { swipe?.start(entry.key, entry.dismissible, thresholdPx) },
+                onDragStarted = { swipe?.start(entry.key, entry.dismissible, thresholdPx, deadZonePx) },
                 onDragStopped = { velocity ->
                     val active = swipe ?: return@draggable
                     if (!active.detached) active.stopRumble(context)
