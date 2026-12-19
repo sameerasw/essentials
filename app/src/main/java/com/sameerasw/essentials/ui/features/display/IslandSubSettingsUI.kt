@@ -1803,6 +1803,7 @@ fun IslandNotificationSettingsUI(
                         HapticUtil.performVirtualKeyHaptic(view)
                         showSkipChatPicturesSheet = true
                     },
+                    modifier = Modifier.whatsNewSetting("island_notif_skip_chat_pictures"),
                 )
             }
         }

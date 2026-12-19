@@ -9,6 +9,9 @@
 
 package com.sameerasw.essentials.domain.registry
 
+import com.sameerasw.essentials.island.remote.OvercastLink
+import com.sameerasw.essentials.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID
 import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.DIYTabs
@@ -41,6 +44,74 @@ object WhatsNewRegistry {
 
     val releases: Map<String, List<WhatsNewItem>> =
         mapOf(
+            "23.0" to
+                listOf(
+                    WhatsNewItem("Island", "island_entry_live_updates"),
+                    WhatsNewItem("Island", "island_entry_notifications"),
+                    WhatsNewItem("Island", "island_entry_timer"),
+                    WhatsNewItem("Island", "island_entry_media"),
+                    WhatsNewItem("Island", "island_entry_calendar"),
+                    WhatsNewItem("Island", "island_entry_devices"),
+                    WhatsNewItem("Island", "island_brief_enabled"),
+                    WhatsNewItem("Island", "island_apps_section"),
+                    WhatsNewItem("Island", "island_app_pl.nes0x.taskerislandintergration"),
+                    WhatsNewItem("Island", "island_app_${OvercastLink.PACKAGE}"),
+                    WhatsNewItem("Island", "duo_island_combined"),
+                    WhatsNewItem("Duo", "duo_island_combined"),
+                    WhatsNewItem("Duo", "duo_show_when_island_dismissed"),
+                    WhatsNewItem("Quick settings tiles", "qs_tile_ShutUpTileService"),
+                    WhatsNewItem(tabId(DIYTabs.FREEZE)),
+                    WhatsNewItem(MODES),
+                    WhatsNewItem(DIY, "diy_action_ExternalApp"),
+                    WhatsNewItem(DIY, "diy_action_ClearRecents"),
+                    WhatsNewItem(DIY, "diy_action_TurnOnBluetooth"),
+                    WhatsNewItem(DIY, "diy_action_TurnOffBluetooth"),
+                    WhatsNewItem(DIY, "diy_action_ToggleBluetooth"),
+                    WhatsNewItem("Island", CONFIG_SHARE),
+                    WhatsNewItem("Duo", CONFIG_SHARE),
+                    WhatsNewItem("Statusbar icons", CONFIG_SHARE),
+                    WhatsNewItem("Island"),
+                    WhatsNewItem("Island", "island_devices_alerts"),
+                    WhatsNewItem("Island", "island_timer_options_island_timers_peek_on_start_title"),
+                    WhatsNewItem("Island", "island_timer_options_island_timers_stack_title"),
+                    WhatsNewItem("Island", "island_show_in_bubble"),
+                    WhatsNewItem("Island", "island_brief_only"),
+                    WhatsNewItem(ISLAND_PLACEMENT_FEATURE_ID, "island_carousel_scale"),
+                    WhatsNewItem(ISLAND_PLACEMENT_FEATURE_ID, "island_move_live_activities"),
+                    WhatsNewItem(ISLAND_PLACEMENT_FEATURE_ID, "island_live_order_picker"),
+                    WhatsNewItem(ISLAND_VISUALS_FEATURE_ID, "island_shadow"),
+                    WhatsNewItem(ISLAND_INTERACTIONS_FEATURE_ID, "island_swipe_switch_bubbles"),
+                    WhatsNewItem(ISLAND_INTERACTIONS_FEATURE_ID, "island_always_gestures_portrait_only"),
+                    WhatsNewItem(ISLAND_NOTIFICATIONS_FEATURE_ID, "island_notif_show_time"),
+                    WhatsNewItem(ISLAND_NOTIFICATIONS_FEATURE_ID, "island_notif_peek_on_landscape"),
+                    WhatsNewItem(ISLAND_NOTIFICATIONS_FEATURE_ID, "island_notif_expand_apps"),
+                    WhatsNewItem(ISLAND_NOTIFICATIONS_FEATURE_ID, "island_notif_skip_chat_pictures"),
+                    WhatsNewItem(ISLAND_MEDIA_FEATURE_ID),
+                    WhatsNewItem(ISLAND_MEDIA_FEATURE_ID, "island_media_player_style"),
+                    WhatsNewItem(ISLAND_MEDIA_FEATURE_ID, "island_media_keep_expanded"),
+                    WhatsNewItem(ISLAND_MEDIA_FEATURE_ID, "island_media_buttons_title"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_translucent_cards"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_wide_font"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_keep_expanded"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_app_search"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_app_search_bubbles"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_carousel_prefers"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_wifi_name"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_phone_battery"),
+                    WhatsNewItem(ISLAND_BRIEF_FEATURE_ID, "island_brief_section_order"),
+                    WhatsNewItem("Duo", "duo_shadow"),
+                    WhatsNewItem("Duo", "duo_adaptive_contrast"),
+                    WhatsNewItem("Duo", "duo_island_combine_mode"),
+                    WhatsNewItem("Media chip"),
+                    WhatsNewItem("Watch", "watch_updates"),
+                    WhatsNewItem("Freeze", "freeze_save_last_selection_title"),
+                    WhatsNewItem("Shut-Up!"),
+                    WhatsNewItem("LiveWallpaper", "live_wallpaper_loop"),
+                    WhatsNewItem(DIY),
+                    WhatsNewItem(SETTINGS, AppSettingsRegistry.MARQUEE_SPEED),
+                    WhatsNewItem(SETTINGS, "force_mobile_layout"),
+                ),
             "22.1" to
                 listOf(
                     WhatsNewItem(LiveUpdatesNotifier.FEATURE_ID),

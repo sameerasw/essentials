@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.features.display
 
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import androidx.compose.runtime.key
 import androidx.compose.material3.IconButton
 import com.sameerasw.essentials.translation.TranslatableText
@@ -611,7 +612,10 @@ fun IslandSettingsUI(
                                     providerVersion++
                                 },
                                 onSettingsClick = { providerOptionsFor = provider.packageName to provider.label },
-                                modifier = Modifier.highlight("island_provider_show_on_update", highlightSetting),
+                                modifier =
+                                    Modifier
+                                        .whatsNewSetting("island_app_${provider.packageName}", "Island")
+                                        .highlight("island_provider_show_on_update", highlightSetting),
                             )
                         }
                     }
@@ -623,7 +627,9 @@ fun IslandSettingsUI(
                 val presence = groups.mapNotNull { presenceMap[it] }.let { found ->
                     found.firstOrNull { it == IslandPresence.Shown } ?: found.firstOrNull()
                 }
-                CompositionLocalProvider(LocalIconToggleStatus provides { IslandPresenceDot(presence) }) { renderEntryBody(entryId, handle) }
+                Box(modifier = Modifier.whatsNewSetting("island_entry_$entryId", "Island")) {
+                    CompositionLocalProvider(LocalIconToggleStatus provides { IslandPresenceDot(presence) }) { renderEntryBody(entryId, handle) }
+                }
             }
             renderEntry("calls", null)
             ReorderableColumn(

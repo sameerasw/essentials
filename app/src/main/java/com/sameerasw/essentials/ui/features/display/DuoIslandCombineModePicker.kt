@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.features.display
 
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -38,7 +39,7 @@ fun DuoIslandCombineModePicker(viewModel: MainViewModel) {
             onItemSelected = { viewModel.setDuoIslandCombinedMode(it) },
             labelProvider = { if (it == SettingsRepository.DUO_ISLAND_COMBINED_MODE_DYNAMIC) dynamicLabel else singleLabel },
             title = R.string.duo_island_combine_mode_title,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().whatsNewSetting("duo_island_combine_mode", "Duo"),
         )
     }
 }

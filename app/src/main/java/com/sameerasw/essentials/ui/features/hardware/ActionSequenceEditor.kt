@@ -9,6 +9,10 @@
 
 package com.sameerasw.essentials.ui.features.system
 
+import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
+import com.sameerasw.essentials.ui.state.WhatsNewState
+import com.sameerasw.essentials.ui.modifiers.whatsNewGlow
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -842,6 +846,9 @@ private fun RemapAddActionItem(
     }
 }
 
+private val Action.whatsNewKey: String
+    get() = "diy_action_${this::class.java.simpleName}"
+
 @Composable
 private fun RemapAddActionSheet(
     screenOnOnly: Boolean,
@@ -882,12 +889,18 @@ private fun RemapAddActionSheet(
                         expandedActionCategory =
                             if (expandedActionCategory == category.titleRes) null else category.titleRes
                     },
+                    modifier =
+                        Modifier.whatsNewGlow(
+                            expandedActionCategory != category.titleRes &&
+                                category.actions.any { WhatsNewState.isNewSetting(WhatsNewRegistry.DIY, it.whatsNewKey) },
+                        ),
                 ) {
                     category.actions.forEach { action ->
                         Row(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
+                                    .whatsNewSetting(action.whatsNewKey, WhatsNewRegistry.DIY)
                                     .clickable {
                                         HapticUtil.performUIHaptic(view)
                                         onActionPicked(action)

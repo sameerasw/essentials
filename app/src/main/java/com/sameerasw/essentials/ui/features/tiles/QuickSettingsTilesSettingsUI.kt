@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.features.system
 
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import android.app.Activity
 import android.app.StatusBarManager
 import android.content.ComponentName
@@ -311,6 +312,7 @@ fun QuickSettingsTilesSettingsUI(
                                 Modifier
                                     .weight(1f)
                                     .linkKey("qs_tile_${tile.serviceClass.simpleName}")
+                                    .whatsNewSetting("qs_tile_${tile.serviceClass.simpleName}", "Quick settings tiles")
                                     .highlight(
                                         highlightSetting == "qs_tile_${tile.serviceClass.simpleName}" ||
                                             highlightSetting.equals(

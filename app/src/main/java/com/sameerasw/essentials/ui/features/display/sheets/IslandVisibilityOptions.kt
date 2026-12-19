@@ -115,7 +115,7 @@ fun IslandVisibilityOptions(
                     briefOnly = it
                     settings.setIslandBriefOnly(entryId, it)
                 },
-                modifier = Modifier.highlight("island_visibility_${entryId}_island_brief_only_title"),
+                modifier = Modifier.highlight("island_visibility_${entryId}_island_brief_only_title").whatsNewSetting("island_brief_only", "Island"),
             )
         }
         val bubbleSource = entryChipGroup(entryId)
@@ -131,7 +131,7 @@ fun IslandVisibilityOptions(
                     bubbled = it
                     settings.setIslandShowInBubble(bubbleSource, it)
                 },
-                modifier = Modifier.highlight("island_visibility_${entryId}_island_show_in_bubble_title"),
+                modifier = Modifier.highlight("island_visibility_${entryId}_island_show_in_bubble_title").whatsNewSetting("island_show_in_bubble", "Island"),
             )
         }
         if (showChip) {

@@ -1542,7 +1542,9 @@ fun SettingsContent(
 
                 com.sameerasw.essentials.ui.components.WhatsNewToggleItem()
 
-                com.sameerasw.essentials.ui.components.ForceMobileLayoutToggleItem()
+                com.sameerasw.essentials.ui.components.ForceMobileLayoutToggleItem(
+                    modifier = Modifier.whatsNewSetting("force_mobile_layout", WhatsNewRegistry.SETTINGS),
+                )
 
                 Column(
                     modifier =

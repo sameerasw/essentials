@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.ui.features.display.sheets
 
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothManager
 import android.content.Context
@@ -42,7 +43,7 @@ internal fun IslandDeviceAlertOptions() {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 8.dp),
     )
-    RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+    RoundedCardContainer(modifier = Modifier.whatsNewSetting("island_devices_alerts", "Island"), spacing = 2.dp, cornerRadius = 24.dp) {
         devices.forEach { device ->
             IconToggleItem(
                 iconRes = BluetoothDeviceIcons.resolve(context, device.address, device.name),
