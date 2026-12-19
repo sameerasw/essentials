@@ -15,6 +15,18 @@ Architecture conventions, state management patterns, UI component reuse and serv
 4. **Target Branch**: Ensure all branches and pull requests are based on and targeted to merge back into **`develop`**.
 5. **Shizuku / Root**: Many privileged features require [Shizuku](https://shizuku.rikka.app/) or Root for testing on your device or emulator.
 
+### Side-by-Side Debug Builds (Optional)
+
+If you already have the signed release build installed and want to test a debug build without uninstalling it or losing data, pass `-PsideBySide`:
+
+```bash
+./gradlew :app:installDebug -PsideBySide
+```
+
+This switches the debug package ID to `com.sameerasw.essentials.debug` and scopes the custom permission names in `AndroidManifest.xml` via `manifestPlaceholders` so both apps install side-by-side. You can also set `sideBySide=true` in your local `~/.gradle/gradle.properties` to keep it enabled in Android Studio.
+
+Default debug builds (without `-PsideBySide`) and all release builds keep the original `com.sameerasw.essentials` package ID and permission names unchanged (including `com.sameerasw.permission.ESSENTIALS_AIRSYNC_BRIDGE`).
+
 ---
 
 ## Core Architectural & Development Principles
