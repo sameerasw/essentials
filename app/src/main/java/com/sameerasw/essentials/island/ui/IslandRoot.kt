@@ -1002,7 +1002,9 @@ private fun IslandRootContent(
     val queueShown = (stage == IslandStage.Expanded || (stage == IslandStage.Line && !spec.queueInline)) && pillWanted
     var lastFullStack by remember { mutableStateOf(emptyList<StackIcon>()) }
     var lastBriefMore by remember { mutableStateOf(emptyList<BriefCarouselItem>()) }
+    var lastBriefPill by remember { mutableStateOf(false) }
     if (pillWanted) {
+        lastBriefPill = stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY
         lastFullStack = fullStack
         lastBriefMore = briefMore
     }
@@ -1327,7 +1329,7 @@ private fun IslandRootContent(
                         )
                     }
                     val shadow = Modifier.pillShadow(spec, { shadowAccent }, { shadowFactor.value * shadowPresence() }, { shadowIntensity.value })
-                    if (lastBriefMore.isEmpty()) {
+                    if (!lastBriefPill) {
                         stackPill(slot.then(shadow))
                     } else {
                         Box(slot) {

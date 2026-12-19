@@ -4,21 +4,23 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
-import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,6 +33,7 @@ import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.island.ui.components.islandSectionBackground
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 internal class BriefCarouselItem(
     val key: String,
@@ -41,36 +44,35 @@ internal class BriefCarouselItem(
 
 private val PillWidth = 96.dp
 private val PillGap = 6.dp
+private const val SETTLE_MS = 350L
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BriefItemsCarousel(
     entries: List<BriefCarouselItem>,
     height: Dp,
     modifier: Modifier = Modifier,
 ) {
-    BoxWithConstraints(modifier.fillMaxWidth().height(height)) {
-        val fits = PillWidth * entries.size + PillGap * (entries.size - 1).coerceAtLeast(0) <= maxWidth
-        if (fits) {
-            Row(
-                Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.spacedBy(PillGap, Alignment.CenterHorizontally),
-            ) {
-                entries.forEach { entry -> CarouselPill(entry, Modifier.width(PillWidth).fillMaxHeight()) }
-            }
-        } else {
-            val state = rememberCarouselState { entries.size }
-            HorizontalMultiBrowseCarousel(
-                state = state,
-                modifier = Modifier.fillMaxSize(),
-                preferredItemWidth = PillWidth,
-                itemSpacing = PillGap,
-                contentPadding = PaddingValues(0.dp),
-            ) { index ->
-                CarouselPill(entries[index], Modifier.fillMaxSize().maskClip(RoundedCornerShape(50)))
-            }
+    LazyRow(
+        modifier = modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(50)),
+        horizontalArrangement = Arrangement.spacedBy(PillGap, Alignment.CenterHorizontally),
+    ) {
+        items(entries, key = { it.key }) { entry ->
+            CarouselPill(entry, Modifier.animateItem().width(PillWidth).fillMaxHeight())
         }
     }
+}
+
+@Composable
+internal fun rememberSettledItems(entries: List<BriefCarouselItem>): List<BriefCarouselItem> {
+    val latest = entries.distinctBy { it.key }
+    var settled by remember { mutableStateOf(latest) }
+    val current by rememberUpdatedState(latest)
+    LaunchedEffect(latest.map { it.key }) {
+        delay(SETTLE_MS)
+        settled = current
+    }
+    val live = latest.associateBy { it.key }
+    return settled.map { live[it.key] ?: it }
 }
 
 @Composable
