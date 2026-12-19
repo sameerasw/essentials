@@ -2470,6 +2470,8 @@
     <string name="diy_share_copy">نسخ</string>
     <string name="diy_share_copied">تم النسخ إلى الحافظة</string>
     <string name="diy_import_paste">لصق من الحافظة</string>
+    <string name="diy_paste_action_empty">No copied action to paste</string>
+    <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
     <string name="diy_import_clipboard_empty">الحافظة فارغة</string>
     <string name="diy_import_sheet_title">استيراد أتمتة</string>
     <string name="diy_import_action">استيراد</string>

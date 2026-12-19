@@ -46,6 +46,8 @@ import com.sameerasw.essentials.ui.core.sheets.SoundModeSettingsSheet
 import com.sameerasw.essentials.ui.features.audio.sheets.SetModeSettingsSheet
 import com.sameerasw.essentials.ui.features.apps.sheets.KeyboardSelectionSheet
 import com.sameerasw.essentials.ui.features.audio.sheets.SetVolumeSettingsSheet
+import com.sameerasw.essentials.ui.features.automation.components.ActionPickerHeader
+import com.sameerasw.essentials.ui.features.automation.components.copyAction
 import com.sameerasw.essentials.ui.features.automation.sheets.ExternalAppSettingsSheet
 import com.sameerasw.essentials.ui.features.system.LikeSongSettingsSheet
 import com.sameerasw.essentials.ui.features.system.RemapActionItem
@@ -134,12 +136,26 @@ fun GestureActionPickerSheet(
                     .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                TranslatableText(
-                    stringResId = R.string.duo_action_pick_title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+                ActionPickerHeader(
+                    categories = remember { ActionRegistry.getCategories() },
+                    onPaste = { action ->
+                        showPicker = false
+                        onActionSelected(action)
+                        val missing = getMissingPermissionsHelper(action)
+                        if (missing.isNotEmpty()) {
+                            permissionKeysToShow = missing
+                            permissionFeatureTitle = action.title
+                            showPermissionSheet = true
+                        }
+                    },
+                ) {
+                    TranslatableText(
+                        stringResId = R.string.duo_action_pick_title,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
 
                 RoundedCardContainer(spacing = 2.dp) {
                     RemapActionItem(
@@ -214,6 +230,11 @@ fun GestureActionPickerSheet(
                                     if (missing.isNotEmpty()) {
                                         showMissingPermissionSheet()
                                     }
+                                },
+                                onCopyClick = { copyAction(context, resolvedAction) },
+                                onRemoveClick = {
+                                    showPicker = false
+                                    onActionSelected(null)
                                 },
                                 onSettingsClick = {
                                     showPicker = false

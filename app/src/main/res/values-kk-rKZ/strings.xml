@@ -2494,6 +2494,8 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="diy_share_copy">Көшіру</string>
     <string name="diy_share_copied">Алмасу буферіне көшірілді</string>
     <string name="diy_import_paste">Алмасу буферінен қою</string>
+    <string name="diy_paste_action_empty">No copied action to paste</string>
+    <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
     <string name="diy_import_clipboard_empty">Алмасу буфері бос</string>
     <string name="diy_import_sheet_title">Автоматтандыруды импорттау</string>
     <string name="diy_import_action">Импорттау</string>

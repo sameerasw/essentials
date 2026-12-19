@@ -12,11 +12,14 @@ package com.sameerasw.essentials.ui.features.system
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -68,6 +71,9 @@ import com.sameerasw.essentials.ui.core.sheets.SoundModeSettingsSheet
 import com.sameerasw.essentials.ui.features.apps.sheets.KeyboardSelectionSheet
 import com.sameerasw.essentials.ui.features.audio.sheets.SetModeSettingsSheet
 import com.sameerasw.essentials.ui.features.audio.sheets.SetVolumeSettingsSheet
+import com.sameerasw.essentials.ui.features.automation.components.ActionContextMenu
+import com.sameerasw.essentials.ui.features.automation.components.ActionPickerHeader
+import com.sameerasw.essentials.ui.features.automation.components.copyAction
 import com.sameerasw.essentials.ui.features.automation.sheets.ExternalAppSettingsSheet
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
@@ -338,6 +344,13 @@ fun ActionSequenceEditor(
                 } else if (action.isConfigurable) {
                     openActionSettings(newIndex, action)
                 }
+            },
+            onActionPasted = { action ->
+                showAddActionSheet = false
+                rowIds.add(rowIdCounter.getAndIncrement())
+                updateActions(actions + action)
+                val missing = getMissingPermissionsHelper(action)
+                if (missing.isNotEmpty()) showMissingPermissionSheet(action, missing)
             },
         )
     }
@@ -698,6 +711,7 @@ private fun RemapSequenceItem(
     onRemove: () -> Unit,
 ) {
     val view = LocalView.current
+    val context = LocalContext.current
     val title =
         stringResource(action.title).let { baseTitle ->
             when {
@@ -707,85 +721,90 @@ private fun RemapSequenceItem(
                 else -> baseTitle
             }
         }
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(
-                    color =
-                        if (isDragging) {
-                            MaterialTheme.colorScheme.surfaceContainerHighest
-                        } else {
-                            MaterialTheme.colorScheme.surfaceBright
+    var showMenu by remember { mutableStateOf(false) }
+
+    Box {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .background(
+                        color =
+                            if (isDragging) {
+                                MaterialTheme.colorScheme.surfaceContainerHighest
+                            } else {
+                                MaterialTheme.colorScheme.surfaceBright
+                            },
+                        shape = RoundedCornerShape(MaterialTheme.shapes.extraSmall.bottomEnd),
+                    ).combinedClickable(
+                        onClick = {},
+                        onLongClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            showMenu = true
                         },
-                    shape = RoundedCornerShape(MaterialTheme.shapes.extraSmall.bottomEnd),
-                ).padding(start = 4.dp, top = 4.dp, bottom = 4.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        if (showOrder) {
+                    ).padding(start = 4.dp, top = 4.dp, bottom = 4.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (showOrder) {
+                Icon(
+                    painter = painterResource(id = R.drawable.rounded_drag_handle_24),
+                    contentDescription = stringResource(R.string.content_desc_drag_reorder),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier =
+                        dragHandleModifier
+                            .padding(8.dp)
+                            .size(24.dp),
+                )
+
+                Text(
+                    text = position.toString(),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            } else {
+                Spacer(modifier = Modifier.size(8.dp))
+            }
+
             Icon(
-                painter = painterResource(id = R.drawable.rounded_drag_handle_24),
-                contentDescription = stringResource(R.string.content_desc_drag_reorder),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier =
-                    dragHandleModifier
-                        .padding(8.dp)
-                        .size(24.dp),
+                painter = painterResource(id = action.icon),
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+                tint = MaterialTheme.colorScheme.primary,
             )
 
             Text(
-                text = position.toString(),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+                color = MaterialTheme.colorScheme.onSurface,
             )
-        } else {
-            Spacer(modifier = Modifier.size(8.dp))
-        }
 
-        Icon(
-            painter = painterResource(id = action.icon),
-            contentDescription = null,
-            modifier = Modifier.size(24.dp),
-            tint = MaterialTheme.colorScheme.primary,
-        )
-
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-
-        if (hasSettings) {
-            IconButton(
-                onClick = {
-                    HapticUtil.performUIHaptic(view)
-                    onSettingsClick()
-                },
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.rounded_settings_24),
-                    contentDescription = stringResource(R.string.content_desc_settings),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
+            if (hasSettings) {
+                IconButton(
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        onSettingsClick()
+                    },
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.rounded_settings_24),
+                        contentDescription = stringResource(R.string.content_desc_settings),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
         }
 
-        IconButton(
-            onClick = {
-                HapticUtil.performVirtualKeyHaptic(view)
-                onRemove()
-            },
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.rounded_close_24),
-                contentDescription = stringResource(R.string.action_remove),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        ActionContextMenu(
+            expanded = showMenu,
+            onDismiss = { showMenu = false },
+            onCopy = { copyAction(context, action) },
+            onRemove = onRemove,
+        )
     }
 }
 
@@ -829,6 +848,7 @@ private fun RemapAddActionSheet(
     categories: List<ActionRegistry.ActionCategory>?,
     onDismiss: () -> Unit,
     onActionPicked: (Action) -> Unit,
+    onActionPasted: (Action) -> Unit,
 ) {
     val view = LocalView.current
     val actionCategories =
@@ -845,11 +865,13 @@ private fun RemapAddActionSheet(
                     .padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            TranslatableText(
-                stringResId = R.string.button_remap_add_action,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(start = 16.dp),
-            )
+            ActionPickerHeader(categories = actionCategories, onPaste = onActionPasted) {
+                TranslatableText(
+                    stringResId = R.string.button_remap_add_action,
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(start = 16.dp),
+                )
+            }
 
             actionCategories.forEach { category ->
                 CategoryExpandableSection(

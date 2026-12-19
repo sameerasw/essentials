@@ -41,6 +41,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.features.automation.components.ActionPickerHeader
+import com.sameerasw.essentials.ui.features.automation.components.copyAction
 import com.sameerasw.essentials.ui.features.display.sheets.IslandShadowOptionsBottomSheet
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.diy.Action
@@ -991,12 +993,26 @@ fun DuoSettingsUI(
                     .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                TranslatableText(
-                    stringResId = R.string.duo_action_pick_title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+                ActionPickerHeader(
+                    categories = remember { ActionRegistry.getCategories() },
+                    onPaste = { action ->
+                        applyActionForGesture(currentGesture, action)
+                        pickingActionForGesture = null
+                        val missing = getMissingPermissionsHelper(action)
+                        if (missing.isNotEmpty()) {
+                            permissionKeysToShow = missing
+                            permissionFeatureTitle = action.title
+                            showPermissionSheet = true
+                        }
+                    },
+                ) {
+                    TranslatableText(
+                        stringResId = R.string.duo_action_pick_title,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
 
                 RoundedCardContainer(spacing = 2.dp) {
                     RemapActionItem(
@@ -1073,6 +1089,11 @@ fun DuoSettingsUI(
                                     if (missing.isNotEmpty()) {
                                         showMissingPermissionSheet()
                                     }
+                                },
+                                onCopyClick = { copyAction(context, resolvedAction) },
+                                onRemoveClick = {
+                                    applyActionForGesture(currentGesture, null)
+                                    pickingActionForGesture = null
                                 },
                                 onSettingsClick = {
                                     activeConfigGesture = currentGesture
