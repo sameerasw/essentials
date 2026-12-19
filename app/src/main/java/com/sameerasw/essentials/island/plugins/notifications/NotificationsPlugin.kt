@@ -249,6 +249,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
         override fun onShadeOpened() {
             cancelTimers()
             IslandShade.elasticity = settings.getIslandNotifDismissElasticity()
+            IslandShade.tapToExpand = settings.isIslandNotifTapToExpandEnabled()
             IslandShade.groups = shadeGroups()
         }
 

@@ -371,6 +371,7 @@ class MainViewModel : ViewModel() {
     val isIslandNotifHubGroupByApps = mutableStateOf(false)
     val islandNotifDismissElasticity = mutableFloatStateOf(1f)
     val isIslandNotifDismissalUndo = mutableStateOf(true)
+    val isIslandNotifTapToExpand = mutableStateOf(false)
     val isIslandNotifForceDismissOnOpen = mutableStateOf(false)
     val isIslandNotifHubPreferChatPictures = mutableStateOf(true)
     val islandNotifHubOrder = mutableStateOf(SettingsRepository.ISLAND_NOTIF_HUB_ORDER_DYNAMIC)
@@ -1111,6 +1112,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NOTIF_HUB_GROUP ->
                         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_TAP_TO_EXPAND ->
+                        isIslandNotifTapToExpand.value = settingsRepository.isIslandNotifTapToExpandEnabled()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_DISMISSAL_UNDO ->
                         isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
@@ -2744,6 +2748,7 @@ class MainViewModel : ViewModel() {
         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
         islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
         isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
+        isIslandNotifTapToExpand.value = settingsRepository.isIslandNotifTapToExpandEnabled()
         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
         isIslandNotifHubPreferChatPictures.value = settingsRepository.isIslandNotifHubPreferChatPictures()
         islandNotifHubOverflow.value = settingsRepository.getIslandNotifHubOverflow()
@@ -6540,6 +6545,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifHubGroupByApps(enabled: Boolean) {
         isIslandNotifHubGroupByApps.value = enabled
         settingsRepository.setIslandNotifHubGroupByApps(enabled)
+    }
+
+    fun setIslandNotifTapToExpand(enabled: Boolean) {
+        isIslandNotifTapToExpand.value = enabled
+        settingsRepository.setIslandNotifTapToExpandEnabled(enabled)
     }
 
     fun setIslandNotifDismissalUndo(enabled: Boolean) {

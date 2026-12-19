@@ -12,6 +12,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -284,9 +285,14 @@ private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExp
             .roundAtListEdges()
             .clip(animatedShape(entry.key, first, last))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable {
+            .combinedClickable(
+                onLongClick = {
+                    IslandHaptics.longPress(context)
+                    if (IslandShade.tapToExpand) IslandShade.host?.open(entry.key) else expanded = !expanded
+                },
+            ) {
                 IslandHaptics.tap(context)
-                IslandShade.host?.open(entry.key)
+                if (IslandShade.tapToExpand) expanded = !expanded else IslandShade.host?.open(entry.key)
             }
             .animateContentSize(IslandMotion.size)
             .padding(horizontal = 16.dp, vertical = 14.dp),

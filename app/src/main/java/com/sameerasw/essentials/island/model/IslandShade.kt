@@ -57,6 +57,7 @@ object IslandShade {
     var pull by mutableFloatStateOf(0f)
     var elasticity by mutableFloatStateOf(1f)
     var undoCount by mutableIntStateOf(0)
+    var tapToExpand by mutableStateOf(false)
     var host: IslandShadeHost? = null
     var onOpenChanged: ((Boolean) -> Unit)? = null
 
