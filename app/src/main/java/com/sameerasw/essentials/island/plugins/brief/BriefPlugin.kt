@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.island.plugins.brief
 
+import androidx.compose.ui.layout.Placeable
 import com.sameerasw.essentials.island.model.IslandLiveCard
 import com.sameerasw.essentials.island.remote.LiveWideCards
 import com.sameerasw.essentials.island.state.IslandStillness
@@ -248,6 +249,7 @@ class BriefPlugin : BaseIslandPlugin() {
 }
 
 private const val SEARCH_RESIZE_STIFFNESS = 900f
+private val SCREEN_BOTTOM_RESERVE = 96.dp
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -757,12 +759,6 @@ private fun BriefOverview(
                     segments.firstOrNull { it.first == BriefSections.SQUARES }?.second.orEmpty()
                         .count { IslandPriorityEntries.providerId(it.packageName) == id }
                 }
-                val liveBlock: @Composable () -> Unit = {
-                    if (liveCards.isNotEmpty()) {
-                        Spacer(Modifier.height(12.dp))
-                        LiveWideCards(liveCards, Modifier.padding(horizontal = blockPadding))
-                    }
-                }
                 val squaresBlock: @Composable (List<RemoteBriefCard>) -> Unit = { cards ->
                     if (cards.isNotEmpty() || squareTiles.isNotEmpty()) {
                         Spacer(Modifier.height(12.dp))
@@ -791,8 +787,22 @@ private fun BriefOverview(
                         }
                     }
                 }
+                val density = LocalDensity.current
+                val screenHeight = LocalContext.current.resources.displayMetrics.heightPixels
+                val room = with(density) {
+                    val outer = (screenHeight - (spec.surfaceTop + spec.expandedOffsetY + SCREEN_BOTTOM_RESERVE).toPx()) / spec.expandedScale
+                    val chrome = spec.expandedTopPadding + spec.expandedBottomPadding + spec.compactHeight + ChipAreaHeight + spec.expandedOutset * 2
+                    (outer - chrome.toPx()).toInt().coerceAtLeast(0)
+                }
+                val playerBlock: @Composable () -> Unit = {
+                    if (media != null) {
+                        Column {
+                            Spacer(Modifier.height(8.dp))
+                            BriefPlayer(media, artwork, onPlayerClick, Modifier.padding(horizontal = blockPadding))
+                        }
+                    }
+                }
                 if (spec.landscape) {
-                    if (BriefSections.BATTERY in sections) batteryBlock()
                     val landscapeItems = buildList<@Composable () -> Unit> {
                         segments.forEach { (section, cards) ->
                             when (section) {
@@ -814,28 +824,37 @@ private fun BriefOverview(
                             }
                         }
                     }
-                    if (landscapeItems.isNotEmpty()) {
-                        Spacer(Modifier.height(12.dp))
-                        BalancedColumns(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = blockPadding),
-                            rowGap = 6.dp,
-                            columnGap = 8.dp,
-                        ) { landscapeItems.forEach { it() } }
-                    }
-                } else {
-                    segments.forEach { (section, cards) ->
-                        when (section) {
-                            null -> cardsBlock(cards.map { listOf(it) })
-                        BriefSections.SQUARES -> squaresBlock(cards)
-                            BriefSections.LIVE -> liveBlock()
-                            BriefSections.BATTERY -> batteryBlock()
-                            BriefSections.CALENDAR -> calendarBlock()
+                    FitColumn(room, pinned = playerBlock) {
+                        if (BriefSections.BATTERY in sections) Column { batteryBlock() }
+                        if (landscapeItems.isNotEmpty()) {
+                            Column {
+                                Spacer(Modifier.height(12.dp))
+                                BalancedColumns(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = blockPadding),
+                                    rowGap = 6.dp,
+                                    columnGap = 8.dp,
+                                    maxHeight = room,
+                                ) { landscapeItems.forEach { it() } }
+                            }
                         }
                     }
-                }
-                if (media != null) {
-                    Spacer(Modifier.height(8.dp))
-                    BriefPlayer(media, artwork, onPlayerClick, Modifier.padding(horizontal = blockPadding))
+                } else {
+                    FitColumn(room, pinned = playerBlock) {
+                        segments.forEach { (section, cards) ->
+                            when (section) {
+                                null -> cards.forEach { card -> Column { cardsBlock(listOf(listOf(card))) } }
+                                BriefSections.SQUARES -> Column { squaresBlock(cards) }
+                                BriefSections.LIVE -> liveCards.forEachIndexed { index, card ->
+                                    Column {
+                                        Spacer(Modifier.height(if (index == 0) 12.dp else 8.dp))
+                                        LiveWideCards(listOf(card), Modifier.padding(horizontal = blockPadding))
+                                    }
+                                }
+                                BriefSections.BATTERY -> Column { batteryBlock() }
+                                BriefSections.CALENDAR -> Column { calendarBlock() }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -1100,7 +1119,30 @@ private fun readDevices(context: Context): List<BriefDevice> {
 }
 
 @Composable
-private fun BalancedColumns(modifier: Modifier = Modifier, rowGap: Dp, columnGap: Dp, content: @Composable () -> Unit) {
+private fun FitColumn(maxHeight: Int, pinned: @Composable () -> Unit, content: @Composable () -> Unit) {
+    Layout(contents = listOf(content, pinned)) { (blocks, last), constraints ->
+        val loose = Constraints(minWidth = constraints.maxWidth, maxWidth = constraints.maxWidth)
+        val footer = last.map { it.measure(loose) }
+        var used = footer.sumOf { it.height }
+        val fitting = mutableListOf<Placeable>()
+        for (block in blocks) {
+            val placeable = block.measure(loose)
+            if (used + placeable.height > maxHeight) break
+            used += placeable.height
+            fitting += placeable
+        }
+        layout(constraints.maxWidth, used) {
+            var y = 0
+            (fitting + footer).forEach {
+                it.placeRelative(0, y)
+                y += it.height
+            }
+        }
+    }
+}
+
+@Composable
+private fun BalancedColumns(modifier: Modifier = Modifier, rowGap: Dp, columnGap: Dp, maxHeight: Int = Int.MAX_VALUE, content: @Composable () -> Unit) {
     Layout(content = content, modifier = modifier) { measurables, constraints ->
         val gapX = columnGap.roundToPx()
         val gapY = rowGap.roundToPx()
@@ -1109,15 +1151,18 @@ private fun BalancedColumns(modifier: Modifier = Modifier, rowGap: Dp, columnGap
         val placeables = measurables.map { it.measure(childConstraints) }
         val heights = IntArray(2)
         val counts = IntArray(2)
-        val columnOf = placeables.map { placeable ->
+        val columnOf = mutableListOf<Int>()
+        for (placeable in placeables) {
             val column = if (heights[1] < heights[0]) 1 else 0
-            heights[column] += placeable.height + if (counts[column] > 0) gapY else 0
+            val next = heights[column] + placeable.height + if (counts[column] > 0) gapY else 0
+            if (next > maxHeight) break
+            heights[column] = next
             counts[column]++
-            column
+            columnOf += column
         }
         layout(constraints.maxWidth, maxOf(heights[0], heights[1])) {
             val y = IntArray(2)
-            placeables.forEachIndexed { index, placeable ->
+            placeables.take(columnOf.size).forEachIndexed { index, placeable ->
                 val column = columnOf[index]
                 placeable.placeRelative(column * (columnWidth + gapX), y[column])
                 y[column] += placeable.height + gapY
