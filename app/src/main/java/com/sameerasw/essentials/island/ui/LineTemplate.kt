@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.island.model.LineContent
+import com.sameerasw.essentials.island.ui.components.RollingText
 
 class LineLeading(val width: Dp, val content: @Composable () -> Unit)
 
@@ -92,7 +93,13 @@ fun LineTemplate(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(spec.cellSpacing),
             ) {
-                LineText(line.end, TextAlign.End, FontWeight.Normal, Modifier.weight(1f).morphTag(IslandMorph.END))
+                if (line.counter) {
+                    Box(Modifier.weight(1f).morphTag(IslandMorph.END), contentAlignment = Alignment.CenterEnd) {
+                        RollingText(line.end, style = IslandTextStyles.line)
+                    }
+                } else {
+                    LineText(line.end, TextAlign.End, FontWeight.Normal, Modifier.weight(1f).morphTag(IslandMorph.END))
+                }
                 endSlot()
             }
         } else {
@@ -105,12 +112,13 @@ fun LineTemplate(
                 leadingSlot()
                 if (line.showLeftIcon) icon()
                 MarqueeText(
-                    text = mergedLineText(line),
+                    text = if (line.counter) AnnotatedString(line.start) else mergedLineText(line),
                     style = IslandTextStyles.line,
                     textAlign = TextAlign.Start,
                     modifier = Modifier.weight(1f).morphTag(IslandMorph.TITLE),
                     reportProgress = true,
                 )
+                if (line.counter) RollingText(line.end, style = IslandTextStyles.line)
                 endSlot()
             }
             if (spec.growDirection < 0) Spacer(Modifier.width((spec.cameraSlotWidth - spec.contentGap).coerceAtLeast(0.dp)))
