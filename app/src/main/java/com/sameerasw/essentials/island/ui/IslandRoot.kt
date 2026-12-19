@@ -710,7 +710,7 @@ private fun IslandRootContent(
     val hasCompactCells = state.arrangement.before.isNotEmpty() || state.arrangement.after.isNotEmpty()
     val bubbleOnlyLayout = !hasCompactCells && spec.cameraPresence <= 0f
     val bubbleRight = spec.growDirection > 0 || (spec.growDirection == 0 && spec.bubbleOnRight)
-    val splitSides = spec.splitBubbles && spec.growDirection == 0 && state.splitBubble != null
+    val splitSides = spec.splitBubbles && spec.growDirection == 0 && state.splitBubble != null && state.sideBubble != null
 
     @Composable
     fun rememberBubbleSlot(
