@@ -21,6 +21,10 @@ object IslandHaptics {
         HapticUtil.performRumbleHaptic(context)
         HapticUtil.performStrongTickHaptic(context)
     }
+    fun swipeRumble(context: Context, pressure: Float) = HapticUtil.performRumblePulse(context, 0.04f + 0.4f * pressure * pressure, 160L)
+    fun swipeRumbleStop(context: Context) = HapticUtil.stopHoldHaptic(context)
+    fun swipeDetach(context: Context) = HapticUtil.performDetachHaptic(context)
+    fun swipeAttach(context: Context) = HapticUtil.performCustomHaptic(context, 0.3f)
     fun wiggle(context: Context) = HapticUtil.performCustomHaptic(context, 0.15f)
     fun button(context: Context) = HapticUtil.performCustomHaptic(context, 0.5f)
     fun scrollTick(context: Context) = HapticUtil.performCustomHaptic(context, 0.55f)
