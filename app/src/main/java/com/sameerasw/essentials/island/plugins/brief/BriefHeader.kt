@@ -55,7 +55,7 @@ import kotlinx.coroutines.withContext
 
 private val ChipHeight = 24.dp
 private val ChipGap = 4.dp
-private val ChipAreaHeight = ChipHeight * 2 + ChipGap
+internal val ChipAreaHeight = ChipHeight * 2 + ChipGap
 private val WifiNameMaxWidth = 104.dp
 private const val CLOCK_SIZE = 46f
 private const val CLOCK_SECONDS_SIZE = 36f
