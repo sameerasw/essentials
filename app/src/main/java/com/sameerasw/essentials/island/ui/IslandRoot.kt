@@ -733,13 +733,13 @@ private fun IslandRootContent(
                 if (slot.tucking && !bubbleOnlyLayout) {
                     slot.absorbing = false
                     delay(IslandMotion.BUBBLE_POP_DELAY_MS.toLong())
-                    slot.catchUp.animateTo(1f, IslandMotion.smoothSpatial())
+                    slot.catchUp.animateTo(1f, IslandMotion.splitBubble())
                 } else {
                     withTimeoutOrNull(IslandMotion.COLLAPSE_MS * 2L) {
                         snapshotFlow { surfaceSize.width to compactSize.width }
                             .first { (live, target) -> target > 0 && abs(live - target) <= 6 }
                     }
-                    slot.catchUp.animateTo(1f, IslandMotion.showBubble())
+                    slot.catchUp.animateTo(1f, IslandMotion.splitBubble())
                 }
                 slot.tucking = false
                 slot.absorbing = false
@@ -821,7 +821,7 @@ private fun IslandRootContent(
     }
     fun bubblesProgress(): Float = slots.maxOf { it.catchUp.value }.coerceIn(0f, 1f)
     val liquidField = remember { LiquidField() }
-    liquidField.reach = with(density) { spec.contentGap.toPx() } * 0.8f
+    liquidField.reach = with(density) { (spec.contentGap + 4.dp).toPx() } * 2.2f
     val bubbleOnlyLive by rememberUpdatedState(bubbleOnlyLayout)
     val surfaceBond = remember(compactHeightPx, expandedCornerPx) {
         LiquidBond(
@@ -936,7 +936,7 @@ private fun IslandRootContent(
             slot.tucking || stage == IslandStage.Hidden -> cameraBubbleX(slot)
             else -> lerpSide(slot, surfaceLeft(width), surfaceLeft(width) + width - slot.widthLive())
         }
-        val x = (startX + (endX - startX) * slot.catchUp.value.coerceIn(0f, 1f)).roundToInt()
+        val x = (startX + (endX - startX) * slot.catchUp.value.coerceIn(0f, SPLIT_OVERSHOOT)).roundToInt()
         return when {
             slot.side() >= 1f -> maxOf(x, windowWidth / 2 - bubbleSizePx / 2)
             slot.side() <= 0f -> minOf(x, windowWidth / 2 + bubbleSizePx / 2 - slot.widthLive())
@@ -1468,7 +1468,7 @@ private fun IslandRootContent(
                         outlineThickness = spec.outlineThickness,
                         maxIcons = slot.maxIcons,
                         overflow = slot.data?.overflow ?: com.sameerasw.essentials.island.model.QueueOverflow.Number,
-                        spread = { slot.catchUp.value * (1f - dismissPull.value.coerceIn(0f, 1f)) },
+                        spread = { slot.catchUp.value.coerceAtMost(1f) * (1f - dismissPull.value.coerceIn(0f, 1f)) },
                         gatherToEnd = spec.growDirection <= 0,
                         side = if (spec.growDirection == 0) slot::side else null,
                         sideTarget = slot.right,
@@ -2459,6 +2459,7 @@ private fun bondedShape(progress: Float, compactHeightPx: Float, expandedCornerP
 }
 
 private const val VANISH_MS = 220
+private const val SPLIT_OVERSHOOT = 1.15f
 
 private fun lerp(a: Int, b: Int, t: Float): Int = (a + (b - a) * t).roundToInt()
 

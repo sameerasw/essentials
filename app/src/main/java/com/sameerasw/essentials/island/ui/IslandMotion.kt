@@ -51,6 +51,8 @@ object IslandMotion {
     fun hideBubble(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 220f)
     fun <T> showBubble(): FiniteAnimationSpec<T> = motionSpring(Spring.DampingRatioNoBouncy, 160f)
 
+    fun splitBubble(): FiniteAnimationSpec<Float> = motionSpring(0.72f, 150f)
+
     private const val BUBBLE_POP_DELAY_MS_BASE = 75
     val BUBBLE_POP_DELAY_MS get() = scaled(BUBBLE_POP_DELAY_MS_BASE)
 
