@@ -247,6 +247,8 @@ class BriefPlugin : BaseIslandPlugin() {
     }
 }
 
+private const val SEARCH_RESIZE_STIFFNESS = 900f
+
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun BriefExpanded(
@@ -302,13 +304,14 @@ private fun BriefExpanded(
                 val pulled = targetState == BriefPage.Search
                 val content = if (pulled || initialState == BriefPage.Search) {
                     (slideInVertically { if (pulled) -it / 4 else it / 4 } + fadeIn()) togetherWith
-                        (slideOutVertically { if (pulled) it / 4 else -it / 4 } + fadeOut())
+                        (slideOutVertically { if (pulled) it / 4 else -it / 4 } + fadeOut(if (pulled) motionTween(90) else motionSpring(stiffness = Spring.StiffnessMediumLow)))
                 } else {
                     (slideInHorizontally(initialOffsetX = { if (forward) it / 3 else -it / 3 }) + fadeIn()) togetherWith
                         (slideOutHorizontally(targetOffsetX = { if (forward) -it / 3 else it / 3 }) + fadeOut())
                 }
+                val resize = if (pulled) SEARCH_RESIZE_STIFFNESS else IslandMotion.STIFFNESS
                 content using
-                    SizeTransform(clip = false) { _, _ -> motionSpring(stiffness = IslandMotion.STIFFNESS, dampingRatio = Spring.DampingRatioNoBouncy) }
+                    SizeTransform(clip = false) { _, _ -> motionSpring(stiffness = resize, dampingRatio = Spring.DampingRatioNoBouncy) }
             },
             label = "brief",
         ) { target ->

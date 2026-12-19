@@ -901,6 +901,7 @@ class SettingsRepository(
         const val KEY_ISLAND_APPS_SEEN = "island_apps_seen"
         const val KEY_ISLAND_TIMERS_PEEK_ON_START = "island_timers_peek_on_start"
         const val KEY_ISLAND_TIMERS_STACK = "island_timers_stack"
+        const val KEY_ISLAND_BRIEF_RECENT_APPS = "island_brief_recent_apps"
         const val KEY_ISLAND_BRIEF_WIDE_FONT = "island_brief_wide_font"
         const val KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX = "island_provider_card_shapes_"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"
@@ -5168,6 +5169,13 @@ class SettingsRepository(
 
     fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
     fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
+
+    fun getIslandBriefRecentApps(): List<String> =
+        getString(KEY_ISLAND_BRIEF_RECENT_APPS, null)?.split(",")?.filter { it.isNotBlank() }.orEmpty()
+    fun addIslandBriefRecentApp(id: String) = putString(
+        KEY_ISLAND_BRIEF_RECENT_APPS,
+        (listOf(id) + getIslandBriefRecentApps().filterNot { it == id }).take(5).joinToString(","),
+    )
 
     fun getIslandBriefSectionOrder(): List<String> =
         getString(KEY_ISLAND_BRIEF_SECTION_ORDER, null)?.split(",")?.filter { it.isNotBlank() }.orEmpty()
