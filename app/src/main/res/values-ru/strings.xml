@@ -2868,8 +2868,6 @@
     <string name="bt_order_separator">устройства ниже скрыты </string>
     <string name="status_glance_calendar_options_title">Параметры ивентов календаря</string>
     <string name="duo_tap_for_brief_title">касание для сводки</string>
-    <string name="island_brief_square_alone_message">Квадратные карточки лучше смотрятся парами. Добавьте ещё одну, иначе эта будет одна.</string>
-    <string name="island_brief_square_save_anyway">Всё равно сохранить</string>
     <string name="downloading_update_progress">Скачиваем обновление (%1$d%%)</string>
     <string name="app_tasker_island">Интеграция Tasker</string>
 </resources>
