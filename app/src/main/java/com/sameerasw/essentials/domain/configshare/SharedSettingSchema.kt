@@ -52,7 +52,7 @@ object SharedSettingSchema {
             "bubble_flashlight", "bubble_sound_mode", "bubble_devices", "bubble_travel", "bubble_navigation", "bubble_call", "always_gestures", "always_gestures_portrait_only", "dismissible", "dismiss_on_outside", "gesture_hints",
             "hide_live_updates", "hide_status_bar_insets", "orientation_profiles", "hide_portrait", "hide_landscape",
             "preview_ring", "show_calls", "call_sticky", "call_ring_shake", "sound_mode_vibrate_shake",
-            "battery_charging_anim", "battery_critical_anim", "show_timers", "timers_show_screen_recorder", "timers_peek_on_start", "timers_stack",
+            "battery_charging_anim", "battery_critical_anim", "show_timers", "timers_show_screen_recorder", "timers_peek_on_start", "timers_stack", "notif_peek_on_landscape",
             "timers_filter_apps", "show_network", "show_signal", "network_activity", "network_vpn", "signal_wifi",
             "signal_low_only", "signal_show_mode", "show_sound_mode", "sound_mode_keep_icon", "show_alarm",
             "time_battery_launcher_only", "calendar_launcher_only", "alarm_launcher_only", "alarm_hide_time",

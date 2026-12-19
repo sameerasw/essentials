@@ -902,6 +902,7 @@ class SettingsRepository(
         const val KEY_ISLAND_TIMERS_PEEK_ON_START = "island_timers_peek_on_start"
         const val KEY_ISLAND_TIMERS_STACK = "island_timers_stack"
         const val KEY_ISLAND_BRIEF_RECENT_APPS = "island_brief_recent_apps"
+        const val KEY_ISLAND_NOTIF_PEEK_ON_LANDSCAPE = "island_notif_peek_on_landscape"
         const val KEY_ISLAND_BRIEF_WIDE_FONT = "island_brief_wide_font"
         const val KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX = "island_provider_card_shapes_"
         const val KEY_ISLAND_BRIEF_EVENT_COUNT = "island_brief_event_count"

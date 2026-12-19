@@ -1766,6 +1766,19 @@ fun IslandNotificationSettingsUI(
                 }
 
                 AnimatedVisibility(
+                    visible = peekStyle == SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
+                    IslandPrefToggle(
+                        settingKey = SettingsRepository.KEY_ISLAND_NOTIF_PEEK_ON_LANDSCAPE,
+                        iconRes = R.drawable.rounded_mobile_rotate_24,
+                        title = stringResource(R.string.island_notif_peek_on_landscape_title),
+                        modifier = Modifier.highlight("island_notif_peek_on_landscape", highlightSetting),
+                    )
+                }
+
+                AnimatedVisibility(
                     visible = peekStyle != SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED,
                     enter = fadeIn() + expandVertically(),
                     exit = fadeOut() + shrinkVertically(),
