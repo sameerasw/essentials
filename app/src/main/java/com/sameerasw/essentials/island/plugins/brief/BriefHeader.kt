@@ -97,14 +97,17 @@ internal fun BriefHeader(
     val cameraRight = spec.growDirection < 0
     val modeName = sound?.modeName
     val systemAsChips = alarm == null && modeName == null
+    val horizontalPadding = spec.expandedPadding + spec.expandedCorner * 0.35f
+    // A corner camera sits flush with the card edge, so the side padding already covers part of its slot
+    val cornerInset = (spec.cameraSlotWidth - horizontalPadding).coerceAtLeast(0.dp)
 
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = spec.expandedPadding + spec.expandedCorner * 0.35f),
+        Modifier.fillMaxWidth().padding(horizontal = horizontalPadding),
     ) {
         Column(
             Modifier
                 .weight(1f)
-                .padding(start = if (cameraLeft) spec.cameraSlotWidth else 0.dp)
+                .padding(start = if (cameraLeft) cornerInset else 0.dp)
                 .height(spec.compactHeight + ChipAreaHeight)
                 .morphTag(IslandMorph.ICON)
                 .clip(RoundedCornerShape(12.dp))
@@ -118,7 +121,7 @@ internal fun BriefHeader(
         Column(
             Modifier
                 .weight(1f)
-                .padding(end = if (cameraRight) spec.cameraSlotWidth else 0.dp),
+                .padding(end = if (cameraRight) cornerInset else 0.dp),
             horizontalAlignment = Alignment.End,
         ) {
             if (!systemAsChips) {
