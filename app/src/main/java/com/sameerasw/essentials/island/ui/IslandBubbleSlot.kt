@@ -15,7 +15,6 @@ internal class IslandBubbleSlot(val id: String, initialRight: Boolean, initialWi
     var lastKey by mutableStateOf<String?>(null)
     val data: SideBubble? get() = lastKey?.let { known[it] }
     val catchUp = Animatable(0f)
-    val room = Animatable(0f)
     val sideAnim = Animatable(if (initialRight) 1f else 0f)
     val widthAnim = Animatable(initialWidthPx.toFloat())
     val present by derivedStateOf { catchUp.value > 0.001f }
