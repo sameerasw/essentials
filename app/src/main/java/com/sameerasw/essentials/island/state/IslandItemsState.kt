@@ -10,6 +10,12 @@ class IslandItemEntry(val item: IslandItem, val shown: Boolean, val hiddenFromIs
 object IslandItemsState {
     val entries = MutableStateFlow<List<IslandItemEntry>>(emptyList())
 
+    val live = MutableStateFlow<List<IslandItem>>(emptyList())
+
+    private val LIVE = setOf("timer", "progress", "navigation", "travel", "call", "caffeinate", "flashlight", "hotspot")
+
+    fun isLive(key: String): Boolean = key.substringBefore(':') in LIVE
+
     val presence = MutableStateFlow<Map<String, IslandPresence>>(emptyMap())
 
     fun publishPresence(itemsBySource: Map<String, List<IslandItem>>, shownKeys: Set<String>) {
@@ -25,6 +31,7 @@ object IslandItemsState {
     }
 
     fun publish(items: Map<String, IslandItem>, shownKeys: Set<String>, briefOnlyKeys: Set<String> = emptySet()) {
+        live.value = items.values.filter { isLive(it.key) }.sortedBy { it.effectivePriority }
         val candidates = items.values.filter { it.key !in EXCLUDED && (it.compactVisible || it.line != null || it.key in briefOnlyKeys) }
         val shown = candidates.filter { it.key in shownKeys }.sortedBy { it.effectivePriority }
         val hidden = candidates.filter { it.key !in shownKeys }.sortedBy { it.effectivePriority }

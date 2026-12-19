@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import com.sameerasw.essentials.island.model.IslandLiveCard
 import com.sameerasw.essentials.island.state.IslandStillness
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
@@ -286,6 +287,14 @@ class TimerPlugin : BaseIslandPlugin() {
             chipLabel = time,
             chipStacked = entry.timers.isNotEmpty(),
             holdsExpanded = entry.ringing,
+            liveCards = entry.timers.mapIndexed { index, timer ->
+                IslandLiveCard(
+                    key = "$key#$index",
+                    icon = { TimerGlyph(entry, icon, 36.dp, islandAccent()) },
+                    value = format(timer.displayMillis()),
+                    label = timer.label ?: label,
+                )
+            },
             bypassLauncherOnly = entry.ringing,
             sourcePackage = entry.packageName,
         )
