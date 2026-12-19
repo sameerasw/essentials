@@ -111,7 +111,6 @@ import kotlin.math.atan2
 
 enum class OnboardingStep {
     WELCOME,
-    ORIGIN_CHAT,
     ACKNOWLEDGEMENT,
     PREFERENCES,
     FEATURE_INTRODUCTION,
@@ -173,23 +172,10 @@ fun WelcomeScreen(
                             onNext = {
                                 HapticUtil.performVirtualKeyHaptic(view)
                                 if (isWhatsNewFlow) {
-                                    currentStep = OnboardingStep.ORIGIN_CHAT
+                                    currentStep = OnboardingStep.WHATS_NEW
                                 } else {
                                     currentStep = OnboardingStep.ACKNOWLEDGEMENT
                                 }
-                            },
-                        )
-                    }
-
-                    OnboardingStep.ORIGIN_CHAT -> {
-                        OriginChatStepContent(
-                            onBack = {
-                                HapticUtil.performVirtualKeyHaptic(view)
-                                currentStep = OnboardingStep.WELCOME
-                            },
-                            onNext = {
-                                HapticUtil.performVirtualKeyHaptic(view)
-                                currentStep = OnboardingStep.WHATS_NEW
                             },
                         )
                     }
@@ -242,7 +228,7 @@ fun WelcomeScreen(
                             viewModel = viewModel,
                             onBack = {
                                 HapticUtil.performVirtualKeyHaptic(view)
-                                currentStep = OnboardingStep.ORIGIN_CHAT
+                                currentStep = OnboardingStep.WELCOME
                             },
                             onFinish = {
                                 HapticUtil.performVirtualKeyHaptic(view)

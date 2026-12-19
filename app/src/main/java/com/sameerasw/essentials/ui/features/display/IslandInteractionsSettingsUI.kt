@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.ui.features.display
 
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import android.content.Intent
 import android.os.Build
 import android.view.WindowManager
@@ -384,6 +385,7 @@ fun IslandInteractionsSettingsUI(
                         HapticUtil.performVirtualKeyHaptic(view)
                         viewModel.setIslandAlwaysGesturesPortraitOnly(checked)
                     },
+                    modifier = Modifier.whatsNewSetting("island_always_gestures_portrait_only"),
                 )
             }
         }

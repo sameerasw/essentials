@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.ui.features.display
 
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -82,6 +83,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
             iconRes = R.drawable.rounded_apps_24,
             title = stringResource(R.string.island_providers_title),
             showToggle = false,
+            modifier = Modifier.whatsNewSetting("island_apps_section", "Island"),
             onClick = {
                 HapticUtil.performVirtualKeyHaptic(view)
                 expanded = !expanded
@@ -135,6 +137,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
                             onChanged()
                         },
                         onSettingsClick = { ProviderDiscovery.openSettings(context, provider) },
+                        modifier = Modifier.whatsNewSetting("island_app_${provider.packageName}", "Island"),
                     )
                 }
                 suggested.forEach { known ->
@@ -146,6 +149,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
                             HapticUtil.performVirtualKeyHaptic(view)
                             known.open(context)
                         },
+                        modifier = Modifier.whatsNewSetting("island_app_${known.packageName}", "Island"),
                     )
                 }
             }

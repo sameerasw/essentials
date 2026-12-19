@@ -2858,4 +2858,16 @@
     <string name="island_providers_new">Новое</string>
     <string name="island_timers_peek_on_start_title">Показывать при запуске</string>
     <string name="duo_shadow_title">Тень</string>
+    <string name="island_gesture_visuals_hint">Включите функцию «Время и заряд батареи», чтобы отслеживать изменения громкости, яркости и режима звука на острове</string>
+    <string name="island_battery_percentage_conditional_title">% o показывать только при процентах ниже уровня...</string>
+    <string name="island_devices_manage_in_batteries">устройства </string>
+    <string name="island_battery_status_icon_title">Показать значок</string>
+    <string name="setting_hidden_debugging_help_1">в Android 17 QPR1 Google представила изменение В Android 17 QPR1 Google внесла изменение, при котором статус параметров разработчика и отладки по USB скрыт для сторонних приложений и всегда отображается как 0.</string>
+    <string name="setting_hidden_debugging_help_2">This helps to counter the garbage banking and other Это помогает противостоять некачественным банковским и другим приложениям с нелепыми мерами безопасности, которым мы также противодействуем с помощью функции «Заткнись».</string>
+    <string name="setting_hidden_debugging_help_3">But this also breaks the detection for Essentials. In this case, enable this option to use Shizuku shell to Но это также нарушает обнаружение для Essentials. В этом случае включите эту опцию, чтобы использовать оболочку Shizuku для определения статуса, что по-прежнему возможно. Имейте в виду, что беспроводная отладка не скрыта.</string>
+    <string name="bt_order_separator">устройства ниже скрыты </string>
+    <string name="status_glance_calendar_options_title">Параметры ивентов календаря</string>
+    <string name="duo_tap_for_brief_title">касание для сводки</string>
+    <string name="downloading_update_progress">Скачиваем обновление (%1$d%%)</string>
+    <string name="app_tasker_island">Интеграция Tasker</string>
 </resources>

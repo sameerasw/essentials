@@ -27,7 +27,7 @@
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
     <string name="tab_modes">模式</string>
-    <string name="modes_active_count">%1$d active</string>
+    <string name="modes_active_count">%1$d 个已启用</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
     <string name="action_new_mode">New mode</string>
@@ -766,7 +766,7 @@
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
     <string name="action_restart_systemui">重新啟動系統介面</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">移除系统管理员权限</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">終止並重新啟動系統介面程式並將更動的選項即時套用</string>
     <string name="action_view_on_web">View on web</string>
@@ -1684,8 +1684,8 @@
     <string name="label_charging_mode_limited">限制</string>
     <string name="setting_show_legacy_features_title">显示旧版功能</string>
     <string name="setting_show_legacy_features_desc">由于技术限制限制或这些功能为非必要，它们可能不会收到更新。</string>
-    <string name="island_title">靈動島</string>
-    <string name="island_desc">仿效動態島的浮動通知膠囊</string>
+    <string name="island_title">灵动岛</string>
+    <string name="island_desc">仿照灵动岛的飘浮通知胶囊</string>
     <string name="island_enable_title">启用灵动岛</string>
     <string name="island_camera_position_title">摄像头位置</string>
     <string name="island_camera_position_left">左侧</string>
@@ -1699,7 +1699,7 @@
     <string name="duo_action_horizontal_slide_sound_mode">聲音模式</string>
     <string name="status_glance_show_calendar_title">日曆</string>
     <string name="duo_show_media_title">播放器</string>
-    <string name="island_show_timers_title">計時器與碼表</string>
+    <string name="island_show_timers_title">计时器与秒表</string>
     <string name="island_show_calls_title">电话</string>
     <string name="duo_hide_when_screen_off_title">熄屏时隐藏</string>
     <string name="duo_action_long_press_title">長按</string>
@@ -1710,9 +1710,9 @@
     <string name="island_pulse_shadow_desc">在灵动岛上短暂显示应用主题颜色的光影</string>
     <string name="island_battery_style_title">电池样式</string>
     <string name="island_section_placement">位置</string>
-    <string name="island_section_visuals">視覺效果</string>
-    <string name="island_section_behavior">行為</string>
-    <string name="island_section_interactions">互動</string>
+    <string name="island_section_visuals">视觉效果</string>
+    <string name="island_section_behavior">行为设置</string>
+    <string name="island_section_interactions">交互手势</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape and Notch</string>
@@ -1721,7 +1721,7 @@
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
     <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_section_experimental">Experimental</string>
-    <string name="island_section_duration">顯示時間</string>
+    <string name="island_section_duration">显示时间</string>
     <string name="conscious_gate_select_apps_title">选择受限制的应用</string>
     <string name="conscious_gate_enable_title">启用意识限制</string>
     <string name="conscious_gate_delay_title">暂停延迟</string>
@@ -1746,10 +1746,10 @@
     <string name="duo_enable_desc">這不會把手機折起來，但能做到很酷的事</string>
     <string name="duo_auto_detect_title">自動偵測鏡頭位置</string>
     <string name="duo_auto_detect_desc">自動定位前置鏡頭挖孔處</string>
-    <string name="duo_show_battery_title">電池</string>
+    <string name="duo_show_battery_title">电池</string>
     <string name="duo_show_battery_percentage_title">電量顯示</string>
     <string name="cat_networks">數據信號強度顯示</string>
-    <string name="duo_show_time_title">時間</string>
+    <string name="duo_show_time_title">时间</string>
     <string name="duo_rotate_album_art_title">旋转专辑封面</string>
     <string name="duo_show_flashlight_title">手電筒</string>
     <string name="duo_match_island_colors_title">同步動態島顏色</string>
@@ -1762,7 +1762,7 @@
     <string name="duo_action_double_tap_title">雙擊</string>
     <string name="duo_action_swipe_down_title">下拉</string>
     <string name="feat_allow_overlays_in_settings_desc">允許各種應用程式在系統設定上方繪製覆蓋層</string>
-    <string name="cat_navigation">導航</string>
+    <string name="cat_navigation">导航</string>
     <string name="island_font_scale_title">字体大小</string>
     <string name="island_border_outline_dynamic_title">自适应(随播放专辑主题色同步变化)</string>
     <string name="island_border_outline_hide_expanded_title">灵动岛展开后隐藏边框</string>
@@ -1780,10 +1780,10 @@
     <string name="duo_battery_low_color_title">低于20％</string>
     <string name="duo_battery_critical_color_title">低于10％</string>
     <string name="duo_battery_power_save_color_title">省电模式</string>
-    <string name="duo_show_progress_title">下載進度</string>
+    <string name="duo_show_progress_title">下载进度</string>
     <string name="duo_differentiate_wifi_title">WiFi信号强度显示</string>
     <string name="duo_desc">這不會把手機折起來</string>
-    <string name="feat_status_glance_title">狀態欄</string>
+    <string name="feat_status_glance_title">状态栏</string>
     <string name="feat_status_glance_desc">透過懸浮圖層顯示即時資訊</string>
     <string name="feat_aod_wallpaper_title">息屏的桌布</string>
     <string name="duo_title">Duo（雙格顯示）</string>
@@ -1915,7 +1915,7 @@
     <string name="feat_circle_to_search_gesture_hide_on_shade">Disable on statusbar expansion</string>
     <string name="island_themed_app_icons_title">Use themed app icons</string>
     <string name="island_time_day_suffix_title">Show date suffix</string>
-    <string name="island_time_tap_opens_clock_title">Tap to open clock</string>
+    <string name="island_time_tap_opens_clock_title">点击时打开系统时钟</string>
     <string name="diy_cts_method_title">Trigger method</string>
     <string name="diy_cts_method_accessibility">Accessibility</string>
     <string name="diy_cts_method_shizuku">Shizuku / Root</string>
@@ -1986,7 +1986,7 @@
     <string name="screenshots_storage_saved_title">已節省空間</string>
     <string name="island_notif_lock_hidden_title">Hidden</string>
     <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
-    <string name="diy_no_automations">沒有任何自動化</string>
+    <string name="diy_no_automations">没有任何自动化任务</string>
     <string name="label_device_battery">電池</string>
     <string name="action_reset_snooze">重設暫停選項</string>
     <string name="instruction_section_notification_snoozing_title">如何使用延遲通知？</string>
@@ -2091,7 +2091,7 @@
     <string name="island_action_show">Show</string>
     <string name="island_gesture_hints_title">Show gesture hints</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
-    <string name="label_notify_new_updates">通知更新資訊</string>
+    <string name="label_notify_new_updates">通知更新信息</string>
     <string name="app_icon_default">預設</string>
     <string name="diy_action_location_on">打开定位</string>
     <string name="diy_action_location_off">关闭定位</string>
@@ -2281,7 +2281,7 @@
     <string name="island_hide_status_bar_title">隱藏狀態欄</string>
     <string name="island_brief_show_alarm_title">顯示即將到來的事情</string>
     <string name="island_brief_event_count_title">Calendar events</string>
-    <string name="island_max_items_title">顯示最大項目數量</string>
+    <string name="island_max_items_title">显示最大项目数量</string>
     <string name="duo_section_what_to_show">顯示</string>
     <string name="island_live_updates_title">下載進度</string>
     <string name="island_alarm_hide_time_title">隱藏時間</string>
@@ -2480,4 +2480,9 @@
     <string name="island_providers_new">新</string>
     <string name="island_timers_peek_on_start_title">开始时短暂显示</string>
     <string name="duo_shadow_title">阴影</string>
+    <string name="action_backup_app_list">备份应用清单</string>
+    <string name="island_time_leading_zero_title">显示最开头的0</string>
+    <string name="island_time_show_seconds_title">显示秒速</string>
+    <string name="island_time_format_12h">12 小时</string>
+    <string name="island_time_format_24h">24 小时</string>
 </resources>

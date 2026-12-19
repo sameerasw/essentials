@@ -1541,7 +1541,7 @@ fun WallpaperScreen(
                                     loopEnabled = checked
                                     repository.setLiveWallpaperLoopEnabled(checked)
                                 },
-                                modifier = Modifier.highlight("live_wallpaper_loop"),
+                                modifier = Modifier.whatsNewSetting("live_wallpaper_loop", "LiveWallpaper").highlight("live_wallpaper_loop"),
                             )
                         }
                     }
