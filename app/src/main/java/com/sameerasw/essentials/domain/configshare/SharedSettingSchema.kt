@@ -67,7 +67,7 @@ object SharedSettingSchema {
             "media_button_playlist", "media_button_radio", "notif_condensed_info", "inline_peek",
             "live_updates_expanded", "notif_keep_progress", "notif_queue", "notif_skip_silent", "notif_show_time", "notif_follow_dnd",
             "notif_filter_apps", "show_notifications", "notif_hub", "notif_hub_chat_pictures", "notif_hub_silent",
-            "notif_hub_group", "notif_dismissal_undo", "notif_force_dismiss_on_open", "notif_tap_to_open", "tap_to_open_expanded",
+            "notif_hub_group", "notif_dismissal_undo", "notif_tap_to_expand", "notif_force_dismiss_on_open", "notif_tap_to_open", "tap_to_open_expanded",
             "otp_enabled", "otp_tap_to_copy", "otp_dismiss_after_copy", "otp_bypass_filter",
             "border_outline_enabled", "border_outline_dynamic", "border_outline_hide_expanded",
             "pulse_shadow_on_notification", "battery_idle_color_enabled", "shadow", "shadow_dynamic", "shadow_invert_dark",

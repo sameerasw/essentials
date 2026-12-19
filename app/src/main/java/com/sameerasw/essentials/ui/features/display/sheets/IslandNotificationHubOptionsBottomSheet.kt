@@ -107,6 +107,16 @@ fun IslandNotificationHubOptionsBottomSheet(
                     modifier = Modifier.highlight("island_notification_hub_options_island_notif_dismiss_elasticity"),
                 )
                 IconToggleItem(
+                    iconRes = R.drawable.rounded_keyboard_arrow_down_24,
+                    title = stringResource(R.string.island_notif_tap_to_expand),
+                    isChecked = viewModel.isIslandNotifTapToExpand.value,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandNotifTapToExpand(it)
+                    },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_tap_to_expand"),
+                )
+                IconToggleItem(
                     iconRes = R.drawable.ic_undo,
                     title = stringResource(R.string.island_notif_dismissal_undo),
                     isChecked = viewModel.isIslandNotifDismissalUndo.value,

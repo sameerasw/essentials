@@ -2240,6 +2240,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_notif_hub_title">Benachrichtigungszentrale</string>
     <string name="island_notif_dismiss_elasticity">Elastizität beim Wegwischen</string>
     <string name="island_notif_dismissal_undo">Verwerfen rückgängig machen</string>
+    <string name="island_notif_tap_to_expand">Zum Erweitern tippen</string>
     <string name="island_notif_hub_desc">Statusleistenbenachrichtigungen durch Island ersetzen</string>
     <string name="island_notif_hub_order_priority">Priorität</string>
     <string name="island_notif_hub_order_recent">Zuletzt</string>
