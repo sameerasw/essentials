@@ -86,6 +86,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import com.sameerasw.essentials.island.plugins.brief.BriefCarouselItem
 import com.sameerasw.essentials.island.model.IslandShade
+import com.sameerasw.essentials.island.model.SideBubblePriority
 import com.sameerasw.essentials.island.plugins.notifications.NotificationsPlugin
 import com.sameerasw.essentials.island.plugins.brief.BriefMore
 import com.sameerasw.essentials.island.plugins.brief.BriefMoreRow
@@ -1470,6 +1471,7 @@ private fun IslandRootContent(
                     shadowIn.animateTo(if (settled) 1f else 0f, motionTween(durationMillis = if (settled) 1200 else 150))
                 }
                 val liveBubble by rememberUpdatedState(bubbleData)
+                val hold = remember { Animatable(0f) }
                 LaunchedEffect(bubbleData) { if (dragX.value != 0f) dragX.snapTo(0f) }
                 val bubbleBond = remember {
                     LiquidBond(slot.id, presence = {
@@ -1556,6 +1558,37 @@ private fun IslandRootContent(
                                 if (dismissPull.value >= DISMISS_TUCKED) alpha = 0f
                             }
                             .pillShadow(spec, { shadowAccent }, { shadowFactor.value * shadowPresence() }, { shadowIntensity.value * shadowIn.value })
+                            // Watched before the icons see it, so the hold works anywhere on the bubble
+                            .pointerInput(Unit) {
+                                awaitEachGesture {
+                                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                                    if (liveBubble.priority != SideBubblePriority.NOTIFICATION || IslandShade.host == null) {
+                                        return@awaitEachGesture
+                                    }
+                                    var opened = false
+                                    val holding = scope.launch {
+                                        delay(HOLD_DELAY_MS)
+                                        IslandHaptics.holdRumbleStart(context, HOLD_MS.toLong())
+                                        hold.animateTo(1f, motionTween(HOLD_MS, easing = FastOutSlowInEasing))
+                                        opened = true
+                                        IslandHaptics.holdRumbleStop(context)
+                                        IslandHaptics.longPress(context)
+                                        IslandShade.open((surfaceTopPx + bubbleSizePx).toFloat())
+                                        hold.animateTo(0f, IslandMotion.expressiveDefaultSpatial())
+                                    }
+                                    while (true) {
+                                        val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
+                                        if (opened) change.consume()
+                                        if (!change.pressed) break
+                                        if (!opened && (change.position - down.position).getDistance() > viewConfiguration.touchSlop) break
+                                    }
+                                    if (!opened) {
+                                        holding.cancel()
+                                        IslandHaptics.holdRumbleStop(context)
+                                        scope.launch { hold.animateTo(0f, IslandMotion.expressiveFastSpatial()) }
+                                    }
+                                }
+                            }
                             .pointerInput(Unit) {
                                 detectTapGestures {
                                     IslandHaptics.tap(context)
@@ -1652,6 +1685,15 @@ private fun IslandRootContent(
                                 )
                             },
                     )
+                    }
+                    if (hold.value > 0f) {
+                        Box(
+                            Modifier.offset {
+                                IntOffset(pulledBubbleX(slot, liveBubbleX(slot, visibleWidth())), surfaceTopPx - (surfaceTopPx * bond + hideLift()).roundToInt())
+                            },
+                        ) {
+                            ShadeHoldPill({ hold.value }, { slot.widthLive() }, spec.compactHeight)
+                        }
                     }
                 }
             }
@@ -2480,6 +2522,8 @@ private fun IslandRootContent(
 
 private const val BOND_DELAY_MS = 3000L
 private const val GULP_AT = 0.86f
+private const val HOLD_DELAY_MS = 120L
+private const val HOLD_MS = 420
 private const val GULP_VELOCITY = 13f
 private const val ANIMATION_STEPS = 12
 
