@@ -110,7 +110,7 @@ private const val CARD_ALPHA = 0.93f
 private val DISMISS_DISTANCE = 104.dp
 private val RUMBLE_DEAD_ZONE = 3.dp
 private val SHELF_SLOT = 32.dp
-private val SHELF_REVEAL = 56.dp
+internal val SHELF_REVEAL = 56.dp
 
 @Composable
 private fun cardColor() = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = CARD_ALPHA)
@@ -518,13 +518,20 @@ private fun Modifier.roundAtListEdges(): Modifier {
 }
 
 // How much of each card is still below the fold, from 1 (hidden) to 0 (scrolled into view)
-private fun belowFold(state: LazyListState, index: Int, revealPx: Float): Float {
+private fun belowFold(state: LazyListState, index: Int, revealPx: Float, extraPx: Float = 0f): Float {
     val info = state.layoutInfo
     val visible = info.visibleItemsInfo
     if (visible.isEmpty()) return 0f
     val item = visible.firstOrNull { it.index == index } ?: return if (index > visible.last().index) 1f else 0f
-    val shown = (info.viewportEndOffset - item.offset) / minOf(revealPx, item.size.toFloat()).coerceAtLeast(1f)
+    val shown = (info.viewportEndOffset + extraPx - item.offset) / minOf(revealPx, item.size.toFloat()).coerceAtLeast(1f)
     return (1f - shown).coerceIn(0f, 1f)
+}
+
+// Judged against the list as if the shelf took no room, so showing it cannot flip the answer back
+internal fun shelfDemand(count: Int, state: LazyListState, revealPx: Float, takenPx: Float): Float {
+    var sum = 0f
+    for (index in 0 until count) sum += belowFold(state, index, revealPx, takenPx)
+    return sum.coerceIn(0f, 1f)
 }
 
 @Composable

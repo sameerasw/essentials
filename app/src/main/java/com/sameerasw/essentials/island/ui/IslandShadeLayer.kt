@@ -1,6 +1,10 @@
 package com.sameerasw.essentials.island.ui
 
 import androidx.compose.animation.core.Animatable
+import kotlin.math.roundToInt
+import androidx.compose.ui.layout.layout
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -59,6 +63,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 private val SIDE_PADDING = 14.dp
+private val SHELF_HEIGHT = 50.dp
 private val OVERSCROLL_DISTANCE = 240.dp
 private val ITEM_GAP = 2.dp
 private val SECTION_GAP = 12.dp
@@ -129,6 +134,14 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
     val groups = IslandShade.groups
     val expandedGroups = remember { mutableStateMapOf<String, Boolean>() }
     val listState = rememberLazyListState()
+    val revealPx = with(density) { SHELF_REVEAL.toPx() }
+    val shelfSpacePx = with(density) { (SHELF_HEIGHT + BOTTOM_GAP).toPx() }
+    val applied = remember { FloatArray(1) }
+    val demand by remember {
+        derivedStateOf { shelfDemand(IslandShade.groups.size, listState, revealPx, applied[0] * shelfSpacePx) }
+    }
+    val shelf by animateFloatAsState(demand, IslandMotion.expressiveDefaultEffects(), label = "shadeShelf")
+    applied[0] = shelf.coerceIn(0f, 1f)
     val viewport = remember { ShadeViewport() }
     val overscrollPx = with(LocalDensity.current) { OVERSCROLL_DISTANCE.toPx() }
     val overscroll = remember(overscrollPx) { ShadeOverscroll(overscrollPx) }
@@ -230,7 +243,7 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
             Column(
                 Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = restTop - windowTop, bottom = maxOf(BOTTOM_GAP, with(density) { WindowInsets.ime.getBottom(density).toDp() } + 8.dp))
+                    .padding(top = restTop - windowTop, bottom = with(density) { WindowInsets.ime.getBottom(density).toDp() }.let { keyboard -> if (keyboard > 0.dp) keyboard + 8.dp else BOTTOM_GAP * applied[0] })
                     .widthIn(max = MAX_LIST_WIDTH)
                     .fillMaxWidth()
                     .graphicsLayer {
@@ -286,7 +299,14 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                         item(key = "actions") { ShadeListActions(SECTION_GAP) }
                     }
                 }
-                Box(Modifier.padding(top = ITEM_GAP * 3, start = SIDE_PADDING, end = SIDE_PADDING)) {
+                Box(
+                    Modifier
+                        .layout { measurable, constraints ->
+                            val placeable = measurable.measure(constraints)
+                            layout(placeable.width, (placeable.height * applied[0]).roundToInt()) { placeable.place(0, 0) }
+                        }
+                        .padding(top = ITEM_GAP * 3, start = SIDE_PADDING, end = SIDE_PADDING),
+                ) {
                     ShadeShelf(shown, listState)
                 }
             }
