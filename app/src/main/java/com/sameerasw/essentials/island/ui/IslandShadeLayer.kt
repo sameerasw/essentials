@@ -3,6 +3,7 @@ package com.sameerasw.essentials.island.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -40,7 +41,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -54,6 +57,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 private val SIDE_PADDING = 14.dp
+private val OVERSCROLL_DISTANCE = 240.dp
 private val ITEM_GAP = 2.dp
 private val SECTION_GAP = 12.dp
 private val MAX_LIST_WIDTH = 560.dp
@@ -62,9 +66,10 @@ private val BOTTOM_GAP = 30.dp
 private val SCROLL_END_SPACE = 96.dp
 private const val FAN_ITEMS = 6
 
-private const val BLUR_SCRIM = 0.5f
+private const val BLUR_SCRIM = 0f
 private const val SOLID_SCRIM = 0.9f
 private val SHEET_CORNER = 32.dp
+private const val MERGE_AT = 0.86f
 private const val BACK_ABSORB = 0.35f
 private const val ABSORB_STIFFNESS = 180f
 private const val WINDOW_ALPHA = 0.97f
@@ -75,6 +80,7 @@ private val WINDOW_CORNER = 32.dp
 @Composable
 fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, onExited: () -> Unit) {
     val open = IslandShade.isOpen
+    val context = LocalContext.current
     val progress = remember { Animatable(0f) }
     val absorb = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
@@ -86,6 +92,16 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
         }
     }
     LaunchedEffect(Unit) {
+        snapshotFlow { IslandShade.backGesture != null }.collect { previewing ->
+            if (previewing) IslandHaptics.swipeDetach(context)
+        }
+    }
+    LaunchedEffect(Unit) {
+        snapshotFlow { !IslandShade.isOpen && absorb.value >= MERGE_AT }.collect { merged ->
+            if (merged) IslandHaptics.shadeMerge(context)
+        }
+    }
+    LaunchedEffect(Unit) {
         snapshotFlow { absorb.value }.collect { IslandShade.pull = it.coerceIn(0f, 1f) }
     }
     LaunchedEffect(open) {
@@ -93,12 +109,12 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
             launch { absorb.animateTo(0f, IslandMotion.release()) }
             progress.animateTo(1f, IslandMotion.expressiveDefaultSpatial())
         } else {
+            IslandHaptics.commit(context)
             absorb.animateTo(1f, motionSpring(Spring.DampingRatioNoBouncy, ABSORB_STIFFNESS))
             onExited()
         }
     }
 
-    val context = LocalContext.current
     val density = LocalDensity.current
     val restTop = spec.surfaceTop + spec.compactHeight + 12.dp
     val restTopPx = with(density) { restTop.toPx() }
@@ -112,6 +128,8 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
     val expandedGroups = remember { mutableStateMapOf<String, Boolean>() }
     val listState = rememberLazyListState()
     val viewport = remember { ShadeViewport() }
+    val overscrollPx = with(LocalDensity.current) { OVERSCROLL_DISTANCE.toPx() }
+    val overscroll = remember(overscrollPx) { ShadeOverscroll(overscrollPx) }
     val swipeScope = rememberCoroutineScope()
     val swipe = remember { ShadeSwipe(swipeScope) }
     val order = groups.flatMap { group ->
@@ -142,7 +160,19 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
         Modifier
             .fillMaxSize()
             .onSizeChanged { size = it }
-            .pointerInput(Unit) { detectTapGestures { IslandShade.close() } },
+            .pointerInput(Unit) { detectTapGestures { IslandShade.close() } }
+            .pointerInput(overscroll) {
+                val velocity = VelocityTracker()
+                detectVerticalDragGestures(
+                    onDragStart = { velocity.resetTracking() },
+                    onDragEnd = { overscroll.release(velocity.calculateVelocity().y) },
+                    onDragCancel = { overscroll.release(0f) },
+                ) { change, amount ->
+                    velocity.addPosition(change.uptimeMillis, change.position)
+                    change.consume()
+                    overscroll.drag(amount)
+                }
+            },
     ) {
         if (blurred) {
             // Bands of rising radius, so the blur has no visible top edge once the tint has left it
@@ -222,6 +252,7 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
+                            .nestedScroll(overscroll)
                             .onGloballyPositioned { viewport.coordinates = it },
                     ) {
                         itemsIndexed(shown, key = { _, group -> group.key }) { index, group ->
