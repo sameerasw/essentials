@@ -22,6 +22,7 @@ import android.media.session.MediaController
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.location.LocationManager
+import android.net.Uri
 import androidx.core.location.LocationManagerCompat
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
@@ -37,6 +38,7 @@ import android.util.Log
 import android.view.KeyEvent
 import android.widget.Toast
 import androidx.annotation.RequiresApi
+import androidx.core.net.toUri
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
@@ -1348,9 +1350,7 @@ object CombinedActionExecutor {
         if (!action.isSet) return
         try {
             if (action.mode == Action.ExternalAppMode.BROADCAST) {
-                val intent = Intent(action.broadcastAction).addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
-                if (action.packageName.isNotBlank()) intent.setPackage(action.packageName)
-                context.sendBroadcast(intent)
+                context.sendBroadcast(broadcastIntent(action))
             } else {
                 val intent = Intent.parseUri(action.intentUri, Intent.URI_INTENT_SCHEME)
                 intent.selector = null
@@ -1363,6 +1363,35 @@ object CombinedActionExecutor {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    private fun broadcastIntent(action: Action.ExternalApp): Intent {
+        val intent = Intent(action.broadcastAction).addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
+        val packageName = action.packageName
+        val className = action.className
+        when {
+            packageName.isBlank() -> {}
+            className.isBlank() -> intent.setPackage(packageName)
+            else -> intent.setClassName(packageName, if (className.startsWith(".")) packageName + className else className)
+        }
+        if (action.data.isNotBlank() || action.mimeType.isNotBlank()) {
+            intent.setDataAndType(
+                action.data.takeIf { it.isNotBlank() }?.toUri(),
+                action.mimeType.takeIf { it.isNotBlank() },
+            )
+        }
+        if (action.category.isNotBlank()) intent.addCategory(action.category)
+        action.extras.filter { it.key.isNotBlank() }.forEach { extra ->
+            when (val value = extra.typedValue) {
+                is String -> intent.putExtra(extra.key, value)
+                is Boolean -> intent.putExtra(extra.key, value)
+                is Int -> intent.putExtra(extra.key, value)
+                is Long -> intent.putExtra(extra.key, value)
+                is Float -> intent.putExtra(extra.key, value)
+                is Uri -> intent.putExtra(extra.key, value)
+            }
+        }
+        return intent
     }
 
     private fun openActivity(

@@ -1,6 +1,10 @@
 package com.sameerasw.essentials.island.ui
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalContext
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.utils.HapticUtil
 
@@ -29,4 +33,22 @@ object IslandHaptics {
 
     private val RAMP = floatArrayOf(0.18f, 0.42f, 0.70f)
     val RAMP_DELAYS_MS = longArrayOf(110L, 100L, 90L)
+}
+
+@Composable
+internal fun ScrollTickHaptics(
+    state: Any,
+    position: () -> Int,
+    scrolling: () -> Boolean,
+) {
+    val context = LocalContext.current
+    LaunchedEffect(state) {
+        var last = position()
+        snapshotFlow(position).collect {
+            if (it != last) {
+                last = it
+                if (scrolling()) IslandHaptics.scrollTick(context)
+            }
+        }
+    }
 }

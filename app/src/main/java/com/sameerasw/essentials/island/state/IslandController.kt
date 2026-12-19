@@ -211,6 +211,7 @@ class IslandController(
     private fun allowedByVisibilityRules(group: String, item: IslandItem): Boolean {
         val launcherOk =
             item.bypassLauncherOnly ||
+                item.key == expandedKey ||
                 when (launcherModes[group]) {
                     SettingsRepository.ISLAND_LAUNCHER_HIDE -> !onLauncher
                     SettingsRepository.ISLAND_LAUNCHER_ONLY -> onLauncher
@@ -259,6 +260,7 @@ class IslandController(
         when (request) {
             is PluginRequest.Peek -> peek(request.itemKey, request.durationMs, sticky = request.sticky)
             is PluginRequest.Expand -> {
+                if (expandedKey?.let { it != request.itemKey && holdsExpanded(it) } == true) return
                 expand(request.itemKey, request.sticky)
                 if (expandedKey == request.itemKey) onAutoExpand?.invoke()
             }
@@ -348,6 +350,8 @@ class IslandController(
         recompute()
     }
 
+    fun holdsExpanded(itemKey: String): Boolean = allItems(includeBriefOnly = true)[itemKey]?.holdsExpanded == true
+
     fun canExpand(itemKey: String): Boolean = !suppressed && allItems(includeBriefOnly = true)[itemKey]?.expanded != null
 
     fun expand(itemKey: String, sticky: Boolean = false) {
@@ -432,10 +436,10 @@ class IslandController(
                 val visible = items
                     .filter { allowedByVisibilityRules(it.priorityGroup ?: source, it) }
                     .map { item -> chipOverrides[item.priorityGroup ?: source]?.takeIf { it != item.chip }?.let(item::withChip) ?: item }
-                    .filter { !isUpdateOnly(source, it) || it.key in revealTimers }
+                    .filter { !isUpdateOnly(source, it) || it.key in revealTimers || it.key == expandedKey }
                     .filter { includeBriefOnly || it.key == expandedKey || (it.priorityGroup ?: source) !in briefOnlySources }
                 val hideHere = hiddenPackage != null && hiddenSources?.contains(source) != false
-                if (hideHere) visible.filter { it.sourcePackage != hiddenPackage } else visible
+                if (hideHere) visible.filter { it.sourcePackage != hiddenPackage || it.key == expandedKey } else visible
             }
             .map(::inlineBubbleIfDisabled)
             .associateBy { it.key }

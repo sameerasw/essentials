@@ -1,8 +1,20 @@
 package com.sameerasw.essentials.island.plugins.brief
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -21,6 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Constraints
@@ -38,6 +52,7 @@ import com.sameerasw.essentials.island.ui.islandOutline
 internal object BriefMore {
     var items by mutableStateOf<List<BriefCarouselItem>>(emptyList())
     var open by mutableStateOf(false)
+    var owner: Any? = null
 
     fun clear() {
         items = emptyList()
@@ -62,7 +77,11 @@ internal fun BriefMoreRow(
     stack: (@Composable () -> Unit)?,
 ) {
     val context = LocalContext.current
-    val open = BriefMore.open || stack == null
+    var lastItems by remember { mutableStateOf(items) }
+    if (items.isNotEmpty()) lastItems = items
+    val arrival = remember { MutableTransitionState(false) }
+    arrival.targetState = items.isNotEmpty()
+    val open = items.isNotEmpty() && (BriefMore.open || stack == null)
     val progress by animateFloatAsState(if (open) 1f else 0f, IslandMotion.expressiveDefaultSpatial(), label = "briefMore")
     val toggle = { value: Boolean ->
         IslandHaptics.button(context)
@@ -71,7 +90,22 @@ internal fun BriefMoreRow(
         SettingsRepository(context).putBoolean(SettingsRepository.KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN, value)
     }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(Gap), verticalAlignment = Alignment.CenterVertically) {
+    val interaction by rememberUpdatedState(onInteraction)
+    Row(
+        modifier = Modifier
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    do {
+                        interaction()
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                    } while (event.changes.any { it.pressed })
+                    interaction()
+                }
+            }
+            .pointerInput(Unit) { detectTapGestures {} },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         if (stack != null) {
             Capsule(
                 collapse = { progress },
@@ -84,26 +118,39 @@ internal fun BriefMoreRow(
                 content = stack,
             )
         }
-        Capsule(
-            collapse = { 1f - progress },
-            collapsed = !open,
-            iconRes = R.drawable.rounded_add_24,
-            shadow = shadow,
-            outlineColor = outlineColor,
-            outlineThickness = outlineThickness,
-            onExpand = { toggle(true) },
+        AnimatedVisibility(
+            visibleState = arrival,
+            enter = fadeIn(IslandMotion.contentIn()) +
+                scaleIn(IslandMotion.expressiveDefaultSpatial(), initialScale = 0.6f) +
+                expandHorizontally(IslandMotion.expressiveDefaultSpatial(), expandFrom = Alignment.Start, clip = false),
+            exit = fadeOut(IslandMotion.contentOut()) +
+                scaleOut(IslandMotion.expressiveDefaultSpatial(), targetScale = 0.6f) +
+                shrinkHorizontally(IslandMotion.expressiveDefaultSpatial(), shrinkTowards = Alignment.Start, clip = false),
         ) {
-            val natural = ItemWidth * items.size + ItemGap * (items.size - 1).coerceAtLeast(0) + Inset * 2
-            val room = if (stack != null) maxWidth - ButtonSize - Gap else maxWidth
-            Box(
-                Modifier
-                    .clip(CircleShape)
-                    .background(Color.Black)
-                    .islandOutline(outlineColor, outlineThickness, CircleShape)
-                    .width(natural.coerceIn(ButtonSize, room))
-                    .padding(Inset),
-            ) {
-                BriefItemsCarousel(items, ButtonSize - Inset * 2)
+            Box(Modifier.padding(start = if (stack != null) Gap else 0.dp)) {
+                Capsule(
+                    collapse = { 1f - progress },
+                    collapsed = !open,
+                    iconRes = R.drawable.rounded_add_24,
+                    shadow = shadow,
+                    outlineColor = outlineColor,
+                    outlineThickness = outlineThickness,
+                    onExpand = { toggle(true) },
+                ) {
+                    val natural = ItemWidth * lastItems.size + ItemGap * (lastItems.size - 1).coerceAtLeast(0) + Inset * 2
+                    val room = if (stack != null) maxWidth - ButtonSize - Gap else maxWidth
+                    val width by animateDpAsState(natural.coerceIn(ButtonSize, room), IslandMotion.expressiveDefaultSpatial(), label = "briefMoreWidth")
+                    Box(
+                        Modifier
+                            .clip(CircleShape)
+                            .background(Color.Black)
+                            .islandOutline(outlineColor, outlineThickness, CircleShape)
+                            .width(width.coerceAtLeast(ButtonSize))
+                            .padding(Inset),
+                    ) {
+                        BriefItemsCarousel(lastItems, ButtonSize - Inset * 2)
+                    }
+                }
             }
         }
     }

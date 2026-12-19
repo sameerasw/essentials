@@ -355,7 +355,11 @@ fun IslandStackOverlap(
                         x.animateTo(target, IslandMotion.expressiveSlowSpatial())
                     }
                     val presence = animateFloatAsState(if (present) 1f else 0f, IslandMotion.expressiveSlowEffects(), label = "overlapPresence")
-                    val entryBond = remember { LiquidBond("overlap_${entry.icon.key}", presence = { presence.value * wrapAlpha.value }) }
+                    val entryBond = remember {
+                        LiquidBond("overlap_${entry.icon.key}", presence = {
+                            if (presence.value < 0.999f) presence.value * wrapAlpha.value else 0f
+                        })
+                    }
                     val entryLiquid = rememberLiquidBody(LiquidSpec.Droplet, entryBond)
                     AnimatedVisibility(
                         visibleState = entry.visibility,
@@ -580,6 +584,7 @@ private fun ClearActions(
                         if (snooze) {
                             val optionWidth = 56.dp
                             val slots = options.size.coerceAtMost(3)
+                            ScrollTickHaptics(snoozeState, { snoozeState.currentItem }, { snoozeState.isScrollInProgress })
                             HorizontalUncontainedCarousel(
                                 state = snoozeState,
                                 itemWidth = optionWidth,

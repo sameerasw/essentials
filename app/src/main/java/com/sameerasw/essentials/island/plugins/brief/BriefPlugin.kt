@@ -648,10 +648,13 @@ private fun BriefOverview(
             entry.item.compact.forEach { it.content() }
         }
     } }
-    SideEffect { BriefMore.items = moreItems }
+    val settledItems = rememberSettledItems(moreItems)
+    val moreOwner = remember { Any() }
+    SideEffect { BriefMore.items = settledItems }
     DisposableEffect(Unit) {
+        BriefMore.owner = moreOwner
         BriefMore.open = timeSettings.isIslandBriefCarouselOpensHidden()
-        onDispose { BriefMore.clear() }
+        onDispose { if (BriefMore.owner === moreOwner) BriefMore.clear() }
     }
 
     CompositionLocalProvider(LocalBriefTranslucentCards provides layout.translucentCards) {

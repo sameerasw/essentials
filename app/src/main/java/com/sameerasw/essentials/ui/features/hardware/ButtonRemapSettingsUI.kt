@@ -19,7 +19,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -66,6 +68,7 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.HapticFeedbackPicker
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.features.automation.components.ActionContextMenu
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
@@ -470,55 +473,80 @@ fun RemapActionItem(
     modifier: Modifier = Modifier,
     hasSettings: Boolean = false,
     onSettingsClick: () -> Unit = {},
+    onCopyClick: (() -> Unit)? = null,
+    onRemoveClick: () -> Unit = {},
 ) {
     val view = LocalView.current
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .clickable {
-                    HapticUtil.performUIHaptic(view)
-                    onClick()
-                }.background(
-                    color = MaterialTheme.colorScheme.surfaceBright,
-                    shape = RoundedCornerShape(MaterialTheme.shapes.extraSmall.bottomEnd),
-                ).padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        RadioButton(
-            selected = isSelected,
-            onClick = onClick,
-        )
+    var showMenu by remember { mutableStateOf(false) }
+    Box {
+        Row(
+            modifier =
+                modifier
+                    .fillMaxWidth()
+                    .combinedClickable(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            onClick()
+                        },
+                        onLongClick =
+                            if (onCopyClick != null && isSelected) {
+                                {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    showMenu = true
+                                }
+                            } else {
+                                null
+                            },
+                    ).background(
+                        color = MaterialTheme.colorScheme.surfaceBright,
+                        shape = RoundedCornerShape(MaterialTheme.shapes.extraSmall.bottomEnd),
+                    ).padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            RadioButton(
+                selected = isSelected,
+                onClick = onClick,
+            )
 
-        val resolvedTitle =
-            when (title) {
-                is Int -> stringResource(id = title)
-                is String -> title
-                else -> ""
+            val resolvedTitle =
+                when (title) {
+                    is Int -> stringResource(id = title)
+                    is String -> title
+                    else -> ""
+                }
+
+            Icon(
+                painter = painterResource(id = iconRes),
+                contentDescription = resolvedTitle,
+                modifier = Modifier.size(24.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+
+            Text(
+                text = resolvedTitle,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+                color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (hasSettings && isSelected) {
+                IconButton(onClick = onSettingsClick) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.rounded_settings_24),
+                        contentDescription = stringResource(R.string.content_desc_settings),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
+        }
 
-        Icon(
-            painter = painterResource(id = iconRes),
-            contentDescription = resolvedTitle,
-            modifier = Modifier.size(24.dp),
-            tint = MaterialTheme.colorScheme.primary,
-        )
-
-        Text(
-            text = resolvedTitle,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f),
-            color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (hasSettings && isSelected) {
-            IconButton(onClick = onSettingsClick) {
-                Icon(
-                    painter = painterResource(id = R.drawable.rounded_settings_24),
-                    contentDescription = stringResource(R.string.content_desc_settings),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            }
+        if (onCopyClick != null) {
+            ActionContextMenu(
+                expanded = showMenu,
+                onDismiss = { showMenu = false },
+                onCopy = onCopyClick,
+                onRemove = onRemoveClick,
+            )
         }
     }
 }

@@ -25,13 +25,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,12 +47,15 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.IntentCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.translation.TranslatableText
+import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
+import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
@@ -71,6 +77,11 @@ fun ExternalAppSettingsSheet(
     var broadcastPackage by remember {
         mutableStateOf(if (initialAction.mode == Action.ExternalAppMode.BROADCAST) initialAction.packageName else "")
     }
+    var className by remember { mutableStateOf(initialAction.className) }
+    var data by remember { mutableStateOf(initialAction.data) }
+    var mimeType by remember { mutableStateOf(initialAction.mimeType) }
+    var category by remember { mutableStateOf(initialAction.category) }
+    var extras by remember { mutableStateOf(initialAction.extras) }
     var pickedPackage by remember { mutableStateOf("") }
 
     val providers by produceState<List<ShortcutProvider>?>(null) {
@@ -158,6 +169,28 @@ fun ExternalAppSettingsSheet(
                 RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
                     IntentField(broadcastAction, stringResource(R.string.diy_external_broadcast_action)) { broadcastAction = it }
                     IntentField(broadcastPackage, stringResource(R.string.diy_external_broadcast_package)) { broadcastPackage = it }
+                    IntentField(className, stringResource(R.string.diy_external_broadcast_class)) { className = it }
+                    IntentField(data, stringResource(R.string.diy_external_broadcast_data)) { data = it }
+                    IntentField(mimeType, stringResource(R.string.diy_external_broadcast_mime_type)) { mimeType = it }
+                    IntentField(category, stringResource(R.string.diy_external_broadcast_category)) { category = it }
+                }
+
+                extras.forEachIndexed { index, extra ->
+                    BroadcastExtraCard(
+                        extra = extra,
+                        onChange = { updated -> extras = extras.mapIndexed { i, old -> if (i == index) updated else old } },
+                        onRemove = { extras = extras.filterIndexed { i, _ -> i != index } },
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        extras = extras + Action.BroadcastExtra()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    TranslatableText(R.string.diy_external_extra_add)
                 }
 
                 Button(
@@ -168,10 +201,17 @@ fun ExternalAppSettingsSheet(
                                 mode = Action.ExternalAppMode.BROADCAST,
                                 packageName = broadcastPackage.trim(),
                                 broadcastAction = broadcastAction.trim(),
+                                className = className.trim(),
+                                data = data.trim(),
+                                mimeType = mimeType.trim(),
+                                category = category.trim(),
+                                extras = extras.map { it.copy(key = it.key.trim()) },
                             ),
                         )
                     },
-                    enabled = broadcastAction.isNotBlank(),
+                    enabled =
+                        broadcastAction.isNotBlank() &&
+                            extras.all { it.key.isNotBlank() && it.typedValue != null },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     TranslatableText(R.string.action_save)
@@ -212,9 +252,89 @@ private fun ShortcutProviderItem(
 }
 
 @Composable
+private fun BroadcastExtraCard(
+    extra: Action.BroadcastExtra,
+    onChange: (Action.BroadcastExtra) -> Unit,
+    onRemove: () -> Unit,
+) {
+    val view = LocalView.current
+    val typeLabels =
+        mapOf(
+            Action.ExtraType.STRING to stringResource(R.string.diy_external_extra_type_string),
+            Action.ExtraType.BOOLEAN to stringResource(R.string.diy_external_extra_type_boolean),
+            Action.ExtraType.INT to stringResource(R.string.diy_external_extra_type_int),
+            Action.ExtraType.LONG to stringResource(R.string.diy_external_extra_type_long),
+            Action.ExtraType.FLOAT to stringResource(R.string.diy_external_extra_type_float),
+            Action.ExtraType.URI to stringResource(R.string.diy_external_extra_type_uri),
+        )
+    val keyboardType =
+        when (extra.type) {
+            Action.ExtraType.INT, Action.ExtraType.LONG, Action.ExtraType.FLOAT -> KeyboardType.Number
+            Action.ExtraType.URI -> KeyboardType.Uri
+            else -> KeyboardType.Text
+        }
+
+    RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+        ConfigPickerItem(
+            title = stringResource(R.string.diy_external_extra_type),
+            selectedValue = typeLabels[extra.type].orEmpty(),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Action.ExtraType.entries.forEach { type ->
+                SegmentedDropdownMenuItem(
+                    text = { Text(typeLabels[type].orEmpty()) },
+                    onClick = {
+                        if (type != extra.type) {
+                            val value = if (type == Action.ExtraType.BOOLEAN) "true" else extra.value
+                            onChange(extra.copy(type = type, value = value))
+                        }
+                    },
+                )
+            }
+        }
+        IntentField(extra.key, stringResource(R.string.diy_external_extra_key)) { onChange(extra.copy(key = it)) }
+        if (extra.type == Action.ExtraType.BOOLEAN) {
+            ConfigPickerItem(
+                title = stringResource(R.string.diy_custom_settings_value_label),
+                selectedValue = extra.value,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                listOf("true", "false").forEach { option ->
+                    SegmentedDropdownMenuItem(
+                        text = { Text(option) },
+                        onClick = { onChange(extra.copy(value = option)) },
+                    )
+                }
+            }
+        } else {
+            IntentField(
+                value = extra.value,
+                label = stringResource(R.string.diy_custom_settings_value_label),
+                keyboardType = keyboardType,
+                isError = extra.value.isNotEmpty() && extra.typedValue == null,
+            ) { onChange(extra.copy(value = it)) }
+        }
+        TextButton(
+            onClick = {
+                HapticUtil.performVirtualKeyHaptic(view)
+                onRemove()
+            },
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall),
+        ) {
+            TranslatableText(R.string.action_remove)
+        }
+    }
+}
+
+@Composable
 private fun IntentField(
     value: String,
     label: String,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    isError: Boolean = false,
     onValueChange: (String) -> Unit,
 ) {
     Box(
@@ -229,6 +349,8 @@ private fun IntentField(
             onValueChange = onValueChange,
             label = { Text(label) },
             singleLine = true,
+            isError = isError,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             shape = MaterialTheme.shapes.medium,
             modifier = Modifier.fillMaxWidth(),
         )

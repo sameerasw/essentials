@@ -29,6 +29,20 @@ class ChronometerAction(val title: String, val intent: PendingIntent?, val click
     }
 }
 
+data class ChronometerTimer(
+    val label: String?,
+    val countDown: Boolean,
+    val base: Long,
+    val running: Boolean,
+    val frozenMillis: Long,
+) {
+    fun displayMillis(now: Long = System.currentTimeMillis()): Long = when {
+        !running -> frozenMillis
+        countDown -> (base - now).coerceAtLeast(0L)
+        else -> (now - base).coerceAtLeast(0L)
+    }
+}
+
 data class ChronometerEntry(
     val key: String,
     val packageName: String,
@@ -45,7 +59,37 @@ data class ChronometerEntry(
     val actions: List<ChronometerAction>,
     val contentIntent: PendingIntent?,
     val postedAt: Long,
+    val timers: List<ChronometerTimer> = emptyList(),
+    val fromGroup: Boolean = false,
+    val ringing: Boolean = false,
 ) {
+    fun split(): List<ChronometerEntry> =
+        if (timers.isEmpty()) {
+            listOf(this)
+        } else {
+            timers.mapIndexed { index, timer ->
+                copy(
+                    key = "$key#$index",
+                    title = timer.label ?: title,
+                    countDown = timer.countDown,
+                    base = timer.base,
+                    running = timer.running,
+                    frozenMillis = timer.frozenMillis,
+                    timers = emptyList(),
+                    fromGroup = true,
+                )
+            }
+        }
+
+    // One notification can carry several timers, so the entry follows whichever finishes next
+    fun focused(expiredGraceMs: Long, now: Long = System.currentTimeMillis()): ChronometerEntry {
+        val live = timers.filterNot { !ringing && it.running && it.countDown && now - it.base > expiredGraceMs }
+        val next = live.filter { it.running }.minByOrNull { if (it.countDown) it.base else Long.MAX_VALUE }
+            ?: live.firstOrNull()
+            ?: return this
+        return copy(title = next.label ?: title, countDown = next.countDown, base = next.base, running = next.running, frozenMillis = next.frozenMillis)
+    }
+
     fun displayMillis(now: Long = System.currentTimeMillis()): Long = when {
         !running -> frozenMillis
         countDown -> (base - now).coerceAtLeast(0L)
@@ -56,6 +100,7 @@ data class ChronometerEntry(
 
 object ChronometerRepository {
     private const val EXTRA_COUNT_DOWN = "android.chronometerCountDown"
+    private const val RINGING_SLACK_MS = 1_000L
 
     
     private const val EXTRA_METRICS = "android.metrics"
@@ -71,9 +116,15 @@ object ChronometerRepository {
 
     private class TimeMetric(val label: String?, val countDown: Boolean, val zeroEpochMillis: Long?, val pausedMillis: Long?)
 
-    @Suppress("DEPRECATION")
     private fun timeMetric(extras: Bundle): TimeMetric? {
-        val list: List<Bundle> = try {
+        val metrics = metricBundles(extras) ?: return null
+        val critical = metrics.getOrNull(extras.getInt(EXTRA_METRICS_CRITICAL_INDEX, 0))
+        return (listOfNotNull(critical) + metrics).firstNotNullOfOrNull(::parseMetric)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun metricBundles(extras: Bundle): List<Bundle>? {
+        return try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 extras.getParcelableArrayList(EXTRA_METRICS, Bundle::class.java)
             } else {
@@ -81,11 +132,11 @@ object ChronometerRepository {
             }
         } catch (_: Exception) {
             null
-        } ?: return null
-        val critical = list.getOrNull(extras.getInt(EXTRA_METRICS_CRITICAL_INDEX, 0))
-        val metric = (listOfNotNull(critical) + list).firstOrNull {
-            it.getBundle(KEY_VALUE)?.getInt(KEY_TYPE) == TYPE_TIME_DIFFERENCE
-        } ?: return null
+        }
+    }
+
+    private fun parseMetric(metric: Bundle): TimeMetric? {
+        if (metric.getBundle(KEY_VALUE)?.getInt(KEY_TYPE) != TYPE_TIME_DIFFERENCE) return null
         val value = metric.getBundle(KEY_VALUE) ?: return null
         val zeroEpoch = when {
             value.containsKey(KEY_ZERO_TIME) -> value.getLong(KEY_ZERO_TIME)
@@ -197,6 +248,15 @@ object ChronometerRepository {
             val title = a.title?.toString()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
             a.actionIntent?.let { ChronometerAction(title, it) }
         }
+        val timers = metricBundles(extras).orEmpty().mapNotNull(::parseMetric).map {
+            ChronometerTimer(
+                label = it.label?.takeIf { label -> label.isNotBlank() },
+                countDown = it.countDown,
+                base = it.zeroEpochMillis ?: now,
+                running = it.zeroEpochMillis != null,
+                frozenMillis = it.pausedMillis ?: 0L,
+            )
+        }
         tracked[sbn.key] = ChronometerEntry(
             key = sbn.key,
             packageName = sbn.packageName,
@@ -213,6 +273,8 @@ object ChronometerRepository {
             actions = notifActions.ifEmpty { custom?.let { customViewActions(it) }.orEmpty() },
             contentIntent = n.contentIntent,
             postedAt = sbn.postTime,
+            timers = timers.takeIf { it.size > 1 }.orEmpty(),
+            ringing = n.category == Notification.CATEGORY_ALARM && countDown && running && base <= now + RINGING_SLACK_MS,
         )
         publish()
     }

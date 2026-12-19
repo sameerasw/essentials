@@ -34,7 +34,7 @@ internal fun activityBubbleIcons(item: IslandItem, onSelect: () -> Unit): Pair<S
     val wide = StackIcon(item.key, onSelect = onSelect, fill = true, widthFactor = BUBBLE_PILL_WIDTH) { height ->
         val accent = item.accent ?: islandAccent()
         Box(Modifier.fillMaxSize().drawBehind { progress?.let { drawPillProgress(it, accent) } }) {
-            BubblePillContent(label, accent, height) { glyph.content() }
+            BubblePillContent(label, accent, height, stacked = item.chipStacked) { glyph.content() }
         }
     }
     return round to wide

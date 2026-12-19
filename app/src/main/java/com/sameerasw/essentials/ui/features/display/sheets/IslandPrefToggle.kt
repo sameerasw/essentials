@@ -23,6 +23,7 @@ fun IslandPrefToggle(
     defaultValue: Boolean = false,
     enabled: Boolean = true,
     forceChecked: Boolean = false,
+    onInfoClick: (() -> Unit)? = null,
     onChanged: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -35,6 +36,7 @@ fun IslandPrefToggle(
         description = description,
         isChecked = forceChecked || checked,
         enabled = enabled,
+        onInfoClick = onInfoClick,
         onCheckedChange = {
             HapticUtil.performVirtualKeyHaptic(view)
             checked = it

@@ -13,6 +13,7 @@ import android.app.AutomaticZenRule
 import android.net.Uri
 import android.os.Build
 import android.os.IBinder
+import android.os.Process
 import android.service.notification.Condition
 import androidx.annotation.RequiresApi
 import rikka.shizuku.ShizukuBinderWrapper
@@ -26,6 +27,7 @@ internal object ZenModeController {
     private const val MODES_MANAGER = "android.app.modes.IContextualModeManager"
     private const val IMPLICIT_RULE_PREFIX = "implicit_"
     private const val MANUAL_RULE_ID = "MANUAL_RULE"
+    private const val UID_PER_USER = 100_000
 
     data class Mode(
         val id: String,
@@ -146,16 +148,20 @@ internal object ZenModeController {
                 .getMethod("asInterface", IBinder::class.java)
                 .invoke(null, ShizukuBinderWrapper(binder))!!
         val managerClass = Class.forName(managerName)
+        val userTypes = arrayOf(*types, Int::class.java)
         val method =
             managerClass.methods.firstOrNull { it.name == name && it.parameterTypes.contentEquals(types) }
+                ?: managerClass.methods.firstOrNull { it.name == name && it.parameterTypes.contentEquals(userTypes) }
                 ?: throw NoSuchMethodException(
                     "$managerName.$name(${types.joinToString { it.simpleName }}) not found, available: " +
                         managerClass.methods
                             .filter { it.name == name }
                             .joinToString { m -> "(${m.parameterTypes.joinToString { it.simpleName }})" },
                 )
+        // Newer builds append a userId parameter
+        val arguments = if (method.parameterCount > types.size) arrayOf(*args, Process.myUid() / UID_PER_USER) else args
         return try {
-            method.invoke(manager, *args)
+            method.invoke(manager, *arguments)
         } catch (e: InvocationTargetException) {
             throw (e.cause as? Exception ?: e)
         }

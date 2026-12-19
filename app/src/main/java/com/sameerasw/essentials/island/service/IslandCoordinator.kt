@@ -272,6 +272,10 @@ class IslandCoordinator(
 
         override fun onAdvance(): Boolean = controller.advanceFocused()
 
+        override fun onExpandItem(itemKey: String) {
+            controller.expand(itemKey)
+        }
+
         override fun onOpenFocused() {
             controller.state.value.focused?.onOpen?.invoke()
             controller.collapse()
@@ -447,10 +451,19 @@ class IslandCoordinator(
     private val applyForegroundPackage = Runnable {
         val packageName = pendingPackage ?: return@Runnable
         if (isTransientPackage(packageName) || foregroundPackage == packageName) return@Runnable
+        if (isExpandedCardOwner(packageName)) {
+            pendingPackage = null
+            return@Runnable
+        }
         foregroundPackage = packageName
         applyOwnerAppHiding()
         onLauncher = packageName in launcherPackages
         applyVisibilityRules()
+    }
+
+    private fun isExpandedCardOwner(packageName: String): Boolean {
+        val state = controller.state.value
+        return state.stage == IslandStage.Expanded && state.focusedKey?.startsWith("$packageName:") == true
     }
 
     fun onForegroundPackage(packageName: String) {
@@ -1020,7 +1033,8 @@ class IslandCoordinator(
         controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
         controller.keepExpanded = {
             (it == MediaPlugin.ITEM_KEY && settings.isIslandMediaKeepExpandedEnabled()) ||
-                (it == BriefPlugin.ITEM_KEY && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED, false))
+                (it == BriefPlugin.ITEM_KEY && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED, false)) ||
+                controller.holdsExpanded(it)
         }
         applyPreviewRing()
     }

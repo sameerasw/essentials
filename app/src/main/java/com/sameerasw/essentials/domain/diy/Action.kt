@@ -13,6 +13,7 @@ import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
+import androidx.core.net.toUri
 import com.google.gson.annotations.SerializedName
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.HapticFeedbackType
@@ -506,12 +507,56 @@ sealed interface Action {
     }
 
     @Keep
+    enum class ExtraType {
+        @SerializedName("STRING")
+        STRING,
+
+        @SerializedName("BOOLEAN")
+        BOOLEAN,
+
+        @SerializedName("INT")
+        INT,
+
+        @SerializedName("LONG")
+        LONG,
+
+        @SerializedName("FLOAT")
+        FLOAT,
+
+        @SerializedName("URI")
+        URI,
+    }
+
+    @Keep
+    data class BroadcastExtra(
+        @SerializedName("key") val key: String = "",
+        @SerializedName("value") val value: String = "",
+        @SerializedName("type") val type: ExtraType = ExtraType.STRING,
+    ) {
+        val typedValue: Any?
+            get() =
+                when (type) {
+                    ExtraType.STRING -> value
+                    ExtraType.BOOLEAN -> value.toBooleanStrictOrNull()
+                    ExtraType.INT -> value.trim().toIntOrNull()
+                    ExtraType.LONG -> value.trim().toLongOrNull()
+                    ExtraType.FLOAT -> value.trim().toFloatOrNull()
+                    ExtraType.URI -> value.trim().takeIf { it.isNotEmpty() }?.toUri()
+                }
+    }
+
+    @Keep
     data class ExternalApp(
         @SerializedName("mode") val mode: ExternalAppMode = ExternalAppMode.SHORTCUT,
         @SerializedName("label") val label: String = "",
         @SerializedName("packageName") val packageName: String = "",
         @SerializedName("intentUri") val intentUri: String = "",
         @SerializedName("broadcastAction") val broadcastAction: String = "",
+        @SerializedName("className") val className: String = "",
+        @SerializedName("data") val data: String = "",
+        @SerializedName("mimeType") val mimeType: String = "",
+        @SerializedName("category") val category: String = "",
+        @SerializedName("extras") val extras: List<BroadcastExtra> = emptyList(),
     ) : Action {
         override val title: Int get() = R.string.diy_action_external_app
         override val icon: Int get() = R.drawable.rounded_open_in_new_24
