@@ -2480,7 +2480,6 @@
     <string name="island_providers_new">新</string>
     <string name="island_timers_peek_on_start_title">开始时短暂显示</string>
     <string name="duo_shadow_title">阴影</string>
-    <string name="island_brief_two_line_header_title">兩行標題</string>
     <string name="action_backup_app_list">备份应用清单</string>
     <string name="island_time_leading_zero_title">显示最开头的0</string>
     <string name="island_time_show_seconds_title">显示秒速</string>
