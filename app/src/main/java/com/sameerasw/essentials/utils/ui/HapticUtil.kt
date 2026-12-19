@@ -220,6 +220,35 @@ object HapticUtil {
         performHapticFeedback(vibrator, type)
     }
 
+    // Each call overlaps the last, so updates change the strength without leaving gaps
+    fun performRumblePulse(context: Context, strength: Float, durationMs: Long) {
+        if (!isAppHapticsEnabled.value || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val vibrator = getVibrator(context)
+        if (!vibrator.hasVibrator() || !vibrator.hasAmplitudeControl()) return
+        val amplitude = (boost(strength) * 255).toInt().coerceIn(1, 255)
+        vibrateWithTouchAttributes(vibrator, VibrationEffect.createOneShot(durationMs, amplitude))
+    }
+
+    fun performDetachHaptic(context: Context) {
+        if (!isAppHapticsEnabled.value) return
+        val vibrator = getVibrator(context)
+        if (!vibrator.hasVibrator()) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            vibrator.areAllPrimitivesSupported(
+                VibrationEffect.Composition.PRIMITIVE_CLICK,
+                VibrationEffect.Composition.PRIMITIVE_QUICK_FALL,
+            )
+        ) {
+            val effect = VibrationEffect.startComposition()
+                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, boost(0.85f))
+                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_QUICK_FALL, boost(0.45f))
+                .composeBoosted(vibrator)
+            vibrateWithTouchAttributes(vibrator, effect)
+            return
+        }
+        performCustomHaptic(context, 0.85f)
+    }
+
     fun performRumbleHaptic(context: Context) {
         if (!isAppHapticsEnabled.value) return
         val vibrator = getVibrator(context)

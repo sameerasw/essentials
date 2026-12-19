@@ -73,6 +73,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.island.model.IslandShade
@@ -89,6 +90,7 @@ private val ITEM_GAP = 2.dp
 private val ICON_SIZE = 36.dp
 private const val PREVIEW_LINES = 2
 private const val SHELF_ICONS = 8
+private val DISMISS_DISTANCE = 104.dp
 private val SHELF_SLOT = 32.dp
 private val SHELF_REVEAL = 56.dp
 
@@ -128,11 +130,12 @@ internal fun ShadeGroupCards(
 }
 
 @Composable
-private fun animatedShape(first: Boolean, last: Boolean): RoundedCornerShape {
+private fun animatedShape(key: String, first: Boolean, last: Boolean): RoundedCornerShape {
+    val swipe = LocalShadeSwipe.current
     val top by animateDpAsState(if (first) OUTER_CORNER else INNER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeTop")
     val bottom by animateDpAsState(if (last) OUTER_CORNER else INNER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeBottom")
-    val upper = top.coerceAtLeast(0.dp)
-    val lower = bottom.coerceAtLeast(0.dp)
+    val upper = lerp(top.coerceAtLeast(0.dp), OUTER_CORNER, swipe?.roundTop(key) ?: 0f)
+    val lower = lerp(bottom.coerceAtLeast(0.dp), OUTER_CORNER, swipe?.roundBottom(key) ?: 0f)
     return RoundedCornerShape(upper, upper, lower, lower)
 }
 
@@ -188,6 +191,7 @@ private fun HeaderLine(appName: String, timestamp: Long) {
 private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, expanded: Boolean, onToggle: () -> Unit) {
     val context = LocalContext.current
     val newest = group.entries.firstOrNull() ?: return
+    val swipe = LocalShadeSwipe.current
     fun toggle() {
         IslandHaptics.button(context)
         onToggle()
@@ -195,8 +199,9 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
     Row(
         Modifier
             .fillMaxWidth()
+            .graphicsLayer { translationX = swipe?.offsetFor(group.key) ?: 0f }
             .roundAtListEdges()
-            .clip(animatedShape(first, last))
+            .clip(animatedShape(group.key, first, last))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable { toggle() }
             .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -237,11 +242,11 @@ private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExp
     val scope = rememberCoroutineScope()
     var expanded by remember { mutableStateOf(startExpanded) }
     var widthPx by remember { mutableIntStateOf(0) }
-    val offset = remember { Animatable(0f) }
+    val swipe = LocalShadeSwipe.current
+    val density = LocalDensity.current
+    val thresholdPx = with(density) { DISMISS_DISTANCE.toPx() }
     val height = remember { Animatable(1f) }
-    val drag = rememberDraggableState { delta ->
-        scope.launch { offset.snapTo(offset.value + if (entry.dismissible) delta else delta * 0.2f) }
-    }
+    val drag = rememberDraggableState { delta -> swipe?.drag(context, delta) }
     Row(
         Modifier
             .fillMaxWidth()
@@ -251,25 +256,31 @@ private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExp
             }
             .onSizeChanged { widthPx = it.width }
             .graphicsLayer {
-                translationX = offset.value
-                alpha = if (widthPx > 0) 1f - (abs(offset.value) / widthPx).coerceIn(0f, 1f) else 1f
+                val shift = swipe?.offsetFor(entry.key) ?: 0f
+                translationX = shift
+                alpha = if (widthPx > 0 && swipe?.activeKey == entry.key) 1f - (abs(shift) / widthPx).coerceIn(0f, 1f) else 1f
             }
             .draggable(
                 state = drag,
                 orientation = Orientation.Horizontal,
+                onDragStarted = { swipe?.start(entry.key, entry.dismissible, thresholdPx) },
                 onDragStopped = { velocity ->
-                    if (entry.dismissible && (abs(offset.value) > widthPx * 0.4f || abs(velocity) > 2500f)) {
-                        IslandHaptics.commit(context)
-                        offset.animateTo(if (offset.value >= 0f) widthPx.toFloat() else -widthPx.toFloat(), IslandMotion.fling())
+                    val active = swipe ?: return@draggable
+                    if (!active.detached) active.stopRumble(context)
+                    val flung = abs(velocity) > 2500f && velocity * active.raw > 0f
+                    if (entry.dismissible && (active.detached || flung)) {
+                        if (!active.detached) IslandHaptics.swipeDetach(context)
+                        active.flingOut(widthPx.toFloat())
                         height.animateTo(0f, IslandMotion.collapseFloat())
+                        active.finish()
                         IslandShade.host?.dismiss(entry.key)
                     } else {
-                        offset.animateTo(0f, IslandMotion.release())
+                        active.release()
                     }
                 },
             )
             .roundAtListEdges()
-            .clip(animatedShape(first, last))
+            .clip(animatedShape(entry.key, first, last))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable {
                 IslandHaptics.tap(context)

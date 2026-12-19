@@ -21,11 +21,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -112,6 +114,17 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
     val expandedGroups = remember { mutableStateMapOf<String, Boolean>() }
     val listState = rememberLazyListState()
     val viewport = remember { ShadeViewport() }
+    val swipeScope = rememberCoroutineScope()
+    val swipe = remember { ShadeSwipe(swipeScope) }
+    val order = groups.flatMap { group ->
+        val children = group.entries.map { it.key }
+        when {
+            !group.collapsible -> children
+            expandedGroups[group.key] == true -> listOf(group.key) + children
+            else -> listOf(group.key)
+        }
+    }
+    SideEffect { swipe.order = order }
     val windowTopPx = with(density) { windowTop.toPx() }
     val restSheetPx = with(density) { (spec.compactHeight + 4.dp).toPx() }
     fun presence(): Float = progress.value.coerceIn(0f, 1f)
@@ -204,7 +217,7 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 val shown = groups
-                CompositionLocalProvider(LocalShadeViewport provides viewport) {
+                CompositionLocalProvider(LocalShadeViewport provides viewport, LocalShadeSwipe provides swipe) {
                     LazyColumn(
                         state = listState,
                         contentPadding = PaddingValues(bottom = SCROLL_END_SPACE),
