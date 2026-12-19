@@ -14,10 +14,10 @@
     <string name="screen_off_widget_label">Tom skärm av widget</string>
     <string name="app_freezing_tile_label">App fryser</string>
     <string name="flashlight_pulse_tile_label">Ficklampa Pulse</string>
-    <string name="check_pre_releases_label">Kolla efter försläpp</string>
+    <string name="check_pre_releases_label">Kolla efter förreleaser</string>
     <string name="check_pre_releases_desc">Kan vara instabil</string>
     <string name="label_default_tab">Default tab</string>
-    <string name="label_toolbar">Anpassa verktygsfält</string>
+    <string name="label_toolbar">Customize toolbar</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -25,12 +25,12 @@
     <string name="action_customize">Customize</string>
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
-    <string name="modes_none_active">Inget aktivt</string>
-    <string name="tab_modes">Lägen</string>
+    <string name="modes_none_active">None active</string>
+    <string name="tab_modes">Modes</string>
     <string name="modes_active_count">%1$d active</string>
-    <string name="modes_empty">Inga lägen än</string>
+    <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
-    <string name="action_new_mode">Nytt läge</string>
+    <string name="action_new_mode">New mode</string>
     <string name="mode_editor_edit_title">Edit mode</string>
     <string name="mode_name_hint">Mode name</string>
     <string name="mode_system_settings">Open in system settings</string>
@@ -79,8 +79,8 @@
     <string name="app_lock_description">Säkra dina appar med biometrisk autentisering. Låsta appar kräver autentisering när de startas, förblir olåsta tills skärmen stängs av.</string>
     <string name="app_lock_warning">Tänk på att detta inte är en robust lösning eftersom detta bara är en 3:e parts applikation. Om du behöver stark säkerhet, överväg att använda Private Space eller andra sådana funktioner.</string>
     <string name="app_lock_biometric_note">En annan anmärkning, den biometriska autentiseringsprompten låter dig bara använda STARK säkra klassmetoder. Säkerhetsmetoder för ansiktsupplåsning i SWAG klass i enheter som Pixel 7 kommer bara att kunna använda de tillgängliga andra STARKA autentiseringsmetoderna som fingeravtryck eller nål.</string>
-    <string name="setting_use_usage_access_title">Tillämpa användningsåtkomst</string>
-    <string name="setting_use_usage_access_desc">Istället för tillgänglighet (Frys, App Lås, Dynamisk nattlampa)</string>
+    <string name="setting_use_usage_access_title">Use usage access</string>
+    <string name="setting_use_usage_access_desc">Instead of accessibility (Freeze, App Lock, Dynamic Night Light)</string>
     <!-- Button Remap -->
     <string name="button_remap_enable_title">Aktivera ommappning av knapp</string>
     <string name="button_remap_use_shizuku_title">Använd Shizuku eller Root eller Root</string>
@@ -93,10 +93,10 @@
     <string name="flashlight_options_title">Ficklampa alternativ</string>
     <string name="flashlight_options_desc">Justera blekning och andra inställningar</string>
     <string name="setting_pitch_black_theme_title">Kolsvart tema</string>
-    <string name="setting_app_color_title">App färg</string>
-    <string name="setting_use_system_font_title">Använd system font</string>
-    <string name="app_color_variant_soft">Mjuk</string>
-    <string name="app_color_variant_bright">Ljus</string>
+    <string name="setting_app_color_title">App color</string>
+    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="app_color_variant_soft">Soft</string>
+    <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
     <string name="setting_pitch_black_theme_desc">Använd ren svart bakgrund i mörkt läge</string>
     <string name="settings_section_haptic">Haptisk feedback</string>
@@ -474,7 +474,7 @@
     <string name="feat_link_actions_desc">Hantera länkar med flera appar</string>
     <string name="feat_snooze_notifications_title">Snooze systemaviseringar</string>
     <string name="feat_snooze_notifications_desc">Snooze beständiga aviseringar</string>
-    <string name="feat_qs_tiles_title">Snabbinställningsbrickor</string>
+    <string name="feat_qs_tiles_title">Snabbinställningar brickor</string>
     <string name="feat_qs_tiles_desc">Visa alla</string>
     <string name="feat_button_remap_title">Ommapning av knapp</string>
     <string name="feat_button_remap_desc">Mappa om hårdvaruknappåtgärder</string>
@@ -723,8 +723,8 @@
     <string name="label_settings">Inställningar</string>
     <string name="action_report_bug">Rapportera en bugg</string>
     <!-- Sentry Crash Reporting -->
-    <string name="sentry_report_mode_title">Kraschrapportering</string>
-    <string name="sentry_mode_off">Av</string>
+    <string name="sentry_report_mode_title">Crash reporting</string>
+    <string name="sentry_mode_off">Off</string>
     <string name="sentry_mode_auto">Auto</string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
     <string name="simulate_crash">Simulate crash</string>
@@ -743,11 +743,11 @@
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure some basic settings to get started.</string>
     <string name="label_app_settings">App Settings</string>
-    <string name="label_app_language">Språk</string>
+    <string name="label_app_language">Language</string>
     <string name="label_haptic_feedback">Haptic Feedback</string>
-    <string name="label_updates">Uppdateringar</string>
-    <string name="label_auto_check_updates">Auto uppdaterings kontroll</string>
-    <string name="desc_auto_check_updates">Sök efter uppdateringar vid app start</string>
+    <string name="label_updates">Updates</string>
+    <string name="label_auto_check_updates">Auto check for updates</string>
+    <string name="desc_auto_check_updates">Check for updates at app launch</string>
     <string name="action_all_set">All Set</string>
     <string name="action_check_whats_new">Check What\'s New?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
@@ -765,10 +765,10 @@
     <string name="unit_seconds">%d seconds</string>
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
-    <string name="action_restart_systemui">SystemUI Omstart</string>
+    <string name="action_restart_systemui">Restart SystemUI</string>
     <string name="action_remove_device_admin">Remove device admin</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
-    <string name="desc_restart_systemui">Stänger &amp; startar om SystemUI processen för att verkställa vissa ändringar omedelbart</string>
+    <string name="desc_restart_systemui">Kills and restarts SystemUI process to apply some changes immediately</string>
     <string name="msg_error_load_release_notes">Couldn\'t load the release note</string>
     <string name="action_view_on_web">View on web</string>
     <string name="action_done">Gjort</string>
@@ -1109,7 +1109,7 @@
     <!-- QS / Activities -->
     <!-- About Section -->
     <!-- Help & Guides -->
-    <string name="help_guides_title">Hjälp &amp; Guider</string>
+    <string name="help_guides_title">Help &amp; Guides</string>
     <string name="need_more_support_reach_out">Behöver du mer support? Sträcka ut,</string>
     <string name="action_collapse">Kollapsa</string>
     <string name="action_expand">Expandera</string>
@@ -1273,11 +1273,11 @@
     <string name="feat_input_actions_title">Input och åtgärder</string>
     <string name="feat_input_actions_desc">Styr din enhet med lätthet</string>
     <string name="feat_widgets_title">Widgets</string>
-    <string name="feat_widgets_desc">Ett ögonkast på din hemskärm</string>
-    <string name="feat_display_visuals_title">Visning</string>
-    <string name="feat_display_visuals_desc">Ting för att förbättra din upplevelse</string>
-    <string name="feat_watch_title">Klocka</string>
-    <string name="feat_watch_desc">Integration med WearOS</string>
+    <string name="feat_widgets_desc">En blick på din startskärm</string>
+    <string name="feat_display_visuals_title">Visa</string>
+    <string name="feat_display_visuals_desc">Visuals för att förbättra din upplevelse</string>
+    <string name="feat_watch_title">Titta</string>
+    <string name="feat_watch_desc">Integrationer med WearOS</string>
     <string name="watch_no_companion_title">Ingen klocka upptäckt</string>
     <string name="watch_no_companion_desc">Det verkar som att du inte har Essentials Wear-kompanjonsappen installerad på din klocka.</string>
     <string name="watch_install_companion_action">Installera Companion</string>
@@ -1541,7 +1541,7 @@
     <string name="whats_new_apps_title">App Updates Migrated</string>
     <string name="whats_new_apps_desc">The Apps tab is now fully integrated into the Your Android feature, making it easier to manage all your app updates in one cohesive hub.</string>
     <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>
-    <string name="label_shake_for_help">Skaka för hjälp</string>
+    <string name="label_shake_for_help">Shake for help</string>
     <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
     <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
     <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>
@@ -1630,7 +1630,7 @@
     <string name="island_blur_check_window">Systemets fönsteroskärpa är på</string>
     <string name="island_blur_check_power">Batterisparläget är av</string>
     <string name="island_blur_check_layer">Öns oskärpelager ritas</string>
-    <string name="what_is_this">Vad är detta?</string>
+    <string name="what_is_this">What is this?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
@@ -1885,7 +1885,7 @@
     <string name="island_brief_app_search_title">Svep nedåt på översikten för att söka efter appar</string>
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Sök appar</string>
-    <string name="label_marquee_speed">Textrullningshastighet</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Uppdatering av klockappen</string>
     <string name="wear_update_action">Uppdatera klockan</string>
