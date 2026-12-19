@@ -22,17 +22,25 @@ class ShadeEntry(
     val image: android.graphics.Bitmap?,
     val actions: List<NotificationActionItem>,
     val dismissible: Boolean,
+    val snoozable: Boolean,
+    val conversation: Boolean,
+    val thumbnail: android.graphics.Bitmap?,
+    val badge: (@Composable (Dp) -> Unit)?,
+    val shelfIcon: @Composable (Dp) -> Unit,
     val icon: @Composable (Dp) -> Unit,
 )
 
 @Immutable
-class ShadeGroup(val key: String, val entries: List<ShadeEntry>, val collapsible: Boolean)
+class ShadeGroup(val key: String, val entries: List<ShadeEntry>, val collapsible: Boolean, val section: ShadeSection)
+
+enum class ShadeSection { Priority, Normal, Silent }
 
 interface IslandShadeHost {
     fun onShadeOpened()
     fun onShadeClosed()
     fun open(key: String)
     fun dismiss(key: String)
+    fun snooze(key: String)
     fun runAction(key: String, action: NotificationActionItem)
     fun clearAll()
 }

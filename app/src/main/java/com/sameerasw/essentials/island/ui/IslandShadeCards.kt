@@ -1,0 +1,533 @@
+package com.sameerasw.essentials.island.ui
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.neverEqualPolicy
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.sameerasw.essentials.R
+import com.sameerasw.essentials.island.model.IslandShade
+import com.sameerasw.essentials.island.model.ShadeEntry
+import com.sameerasw.essentials.island.model.ShadeGroup
+import com.sameerasw.essentials.island.plugins.notifications.rememberTimeAgo
+import kotlinx.coroutines.launch
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+private val OUTER_CORNER = 28.dp
+private val INNER_CORNER = 4.dp
+private val ITEM_GAP = 2.dp
+private val ICON_SIZE = 36.dp
+private const val PREVIEW_LINES = 2
+private const val SHELF_ICONS = 8
+private val SHELF_SLOT = 32.dp
+private val SHELF_REVEAL = 56.dp
+
+@Composable
+internal fun ShadeGroupCards(
+    group: ShadeGroup,
+    first: Boolean,
+    last: Boolean,
+    expandFirst: Boolean,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth()) {
+        if (group.collapsible) {
+            ShadeGroupHeader(group, first, last && !expanded, expanded, onToggle)
+            AnimatedVisibility(
+                visible = expanded,
+                enter = expandVertically(IslandMotion.expressiveDefaultSpatial()) + fadeIn(IslandMotion.contentIn()),
+                exit = shrinkVertically(IslandMotion.expressiveDefaultSpatial()) + fadeOut(IslandMotion.contentOut()),
+            ) {
+                Column {
+                    group.entries.forEachIndexed { index, entry ->
+                        key(entry.key) {
+                            Box(Modifier.padding(top = ITEM_GAP)) {
+                                ShadeCard(entry, first = false, last = last && index == group.entries.lastIndex, startExpanded = false)
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            group.entries.forEach { entry ->
+                key(entry.key) { ShadeCard(entry, first, last, startExpanded = expandFirst) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun animatedShape(first: Boolean, last: Boolean): RoundedCornerShape {
+    val top by animateDpAsState(if (first) OUTER_CORNER else INNER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeTop")
+    val bottom by animateDpAsState(if (last) OUTER_CORNER else INNER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeBottom")
+    val upper = top.coerceAtLeast(0.dp)
+    val lower = bottom.coerceAtLeast(0.dp)
+    return RoundedCornerShape(upper, upper, lower, lower)
+}
+
+@Composable
+private fun ShadeIcon(entry: ShadeEntry) {
+    Box(Modifier.size(ICON_SIZE + 4.dp)) {
+        Box(Modifier.size(ICON_SIZE), contentAlignment = Alignment.Center) { entry.icon(ICON_SIZE) }
+        entry.badge?.let { badge ->
+            Box(Modifier.align(Alignment.BottomEnd).size(18.dp), contentAlignment = Alignment.Center) { badge(18.dp) }
+        }
+    }
+}
+
+@Composable
+private fun ExpandPill(expanded: Boolean, count: Int?, onClick: () -> Unit) {
+    val arrow by animateFloatAsState(if (expanded) 180f else 0f, IslandMotion.expressiveDefaultSpatial(), label = "shadeArrow")
+    Row(
+        Modifier
+            .height(24.dp)
+            .widthIn(min = 30.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        if (count != null) {
+            Text("$count", color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            Spacer(Modifier.width(2.dp))
+        }
+        Icon(
+            painterResource(R.drawable.rounded_keyboard_arrow_down_24),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = arrow },
+        )
+    }
+}
+
+@Composable
+private fun HeaderLine(appName: String, timestamp: Long) {
+    Text(
+        text = "$appName • ${rememberTimeAgo(timestamp)}",
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = 14.sp,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+@Composable
+private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, expanded: Boolean, onToggle: () -> Unit) {
+    val context = LocalContext.current
+    val newest = group.entries.firstOrNull() ?: return
+    fun toggle() {
+        IslandHaptics.button(context)
+        onToggle()
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .roundAtListEdges()
+            .clip(animatedShape(first, last))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable { toggle() }
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        ShadeIcon(newest)
+        Column(Modifier.weight(1f).padding(start = 10.dp, end = 8.dp).heightIn(min = ICON_SIZE), verticalArrangement = Arrangement.Center) {
+            HeaderLine(newest.appName, newest.timestamp)
+            AnimatedVisibility(
+                visible = !expanded,
+                enter = expandVertically(IslandMotion.expressiveDefaultSpatial()) + fadeIn(IslandMotion.contentIn()),
+                exit = shrinkVertically(IslandMotion.expressiveDefaultSpatial()) + fadeOut(IslandMotion.contentOut()),
+            ) {
+                Column {
+                    group.entries.take(PREVIEW_LINES).forEach { entry ->
+                        Text(
+                            text = buildAnnotatedString {
+                                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(entry.title) }
+                                if (entry.message.isNotBlank()) append("  ${entry.message.replace('\n', ' ')}")
+                            },
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontSize = 15.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
+                }
+            }
+        }
+        ExpandPill(expanded, group.entries.size) { toggle() }
+    }
+}
+
+@Composable
+private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExpanded: Boolean) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var expanded by remember { mutableStateOf(startExpanded) }
+    var widthPx by remember { mutableIntStateOf(0) }
+    val offset = remember { Animatable(0f) }
+    val height = remember { Animatable(1f) }
+    val drag = rememberDraggableState { delta ->
+        scope.launch { offset.snapTo(offset.value + if (entry.dismissible) delta else delta * 0.2f) }
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, (placeable.height * height.value.coerceIn(0f, 1f)).roundToInt()) { placeable.place(0, 0) }
+            }
+            .onSizeChanged { widthPx = it.width }
+            .graphicsLayer {
+                translationX = offset.value
+                alpha = if (widthPx > 0) 1f - (abs(offset.value) / widthPx).coerceIn(0f, 1f) else 1f
+            }
+            .draggable(
+                state = drag,
+                orientation = Orientation.Horizontal,
+                onDragStopped = { velocity ->
+                    if (entry.dismissible && (abs(offset.value) > widthPx * 0.4f || abs(velocity) > 2500f)) {
+                        IslandHaptics.commit(context)
+                        offset.animateTo(if (offset.value >= 0f) widthPx.toFloat() else -widthPx.toFloat(), IslandMotion.fling())
+                        height.animateTo(0f, IslandMotion.collapseFloat())
+                        IslandShade.host?.dismiss(entry.key)
+                    } else {
+                        offset.animateTo(0f, IslandMotion.release())
+                    }
+                },
+            )
+            .roundAtListEdges()
+            .clip(animatedShape(first, last))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable {
+                IslandHaptics.tap(context)
+                IslandShade.host?.open(entry.key)
+            }
+            .animateContentSize(IslandMotion.size)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        ShadeIcon(entry)
+        Column(Modifier.weight(1f).padding(start = 10.dp, end = 8.dp)) {
+            val title = MaterialTheme.colorScheme.onSurface
+            if (expanded) {
+                HeaderLine(entry.appName, entry.timestamp)
+                Text(entry.title, color = title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (entry.fullMessage.isNotBlank()) {
+                    Text(
+                        text = entry.fullMessage,
+                        color = title,
+                        fontSize = 15.sp,
+                        lineHeight = 22.sp,
+                        maxLines = 12,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 10.dp),
+                    )
+                }
+                ShadeDetails(entry)
+            } else {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = entry.title,
+                        color = title,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    Text(
+                        text = " • ${rememberTimeAgo(entry.timestamp)}",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                    )
+                }
+                if (entry.message.isNotBlank()) {
+                    Text(
+                        text = entry.message.replace('\n', ' '),
+                        color = title,
+                        fontSize = 15.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        if (!expanded) {
+            entry.thumbnail?.let { picture ->
+                val image = remember(picture) { picture.asImageBitmap() }
+                Image(
+                    bitmap = image,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.padding(end = 8.dp).size(44.dp).clip(RoundedCornerShape(10.dp)),
+                )
+            }
+        }
+        ExpandPill(expanded, null) {
+            IslandHaptics.button(context)
+            expanded = !expanded
+        }
+    }
+}
+
+@Composable
+private fun ShadeDetails(entry: ShadeEntry) {
+    val context = LocalContext.current
+    entry.image?.let { picture ->
+        val image = remember(picture) { picture.asImageBitmap() }
+        Image(
+            bitmap = image,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.padding(top = 10.dp).fillMaxWidth().height(160.dp).clip(RoundedCornerShape(16.dp)),
+        )
+    }
+    if (entry.actions.isEmpty() && !entry.snoozable) return
+    val accent = MaterialTheme.colorScheme.primary
+    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            entry.actions.forEach { action ->
+                Text(
+                    text = action.title,
+                    color = accent,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable {
+                            IslandHaptics.button(context)
+                            IslandShade.host?.runAction(entry.key, action)
+                        }
+                        .padding(vertical = 8.dp),
+                )
+            }
+        }
+        if (entry.snoozable) {
+            Box(
+                Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .clickable {
+                        IslandHaptics.button(context)
+                        IslandShade.host?.snooze(entry.key)
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(painterResource(R.drawable.rounded_snooze_24), contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+            }
+        }
+    }
+}
+
+internal class ShadeViewport {
+    var coordinates by mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy())
+}
+
+internal val LocalShadeViewport = staticCompositionLocalOf { ShadeViewport() }
+
+// Rounds a card against the list edges instead of letting them slice it flat
+@Composable
+private fun Modifier.roundAtListEdges(): Modifier {
+    val viewport = LocalShadeViewport.current
+    var card by remember { mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy()) }
+    return onGloballyPositioned { card = it }.drawWithContent {
+        val list = viewport.coordinates
+        val own = card
+        if (list == null || own == null || !list.isAttached || !own.isAttached) {
+            drawContent()
+            return@drawWithContent
+        }
+        val cardTop = list.localPositionOf(own, Offset.Zero).y
+        val listHeight = list.size.height.toFloat()
+        val start = (-cardTop).coerceAtLeast(0f)
+        val end = (listHeight - cardTop).coerceAtMost(size.height)
+        if (end <= start) return@drawWithContent
+        val corner = OUTER_CORNER.toPx()
+        val limit = (end - start) / 2f
+        val top = (corner - cardTop).coerceIn(0f, corner).coerceAtMost(limit)
+        val bottom = (cardTop + size.height - (listHeight - corner)).coerceIn(0f, corner).coerceAtMost(limit)
+        val path = Path().apply {
+            addRoundRect(
+                RoundRect(
+                    rect = Rect(0f, start, size.width, end),
+                    topLeft = CornerRadius(top),
+                    topRight = CornerRadius(top),
+                    bottomRight = CornerRadius(bottom),
+                    bottomLeft = CornerRadius(bottom),
+                ),
+            )
+        }
+        clipPath(path) { this@drawWithContent.drawContent() }
+    }
+}
+
+// How much of each card is still below the fold, from 1 (hidden) to 0 (scrolled into view)
+private fun belowFold(state: LazyListState, index: Int, revealPx: Float): Float {
+    val info = state.layoutInfo
+    val visible = info.visibleItemsInfo
+    if (visible.isEmpty()) return 0f
+    val item = visible.firstOrNull { it.index == index } ?: return if (index > visible.last().index) 1f else 0f
+    val shown = (info.viewportEndOffset - item.offset) / minOf(revealPx, item.size.toFloat()).coerceAtLeast(1f)
+    return (1f - shown).coerceIn(0f, 1f)
+}
+
+@Composable
+internal fun ShadeShelf(groups: List<ShadeGroup>, state: LazyListState) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val revealPx = with(LocalDensity.current) { SHELF_REVEAL.toPx() }
+    fun hidden(index: Int): Float = belowFold(state, index, revealPx)
+    fun total(until: Int): Float {
+        var sum = 0f
+        for (i in 0 until until) sum += hidden(i)
+        return sum
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(44.dp)
+            .graphicsLayer { alpha = total(groups.size).coerceIn(0f, 1f) }
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable {
+                val next = groups.indices.firstOrNull { hidden(it) > 0.5f } ?: return@clickable
+                IslandHaptics.button(context)
+                scope.launch { state.animateScrollToItem(next) }
+            }
+            .padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        groups.forEachIndexed { index, group ->
+            val entry = group.entries.firstOrNull() ?: return@forEachIndexed
+            key(group.key) {
+                ShelfSlot(SHELF_SLOT, { minOf(hidden(index), (SHELF_ICONS - total(index)).coerceAtLeast(0f)) }) {
+                    entry.shelfIcon(18.dp)
+                }
+            }
+        }
+        ShelfSlot(16.dp, { (total(groups.size) - SHELF_ICONS).coerceIn(0f, 1f) }) {
+            Box(Modifier.size(5.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface))
+        }
+    }
+}
+
+@Composable
+private fun ShelfSlot(width: Dp, presence: () -> Float, content: @Composable () -> Unit) {
+    Box(
+        Modifier
+            .layout { measurable, constraints ->
+                val full = width.roundToPx()
+                val placeable = measurable.measure(constraints.copy(minWidth = full, maxWidth = full))
+                val shown = (full * presence()).roundToInt()
+                layout(shown, placeable.height) { placeable.place((shown - full) / 2, 0) }
+            }
+            .graphicsLayer {
+                val p = presence()
+                alpha = p
+                scaleX = 0.5f + 0.5f * p
+                scaleY = 0.5f + 0.5f * p
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
+    }
+}
+
+@Composable
+internal fun ShadeClearAll(top: Dp) {
+    val context = LocalContext.current
+    Box(Modifier.fillMaxWidth().padding(top = top), contentAlignment = Alignment.CenterEnd) {
+        Box(
+            Modifier
+                .height(40.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .clickable {
+                    IslandHaptics.button(context)
+                    IslandShade.host?.clearAll()
+                }
+                .padding(horizontal = 20.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(stringResource(R.string.label_clear_all), color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        }
+    }
+}

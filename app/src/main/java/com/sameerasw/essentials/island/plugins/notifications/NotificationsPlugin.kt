@@ -8,6 +8,7 @@ import com.sameerasw.essentials.island.model.IslandShade
 import com.sameerasw.essentials.island.model.IslandShadeHost
 import com.sameerasw.essentials.island.model.ShadeEntry
 import com.sameerasw.essentials.island.model.ShadeGroup
+import com.sameerasw.essentials.island.model.ShadeSection
 import android.content.res.Configuration
 import android.widget.Toast
 import kotlin.math.ceil
@@ -234,6 +235,11 @@ class NotificationsPlugin : BaseIslandPlugin() {
             onRemoved(key)
         }
 
+        override fun snooze(key: String) {
+            runCatching { NotificationListener.instance?.snoozeNotification(key, SHADE_SNOOZE_MS) }
+            onRemoved(key)
+        }
+
         override fun runAction(key: String, action: NotificationActionItem) {
             val alert = alerts.firstOrNull { it.key == key } ?: return
             HapticUtil.performStrongTickHaptic(context)
@@ -248,27 +254,34 @@ class NotificationsPlugin : BaseIslandPlugin() {
         override fun clearAll() = dismissEverything()
     }
 
-    private fun shadeGroups(): List<ShadeGroup> =
-        alerts.groupBy { it.packageName to (it.ongoing || it.isConversation) }
-            .entries
-            .sortedWith(
-                compareBy<Map.Entry<Pair<String, Boolean>, List<ActiveNotificationAlert>>> { it.value.minOf(::priorityRank) }
-                    .thenByDescending { group -> group.value.maxOf { it.timestamp } },
-            )
-            .map { (id, members) ->
-                val (pkg, priority) = id
-                ShadeGroup(
-                    key = if (priority) "priority:$pkg" else pkg,
-                    entries = members.sortedByDescending { it.timestamp }.map(::shadeEntry),
-                    collapsible = !priority && members.size >= SHADE_COLLAPSE_COUNT,
-                )
+    private fun shadeGroups(): List<ShadeGroup> {
+        val (priority, others) = alerts.partition { it.ongoing || it.isConversation }
+        val (silent, normal) = others.partition { it.isSilent }
+        val top = priority
+            .sortedWith(compareByDescending<ActiveNotificationAlert> { it.isConversation }.thenByDescending { it.timestamp })
+            .map { ShadeGroup(it.key, listOf(shadeEntry(it)), collapsible = false, section = ShadeSection.Priority) }
+        return top + appGroups(normal, ShadeSection.Normal) + appGroups(silent, ShadeSection.Silent)
+    }
+
+    private fun appGroups(members: List<ActiveNotificationAlert>, section: ShadeSection): List<ShadeGroup> =
+        members.sortedByDescending { it.timestamp }
+            .groupBy { it.packageName }
+            .flatMap { (pkg, apps) ->
+                if (apps.size >= SHADE_COLLAPSE_COUNT) {
+                    listOf(ShadeGroup("$section:$pkg", apps.map(::shadeEntry), collapsible = true, section = section))
+                } else {
+                    apps.map { ShadeGroup(it.key, listOf(shadeEntry(it)), collapsible = false, section = section) }
+                }
             }
 
     private fun shadeEntry(alert: ActiveNotificationAlert): ShadeEntry {
         val hidden = concealed()
         val appName = appNameFor(context, alert)
         val (sender, message) = if (hidden) appName to "" else senderAndMessage(context, alert)
-        val icon = if (hidden && hidesChatPictures()) alert.appIcon ?: alert.icon else alert.chatIcon ?: alert.appIcon ?: alert.icon
+        val appIcon = alert.appIcon ?: alert.icon
+        val chatIcon = alert.chatIcon.takeUnless { hidden && hidesChatPictures() }
+        val conversation = alert.isConversation
+        val face = if (conversation) chatIcon ?: appIcon else appIcon
         return ShadeEntry(
             key = alert.key,
             appName = appName,
@@ -280,7 +293,12 @@ class NotificationsPlugin : BaseIslandPlugin() {
             image = alert.image.takeUnless { hidden },
             actions = if (hidden) emptyList() else alert.actions,
             dismissible = !alert.ongoing,
-            icon = { size -> AlertIcon(alert, icon, size, circle = true) },
+            snoozable = !alert.ongoing && snoozeAvailable(),
+            conversation = conversation,
+            thumbnail = if (hidden) null else alert.image ?: chatIcon.takeUnless { conversation },
+            badge = if (conversation && chatIcon != null) ({ size -> AlertIcon(alert, appIcon, size, circle = true) }) else null,
+            shelfIcon = { size -> IslandBitmap(alert.smallIcon ?: appIcon, size, tint = Color.White.takeIf { alert.smallIcon != null }, fallbackRes = R.drawable.rounded_notifications_unread_24) },
+            icon = { size -> AlertIcon(alert, face, size, circle = true) },
         )
     }
 
@@ -1194,6 +1212,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
         private const val HUB_MAX_QUEUE = 200
         private const val AUTO_CELL_ICONS = 4
         private const val SHADE_COLLAPSE_COUNT = 3
+        private const val SHADE_SNOOZE_MS = 60 * 60_000L
         private const val COPIED_MS = 1_500L
         private const val REPLY_REPOST_WINDOW_MS = 10_000L
 
