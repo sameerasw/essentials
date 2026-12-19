@@ -43,6 +43,8 @@ object IslandShade {
     var originPx by mutableFloatStateOf(0f)
         private set
     var groups by mutableStateOf(emptyList<ShadeGroup>())
+    var backGesture by mutableStateOf<Float?>(null)
+    var pull by mutableFloatStateOf(0f)
     var host: IslandShadeHost? = null
     var onOpenChanged: ((Boolean) -> Unit)? = null
 
@@ -50,6 +52,8 @@ object IslandShade {
         val host = host ?: return
         if (isOpen) return
         this.originPx = originPx
+        backGesture = null
+        pull = 0f
         isOpen = true
         host.onShadeOpened()
         onOpenChanged?.invoke(true)
