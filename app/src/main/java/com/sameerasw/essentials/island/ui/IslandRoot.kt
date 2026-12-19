@@ -1791,6 +1791,7 @@ private fun IslandRootContent(
                         -spread, -spread + dy, reach + spread, size.height + spread + dy, r, r, pulsePaint,
                     )
                 }
+                .liquidNecks(liquidField)
                 .graphicsLayer {
                     alpha = (if (visible) 1f else 0f) * (1f - if (bubbleOnlyLayout) bubblesProgress() else 0f)
                     // Corner follows the live height so it can never outrun the size animation.
@@ -2484,7 +2485,6 @@ private fun IslandRootContent(
             }
             }
         }
-        LiquidNecksAbove(liquidField)
         if (showCameraRing) {
             val ringColor = com.sameerasw.essentials.island.ui.components.islandAccent()
             Canvas(Modifier.fillMaxSize()) {
