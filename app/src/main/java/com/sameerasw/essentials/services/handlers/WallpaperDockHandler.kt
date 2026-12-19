@@ -14,6 +14,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Rect
+import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.view.accessibility.AccessibilityEvent
@@ -128,7 +129,8 @@ class WallpaperDockHandler(
 
         val hotseat = findHotseat(root, home) ?: return
         if (!hotseat.isVisibleToUser) return
-        WallpaperDockBridge.publish(iconBounds(hotseat))
+        val bounds = if (isVivoFamily()) vivoIconBounds(root, hotseat) else iconBounds(hotseat)
+        WallpaperDockBridge.publish(bounds)
     }
 
     private fun findHotseat(
@@ -173,9 +175,181 @@ class WallpaperDockHandler(
         return if (union.isEmpty) null else union
     }
 
+    private fun vivoIconBounds(
+        root: AccessibilityNodeInfo,
+        hotseat: AccessibilityNodeInfo,
+    ): Rect? {
+        val itemRects = mutableListOf<Rect>()
+        var iconGraphic: Rect? = null
+        var qsbWidgetTop: Int? = null
+        val bounds = Rect()
+
+        fun findIconGraphic(node: AccessibilityNodeInfo): Rect? {
+            if (node.viewIdResourceName?.endsWith(FOLDER_ICON_ID_SUFFIX) == true && node.isVisibleToUser) {
+                val rect = Rect()
+                node.getBoundsInScreen(rect)
+                if (!rect.isEmpty) return rect
+            }
+            for (i in 0 until node.childCount) {
+                val child = node.getChild(i) ?: continue
+                findIconGraphic(child)?.let { return it }
+            }
+            return null
+        }
+
+        // Prefer the actual widget host top inside a search/qsb row so container top padding
+        // doesn't clip the bottom of the dock icons when no folder icon reference is present.
+        fun findSearchWidgetTop(node: AccessibilityNodeInfo): Int? {
+            if (!node.isVisibleToUser) return null
+            val className = node.className?.toString().orEmpty()
+            val id = node.viewIdResourceName.orEmpty()
+            if (className.endsWith("AppWidgetHostView") || id.endsWith(WIDGET_LAYOUT_ID_SUFFIX)) {
+                val rect = Rect()
+                node.getBoundsInScreen(rect)
+                if (!rect.isEmpty) return rect.top
+            }
+            for (i in 0 until node.childCount) {
+                val child = node.getChild(i) ?: continue
+                findSearchWidgetTop(child)?.let { return it }
+            }
+            return null
+        }
+
+        fun collectDockItems(node: AccessibilityNodeInfo) {
+            if (!node.isVisibleToUser) return
+            val isSingleChildWrapper = node.childCount == 1
+            val hasMultipleClickableChildren =
+                node.childCount >= 2 &&
+                    (0 until node.childCount).count { idx ->
+                        val child = node.getChild(idx)
+                        child != null && child.isVisibleToUser && child.isClickable
+                    } >= 2
+            if (isSingleChildWrapper || (!node.isClickable && node.childCount > 0) || hasMultipleClickableChildren) {
+                for (i in 0 until node.childCount) {
+                    node.getChild(i)?.let { collectDockItems(it) }
+                }
+                return
+            }
+            node.getBoundsInScreen(bounds)
+            if (bounds.isEmpty) return
+            itemRects.add(Rect(bounds))
+            if (iconGraphic == null) {
+                iconGraphic = findIconGraphic(node)
+            }
+        }
+
+        for (i in 0 until hotseat.childCount) {
+            val child = hotseat.getChild(i) ?: continue
+            val id = child.viewIdResourceName.orEmpty()
+            if (id.contains("search", ignoreCase = true) || id.contains("qsb", ignoreCase = true)) {
+                if (child.isVisibleToUser) {
+                    val top =
+                        findSearchWidgetTop(child)
+                            ?: run {
+                                child.getBoundsInScreen(bounds)
+                                if (bounds.isEmpty) null else bounds.top
+                            }
+                    if (top != null) qsbWidgetTop = minOf(qsbWidgetTop ?: top, top)
+                }
+                continue
+            }
+            collectDockItems(child)
+        }
+
+        // When no folder is in the dock, borrow the icon square size from a workspace folder
+        // (if any) so removing the dock folder keeps identical alignment.
+        val fallbackIconSize = if (iconGraphic == null) findIconGraphic(root)?.height() else null
+
+        return computeVivoDockBounds(itemRects, iconGraphic, fallbackIconSize, qsbWidgetTop)
+    }
+
+    private fun computeVivoDockBounds(
+        itemRects: MutableList<Rect>,
+        iconGraphic: Rect?,
+        fallbackIconSize: Int?,
+        qsbWidgetTop: Int?,
+    ): Rect? {
+        if (itemRects.isEmpty()) return null
+
+        itemRects.sortBy { it.left }
+        val union = Rect(itemRects.first())
+        for (i in 1 until itemRects.size) union.union(itemRects[i])
+
+        val medianWidth =
+            if (itemRects.size >= 2) {
+                val widths = itemRects.map { it.width() }.sorted()
+                widths[widths.size / 2]
+            } else {
+                union.width()
+            }
+
+        expandClippedEdges(itemRects, medianWidth, union)
+        tightenToIconBounds(union, medianWidth, iconGraphic, fallbackIconSize, qsbWidgetTop)
+
+        return if (union.isEmpty) null else union
+    }
+
+    // Expands edge cells clipped by an offset row container (e.g. OriginOS hotseat).
+    private fun expandClippedEdges(
+        itemRects: List<Rect>,
+        medianWidth: Int,
+        union: Rect,
+    ) {
+        if (itemRects.size < 2) return
+        val first = itemRects.first()
+        val last = itemRects.last()
+        if (first.width() < medianWidth * CLIPPED_EDGE_RATIO) {
+            union.left = minOf(union.left, first.right - medianWidth)
+        }
+        if (last.width() < medianWidth * CLIPPED_EDGE_RATIO) {
+            union.right = maxOf(union.right, last.left + medianWidth)
+        }
+    }
+
+    private fun tightenToIconBounds(
+        union: Rect,
+        cellWidth: Int,
+        iconGraphic: Rect?,
+        fallbackIconSize: Int?,
+        qsbWidgetTop: Int?,
+    ) {
+        if (iconGraphic != null && iconGraphic.height() < union.height() * LABEL_SPACE_RATIO) {
+            // Tighten bounds to the visual icon square when cells reserve empty label height.
+            val sideInset = ((cellWidth - iconGraphic.width()) / 2).coerceAtLeast(0)
+            union.top = iconGraphic.top
+            union.bottom = iconGraphic.bottom
+            union.left += sideInset
+            union.right -= sideInset
+        } else if (union.height() > cellWidth * VIVO_TALL_CELL_RATIO) {
+            val iconSize = fallbackIconSize ?: (cellWidth * VIVO_ICON_WIDTH_RATIO).toInt()
+            if (iconSize in 1 until union.height()) {
+                val sideInset = ((cellWidth - iconSize) / 2).coerceAtLeast(0)
+                val topInset = (iconSize * VIVO_ICON_TOP_OFFSET_RATIO).toInt()
+                union.top += topInset
+                union.bottom = union.top + iconSize
+                union.left += sideInset
+                union.right -= sideInset
+            }
+        } else if (qsbWidgetTop != null && union.bottom > qsbWidgetTop) {
+            val minBottom = union.top + (union.height() * 0.5f).toInt()
+            union.bottom = maxOf(minBottom, qsbWidgetTop)
+        }
+    }
+
+    private fun isVivoFamily(): Boolean =
+        Build.MANUFACTURER.equals("vivo", ignoreCase = true) ||
+            Build.MANUFACTURER.equals("iqoo", ignoreCase = true)
+
     companion object {
         private const val WINDOW_SCAN_DELAY = 250L
         private const val CONTENT_SCAN_DELAY = 300L
         private const val MAX_NODES = 400
+        private const val FOLDER_ICON_ID_SUFFIX = ":id/containerForIconInFolder"
+        private const val WIDGET_LAYOUT_ID_SUFFIX = ":id/app_widget_view_layout"
+        private const val CLIPPED_EDGE_RATIO = 0.9f
+        private const val LABEL_SPACE_RATIO = 0.85f
+        private const val VIVO_TALL_CELL_RATIO = 1.05f
+        private const val VIVO_ICON_WIDTH_RATIO = 0.59f
+        private const val VIVO_ICON_TOP_OFFSET_RATIO = 0.107f
     }
 }
