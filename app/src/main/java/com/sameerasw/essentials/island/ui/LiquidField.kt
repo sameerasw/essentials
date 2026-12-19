@@ -86,7 +86,11 @@ class LiquidField {
             live += key
             val link = links.getOrPut(key) { Link() }
             val gap = gapBetween(a.bounds, b.bounds)
-            if (gap <= 0f) {
+            if (min(a.bond.presence(), b.bond.presence()) <= 0f) {
+                link.broken = true
+                link.strength = 0f
+                link.velocity = 0f
+            } else if (gap <= 0f) {
                 link.apart = 0f
                 link.broken = false
             } else {
