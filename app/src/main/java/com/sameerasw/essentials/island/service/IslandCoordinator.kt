@@ -55,6 +55,7 @@ import com.sameerasw.essentials.island.model.SideBubblePriority
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.model.IslandShade
 import com.sameerasw.essentials.island.ui.IslandShadeLayer
+import com.sameerasw.essentials.island.ui.IslandSurfaceBridge
 import androidx.compose.runtime.Composable
 import com.sameerasw.essentials.island.plugins.alarm.AlarmPlugin
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
@@ -929,13 +930,27 @@ class IslandCoordinator(
 
     private fun showShade() {
         val layout = spec.value
-        val windowTop = layout.surfaceTop + layout.compactHeight + 4.dp
+        val windowTop = layout.surfaceTop
         val topPx = (windowTop.value * service.resources.displayMetrics.density).roundToInt()
         shadeWindow.show(topPx) {
             IslandThemed { layoutSpec ->
-                IslandShadeLayer(layoutSpec, windowTop, onExited = shadeWindow::dismissWhenClosed)
+                IslandShadeLayer(layoutSpec, windowTop, ::shadeAnchor, onExited = shadeWindow::dismissWhenClosed)
             }
         }
+    }
+
+    private fun shadeAnchor(): androidx.compose.ui.geometry.Rect {
+        val geo = geometry ?: return androidx.compose.ui.geometry.Rect.Zero
+        val state = controller.state.value
+        val shown = state.stage != IslandStage.Hidden && !(state.stage == IslandStage.Compact && state.arrangement.visibleItems.isEmpty())
+        val surface = IslandSurfaceBridge.bounds
+        if (shown && surface != null && surface.width() > 0f) {
+            val offsetX = islandDrawViewport(geo).left
+            return androidx.compose.ui.geometry.Rect(surface.left + offsetX, surface.top, surface.right + offsetX, surface.bottom)
+        }
+        val radius = geo.diameter / 2f
+        val centerY = geo.surfaceTop + geo.compactHeight / 2f
+        return androidx.compose.ui.geometry.Rect(geo.centerX - radius, centerY - radius, geo.centerX + radius, centerY + radius)
     }
 
     private fun applyConfig() {

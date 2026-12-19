@@ -1157,6 +1157,12 @@ private fun IslandRootContent(
     LaunchedEffect(stage) {
         if (stage == IslandStage.Expanded) IslandShade.close()
     }
+    val gulp = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        snapshotFlow { !IslandShade.isOpen && IslandShade.pull >= GULP_AT }.collect { swallowed ->
+            if (swallowed) launch { gulp.animateTo(0f, motionSpring(0.32f, 420f), initialVelocity = GULP_VELOCITY) }
+        }
+    }
 
     val queuePresence = animateFloatAsState(if (queueShown) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "queuePresence")
     val queueBond = remember {
@@ -1685,6 +1691,7 @@ private fun IslandRootContent(
                 }
                 .offset { IntOffset(shake.value.roundToInt(), (-edgeShift.floatValue - surfaceTopPx * bond - hideLift()).roundToInt()) }
                 .compactJelly(jelly, jellyRangePx)
+                .islandSwallow { gulp.value }
                 .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f)) {
                     dismissPull.value <= 0f && (squash.value <= 0f || currentState.stage == IslandStage.Hidden)
                 }
@@ -2472,6 +2479,8 @@ private fun IslandRootContent(
 }
 
 private const val BOND_DELAY_MS = 3000L
+private const val GULP_AT = 0.86f
+private const val GULP_VELOCITY = 13f
 private const val ANIMATION_STEPS = 12
 
 @Composable

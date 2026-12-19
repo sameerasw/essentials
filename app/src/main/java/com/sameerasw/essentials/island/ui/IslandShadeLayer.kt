@@ -5,6 +5,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -46,15 +47,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -71,11 +77,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.island.model.IslandShade
 import com.sameerasw.essentials.island.model.ShadeEntry
 import com.sameerasw.essentials.island.model.ShadeGroup
 import com.sameerasw.essentials.island.plugins.notifications.rememberTimeAgo
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -91,17 +99,37 @@ private const val PREVIEW_LINES = 2
 private const val BLUR_SCRIM = 0.5f
 private const val SOLID_SCRIM = 0.9f
 private val SHEET_CORNER = 32.dp
+private const val BACK_ABSORB = 0.35f
+private const val ABSORB_STIFFNESS = 180f
+private const val WINDOW_ALPHA = 0.97f
+private const val BLUR_BANDS = 6
+private val BLUR_FEATHER = 56.dp
+private val WINDOW_CORNER = 32.dp
 
 @Composable
-fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, onExited: () -> Unit) {
+fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, onExited: () -> Unit) {
     val open = IslandShade.isOpen
     val progress = remember { Animatable(0f) }
+    val absorb = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        snapshotFlow { IslandShade.backGesture }.collectLatest { gesture ->
+            when {
+                gesture != null -> absorb.snapTo(BACK_ABSORB * (1f - (1f - gesture) * (1f - gesture)))
+                IslandShade.isOpen -> absorb.animateTo(0f, IslandMotion.release())
+            }
+        }
+    }
+    LaunchedEffect(Unit) {
+        snapshotFlow { absorb.value }.collect { IslandShade.pull = it.coerceIn(0f, 1f) }
+    }
     LaunchedEffect(open) {
-        progress.animateTo(
-            if (open) 1f else 0f,
-            if (open) IslandMotion.expressiveDefaultSpatial() else IslandMotion.collapseFloat(),
-        )
-        if (!open) onExited()
+        if (open) {
+            launch { absorb.animateTo(0f, IslandMotion.release()) }
+            progress.animateTo(1f, IslandMotion.expressiveDefaultSpatial())
+        } else {
+            absorb.animateTo(1f, motionSpring(Spring.DampingRatioNoBouncy, ABSORB_STIFFNESS))
+            onExited()
+        }
     }
 
     val context = LocalContext.current
@@ -109,14 +137,27 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, onExited: () -> Unit
     val restTop = spec.surfaceTop + spec.compactHeight + 12.dp
     val restTopPx = with(density) { restTop.toPx() }
     val cornerPx = with(density) { SHEET_CORNER.toPx() }
+    val windowCornerPx = with(density) { WINDOW_CORNER.toPx() }
+    val featherPx = with(density) { BLUR_FEATHER.toPx() }
     val blurRadiusPx = with(density) { spec.backdropBlurRadius.toPx() }
     val blurred = remember { IslandBackdropBlurSupport.status(context) == IslandBackdropBlurSupport.Status.Available }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val groups = IslandShade.groups
     val expandedGroups = remember { mutableStateMapOf<String, Boolean>() }
+    val windowTopPx = with(density) { windowTop.toPx() }
+    val restSheetPx = with(density) { (spec.compactHeight + 4.dp).toPx() }
     fun presence(): Float = progress.value.coerceIn(0f, 1f)
     fun travel(): Float = (IslandShade.originPx - restTopPx) * (1f - progress.value)
-    fun sheetTop(): Float = travel().coerceAtLeast(0f)
+
+    fun island(): Rect = anchor().translate(0f, -windowTopPx)
+
+    fun amount(): Float = absorb.value.coerceIn(0f, 1f)
+    fun sheetTop(): Float = restSheetPx + travel().coerceAtLeast(0f)
+    fun frame(): ShadeWindowFrame {
+        val overhang = windowCornerPx * (1f - shadePhase(amount(), 0f, 0.15f))
+        val window = Rect(0f, sheetTop(), size.width.toFloat(), maxOf(sheetTop(), size.height + overhang))
+        return shadeWindowFrame(window, windowCornerPx, island(), amount())
+    }
 
     Box(
         Modifier
@@ -125,67 +166,97 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, onExited: () -> Unit
             .pointerInput(Unit) { detectTapGestures { IslandShade.close() } },
     ) {
         if (blurred) {
-            IslandBackdropBlur(
-                frame = {
-                    IslandVisualFrame(
-                        bounds = Rect(0f, sheetTop(), size.width.toFloat(), size.height + cornerPx),
-                        cornerRadius = cornerPx,
-                        alpha = presence(),
-                        pulse = 0f,
-                        cameraCenter = Offset.Zero,
-                        cameraRadius = 0f,
-                    )
-                },
-                radiusPx = blurRadiusPx,
-                modifier = Modifier.matchParentSize(),
-                radiusScale = ::presence,
-            )
+            // Bands of rising radius, so the blur has no visible top edge once the tint has left it
+            repeat(BLUR_BANDS + 1) { band ->
+                val last = band == BLUR_BANDS
+                val strength = shadePhase((band + 1f) / (BLUR_BANDS + 1f), 0f, 1f)
+                IslandBackdropBlur(
+                    frame = {
+                        val top = sheetTop() + featherPx * band / BLUR_BANDS
+                        val bottom = if (last) size.height + cornerPx else top + featherPx / BLUR_BANDS
+                        IslandVisualFrame(
+                            bounds = Rect(0f, top, size.width.toFloat(), bottom),
+                            cornerRadius = 0f,
+                            alpha = presence() * (1f - amount()),
+                            pulse = 0f,
+                            cameraCenter = Offset.Zero,
+                            cameraRadius = 0f,
+                        )
+                    },
+                    radiusPx = blurRadiusPx * strength,
+                    modifier = Modifier.matchParentSize(),
+                    radiusScale = { presence() * (1f - amount()) },
+                )
+            }
         }
         Box(
             Modifier
                 .fillMaxSize()
                 .drawBehind {
-                    drawRoundRect(
-                        color = Color.Black.copy(alpha = (if (blurred) BLUR_SCRIM else SOLID_SCRIM) * presence()),
-                        topLeft = Offset(0f, sheetTop()),
-                        size = Size(this.size.width, this.size.height - sheetTop() + cornerPx),
-                        cornerRadius = CornerRadius(cornerPx),
-                    )
+                    val resting = if (blurred) BLUR_SCRIM else SOLID_SCRIM
+                    val tint = lerp(resting, WINDOW_ALPHA, shadePhase(amount(), 0f, 0.3f)) * presence()
+                    if (tint <= 0f) return@drawBehind
+                    val window = frame()
+                    val target = island()
+                    clipPath(roundedPath(target.deflate(1f), target.height / 2f), ClipOp.Difference) {
+                        drawPath(roundedPath(window.bounds, window.corner), Color.Black.copy(alpha = tint))
+                    }
+                    val reached = target.copy(bottom = target.bottom + target.height * ISLAND_REACH * islandTug(amount()))
+                    drawLiquidJoin(window, reached, Color.Black.copy(alpha = tint))
                 },
         )
-        Column(
+        Box(
             Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = restTop - windowTop, bottom = 8.dp, start = 8.dp, end = 8.dp)
-                .width(spec.expandedWidth * spec.expandedScale)
-                .graphicsLayer {
-                    alpha = presence()
-                    translationY = travel()
+                .fillMaxSize()
+                .drawWithContent {
+                    val window = frame()
+                    val target = island()
+                    clipPath(roundedPath(target, target.height / 2f), ClipOp.Difference) {
+                        clipPath(roundedPath(window.bounds, window.corner)) { this@drawWithContent.drawContent() }
+                    }
                 },
-            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).clip(RoundedCornerShape(OUTER_CORNER))) {
-                itemsIndexed(groups, key = { _, group -> group.key }) { index, group ->
-                    val position = index.coerceAtMost(FAN_ITEMS)
-                    Box(
-                        Modifier
-                            .animateItem(
-                                fadeInSpec = IslandMotion.expressiveDefaultEffects(),
-                                placementSpec = IslandMotion.expressiveDefaultSpatial(),
-                                fadeOutSpec = IslandMotion.expressiveFastEffects(),
+            Column(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = restTop - windowTop, bottom = 8.dp, start = 8.dp, end = 8.dp)
+                    .width(spec.expandedWidth * spec.expandedScale)
+                    .graphicsLayer {
+                        val window = frame()
+                        val ready = size.width > 0 && amount() > 0f
+                        val scale = if (ready) (window.bounds.width / size.width).coerceIn(0.1f, 1f) else 1f
+                        alpha = presence() * (1f - shadePhase(amount(), 0.3f, 0.7f))
+                        scaleX = scale
+                        scaleY = scale
+                        translationX = if (ready) window.bounds.center.x - size.width / 2f else 0f
+                        translationY = if (ready) window.bounds.top - restSheetPx else travel()
+                        transformOrigin = TransformOrigin(0.5f, 0f)
+                    },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).clip(RoundedCornerShape(OUTER_CORNER))) {
+                    itemsIndexed(groups, key = { _, group -> group.key }) { index, group ->
+                        val position = index.coerceAtMost(FAN_ITEMS)
+                        Box(
+                            Modifier
+                                .animateItem(
+                                    fadeInSpec = IslandMotion.expressiveDefaultEffects(),
+                                    placementSpec = IslandMotion.expressiveDefaultSpatial(),
+                                    fadeOutSpec = IslandMotion.expressiveFastEffects(),
+                                )
+                                .padding(top = if (index > 0) GROUP_GAP else 0.dp)
+                                .graphicsLayer { translationY = -FAN_STEP.toPx() * position * (1f - progress.value) },
+                        ) {
+                            ShadeGroupCards(
+                                group = group,
+                                expanded = expandedGroups[group.key] == true,
+                                onToggle = { expandedGroups[group.key] = expandedGroups[group.key] != true },
                             )
-                            .padding(top = if (index > 0) GROUP_GAP else 0.dp)
-                            .graphicsLayer { translationY = -FAN_STEP.toPx() * position * (1f - progress.value) },
-                    ) {
-                        ShadeGroupCards(
-                            group = group,
-                            expanded = expandedGroups[group.key] == true,
-                            onToggle = { expandedGroups[group.key] = expandedGroups[group.key] != true },
-                        )
+                        }
                     }
                 }
+                ShadeFooter()
             }
-            ShadeFooter()
         }
     }
 }

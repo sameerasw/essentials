@@ -1,6 +1,5 @@
 package com.sameerasw.essentials.island.service
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Build
@@ -11,8 +10,11 @@ import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.FrameLayout
+import android.window.BackEvent
+import android.window.OnBackAnimationCallback
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.setViewTreeLifecycleOwner
@@ -89,6 +91,7 @@ class IslandShadeWindow(
     fun dismiss() {
         val view = root ?: return
         root = null
+        IslandShade.pull = 0f
         params = null
         runCatching { wm.removeViewImmediate(view) }
         owner?.onDestroy()
@@ -99,14 +102,36 @@ class IslandShadeWindow(
         root?.post { if (!IslandShade.isOpen) dismiss() }
     }
 
-    @SuppressLint("NewApi")
     private fun registerBack(view: View) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         view.post {
-            view.findOnBackInvokedDispatcher()?.registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_DEFAULT,
-                OnBackInvokedCallback { IslandShade.close() },
-            )
+            val dispatcher = view.findOnBackInvokedDispatcher() ?: return@post
+            val callback = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                predictiveBack()
+            } else {
+                OnBackInvokedCallback { IslandShade.close() }
+            }
+            dispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun predictiveBack() = object : OnBackAnimationCallback {
+        override fun onBackStarted(backEvent: BackEvent) {
+            IslandShade.backGesture = backEvent.progress
+        }
+
+        override fun onBackProgressed(backEvent: BackEvent) {
+            IslandShade.backGesture = backEvent.progress
+        }
+
+        override fun onBackCancelled() {
+            IslandShade.backGesture = null
+        }
+
+        override fun onBackInvoked() {
+            IslandShade.close()
+            IslandShade.backGesture = null
         }
     }
 
