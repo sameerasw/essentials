@@ -1,5 +1,11 @@
 package com.sameerasw.essentials.island.plugins.timer
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.alpha
 import com.sameerasw.essentials.island.state.IslandStillness
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
@@ -38,6 +44,7 @@ import com.sameerasw.essentials.island.ui.components.MarqueeText
 import com.sameerasw.essentials.island.ui.components.RollingText
 import com.sameerasw.essentials.utils.chronometer.ChronometerEntry
 import com.sameerasw.essentials.utils.chronometer.ChronometerRepository
+import com.sameerasw.essentials.utils.chronometer.ChronometerTimer
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -97,7 +104,7 @@ class TimerPlugin : BaseIslandPlugin() {
     }
 
     private fun visible(all: List<ChronometerEntry>): List<ChronometerEntry> {
-        val live = all.filterNot(::isExpired)
+        val live = all.map { it.focused(EXPIRED_GRACE_MS) }.filterNot(::isExpired)
         val byRecorder =
             if (settings.isIslandTimersShowScreenRecorderEnabled()) live else live.filterNot { isScreenRecorder(it.packageName) }
         if (!settings.isIslandTimersFilterAppsEnabled()) return byRecorder
@@ -135,9 +142,13 @@ class TimerPlugin : BaseIslandPlugin() {
 
     private fun msUntilNextTick(): Long = ticking().minOfOrNull { msUntilNextTick(it) } ?: 1000L
 
-    private fun msUntilNextTick(entry: ChronometerEntry): Long {
-        val ms = entry.displayMillis()
-        val untilChange = if (entry.countDown) ms % 1000L else 1000L - ms % 1000L
+    private fun msUntilNextTick(entry: ChronometerEntry): Long =
+        entry.timers.filter { it.running }
+            .minOfOrNull { msUntilNextSecond(it.displayMillis(), it.countDown) }
+            ?: msUntilNextSecond(entry.displayMillis(), entry.countDown)
+
+    private fun msUntilNextSecond(ms: Long, countDown: Boolean): Long {
+        val untilChange = if (countDown) ms % 1000L else 1000L - ms % 1000L
         return (if (untilChange == 0L) 1000L else untilChange) + 2L
     }
 
@@ -155,6 +166,7 @@ class TimerPlugin : BaseIslandPlugin() {
         entry.running && entry.countDown && System.currentTimeMillis() - entry.base > EXPIRED_GRACE_MS
 
     private fun render() {
+        entries = entries.map { it.focused(EXPIRED_GRACE_MS) }
         if (entries.any(::isExpired)) entries = entries.filterNot(::isExpired)
         val main = primary()
         if (ctx == null || main == null || !settings.isIslandShowTimersEnabled()) {
@@ -200,7 +212,7 @@ class TimerPlugin : BaseIslandPlugin() {
                     Column(Modifier.padding(spec.expandedOutset)) {
                         Spacer(Modifier.height(spec.expandedTopPadding))
                         scope.CameraRow(
-                            title = if (more > 0) "$label  +$more" else label,
+                            title = if (entry.timers.isNotEmpty()) null else if (more > 0) "$label  +$more" else label,
                             start = {
                                 Box(Modifier.padding(horizontal = 4.dp)) { TimerGlyph(entry, icon, 20.dp, islandAccent()) }
                             },
@@ -210,11 +222,15 @@ class TimerPlugin : BaseIslandPlugin() {
                                 }
                             },
                         )
-                        RollingText(
-                            text = time,
-                            style = IslandTextStyles.compact.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
-                            modifier = Modifier.padding(horizontal = side),
-                        )
+                        if (entry.timers.isEmpty()) {
+                            RollingText(
+                                text = time,
+                                style = IslandTextStyles.compact.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
+                                modifier = Modifier.padding(horizontal = side),
+                            )
+                        } else {
+                            TimerList(entry.timers, Modifier.padding(horizontal = side))
+                        }
                         if (entry.actions.isNotEmpty()) {
                             Spacer(Modifier.height(14.dp))
                             ConnectedButtonRow(
@@ -237,6 +253,27 @@ class TimerPlugin : BaseIslandPlugin() {
     }
 
     @androidx.compose.runtime.Composable
+    private fun TimerList(timers: List<ChronometerTimer>, modifier: Modifier) {
+        Column(modifier.heightIn(max = TIMER_LIST_MAX_HEIGHT).verticalScroll(rememberScrollState())) {
+            timers.forEach { timer ->
+                val millis = timer.displayMillis()
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    MarqueeText(
+                        timer.label ?: context.getString(if (timer.countDown) R.string.island_timer_default else R.string.island_stopwatch_default),
+                        IslandTextStyles.body,
+                        Modifier.weight(1f),
+                    )
+                    RollingText(
+                        text = format(millis),
+                        style = IslandTextStyles.compact.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                        modifier = Modifier.alpha(if (timer.running) 1f else 0.6f),
+                    )
+                }
+            }
+        }
+    }
+
+    @androidx.compose.runtime.Composable
     private fun TimerGlyph(entry: ChronometerEntry, fallback: Int, size: androidx.compose.ui.unit.Dp, tint: Color) {
         if (entry.glyph != null) IslandBitmap(entry.glyph, size, tint = tint)
         else IslandIcon(fallback, size = size, tint = tint)
@@ -255,5 +292,6 @@ class TimerPlugin : BaseIslandPlugin() {
         const val ITEM_KEY = "timer"
         private const val URGENT_MS = 60_000L
         private const val EXPIRED_GRACE_MS = 10_000L
+        private val TIMER_LIST_MAX_HEIGHT = 200.dp
     }
 }
