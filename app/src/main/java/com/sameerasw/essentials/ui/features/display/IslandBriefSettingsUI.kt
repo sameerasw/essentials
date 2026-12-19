@@ -9,6 +9,11 @@
 
 package com.sameerasw.essentials.ui.features.display
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,9 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -260,7 +263,6 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
     var shapes by remember { mutableStateOf(settings.getIslandBriefCardShapes()) }
     var editing by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(saved) }
-    var confirmLoneSquare by remember { mutableStateOf(false) }
 
     fun squaresFor(picked: Map<String, String>): Set<String> = providers.filterValues { provider ->
         val shape = picked[provider.packageName]
@@ -282,6 +284,18 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
     }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        AnimatedVisibility(
+            visible = editing,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            Text(
+                text = stringResource(R.string.island_brief_square_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+        }
         RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
             ReorderableColumn(
                 list = if (editing) working else BriefSections.grouped(saved, squares - hidden),
@@ -410,25 +424,6 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                 }
             }
         }
-        if (confirmLoneSquare) {
-            AlertDialog(
-                onDismissRequest = { confirmLoneSquare = false },
-                text = { Text(stringResource(R.string.island_brief_square_alone_message)) },
-                confirmButton = {
-                    TextButton(onClick = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        confirmLoneSquare = false
-                        commit()
-                    }) { Text(stringResource(R.string.island_brief_square_save_anyway)) }
-                },
-                dismissButton = {
-                    TextButton(onClick = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        confirmLoneSquare = false
-                    }) { Text(stringResource(R.string.action_cancel)) }
-                },
-            )
-        }
         IslandPriorityActions(
             editing = editing,
             onStart = {
@@ -436,10 +431,7 @@ private fun BriefSectionEditor(modifier: Modifier = Modifier) {
                 working = shown + HIDE_LINE + saved.filter { it in hidden }
                 editing = true
             },
-            onSave = {
-                val shownSquares = working.takeWhile { it != HIDE_LINE }.filter { it in squares }
-                if (shownSquares.size == 1 && BriefSections.LIVE !in shownSquares) confirmLoneSquare = true else commit()
-            },
+            onSave = { commit() },
             onReset = { working = BriefSections.grouped(BriefSections.ordered(emptyList(), packages), squares) + HIDE_LINE },
         )
     }

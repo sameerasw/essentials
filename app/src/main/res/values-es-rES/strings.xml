@@ -2001,6 +2001,7 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Stack individual timers</string>
     <string name="island_brief_live_activities_title">Live activities</string>
+    <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
     <string name="island_notif_peek_on_landscape_title">Line peek on landscape</string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
@@ -2220,8 +2221,6 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="island_brief_carousel_last">Última selección</string>
     <string name="island_brief_wide_font_title">Fuente ancha del reloj</string>
     <string name="island_brief_translucent_cards_title">Tarjetas translúcidas</string>
-    <string name="island_brief_square_alone_message">Las tarjetas cuadradas quedan mejor en pareja. Añade otra o esta quedará sola.</string>
-    <string name="island_brief_square_save_anyway">Guardar igualmente</string>
     <string name="island_brief_availability_title">Disponibilidad</string>
     <string name="island_brief_carousel_hidden_items">Elementos ocultos</string>
     <string name="island_devices_alerts_title">Mostrar alertas de conexión de</string>

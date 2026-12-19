@@ -152,11 +152,20 @@ fun RemoteBriefCardGroup(
         CardSlot(first, scope, { onClick(first) }, modifier.fillMaxWidth().then(height).clip(CardShape)) { WideTemplate(first) }
         return
     }
+    if (cards.size + tiles.size == 1) {
+        if (first == null) {
+            LiveWideCards(tiles, modifier)
+        } else {
+            val wide = first.withShape(IslandCardShape.WIDE)
+            RemoteBriefCardGroup(listOf(wide), scope, { onClick(first) }, modifier)
+        }
+        return
+    }
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val at = tilesAt.coerceIn(0, cards.size)
         val slots: List<Any> = cards.take(at) + tiles + cards.drop(at)
         val total = slots.size
-        if (total <= 2) {
+        if (total == 2) {
             val size = (maxWidth - SquareGap) / 2
             Row(horizontalArrangement = Arrangement.spacedBy(SquareGap)) {
                 slots.forEach { slot ->
