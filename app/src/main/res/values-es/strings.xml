@@ -2130,6 +2130,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_live_updates_title">Actualizaciones en vivo</string>
     <string name="island_notif_hub_title">Hub de notificaciones</string>
     <string name="island_notif_dismiss_elasticity">Fuerza elástica al descartar</string>
+    <string name="island_notif_dismissal_undo">Deshacer descartes</string>
     <string name="island_notif_hub_group_apps">Agrupar por aplicaciones</string>
     <string name="island_notif_hub_include_silent">Incluir notificaciones silenciosas</string>
     <string name="island_notif_filter_apps_title">Filtrar aplicaciones</string>

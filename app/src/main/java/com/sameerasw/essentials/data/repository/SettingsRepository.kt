@@ -995,6 +995,7 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_HUB_OVERFLOW = "island_notif_hub_overflow"
         const val KEY_ISLAND_NOTIF_HUB_SILENT = "island_notif_hub_silent"
         const val KEY_ISLAND_NOTIF_HUB_GROUP = "island_notif_hub_group"
+        const val KEY_ISLAND_NOTIF_DISMISSAL_UNDO = "island_notif_dismissal_undo"
         const val KEY_ISLAND_NOTIF_DISMISS_ELASTICITY = "island_notif_dismiss_elasticity"
         const val KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN = "island_notif_force_dismiss_on_open"
         const val ISLAND_NOTIF_HUB_ORDER_DYNAMIC = "dynamic"
@@ -5443,6 +5444,9 @@ class SettingsRepository(
     // 0 = fit to the available width
     fun getIslandNotifHubIcons(): Int = getInt(KEY_ISLAND_NOTIF_HUB_ICONS, 0).coerceIn(0, 8)
     fun setIslandNotifHubIcons(value: Int) = putInt(KEY_ISLAND_NOTIF_HUB_ICONS, value.coerceIn(0, 8))
+
+    fun isIslandNotifDismissalUndoEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_DISMISSAL_UNDO, true)
+    fun setIslandNotifDismissalUndoEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_DISMISSAL_UNDO, enabled)
 
     fun getIslandNotifDismissElasticity(): Float = getFloat(KEY_ISLAND_NOTIF_DISMISS_ELASTICITY, 1f).coerceIn(0f, 2f)
     fun setIslandNotifDismissElasticity(value: Float) = putFloat(KEY_ISLAND_NOTIF_DISMISS_ELASTICITY, value.coerceIn(0f, 2f))

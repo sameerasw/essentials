@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
@@ -55,7 +56,7 @@ object IslandShade {
     var backGesture by mutableStateOf<Float?>(null)
     var pull by mutableFloatStateOf(0f)
     var elasticity by mutableFloatStateOf(1f)
-    var canUndo by mutableStateOf(false)
+    var undoCount by mutableIntStateOf(0)
     var host: IslandShadeHost? = null
     var onOpenChanged: ((Boolean) -> Unit)? = null
 

@@ -370,6 +370,7 @@ class MainViewModel : ViewModel() {
     val isIslandNotifHubIncludeSilent = mutableStateOf(false)
     val isIslandNotifHubGroupByApps = mutableStateOf(false)
     val islandNotifDismissElasticity = mutableFloatStateOf(1f)
+    val isIslandNotifDismissalUndo = mutableStateOf(true)
     val isIslandNotifForceDismissOnOpen = mutableStateOf(false)
     val isIslandNotifHubPreferChatPictures = mutableStateOf(true)
     val islandNotifHubOrder = mutableStateOf(SettingsRepository.ISLAND_NOTIF_HUB_ORDER_DYNAMIC)
@@ -1110,6 +1111,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NOTIF_HUB_GROUP ->
                         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_DISMISSAL_UNDO ->
+                        isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_DISMISS_ELASTICITY ->
                         islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
@@ -2739,6 +2743,7 @@ class MainViewModel : ViewModel() {
         isIslandNotifHubIncludeSilent.value = settingsRepository.isIslandNotifHubIncludeSilent()
         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
         islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
+        isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
         isIslandNotifHubPreferChatPictures.value = settingsRepository.isIslandNotifHubPreferChatPictures()
         islandNotifHubOverflow.value = settingsRepository.getIslandNotifHubOverflow()
@@ -6535,6 +6540,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifHubGroupByApps(enabled: Boolean) {
         isIslandNotifHubGroupByApps.value = enabled
         settingsRepository.setIslandNotifHubGroupByApps(enabled)
+    }
+
+    fun setIslandNotifDismissalUndo(enabled: Boolean) {
+        isIslandNotifDismissalUndo.value = enabled
+        settingsRepository.setIslandNotifDismissalUndoEnabled(enabled)
     }
 
     fun setIslandNotifDismissElasticity(value: Float) {
