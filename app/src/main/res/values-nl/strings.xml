@@ -93,11 +93,11 @@
     <string name="flashlight_options_title">Zaklampopties</string>
     <string name="flashlight_options_desc">Pas uitvagen en andere instellingen aan</string>
     <string name="setting_pitch_black_theme_title">Pikzwart thema</string>
-    <string name="setting_app_color_title">App kleur</string>
+    <string name="setting_app_color_title">App color</string>
     <string name="setting_use_system_font_title">Gebruik systeem lettertype</string>
-    <string name="app_color_variant_soft">Zacht</string>
-    <string name="app_color_variant_bright">Vel</string>
-    <string name="app_color_variant_neutral">Neutraal</string>
+    <string name="app_color_variant_soft">Soft</string>
+    <string name="app_color_variant_bright">Bright</string>
+    <string name="app_color_variant_neutral">Neutral</string>
     <string name="setting_pitch_black_theme_desc">Gebruik een pikzwarte achtergrond bij de donkere modus</string>
     <string name="settings_section_haptic">Haptische feedback</string>
     <string name="button_remap_section_long_press">Lang indrukken opnieuw toewijzen</string>
@@ -766,7 +766,7 @@
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
     <string name="action_restart_systemui">Start SystemUI opnieuw op</string>
-    <string name="action_remove_device_admin">Verwijder apparaat admin</string>
+    <string name="action_remove_device_admin">Remove device admin</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Stopt en herstart SystemUI proces om wijzigingen direct toe te kunnen passen</string>
     <string name="msg_error_load_release_notes">Couldn\'t load the release note</string>
@@ -2213,7 +2213,7 @@
     <string name="island_brief_app_search_title">Veeg omlaag op het overzicht om apps te zoeken</string>
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Apps zoeken</string>
-    <string name="label_marquee_speed">Tekst scrollsnelheid</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Update van horloge-app</string>
     <string name="wear_update_action">Horloge bijwerken</string>
