@@ -276,6 +276,7 @@ class NetworkPlugin : BaseIslandPlugin() {
                 key = WIFI_KEY,
                 priority = IslandPriority.NETWORK,
                 inlinePeek = true,
+                compactVisible = false,
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("network.wifi.icon") {

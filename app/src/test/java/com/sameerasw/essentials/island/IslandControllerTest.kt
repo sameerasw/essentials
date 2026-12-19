@@ -108,6 +108,16 @@ class IslandControllerTest {
         assertEquals(before, controller.state.value.sideBubble?.icons?.size)
     }
 
+    @Test fun inlinePeekKeepsItsRelatedChipOutOfTheBubbleUntilItEnds() {
+        controller.secondaryBubbleEnabled = true
+        controller.setBubbledSources(setOf("devices"))
+        controller.setItems("devices", listOf(item("devices.battery"), item("devices", 40).withInlinePeek()))
+        controller.peek("devices", 3000)
+        assertNull(controller.state.value.sideBubble)
+        scheduler.runAll()
+        assertEquals(2, controller.state.value.sideBubble?.icons?.size)
+    }
+
     @Test fun tapInLineExpands() {
         controller.setItems("media", listOf(item("media")))
         controller.peek("media", 3000)

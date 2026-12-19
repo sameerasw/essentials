@@ -304,6 +304,7 @@ class DevicesPlugin : BaseIslandPlugin() {
                 key = ITEM_KEY,
                 priority = IslandPriority.DEVICES,
                 inlinePeek = true,
+                compactVisible = false,
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("devices.icon") { IslandIcon(e.iconRes, size = 18.dp, tint = tint ?: islandAccent()) },

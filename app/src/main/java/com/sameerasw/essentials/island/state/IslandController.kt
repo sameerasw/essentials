@@ -487,6 +487,7 @@ class IslandController(
             bubbledSources.flatMap { itemsBySource[it].orEmpty() }
                 .mapNotNull { items[it.key] }
                 .filter { it.compactVisible && it.compact.isNotEmpty() && it.sideBubble == null }
+                .filterNot { inline != null && it.key.substringBefore('.') == inline.key.substringBefore('.') }
                 .sortedBy { it.effectivePriority }
         } else {
             emptyList()

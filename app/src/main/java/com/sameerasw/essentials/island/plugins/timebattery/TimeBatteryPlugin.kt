@@ -87,6 +87,7 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
     private var peekReason: PeekReason? = null
     private val endPeek = Runnable {
         peekReason = null
+        peekUntil = 0L
         render()
     }
     private var effect: OutlineEffect? = null
@@ -247,9 +248,9 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         peekReason = reason
         peekUntil = System.currentTimeMillis() + duration
         render()
-        c.request(PluginRequest.Peek(BATTERY_KEY, duration))
         c.mainHandler.removeCallbacks(endPeek)
-        c.mainHandler.postDelayed(endPeek, duration + 500L)
+        c.mainHandler.postDelayed(endPeek, duration)
+        c.request(PluginRequest.Peek(BATTERY_KEY, duration))
     }
 
     private fun peekLine(reason: PeekReason): Pair<String, Boolean> = when (reason) {
