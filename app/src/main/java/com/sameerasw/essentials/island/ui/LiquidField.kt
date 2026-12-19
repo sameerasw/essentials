@@ -16,12 +16,14 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -135,26 +137,28 @@ class LiquidField {
         for (i in ordered.indices) for (j in i + 1 until ordered.size) block(ordered[i], ordered[j])
     }
 
-    fun draw(scope: DrawScope, origin: Offset, color: Color) {
+    fun draw(scope: DrawScope, origin: Offset, color: Color, cutOut: Boolean = false) {
         tick
         forEachPair { a, b ->
             val link = links[a.bond.id + "|" + b.bond.id] ?: return@forEachPair
             val presence = min(a.bond.presence(), b.bond.presence())
             val strength = link.strength.coerceIn(0f, 1.1f) * presence
             if (strength < MIN_DRAW) return@forEachPair
-            val path = neck(a.bounds.translate(-origin), a.bond.radius(a.bounds), b.bounds.translate(-origin), b.bond.radius(b.bounds), strength)
-            if (path != null) scope.drawPath(path, color)
+            val first = a.bounds.translate(-origin)
+            val second = b.bounds.translate(-origin)
+            val firstRadius = a.bond.radius(a.bounds)
+            val secondRadius = b.bond.radius(b.bounds)
+            if (abs(first.center.y - second.center.y) > min(first.height, second.height) / 2f) return@forEachPair
+            var path = horizontalNeck(first, firstRadius, second, secondRadius, strength) ?: return@forEachPair
+            if (cutOut) path = path.without(first, firstRadius).without(second, secondRadius)
+            scope.drawPath(path, color)
         }
     }
 
-    private fun neck(a: Rect, ra: Float, b: Rect, rb: Float, strength: Float): Path? {
-        val dx = max(a.left - b.right, b.left - a.right)
-        val dy = max(a.top - b.bottom, b.top - a.bottom)
-        val horizontal = dx >= dy
-        if (horizontal) return horizontalNeck(a, ra, b, rb, strength)
-        val path = horizontalNeck(a.transposed(), ra, b.transposed(), rb, strength) ?: return null
-        path.transform(Transpose)
-        return path
+    private fun Path.without(rect: Rect, radius: Float): Path {
+        val inner = rect.deflate(SEAM)
+        val shape = Path().apply { addRoundRect(RoundRect(inner, CornerRadius((radius - SEAM).coerceAtLeast(0f)))) }
+        return Path.combine(PathOperation.Difference, this, shape)
     }
 
     private fun horizontalNeck(a: Rect, ra: Float, b: Rect, rb: Float, strength: Float): Path? {
@@ -233,7 +237,6 @@ class LiquidField {
         }
     }
 
-    // Offsets are relative to the pill's centre line; eased runs from the pill's own round cap (0) to the torn neck (1)
     private fun Path.healingHalf(
         centerY: Float,
         root: Offset,
@@ -263,8 +266,6 @@ class LiquidField {
         return if (past <= 0f) 0f else r - sqrt((r * r - past * past).coerceAtLeast(0f))
     }
 
-    private fun Rect.transposed() = Rect(top, left, bottom, right)
-
     private companion object {
         const val NANOS = 1_000_000_000f
         const val FALLBACK_DT = 1f / 60f
@@ -285,14 +286,7 @@ class LiquidField {
         const val NECK_PINCH = 0.9f
         const val NECK_BREAK = 0.22f
         const val NECK_ARC = 0.324f
-        val Transpose = Matrix(
-            floatArrayOf(
-                0f, 1f, 0f, 0f,
-                1f, 0f, 0f, 0f,
-                0f, 0f, 1f, 0f,
-                0f, 0f, 0f, 1f,
-            ),
-        )
+        const val SEAM = 1f
     }
 }
 
@@ -306,5 +300,17 @@ fun LiquidBridges(field: LiquidField, color: Color = Color.Black, modifier: Modi
             .onGloballyPositioned { origin = it.positionInRoot() }
             .graphicsLayer()
             .drawBehind { field.draw(this, origin, color) },
+    )
+}
+
+@Composable
+fun LiquidNecksAbove(field: LiquidField, color: Color = Color.Black, modifier: Modifier = Modifier) {
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    Box(
+        modifier
+            .fillMaxSize()
+            .onGloballyPositioned { origin = it.positionInRoot() }
+            .graphicsLayer()
+            .drawBehind { field.draw(this, origin, color, cutOut = true) },
     )
 }

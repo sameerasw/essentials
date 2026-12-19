@@ -1064,7 +1064,7 @@ private fun IslandRootContent(
         when (stage) {
             IslandStage.Expanded ->
                 if (pillReveal.value > 0.5f) queueBelow.animateTo(1f, IslandMotion.float()) else queueBelow.snapTo(1f)
-            IslandStage.Line -> queueBelow.animateTo(0f, IslandMotion.float())
+            IslandStage.Line -> if (pillReveal.value > 0.5f) queueBelow.animateTo(0f, IslandMotion.float()) else queueBelow.snapTo(0f)
             else -> Unit
         }
     }
@@ -2390,6 +2390,7 @@ private fun IslandRootContent(
             }
             }
         }
+        LiquidNecksAbove(liquidField)
         if (showCameraRing) {
             val ringColor = com.sameerasw.essentials.island.ui.components.islandAccent()
             Canvas(Modifier.fillMaxSize()) {
