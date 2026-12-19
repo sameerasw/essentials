@@ -68,6 +68,7 @@ class LineContent(
     // Icon + title only on line peek
     val condensed: Boolean = false,
     val counter: Boolean = false,
+    val inlineText: String? = null,
 ) {
     val start: String = start.singleLine()
     val end: String = end.singleLine()
@@ -221,6 +222,7 @@ class IslandItem(
     val chipStacked: Boolean = false,
     val holdsExpanded: Boolean = false,
     val liveCards: List<IslandLiveCard> = emptyList(),
+    val inlinePeek: Boolean = false,
 ) {
     var userPriority: Int? = null
 
@@ -269,6 +271,27 @@ class IslandItem(
         chipStacked = chipStacked,
         holdsExpanded = holdsExpanded,
         liveCards = liveCards,
+        inlinePeek = inlinePeek,
+    ).also { it.userPriority = userPriority }
+
+    fun asInlinePeek(cells: List<CompactCell>) = IslandItem(
+        key = key,
+        priority = priority,
+        placement = CompactPlacement.Dynamic,
+        compact = cells,
+        line = line,
+        expanded = expanded,
+        accent = accent,
+        outlineAccent = outlineAccent,
+        outlineEffect = outlineEffect,
+        shake = shake,
+        onOpen = onOpen,
+        interactions = interactions,
+        sourcePackage = sourcePackage,
+        contentId = contentId,
+        updateKey = updateKey,
+        chip = false,
+        inlinePeek = true,
     ).also { it.userPriority = userPriority }
 
     fun withChip(value: Boolean) = IslandItem(
@@ -316,6 +339,7 @@ class IslandItem(
         chipStacked = chipStacked,
         holdsExpanded = holdsExpanded,
         liveCards = liveCards,
+        inlinePeek = inlinePeek,
     ).also { it.userPriority = userPriority }
 
     val effectivePriority: Int get() = priorityOverride ?: userPriority ?: priority

@@ -180,6 +180,7 @@ class HotspotPlugin : BaseIslandPlugin() {
             IslandItem(
                 key = KEY,
                 priority = IslandPriority.HOTSPOT,
+                inlinePeek = true,
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("hotspot.icon") { HotspotIcon(count) },

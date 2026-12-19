@@ -316,6 +316,7 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         val batteryItem = IslandItem(
             key = BATTERY_KEY,
             priority = IslandPriority.BATTERY,
+            inlinePeek = true,
             priorityGroup = "battery",
             placement = CompactPlacement.Pinned,
             outlineAccent = displayColor,

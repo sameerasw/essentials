@@ -281,6 +281,7 @@ class DevicesPlugin : BaseIslandPlugin() {
             items += IslandItem(
                 key = BATTERY_KEY,
                 priority = IslandPriority.DEVICES,
+                inlinePeek = true,
                 placement = CompactPlacement.Dynamic,
                 chipLabel = "${d.level}%".takeIf { showLevel },
                 chipProgress = d.level / 100f,
@@ -302,6 +303,7 @@ class DevicesPlugin : BaseIslandPlugin() {
             items += IslandItem(
                 key = ITEM_KEY,
                 priority = IslandPriority.DEVICES,
+                inlinePeek = true,
                 placement = CompactPlacement.Dynamic,
                 compact = listOf(
                     CompactCell("devices.icon") { IslandIcon(e.iconRes, size = 18.dp, tint = tint ?: islandAccent()) },
@@ -309,6 +311,7 @@ class DevicesPlugin : BaseIslandPlugin() {
                 line = LineContent(
                     icon = { IslandIcon(e.iconRes, tint = tint ?: islandAccent()) },
                     start = e.name,
+                    inlineText = e.name,
                     end = context.getString(if (e.connected) R.string.island_devices_connected else R.string.island_devices_disconnected),
                     endSlot = if (battery >= 0) {
                         { DeviceBattery(battery, iconStyle, showLevel = true, color = levelColor(battery) ?: idleColor()) }
