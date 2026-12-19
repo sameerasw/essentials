@@ -20,7 +20,7 @@ data class PublishedConfig(
 )
 
 object ConfigGallery {
-    private const val WEB_URL = "https://${DeepLinks.WEB_HOST}/essentials/configs"
+    const val WEB_URL = "https://${DeepLinks.WEB_HOST}/essentials/configs"
     private const val MAX_ID_LENGTH = 64
     private const val TIMEOUT_MS = 15_000
     private val idPattern = Regex("[a-z0-9]+(?:-[a-z0-9]+)*")

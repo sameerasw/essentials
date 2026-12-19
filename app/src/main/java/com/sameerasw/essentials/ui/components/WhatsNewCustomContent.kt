@@ -18,10 +18,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -35,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -43,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.domain.configshare.ConfigGallery
 import com.sameerasw.essentials.island.remote.OvercastLink
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
@@ -56,68 +62,53 @@ private data class ReleaseHighlight(
     val title: String,
     val summary: String,
     val body: String,
+    val showGalleryLink: Boolean = false,
 )
 
 private val releaseHighlights =
     listOf(
         ReleaseHighlight(
-            iconRes = R.drawable.rounded_cake_24,
-            title = "Essentials turns 1!",
-            summary = "A year of Essentials, thank you",
-            body =
-                "It has been exactly one year, and what a journey it has been.\n\n" +
-                    "Essentials started when I gave up on root but still wanted to get the most out of my phone without it. " +
-                    "I made a small tool for that, the community loved it, and it simply kept growing from there.\n\n" +
-                    "Today it has 4k+ stars and 750k+ downloads, and it has been featured by HowToMen, Sam Beckman, Android Authority and many more.\n\n" +
-                    "Thank you for all the love, the bugs, the support and the feedback. (っ◕‿◕)っ",
-        ),
-        ReleaseHighlight(
-            iconRes = R.drawable.rounded_photo_filter_24,
-            title = "Modes",
-            summary = "Android modes - supercharged",
-            body = "With more customizations and actions of Essentials and DIY automations",
-        ),
-        ReleaseHighlight(
             iconRes = R.drawable.rounded_share_24,
-            title = "Share island configs",
-            summary = "Export your island setup and share it",
-            body = "Happy with how your island looks and behaves? Share your configuration with others, or import one someone else made.",
+            title = "Community config sharing",
+            summary = "For island, duo and status bar icons",
+            body = "Share your setup with the community, or browse the gallery and try one someone else made.",
+            showGalleryLink = true,
         ),
         ReleaseHighlight(
-            iconRes = R.drawable.rounded_repartition_24,
-            title = "Island stays on order",
-            summary = "Persistent ordering for island items",
-            body = "Everyone asked why the items jump left and right, It was to maintain the best balance but now you can keep the ordering at a little cost of empty space.",
+            iconRes = R.drawable.rounded_bubble_chart_24,
+            title = "Split live activities",
+            summary = "Separate bubbles on your island",
+            body = "Live activities can now split into their own bubbles, so you can see each one at a glance.",
         ),
         ReleaseHighlight(
-            iconRes = R.drawable.rounded_apps_24,
-            title = "More island apps",
-            summary = "More things can live on your island",
-            body = "The island supports more apps than before, so more of what is happening on your phone is a glance away.",
+            iconRes = R.drawable.rounded_search_24,
+            title = "All new island brief",
+            summary = "Redesigned, with app search",
+            body = "The island brief has been rebuilt from the ground up, and you can now search your apps right from it.",
         ),
         ReleaseHighlight(
-            iconRes = R.drawable.rounded_wallpaper_24,
-            title = "Live wallpaper with dock and clock",
-            summary = "Daily wallpaper, custom or album art",
-            body = "A live wallpaper with a dock and a clock. Use the daily wallpaper or pick your own custom one, and let it follow your album art.",
+            iconRes = R.drawable.rounded_invert_colors_24,
+            title = "Duo adaptive contrast",
+            summary = "Adapts to what is behind it",
+            body = "Duo now adjusts its contrast to whatever is behind it, so it stays readable on any background.",
         ),
         ReleaseHighlight(
-            iconRes = R.drawable.rounded_admin_panel_settings_24,
-            title = "App Ops",
-            summary = "Take control of apps",
-            body = "Browse app operations by app or by operation, and change what each app is allowed to do.",
+            iconRes = R.drawable.rounded_watch_24,
+            title = "Easier Wear OS updates",
+            summary = "In-app updates for your watch",
+            body = "Updating Essentials on your Wear OS watch is now easier, right from within the app.",
         ),
         ReleaseHighlight(
-            iconRes = R.drawable.rounded_palette_24,
-            title = "More app customizations",
-            summary = "Make Essentials look the way you like",
-            body = "Custom colors, system font, toolbar customizations, experimental app themes and more, so Essentials can look and feel like yours.",
+            iconRes = R.drawable.rounded_music_note_24,
+            title = "New media player styles",
+            summary = "More styles and more players",
+            body = "Pick from new media player styles, with support for more players.",
         ),
         ReleaseHighlight(
-            iconRes = R.drawable.rounded_celebration_24,
-            title = "What's new?",
-            summary = "New indications and an app tour",
-            body = "After an update, new features and settings are highlighted for a day so you can spot them easily, and an app tour walks you through everything. You can turn the highlights off any time.",
+            iconRes = R.drawable.rounded_extension_24,
+            title = "New island apps",
+            summary = "Tasker integration and new layouts",
+            body = "More apps can show up on your island, including your own through Tasker, with new layouts to display information.",
         ),
     )
 
@@ -132,6 +123,7 @@ fun WhatsNewCustomContent(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
+    val uriHandler = LocalUriHandler.current
     val overcastInstalled = OvercastLink.isInstalled(context)
     var expandedSection by rememberSaveable { mutableStateOf<Int?>(0) }
 
@@ -162,6 +154,22 @@ fun WhatsNewCustomContent(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (item.showGalleryLink) {
+                    FilledTonalButton(
+                        onClick = {
+                            HapticUtil.performUIHaptic(view)
+                            uriHandler.openUri(ConfigGallery.WEB_URL)
+                        },
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.rounded_photo_library_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(ButtonDefaults.IconSize),
+                        )
+                        Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+                        TranslatableText(R.string.config_gallery_browse)
+                    }
+                }
             }
         }
 
@@ -173,14 +181,14 @@ fun WhatsNewCustomContent(
         )
 
         WhatsNewSectionCard(
-            title = "Overcast is now on Play Store",
-            summary = "Get the weather island provider from Google Play",
+            title = "A brand new look to Overcast",
+            summary = "A whole new UI, available on Google Play",
             expanded = expandedSection == previousUpdatesStart,
             onToggle = { toggle(previousUpdatesStart) },
             icon = { SectionIcon(R.drawable.overcast_logo, tinted = false) },
         ) {
             Text(
-                text = "Overcast brings live weather to your island as an external provider. It is now available on Google Play, so you can install it and keep it up to date like any other app.",
+                text = "Overcast has a whole new UI. It still brings live weather to your island as an external provider, and you can get it or update it on Google Play.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
