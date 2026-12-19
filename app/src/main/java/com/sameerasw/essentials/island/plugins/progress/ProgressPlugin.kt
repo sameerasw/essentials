@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.island.plugins.progress
 
+import com.sameerasw.essentials.island.model.IslandLiveCard
 import com.sameerasw.essentials.island.ui.BUBBLE_PILL_WIDTH
 import com.sameerasw.essentials.island.ui.BubblePillContent
 import com.sameerasw.essentials.island.ui.components.rememberLoopValue
@@ -184,6 +185,17 @@ class ProgressPlugin : BaseIslandPlugin() {
                 },
                 onOpen = { open(d) },
                 sourcePackage = d.packageName,
+                liveCards = all.map { entry ->
+                    val glyph = if (entry.iconIsGlyph) icons[entry.key]?.second else themed[entry.packageName]
+                    val ringIcon = glyph ?: icons[entry.key]?.second
+                    IslandLiveCard(
+                        key = "$ITEM_KEY:${entry.key}",
+                        icon = { ProgressRing(entry.progress / 100f, entry.isIndeterminate, ringIcon, islandAccent(), 36.dp, tinted = glyph != null) },
+                        value = pillLabel(entry),
+                        label = entry.title ?: entry.appName ?: entry.packageName,
+                        onClick = { select(entry.key) },
+                    )
+                },
                 compactVisible = !bubbles,
                 sideBubble = if (bubbles) {
                     SideBubble(

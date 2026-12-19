@@ -6,15 +6,16 @@ object BriefSections {
     const val BATTERY = "battery"
     const val CALENDAR = "calendar"
     const val SQUARES = "squares"
+    const val LIVE = "live"
 
     // Saved by builds that kept every plugin card in one section
     private const val LEGACY_CARDS = "cards"
 
-    val SHAREABLE = setOf(BATTERY, CALENDAR, LEGACY_CARDS)
+    val SHAREABLE = setOf(BATTERY, CALENDAR, LIVE, LEGACY_CARDS)
 
     fun ordered(saved: List<String>, packages: List<String>): List<String> {
         val providers = packages.map(IslandPriorityEntries::providerId)
-        val defaults = listOf(BATTERY) + providers + CALENDAR
+        val defaults = listOf(BATTERY, LIVE) + providers + CALENDAR
         val result = saved.flatMap { if (it == LEGACY_CARDS) providers else listOf(it) }
             .filter { it in defaults }
             .distinct()

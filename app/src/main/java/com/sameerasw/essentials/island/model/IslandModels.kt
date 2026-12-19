@@ -51,6 +51,14 @@ class CompactCell(
     val content: @Composable () -> Unit,
 )
 
+class IslandLiveCard(
+    val key: String,
+    val icon: @Composable () -> Unit,
+    val value: String,
+    val label: String,
+    val onClick: (() -> Unit)? = null,
+)
+
 class LineContent(
     val icon: @Composable () -> Unit,
     start: String,
@@ -211,6 +219,7 @@ class IslandItem(
     val chipProgress: Float? = null,
     val chipStacked: Boolean = false,
     val holdsExpanded: Boolean = false,
+    val liveCards: List<IslandLiveCard> = emptyList(),
 ) {
     var userPriority: Int? = null
 
@@ -258,6 +267,7 @@ class IslandItem(
         chipProgress = chipProgress,
         chipStacked = chipStacked,
         holdsExpanded = holdsExpanded,
+        liveCards = liveCards,
     ).also { it.userPriority = userPriority }
 
     fun withChip(value: Boolean) = IslandItem(
@@ -304,6 +314,7 @@ class IslandItem(
         chipProgress = chipProgress,
         chipStacked = chipStacked,
         holdsExpanded = holdsExpanded,
+        liveCards = liveCards,
     ).also { it.userPriority = userPriority }
 
     val effectivePriority: Int get() = priorityOverride ?: userPriority ?: priority
