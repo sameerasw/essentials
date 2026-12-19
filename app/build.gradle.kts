@@ -142,20 +142,18 @@ android {
     buildTypes {
         debug {
             buildConfigField("boolean", "DEV_BUILD", "true")
-            val sideBySide =
-                providers
-                    .gradleProperty("sideBySide")
-                    .orNull
-                    ?.let { it.isEmpty() || it.equals("true", ignoreCase = true) } == true
-            if (sideBySide) {
-                applicationIdSuffix = ".debug"
-                manifestPlaceholders["airsyncBridgePermission"] =
-                    "com.sameerasw.essentials.debug.permission.ESSENTIALS_AIRSYNC_BRIDGE"
-                manifestPlaceholders["externalControlPermissionGroup"] =
-                    "com.sameerasw.essentials.debug.permission-group.EXTERNAL_CONTROL"
-                manifestPlaceholders["externalControlPermission"] =
-                    "com.sameerasw.essentials.debug.permission.EXTERNAL_CONTROL"
-            }
+        }
+
+        create("sideBySide") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".debug"
+            matchingFallbacks += listOf("debug")
+            manifestPlaceholders["airsyncBridgePermission"] =
+                "com.sameerasw.essentials.debug.permission.ESSENTIALS_AIRSYNC_BRIDGE"
+            manifestPlaceholders["externalControlPermissionGroup"] =
+                "com.sameerasw.essentials.debug.permission-group.EXTERNAL_CONTROL"
+            manifestPlaceholders["externalControlPermission"] =
+                "com.sameerasw.essentials.debug.permission.EXTERNAL_CONTROL"
         }
 
 //        optimized dev build
