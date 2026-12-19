@@ -76,10 +76,24 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
+import com.sameerasw.essentials.domain.model.NotificationActionItem
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.BasicTextField
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.island.model.IslandShade
 import com.sameerasw.essentials.island.model.ShadeEntry
 import com.sameerasw.essentials.island.model.ShadeGroup
+import com.sameerasw.essentials.island.plugins.notifications.ShadeSummaries
 import com.sameerasw.essentials.island.plugins.notifications.rememberTimeAgo
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -91,10 +105,14 @@ private val ITEM_GAP = 2.dp
 private val ICON_SIZE = 36.dp
 private const val PREVIEW_LINES = 2
 private const val SHELF_ICONS = 8
+private const val CARD_ALPHA = 0.93f
 private val DISMISS_DISTANCE = 104.dp
 private val RUMBLE_DEAD_ZONE = 3.dp
 private val SHELF_SLOT = 32.dp
 private val SHELF_REVEAL = 56.dp
+
+@Composable
+private fun cardColor() = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = CARD_ALPHA)
 
 @Composable
 internal fun ShadeGroupCards(
@@ -204,7 +222,7 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
             .graphicsLayer { translationX = swipe?.offsetFor(group.key) ?: 0f }
             .roundAtListEdges()
             .clip(animatedShape(group.key, first, last))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(cardColor())
             .clickable { toggle() }
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.Top,
@@ -217,24 +235,52 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
                 enter = expandVertically(IslandMotion.expressiveDefaultSpatial()) + fadeIn(IslandMotion.contentIn()),
                 exit = shrinkVertically(IslandMotion.expressiveDefaultSpatial()) + fadeOut(IslandMotion.contentOut()),
             ) {
-                Column {
-                    group.entries.take(PREVIEW_LINES).forEach { entry ->
+                val summary = ShadeSummaries.summaries[group.key]
+                if (summary != null) {
+                    Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (summary.ai) {
+                            Icon(
+                                painterResource(R.drawable.rounded_auto_awesome_24),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(top = 2.dp).size(16.dp),
+                            )
+                        }
                         Text(
-                            text = buildAnnotatedString {
-                                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(entry.title) }
-                                if (entry.message.isNotBlank()) append("  ${entry.message.replace('\n', ' ')}")
-                            },
+                            text = summary.text,
                             color = MaterialTheme.colorScheme.onSurface,
                             fontSize = 15.sp,
-                            maxLines = 1,
+                            lineHeight = 20.sp,
+                            fontStyle = if (summary.ai) FontStyle.Italic else FontStyle.Normal,
+                            maxLines = 3,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 4.dp),
                         )
+                    }
+                } else {
+                    Column {
+                        group.entries.take(PREVIEW_LINES).forEach { entry ->
+                            Text(
+                                text = buildAnnotatedString {
+                                    withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(entry.title) }
+                                    if (entry.message.isNotBlank()) append("  ${entry.message.replace('\n', ' ')}")
+                                },
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 15.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        }
                     }
                 }
             }
         }
-        ExpandPill(expanded, group.entries.size) { toggle() }
+        Column(horizontalAlignment = Alignment.End) {
+            ExpandPill(expanded, group.entries.size) { toggle() }
+            if (ShadeSummaries.summaries[group.key]?.stale == true) {
+                Box(Modifier.padding(top = 10.dp, end = 8.dp).size(7.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+            }
+        }
     }
 }
 
@@ -284,7 +330,7 @@ private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExp
             )
             .roundAtListEdges()
             .clip(animatedShape(entry.key, first, last))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(cardColor())
             .combinedClickable(
                 onLongClick = {
                     IslandHaptics.longPress(context)
@@ -376,6 +422,17 @@ private fun ShadeDetails(entry: ShadeEntry) {
         )
     }
     if (entry.actions.isEmpty() && !entry.snoozable) return
+    var replying by remember { mutableStateOf<NotificationActionItem?>(null) }
+    replying?.let { action ->
+        ShadeReply(
+            onSend = { text ->
+                replying = null
+                IslandShade.host?.reply(entry.key, action, text)
+            },
+            onCancel = { replying = null },
+        )
+        return
+    }
     val accent = MaterialTheme.colorScheme.primary
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(
@@ -393,7 +450,7 @@ private fun ShadeDetails(entry: ShadeEntry) {
                         .clip(CircleShape)
                         .clickable {
                             IslandHaptics.button(context)
-                            IslandShade.host?.runAction(entry.key, action)
+                            if (action.isQuickReply) replying = action else IslandShade.host?.runAction(entry.key, action)
                         }
                         .padding(vertical = 8.dp),
                 )
@@ -485,7 +542,7 @@ internal fun ShadeShelf(groups: List<ShadeGroup>, state: LazyListState) {
             .height(44.dp)
             .graphicsLayer { alpha = total(groups.size).coerceIn(0f, 1f) }
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(cardColor())
             .clickable {
                 val next = groups.indices.firstOrNull { hidden(it) > 0.5f } ?: return@clickable
                 IslandHaptics.button(context)
@@ -552,7 +609,7 @@ private fun ShadeButton(iconRes: Int, label: String, count: Int = 0, onClick: ()
         Modifier
             .height(40.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(cardColor())
             .clickable {
                 IslandHaptics.button(context)
                 onClick()
@@ -576,6 +633,65 @@ private fun ShadeButton(iconRes: Int, label: String, count: Int = 0, onClick: ()
             ) {
                 Text("$count", color = content, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
             }
+        }
+    }
+}
+
+@Composable
+private fun ShadeReply(onSend: (String) -> Unit, onCancel: () -> Unit) {
+    val context = LocalContext.current
+    val focus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    var text by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) {
+        focus.requestFocus()
+        keyboard?.show()
+    }
+    fun finish() {
+        IslandHaptics.button(context)
+        keyboard?.hide()
+        val value = text.trim()
+        if (value.isEmpty()) onCancel() else onSend(value)
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 10.dp)
+            .heightIn(min = 48.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .padding(start = 18.dp, end = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.weight(1f)) {
+            if (text.isEmpty()) {
+                Text(stringResource(R.string.island_reply_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, maxLines = 1)
+            }
+            BasicTextField(
+                value = text,
+                onValueChange = { text = it },
+                textStyle = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                maxLines = 4,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send, capitalization = KeyboardCapitalization.Sentences),
+                keyboardActions = KeyboardActions(onSend = { finish() }),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            )
+        }
+        Box(
+            Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary)
+                .clickable { finish() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painterResource(if (text.isBlank()) R.drawable.rounded_close_24 else R.drawable.rounded_send_24),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(18.dp),
+            )
         }
     }
 }

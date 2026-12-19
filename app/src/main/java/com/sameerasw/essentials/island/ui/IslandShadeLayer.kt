@@ -7,6 +7,8 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -228,7 +230,7 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
             Column(
                 Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = restTop - windowTop, bottom = BOTTOM_GAP)
+                    .padding(top = restTop - windowTop, bottom = maxOf(BOTTOM_GAP, with(density) { WindowInsets.ime.getBottom(density).toDp() } + 8.dp))
                     .widthIn(max = MAX_LIST_WIDTH)
                     .fillMaxWidth()
                     .graphicsLayer {
