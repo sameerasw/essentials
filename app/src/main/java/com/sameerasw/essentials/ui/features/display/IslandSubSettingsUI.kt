@@ -87,6 +87,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.ui.core.sheets.HideStatusBarInfoBottomSheet
+import com.sameerasw.essentials.ui.core.sheets.InlinePeekInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.StatusBarAwareWidthInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PersistentOrderInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.IslandAttachmentsInfoBottomSheet
@@ -1317,6 +1318,7 @@ fun IslandBehaviorSettingsUI(
     var showWhen by remember { mutableStateOf(previewSettings.getIslandShowWhen()) }
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
     var showHideStatusBarInfo by remember { mutableStateOf(false) }
+    var showInlinePeekInfo by remember { mutableStateOf(false) }
     val hasShellPermission =
         if (ShellUtils.isRootEnabled(context)) {
             viewModel.isRootPermissionGranted.value
@@ -1326,6 +1328,10 @@ fun IslandBehaviorSettingsUI(
 
     if (showHideStatusBarInfo) {
         HideStatusBarInfoBottomSheet(onDismissRequest = { showHideStatusBarInfo = false })
+    }
+
+    if (showInlinePeekInfo) {
+        InlinePeekInfoBottomSheet(onDismissRequest = { showInlinePeekInfo = false })
     }
 
     requestingPermissionsFor?.let { (titleRes, permKeys) ->
@@ -1345,6 +1351,62 @@ fun IslandBehaviorSettingsUI(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        RoundedCardContainer(
+            spacing = 2.dp,
+            cornerRadius = 24.dp,
+        ) {
+            val peekStyle = viewModel.islandNotifPeekStyle.value
+            val fullLabel = stringResource(R.string.island_notif_peek_style_full)
+            val compactLabel = stringResource(R.string.island_notif_peek_style_compact)
+            val expandedLabel = stringResource(R.string.island_notif_peek_style_expanded)
+            CopyLinkHost(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall).padding(top = 12.dp).highlight("island_notif_peek_style", highlightSetting)) {
+                Column() {
+                    TranslatableText(
+                        stringResId = R.string.island_notif_condensed_info_title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                    SegmentedPicker(
+                        items = listOf(
+                            SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_FULL,
+                            SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_COMPACT,
+                            SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED,
+                        ),
+                        selectedItem = peekStyle,
+                        onItemSelected = { viewModel.setIslandNotifPeekStyle(it) },
+                        labelProvider = {
+                            when (it) {
+                                SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_COMPACT -> compactLabel
+                                SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED -> expandedLabel
+                                else -> fullLabel
+                            }
+                        },
+                        title = R.string.island_notif_condensed_info_title,
+                        modifier = Modifier.fillMaxWidth().highlight("island_notif_condensed_info_title_picker", highlightSetting),
+                    )
+                }
+            }
+
+            AnimatedVisibility(
+                visible = peekStyle != SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically(),
+            ) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_arrows_outward_24,
+                    title = stringResource(R.string.island_inline_peek_title),
+                    onInfoClick = { showInlinePeekInfo = true },
+                    isChecked = viewModel.isIslandInlinePeek.value,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandInlinePeek(checked)
+                    },
+                    modifier = Modifier.highlight("island_inline_peek", highlightSetting),
+                )
+            }
+        }
+
         RoundedCardContainer(
             spacing = 2.dp,
             cornerRadius = 24.dp,
@@ -1733,38 +1795,6 @@ fun IslandNotificationSettingsUI(
         ) {
             IslandSettingsSection(R.string.island_notif_section_heads_up) {
                 val peekStyle = viewModel.islandNotifPeekStyle.value
-                val fullLabel = stringResource(R.string.island_notif_peek_style_full)
-                val compactLabel = stringResource(R.string.island_notif_peek_style_compact)
-                val expandedLabel = stringResource(R.string.island_notif_peek_style_expanded)
-                CopyLinkHost(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall).padding(top = 12.dp).highlight("island_notif_peek_style", highlightSetting)) {
-                    Column() {
-                        TranslatableText(
-                            stringResId = R.string.island_notif_condensed_info_title,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                        )
-                        SegmentedPicker(
-                            items = listOf(
-                                SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_FULL,
-                                SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_COMPACT,
-                                SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED,
-                            ),
-                            selectedItem = peekStyle,
-                            onItemSelected = { viewModel.setIslandNotifPeekStyle(it) },
-                            labelProvider = {
-                                when (it) {
-                                    SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_COMPACT -> compactLabel
-                                    SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED -> expandedLabel
-                                    else -> fullLabel
-                                }
-                            },
-                            title = R.string.island_notif_condensed_info_title,
-                            modifier = Modifier.fillMaxWidth().highlight("island_notif_condensed_info_title_picker", highlightSetting),
-                        )
-                    }
-                }
-
                 AnimatedVisibility(
                     visible = peekStyle == SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_EXPANDED,
                     enter = fadeIn() + expandVertically(),

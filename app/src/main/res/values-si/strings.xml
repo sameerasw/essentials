@@ -1991,4 +1991,6 @@
     <string name="island_providers_new">නව</string>
     <string name="island_timers_peek_on_start_title">ආරම්භයේදී මොහොතකට පෙන්වන්න</string>
     <string name="duo_shadow_title">සෙවනැල්ල</string>
+    <string name="island_inline_peek_title">පෙළට ඇතුළත් පීක් භාවිත කරන්න</string>
+    <string name="island_inline_peek_info">සමහර ඇඟවීම් ද්විතීයික බබල් අත්පත් කර නොගෙන සහ වැඩි ඉඩක් නොගෙන අයිලන්ඩ් එක තුළම පෙන්වයි.</string>
 </resources>

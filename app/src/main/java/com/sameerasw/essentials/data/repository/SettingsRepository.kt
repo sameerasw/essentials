@@ -955,6 +955,7 @@ class SettingsRepository(
         const val ISLAND_CAMERA_POSITION_RIGHT = "right"
         const val KEY_ISLAND_LINE_STAGE_ENABLED = "island_line_stage_enabled"
         const val KEY_ISLAND_PEEK_DURATION_MS = "island_peek_duration_ms"
+        const val KEY_ISLAND_INLINE_PEEK = "island_inline_peek"
         const val KEY_ISLAND_MEDIA_PEEK_SONG_CHANGE = "island_media_peek_song_change"
         const val KEY_ISLAND_MEDIA_KEEP_WHEN_PAUSED = "island_media_keep_when_paused"
         const val KEY_ISLAND_MEDIA_SHOW_PREVIOUS = "island_media_show_previous"
@@ -5358,6 +5359,8 @@ class SettingsRepository(
 
     fun isIslandLineStageEnabled(): Boolean = true
 
+    fun isIslandInlinePeekEnabled(): Boolean = getBoolean(KEY_ISLAND_INLINE_PEEK, true)
+    fun setIslandInlinePeekEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_INLINE_PEEK, enabled)
     fun getIslandPeekDurationMs(): Long = getLong(KEY_ISLAND_PEEK_DURATION_MS, 3500L)
     fun setIslandPeekDurationMs(value: Long) = putLong(KEY_ISLAND_PEEK_DURATION_MS, value)
 

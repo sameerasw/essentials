@@ -2281,4 +2281,6 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="island_providers_new">Nouveau</string>
     <string name="island_timers_peek_on_start_title">Aperçu au démarrage</string>
     <string name="duo_shadow_title">Ombre</string>
+    <string name="island_inline_peek_title">Utiliser l’aperçu intégré</string>
+    <string name="island_inline_peek_info">Affiche certaines alertes à l’intérieur de l’île, sans remplacer les bulles secondaires ni prendre autant de place.</string>
 </resources>

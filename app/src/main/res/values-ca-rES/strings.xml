@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">Nou</string>
     <string name="island_timers_peek_on_start_title">Mostra un avanç en començar</string>
     <string name="duo_shadow_title">Ombra</string>
+    <string name="island_inline_peek_title">Usa la vista ràpida integrada</string>
+    <string name="island_inline_peek_info">Mostra algunes alertes dins de l’illa, sense ocupar les bombolles secundàries ni tant d’espai.</string>
 </resources>

@@ -344,6 +344,7 @@ class MainViewModel : ViewModel() {
     val islandTimeoutMs = mutableLongStateOf(4500L)
     val isIslandTimeoutAfterMarquee = mutableStateOf(false)
     val isIslandLineStageEnabled = mutableStateOf(true)
+    val isIslandInlinePeek = mutableStateOf(true)
     val isIslandMediaPeekSongChange = mutableStateOf(true)
     val isIslandMediaKeepWhenPaused = mutableStateOf(true)
     val isIslandMediaShowPrevious = mutableStateOf(false)
@@ -1042,6 +1043,8 @@ class MainViewModel : ViewModel() {
                     SettingsRepository.KEY_ISLAND_TIMEOUT_MS ->
                         islandTimeoutMs.longValue = settingsRepository.getIslandTimeoutMs()
 
+                    SettingsRepository.KEY_ISLAND_INLINE_PEEK ->
+                        isIslandInlinePeek.value = settingsRepository.isIslandInlinePeekEnabled()
                     SettingsRepository.KEY_ISLAND_LINE_STAGE_ENABLED ->
                         isIslandLineStageEnabled.value = settingsRepository.isIslandLineStageEnabled()
 
@@ -2705,6 +2708,7 @@ class MainViewModel : ViewModel() {
         islandTimeoutMs.longValue = settingsRepository.getIslandTimeoutMs()
         isIslandTimeoutAfterMarquee.value = settingsRepository.isIslandTimeoutAfterMarqueeEnabled()
         isIslandLineStageEnabled.value = settingsRepository.isIslandLineStageEnabled()
+        isIslandInlinePeek.value = settingsRepository.isIslandInlinePeekEnabled()
         isIslandMediaPeekSongChange.value = settingsRepository.isIslandMediaPeekSongChangeEnabled()
         isIslandMediaKeepWhenPaused.value = settingsRepository.isIslandMediaKeepWhenPausedEnabled()
         isIslandMediaShowPrevious.value = settingsRepository.isIslandMediaShowPreviousEnabled()
@@ -6626,6 +6630,11 @@ class MainViewModel : ViewModel() {
     fun setIslandTapToOpenExpanded(enabled: Boolean) {
         isIslandTapToOpenExpanded.value = enabled
         settingsRepository.setIslandTapToOpenExpandedEnabled(enabled)
+    }
+
+    fun setIslandInlinePeek(enabled: Boolean) {
+        isIslandInlinePeek.value = enabled
+        settingsRepository.setIslandInlinePeekEnabled(enabled)
     }
 
     fun setIslandNotifPeekStyle(style: String) {

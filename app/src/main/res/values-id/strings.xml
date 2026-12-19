@@ -749,4 +749,6 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="island_providers_new">Baru</string>
     <string name="island_timers_peek_on_start_title">Tampilkan sekilas saat mulai</string>
     <string name="duo_shadow_title">Bayangan</string>
+    <string name="island_inline_peek_title">Gunakan intip sebaris</string>
+    <string name="island_inline_peek_info">Menampilkan beberapa peringatan di dalam island, tanpa mengambil alih gelembung sekunder atau banyak ruang.</string>
 </resources>

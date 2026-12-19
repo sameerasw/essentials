@@ -2794,4 +2794,6 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_timers_peek_on_start_title">Başlarken kısaca göster</string>
     <string name="duo_shadow_title">Gölge</string>
     <string name="downloading_update_progress">Güncelleme indiriliyor (%1$d%%)</string>
+    <string name="island_inline_peek_title">Satır içi göz atmayı kullan</string>
+    <string name="island_inline_peek_info">Bazı uyarıları, ikincil baloncukların yerini almadan ve fazla yer kaplamadan adanın içinde gösterir.</string>
 </resources>

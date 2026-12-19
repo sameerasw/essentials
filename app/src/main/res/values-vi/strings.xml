@@ -2837,4 +2837,6 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_providers_new">Mới</string>
     <string name="island_timers_peek_on_start_title">Hiện nhanh khi bắt đầu</string>
     <string name="duo_shadow_title">Đổ bóng</string>
+    <string name="island_inline_peek_title">Dùng xem nhanh tại chỗ</string>
+    <string name="island_inline_peek_info">Hiển thị một số cảnh báo ngay trong đảo mà không chiếm chỗ các bong bóng phụ hay quá nhiều không gian.</string>
 </resources>

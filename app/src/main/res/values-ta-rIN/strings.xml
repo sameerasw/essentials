@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">புதியது</string>
     <string name="island_timers_peek_on_start_title">தொடங்கும்போது சிறிதாகக் காட்டு</string>
     <string name="duo_shadow_title">நிழல்</string>
+    <string name="island_inline_peek_title">இன்லைன் பீக்கைப் பயன்படுத்து</string>
+    <string name="island_inline_peek_info">சில விழிப்பூட்டல்களை, இரண்டாம் நிலை குமிழ்களை ஆக்கிரமிக்காமலும் அதிக இடம் எடுக்காமலும் ஐலண்டிற்குள்ளேயே காட்டும்.</string>
 </resources>

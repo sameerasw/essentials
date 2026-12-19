@@ -2686,4 +2686,6 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_providers_new">Nuevo</string>
     <string name="island_timers_peek_on_start_title">Mostrar vistazo al iniciar</string>
     <string name="duo_shadow_title">Sombra</string>
+    <string name="island_inline_peek_title">Usar vista rápida integrada</string>
+    <string name="island_inline_peek_info">Muestra algunas alertas dentro de la isla, sin reemplazar las burbujas secundarias ni ocupar tanto espacio.</string>
 </resources>

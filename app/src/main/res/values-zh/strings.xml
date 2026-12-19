@@ -2485,4 +2485,6 @@
     <string name="island_time_show_seconds_title">显示秒速</string>
     <string name="island_time_format_12h">12 小时</string>
     <string name="island_time_format_24h">24 小时</string>
+    <string name="island_inline_peek_title">使用内嵌预览</string>
+    <string name="island_inline_peek_info">在灵动岛内显示部分提醒，不会占用次要气泡，也不会占据太多空间。</string>
 </resources>

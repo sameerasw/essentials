@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">Новое</string>
     <string name="island_timers_peek_on_start_title">Показывать при запуске</string>
     <string name="duo_shadow_title">Тень</string>
+    <string name="island_inline_peek_title">Встроенный предпросмотр</string>
+    <string name="island_inline_peek_info">Показывает некоторые оповещения внутри островка, не занимая место дополнительных пузырьков и не расширяясь так сильно.</string>
 </resources>

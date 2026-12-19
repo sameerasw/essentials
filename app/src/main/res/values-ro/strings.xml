@@ -1973,4 +1973,6 @@
     <string name="island_providers_new">Nou</string>
     <string name="island_timers_peek_on_start_title">Previzualizare la pornire</string>
     <string name="duo_shadow_title">Umbră</string>
+    <string name="island_inline_peek_title">Folosește previzualizarea integrată</string>
+    <string name="island_inline_peek_info">Afișează unele alerte în interiorul insulei, fără a înlocui bulele secundare sau a ocupa atât de mult spațiu.</string>
 </resources>

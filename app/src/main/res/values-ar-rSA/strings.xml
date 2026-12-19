@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">جديد</string>
     <string name="island_timers_peek_on_start_title">إظهار لمحة عند البدء</string>
     <string name="duo_shadow_title">الظل</string>
+    <string name="island_inline_peek_title">استخدام المعاينة المضمنة</string>
+    <string name="island_inline_peek_info">يعرض بعض التنبيهات داخل الجزيرة، دون الاستيلاء على الفقاعات الثانوية أو شغل مساحة كبيرة.</string>
 </resources>

@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">Nové</string>
     <string name="island_timers_peek_on_start_title">Krátce zobrazit při spuštění</string>
     <string name="duo_shadow_title">Stín</string>
+    <string name="island_inline_peek_title">Použít náhled uvnitř ostrova</string>
+    <string name="island_inline_peek_info">Zobrazuje některá upozornění přímo v ostrově, aniž by nahradila vedlejší bubliny nebo zabrala tolik místa.</string>
 </resources>
