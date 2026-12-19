@@ -250,7 +250,7 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                                 )
                             }
                         }
-                        item(key = "clearAll") { ShadeClearAll(SECTION_GAP) }
+                        item(key = "actions") { ShadeListActions(SECTION_GAP) }
                     }
                 }
                 Box(Modifier.padding(top = ITEM_GAP * 3, start = SIDE_PADDING, end = SIDE_PADDING)) {
