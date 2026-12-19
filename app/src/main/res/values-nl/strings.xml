@@ -1281,7 +1281,7 @@
     <string name="watch_no_companion_title">Geen horloge gedetecteerd</string>
     <string name="watch_no_companion_desc">Het lijkt erop dat je niet de bijbehorende Essentials Wear-app hebt geïnstalleerd op je horloge.</string>
     <string name="watch_install_companion_action">Bijbehorende app installeren</string>
-    <string name="action_download_from_github">Download van GitHub</string>
+    <string name="action_download_from_github">Download from GitHub</string>
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
@@ -1509,7 +1509,7 @@
     <string name="lock_screen_clock_inflate">Inflate</string>
     <string name="lock_screen_clock_metro">Metro</string>
     <string name="lock_screen_clock_numoverlap">Number Overlap</string>
-    <string name="lock_screen_clock_weather">Weer</string>
+    <string name="lock_screen_clock_weather">Weather</string>
     <string name="lock_screen_clock_select_label">Select Clock Style</string>
     <string name="lock_screen_clock_current_label">Current</string>
     <string name="lock_screen_clock_apply_label">Apply</string>
@@ -1848,7 +1848,7 @@
     <string name="island_mode_default">Default</string>
     <string name="island_launcher_mode_hide">Hide in launcher</string>
     <string name="island_launcher_mode_only">Only in launcher</string>
-    <string name="island_rotation_mode_title">Rotatie</string>
+    <string name="island_rotation_mode_title">Rotation</string>
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_provider_chip_title">Show as a chip</string>
@@ -1882,7 +1882,7 @@
     <string name="island_blur_check_layer">Vervaaglaag van het eiland wordt getekend</string>
     <string name="what_is_this">Wat is dit?</string>
     <string name="label_feature_designed_by">Designed by</string>
-    <string name="label_how_to_use">Hoe werkt het</string>
+    <string name="label_how_to_use">How to use</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
     <string name="notification_lighting_ripple_sparkle_title">Sprankel</string>
     <string name="notification_lighting_sweep_select_shapes_title">Kies Vormen</string>
@@ -2162,15 +2162,15 @@
     <string name="app_sort_name">Naam</string>
     <string name="app_sort_install_time">Installatietijd</string>
     <string name="island_brief_event_count_title">Calendar events</string>
-    <string name="feat_live_updates_desc">Jouw info in de status balk pil</string>
-    <string name="feat_media_chip_title">Media pil</string>
-    <string name="feat_media_chip_desc">Toon de app en het nummer in een systeempil wanneer je media afspeelt</string>
+    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="feat_media_chip_title">Media chip</string>
+    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
     <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
-    <string name="media_chip_new_track">Nieuw nummer</string>
+    <string name="media_chip_new_track">New track</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>
-    <string name="media_chip_undo">Ongedaan</string>
-    <string name="live_updates_enable_title">Zet Live updates aan</string>
+    <string name="media_chip_undo">Undo</string>
+    <string name="live_updates_enable_title">Enable Live updates</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
     <string name="live_updates_battery_until_full">%1$s until full</string>
@@ -2178,7 +2178,7 @@
     <string name="live_updates_media_chip_song">Song</string>
     <string name="live_updates_media_chip_artist">Artist</string>
     <string name="live_updates_media_like_title">Replace previous with like</string>
-    <string name="live_updates_temporary_duration_title">Toon voor</string>
+    <string name="live_updates_temporary_duration_title">Show changes for</string>
     <string name="live_updates_seconds">%1$ds</string>
     <string name="live_updates_calendar_lead_title">Show before start</string>
     <string name="live_updates_any_time">Any time</string>
@@ -2186,7 +2186,7 @@
     <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
     <string name="live_updates_media_chip_liked">Liked</string>
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
-    <string name="live_updates_marquee_title">Scroll door lange pilteksten</string>
+    <string name="live_updates_marquee_title">Scroll long chip text</string>
     <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
@@ -2232,7 +2232,7 @@
     <string name="island_media_button_dislike_title">Dislike</string>
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
-    <string name="island_notif_expand_apps_title">Altijd uitklappen bij</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
     <string name="diy_action_external_app">External app</string>
     <string name="diy_external_shortcut">Shortcut</string>
     <string name="diy_external_broadcast">Broadcast</string>
@@ -2255,7 +2255,7 @@
     <string name="island_section_compact_layout">Compact layout</string>
     <string name="diy_action_clear_recents">Clear recents</string>
     <string name="setting_force_mobile_layout_title">Force mobile layout</string>
-    <string name="island_notif_skip_chat_pictures_title">Verberg chat afbeeldingen bij</string>
+    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
     <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
@@ -2265,7 +2265,7 @@
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
-    <string name="island_live_order_priority">Prioriteit</string>
+    <string name="island_live_order_priority">Priority</string>
     <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
     <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
     <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
