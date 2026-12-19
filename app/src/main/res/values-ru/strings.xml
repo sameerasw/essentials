@@ -2870,4 +2870,6 @@
     <string name="duo_tap_for_brief_title">касание для сводки</string>
     <string name="downloading_update_progress">Скачиваем обновление (%1$d%%)</string>
     <string name="app_tasker_island">Интеграция Tasker</string>
+    <string name="island_inline_peek_title">Встроенный предпросмотр</string>
+    <string name="island_inline_peek_info">Показывает некоторые оповещения внутри островка, не занимая место дополнительных пузырьков и не расширяясь так сильно.</string>
 </resources>

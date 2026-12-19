@@ -1017,6 +1017,7 @@ class IslandCoordinator(
         windowHost.maxWidthPx = (maxOf(lineWidth, expandedWidth * scale) * density).toInt()
         windowHost.updateGeometry(geo)
         controller.lineStageEnabled = settings.isIslandLineStageEnabled()
+        controller.inlinePeekEnabled = settings.isIslandInlinePeekEnabled()
         controller.maxCells = settings.getIslandMaxItems() * 2
         compactMaxWidthPx = (lineWidth * density).toInt()
         applyStatusBarAwareWidth()
@@ -1297,6 +1298,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_CAMERA_SIZE,
             SettingsRepository.KEY_ISLAND_MAX_WIDTH,
             SettingsRepository.KEY_ISLAND_PEEK_WIDTH,
+            SettingsRepository.KEY_ISLAND_INLINE_PEEK,
             SettingsRepository.KEY_ISLAND_CUTOUT_GAP,
             SettingsRepository.KEY_ISLAND_CAMERA_GAP_ENABLED,
             SettingsRepository.KEY_ISLAND_PADDING_AROUND,

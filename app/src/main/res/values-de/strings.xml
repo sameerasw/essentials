@@ -2860,4 +2860,6 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="island_providers_new">Neu</string>
     <string name="island_timers_peek_on_start_title">Beim Start kurz einblenden</string>
     <string name="duo_shadow_title">Schatten</string>
+    <string name="island_inline_peek_title">Integrierte Vorschau verwenden</string>
+    <string name="island_inline_peek_info">Zeigt einige Hinweise innerhalb der Insel an, ohne die sekundären Blasen zu verdrängen oder so viel Platz zu beanspruchen.</string>
 </resources>

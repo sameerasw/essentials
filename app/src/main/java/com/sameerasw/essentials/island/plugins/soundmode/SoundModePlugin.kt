@@ -38,7 +38,7 @@ object IslandSoundState {
 class SoundModePlugin : BaseIslandPlugin() {
     override val id = "sound_mode"
 
-    override val settingKeys = setOf(SettingsRepository.KEY_ISLAND_SHOW_SOUND_MODE, SettingsRepository.KEY_ISLAND_SOUND_MODE_KEEP_ICON)
+    override val settingKeys = setOf(SettingsRepository.KEY_ISLAND_SHOW_SOUND_MODE, SettingsRepository.KEY_ISLAND_SOUND_MODE_KEEP_ICON, SettingsRepository.KEY_ISLAND_INLINE_PEEK)
 
     private val audioManager by lazy { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
     private val notificationManager by lazy { context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager }
@@ -209,7 +209,7 @@ class SoundModePlugin : BaseIslandPlugin() {
                 key = ITEM_KEY,
                 priority = IslandPriority.SOUND_MODE,
                 inlinePeek = true,
-                compactVisible = settings.isIslandSoundModeKeepIconEnabled() || !settings.isIslandLineStageEnabled(),
+                compactVisible = settings.isIslandSoundModeKeepIconEnabled() || !settings.isIslandInlinePeekEnabled() || !settings.isIslandLineStageEnabled(),
                 placement = CompactPlacement.Dynamic,
                 shake = IslandShake.Once.takeIf {
                     announcing && !showZen && mode == AudioManager.RINGER_MODE_VIBRATE &&

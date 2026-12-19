@@ -4515,4 +4515,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_providers_new">Жаңа</string>
     <string name="island_timers_peek_on_start_title">Басталғанда қысқа көрсету</string>
     <string name="duo_shadow_title">Көлеңке</string>
+    <string name="island_inline_peek_title">Кірістірілген қарауды пайдалану</string>
+    <string name="island_inline_peek_info">Кейбір хабарландыруларды қосымша көпіршіктерді алмастырмай және көп орын алмай, арал ішінде көрсетеді.</string>
 </resources>

@@ -3145,4 +3145,6 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_calendar_priority_hours">%1$d時間</string>
     <string name="btn_wallpaper_both">どちらも</string>
     <string name="app_tasker_island">Tasker Island 連携</string>
+    <string name="island_inline_peek_title">インラインのピークを使用</string>
+    <string name="island_inline_peek_info">一部の通知をアイランド内に表示します。サブバブルを置き換えず、場所もあまり取りません。</string>
 </resources>

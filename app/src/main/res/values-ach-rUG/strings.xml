@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">New</string>
     <string name="island_timers_peek_on_start_title">Peek on start</string>
     <string name="duo_shadow_title">Shadow</string>
+    <string name="island_inline_peek_title">Use inline peek</string>
+    <string name="island_inline_peek_info">Shows some alerts inside the island, without taking over the secondary bubbles or as much space.</string>
 </resources>

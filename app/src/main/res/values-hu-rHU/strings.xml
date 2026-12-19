@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">Új</string>
     <string name="island_timers_peek_on_start_title">Felvillanás indításkor</string>
     <string name="duo_shadow_title">Árnyék</string>
+    <string name="island_inline_peek_title">Beágyazott betekintő használata</string>
+    <string name="island_inline_peek_info">Egyes értesítéseket a szigeten belül jelenít meg, a másodlagos buborékok átvétele és nagy helyfoglalás nélkül.</string>
 </resources>

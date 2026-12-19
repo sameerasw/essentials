@@ -2305,4 +2305,6 @@
     <string name="island_providers_new">Nuovo</string>
     <string name="island_timers_peek_on_start_title">Anteprima all’avvio</string>
     <string name="duo_shadow_title">Ombra</string>
+    <string name="island_inline_peek_title">Usa anteprima integrata</string>
+    <string name="island_inline_peek_info">Mostra alcuni avvisi all’interno dell’isola, senza sostituire le bolle secondarie né occupare troppo spazio.</string>
 </resources>

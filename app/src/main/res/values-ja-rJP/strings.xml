@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">新着</string>
     <string name="island_timers_peek_on_start_title">開始時に一瞬表示</string>
     <string name="duo_shadow_title">影</string>
+    <string name="island_inline_peek_title">インラインのピークを使用</string>
+    <string name="island_inline_peek_info">一部の通知をアイランド内に表示します。サブバブルを置き換えず、場所もあまり取りません。</string>
 </resources>

@@ -258,6 +258,8 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 ### Island behavior
 
 - `https://sameerasw.com/essentials/open/island-behavior`
+- `https://sameerasw.com/essentials/open/island-behavior/island_notif_peek_style`
+- `https://sameerasw.com/essentials/open/island-behavior/island_inline_peek`
 - `https://sameerasw.com/essentials/open/island-behavior/island_suppress_system_heads_up`
 - `https://sameerasw.com/essentials/open/island-behavior/island_swipe_switch_bubbles`
 
@@ -304,7 +306,6 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 - `https://sameerasw.com/essentials/open/island-notifications/island_notif_skip_silent`
 - `https://sameerasw.com/essentials/open/island-notifications/island_notif_show_time`
 - `https://sameerasw.com/essentials/open/island-notifications/island_notif_follow_dnd`
-- `https://sameerasw.com/essentials/open/island-notifications/island_notif_peek_style`
 - `https://sameerasw.com/essentials/open/island-notifications/island_notif_expand_apps`
 - `https://sameerasw.com/essentials/open/island-notifications/island_notif_queue`
 - `https://sameerasw.com/essentials/open/island-notifications/island_catch_up`

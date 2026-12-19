@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">새 항목</string>
     <string name="island_timers_peek_on_start_title">시작 시 잠깐 표시</string>
     <string name="duo_shadow_title">그림자</string>
+    <string name="island_inline_peek_title">인라인 미리보기 사용</string>
+    <string name="island_inline_peek_info">일부 알림을 아일랜드 안에 표시하여 보조 버블을 대체하거나 공간을 많이 차지하지 않습니다.</string>
 </resources>

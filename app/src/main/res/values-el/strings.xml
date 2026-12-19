@@ -2017,4 +2017,6 @@
     <string name="haptic_mode_stronger">Δυνατότερο </string>
     <string name="perm_calendar_title">Ημερολόγιο </string>
     <string name="settings_translated_texts">Μεταφρασμένα </string>
+    <string name="island_inline_peek_title">Χρήση ενσωματωμένης προεπισκόπησης</string>
+    <string name="island_inline_peek_info">Εμφανίζει ορισμένες ειδοποιήσεις μέσα στο νησί, χωρίς να καταλαμβάνει τις δευτερεύουσες φούσκες ή τόσο χώρο.</string>
 </resources>
