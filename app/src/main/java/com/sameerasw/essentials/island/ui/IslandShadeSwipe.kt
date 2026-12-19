@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.util.lerp
+import com.sameerasw.essentials.island.model.IslandShade
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -17,6 +18,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 private const val FRICTION = 0.4f
+private const val MIN_BREAK_SCALE = 0.5f
 private const val PINNED_FRICTION = 0.15f
 private const val REATTACH = 0.8f
 private val NEIGHBOR_PULL = floatArrayOf(0.45f, 0.18f, 0.06f)
@@ -37,6 +39,7 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
     private val rounding = Animatable(0f)
     private var dismissible = true
     private var threshold = 1f
+    private var strength = 1f
     private var lastRumble = 0L
     private var deadZone = 0f
     private var felt = 0f
@@ -46,7 +49,8 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
         frozen = null
         activeKey = key
         dismissible = canDismiss
-        threshold = thresholdPx
+        strength = IslandShade.elasticity
+        threshold = thresholdPx * strength.coerceAtLeast(MIN_BREAK_SCALE)
         raw = 0f
         lastRumble = 0L
         deadZone = deadZonePx
@@ -62,7 +66,7 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
         if (activeKey == null) return
         raw += delta
         val distance = abs(raw)
-        val attached = raw * if (dismissible) FRICTION else PINNED_FRICTION
+        val attached = raw * friction()
         if (dismissible && !detached && distance >= threshold) {
             detached = true
             stopRumble(context)
@@ -86,7 +90,7 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
         // Finger jitter stays inside the dead zone, so a resting finger goes quiet
         if (!detached && abs(raw - felt) >= deadZone) {
             felt = raw
-            rumble(context, (distance / threshold).coerceIn(0f, 1f))
+            if (strength > 0f) rumble(context, (distance / threshold).coerceIn(0f, 1f) * strength.coerceAtMost(1f))
         }
     }
 
@@ -145,7 +149,14 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
         }
     }
 
-    fun offset(): Float = lerp(raw * if (dismissible) FRICTION else PINNED_FRICTION, raw, follow.value)
+    // 0 follows the finger freely, 1 is the default stickiness, 2 holds twice as hard
+    private fun friction(): Float = when {
+        !dismissible -> PINNED_FRICTION
+        strength <= 1f -> 1f - (1f - FRICTION) * strength
+        else -> FRICTION / strength
+    }
+
+    fun offset(): Float = lerp(raw * friction(), raw, follow.value)
 
     private fun steps(key: String): Int? {
         val keys = frozen ?: order
@@ -157,7 +168,7 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
     fun offsetFor(key: String): Float {
         if (key == activeKey) return offset()
         val distance = abs(steps(key) ?: return 0f)
-        return pull.value * NEIGHBOR_PULL.getOrElse(distance - 1) { 0f }
+        return pull.value * NEIGHBOR_PULL.getOrElse(distance - 1) { 0f } * strength.coerceAtMost(1.5f)
     }
 
     private fun amount(): Float = rounding.value.coerceIn(0f, 1f)

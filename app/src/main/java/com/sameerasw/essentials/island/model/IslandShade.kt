@@ -53,6 +53,7 @@ object IslandShade {
     var groups by mutableStateOf(emptyList<ShadeGroup>())
     var backGesture by mutableStateOf<Float?>(null)
     var pull by mutableFloatStateOf(0f)
+    var elasticity by mutableFloatStateOf(1f)
     var host: IslandShadeHost? = null
     var onOpenChanged: ((Boolean) -> Unit)? = null
 
