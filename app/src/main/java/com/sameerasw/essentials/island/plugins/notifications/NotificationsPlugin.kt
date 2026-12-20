@@ -18,6 +18,7 @@ import android.content.Context
 import android.os.PowerManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import android.graphics.Bitmap
 import androidx.compose.ui.unit.dp
@@ -383,7 +384,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
             conversation = conversation,
             thumbnail = if (hidden) null else alert.image ?: chatIcon.takeUnless { conversation },
             badge = if (conversation && chatIcon != null) ({ size -> AlertIcon(alert, appIcon, size, circle = true) }) else null,
-            shelfIcon = { size -> IslandBitmap(alert.smallIcon ?: appIcon, size, tint = Color.White.takeIf { alert.smallIcon != null }, fallbackRes = R.drawable.rounded_notifications_unread_24) },
+            shelfIcon = { size -> IslandBitmap(alert.smallIcon ?: appIcon, size, tint = LocalContentColor.current.takeIf { alert.smallIcon != null }, fallbackRes = R.drawable.rounded_notifications_unread_24) },
             icon = { size -> AlertIcon(alert, face, size, circle = true) },
         )
     }

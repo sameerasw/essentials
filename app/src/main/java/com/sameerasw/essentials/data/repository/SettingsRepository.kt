@@ -911,6 +911,10 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_PHONE_BATTERY = "island_brief_phone_battery"
         const val KEY_ISLAND_BRIEF_WIFI_NAME = "island_brief_wifi_name"
         const val KEY_ISLAND_BRIEF_CAROUSEL_PREFERS = "island_brief_carousel_prefers"
+        const val KEY_ISLAND_SHADE_THEME = "island_shade_theme"
+        const val ISLAND_SHADE_THEME_AUTO = "auto"
+        const val ISLAND_SHADE_THEME_LIGHT = "light"
+        const val ISLAND_SHADE_THEME_DARK = "dark"
         const val KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN = "island_brief_carousel_last_hidden"
         const val ISLAND_BRIEF_CAROUSEL_LAST = "last"
         const val ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS = "notifications"
@@ -5152,6 +5156,15 @@ class SettingsRepository(
 
     fun isIslandBriefEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_ENABLED, false)
     fun setIslandBriefEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_ENABLED, enabled)
+
+    fun getIslandShadeTheme(): String =
+        when (getString(KEY_ISLAND_SHADE_THEME, ISLAND_SHADE_THEME_DARK)) {
+            ISLAND_SHADE_THEME_AUTO -> ISLAND_SHADE_THEME_AUTO
+            ISLAND_SHADE_THEME_LIGHT -> ISLAND_SHADE_THEME_LIGHT
+            else -> ISLAND_SHADE_THEME_DARK
+        }
+
+    fun setIslandShadeTheme(theme: String) = putString(KEY_ISLAND_SHADE_THEME, theme)
 
     fun isLiveUpdatesEnabled(): Boolean = getBoolean(KEY_LIVE_UPDATES_ENABLED, false)
     fun setLiveUpdatesEnabled(enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_ENABLED, enabled)

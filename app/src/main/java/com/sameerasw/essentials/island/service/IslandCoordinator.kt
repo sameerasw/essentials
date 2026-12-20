@@ -22,6 +22,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -912,12 +914,17 @@ class IslandCoordinator(
     }
 
     @Composable
-    private fun IslandThemed(content: @Composable (IslandLayoutSpec) -> Unit) {
+    private fun IslandThemed(darkTheme: Boolean = true, content: @Composable (IslandLayoutSpec) -> Unit) {
         val layoutSpec by spec.collectAsState()
         val revision = colorRevision
         val colors =
-            remember(revision) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) dynamicDarkColorScheme(service) else darkColorScheme()
+            remember(revision, darkTheme) {
+                when {
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+                        if (darkTheme) dynamicDarkColorScheme(service) else dynamicLightColorScheme(service)
+                    darkTheme -> darkColorScheme()
+                    else -> lightColorScheme()
+                }
             }
         MaterialTheme(colorScheme = colors, typography = islandTypography()) {
             val base = LocalDensity.current
@@ -933,8 +940,14 @@ class IslandCoordinator(
         val layout = spec.value
         val windowTop = layout.surfaceTop
         val topPx = (windowTop.value * service.resources.displayMetrics.density).roundToInt()
+        val darkTheme = when (settings.getIslandShadeTheme()) {
+            SettingsRepository.ISLAND_SHADE_THEME_LIGHT -> false
+            SettingsRepository.ISLAND_SHADE_THEME_AUTO ->
+                (service.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+            else -> true
+        }
         shadeWindow.show(topPx) {
-            IslandThemed { layoutSpec ->
+            IslandThemed(darkTheme = darkTheme) { layoutSpec ->
                 IslandShadeLayer(layoutSpec, windowTop, ::shadeAnchor, onExited = shadeWindow::dismissWhenClosed)
             }
         }
