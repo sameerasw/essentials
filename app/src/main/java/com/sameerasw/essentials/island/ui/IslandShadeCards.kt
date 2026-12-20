@@ -5,6 +5,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -93,6 +94,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.island.model.IslandShade
 import com.sameerasw.essentials.island.model.ShadeEntry
 import com.sameerasw.essentials.island.model.ShadeGroup
+import com.sameerasw.essentials.island.model.ShadeSection
 import com.sameerasw.essentials.island.plugins.notifications.ShadeSummaries
 import com.sameerasw.essentials.island.plugins.notifications.SummaryChip
 import com.sameerasw.essentials.island.plugins.notifications.rememberTimeAgo
@@ -126,7 +128,11 @@ internal fun ShadeGroupCards(
 ) {
     Column(Modifier.fillMaxWidth()) {
         if (group.collapsible) {
-            ShadeGroupHeader(group, first, last && !expanded, expanded, onToggle)
+            if (group.section == ShadeSection.Silent) {
+                SilentSectionHeader(group, first, last && !expanded, expanded, onToggle)
+            } else {
+                ShadeGroupHeader(group, first, last && !expanded, expanded, onToggle)
+            }
             AnimatedVisibility(
                 visible = expanded,
                 enter = expandVertically(IslandMotion.expressiveDefaultSpatial()) + fadeIn(IslandMotion.contentIn()),
@@ -281,6 +287,61 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
             ExpandPill(expanded, group.entries.size) { toggle() }
             if (ShadeSummaries.summaries[group.key]?.stale == true) {
                 Box(Modifier.padding(top = 10.dp, end = 8.dp).size(7.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SilentSectionHeader(group: ShadeGroup, first: Boolean, last: Boolean, expanded: Boolean, onToggle: () -> Unit) {
+    val context = LocalContext.current
+    fun toggle() {
+        IslandHaptics.button(context)
+        onToggle()
+    }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .roundAtListEdges()
+            .clip(animatedShape(group.key, first, last))
+            .background(cardColor())
+            .clickable { toggle() }
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = stringResource(R.string.island_sound_mode_silent),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+            )
+            ExpandPill(expanded, group.entries.size) { toggle() }
+        }
+        AnimatedVisibility(
+            visible = !expanded,
+            enter = expandVertically(IslandMotion.expressiveDefaultSpatial()) + fadeIn(IslandMotion.contentIn()),
+            exit = shrinkVertically(IslandMotion.expressiveDefaultSpatial()) + fadeOut(IslandMotion.contentOut()),
+        ) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp)
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                group.entries.forEach { entry ->
+                    key(entry.key) {
+                        Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
+                            entry.shelfIcon(20.dp)
+                        }
+                    }
+                }
             }
         }
     }
@@ -564,7 +625,16 @@ internal fun ShadeShelf(groups: List<ShadeGroup>, state: LazyListState) {
             val entry = group.entries.firstOrNull() ?: return@forEachIndexed
             key(group.key) {
                 ShelfSlot(SHELF_SLOT, { minOf(hidden(index), (SHELF_ICONS - total(index)).coerceAtLeast(0f)) }) {
-                    entry.shelfIcon(18.dp)
+                    if (group.section == ShadeSection.Silent) {
+                        Icon(
+                            painterResource(R.drawable.rounded_notifications_off_24),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    } else {
+                        entry.shelfIcon(18.dp)
+                    }
                 }
             }
         }
@@ -607,22 +677,43 @@ internal fun ShadeListActions(top: Dp) {
             ShadeButton(R.drawable.ic_undo, stringResource(R.string.screenshot_action_undo), IslandShade.undoCount) { IslandShade.host?.undo() }
         }
         Spacer(Modifier.weight(1f))
-        ShadeButton(R.drawable.rounded_delete_24, stringResource(R.string.label_clear_all)) { IslandShade.host?.clearAll() }
+        ShadeButton(R.drawable.rounded_delete_24, stringResource(R.string.label_clear_all), requireLongPress = true) { IslandShade.host?.clearAll() }
     }
 }
 
 @Composable
-private fun ShadeButton(iconRes: Int, label: String, count: Int = 0, onClick: () -> Unit) {
+private fun ShadeButton(iconRes: Int, label: String, count: Int = 0, requireLongPress: Boolean = false, onClick: () -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val wiggle = remember { Animatable(0f) }
+    val interactionModifier = if (requireLongPress) {
+        Modifier.combinedClickable(
+            onClick = {
+                scope.launch {
+                    listOf(5f, -5f, 4f, -4f, 0f).forEach { target ->
+                        if (target != 0f) IslandHaptics.wiggle(context)
+                        wiggle.animateTo(target, tween(45))
+                    }
+                }
+            },
+            onLongClick = {
+                IslandHaptics.commit(context)
+                onClick()
+            },
+        )
+    } else {
+        Modifier.clickable {
+            IslandHaptics.button(context)
+            onClick()
+        }
+    }
     Row(
         Modifier
             .height(40.dp)
+            .graphicsLayer { translationX = wiggle.value.dp.toPx() }
             .clip(CircleShape)
             .background(cardColor())
-            .clickable {
-                IslandHaptics.button(context)
-                onClick()
-            }
+            .then(interactionModifier)
             .padding(start = 16.dp, end = if (count > 0) 8.dp else 20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -334,7 +334,19 @@ class NotificationsPlugin : BaseIslandPlugin() {
         val top = priority
             .sortedWith(compareByDescending<ActiveNotificationAlert> { it.isConversation }.thenByDescending { it.timestamp })
             .map { ShadeGroup(it.key, listOf(shadeEntry(it)), collapsible = false, section = ShadeSection.Priority) }
-        return top + appGroups(normal, ShadeSection.Normal) + appGroups(silent, ShadeSection.Silent)
+        val bottom = if (silent.isEmpty()) {
+            emptyList()
+        } else {
+            listOf(
+                ShadeGroup(
+                    key = "${ShadeSection.Silent}",
+                    entries = silent.sortedByDescending { it.timestamp }.map(::shadeEntry),
+                    collapsible = true,
+                    section = ShadeSection.Silent,
+                ),
+            )
+        }
+        return top + appGroups(normal, ShadeSection.Normal) + bottom
     }
 
     private fun appGroups(members: List<ActiveNotificationAlert>, section: ShadeSection): List<ShadeGroup> =
@@ -444,7 +456,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
     }
 
     private fun applyHub(allLive: List<ActiveNotificationAlert>) {
-        val live = allLive.filter { passesFilters(it, forHub = true) }
+        val live = allLive.filter { passesFilters(it, forHub = true, includeSilent = true) }
         val liveKeys = live.mapTo(HashSet()) { it.key }
         val stale = alerts.filter { it.key !in liveKeys && !it.key.startsWith("simulated_") }
         stale.forEach { removeQuietly(it.key) }
@@ -477,7 +489,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
     }
 
     private fun addSilently(alert: ActiveNotificationAlert) {
-        if (!passesFilters(alert, forHub = true)) {
+        if (!passesFilters(alert, forHub = true, includeSilent = true)) {
             removeQuietly(alert.key)
             render()
             return
@@ -518,8 +530,8 @@ class NotificationsPlugin : BaseIslandPlugin() {
         if (ctx?.isContentSuppressed?.invoke() == true) clearAll() else render()
     }
 
-    private fun passesFilters(alert: ActiveNotificationAlert, forHub: Boolean = false): Boolean {
-        if (alert.isSilent && settings.isIslandNotifSkipSilentEnabled() && (!forHub || (!alert.ongoing && !settings.isIslandNotifHubIncludeSilent()))) return false
+    private fun passesFilters(alert: ActiveNotificationAlert, forHub: Boolean = false, includeSilent: Boolean = false): Boolean {
+        if (!includeSilent && alert.isSilent && settings.isIslandNotifSkipSilentEnabled() && (!forHub || (!alert.ongoing && !settings.isIslandNotifHubIncludeSilent()))) return false
         if (alert.blockedByDnd && settings.isIslandNotifFollowDndEnabled()) return false
         if (isOtp(alert) && settings.isIslandOtpBypassFilterEnabled()) return true
         if (!settings.isIslandNotifFilterAppsEnabled()) return true
@@ -558,7 +570,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
             return
         }
         if (c.isContentSuppressed() || lockedOut() || !settings.isIslandShowNotificationsEnabled() || !passesFilters(alert)) {
-            if (hub()) addSilently(alert)
+            if (hub()) addSilently(alert.copy(hubOnly = true))
             return
         }
         val existing = alerts.indexOfFirst { it.key == alert.key }
@@ -887,7 +899,8 @@ class NotificationsPlugin : BaseIslandPlugin() {
             publish(copiedItem())
             return
         }
-        val alert = currentAlert()
+        val alert = currentAlert()?.takeIf { !hub() || passesFilters(it, forHub = true) }
+            ?: if (hub()) alerts.firstOrNull { passesFilters(it, forHub = true) } else null
         if (alert == null || lockedOut()) {
             publish(null)
             return
