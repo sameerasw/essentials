@@ -1986,4 +1986,5 @@
     <string name="label_online_help_media">Online hjälpmedia</string>
     <string name="settings_translate_mode">Översättningsläge</string>
     <string name="settings_section_permissions">Behörigheter</string>
+    <string name="setting_privileged_mode_title">Åtkomst privilegium</string>
 </resources>
