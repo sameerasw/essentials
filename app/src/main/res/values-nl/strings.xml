@@ -1509,7 +1509,7 @@
     <string name="lock_screen_clock_inflate">Inflate</string>
     <string name="lock_screen_clock_metro">Metro</string>
     <string name="lock_screen_clock_numoverlap">Number Overlap</string>
-    <string name="lock_screen_clock_weather">Weather</string>
+    <string name="lock_screen_clock_weather">Weer</string>
     <string name="lock_screen_clock_select_label">Select Clock Style</string>
     <string name="lock_screen_clock_current_label">Current</string>
     <string name="lock_screen_clock_apply_label">Apply</string>
@@ -2162,15 +2162,15 @@
     <string name="app_sort_name">Naam</string>
     <string name="app_sort_install_time">Installatietijd</string>
     <string name="island_brief_event_count_title">Calendar events</string>
-    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
-    <string name="feat_media_chip_title">Media chip</string>
-    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="feat_live_updates_desc">Jouw info in de status balk pil</string>
+    <string name="feat_media_chip_title">Media pil</string>
+    <string name="feat_media_chip_desc">Toon de app en het nummer in een systeempil wanneer je media afspeelt</string>
     <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
-    <string name="media_chip_new_track">New track</string>
+    <string name="media_chip_new_track">Nieuw nummer</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>
-    <string name="media_chip_undo">Undo</string>
-    <string name="live_updates_enable_title">Enable Live updates</string>
+    <string name="media_chip_undo">Ongedaan</string>
+    <string name="live_updates_enable_title">Zet Live updates aan</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
     <string name="live_updates_battery_until_full">%1$s until full</string>
@@ -2178,7 +2178,7 @@
     <string name="live_updates_media_chip_song">Song</string>
     <string name="live_updates_media_chip_artist">Artist</string>
     <string name="live_updates_media_like_title">Replace previous with like</string>
-    <string name="live_updates_temporary_duration_title">Show changes for</string>
+    <string name="live_updates_temporary_duration_title">Toon voor</string>
     <string name="live_updates_seconds">%1$ds</string>
     <string name="live_updates_calendar_lead_title">Show before start</string>
     <string name="live_updates_any_time">Any time</string>
@@ -2186,7 +2186,7 @@
     <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
     <string name="live_updates_media_chip_liked">Liked</string>
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
-    <string name="live_updates_marquee_title">Scroll long chip text</string>
+    <string name="live_updates_marquee_title">Scroll door lange pilteksten</string>
     <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
@@ -2306,4 +2306,7 @@
     <string name="label_haptics_title">Haptisch</string>
     <string name="haptic_mode_stronger">Harder</string>
     <string name="settings_permissions_all">Alle toestemmingen</string>
+    <string name="island_travel_resume">Hervat</string>
+    <string name="diy_wait_duration">Duur</string>
+    <string name="duo_media_skip_apps_title">Kies apps om te negeren</string>
 </resources>
