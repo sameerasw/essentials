@@ -349,10 +349,15 @@ class NotificationListener : NotificationListenerService() {
         val map = rankingMap ?: currentRanking ?: return false
         val ranking = Ranking()
         if (!map.getRanking(sbn.key, ranking)) return false
-        val peekSuppressed =
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
-                ranking.suppressedVisualEffects and NotificationManager.Policy.SUPPRESSED_EFFECT_PEEK != 0
-        return !ranking.matchesInterruptionFilter() || peekSuppressed
+        val suppressedEffects =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                NotificationManager.Policy.SUPPRESSED_EFFECT_PEEK or
+                    NotificationManager.Policy.SUPPRESSED_EFFECT_NOTIFICATION_LIST
+            } else {
+                0
+            }
+        val visualSuppressed = suppressedEffects != 0 && ranking.suppressedVisualEffects and suppressedEffects != 0
+        return !ranking.matchesInterruptionFilter() || visualSuppressed
     }
 
     private fun otpCodeOf(sbn: StatusBarNotification): String? {

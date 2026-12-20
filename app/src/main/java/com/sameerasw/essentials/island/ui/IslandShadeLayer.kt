@@ -24,6 +24,8 @@ import com.sameerasw.essentials.island.model.ShadeSection
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -260,7 +262,11 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 val shown = groups
-                CompositionLocalProvider(LocalShadeViewport provides viewport, LocalShadeSwipe provides swipe) {
+                CompositionLocalProvider(
+                    LocalContentColor provides MaterialTheme.colorScheme.onSurface,
+                    LocalShadeViewport provides viewport,
+                    LocalShadeSwipe provides swipe,
+                ) {
                     LazyColumn(
                         state = listState,
                         contentPadding = PaddingValues(start = SIDE_PADDING, end = SIDE_PADDING, bottom = SCROLL_END_SPACE),
@@ -307,7 +313,9 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                         }
                         .padding(top = ITEM_GAP * 3, start = SIDE_PADDING, end = SIDE_PADDING),
                 ) {
-                    ShadeShelf(shown, listState)
+                    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                        ShadeShelf(shown, listState)
+                    }
                 }
             }
         }

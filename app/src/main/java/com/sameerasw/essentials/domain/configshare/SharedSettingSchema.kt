@@ -125,6 +125,7 @@ object SharedSettingSchema {
                 "brief_event_count" to IntRange(1, 5),
                 "notif_hub_icons" to IntRange(0, 8),
                 "notif_dismiss_elasticity" to FloatRange(0f, 2f),
+                "notif_preview_lines" to IntRange(1, 5),
                 "glow_intensity" to FloatRange(0.1f, 2f),
                 "glow_size" to FloatRange(0.25f, 2f),
                 "glow_color" to HexColor(),
@@ -167,6 +168,7 @@ object SharedSettingSchema {
                 "priority_order" to CsvList(islandEntries + IslandPriorityEntries.HIDE_LINE),
                 "hidden_entries" to CsvList(islandEntries),
                 "brief_carousel_prefers" to choice("last", "notifications", "hidden"),
+                "shade_theme" to choice("auto", "light", "dark"),
                 "brief_section_order" to CsvList(briefSections),
                 "brief_hidden_sections" to CsvList(briefSections),
             ) +

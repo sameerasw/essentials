@@ -370,6 +370,7 @@ class MainViewModel : ViewModel() {
     val isIslandNotifHubIncludeSilent = mutableStateOf(false)
     val isIslandNotifHubGroupByApps = mutableStateOf(false)
     val islandNotifDismissElasticity = mutableFloatStateOf(1f)
+    val islandNotifPreviewLines = mutableIntStateOf(2)
     val isIslandNotifDismissalUndo = mutableStateOf(true)
     val isIslandNotifTapToExpand = mutableStateOf(false)
     val isIslandNotifSummaries = mutableStateOf(false)
@@ -1123,8 +1124,10 @@ class MainViewModel : ViewModel() {
                     SettingsRepository.KEY_ISLAND_NOTIF_DISMISSAL_UNDO ->
                         isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
 
-                    SettingsRepository.KEY_ISLAND_NOTIF_DISMISS_ELASTICITY ->
+                    SettingsRepository.KEY_ISLAND_NOTIF_DISMISS_ELASTICITY -> {
                         islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
+                        islandNotifPreviewLines.intValue = settingsRepository.getIslandNotifPreviewLines()
+                    }
 
                     SettingsRepository.KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN ->
                         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
@@ -2751,6 +2754,7 @@ class MainViewModel : ViewModel() {
         isIslandNotifHubIncludeSilent.value = settingsRepository.isIslandNotifHubIncludeSilent()
         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
         islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
+        islandNotifPreviewLines.intValue = settingsRepository.getIslandNotifPreviewLines()
         isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
         isIslandNotifTapToExpand.value = settingsRepository.isIslandNotifTapToExpandEnabled()
         isIslandNotifSummaries.value = settingsRepository.isIslandNotifSummariesEnabled()
@@ -6571,6 +6575,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifDismissElasticity(value: Float) {
         islandNotifDismissElasticity.floatValue = value
         settingsRepository.setIslandNotifDismissElasticity(value)
+    }
+
+    fun setIslandNotifPreviewLines(lines: Int) {
+        islandNotifPreviewLines.intValue = lines
+        settingsRepository.setIslandNotifPreviewLines(lines)
     }
 
     fun setIslandNotifForceDismissOnOpen(enabled: Boolean) {

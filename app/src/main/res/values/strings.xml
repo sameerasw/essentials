@@ -3776,6 +3776,8 @@
     <string name="island_notif_hub_overflow_none">None</string>
     <string name="island_notif_hub_title">Notification Hub</string>
     <string name="island_notif_dismiss_elasticity">Dismiss elastic strength</string>
+    <string name="island_notif_preview_lines_title">Preview lines</string>
+    <string name="island_notif_shade_section">Notification shade</string>
     <string name="island_notif_dismissal_undo">Dismissal undo</string>
     <string name="island_notif_tap_to_expand">Tap to expand</string>
     <string name="island_notif_summaries">Group summaries</string>
@@ -4462,6 +4464,7 @@
     <string name="island_brief_carousel_last">Last selection</string>
     <string name="island_brief_wide_font_title">Wide clock font</string>
     <string name="island_brief_translucent_cards_title">Translucent cards</string>
+    <string name="island_shade_theme_title">Shade theme</string>
     <string name="island_brief_availability_title">Availability</string>
     <string name="island_brief_carousel_hidden_items">Hidden items</string>
     <string name="island_devices_alerts_title">Show connection alerts for</string>

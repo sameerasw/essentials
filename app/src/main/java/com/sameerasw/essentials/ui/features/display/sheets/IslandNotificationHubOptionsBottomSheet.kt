@@ -93,49 +93,6 @@ fun IslandNotificationHubOptionsBottomSheet(
                     },
                     modifier = Modifier.highlight("island_notification_hub_options_island_notif_hub_group_apps"),
                 )
-                ConfigSliderItem(
-                    title = stringResource(R.string.island_notif_dismiss_elasticity),
-                    value = viewModel.islandNotifDismissElasticity.floatValue,
-                    onValueChange = {
-                        HapticUtil.performSliderHaptic(view)
-                        viewModel.setIslandNotifDismissElasticity(it)
-                    },
-                    valueRange = 0f..2f,
-                    increment = 0.1f,
-                    iconRes = R.drawable.rounded_notifications_off_24,
-                    valueFormatter = { "%.0f%%".format(it * 100) },
-                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_dismiss_elasticity"),
-                )
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_keyboard_arrow_down_24,
-                    title = stringResource(R.string.island_notif_tap_to_expand),
-                    isChecked = viewModel.isIslandNotifTapToExpand.value,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandNotifTapToExpand(it)
-                    },
-                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_tap_to_expand"),
-                )
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_apps_24,
-                    title = stringResource(R.string.island_notif_summaries),
-                    isChecked = viewModel.isIslandNotifSummaries.value,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandNotifSummaries(it)
-                    },
-                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_summaries"),
-                )
-                IconToggleItem(
-                    iconRes = R.drawable.ic_undo,
-                    title = stringResource(R.string.island_notif_dismissal_undo),
-                    isChecked = viewModel.isIslandNotifDismissalUndo.value,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandNotifDismissalUndo(it)
-                    },
-                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_dismissal_undo"),
-                )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_check_24,
                     title = stringResource(R.string.island_notif_force_dismiss_on_open),
@@ -168,6 +125,71 @@ fun IslandNotificationHubOptionsBottomSheet(
                         viewModel.setIslandNotifThemedBubble(it)
                     },
                     modifier = Modifier.highlight("island_notification_hub_options_island_notif_themed_bubble_title"),
+                )
+            }
+
+            TranslatableText(
+                stringResId = R.string.island_notif_shade_section,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+            RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+                ConfigSliderItem(
+                    title = stringResource(R.string.island_notif_dismiss_elasticity),
+                    value = viewModel.islandNotifDismissElasticity.floatValue,
+                    onValueChange = {
+                        HapticUtil.performSliderHaptic(view)
+                        viewModel.setIslandNotifDismissElasticity(it)
+                    },
+                    valueRange = 0f..2f,
+                    increment = 0.1f,
+                    iconRes = R.drawable.rounded_notifications_off_24,
+                    valueFormatter = { "%.0f%%".format(it * 100) },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_dismiss_elasticity"),
+                )
+                ConfigSliderItem(
+                    title = stringResource(R.string.island_notif_preview_lines_title),
+                    value = viewModel.islandNotifPreviewLines.intValue.toFloat(),
+                    onValueChange = {
+                        HapticUtil.performSliderHaptic(view)
+                        viewModel.setIslandNotifPreviewLines(it.toInt())
+                    },
+                    valueRange = 1f..5f,
+                    increment = 1f,
+                    iconRes = R.drawable.rounded_format_size_24,
+                    valueFormatter = { "${it.toInt()}" },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_preview_lines"),
+                )
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_keyboard_arrow_down_24,
+                    title = stringResource(R.string.island_notif_tap_to_expand),
+                    isChecked = viewModel.isIslandNotifTapToExpand.value,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandNotifTapToExpand(it)
+                    },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_tap_to_expand"),
+                )
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_apps_24,
+                    title = stringResource(R.string.island_notif_summaries),
+                    isChecked = viewModel.isIslandNotifSummaries.value,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandNotifSummaries(it)
+                    },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_summaries"),
+                )
+                IconToggleItem(
+                    iconRes = R.drawable.ic_undo,
+                    title = stringResource(R.string.island_notif_dismissal_undo),
+                    isChecked = viewModel.isIslandNotifDismissalUndo.value,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandNotifDismissalUndo(it)
+                    },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_dismissal_undo"),
                 )
             }
 
