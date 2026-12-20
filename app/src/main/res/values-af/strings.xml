@@ -1973,4 +1973,6 @@
     <string name="island_providers_new">Nuut</string>
     <string name="island_timers_peek_on_start_title">Wys kortliks by begin</string>
     <string name="duo_shadow_title">Skaduwee</string>
+    <string name="island_inline_peek_title">Gebruik inlyn-voorskou</string>
+    <string name="island_inline_peek_info">Wys sommige kennisgewings binne die eiland, sonder om die sekondêre borrels of soveel spasie oor te neem.</string>
 </resources>

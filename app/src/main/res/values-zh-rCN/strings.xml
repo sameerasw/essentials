@@ -2613,4 +2613,6 @@
     <string name="island_providers_new">新</string>
     <string name="island_timers_peek_on_start_title">开始时短暂显示</string>
     <string name="duo_shadow_title">阴影</string>
+    <string name="island_inline_peek_title">使用内嵌预览</string>
+    <string name="island_inline_peek_info">在灵动岛内显示部分提醒，不会占用次要气泡，也不会占据太多空间。</string>
 </resources>

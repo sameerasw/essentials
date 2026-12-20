@@ -1973,4 +1973,6 @@
     <string name="island_providers_new">Ново</string>
     <string name="island_timers_peek_on_start_title">Кратко прикажи при покретању</string>
     <string name="duo_shadow_title">Сенка</string>
+    <string name="island_inline_peek_title">Користи уграђени преглед</string>
+    <string name="island_inline_peek_info">Приказује нека обавештења унутар острва, без преузимања споредних облачића или толико простора.</string>
 </resources>

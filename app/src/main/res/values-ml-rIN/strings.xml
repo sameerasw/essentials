@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">പുതിയത്</string>
     <string name="island_timers_peek_on_start_title">ആരംഭിക്കുമ്പോൾ ഒന്ന് കാണിക്കുക</string>
     <string name="duo_shadow_title">നിഴൽ</string>
+    <string name="island_inline_peek_title">ഇൻലൈൻ പീക്ക് ഉപയോഗിക്കുക</string>
+    <string name="island_inline_peek_info">ചില അലേർട്ടുകൾ സെക്കൻഡറി ബബിളുകൾ ഏറ്റെടുക്കാതെയും അധികം സ്ഥലം എടുക്കാതെയും ഐലൻഡിനുള്ളിൽ കാണിക്കുന്നു.</string>
 </resources>

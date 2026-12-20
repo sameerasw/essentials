@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">Ny</string>
     <string name="island_timers_peek_on_start_title">Vis kort ved start</string>
     <string name="duo_shadow_title">Skygge</string>
+    <string name="island_inline_peek_title">Brug indbygget kig</string>
+    <string name="island_inline_peek_info">Viser nogle advarsler inde i øen uden at overtage de sekundære bobler eller fylde så meget.</string>
 </resources>

@@ -100,6 +100,7 @@ class IslandController(
         recompute()
     }
     var lineStageEnabled: Boolean = true
+    var inlinePeekEnabled: Boolean = true
     var expandedTimeoutMs: Long = 0L
     var keepExpanded: (String) -> Boolean = { false }
     var holdFocus: Boolean = false
@@ -370,7 +371,7 @@ class IslandController(
         val item = allItems()[itemKey] ?: return
         if (item.line == null) return
         cancelPeek()
-        if (item.inlinePeek) {
+        if (item.inlinePeek && inlinePeekEnabled) {
             inlineKey = itemKey
             inlineTimer = scheduler.schedule(durationMs) {
                 if (inlineKey == itemKey) {

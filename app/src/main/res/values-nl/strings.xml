@@ -2300,4 +2300,6 @@
     <string name="island_providers_new">Nieuw</string>
     <string name="island_timers_peek_on_start_title">Kort tonen bij start</string>
     <string name="duo_shadow_title">Schaduw</string>
+    <string name="island_inline_peek_title">Inline voorbeeld gebruiken</string>
+    <string name="island_inline_peek_info">Toont sommige meldingen binnen het eiland, zonder de secundaire bubbels over te nemen of zoveel ruimte te gebruiken.</string>
 </resources>

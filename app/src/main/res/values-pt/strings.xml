@@ -2652,4 +2652,6 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="island_providers_new">Novo</string>
     <string name="island_timers_peek_on_start_title">Mostrar prévia ao iniciar</string>
     <string name="duo_shadow_title">Sombra</string>
+    <string name="island_inline_peek_title">Usar espiada integrada</string>
+    <string name="island_inline_peek_info">Mostra alguns alertas dentro da ilha, sem substituir as bolhas secundárias nem ocupar tanto espaço.</string>
 </resources>

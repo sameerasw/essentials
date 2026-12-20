@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">নতুন</string>
     <string name="island_timers_peek_on_start_title">শুরু হলে এক ঝলক দেখান</string>
     <string name="duo_shadow_title">ছায়া</string>
+    <string name="island_inline_peek_title">ইনলাইন পিক ব্যবহার করুন</string>
+    <string name="island_inline_peek_info">কিছু সতর্কতা আইল্যান্ডের ভেতরেই দেখায়, সেকেন্ডারি বাবলগুলো দখল না করে বা বেশি জায়গা না নিয়ে।</string>
 </resources>

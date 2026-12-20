@@ -2014,4 +2014,6 @@
     <string name="island_providers_new">新</string>
     <string name="island_timers_peek_on_start_title">開始時短暫顯示</string>
     <string name="duo_shadow_title">陰影</string>
+    <string name="island_inline_peek_title">使用內嵌預覽</string>
+    <string name="island_inline_peek_info">在動態島內顯示部分提醒，不會佔用次要泡泡，也不會佔據太多空間。</string>
 </resources>

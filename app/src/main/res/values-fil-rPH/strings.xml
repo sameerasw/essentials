@@ -2247,4 +2247,6 @@
     <string name="island_providers_new">Bago</string>
     <string name="island_timers_peek_on_start_title">Sumilip sa pagsisimula</string>
     <string name="duo_shadow_title">Anino</string>
+    <string name="island_inline_peek_title">Gamitin ang inline peek</string>
+    <string name="island_inline_peek_info">Ipinapakita ang ilang alerto sa loob ng island, nang hindi inaagaw ang mga pangalawang bubble o ang ganoong kalaking espasyo.</string>
 </resources>

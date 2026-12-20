@@ -2098,4 +2098,6 @@
     <string name="island_providers_new">Ny</string>
     <string name="island_timers_peek_on_start_title">Vis kort ved start</string>
     <string name="duo_shadow_title">Skygge</string>
+    <string name="island_inline_peek_title">Bruk innebygd titt</string>
+    <string name="island_inline_peek_info">Viser noen varsler inne i øya uten å ta over de sekundære boblene eller så mye plass.</string>
 </resources>

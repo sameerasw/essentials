@@ -74,6 +74,21 @@ class IslandControllerTest {
         assertEquals(setOf("media", "sound"), controller.state.value.arrangement.visibleItems)
     }
 
+    @Test fun disabledInlinePeekUsesTheLinePeek() {
+        controller.inlinePeekEnabled = false
+        val alert = IslandItem(
+            key = "sound",
+            priority = 40,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("sound.icon") {}),
+            line = LineContent(icon = {}, start = "Sound", end = "Vibrate"),
+            inlinePeek = true,
+        )
+        controller.setItems("sound", listOf(alert))
+        controller.peek("sound", 1000)
+        assertEquals(IslandStage.Line, controller.state.value.stage)
+    }
+
     @Test fun inlinePeekWithAnEndSlotStaysWithinTheCellLimit() {
         val alert = IslandItem(
             key = "battery",

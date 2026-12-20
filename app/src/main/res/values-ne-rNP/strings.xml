@@ -2226,4 +2226,6 @@
     <string name="island_providers_new">नयाँ</string>
     <string name="island_timers_peek_on_start_title">सुरु हुँदा झलक देखाउनुहोस्</string>
     <string name="duo_shadow_title">छाया</string>
+    <string name="island_inline_peek_title">इनलाइन पिक प्रयोग गर्नुहोस्</string>
+    <string name="island_inline_peek_info">केही अलर्टहरू सहायक बबलहरू नहटाई र धेरै ठाउँ नलिई आइल्यान्डभित्रै देखाउँछ।</string>
 </resources>

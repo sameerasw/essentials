@@ -2380,6 +2380,15 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="duo_battery_critical_level_title">バッテリー残量低下</string>
     <string name="island_notif_show_title">通知を表示</string>
     <string name="island_notif_hub_title">通知ハブ</string>
+    <string name="island_notif_dismiss_elasticity">スワイプ消去の弾力の強さ</string>
+    <string name="island_notif_dismissal_undo">消去を元に戻す</string>
+    <string name="island_notif_tap_to_expand">タップで展開</string>
+    <string name="island_notif_summaries">グループの要約</string>
+    <string name="island_summary_urgent">緊急: %d</string>
+    <string name="island_summary_pulls">プルリクエスト: %d</string>
+    <string name="island_summary_issues">Issue: %d</string>
+    <string name="island_summary_reviews">レビュー: %d</string>
+    <string name="island_summary_mentions">メンション: %d</string>
     <string name="island_notif_hub_desc">ステータスバーの通知アイコンを Island のアイコンに置き換える</string>
     <string name="island_notif_section_heads_up">ヘッドアップ</string>
     <string name="island_notif_condensed_info_title">ピークスタイル</string>
@@ -3145,4 +3154,6 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_calendar_priority_hours">%1$d時間</string>
     <string name="btn_wallpaper_both">どちらも</string>
     <string name="app_tasker_island">Tasker Island 連携</string>
+    <string name="island_inline_peek_title">インラインのピークを使用</string>
+    <string name="island_inline_peek_info">一部の通知をアイランド内に表示します。サブバブルを置き換えず、場所もあまり取りません。</string>
 </resources>

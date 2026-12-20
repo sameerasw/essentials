@@ -344,6 +344,7 @@ class MainViewModel : ViewModel() {
     val islandTimeoutMs = mutableLongStateOf(4500L)
     val isIslandTimeoutAfterMarquee = mutableStateOf(false)
     val isIslandLineStageEnabled = mutableStateOf(true)
+    val isIslandInlinePeek = mutableStateOf(true)
     val isIslandMediaPeekSongChange = mutableStateOf(true)
     val isIslandMediaKeepWhenPaused = mutableStateOf(true)
     val isIslandMediaShowPrevious = mutableStateOf(false)
@@ -368,6 +369,10 @@ class MainViewModel : ViewModel() {
     val islandNotifHubIcons = mutableIntStateOf(0)
     val isIslandNotifHubIncludeSilent = mutableStateOf(false)
     val isIslandNotifHubGroupByApps = mutableStateOf(false)
+    val islandNotifDismissElasticity = mutableFloatStateOf(1f)
+    val isIslandNotifDismissalUndo = mutableStateOf(true)
+    val isIslandNotifTapToExpand = mutableStateOf(false)
+    val isIslandNotifSummaries = mutableStateOf(false)
     val isIslandNotifForceDismissOnOpen = mutableStateOf(false)
     val isIslandNotifHubPreferChatPictures = mutableStateOf(true)
     val islandNotifHubOrder = mutableStateOf(SettingsRepository.ISLAND_NOTIF_HUB_ORDER_DYNAMIC)
@@ -1042,6 +1047,8 @@ class MainViewModel : ViewModel() {
                     SettingsRepository.KEY_ISLAND_TIMEOUT_MS ->
                         islandTimeoutMs.longValue = settingsRepository.getIslandTimeoutMs()
 
+                    SettingsRepository.KEY_ISLAND_INLINE_PEEK ->
+                        isIslandInlinePeek.value = settingsRepository.isIslandInlinePeekEnabled()
                     SettingsRepository.KEY_ISLAND_LINE_STAGE_ENABLED ->
                         isIslandLineStageEnabled.value = settingsRepository.isIslandLineStageEnabled()
 
@@ -1106,6 +1113,18 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NOTIF_HUB_GROUP ->
                         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_SUMMARIES ->
+                        isIslandNotifSummaries.value = settingsRepository.isIslandNotifSummariesEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_TAP_TO_EXPAND ->
+                        isIslandNotifTapToExpand.value = settingsRepository.isIslandNotifTapToExpandEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_DISMISSAL_UNDO ->
+                        isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_DISMISS_ELASTICITY ->
+                        islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN ->
                         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
@@ -2705,6 +2724,7 @@ class MainViewModel : ViewModel() {
         islandTimeoutMs.longValue = settingsRepository.getIslandTimeoutMs()
         isIslandTimeoutAfterMarquee.value = settingsRepository.isIslandTimeoutAfterMarqueeEnabled()
         isIslandLineStageEnabled.value = settingsRepository.isIslandLineStageEnabled()
+        isIslandInlinePeek.value = settingsRepository.isIslandInlinePeekEnabled()
         isIslandMediaPeekSongChange.value = settingsRepository.isIslandMediaPeekSongChangeEnabled()
         isIslandMediaKeepWhenPaused.value = settingsRepository.isIslandMediaKeepWhenPausedEnabled()
         isIslandMediaShowPrevious.value = settingsRepository.isIslandMediaShowPreviousEnabled()
@@ -2730,6 +2750,10 @@ class MainViewModel : ViewModel() {
         islandNotifHubOrder.value = settingsRepository.getIslandNotifHubOrder()
         isIslandNotifHubIncludeSilent.value = settingsRepository.isIslandNotifHubIncludeSilent()
         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+        islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
+        isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
+        isIslandNotifTapToExpand.value = settingsRepository.isIslandNotifTapToExpandEnabled()
+        isIslandNotifSummaries.value = settingsRepository.isIslandNotifSummariesEnabled()
         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
         isIslandNotifHubPreferChatPictures.value = settingsRepository.isIslandNotifHubPreferChatPictures()
         islandNotifHubOverflow.value = settingsRepository.getIslandNotifHubOverflow()
@@ -3514,6 +3538,7 @@ class MainViewModel : ViewModel() {
         settingsRepository.putString(SettingsRepository.KEY_PRIVILEGED_MODE, mode.key)
         settingsRepository.putBoolean(SettingsRepository.KEY_USE_ROOT, mode == PrivilegedMode.ROOT)
         refreshPrivilegedMode()
+        com.sameerasw.essentials.utils.StatusBarManager.update(context.applicationContext)
         check(context)
     }
 
@@ -6528,6 +6553,26 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandNotifHubGroupByApps(enabled)
     }
 
+    fun setIslandNotifSummaries(enabled: Boolean) {
+        isIslandNotifSummaries.value = enabled
+        settingsRepository.setIslandNotifSummariesEnabled(enabled)
+    }
+
+    fun setIslandNotifTapToExpand(enabled: Boolean) {
+        isIslandNotifTapToExpand.value = enabled
+        settingsRepository.setIslandNotifTapToExpandEnabled(enabled)
+    }
+
+    fun setIslandNotifDismissalUndo(enabled: Boolean) {
+        isIslandNotifDismissalUndo.value = enabled
+        settingsRepository.setIslandNotifDismissalUndoEnabled(enabled)
+    }
+
+    fun setIslandNotifDismissElasticity(value: Float) {
+        islandNotifDismissElasticity.floatValue = value
+        settingsRepository.setIslandNotifDismissElasticity(value)
+    }
+
     fun setIslandNotifForceDismissOnOpen(enabled: Boolean) {
         isIslandNotifForceDismissOnOpen.value = enabled
         settingsRepository.setIslandNotifForceDismissOnOpen(enabled)
@@ -6626,6 +6671,11 @@ class MainViewModel : ViewModel() {
     fun setIslandTapToOpenExpanded(enabled: Boolean) {
         isIslandTapToOpenExpanded.value = enabled
         settingsRepository.setIslandTapToOpenExpandedEnabled(enabled)
+    }
+
+    fun setIslandInlinePeek(enabled: Boolean) {
+        isIslandInlinePeek.value = enabled
+        settingsRepository.setIslandInlinePeekEnabled(enabled)
     }
 
     fun setIslandNotifPeekStyle(style: String) {
@@ -9635,6 +9685,7 @@ class MainViewModel : ViewModel() {
                 .reloadAutomations()
             ModesRepository.reload()
             viewModelScope.launch(Dispatchers.IO) { ModesController.sync(context.applicationContext) }
+            com.sameerasw.essentials.utils.StatusBarManager.update(context.applicationContext)
             refreshFreezePickedApps(context, silent = true)
             check(context)
         }

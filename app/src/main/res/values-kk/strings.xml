@@ -4036,6 +4036,15 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_notif_hub_overflow_dot">Нүкте</string>
     <string name="island_notif_hub_overflow_none">Жоқ</string>
     <string name="island_notif_hub_title">Хабарландыру орталығы</string>
+    <string name="island_notif_dismiss_elasticity">Жабудың серпімділік күші</string>
+    <string name="island_notif_dismissal_undo">Жабуды болдырмау</string>
+    <string name="island_notif_tap_to_expand">Жаю үшін түртіңіз</string>
+    <string name="island_notif_summaries">Топ қорытындылары</string>
+    <string name="island_summary_urgent">Шұғыл: %d</string>
+    <string name="island_summary_pulls">Pull request: %d</string>
+    <string name="island_summary_issues">Мәселелер: %d</string>
+    <string name="island_summary_reviews">Шолулар: %d</string>
+    <string name="island_summary_mentions">Аталымдар: %d</string>
     <string name="island_notif_hub_icons_auto">Авто</string>
     <string name="island_notif_hub_order_title">Тапсырыс беру</string>
     <string name="island_notif_hub_include_silent">Үнсіз хабарландыруларды қосыңыз</string>
@@ -4515,4 +4524,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_providers_new">Жаңа</string>
     <string name="island_timers_peek_on_start_title">Басталғанда қысқа көрсету</string>
     <string name="duo_shadow_title">Көлеңке</string>
+    <string name="island_inline_peek_title">Кірістірілген қарауды пайдалану</string>
+    <string name="island_inline_peek_info">Кейбір хабарландыруларды қосымша көпіршіктерді алмастырмай және көп орын алмай, арал ішінде көрсетеді.</string>
 </resources>
