@@ -34,7 +34,7 @@ object SnippetVariableResolver {
             CURSOR_TOKEN,
         )
 
-    private val VARIABLE_REGEX = Regex("""\{\{([a-zA-Z_]+)(?::([^}]+))?}}""")
+    private val VARIABLE_REGEX = Regex("""\{\{([a-zA-Z_]+)(?::([^}]+))?\}\}""")
 
     fun resolve(
         template: String,
