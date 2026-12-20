@@ -18,6 +18,7 @@ import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
 
 object ShizukuUtils {
+    @Volatile
     private var binder: IBinder? = null
 
     private fun shizukuPermissionInfo(context: Context) =
@@ -66,10 +67,7 @@ object ShizukuUtils {
         Shizuku.OnBinderReceivedListener {
             binder = Shizuku.getBinder()
             try {
-                if (hasPermission()) {
-                    val appCtx = com.sameerasw.essentials.EssentialsApp.context
-                    StatusBarManager.update(appCtx)
-                }
+                StatusBarManager.onShizukuBinderReceived(com.sameerasw.essentials.EssentialsApp.context)
             } catch (_: Throwable) {
             }
         }
@@ -77,6 +75,10 @@ object ShizukuUtils {
     private val binderDeadListener =
         Shizuku.OnBinderDeadListener {
             binder = null
+            try {
+                StatusBarManager.onShizukuBinderDead()
+            } catch (_: Throwable) {
+            }
         }
 
     private val isBinderAlive: Boolean

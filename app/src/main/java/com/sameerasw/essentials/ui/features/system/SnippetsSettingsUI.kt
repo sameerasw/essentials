@@ -13,6 +13,7 @@ import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.theme.cardListItemColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -54,12 +56,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.model.Snippet
+import com.sameerasw.essentials.ime.SnippetVariableResolver
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.cards.SelectionCardItem
@@ -309,7 +314,8 @@ fun SnippetBottomSheet(
 ) {
     var keyword by remember { mutableStateOf(snippet?.keyword ?: "") }
     var title by remember { mutableStateOf(snippet?.title ?: "") }
-    var content by remember { mutableStateOf(snippet?.content ?: "") }
+    val initialContent = snippet?.content ?: ""
+    var content by remember { mutableStateOf(TextFieldValue(initialContent, TextRange(initialContent.length))) }
 
     val trimmedKeyword = keyword.trim()
     val hasWhitespace = keyword.any { it.isWhitespace() }
@@ -324,7 +330,7 @@ fun SnippetBottomSheet(
         isDuplicate -> stringResource(R.string.snippets_error_duplicate)
         else -> null
     }
-    val isSaveEnabled = errorMessage == null && trimmedKeyword.isNotEmpty() && content.isNotBlank()
+    val isSaveEnabled = errorMessage == null && trimmedKeyword.isNotEmpty() && content.text.isNotBlank()
 
     val view = LocalView.current
 
@@ -374,6 +380,75 @@ fun SnippetBottomSheet(
                 )
             }
 
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.snippets_variables_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp),
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    SnippetVariableResolver.SUGGESTED_VARIABLES.forEach { variable ->
+                        SuggestionChip(
+                            onClick = {
+                                HapticUtil.performLightHaptic(view)
+                                val text = content.text
+                                val start = content.selection.min.coerceIn(0, text.length)
+                                val end = content.selection.max.coerceIn(start, text.length)
+                                val updated = text.substring(0, start) + variable + text.substring(end)
+                                content = TextFieldValue(updated, TextRange(start + variable.length))
+                            },
+                            label = {
+                                Text(
+                                    text = variable,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontFamily = FontFamily.Monospace,
+                                )
+                            },
+                        )
+                    }
+                }
+            }
+
+            if (content.text.contains("{{")) {
+                val preview = remember(content.text) {
+                    val resolved = SnippetVariableResolver.resolve(content.text)
+                    val offset = resolved.cursorOffset
+                    if (offset != null && offset in 0..resolved.text.length) {
+                        resolved.text.substring(0, offset) + "|" + resolved.text.substring(offset)
+                    } else {
+                        resolved.text
+                    }
+                }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.snippets_preview_label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = preview,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -395,7 +470,7 @@ fun SnippetBottomSheet(
                                 id = snippet?.id ?: UUID.randomUUID().toString(),
                                 keyword = trimmedKeyword,
                                 title = title.trim(),
-                                content = content,
+                                content = content.text,
                             ),
                         )
                     },
@@ -468,8 +543,8 @@ private fun SnippetPrefixPicker(
 
 @Composable
 private fun SnippetFieldCard(
-    value: String,
-    onValueChange: (String) -> Unit,
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
     label: String,
     placeholder: String,
     singleLine: Boolean,
@@ -506,5 +581,42 @@ private fun SnippetFieldCard(
             unfocusedIndicatorColor = Color.Transparent,
             errorIndicatorColor = Color.Transparent,
         ),
+    )
+}
+
+@Composable
+private fun SnippetFieldCard(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    placeholder: String,
+    singleLine: Boolean,
+    isFirst: Boolean,
+    isLast: Boolean,
+    modifier: Modifier = Modifier,
+    isError: Boolean = false,
+    supportingText: String? = null,
+) {
+    var fieldValue by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    if (fieldValue.text != value) {
+        fieldValue = TextFieldValue(value, TextRange(value.length))
+    }
+
+    SnippetFieldCard(
+        value = fieldValue,
+        onValueChange = { updated ->
+            fieldValue = updated
+            if (updated.text != value) {
+                onValueChange(updated.text)
+            }
+        },
+        label = label,
+        placeholder = placeholder,
+        singleLine = singleLine,
+        isFirst = isFirst,
+        isLast = isLast,
+        modifier = modifier,
+        isError = isError,
+        supportingText = supportingText,
     )
 }

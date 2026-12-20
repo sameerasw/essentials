@@ -65,15 +65,15 @@ class SnippetExpansionHandler(
 
         val textBeforeCursor = text.substring(0, cursor)
 
-        snippetEngine.checkAndExpand(textBeforeCursor) { deleteCount, replacement ->
+        snippetEngine.checkAndExpandWithCursor(textBeforeCursor) { deleteCount, replacement, cursorOffset ->
             val start = cursor - deleteCount
-            if (start < 0) return@checkAndExpand
+            if (start < 0) return@checkAndExpandWithCursor
 
             val newText = text.substring(0, start) + replacement + text.substring(cursor)
-            val newCursor = start + replacement.length
+            val newCursor = start + (cursorOffset ?: replacement.length)
 
             val supportsSetText = source.actionList.any { it.id == AccessibilityNodeInfo.ACTION_SET_TEXT }
-            if (!supportsSetText) return@checkAndExpand
+            if (!supportsSetText) return@checkAndExpandWithCursor
 
             expectedSelfText = newText
             val args =

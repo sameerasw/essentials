@@ -911,6 +911,10 @@ class SettingsRepository(
         const val KEY_ISLAND_BRIEF_PHONE_BATTERY = "island_brief_phone_battery"
         const val KEY_ISLAND_BRIEF_WIFI_NAME = "island_brief_wifi_name"
         const val KEY_ISLAND_BRIEF_CAROUSEL_PREFERS = "island_brief_carousel_prefers"
+        const val KEY_ISLAND_SHADE_THEME = "island_shade_theme"
+        const val ISLAND_SHADE_THEME_AUTO = "auto"
+        const val ISLAND_SHADE_THEME_LIGHT = "light"
+        const val ISLAND_SHADE_THEME_DARK = "dark"
         const val KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN = "island_brief_carousel_last_hidden"
         const val ISLAND_BRIEF_CAROUSEL_LAST = "last"
         const val ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS = "notifications"
@@ -995,6 +999,11 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_HUB_OVERFLOW = "island_notif_hub_overflow"
         const val KEY_ISLAND_NOTIF_HUB_SILENT = "island_notif_hub_silent"
         const val KEY_ISLAND_NOTIF_HUB_GROUP = "island_notif_hub_group"
+        const val KEY_ISLAND_NOTIF_SUMMARIES = "island_notif_summaries"
+        const val KEY_ISLAND_NOTIF_TAP_TO_EXPAND = "island_notif_tap_to_expand"
+        const val KEY_ISLAND_NOTIF_DISMISSAL_UNDO = "island_notif_dismissal_undo"
+        const val KEY_ISLAND_NOTIF_DISMISS_ELASTICITY = "island_notif_dismiss_elasticity"
+        const val KEY_ISLAND_NOTIF_PREVIEW_LINES = "island_notif_preview_lines"
         const val KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN = "island_notif_force_dismiss_on_open"
         const val ISLAND_NOTIF_HUB_ORDER_DYNAMIC = "dynamic"
         const val ISLAND_NOTIF_HUB_ORDER_PRIORITY = "priority"
@@ -4396,6 +4405,15 @@ class SettingsRepository(
     fun setDuoTapForBriefEnabled(enabled: Boolean) = putBoolean(KEY_DUO_TAP_FOR_BRIEF, enabled)
     fun isDuoTapForBriefActive(): Boolean = isDuoTapForBriefEnabled() && isDuoIslandCombined() && isIslandBriefEnabled()
 
+    fun hasDuoGestures(): Boolean =
+        getDuoTapAction() != null ||
+            isDuoTapForBriefActive() ||
+            getDuoDoubleTapAction() != null ||
+            getDuoLongPressAction() != null ||
+            getDuoSwipeDownAction() != null ||
+            getDuoSlideMode() != "none" ||
+            isDuoSlideTrackEnabled()
+
     fun isDuoAutoDetectEnabled(): Boolean = getDisplayBoolean(KEY_DUO_USE_AUTO_DETECT, true)
     fun setDuoAutoDetectEnabled(enabled: Boolean) = putDisplayBoolean(KEY_DUO_USE_AUTO_DETECT, enabled)
 
@@ -5140,6 +5158,15 @@ class SettingsRepository(
     fun isIslandBriefEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_ENABLED, false)
     fun setIslandBriefEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_ENABLED, enabled)
 
+    fun getIslandShadeTheme(): String =
+        when (getString(KEY_ISLAND_SHADE_THEME, ISLAND_SHADE_THEME_DARK)) {
+            ISLAND_SHADE_THEME_AUTO -> ISLAND_SHADE_THEME_AUTO
+            ISLAND_SHADE_THEME_LIGHT -> ISLAND_SHADE_THEME_LIGHT
+            else -> ISLAND_SHADE_THEME_DARK
+        }
+
+    fun setIslandShadeTheme(theme: String) = putString(KEY_ISLAND_SHADE_THEME, theme)
+
     fun isLiveUpdatesEnabled(): Boolean = getBoolean(KEY_LIVE_UPDATES_ENABLED, false)
     fun setLiveUpdatesEnabled(enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_ENABLED, enabled)
 
@@ -5443,6 +5470,18 @@ class SettingsRepository(
     fun getIslandNotifHubIcons(): Int = getInt(KEY_ISLAND_NOTIF_HUB_ICONS, 0).coerceIn(0, 8)
     fun setIslandNotifHubIcons(value: Int) = putInt(KEY_ISLAND_NOTIF_HUB_ICONS, value.coerceIn(0, 8))
 
+    fun isIslandNotifSummariesEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_SUMMARIES, false)
+    fun setIslandNotifSummariesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_SUMMARIES, enabled)
+
+    fun isIslandNotifTapToExpandEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_TAP_TO_EXPAND, false)
+    fun setIslandNotifTapToExpandEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_TAP_TO_EXPAND, enabled)
+
+    fun isIslandNotifDismissalUndoEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_DISMISSAL_UNDO, true)
+    fun setIslandNotifDismissalUndoEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_DISMISSAL_UNDO, enabled)
+
+    fun getIslandNotifDismissElasticity(): Float = getFloat(KEY_ISLAND_NOTIF_DISMISS_ELASTICITY, 1f).coerceIn(0f, 2f)
+    fun setIslandNotifDismissElasticity(value: Float) = putFloat(KEY_ISLAND_NOTIF_DISMISS_ELASTICITY, value.coerceIn(0f, 2f))
+
     fun isIslandNotifHubEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_HUB, false)
     fun setIslandNotifHubEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_HUB, enabled)
 
@@ -5535,6 +5574,9 @@ class SettingsRepository(
 
     fun isIslandTapToOpenExpandedEnabled(): Boolean =
         getBoolean(KEY_ISLAND_TAP_TO_OPEN_EXPANDED, getBoolean(KEY_ISLAND_NOTIF_TAP_TO_OPEN, false))
+
+    fun getIslandNotifPreviewLines(): Int = getInt(KEY_ISLAND_NOTIF_PREVIEW_LINES, 2).coerceIn(1, 5)
+    fun setIslandNotifPreviewLines(lines: Int) = putInt(KEY_ISLAND_NOTIF_PREVIEW_LINES, lines.coerceIn(1, 5))
     fun setIslandTapToOpenExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_TAP_TO_OPEN_EXPANDED, enabled)
 
     fun isIslandOtpEnabled(): Boolean = getBoolean(KEY_ISLAND_OTP_ENABLED, false)
