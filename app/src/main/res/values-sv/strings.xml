@@ -1975,4 +1975,5 @@
     <string name="duo_shadow_title">Skugga</string>
     <string name="island_inline_peek_title">Använd inbyggd titt</string>
     <string name="island_inline_peek_info">Visar vissa aviseringar inuti ön utan att ta över de sekundära bubblorna eller så mycket plats.</string>
+    <string name="settings_translations_section">Översättning</string>
 </resources>
