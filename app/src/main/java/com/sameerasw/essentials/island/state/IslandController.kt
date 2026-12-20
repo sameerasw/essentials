@@ -2,6 +2,7 @@ package com.sameerasw.essentials.island.state
 
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.CompactPlacement
+import com.sameerasw.essentials.island.model.IslandChips
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.IslandStage
@@ -454,7 +455,11 @@ class IslandController(
             .flatMap { (source, items) ->
                 val visible = items
                     .filter { allowedByVisibilityRules(it.priorityGroup ?: source, it) }
-                    .map { item -> chipOverrides[item.priorityGroup ?: source]?.takeIf { it != item.chip }?.let(item::withChip) ?: item }
+                    .map { item ->
+                        val group = item.priorityGroup ?: source
+                        val chip = chipOverrides[group] ?: (item.chip || group in IslandChips.items)
+                        if (chip != item.chip) item.withChip(chip) else item
+                    }
                     .filter { !isUpdateOnly(source, it) || it.key in revealTimers || it.key == expandedKey }
                     .filter { includeBriefOnly || it.key == expandedKey || (it.priorityGroup ?: source) !in briefOnlySources }
                 val hideHere = hiddenPackage != null && hiddenSources?.contains(source) != false
@@ -532,7 +537,9 @@ class IslandController(
         val hubOnRight = bubbleOnRight && center
         val leftWidth = if (hubOnRight) activityWidth else hubWidth
         val rightWidth = if (hubOnRight) hubWidth else activityWidth
-        val mirrored = center && if (!split && leftWidth != rightWidth) rightWidth > leftWidth else bubbleOnRight
+        // A lone split bubble is weighed like any single bubble, on its own side
+        val paired = split && hub != null && activities != null
+        val mirrored = center && if (!paired && leftWidth != rightWidth) rightWidth > leftWidth else bubbleOnRight
         fun CompactArrangement.flipped() = if (mirrored) CompactArrangement(after, before, visibleItems) else this
         val bubbleCount = listOfNotNull(hub, activities).size
         val pool = inline?.let(::listOf) ?: items.values.filter {
@@ -553,12 +560,12 @@ class IslandController(
             },
             anchor,
             maxCells = maxCells,
-            leftExtra = if (split) 0 else abs(hubCells - activityCells),
-            balance = balanceCompact || split,
+            leftExtra = if (paired) 0 else abs(hubCells - activityCells),
+            balance = balanceCompact || paired,
             persistentOrder = persistentOrder,
             highFirst = bubbleCount > 0 || mirrored,
             cellWidth = compactCellWidth,
-            leftExtraWidth = if (split) 0f else abs(leftWidth - rightWidth),
+            leftExtraWidth = if (paired) 0f else abs(leftWidth - rightWidth),
             previous = _state.value.arrangement.flipped(),
             fits = compactFits?.let { fits ->
                 val leftHub = if (hubOnRight) activityFactor else hubFactor
@@ -570,7 +577,7 @@ class IslandController(
                 }
                 wrapped
             },
-        ).flipped()
+        ).flipped().let { if (paired) it.keepingSide(_state.value.arrangement) else it }
         val focusedKey = expandedKey ?: peekKey
         val stage = when {
             feedbackActive && !suppressed && expandedKey == null && peekKey == null -> IslandStage.Compact
@@ -602,6 +609,13 @@ class IslandController(
         IslandItemsState.publishPresence(itemsBySource, shownKeys)
         if (previous != stage) onStageChanged?.invoke(stage)
         onStateChanged?.invoke(_state.value)
+    }
+
+    // With a bubble on each side either side is balanced, so a lone cell stays put
+    private fun CompactArrangement.keepingSide(previous: CompactArrangement): CompactArrangement {
+        val lone = visibleItems.size == 1 && (before.isEmpty() || after.isEmpty())
+        val moved = before == previous.after && after == previous.before
+        return if (lone && moved) CompactArrangement(after, before, visibleItems) else this
     }
 
     private class LiveEntry(val key: String, val narrow: StackIcon, val wide: StackIcon?, val urgent: Boolean = false, val priority: Int = IslandPriority.DEFAULT)
@@ -685,7 +699,7 @@ class IslandController(
             }
             media?.icons?.firstOrNull()?.let { add(LiveEntry(it.key, it, media.soloIcons?.firstOrNull(), priority = items.values.firstOrNull { item -> item.sideBubble === media }?.effectivePriority ?: IslandPriority.MEDIA)) }
             chips.forEach { item ->
-                val (narrow, wide) = activityBubbleIcons(item) { onTap(item.key) }
+                val (narrow, wide) = activityBubbleIcons(item, chipsEnabled && item.chip) { onTap(item.key) }
                 add(LiveEntry(item.key, narrow, wide, item.priorityOverride != null || item.priority < 0, item.effectivePriority))
             }
         }
