@@ -531,7 +531,7 @@ class IslandCoordinator(
         val keyguardLocked = keyguardManager?.isKeyguardLocked == true
         controller.setVisibilityRules(
             onLauncher, isLandscape, launcherModes, rotationModes, chipOverrides,
-            locked = keyguardLocked,
+            locked = isScreenOff || keyguardLocked,
             lockModes = lockModes,
             deviceLocked = keyguardLocked && keyguardManager?.isDeviceLocked != false,
         )
