@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Sprawdź wersje beta </string>
     <string name="check_pre_releases_desc">Mogą być niestabilne </string>
     <string name="label_default_tab">Domyślna karta </string>
-    <string name="label_toolbar">Customize toolbar</string>
+    <string name="label_toolbar">Edytuj pasek narzędzi</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -93,11 +93,11 @@
     <string name="flashlight_options_title">Opcje latarki</string>
     <string name="flashlight_options_desc">Dostosuj zanikanie i inne ustawienia</string>
     <string name="setting_pitch_black_theme_title">Czarny motyw</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
-    <string name="app_color_variant_neutral">Neutral</string>
+    <string name="setting_app_color_title">Kolor aplikacji</string>
+    <string name="setting_use_system_font_title">Użyj systemowej czcionki</string>
+    <string name="app_color_variant_soft">Miękki</string>
+    <string name="app_color_variant_bright">Jasny</string>
+    <string name="app_color_variant_neutral">Neutralny</string>
     <string name="setting_pitch_black_theme_desc">Używaj czystego czarnego tła w trybie ciemnym</string>
     <string name="settings_section_haptic">Informacje zwrotne dotykowe</string>
     <string name="button_remap_section_long_press">Zmień mapowanie Długie naciśnięcie</string>
@@ -1668,7 +1668,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="label_motion_blur_amount">Ilość</string>
     <string name="label_marquee_speed">Text scroll speed</string>
     <string name="haptic_mode_stronger">Mocniejsze</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Styl interfejsu</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -1767,8 +1767,8 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
-    <string name="settings_reset_all_info_title">Reset Essentials data</string>
-    <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
+    <string name="settings_reset_all_info_title">Wyzeruj dane Essentials</string>
+    <string name="settings_reset_all_info_desc">Przywraca domyślne ustawienia aplikacji Essentials i usuwa jej dane. Ustawienia systemowe, uprawnienia oraz zmiany wprowadzone przez Essentials na urządzeniu, w tym w ustawieniach Secure Settings, pozostają bez zmian.</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
     <string name="island_pulse_shadow_title">Pulse for alerts</string>
@@ -2027,7 +2027,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_lock_mode_unlocked_keyguard">Odblokowany na ekranie blokady</string>
     <string name="island_device_state_unlocked">Odblokowane</string>
     <string name="island_device_state_desc">Pokazuj stan blokady urządzenia</string>
-    <string name="settings_permissions_all">Wszystkie permisje</string>
+    <string name="settings_permissions_all">Wszystkie uprawnienia</string>
     <string name="perm_install_packages_title">Instaluj nieznane aplikacje</string>
     <string name="perm_install_packages_desc">Wymagane, aby automatycznie pobierać i instalować aktualizacje aplikacji.</string>
     <string name="setting_force_flashlight_controls_title">Wymuszaj uruchamianie kontroli latarki</string>
@@ -2183,4 +2183,6 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="duo_shadow_title">Cień</string>
     <string name="island_inline_peek_title">Użyj podglądu w wyspie</string>
     <string name="island_inline_peek_info">Pokazuje niektóre alerty wewnątrz wyspy, bez zastępowania dodatkowych bąbelków i zajmowania dużej ilości miejsca.</string>
+    <string name="setting_privileged_mode_title">Uprzywilejowany dostęp</string>
+    <string name="label_haptics_title">Haptyka</string>
 </resources>
