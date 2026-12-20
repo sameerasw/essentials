@@ -52,7 +52,7 @@ object SnippetVariableResolver {
         for (match in VARIABLE_REGEX.findAll(template)) {
             result.append(template, lastIndex, match.range.first)
             val name = match.groupValues[1].lowercase(Locale.ROOT)
-            val formatArg = match.groupValues[2].takeIf { it.isNotEmpty() }
+            val formatArg = if (match.value.contains(':')) match.groupValues[2] else null
 
             if (name == "cursor" && formatArg == null) {
                 if (cursorOffset == null) {
@@ -76,6 +76,7 @@ object SnippetVariableResolver {
         locale: Locale,
     ): String? {
         if (formatArg != null) {
+            if (formatArg.isEmpty()) return null
             return when (name) {
                 "date", "time", "datetime" -> formatDate(formatArg, now, locale)
                 else -> null

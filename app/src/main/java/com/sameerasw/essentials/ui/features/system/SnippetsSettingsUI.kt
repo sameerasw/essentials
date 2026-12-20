@@ -597,32 +597,26 @@ private fun SnippetFieldCard(
     isError: Boolean = false,
     supportingText: String? = null,
 ) {
-    val shape = RoundedCornerShape(
-        topStart = if (isFirst) 24.dp else 4.dp,
-        topEnd = if (isFirst) 24.dp else 4.dp,
-        bottomStart = if (isLast) 24.dp else 4.dp,
-        bottomEnd = if (isLast) 24.dp else 4.dp,
-    )
+    var fieldValue by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    if (fieldValue.text != value) {
+        fieldValue = TextFieldValue(value, TextRange(value.length))
+    }
 
-    TextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier.fillMaxWidth().clip(shape),
-        label = { Text(label) },
-        placeholder = { Text(placeholder) },
-        isError = isError,
-        supportingText = supportingText?.let { { Text(it) } },
+    SnippetFieldCard(
+        value = fieldValue,
+        onValueChange = { updated ->
+            fieldValue = updated
+            if (updated.text != value) {
+                onValueChange(updated.text)
+            }
+        },
+        label = label,
+        placeholder = placeholder,
         singleLine = singleLine,
-        minLines = if (singleLine) 1 else 3,
-        maxLines = if (singleLine) 1 else 6,
-        shape = shape,
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
-            errorContainerColor = MaterialTheme.colorScheme.surfaceBright,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-            errorIndicatorColor = Color.Transparent,
-        ),
+        isFirst = isFirst,
+        isLast = isLast,
+        modifier = modifier,
+        isError = isError,
+        supportingText = supportingText,
     )
 }
