@@ -4405,15 +4405,6 @@ class SettingsRepository(
     fun setDuoTapForBriefEnabled(enabled: Boolean) = putBoolean(KEY_DUO_TAP_FOR_BRIEF, enabled)
     fun isDuoTapForBriefActive(): Boolean = isDuoTapForBriefEnabled() && isDuoIslandCombined() && isIslandBriefEnabled()
 
-    fun hasDuoGestures(): Boolean =
-        getDuoTapAction() != null ||
-            isDuoTapForBriefActive() ||
-            getDuoDoubleTapAction() != null ||
-            getDuoLongPressAction() != null ||
-            getDuoSwipeDownAction() != null ||
-            getDuoSlideMode() != "none" ||
-            isDuoSlideTrackEnabled()
-
     fun isDuoAutoDetectEnabled(): Boolean = getDisplayBoolean(KEY_DUO_USE_AUTO_DETECT, true)
     fun setDuoAutoDetectEnabled(enabled: Boolean) = putDisplayBoolean(KEY_DUO_USE_AUTO_DETECT, enabled)
 
