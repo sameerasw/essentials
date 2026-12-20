@@ -1970,7 +1970,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="island_live_updates_title">Live updates</string>
     <string name="island_secondary_bubbles_count_title">Anzahl der sekundären Blasen</string>
     <string name="island_secondary_bubble_side_title">Platzierung der sekundären Blase</string>
-    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_title">Setze Live-Aktivitäten nach %1$s</string>
     <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">In einer Blase anzeigen</string>
     <string name="island_brief_only_title">Nur im Briefing anzeigen</string>
@@ -2056,7 +2056,7 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Neuronale ausdrucksstarke erweiterte Animationen</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
-    <string name="island_statusbar_aware_width_title">Statusbar aware width</string>
+    <string name="island_statusbar_aware_width_title">Statusleisten bewusste Breite </string>
     <string name="keep_in_full_screen_title">Im Vollbildmodus behalten</string>
     <string name="island_battery_style_title">Akkustil</string>
     <string name="island_battery_only_low_title">Nur bei niedrigem Akkustand anzeigen</string>
@@ -2272,7 +2272,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
     <string name="island_dismiss_direction_title">Helligkeitsregler</string>
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
-    <string name="island_dismiss_direction_down">Down</string>
+    <string name="island_dismiss_direction_down">Runter</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Erweitert lassen</string>
@@ -2285,7 +2285,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_backdrop_blur_unavailable_api">Das System dieses Geräts stellt die für die Hintergrundunschärfe benötigte Unschärfefunktion nicht zur Verfügung, daher kann sie hier nicht aktiviert werden.</string>
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
-    <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_backdrop_blur_radius_title">Unschärfe stärke</string>
     <string name="island_blur_check_os">Android 12 oder neuer</string>
     <string name="island_blur_check_api">Unschärfefunktion des Systems verfügbar</string>
     <string name="island_blur_check_window">Fensterunschärfe des Systems aktiviert</string>
@@ -2331,7 +2331,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
     <string name="island_persistent_order_title">Persistente Ordnung</string>
     <string name="island_persistent_order_info">In diesem Modus wird die Reihenfolge priorisiert, anstatt sie für eine optimale Balance zu verschieben. Dies kann zu unerwarteten Abständen führen.</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
+    <string name="island_timeout_after_marquee_title">Warten bis rollender Text fertig ist</string>
     <string name="island_calendar_icon_only_title">Icon only</string>
     <string name="config_share_row_title">Meine Konfiguration teilen</string>
     <string name="config_share_action_share">Teilen</string>
@@ -2691,7 +2691,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
     <string name="live_updates_marquee_title">Scroll long chip text</string>
     <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
-    <string name="island_dismissible_title">Dismissible island</string>
+    <string name="island_dismissible_title">Versteckbare Insel</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
     <string name="action_copy_link">Copy link</string>
@@ -2834,16 +2834,16 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
-    <string name="app_sort_recent">Recent</string>
+    <string name="app_sort_recent">Letzte</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
-    <string name="island_live_order_priority">Priority</string>
+    <string name="island_live_order_priority">Priorität</string>
     <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
     <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
     <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
-    <string name="island_shadow_title">Island shadow</string>
+    <string name="island_shadow_title">Insel Schatten</string>
     <string name="island_shadow_blur_title">Blur</string>
     <string name="island_shadow_spread_title">Spread</string>
     <string name="island_shadow_offset_y_title">Vertical offset</string>
