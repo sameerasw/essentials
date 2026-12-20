@@ -67,7 +67,7 @@
     <string name="diy_calendar_working_location">Nur Arbeitsorte</string>
     <string name="diy_calendar_working_location_name">Location, like Office</string>
     <string name="toolbar_tab_your_android_desc">Specs and track app updates</string>
-    <string name="toolbar_tab_freeze_no_apps">No apps</string>
+    <string name="toolbar_tab_freeze_no_apps">Keine apps</string>
     <!-- App Lock -->
     <string name="settings_section_security">Sicherheit</string>
     <string name="app_lock_enable_title">Aktiviere App-Sperre</string>
