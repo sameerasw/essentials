@@ -55,6 +55,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.asImageBitmap
@@ -171,7 +172,14 @@ private fun ShadeIcon(entry: ShadeEntry) {
     Box(Modifier.size(ICON_SIZE + 4.dp)) {
         Box(Modifier.size(ICON_SIZE), contentAlignment = Alignment.Center) { entry.icon(ICON_SIZE) }
         entry.badge?.let { badge ->
-            Box(Modifier.align(Alignment.BottomEnd).size(18.dp), contentAlignment = Alignment.Center) { badge(18.dp) }
+            Box(
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(18.dp)
+                    .clip(CircleShape)
+                    .background(Color.Black),
+                contentAlignment = Alignment.Center,
+            ) { badge(16.dp) }
         }
     }
 }
