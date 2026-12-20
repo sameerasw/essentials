@@ -477,6 +477,7 @@
     <string name="snippets_title_placeholder">e.g., Be Right Back</string>
     <string name="snippets_content_label">Expanded Text</string>
     <string name="snippets_content_placeholder">Enter replacement text or multi-line snippet</string>
+    <string name="snippets_variables_label">Insert variable</string>
     <string name="snippets_error_whitespace">Keyword cannot contain spaces</string>
     <string name="snippets_error_prefix">Do not include prefix in keyword</string>
     <string name="snippets_error_duplicate">Keyword already in use</string>
