@@ -53,6 +53,10 @@ import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.model.SideBubble
 import com.sameerasw.essentials.island.model.SideBubblePriority
 import com.sameerasw.essentials.island.model.StackIcon
+import com.sameerasw.essentials.island.model.IslandShade
+import com.sameerasw.essentials.island.ui.IslandShadeLayer
+import com.sameerasw.essentials.island.ui.IslandSurfaceBridge
+import androidx.compose.runtime.Composable
 import com.sameerasw.essentials.island.plugins.alarm.AlarmPlugin
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinatePlugin
@@ -125,6 +129,7 @@ class IslandCoordinator(
     private val wm by lazy { service.getSystemService(Context.WINDOW_SERVICE) as WindowManager }
     private val keyguardManager by lazy { service.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager }
     private val windowHost by lazy { IslandWindowHost(service, wm) }
+    private val shadeWindow by lazy { IslandShadeWindow(service, wm) }
 
     private val controller = IslandController(
         scheduler = DelayScheduler { delayMs, action ->
@@ -456,6 +461,7 @@ class IslandCoordinator(
             return@Runnable
         }
         foregroundPackage = packageName
+        IslandShade.close()
         applyOwnerAppHiding()
         onLauncher = packageName in launcherPackages
         applyVisibilityRules()
@@ -467,6 +473,7 @@ class IslandCoordinator(
     }
 
     fun onForegroundPackage(packageName: String) {
+        if (IslandShade.isOpen && packageName == service.packageName) return
         if (pendingPackage == packageName) return
         pendingPackage = packageName
         mainHandler.removeCallbacks(applyForegroundPackage)
@@ -672,27 +679,17 @@ class IslandCoordinator(
         val geo = geometry ?: return
         windowHost.onOutsideTouch = ::onOutsideTouch
         windowHost.hiddenTouch = hiddenGestures::onTouch
+        IslandShade.onOpenChanged = { open -> if (open) showShade() else shadeWindow.setInteractive(false) }
         val attached = windowHost.attach(geo) {
             val state by controller.state.collectAsState()
-            val layoutSpec by spec.collectAsState()
-            val revision = colorRevision
-            val colors =
-                remember(revision) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) dynamicDarkColorScheme(service) else darkColorScheme()
-                }
-            MaterialTheme(colorScheme = colors, typography = islandTypography()) {
-                val base = LocalDensity.current
-                CompositionLocalProvider(
-                    LocalDensity provides Density(base.density, base.fontScale * layoutSpec.fontScale),
-                ) {
-                    val ring by showRing.collectAsState()
-                    IslandRoot(
-                        state, layoutSpec, actions, windowHost::onTargetBoundsChanged,
-                        registerCollapseAnimator = { controller.collapseAnimator = it },
-                        showCameraRing = ring,
-                        cameraGeometry = geometry,
-                    )
-                }
+            IslandThemed { layoutSpec ->
+                val ring by showRing.collectAsState()
+                IslandRoot(
+                    state, layoutSpec, actions, windowHost::onTargetBoundsChanged,
+                    registerCollapseAnimator = { controller.collapseAnimator = it },
+                    showCameraRing = ring,
+                    cameraGeometry = geometry,
+                )
             }
         }
         // Fails until the accessibility service is connected; onServiceConnected calls updateState() again.
@@ -905,10 +902,55 @@ class IslandCoordinator(
         controller.compactBubbleWidth = { cells, _ -> cells.toFloat() }
         CompactSideLimits.set(Int.MAX_VALUE, Int.MAX_VALUE)
         windowHost.detach()
+        IslandShade.onOpenChanged = null
+        shadeWindow.dismiss()
         reportVisibility(false)
         reportCameraOccupied(false)
         IslandStatusBarHider.restore(service)
         if (settings.isIslandSuppressSystemHeadsUpEnabled()) settings.applyHeadsUpSuppression(false)
+    }
+
+    @Composable
+    private fun IslandThemed(content: @Composable (IslandLayoutSpec) -> Unit) {
+        val layoutSpec by spec.collectAsState()
+        val revision = colorRevision
+        val colors =
+            remember(revision) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) dynamicDarkColorScheme(service) else darkColorScheme()
+            }
+        MaterialTheme(colorScheme = colors, typography = islandTypography()) {
+            val base = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(base.density, base.fontScale * layoutSpec.fontScale),
+            ) {
+                content(layoutSpec)
+            }
+        }
+    }
+
+    private fun showShade() {
+        val layout = spec.value
+        val windowTop = layout.surfaceTop
+        val topPx = (windowTop.value * service.resources.displayMetrics.density).roundToInt()
+        shadeWindow.show(topPx) {
+            IslandThemed { layoutSpec ->
+                IslandShadeLayer(layoutSpec, windowTop, ::shadeAnchor, onExited = shadeWindow::dismissWhenClosed)
+            }
+        }
+    }
+
+    private fun shadeAnchor(): androidx.compose.ui.geometry.Rect {
+        val geo = geometry ?: return androidx.compose.ui.geometry.Rect.Zero
+        val state = controller.state.value
+        val shown = state.stage != IslandStage.Hidden && !(state.stage == IslandStage.Compact && state.arrangement.visibleItems.isEmpty())
+        val surface = IslandSurfaceBridge.bounds
+        if (shown && surface != null && surface.width() > 0f) {
+            val offsetX = islandDrawViewport(geo).left
+            return androidx.compose.ui.geometry.Rect(surface.left + offsetX, surface.top, surface.right + offsetX, surface.bottom)
+        }
+        val radius = geo.diameter / 2f
+        val centerY = geo.surfaceTop + geo.compactHeight / 2f
+        return androidx.compose.ui.geometry.Rect(geo.centerX - radius, centerY - radius, geo.centerX + radius, centerY + radius)
     }
 
     private fun applyConfig() {

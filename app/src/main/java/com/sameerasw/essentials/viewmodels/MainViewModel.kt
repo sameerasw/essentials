@@ -369,6 +369,10 @@ class MainViewModel : ViewModel() {
     val islandNotifHubIcons = mutableIntStateOf(0)
     val isIslandNotifHubIncludeSilent = mutableStateOf(false)
     val isIslandNotifHubGroupByApps = mutableStateOf(false)
+    val islandNotifDismissElasticity = mutableFloatStateOf(1f)
+    val isIslandNotifDismissalUndo = mutableStateOf(true)
+    val isIslandNotifTapToExpand = mutableStateOf(false)
+    val isIslandNotifSummaries = mutableStateOf(false)
     val isIslandNotifForceDismissOnOpen = mutableStateOf(false)
     val isIslandNotifHubPreferChatPictures = mutableStateOf(true)
     val islandNotifHubOrder = mutableStateOf(SettingsRepository.ISLAND_NOTIF_HUB_ORDER_DYNAMIC)
@@ -1109,6 +1113,18 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NOTIF_HUB_GROUP ->
                         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_SUMMARIES ->
+                        isIslandNotifSummaries.value = settingsRepository.isIslandNotifSummariesEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_TAP_TO_EXPAND ->
+                        isIslandNotifTapToExpand.value = settingsRepository.isIslandNotifTapToExpandEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_DISMISSAL_UNDO ->
+                        isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_DISMISS_ELASTICITY ->
+                        islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
 
                     SettingsRepository.KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN ->
                         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
@@ -2734,6 +2750,10 @@ class MainViewModel : ViewModel() {
         islandNotifHubOrder.value = settingsRepository.getIslandNotifHubOrder()
         isIslandNotifHubIncludeSilent.value = settingsRepository.isIslandNotifHubIncludeSilent()
         isIslandNotifHubGroupByApps.value = settingsRepository.isIslandNotifHubGroupByApps()
+        islandNotifDismissElasticity.floatValue = settingsRepository.getIslandNotifDismissElasticity()
+        isIslandNotifDismissalUndo.value = settingsRepository.isIslandNotifDismissalUndoEnabled()
+        isIslandNotifTapToExpand.value = settingsRepository.isIslandNotifTapToExpandEnabled()
+        isIslandNotifSummaries.value = settingsRepository.isIslandNotifSummariesEnabled()
         isIslandNotifForceDismissOnOpen.value = settingsRepository.isIslandNotifForceDismissOnOpen()
         isIslandNotifHubPreferChatPictures.value = settingsRepository.isIslandNotifHubPreferChatPictures()
         islandNotifHubOverflow.value = settingsRepository.getIslandNotifHubOverflow()
@@ -6530,6 +6550,26 @@ class MainViewModel : ViewModel() {
     fun setIslandNotifHubGroupByApps(enabled: Boolean) {
         isIslandNotifHubGroupByApps.value = enabled
         settingsRepository.setIslandNotifHubGroupByApps(enabled)
+    }
+
+    fun setIslandNotifSummaries(enabled: Boolean) {
+        isIslandNotifSummaries.value = enabled
+        settingsRepository.setIslandNotifSummariesEnabled(enabled)
+    }
+
+    fun setIslandNotifTapToExpand(enabled: Boolean) {
+        isIslandNotifTapToExpand.value = enabled
+        settingsRepository.setIslandNotifTapToExpandEnabled(enabled)
+    }
+
+    fun setIslandNotifDismissalUndo(enabled: Boolean) {
+        isIslandNotifDismissalUndo.value = enabled
+        settingsRepository.setIslandNotifDismissalUndoEnabled(enabled)
+    }
+
+    fun setIslandNotifDismissElasticity(value: Float) {
+        islandNotifDismissElasticity.floatValue = value
+        settingsRepository.setIslandNotifDismissElasticity(value)
     }
 
     fun setIslandNotifForceDismissOnOpen(enabled: Boolean) {

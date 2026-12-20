@@ -110,10 +110,15 @@ private class BackdropBlurView(context: Context) : View(context) {
 }
 
 @Composable
-internal fun IslandBackdropBlur(frame: () -> IslandVisualFrame, radiusPx: Float, modifier: Modifier = Modifier) {
+internal fun IslandBackdropBlur(
+    frame: () -> IslandVisualFrame,
+    radiusPx: Float,
+    modifier: Modifier = Modifier,
+    radiusScale: () -> Float = { 1f },
+) {
     if (!IslandBackdropBlurSupport.available) return
     val holder = remember { arrayOfNulls<BackdropBlurView>(1) }
-    Box(modifier.drawBehind { holder[0]?.update(frame(), radiusPx) }) {
+    Box(modifier.drawBehind { holder[0]?.update(frame(), radiusPx * radiusScale()) }) {
         AndroidView(
             factory = { BackdropBlurView(it).also { v -> holder[0] = v } },
             modifier = Modifier.fillMaxSize(),

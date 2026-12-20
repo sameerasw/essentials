@@ -412,7 +412,7 @@ private val IME_MARGIN = 12.dp
 private val REPLY_HEIGHT = 52.dp
 
 @Composable
-private fun rememberTimeAgo(timestamp: Long): String {
+internal fun rememberTimeAgo(timestamp: Long): String {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(timestamp) {
         while (true) {

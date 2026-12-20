@@ -3824,6 +3824,15 @@
     <string name="island_notif_hub_overflow_dot">نقطة</string>
     <string name="island_notif_hub_overflow_none">لا شيء</string>
     <string name="island_notif_hub_title">مركز الإشعارات</string>
+    <string name="island_notif_dismiss_elasticity">قوة مرونة الإغلاق</string>
+    <string name="island_notif_dismissal_undo">التراجع عن الإغلاق</string>
+    <string name="island_notif_tap_to_expand">انقر للتوسيع</string>
+    <string name="island_notif_summaries">ملخصات المجموعات</string>
+    <string name="island_summary_urgent">عاجل: %d</string>
+    <string name="island_summary_pulls">طلبات السحب: %d</string>
+    <string name="island_summary_issues">المشكلات: %d</string>
+    <string name="island_summary_reviews">المراجعات: %d</string>
+    <string name="island_summary_mentions">الإشارات: %d</string>
     <string name="island_notif_hub_icons_auto">تلقائي</string>
     <string name="island_notif_hub_order_title">الترتيب</string>
     <string name="island_notif_hub_include_silent">تضمين الإشعارات الصامتة</string>
