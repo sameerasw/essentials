@@ -37,6 +37,7 @@ import android.widget.ProgressBar
 import android.widget.RemoteViews
 import android.widget.TextView
 import com.sameerasw.essentials.BuildConfig
+import com.sameerasw.essentials.island.plugins.media.MediaSessionSource
 import com.sameerasw.essentials.services.LiveUpdateSnoozer
 import com.sameerasw.essentials.services.NotificationListener
 import org.json.JSONArray
@@ -47,9 +48,11 @@ object NotificationReportUtil {
 
     data class Entry(
         val id: String,
+        val packageName: String,
         val appName: String,
         val summary: String,
         val isMedia: Boolean,
+        val albumArt: Bitmap? = null,
         val json: JSONObject,
     )
 
@@ -72,6 +75,7 @@ object NotificationReportUtil {
                 val extras = sbn.notification.extras
                 Entry(
                     id = sbn.key,
+                    packageName = sbn.packageName,
                     appName = appName(context, sbn.packageName),
                     summary =
                         listOfNotNull(
@@ -88,6 +92,7 @@ object NotificationReportUtil {
                 val metadata = controller.metadata
                 Entry(
                     id = "media:$index:${controller.packageName}",
+                    packageName = controller.packageName,
                     appName = appName(context, controller.packageName),
                     summary =
                         listOfNotNull(
@@ -95,6 +100,7 @@ object NotificationReportUtil {
                             metadata?.getText(MediaMetadata.METADATA_KEY_ARTIST),
                         ).joinToString(" · "),
                     isMedia = true,
+                    albumArt = MediaSessionSource.artwork(context, metadata),
                     json =
                         runCatching { mediaJson(context, controller) }
                             .getOrElse { JSONObject().put("package", controller.packageName).put("error", it.toString()) },
