@@ -2238,6 +2238,15 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="duo_battery_low_level_title">Niedriger Akkustand</string>
     <string name="duo_battery_critical_level_title">Kritischer Akkustand </string>
     <string name="island_notif_hub_title">Benachrichtigungszentrale</string>
+    <string name="island_notif_dismiss_elasticity">Elastizität beim Wegwischen</string>
+    <string name="island_notif_dismissal_undo">Verwerfen rückgängig machen</string>
+    <string name="island_notif_tap_to_expand">Zum Erweitern tippen</string>
+    <string name="island_notif_summaries">Gruppenzusammenfassungen</string>
+    <string name="island_summary_urgent">Dringend: %d</string>
+    <string name="island_summary_pulls">Pull Requests: %d</string>
+    <string name="island_summary_issues">Issues: %d</string>
+    <string name="island_summary_reviews">Reviews: %d</string>
+    <string name="island_summary_mentions">Erwähnungen: %d</string>
     <string name="island_notif_hub_desc">Statusleistenbenachrichtigungen durch Island ersetzen</string>
     <string name="island_notif_hub_order_priority">Priorität</string>
     <string name="island_notif_hub_order_recent">Zuletzt</string>

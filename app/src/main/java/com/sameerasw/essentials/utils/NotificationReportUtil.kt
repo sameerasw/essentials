@@ -11,10 +11,12 @@ package com.sameerasw.essentials.utils
 
 import android.app.Notification
 import android.app.NotificationChannel
+import android.app.PendingIntent
 import android.app.Person
 import android.content.ComponentName
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.Icon
 import android.media.MediaMetadata
 import android.media.session.MediaController
@@ -24,14 +26,18 @@ import android.os.Build
 import android.os.Bundle
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Chronometer
+import android.widget.CompoundButton
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.RemoteViews
 import android.widget.TextView
 import com.sameerasw.essentials.BuildConfig
+import com.sameerasw.essentials.island.plugins.media.MediaSessionSource
 import com.sameerasw.essentials.services.LiveUpdateSnoozer
 import com.sameerasw.essentials.services.NotificationListener
 import org.json.JSONArray
@@ -42,9 +48,11 @@ object NotificationReportUtil {
 
     data class Entry(
         val id: String,
+        val packageName: String,
         val appName: String,
         val summary: String,
         val isMedia: Boolean,
+        val albumArt: Bitmap? = null,
         val json: JSONObject,
     )
 
@@ -67,6 +75,7 @@ object NotificationReportUtil {
                 val extras = sbn.notification.extras
                 Entry(
                     id = sbn.key,
+                    packageName = sbn.packageName,
                     appName = appName(context, sbn.packageName),
                     summary =
                         listOfNotNull(
@@ -83,6 +92,7 @@ object NotificationReportUtil {
                 val metadata = controller.metadata
                 Entry(
                     id = "media:$index:${controller.packageName}",
+                    packageName = controller.packageName,
                     appName = appName(context, controller.packageName),
                     summary =
                         listOfNotNull(
@@ -90,6 +100,7 @@ object NotificationReportUtil {
                             metadata?.getText(MediaMetadata.METADATA_KEY_ARTIST),
                         ).joinToString(" · "),
                     isMedia = true,
+                    albumArt = MediaSessionSource.artwork(context, metadata),
                     json =
                         runCatching { mediaJson(context, controller) }
                             .getOrElse { JSONObject().put("package", controller.packageName).put("error", it.toString()) },
@@ -179,8 +190,14 @@ object NotificationReportUtil {
                 .put("hasContentIntent", n.contentIntent != null)
                 .put("hasDeleteIntent", n.deleteIntent != null)
                 .put("hasFullScreenIntent", n.fullScreenIntent != null)
-                .put("smallIcon", toJson(n.smallIcon))
-                .put("largeIcon", toJson(n.getLargeIcon()))
+                .put("smallIcon", iconJson(context, n.smallIcon))
+                .put("largeIcon", iconJson(context, n.getLargeIcon()))
+                .put("contentIntent", pendingIntentJson(n.contentIntent))
+                .put("deleteIntent", pendingIntentJson(n.deleteIntent))
+                .put("fullScreenIntent", pendingIntentJson(n.fullScreenIntent))
+                .put("sound", toJson(n.sound?.toString()))
+                .put("vibrate", toJson(n.vibrate))
+                .put("defaults", n.defaults)
                 .put("extras", toJson(n.extras))
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -188,6 +205,25 @@ object NotificationReportUtil {
                 .put("channelId", n.channelId)
                 .put("shortcutId", n.shortcutId)
                 .put("timeoutAfter", n.timeoutAfter)
+                .put("badgeIconType", n.badgeIconType)
+                .put("groupAlertBehavior", n.groupAlertBehavior)
+                .put("settingsText", toJson(n.settingsText))
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            json.put("locusId", n.locusId?.id)
+            n.bubbleMetadata?.let { bubble ->
+                json.put(
+                    "bubble",
+                    JSONObject()
+                        .put("shortcutId", if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) bubble.shortcutId else null)
+                        .put("intent", pendingIntentJson(bubble.intent))
+                        .put("icon", iconJson(context, bubble.icon))
+                        .put("desiredHeight", bubble.desiredHeight)
+                        .put("autoExpand", bubble.autoExpandBubble)
+                        .put("suppressNotification", bubble.isNotificationSuppressed),
+                )
+            }
         }
 
         if (Build.VERSION.SDK_INT >= 36) {
@@ -196,18 +232,7 @@ object NotificationReportUtil {
                 .put("hasPromotableCharacteristics", n.hasPromotableCharacteristics())
         }
 
-        json.put(
-            "actions",
-            JSONArray(
-                n.actions.orEmpty().map { action ->
-                    JSONObject()
-                        .put("title", toJson(action.title))
-                        .put("semanticAction", if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) action.semanticAction else null)
-                        .put("remoteInputs", JSONArray(action.remoteInputs.orEmpty().map { it.resultKey }))
-                        .put("extras", toJson(action.extras))
-                },
-            ),
-        )
+        json.put("actions", JSONArray(n.actions.orEmpty().map { actionJson(context, it) }))
 
         val rank = NotificationListenerService.Ranking()
         if (ranking?.getRanking(sbn.key, rank) == true) {
@@ -216,10 +241,28 @@ object NotificationReportUtil {
                     .put("rank", rank.rank)
                     .put("isAmbient", rank.isAmbient)
                     .put("matchesInterruptionFilter", rank.matchesInterruptionFilter())
+                    .put("suppressedVisualEffects", rank.suppressedVisualEffects)
+                    .put("overrideGroupKey", rank.overrideGroupKey)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 rankJson
                     .put("importance", rank.importance)
+                    .put("importanceExplanation", toJson(rank.importanceExplanation))
+                    .put("canShowBadge", rank.canShowBadge())
                     .put("channel", channelJson(rank.channel))
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                rankJson.put("userSentiment", rank.userSentiment).put("isSuspended", rank.isSuspended)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                rankJson
+                    .put("canBubble", rank.canBubble())
+                    .put("smartReplies", toJson(rank.smartReplies))
+                    .put("smartActions", JSONArray(rank.smartActions.map { actionJson(context, it) }))
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                rankJson
+                    .put("isConversation", rank.isConversation)
+                    .put("conversationShortcutId", rank.conversationShortcutInfo?.id)
             }
             json.put("ranking", rankJson)
         }
@@ -229,6 +272,9 @@ object NotificationReportUtil {
             "contentView" to n.contentView,
             "bigContentView" to n.bigContentView,
             "headsUpContentView" to n.headsUpContentView,
+            "tickerView" to n.tickerView,
+            "publicContentView" to n.publicVersion?.contentView,
+            "publicBigContentView" to n.publicVersion?.bigContentView,
         ).forEach { (name, views) ->
             if (views != null) json.put(name, remoteViewsJson(context, views))
         }
@@ -237,49 +283,179 @@ object NotificationReportUtil {
         return json
     }
 
-    private fun channelJson(channel: NotificationChannel?): JSONObject? {
-        if (channel == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return null
-        return JSONObject()
-            .put("id", channel.id)
-            .put("name", channel.name?.toString())
-            .put("importance", channel.importance)
-            .put("group", channel.group)
+    private fun actionJson(
+        context: Context,
+        action: Notification.Action,
+    ): JSONObject {
+        val json =
+            JSONObject()
+                .put("title", toJson(action.title))
+                .put("icon", iconJson(context, action.getIcon()))
+                .put("intent", pendingIntentJson(action.actionIntent))
+                .put(
+                    "remoteInputs",
+                    JSONArray(
+                        action.remoteInputs.orEmpty().map {
+                            JSONObject()
+                                .put("resultKey", it.resultKey)
+                                .put("label", toJson(it.label))
+                                .put("choices", toJson(it.choices))
+                                .put("allowFreeFormInput", it.allowFreeFormInput)
+                        },
+                    ),
+                ).put("extras", toJson(action.extras))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) json.put("allowGeneratedReplies", action.allowGeneratedReplies)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) json.put("semanticAction", action.semanticAction)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) json.put("isContextual", action.isContextual)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) json.put("isAuthenticationRequired", action.isAuthenticationRequired)
+        return json
     }
 
-    // Custom layouts keep their text and chronometers out of extras, so they have to be inflated
+    private fun pendingIntentJson(intent: PendingIntent?): JSONObject? {
+        if (intent == null) return null
+        val json = JSONObject().put("creatorPackage", intent.creatorPackage)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            json
+                .put(
+                    "target",
+                    when {
+                        intent.isActivity -> "activity"
+                        intent.isBroadcast -> "broadcast"
+                        intent.isForegroundService -> "foregroundService"
+                        intent.isService -> "service"
+                        else -> "unknown"
+                    },
+                ).put("immutable", intent.isImmutable)
+        }
+        return json
+    }
+
+    private fun iconJson(
+        context: Context,
+        icon: Icon?,
+    ): JSONObject? {
+        if (icon == null) return null
+        val json = JSONObject()
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                json.put("type", icon.type)
+                if (icon.type == Icon.TYPE_RESOURCE) {
+                    val resources = context.packageManager.getResourcesForApplication(icon.resPackage)
+                    json
+                        .put("resPackage", icon.resPackage)
+                        .put("resId", icon.resId)
+                        .put("resName", runCatching { resources.getResourceName(icon.resId) }.getOrNull())
+                }
+                if (icon.type == Icon.TYPE_URI || icon.type == Icon.TYPE_URI_ADAPTIVE_BITMAP) {
+                    json.put("uri", icon.uri.toString())
+                }
+            }
+            json.put("drawable", drawableJson(icon.loadDrawable(context)))
+        }.onFailure { json.put("error", it.toString()) }
+        return json
+    }
+
+    private fun drawableJson(drawable: Drawable?): String? =
+        drawable?.let { "${it.javaClass.simpleName} ${it.intrinsicWidth}x${it.intrinsicHeight}" }
+
+    private fun channelJson(channel: NotificationChannel?): JSONObject? {
+        if (channel == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return null
+        val json =
+            JSONObject()
+                .put("id", channel.id)
+                .put("name", channel.name?.toString())
+                .put("description", channel.description)
+                .put("importance", channel.importance)
+                .put("group", channel.group)
+                .put("lockscreenVisibility", channel.lockscreenVisibility)
+                .put("sound", channel.sound?.toString())
+                .put("vibration", channel.shouldVibrate())
+                .put("lights", channel.shouldShowLights())
+                .put("showBadge", channel.canShowBadge())
+                .put("bypassDnd", channel.canBypassDnd())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) json.put("canBubble", channel.canBubble())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            json.put("parentChannelId", channel.parentChannelId).put("conversationId", channel.conversationId)
+        }
+        return json
+    }
+
+    // Custom layouts keep their text, buttons and chronometers out of extras, so they have to be inflated.
+    // An AppCompat activity context swaps in AppCompat widgets, which RemoteViews rejects.
     private fun remoteViewsJson(
         context: Context,
         views: RemoteViews,
     ): JSONObject {
         val json = JSONObject().put("package", views.`package`).put("layoutId", views.layoutId)
         runCatching {
-            val children = JSONArray()
-            dumpView(views.apply(context, FrameLayout(context)), children)
-            json.put("views", children)
-        }.onFailure { json.put("error", it.toString()) }
+            val resources = context.packageManager.getResourcesForApplication(views.`package`)
+            json.put("layoutName", resources.getResourceName(views.layoutId))
+        }
+        runCatching {
+            val appContext = context.applicationContext
+            val root = views.apply(appContext, FrameLayout(appContext))
+            runCatching {
+                root.measure(
+                    View.MeasureSpec.makeMeasureSpec(appContext.resources.displayMetrics.widthPixels, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                )
+                root.layout(0, 0, root.measuredWidth, root.measuredHeight)
+            }
+            val clickable = JSONArray()
+            json.put("tree", viewJson(root, clickable)).put("clickableViews", clickable)
+        }.onFailure { json.put("error", Log.getStackTraceString(it).take(MAX_STRING_LENGTH)) }
         return json
     }
 
-    private fun dumpView(
+    private fun viewJson(
         view: View,
-        out: JSONArray,
-    ) {
-        if (view is TextView || view is ProgressBar) {
-            val json =
-                JSONObject()
-                    .put("type", view.javaClass.simpleName)
-                    .put("viewId", runCatching { view.resources.getResourceName(view.id) }.getOrNull())
-                    .put("visible", view.visibility == View.VISIBLE)
-            if (view is TextView) json.put("text", toJson(view.text))
-            if (view is Chronometer) json.put("base", view.base).put("countDown", view.isCountDown)
-            if (view is ProgressBar) {
-                json.put("progress", view.progress).put("max", view.max).put("indeterminate", view.isIndeterminate)
+        clickable: JSONArray,
+    ): JSONObject {
+        val json = JSONObject().put("type", view.javaClass.name)
+
+        fun add(
+            name: String,
+            value: () -> Any?,
+        ) {
+            runCatching { json.put(name, toJson(value())) }
+        }
+
+        add("viewId") { view.takeIf { it.id != View.NO_ID }?.resources?.getResourceName(view.id) }
+        add("visible") { view.visibility == View.VISIBLE }
+        add("bounds") { "${view.left},${view.top} ${view.width}x${view.height}" }
+        add("contentDescription") { view.contentDescription }
+        add("clickable") { view.hasOnClickListeners() }
+        add("longClickable") { view.isLongClickable }
+        add("enabled") { view.isEnabled }
+        add("selected") { view.isSelected }
+        add("alpha") { view.alpha }
+        add("background") { drawableJson(view.background) }
+        if (view is ImageView) add("image") { drawableJson(view.drawable) }
+        if (view is TextView) {
+            add("text") { view.text }
+            add("hint") { view.hint }
+            add("textSize") { view.textSize }
+            add("textColor") { "#%08X".format(view.currentTextColor) }
+            add("compoundDrawables") {
+                view.compoundDrawablesRelative.map { drawableJson(it) }.takeIf { list -> list.any { it != null } }
             }
-            out.put(json)
         }
+        if (view is Chronometer) {
+            add("base") { view.base }
+            add("countDown") { view.isCountDown }
+            add("format") { view.format }
+        }
+        if (view is CompoundButton) add("checked") { view.isChecked }
+        if (view is ProgressBar) {
+            add("progress") { view.progress }
+            add("max") { view.max }
+            add("indeterminate") { view.isIndeterminate }
+        }
+        if (view.hasOnClickListeners()) clickable.put(JSONObject(json.toString()))
         if (view is ViewGroup) {
-            for (i in 0 until view.childCount) dumpView(view.getChildAt(i), out)
+            json.put("children", JSONArray((0 until view.childCount).map { viewJson(view.getChildAt(it), clickable) }))
         }
+        return json
     }
 
     private fun mediaJson(
@@ -368,6 +544,11 @@ object NotificationReportUtil {
             is IntArray -> JSONArray(value.take(50))
             is LongArray -> JSONArray(value.take(50))
             is BooleanArray -> JSONArray(value.take(50))
+            is ShortArray -> JSONArray(value.take(50).map { it.toInt() })
+            is FloatArray -> JSONArray(value.take(50).map { toJson(it) })
+            is DoubleArray -> JSONArray(value.take(50).map { toJson(it) })
+            is CharArray -> String(value).take(MAX_STRING_LENGTH)
+            is PendingIntent -> pendingIntentJson(value)
             is ByteArray -> "ByteArray ${value.size}"
             else -> "${value.javaClass.name}: ${value.toString().take(MAX_STRING_LENGTH)}"
         }

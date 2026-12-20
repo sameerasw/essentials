@@ -1074,13 +1074,7 @@ class DuoOverlayHandler(
             }
 
             val onlyWhenDismissed = settingsRepository.isDuoOnlyWhenIslandDismissed()
-            val hasGestures = settingsRepository.getDuoTapAction() != null ||
-                settingsRepository.isDuoTapForBriefActive() ||
-                settingsRepository.getDuoDoubleTapAction() != null ||
-                settingsRepository.getDuoLongPressAction() != null ||
-                settingsRepository.getDuoSwipeDownAction() != null ||
-                settingsRepository.getDuoSlideMode() != "none" ||
-                settingsRepository.isDuoSlideTrackEnabled()
+            val hasGestures = settingsRepository.hasDuoGestures()
             val isTouchEnabled = !hideForOrientation && !shouldBlockTouchForFullscreen() &&
                 if (onlyWhenDismissed) isIslandDismissed else hasGestures
 
@@ -1305,13 +1299,7 @@ class DuoOverlayHandler(
         val anchor = touchAnchorView ?: return
         if (!isTouchAnchorAdded) return
 
-        val gesturesEnabled = settingsRepository.getDuoTapAction() != null ||
-                settingsRepository.isDuoTapForBriefActive() ||
-            settingsRepository.getDuoDoubleTapAction() != null ||
-            settingsRepository.getDuoLongPressAction() != null ||
-            settingsRepository.getDuoSwipeDownAction() != null ||
-            settingsRepository.getDuoSlideMode() != "none" ||
-            settingsRepository.isDuoSlideTrackEnabled()
+        val gesturesEnabled = settingsRepository.hasDuoGestures()
 
         if (!gesturesEnabled) {
             try {

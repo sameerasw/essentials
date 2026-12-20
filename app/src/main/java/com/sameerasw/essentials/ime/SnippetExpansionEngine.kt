@@ -19,6 +19,14 @@ class SnippetExpansionEngine(
     fun checkAndExpand(
         textBeforeCursor: String,
         onExpand: (deleteCount: Int, replacement: String) -> Unit,
+    ): Boolean =
+        checkAndExpandWithCursor(textBeforeCursor) { deleteCount, replacement, _ ->
+            onExpand(deleteCount, replacement)
+        }
+
+    fun checkAndExpandWithCursor(
+        textBeforeCursor: String,
+        onExpand: (deleteCount: Int, replacement: String, cursorOffset: Int?) -> Unit,
     ): Boolean {
         if (!isEnabled() || textBeforeCursor.isEmpty()) return false
         val prefix = getPrefix()
@@ -49,8 +57,9 @@ class SnippetExpansionEngine(
                     }
 
                     val matchLen = if (hasDelimiter) trigger.length + 1 else trigger.length
-                    val replacement = if (hasDelimiter) snippet.content + " " else snippet.content
-                    onExpand(matchLen, replacement)
+                    val resolved = SnippetVariableResolver.resolve(snippet.content)
+                    val replacement = if (hasDelimiter) resolved.text + " " else resolved.text
+                    onExpand(matchLen, replacement, resolved.cursorOffset)
                     return true
                 }
             } else {
@@ -61,7 +70,8 @@ class SnippetExpansionEngine(
                         val beforeIndex = trimmed.length - snippet.keyword.length - 1
                         val isBoundary = beforeIndex < 0 || trimmed[beforeIndex].isWhitespace()
                         if (isBoundary) {
-                            onExpand(snippet.keyword.length + 1, snippet.content + lastChar)
+                            val resolved = SnippetVariableResolver.resolve(snippet.content)
+                            onExpand(snippet.keyword.length + 1, resolved.text + lastChar, resolved.cursorOffset)
                             return true
                         }
                     }

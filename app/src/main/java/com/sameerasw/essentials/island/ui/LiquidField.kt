@@ -307,14 +307,10 @@ fun LiquidBridges(field: LiquidField, color: Color = Color.Black, modifier: Modi
     )
 }
 
+// Drawn as part of the main island, over its shadow and glow but under its body and content
 @Composable
-fun LiquidNecksAbove(field: LiquidField, color: Color = Color.Black, modifier: Modifier = Modifier) {
+fun Modifier.liquidNecks(field: LiquidField, color: Color = Color.Black): Modifier {
     var origin by remember { mutableStateOf(Offset.Zero) }
-    Box(
-        modifier
-            .fillMaxSize()
-            .onGloballyPositioned { origin = it.positionInRoot() }
-            .graphicsLayer()
-            .drawBehind { field.draw(this, origin, color, cutOut = true) },
-    )
+    return onGloballyPositioned { origin = it.positionInRoot() }
+        .drawBehind { field.draw(this, origin, color, cutOut = true) }
 }
