@@ -411,6 +411,37 @@ fun SnippetBottomSheet(
                 }
             }
 
+            if (content.contains("{{")) {
+                val preview = remember(content) {
+                    val resolved = SnippetVariableResolver.resolve(content)
+                    val offset = resolved.cursorOffset
+                    if (offset != null && offset in 0..resolved.text.length) {
+                        resolved.text.substring(0, offset) + "|" + resolved.text.substring(offset)
+                    } else {
+                        resolved.text
+                    }
+                }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.snippets_preview_label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = preview,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
