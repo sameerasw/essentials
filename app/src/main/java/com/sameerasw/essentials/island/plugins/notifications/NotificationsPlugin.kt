@@ -301,6 +301,14 @@ class NotificationsPlugin : BaseIslandPlugin() {
             hold(Held(mapOf(key to alert.timestamp)))
         }
 
+        override fun dismissGroup(keys: List<String>) {
+            val timestamps = keys.mapNotNull { key ->
+                alerts.firstOrNull { it.key == key && !it.ongoing }?.let { key to it.timestamp }
+            }.toMap()
+            if (timestamps.isEmpty()) return
+            hold(Held(timestamps))
+        }
+
         override fun snooze(key: String) {
             val alert = alerts.firstOrNull { it.key == key } ?: return
             hold(Held(mapOf(key to alert.timestamp), snooze = true))

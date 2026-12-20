@@ -41,6 +41,7 @@ interface IslandShadeHost {
     fun onShadeClosed()
     fun open(key: String)
     fun dismiss(key: String)
+    fun dismissGroup(keys: List<String>)
     fun snooze(key: String)
     fun undo()
     fun reply(key: String, action: NotificationActionItem, text: String)

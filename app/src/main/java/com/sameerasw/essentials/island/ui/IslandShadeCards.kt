@@ -221,10 +221,56 @@ private fun HeaderLine(appName: String, timestamp: Long) {
 }
 
 @Composable
+private fun Modifier.shadeSwipeToDismiss(
+    key: String,
+    dismissible: Boolean,
+    onDismiss: () -> Unit,
+): Modifier {
+    val context = LocalContext.current
+    var widthPx by remember { mutableIntStateOf(0) }
+    val swipe = LocalShadeSwipe.current
+    val density = LocalDensity.current
+    val thresholdPx = with(density) { DISMISS_DISTANCE.toPx() }
+    val deadZonePx = with(density) { RUMBLE_DEAD_ZONE.toPx() }
+    val height = remember { Animatable(1f) }
+    val drag = rememberDraggableState { delta -> swipe?.drag(context, delta) }
+    return this
+        .layout { measurable, constraints ->
+            val placeable = measurable.measure(constraints)
+            layout(placeable.width, (placeable.height * height.value.coerceIn(0f, 1f)).roundToInt()) { placeable.place(0, 0) }
+        }
+        .onSizeChanged { widthPx = it.width }
+        .graphicsLayer {
+            val shift = swipe?.offsetFor(key) ?: 0f
+            translationX = shift
+            alpha = if (widthPx > 0 && swipe?.activeKey == key) 1f - (abs(shift) / widthPx).coerceIn(0f, 1f) else 1f
+        }
+        .draggable(
+            state = drag,
+            orientation = Orientation.Horizontal,
+            onDragStarted = { swipe?.start(key, dismissible, thresholdPx, deadZonePx) },
+            onDragStopped = { velocity ->
+                val active = swipe ?: return@draggable
+                if (!active.detached) active.stopRumble(context)
+                val flung = abs(velocity) > 2500f && velocity * active.raw > 0f
+                if (dismissible && (active.detached || flung)) {
+                    if (!active.detached) IslandHaptics.swipeDetach(context)
+                    active.flingOut(widthPx.toFloat())
+                    height.animateTo(0f, IslandMotion.collapseFloat())
+                    active.finish()
+                    onDismiss()
+                } else {
+                    active.release()
+                }
+            },
+        )
+}
+
+@Composable
 private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, expanded: Boolean, onToggle: () -> Unit) {
     val context = LocalContext.current
     val newest = group.entries.firstOrNull() ?: return
-    val swipe = LocalShadeSwipe.current
+    val dismissible = group.entries.any { it.dismissible }
     fun toggle() {
         IslandHaptics.button(context)
         onToggle()
@@ -232,7 +278,9 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
     Row(
         Modifier
             .fillMaxWidth()
-            .graphicsLayer { translationX = swipe?.offsetFor(group.key) ?: 0f }
+            .shadeSwipeToDismiss(group.key, dismissible) {
+                IslandShade.host?.dismissGroup(group.entries.filter { it.dismissible }.map { it.key })
+            }
             .roundAtListEdges()
             .clip(animatedShape(group.key, first, last))
             .background(cardColor())
@@ -301,6 +349,7 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
 @Composable
 private fun SilentSectionHeader(group: ShadeGroup, first: Boolean, last: Boolean, expanded: Boolean, onToggle: () -> Unit) {
     val context = LocalContext.current
+    val dismissible = group.entries.any { it.dismissible }
     fun toggle() {
         IslandHaptics.button(context)
         onToggle()
@@ -308,6 +357,9 @@ private fun SilentSectionHeader(group: ShadeGroup, first: Boolean, last: Boolean
     Column(
         Modifier
             .fillMaxWidth()
+            .shadeSwipeToDismiss(group.key, dismissible) {
+                IslandShade.host?.dismissGroup(group.entries.filter { it.dismissible }.map { it.key })
+            }
             .roundAtListEdges()
             .clip(animatedShape(group.key, first, last))
             .background(cardColor())
@@ -356,47 +408,13 @@ private fun SilentSectionHeader(group: ShadeGroup, first: Boolean, last: Boolean
 @Composable
 private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExpanded: Boolean) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     var expanded by remember { mutableStateOf(startExpanded) }
-    var widthPx by remember { mutableIntStateOf(0) }
-    val swipe = LocalShadeSwipe.current
-    val density = LocalDensity.current
-    val thresholdPx = with(density) { DISMISS_DISTANCE.toPx() }
-    val deadZonePx = with(density) { RUMBLE_DEAD_ZONE.toPx() }
-    val height = remember { Animatable(1f) }
-    val drag = rememberDraggableState { delta -> swipe?.drag(context, delta) }
     Row(
         Modifier
             .fillMaxWidth()
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, (placeable.height * height.value.coerceIn(0f, 1f)).roundToInt()) { placeable.place(0, 0) }
+            .shadeSwipeToDismiss(entry.key, entry.dismissible) {
+                IslandShade.host?.dismiss(entry.key)
             }
-            .onSizeChanged { widthPx = it.width }
-            .graphicsLayer {
-                val shift = swipe?.offsetFor(entry.key) ?: 0f
-                translationX = shift
-                alpha = if (widthPx > 0 && swipe?.activeKey == entry.key) 1f - (abs(shift) / widthPx).coerceIn(0f, 1f) else 1f
-            }
-            .draggable(
-                state = drag,
-                orientation = Orientation.Horizontal,
-                onDragStarted = { swipe?.start(entry.key, entry.dismissible, thresholdPx, deadZonePx) },
-                onDragStopped = { velocity ->
-                    val active = swipe ?: return@draggable
-                    if (!active.detached) active.stopRumble(context)
-                    val flung = abs(velocity) > 2500f && velocity * active.raw > 0f
-                    if (entry.dismissible && (active.detached || flung)) {
-                        if (!active.detached) IslandHaptics.swipeDetach(context)
-                        active.flingOut(widthPx.toFloat())
-                        height.animateTo(0f, IslandMotion.collapseFloat())
-                        active.finish()
-                        IslandShade.host?.dismiss(entry.key)
-                    } else {
-                        active.release()
-                    }
-                },
-            )
             .roundAtListEdges()
             .clip(animatedShape(entry.key, first, last))
             .background(cardColor())
