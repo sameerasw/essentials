@@ -2,6 +2,7 @@ package com.sameerasw.essentials.island.state
 
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.CompactPlacement
+import com.sameerasw.essentials.island.model.IslandChips
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.IslandStage
@@ -454,7 +455,11 @@ class IslandController(
             .flatMap { (source, items) ->
                 val visible = items
                     .filter { allowedByVisibilityRules(it.priorityGroup ?: source, it) }
-                    .map { item -> chipOverrides[item.priorityGroup ?: source]?.takeIf { it != item.chip }?.let(item::withChip) ?: item }
+                    .map { item ->
+                        val group = item.priorityGroup ?: source
+                        val chip = chipOverrides[group] ?: (item.chip || group in IslandChips.items)
+                        if (chip != item.chip) item.withChip(chip) else item
+                    }
                     .filter { !isUpdateOnly(source, it) || it.key in revealTimers || it.key == expandedKey }
                     .filter { includeBriefOnly || it.key == expandedKey || (it.priorityGroup ?: source) !in briefOnlySources }
                 val hideHere = hiddenPackage != null && hiddenSources?.contains(source) != false
@@ -694,7 +699,7 @@ class IslandController(
             }
             media?.icons?.firstOrNull()?.let { add(LiveEntry(it.key, it, media.soloIcons?.firstOrNull(), priority = items.values.firstOrNull { item -> item.sideBubble === media }?.effectivePriority ?: IslandPriority.MEDIA)) }
             chips.forEach { item ->
-                val (narrow, wide) = activityBubbleIcons(item) { onTap(item.key) }
+                val (narrow, wide) = activityBubbleIcons(item, chipsEnabled && item.chip) { onTap(item.key) }
                 add(LiveEntry(item.key, narrow, wide, item.priorityOverride != null || item.priority < 0, item.effectivePriority))
             }
         }
