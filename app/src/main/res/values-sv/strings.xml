@@ -745,9 +745,9 @@
     <string name="label_app_settings">App Settings</string>
     <string name="label_app_language">Language</string>
     <string name="label_haptic_feedback">Haptic Feedback</string>
-    <string name="label_updates">Updates</string>
-    <string name="label_auto_check_updates">Auto check for updates</string>
-    <string name="desc_auto_check_updates">Check for updates at app launch</string>
+    <string name="label_updates">Uppdateringar</string>
+    <string name="label_auto_check_updates">Auto uppdaterings kontroll</string>
+    <string name="desc_auto_check_updates">Sök efter uppdateringar vid app start</string>
     <string name="action_all_set">All Set</string>
     <string name="action_check_whats_new">Check What\'s New?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
@@ -1976,4 +1976,6 @@
     <string name="island_inline_peek_title">Använd inbyggd titt</string>
     <string name="island_inline_peek_info">Visar vissa aviseringar inuti ön utan att ta över de sekundära bubblorna eller så mycket plats.</string>
     <string name="settings_translations_section">Översättning</string>
+    <string name="label_notify_new_updates">Meddela vid ny uppdatering</string>
+    <string name="settings_section_customizations">Stilalternativ</string>
 </resources>
