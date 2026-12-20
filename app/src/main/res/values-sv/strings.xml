@@ -1885,7 +1885,7 @@
     <string name="island_brief_app_search_title">Svep nedåt på översikten för att söka efter appar</string>
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Sök appar</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">Textrullningshastighet</string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Uppdatering av klockappen</string>
     <string name="wear_update_action">Uppdatera klockan</string>
@@ -1987,4 +1987,7 @@
     <string name="settings_translate_mode">Översättningsläge</string>
     <string name="settings_section_permissions">Behörigheter</string>
     <string name="setting_privileged_mode_title">Åtkomst privilegium</string>
+    <string name="settings_genai_automation_title">Aktivera GenAI</string>
+    <string name="btn_export_config">Exportera konfig</string>
+    <string name="btn_import_config">Importera konfig</string>
 </resources>
