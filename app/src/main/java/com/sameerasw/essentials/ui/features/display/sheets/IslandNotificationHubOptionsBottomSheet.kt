@@ -93,6 +93,48 @@ fun IslandNotificationHubOptionsBottomSheet(
                     },
                     modifier = Modifier.highlight("island_notification_hub_options_island_notif_hub_group_apps"),
                 )
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_check_24,
+                    title = stringResource(R.string.island_notif_force_dismiss_on_open),
+                    isChecked = viewModel.isIslandNotifForceDismissOnOpen.value,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandNotifForceDismissOnOpen(it)
+                    },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_force_dismiss_on_open"),
+                )
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_person_24,
+                    title = stringResource(R.string.island_notif_hub_chat_pictures),
+                    isChecked = viewModel.isIslandNotifHubPreferChatPictures.value,
+                    enabled = !(viewModel.isIslandNotifThemedBubble.value && themedAppIcons),
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandNotifHubPreferChatPictures(it)
+                    },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_hub_chat_pictures"),
+                )
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_invert_colors_24,
+                    title = stringResource(R.string.island_notif_themed_bubble_title),
+                    description = if (themedAppIcons) null else stringResource(R.string.island_notif_themed_bubble_needs_themed_icons),
+                    isChecked = viewModel.isIslandNotifThemedBubble.value && themedAppIcons,
+                    enabled = themedAppIcons,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandNotifThemedBubble(it)
+                    },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_themed_bubble_title"),
+                )
+            }
+
+            TranslatableText(
+                stringResId = R.string.island_notif_shade_section,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+            RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
                 ConfigSliderItem(
                     title = stringResource(R.string.island_notif_dismiss_elasticity),
                     value = viewModel.islandNotifDismissElasticity.floatValue,
@@ -148,39 +190,6 @@ fun IslandNotificationHubOptionsBottomSheet(
                         viewModel.setIslandNotifDismissalUndo(it)
                     },
                     modifier = Modifier.highlight("island_notification_hub_options_island_notif_dismissal_undo"),
-                )
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_check_24,
-                    title = stringResource(R.string.island_notif_force_dismiss_on_open),
-                    isChecked = viewModel.isIslandNotifForceDismissOnOpen.value,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandNotifForceDismissOnOpen(it)
-                    },
-                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_force_dismiss_on_open"),
-                )
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_person_24,
-                    title = stringResource(R.string.island_notif_hub_chat_pictures),
-                    isChecked = viewModel.isIslandNotifHubPreferChatPictures.value,
-                    enabled = !(viewModel.isIslandNotifThemedBubble.value && themedAppIcons),
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandNotifHubPreferChatPictures(it)
-                    },
-                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_hub_chat_pictures"),
-                )
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_invert_colors_24,
-                    title = stringResource(R.string.island_notif_themed_bubble_title),
-                    description = if (themedAppIcons) null else stringResource(R.string.island_notif_themed_bubble_needs_themed_icons),
-                    isChecked = viewModel.isIslandNotifThemedBubble.value && themedAppIcons,
-                    enabled = themedAppIcons,
-                    onCheckedChange = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandNotifThemedBubble(it)
-                    },
-                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_themed_bubble_title"),
                 )
             }
 

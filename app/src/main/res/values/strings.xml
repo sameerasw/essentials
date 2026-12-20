@@ -3777,6 +3777,7 @@
     <string name="island_notif_hub_title">Notification Hub</string>
     <string name="island_notif_dismiss_elasticity">Dismiss elastic strength</string>
     <string name="island_notif_preview_lines_title">Preview lines</string>
+    <string name="island_notif_shade_section">Notification shade</string>
     <string name="island_notif_dismissal_undo">Dismissal undo</string>
     <string name="island_notif_tap_to_expand">Tap to expand</string>
     <string name="island_notif_summaries">Group summaries</string>
