@@ -2337,7 +2337,13 @@ private fun IslandRootContent(
                         .onSizeChanged {
                             target = it
                             layerSizes[layerKey] = it
-                            if (key.stage == IslandStage.Compact) compactSize = it
+                            if (key.stage == IslandStage.Compact) {
+                                compactSize = it
+                                if (dragCommitted && previewCompactSize[0] > 0) {
+                                    previewCompactSize[0] = it.width.coerceAtLeast(minSurfaceWidth)
+                                    previewCompactSize[1] = it.height
+                                }
+                            }
                         }
                         .graphicsLayer {
                             alpha = (if (pending) 0f else contentAlpha.value) * growGate(0.3f, 0.5f) *
