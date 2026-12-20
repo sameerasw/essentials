@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Kolla efter förreleaser</string>
     <string name="check_pre_releases_desc">Kan vara instabil</string>
     <string name="label_default_tab">Default tab</string>
-    <string name="label_toolbar">Customize toolbar</string>
+    <string name="label_toolbar">Stilisera verktygsrad</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -93,10 +93,10 @@
     <string name="flashlight_options_title">Ficklampa alternativ</string>
     <string name="flashlight_options_desc">Justera blekning och andra inställningar</string>
     <string name="setting_pitch_black_theme_title">Kolsvart tema</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
+    <string name="setting_app_color_title">App färg</string>
+    <string name="setting_use_system_font_title">Använd system font</string>
+    <string name="app_color_variant_soft">Mjuk</string>
+    <string name="app_color_variant_bright">Ljus</string>
     <string name="app_color_variant_neutral">Neutral</string>
     <string name="setting_pitch_black_theme_desc">Använd ren svart bakgrund i mörkt läge</string>
     <string name="settings_section_haptic">Haptisk feedback</string>
@@ -723,8 +723,8 @@
     <string name="label_settings">Inställningar</string>
     <string name="action_report_bug">Rapportera en bugg</string>
     <!-- Sentry Crash Reporting -->
-    <string name="sentry_report_mode_title">Crash reporting</string>
-    <string name="sentry_mode_off">Off</string>
+    <string name="sentry_report_mode_title">Kraschrapportering</string>
+    <string name="sentry_mode_off">Av</string>
     <string name="sentry_mode_auto">Auto</string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
     <string name="simulate_crash">Simulate crash</string>
@@ -743,7 +743,7 @@
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure some basic settings to get started.</string>
     <string name="label_app_settings">App Settings</string>
-    <string name="label_app_language">Language</string>
+    <string name="label_app_language">Språk</string>
     <string name="label_haptic_feedback">Haptic Feedback</string>
     <string name="label_updates">Uppdateringar</string>
     <string name="label_auto_check_updates">Auto uppdaterings kontroll</string>
@@ -1541,7 +1541,7 @@
     <string name="whats_new_apps_title">App Updates Migrated</string>
     <string name="whats_new_apps_desc">The Apps tab is now fully integrated into the Your Android feature, making it easier to manage all your app updates in one cohesive hub.</string>
     <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>
-    <string name="label_shake_for_help">Shake for help</string>
+    <string name="label_shake_for_help">Skaka för hjälp</string>
     <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
     <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
     <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>
@@ -1975,7 +1975,15 @@
     <string name="duo_shadow_title">Skugga</string>
     <string name="island_inline_peek_title">Använd inbyggd titt</string>
     <string name="island_inline_peek_info">Visar vissa aviseringar inuti ön utan att ta över de sekundära bubblorna eller så mycket plats.</string>
-    <string name="settings_translations_section">Översättning</string>
+    <string name="settings_translations_section">Översättningar</string>
     <string name="label_notify_new_updates">Meddela vid ny uppdatering</string>
     <string name="settings_section_customizations">Stilalternativ</string>
+    <string name="setting_app_icon_title">Appikon</string>
+    <string name="setting_app_icon_desc">Ändra hemskärmikonens stil</string>
+    <string name="haptic_mode_stronger">Tydligare</string>
+    <string name="settings_permissions_all">Alla behörigheter</string>
+    <string name="settings_section_more">Mer</string>
+    <string name="label_online_help_media">Online hjälpmedia</string>
+    <string name="settings_translate_mode">Översättningsläge</string>
+    <string name="settings_section_permissions">Behörigheter</string>
 </resources>
