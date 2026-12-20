@@ -56,8 +56,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
@@ -312,7 +314,8 @@ fun SnippetBottomSheet(
 ) {
     var keyword by remember { mutableStateOf(snippet?.keyword ?: "") }
     var title by remember { mutableStateOf(snippet?.title ?: "") }
-    var content by remember { mutableStateOf(snippet?.content ?: "") }
+    val initialContent = snippet?.content ?: ""
+    var content by remember { mutableStateOf(TextFieldValue(initialContent, TextRange(initialContent.length))) }
 
     val trimmedKeyword = keyword.trim()
     val hasWhitespace = keyword.any { it.isWhitespace() }
@@ -327,7 +330,7 @@ fun SnippetBottomSheet(
         isDuplicate -> stringResource(R.string.snippets_error_duplicate)
         else -> null
     }
-    val isSaveEnabled = errorMessage == null && trimmedKeyword.isNotEmpty() && content.isNotBlank()
+    val isSaveEnabled = errorMessage == null && trimmedKeyword.isNotEmpty() && content.text.isNotBlank()
 
     val view = LocalView.current
 
@@ -397,7 +400,11 @@ fun SnippetBottomSheet(
                         SuggestionChip(
                             onClick = {
                                 HapticUtil.performLightHaptic(view)
-                                content += variable
+                                val text = content.text
+                                val start = content.selection.min.coerceIn(0, text.length)
+                                val end = content.selection.max.coerceIn(start, text.length)
+                                val updated = text.substring(0, start) + variable + text.substring(end)
+                                content = TextFieldValue(updated, TextRange(start + variable.length))
                             },
                             label = {
                                 Text(
@@ -411,9 +418,9 @@ fun SnippetBottomSheet(
                 }
             }
 
-            if (content.contains("{{")) {
-                val preview = remember(content) {
-                    val resolved = SnippetVariableResolver.resolve(content)
+            if (content.text.contains("{{")) {
+                val preview = remember(content.text) {
+                    val resolved = SnippetVariableResolver.resolve(content.text)
                     val offset = resolved.cursorOffset
                     if (offset != null && offset in 0..resolved.text.length) {
                         resolved.text.substring(0, offset) + "|" + resolved.text.substring(offset)
@@ -463,7 +470,7 @@ fun SnippetBottomSheet(
                                 id = snippet?.id ?: UUID.randomUUID().toString(),
                                 keyword = trimmedKeyword,
                                 title = title.trim(),
-                                content = content,
+                                content = content.text,
                             ),
                         )
                     },
@@ -532,6 +539,49 @@ private fun SnippetPrefixPicker(
             }
         }
     }
+}
+
+@Composable
+private fun SnippetFieldCard(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    label: String,
+    placeholder: String,
+    singleLine: Boolean,
+    isFirst: Boolean,
+    isLast: Boolean,
+    modifier: Modifier = Modifier,
+    isError: Boolean = false,
+    supportingText: String? = null,
+) {
+    val shape = RoundedCornerShape(
+        topStart = if (isFirst) 24.dp else 4.dp,
+        topEnd = if (isFirst) 24.dp else 4.dp,
+        bottomStart = if (isLast) 24.dp else 4.dp,
+        bottomEnd = if (isLast) 24.dp else 4.dp,
+    )
+
+    TextField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier.fillMaxWidth().clip(shape),
+        label = { Text(label) },
+        placeholder = { Text(placeholder) },
+        isError = isError,
+        supportingText = supportingText?.let { { Text(it) } },
+        singleLine = singleLine,
+        minLines = if (singleLine) 1 else 3,
+        maxLines = if (singleLine) 1 else 6,
+        shape = shape,
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
+            errorContainerColor = MaterialTheme.colorScheme.surfaceBright,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+            errorIndicatorColor = Color.Transparent,
+        ),
+    )
 }
 
 @Composable
