@@ -106,7 +106,6 @@ private val OUTER_CORNER = 28.dp
 private val INNER_CORNER = 4.dp
 private val ITEM_GAP = 2.dp
 private val ICON_SIZE = 42.dp
-private const val PREVIEW_LINES = 2
 private const val SHELF_ICONS = 8
 private const val CARD_ALPHA = 0.80f
 private val DISMISS_DISTANCE = 104.dp
@@ -272,7 +271,7 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
                         }
                     } else {
                         Column {
-                            group.entries.take(PREVIEW_LINES).forEach { entry ->
+                            group.entries.take(IslandShade.previewLines).forEach { entry ->
                                 Text(
                                     text = buildAnnotatedString {
                                         withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(entry.title) }

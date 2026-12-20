@@ -57,6 +57,7 @@ object IslandShade {
     var backGesture by mutableStateOf<Float?>(null)
     var pull by mutableFloatStateOf(0f)
     var elasticity by mutableFloatStateOf(1f)
+    var previewLines by mutableIntStateOf(2)
     var undoCount by mutableIntStateOf(0)
     var tapToExpand by mutableStateOf(false)
     var host: IslandShadeHost? = null

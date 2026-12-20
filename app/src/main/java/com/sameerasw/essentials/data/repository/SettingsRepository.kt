@@ -1003,6 +1003,7 @@ class SettingsRepository(
         const val KEY_ISLAND_NOTIF_TAP_TO_EXPAND = "island_notif_tap_to_expand"
         const val KEY_ISLAND_NOTIF_DISMISSAL_UNDO = "island_notif_dismissal_undo"
         const val KEY_ISLAND_NOTIF_DISMISS_ELASTICITY = "island_notif_dismiss_elasticity"
+        const val KEY_ISLAND_NOTIF_PREVIEW_LINES = "island_notif_preview_lines"
         const val KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN = "island_notif_force_dismiss_on_open"
         const val ISLAND_NOTIF_HUB_ORDER_DYNAMIC = "dynamic"
         const val ISLAND_NOTIF_HUB_ORDER_PRIORITY = "priority"
@@ -5573,6 +5574,9 @@ class SettingsRepository(
 
     fun isIslandTapToOpenExpandedEnabled(): Boolean =
         getBoolean(KEY_ISLAND_TAP_TO_OPEN_EXPANDED, getBoolean(KEY_ISLAND_NOTIF_TAP_TO_OPEN, false))
+
+    fun getIslandNotifPreviewLines(): Int = getInt(KEY_ISLAND_NOTIF_PREVIEW_LINES, 2).coerceIn(1, 5)
+    fun setIslandNotifPreviewLines(lines: Int) = putInt(KEY_ISLAND_NOTIF_PREVIEW_LINES, lines.coerceIn(1, 5))
     fun setIslandTapToOpenExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_TAP_TO_OPEN_EXPANDED, enabled)
 
     fun isIslandOtpEnabled(): Boolean = getBoolean(KEY_ISLAND_OTP_ENABLED, false)

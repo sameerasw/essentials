@@ -106,6 +106,19 @@ fun IslandNotificationHubOptionsBottomSheet(
                     valueFormatter = { "%.0f%%".format(it * 100) },
                     modifier = Modifier.highlight("island_notification_hub_options_island_notif_dismiss_elasticity"),
                 )
+                ConfigSliderItem(
+                    title = stringResource(R.string.island_notif_preview_lines_title),
+                    value = viewModel.islandNotifPreviewLines.intValue.toFloat(),
+                    onValueChange = {
+                        HapticUtil.performSliderHaptic(view)
+                        viewModel.setIslandNotifPreviewLines(it.toInt())
+                    },
+                    valueRange = 1f..5f,
+                    increment = 1f,
+                    iconRes = R.drawable.rounded_format_size_24,
+                    valueFormatter = { "${it.toInt()}" },
+                    modifier = Modifier.highlight("island_notification_hub_options_island_notif_preview_lines"),
+                )
                 IconToggleItem(
                     iconRes = R.drawable.rounded_keyboard_arrow_down_24,
                     title = stringResource(R.string.island_notif_tap_to_expand),

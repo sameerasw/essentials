@@ -270,6 +270,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
         override fun onShadeOpened() {
             cancelTimers()
             IslandShade.elasticity = settings.getIslandNotifDismissElasticity()
+            IslandShade.previewLines = settings.getIslandNotifPreviewLines()
             IslandShade.tapToExpand = settings.isIslandNotifTapToExpandEnabled()
             IslandShade.groups = shadeGroups()
             openedWith = alerts.associate { it.key to it.timestamp }
@@ -391,6 +392,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
 
     private fun syncShade() {
         if (!IslandShade.isOpen) return
+        IslandShade.previewLines = settings.getIslandNotifPreviewLines()
         IslandShade.undoCount = alerts.count(::isHeld)
         if (alerts.isEmpty() || lockedOut()) {
             IslandShade.close()
