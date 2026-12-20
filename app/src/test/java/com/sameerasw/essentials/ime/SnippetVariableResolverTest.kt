@@ -62,4 +62,18 @@ class SnippetVariableResolverTest {
         assertEquals("2026-12-20", result.text)
         assertEquals(10, result.cursorOffset)
     }
+
+    @Test
+    fun multipleCursorMarkersUseFirstAndStripAll() {
+        val result = SnippetVariableResolver.resolve("Hello {{cursor}}world {{cursor}}!", fixedDate, Locale.US)
+        assertEquals("Hello world !", result.text)
+        assertEquals(6, result.cursorOffset)
+    }
+
+    @Test
+    fun emptyCustomFormatLeavesTokenUntouched() {
+        val result = SnippetVariableResolver.resolve("Today: {{date:}}", fixedDate, Locale.US)
+        assertEquals("Today: {{date:}}", result.text)
+        assertNull(result.cursorOffset)
+    }
 }
