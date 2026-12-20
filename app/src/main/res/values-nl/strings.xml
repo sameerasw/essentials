@@ -1848,7 +1848,7 @@
     <string name="island_mode_default">Default</string>
     <string name="island_launcher_mode_hide">Hide in launcher</string>
     <string name="island_launcher_mode_only">Only in launcher</string>
-    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_title">Rotatie</string>
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_provider_chip_title">Show as a chip</string>
@@ -1882,7 +1882,7 @@
     <string name="island_blur_check_layer">Vervaaglaag van het eiland wordt getekend</string>
     <string name="what_is_this">Wat is dit?</string>
     <string name="label_feature_designed_by">Designed by</string>
-    <string name="label_how_to_use">How to use</string>
+    <string name="label_how_to_use">Hoe werkt het</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
     <string name="notification_lighting_ripple_sparkle_title">Sprankel</string>
     <string name="notification_lighting_sweep_select_shapes_title">Kies Vormen</string>
@@ -2232,7 +2232,7 @@
     <string name="island_media_button_dislike_title">Dislike</string>
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
-    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="island_notif_expand_apps_title">Altijd uitklappen bij</string>
     <string name="diy_action_external_app">External app</string>
     <string name="diy_external_shortcut">Shortcut</string>
     <string name="diy_external_broadcast">Broadcast</string>
@@ -2255,7 +2255,7 @@
     <string name="island_section_compact_layout">Compact layout</string>
     <string name="diy_action_clear_recents">Clear recents</string>
     <string name="setting_force_mobile_layout_title">Force mobile layout</string>
-    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
+    <string name="island_notif_skip_chat_pictures_title">Verberg chat afbeeldingen bij</string>
     <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
@@ -2265,7 +2265,7 @@
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
-    <string name="island_live_order_priority">Priority</string>
+    <string name="island_live_order_priority">Prioriteit</string>
     <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
     <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
     <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
@@ -2309,4 +2309,32 @@
     <string name="island_travel_resume">Hervat</string>
     <string name="diy_wait_duration">Duur</string>
     <string name="duo_media_skip_apps_title">Kies apps om te negeren</string>
+    <string name="feat_text_snippets_title">Tekst Snippets</string>
+    <string name="about_desc_text_snippets">Maak snelkoppelingen die volledige zinnen, links of templates voor je typen wanneer je een trigger voorvoegsel (zoals ;, : of @@) of spatie typt.</string>
+    <string name="island_notif_hub_include_silent">Inclusief stille meldingen</string>
+    <string name="island_notif_hub_group_apps">Groepeer per app</string>
+    <string name="island_notif_force_dismiss_on_open">Forceer het sluiten van een melding bij openen</string>
+    <string name="island_notif_hub_chat_pictures">Geef voorkeur aan chat afbeeldingen</string>
+    <string name="island_notif_themed_bubble_title">App icoon kleur bubbels</string>
+    <string name="island_notif_shade_section">Meldingsvenster</string>
+    <string name="island_notif_dismiss_elasticity">Elastische kracht bij sluiten</string>
+    <string name="island_notif_preview_lines_title">Voorvertoningsregels</string>
+    <string name="island_notif_tap_to_expand">Klik om uit te klappen</string>
+    <string name="island_notif_summaries">Groepssamenvattingen</string>
+    <string name="island_notif_dismissal_undo">Sluiten ongedaan maken</string>
+    <string name="island_notif_hub_overflow_title">Meer meldingen indicator</string>
+    <string name="island_notif_hub_overflow_number">Getal</string>
+    <string name="island_notif_hub_overflow_dot">Stip</string>
+    <string name="island_notif_show_title">Toon meldingen</string>
+    <string name="island_time_chip_title">Toon in pil</string>
+    <string name="island_notif_hub_title">Meldingen Hub</string>
+    <string name="island_notif_hub_desc">Vervang de statusbalk meldingsiconen door het eiland</string>
+    <string name="island_notif_filter_apps_desc">Toon meldingen alleen van bepaalde apps</string>
+    <string name="island_notif_skip_silent_title">Negeer stille meldingen</string>
+    <string name="island_notif_skip_silent_desc">Negeer meldingen die geluidsloos zijn</string>
+    <string name="island_caffeinate_show_time_title">Toon tijd</string>
+    <string name="island_notif_follow_dnd_title">Volg Niet Storen</string>
+    <string name="island_notif_follow_dnd_desc">Verberg meldingen die door Niet Storen worden beïnvloed</string>
+    <string name="island_notif_section_in_island">In het eiland</string>
+    <string name="island_otp_enabled_title">Detecteer OTP codes</string>
 </resources>
