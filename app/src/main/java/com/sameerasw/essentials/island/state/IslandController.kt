@@ -572,7 +572,7 @@ class IslandController(
                 }
                 wrapped
             },
-        ).flipped()
+        ).flipped().let { if (paired) it.keepingSide(_state.value.arrangement) else it }
         val focusedKey = expandedKey ?: peekKey
         val stage = when {
             feedbackActive && !suppressed && expandedKey == null && peekKey == null -> IslandStage.Compact
@@ -604,6 +604,13 @@ class IslandController(
         IslandItemsState.publishPresence(itemsBySource, shownKeys)
         if (previous != stage) onStageChanged?.invoke(stage)
         onStateChanged?.invoke(_state.value)
+    }
+
+    // With a bubble on each side either side is balanced, so a lone cell stays put
+    private fun CompactArrangement.keepingSide(previous: CompactArrangement): CompactArrangement {
+        val lone = visibleItems.size == 1 && (before.isEmpty() || after.isEmpty())
+        val moved = before == previous.after && after == previous.before
+        return if (lone && moved) CompactArrangement(after, before, visibleItems) else this
     }
 
     private class LiveEntry(val key: String, val narrow: StackIcon, val wide: StackIcon?, val urgent: Boolean = false, val priority: Int = IslandPriority.DEFAULT)

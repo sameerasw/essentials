@@ -883,11 +883,6 @@ private fun IslandRootContent(
         motionSpring(Spring.DampingRatioNoBouncy, 300f),
         label = "splitBlend",
     )
-    val splitAmount by animateFloatAsState(
-        if (splitSides) 1f else 0f,
-        motionSpring(Spring.DampingRatioNoBouncy, 300f),
-        label = "splitAmount",
-    )
     val slackAnim = remember { Animatable(slackTarget.toFloat()) }
     LaunchedEffect(slackTarget) {
         if (inspection) slackAnim.snapTo(slackTarget.toFloat()) else slackAnim.animateTo(slackTarget.toFloat(), IslandMotion.smoothSpatial())
@@ -904,7 +899,9 @@ private fun IslandRootContent(
         }
         return maxOf(slotProgress(mainSlot), unbalancedShift) * slackAnim.value / 2f * balanceSign()
     }
-    fun restingShiftPx(): Float = unsplitShiftPx() * (1f - splitAmount.coerceIn(0f, 1f))
+    fun pairedProgress(): Float =
+        if (spec.splitBubbles && spec.growDirection == 0) minOf(slotProgress(mainSlot), slotProgress(splitSlot)) else 0f
+    fun restingShiftPx(): Float = unsplitShiftPx() * (1f - pairedProgress())
     val lineShift = remember { Animatable(0f) }
     val shiftHold = remember { FloatArray(1) }
     fun widthProgress(): Float = ((squash.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
