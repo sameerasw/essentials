@@ -349,7 +349,7 @@ fun CompactTemplate(
         val reserveLeft = (if (bubbleOnRight) 0 else hubReserve) + (if (splitOnRight) 0 else activityReserve)
         val reserveRight = (if (bubbleOnRight) hubReserve else 0) + (if (splitOnRight) activityReserve else 0)
         fun bodyLimit(limit: Int, taken: Int) = if (limit == Int.MAX_VALUE) limit else (limit - taken).coerceAtLeast(0)
-        val symmetric = spec.splitBubbles && centered && state.splitBubble != null
+        val symmetric = spec.splitBubbles && centered && state.splitBubble != null && state.sideBubble != null
         val roomLeft = bodyLimit(limitLeft, reserveLeft)
         val roomRight = bodyLimit(limitRight, reserveRight)
         val bodyLimitLeft = if (symmetric) minOf(roomLeft, roomRight) else roomLeft
@@ -445,13 +445,10 @@ fun CompactTemplate(
         val mirrored = maxOf(needLeft, needRight)
         val extent = if (spec.balanceCompact) bubble.extent().coerceAtLeast(0) else 0
         val splitProgress = splitBubble.progress().coerceIn(0f, 1f)
-        onSlack(if (symmetric) 0 else if (spec.balanceCompact) extent else needRight - needLeft)
-        val leftSide: Int
-        val rightSide: Int
-        if (symmetric) {
-            leftSide = mirrored.coerceAtMost(bodyLimitLeft)
-            rightSide = leftSide
-        } else if (spec.balanceCompact && splitProgress > 0.001f) {
+        onSlack(if (spec.balanceCompact) extent else if (symmetric) 0 else needRight - needLeft)
+        var leftSide: Int
+        var rightSide: Int
+        if (spec.balanceCompact && splitProgress > 0.001f) {
             val main = extent * bubble.progress().coerceIn(0f, 1f)
             val activity = splitBubble.extent().coerceAtLeast(0) * splitProgress
             val onLeft = main * (1f - side) + activity * (1f - splitSide)
@@ -467,6 +464,10 @@ fun CompactTemplate(
             leftSide = (mirrored + (balancedLeft - mirrored) * t).roundToInt().coerceAtMost(bodyLimitLeft)
             rightSide = (mirrored + (balancedRight - mirrored) * t).roundToInt().coerceAtMost(bodyLimitRight)
         }
+        // Eased by the bubbles themselves, so the island never snaps as the second one arrives or leaves
+        val paired = if (spec.splitBubbles && centered) minOf(bubble.progress(), splitProgress).coerceIn(0f, 1f) else 0f
+        leftSide = (leftSide + (mirrored.coerceAtMost(bodyLimitLeft) - leftSide) * paired).roundToInt()
+        rightSide = (rightSide + (mirrored.coerceAtMost(bodyLimitRight) - rightSide) * paired).roundToInt()
         onBaseWidth(minOf(mirrored, bodyLimitLeft, bodyLimitRight) * 2 + cameraSlot)
         onNeed(
             if (symmetric) mirrored else if (bubbleOnRight) needRight else needLeft,

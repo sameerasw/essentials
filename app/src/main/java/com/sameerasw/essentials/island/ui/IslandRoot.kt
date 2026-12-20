@@ -85,6 +85,9 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import com.sameerasw.essentials.island.plugins.brief.BriefCarouselItem
+import com.sameerasw.essentials.island.model.IslandShade
+import com.sameerasw.essentials.island.model.SideBubblePriority
+import com.sameerasw.essentials.island.plugins.notifications.NotificationsPlugin
 import com.sameerasw.essentials.island.plugins.brief.BriefMore
 import com.sameerasw.essentials.island.plugins.brief.BriefMoreRow
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
@@ -707,7 +710,7 @@ private fun IslandRootContent(
     val hasCompactCells = state.arrangement.before.isNotEmpty() || state.arrangement.after.isNotEmpty()
     val bubbleOnlyLayout = !hasCompactCells && spec.cameraPresence <= 0f
     val bubbleRight = spec.growDirection > 0 || (spec.growDirection == 0 && spec.bubbleOnRight)
-    val splitSides = spec.splitBubbles && spec.growDirection == 0 && state.splitBubble != null
+    val splitSides = spec.splitBubbles && spec.growDirection == 0 && state.splitBubble != null && state.sideBubble != null
 
     @Composable
     fun rememberBubbleSlot(
@@ -880,11 +883,6 @@ private fun IslandRootContent(
         motionSpring(Spring.DampingRatioNoBouncy, 300f),
         label = "splitBlend",
     )
-    val splitAmount by animateFloatAsState(
-        if (splitSides) 1f else 0f,
-        motionSpring(Spring.DampingRatioNoBouncy, 300f),
-        label = "splitAmount",
-    )
     val slackAnim = remember { Animatable(slackTarget.toFloat()) }
     LaunchedEffect(slackTarget) {
         if (inspection) slackAnim.snapTo(slackTarget.toFloat()) else slackAnim.animateTo(slackTarget.toFloat(), IslandMotion.smoothSpatial())
@@ -901,7 +899,9 @@ private fun IslandRootContent(
         }
         return maxOf(slotProgress(mainSlot), unbalancedShift) * slackAnim.value / 2f * balanceSign()
     }
-    fun restingShiftPx(): Float = unsplitShiftPx() * (1f - splitAmount.coerceIn(0f, 1f))
+    fun pairedProgress(): Float =
+        if (spec.splitBubbles && spec.growDirection == 0) minOf(slotProgress(mainSlot), slotProgress(splitSlot)) else 0f
+    fun restingShiftPx(): Float = unsplitShiftPx() * (1f - pairedProgress())
     val lineShift = remember { Animatable(0f) }
     val shiftHold = remember { FloatArray(1) }
     fun widthProgress(): Float = ((squash.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
@@ -1152,6 +1152,16 @@ private fun IslandRootContent(
         onTargetBoundsChanged(bounds)
     }
 
+    LaunchedEffect(stage) {
+        if (stage == IslandStage.Expanded) IslandShade.close()
+    }
+    val gulp = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        snapshotFlow { !IslandShade.isOpen && IslandShade.pull >= GULP_AT }.collect { swallowed ->
+            if (swallowed) launch { gulp.animateTo(0f, motionSpring(0.32f, 420f), initialVelocity = GULP_VELOCITY) }
+        }
+    }
+
     val queuePresence = animateFloatAsState(if (queueShown) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "queuePresence")
     val queueBond = remember {
         LiquidBond("queue", presence = {
@@ -1347,6 +1357,17 @@ private fun IslandRootContent(
                             onClearAll = if (foreignStack.isNotEmpty()) foreignStackOwner?.onClearAll else focusedItem?.onClearAll,
                             onSnoozeAll = if (foreignStack.isNotEmpty()) null else focusedItem?.onSnoozeAll,
                             onInteraction = actions::onInteraction,
+                            onExpandAll = if (
+                                stage == IslandStage.Expanded &&
+                                (foreignStackOwner?.key ?: focusedItem?.key) == NotificationsPlugin.ITEM_KEY
+                            ) {
+                                {
+                                    IslandShade.open(surfaceTopPx - edgeShift.floatValue + liveSurfaceHeight.intValue + pillGapPx)
+                                    actions.onCollapse()
+                                }
+                            } else {
+                                null
+                            },
                             modifier = modifier,
                         )
                     }
@@ -1447,6 +1468,7 @@ private fun IslandRootContent(
                     shadowIn.animateTo(if (settled) 1f else 0f, motionTween(durationMillis = if (settled) 1200 else 150))
                 }
                 val liveBubble by rememberUpdatedState(bubbleData)
+                val hold = remember { Animatable(0f) }
                 LaunchedEffect(bubbleData) { if (dragX.value != 0f) dragX.snapTo(0f) }
                 val bubbleBond = remember {
                     LiquidBond(slot.id, presence = {
@@ -1533,6 +1555,37 @@ private fun IslandRootContent(
                                 if (dismissPull.value >= DISMISS_TUCKED) alpha = 0f
                             }
                             .pillShadow(spec, { shadowAccent }, { shadowFactor.value * shadowPresence() }, { shadowIntensity.value * shadowIn.value })
+                            // Watched before the icons see it, so the hold works anywhere on the bubble
+                            .pointerInput(Unit) {
+                                awaitEachGesture {
+                                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                                    if (liveBubble.priority != SideBubblePriority.NOTIFICATION || IslandShade.host == null) {
+                                        return@awaitEachGesture
+                                    }
+                                    var opened = false
+                                    val holding = scope.launch {
+                                        delay(HOLD_DELAY_MS)
+                                        IslandHaptics.holdRumbleStart(context, HOLD_MS.toLong())
+                                        hold.animateTo(1f, motionTween(HOLD_MS, easing = FastOutSlowInEasing))
+                                        opened = true
+                                        IslandHaptics.holdRumbleStop(context)
+                                        IslandHaptics.longPress(context)
+                                        IslandShade.open((surfaceTopPx + bubbleSizePx).toFloat())
+                                        hold.animateTo(0f, IslandMotion.expressiveDefaultSpatial())
+                                    }
+                                    while (true) {
+                                        val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
+                                        if (opened) change.consume()
+                                        if (!change.pressed) break
+                                        if (!opened && (change.position - down.position).getDistance() > viewConfiguration.touchSlop) break
+                                    }
+                                    if (!opened) {
+                                        holding.cancel()
+                                        IslandHaptics.holdRumbleStop(context)
+                                        scope.launch { hold.animateTo(0f, IslandMotion.expressiveFastSpatial()) }
+                                    }
+                                }
+                            }
                             .pointerInput(Unit) {
                                 detectTapGestures {
                                     IslandHaptics.tap(context)
@@ -1630,6 +1683,15 @@ private fun IslandRootContent(
                             },
                     )
                     }
+                    if (hold.value > 0f) {
+                        Box(
+                            Modifier.offset {
+                                IntOffset(pulledBubbleX(slot, liveBubbleX(slot, visibleWidth())), surfaceTopPx - (surfaceTopPx * bond + hideLift()).roundToInt())
+                            },
+                        ) {
+                            ShadeHoldPill({ hold.value }, { slot.widthLive() }, spec.compactHeight)
+                        }
+                    }
                 }
             }
         }
@@ -1668,6 +1730,7 @@ private fun IslandRootContent(
                 }
                 .offset { IntOffset(shake.value.roundToInt(), (-edgeShift.floatValue - surfaceTopPx * bond - hideLift()).roundToInt()) }
                 .compactJelly(jelly, jellyRangePx)
+                .islandSwallow { gulp.value }
                 .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f)) {
                     dismissPull.value <= 0f && (squash.value <= 0f || currentState.stage == IslandStage.Hidden)
                 }
@@ -1725,6 +1788,7 @@ private fun IslandRootContent(
                         -spread, -spread + dy, reach + spread, size.height + spread + dy, r, r, pulsePaint,
                     )
                 }
+                .liquidNecks(liquidField)
                 .graphicsLayer {
                     alpha = (if (visible) 1f else 0f) * (1f - if (bubbleOnlyLayout) bubblesProgress() else 0f)
                     // Corner follows the live height so it can never outrun the size animation.
@@ -2418,7 +2482,6 @@ private fun IslandRootContent(
             }
             }
         }
-        LiquidNecksAbove(liquidField)
         if (showCameraRing) {
             val ringColor = com.sameerasw.essentials.island.ui.components.islandAccent()
             Canvas(Modifier.fillMaxSize()) {
@@ -2455,6 +2518,10 @@ private fun IslandRootContent(
 }
 
 private const val BOND_DELAY_MS = 3000L
+private const val GULP_AT = 0.86f
+private const val HOLD_DELAY_MS = 120L
+private const val HOLD_MS = 420
+private const val GULP_VELOCITY = 13f
 private const val ANIMATION_STEPS = 12
 
 @Composable
