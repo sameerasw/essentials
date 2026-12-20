@@ -55,7 +55,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.asImageBitmap
@@ -106,10 +105,10 @@ import kotlin.math.roundToInt
 private val OUTER_CORNER = 28.dp
 private val INNER_CORNER = 4.dp
 private val ITEM_GAP = 2.dp
-private val ICON_SIZE = 36.dp
+private val ICON_SIZE = 42.dp
 private const val PREVIEW_LINES = 2
 private const val SHELF_ICONS = 8
-private const val CARD_ALPHA = 0.85f
+private const val CARD_ALPHA = 0.80f
 private val DISMISS_DISTANCE = 104.dp
 private val RUMBLE_DEAD_ZONE = 3.dp
 private val SHELF_SLOT = 32.dp
@@ -177,7 +176,7 @@ private fun ShadeIcon(entry: ShadeEntry) {
                     .align(Alignment.BottomEnd)
                     .size(18.dp)
                     .clip(CircleShape)
-                    .background(Color.Black),
+                    .background(MaterialTheme.colorScheme.surfaceContainerLowest),
                 contentAlignment = Alignment.Center,
             ) { badge(16.dp) }
         }
