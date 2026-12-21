@@ -331,9 +331,14 @@ fun SettingsContent(
             try {
                 context.contentResolver.openInputStream(uri)?.use { inputStream ->
                     if (viewModel.importConfigs(context, inputStream, keepPrefs)) {
-                        Toast
-                            .makeText(context, context.getString(R.string.settings_config_imported), Toast.LENGTH_SHORT)
-                            .show()
+                        val pendingTiles = viewModel.pendingQsTiles.value.size
+                        val message =
+                            if (pendingTiles > 0) {
+                                context.resources.getQuantityString(R.plurals.settings_config_imported_tiles, pendingTiles, pendingTiles)
+                            } else {
+                                context.getString(R.string.settings_config_imported)
+                            }
+                        Toast.makeText(context, message, if (pendingTiles > 0) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
                     } else {
                         Toast
                             .makeText(context, context.getString(R.string.settings_config_import_failed), Toast.LENGTH_SHORT)
