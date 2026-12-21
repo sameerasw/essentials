@@ -114,6 +114,9 @@
             <action android:name="com.sameerasw.island.PROVIDER" />
         </intent>
         <intent>
+            <action android:name="com.sameerasw.essentials.action.SHORTEN_LINK" />
+        </intent>
+        <intent>
             <action android:name="com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG" />
         </intent>
         <intent>
@@ -374,6 +377,13 @@
             android:exported="false"
             android:label="@string/tab_app_updates_title"
             android:theme="@style/Theme.Essentials"></activity>
+        <activity
+            android:name=".ui.activities.LinkShortenerSheetActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Essentials.Translucent"></activity>
         <activity
             android:name=".ui.activities.ColorPickerActivity"
             android:excludeFromRecents="true"
@@ -1812,24 +1822,6 @@
                 android:value="android.service.quicksettings.CATEGORY_UTILITIES" />
         </service>
 
-        <service
-            android:name=".services.tiles.UrlShortenerTileService"
-            android:exported="true"
-            android:icon="@drawable/rounded_link_24"
-            android:label="@string/tile_url_shortener"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.service.quicksettings.ACTION_QS_TILE_PREFERENCES"
-                android:value="com.sameerasw.essentials.ui.activities.QSPreferencesActivity" />
-            <meta-data
-                android:name="android.service.quicksettings.TILE_CATEGORY"
-                android:value="android.service.quicksettings.CATEGORY_UTILITIES" />
-        </service>
-
         <provider
             android:name=".external.ExternalControlProvider"
             android:authorities="${applicationId}.external"
@@ -1857,10 +1849,6 @@
                 <action android:name="android.intent.action.NEW_OUTGOING_CALL" />
             </intent-filter>
         </receiver>
-
-        <receiver
-            android:name=".receivers.UrlShortenerActionReceiver"
-            android:exported="false" />
 
         <receiver
             android:name=".receivers.ScreenshotCleanupActionReceiver"

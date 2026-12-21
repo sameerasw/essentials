@@ -214,7 +214,7 @@ private fun FeatureSettingsContent(
     val highlightSetting = route.highlightSetting
     val activity = LocalContext.current.findFragmentActivity()
 
-    if (featureId == "Link actions" || featureId == "URL Shortener") {
+    if (featureId == "Link actions") {
         val viewModel: MainViewModel = viewModel()
         val context = LocalContext.current
         LaunchedEffect(Unit) {
@@ -225,8 +225,6 @@ private fun FeatureSettingsContent(
             onFinish = onBack,
             modifier = Modifier.fillMaxSize(),
             demo = false,
-            initialTab = if (featureId == "URL Shortener") 2 else 0,
-            initialOpenShorten = featureId == "URL Shortener",
         )
         return
     }

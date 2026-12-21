@@ -2016,4 +2016,9 @@
     <string name="duo_shadow_title">陰影</string>
     <string name="island_inline_peek_title">使用內嵌預覽</string>
     <string name="island_inline_peek_info">在動態島內顯示部分提醒，不會佔用次要泡泡，也不會佔據太多空間。</string>
+    <string name="feat_link_shorteners_title">Link shorteners</string>
+    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
+    <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
+    <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
+    <string name="link_shorteners_get">Get the app</string>
 </resources>
