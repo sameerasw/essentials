@@ -20,13 +20,20 @@ object IslandMotion {
     private const val LIQUID_PACE = 1.35f
     val liquidSpeed get() = speed * LIQUID_PACE
 
+    @Volatile
+    var systemScale = 1f
+
     fun scaled(ms: Int) = (ms / speed).toInt()
+
+    fun wall(ms: Int) = (ms * systemScale / speed).toInt()
+
+    fun wall(ms: Long) = (ms * systemScale / speed).toLong()
 
     const val DAMPING = 0.86f
     const val STIFFNESS = 260f
 
     private const val EXPAND_MS_BASE = 460
-    val EXPAND_MS get() = scaled(EXPAND_MS_BASE)
+    val EXPAND_MS get() = wall(EXPAND_MS_BASE)
     private const val SIZE_DAMPING = 0.84f
     private const val SIZE_STIFFNESS = 380f
     val size: FiniteAnimationSpec<IntSize> get() = motionSpring(SIZE_DAMPING, SIZE_STIFFNESS, IntSize(1, 1))
@@ -35,12 +42,12 @@ object IslandMotion {
     const val COMPACT_DAMPING = 0.78f
     const val COMPACT_STIFFNESS = 230f
     private const val COMPACT_MS_BASE = 380
-    val COMPACT_MS get() = scaled(COMPACT_MS_BASE)
+    val COMPACT_MS get() = wall(COMPACT_MS_BASE)
     val compactSize: FiniteAnimationSpec<IntSize> get() = motionSpring(0.9f, 520f, IntSize(1, 1))
     val compactOffset: FiniteAnimationSpec<IntOffset> get() = motionSpring(0.9f, 520f, IntOffset(1, 1))
     fun <T> compactFloat(): FiniteAnimationSpec<T> = motionSpring(COMPACT_DAMPING, COMPACT_STIFFNESS)
     private const val COLLAPSE_MS_BASE = 480
-    val COLLAPSE_MS get() = scaled(COLLAPSE_MS_BASE)
+    val COLLAPSE_MS get() = wall(COLLAPSE_MS_BASE)
     val collapseSize: FiniteAnimationSpec<IntSize> get() = motionSpring(Spring.DampingRatioNoBouncy, 240f, IntSize(1, 1))
     val offset: FiniteAnimationSpec<IntOffset> get() = motionSpring(Spring.DampingRatioNoBouncy, 300f, IntOffset(1, 1))
     fun <T> float(): FiniteAnimationSpec<T> = motionSpring(DAMPING, STIFFNESS)
@@ -50,17 +57,17 @@ object IslandMotion {
     fun collapseCommit(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 130f)
 
     private const val HIDE_BUBBLE_MS_BASE = 460
-    val HIDE_BUBBLE_MS get() = scaled(HIDE_BUBBLE_MS_BASE)
+    val HIDE_BUBBLE_MS get() = wall(HIDE_BUBBLE_MS_BASE)
     fun hideBubble(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 220f)
     fun <T> showBubble(): FiniteAnimationSpec<T> = motionSpring(Spring.DampingRatioNoBouncy, 160f)
 
     fun splitBubble(): FiniteAnimationSpec<Float> = motionSpring(0.72f, 150f * LIQUID_PACE * LIQUID_PACE)
 
     private const val BUBBLE_POP_DELAY_MS_BASE = 75
-    val BUBBLE_POP_DELAY_MS get() = scaled(BUBBLE_POP_DELAY_MS_BASE)
+    val BUBBLE_POP_DELAY_MS get() = wall(BUBBLE_POP_DELAY_MS_BASE)
 
     private const val SQUASH_MS_BASE = 560
-    val SQUASH_MS get() = scaled(SQUASH_MS_BASE)
+    val SQUASH_MS get() = wall(SQUASH_MS_BASE)
     fun squash(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 380f)
 
     fun release(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 380f)

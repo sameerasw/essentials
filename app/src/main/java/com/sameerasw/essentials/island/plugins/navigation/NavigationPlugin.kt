@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.island.plugins.navigation
 
+import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
 import androidx.compose.material3.MaterialTheme
@@ -58,7 +59,7 @@ class NavigationPlugin : BaseIslandPlugin() {
         if (c.focusedKey() != ITEM_KEY || c.currentStage() != IslandStage.Expanded) return@Runnable
         c.request(PluginRequest.Collapse(ITEM_KEY))
         if (settings.isIslandNavigationPeekAfterExpandEnabled() && settings.isIslandLineStageEnabled()) {
-            c.mainHandler.postDelayed(peekAfterCollapse, COLLAPSE_ANIM_MS)
+            c.mainHandler.postDelayed(peekAfterCollapse, IslandMotion.wall(COLLAPSE_ANIM_MS))
         }
     }
 
