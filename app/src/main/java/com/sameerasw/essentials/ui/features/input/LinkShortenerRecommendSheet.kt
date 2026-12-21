@@ -44,6 +44,7 @@ const val RECOMMENDED_SHORTENER_URL = "https://github.com/Balajitechlabs/btl-lin
 fun LinkShortenerRecommendSheet(
     onDismissRequest: () -> Unit,
     apps: List<LinkShortenerApps.App> = emptyList(),
+    link: String? = null,
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -116,7 +117,11 @@ fun LinkShortenerRecommendSheet(
                                 )
                             },
                             onClick = {
-                                LinkShortenerApps.open(context, app.packageName)
+                                if (link != null) {
+                                    LinkShortenerApps.send(context, app.packageName, link)
+                                } else {
+                                    LinkShortenerApps.open(context, app.packageName)
+                                }
                                 onDismissRequest()
                             },
                         )

@@ -1585,8 +1585,6 @@
     <string name="settings_translate_mode_desc">Mantieni premuto un testo qualsiasi per tradurre e contribuire alla comunità</string>
     <string name="settings_genai_automation_title">Abilità GenAI</string>
     <string name="qs_secure_sensitive_tiles_desc">Richiedi lo sblocco prima di attivare i riquadri QS sensibili mentre sono bloccati</string>
-    <string name="tile_url_shortener">Accorcia URL</string>
-    <string name="tile_url_shortener_subtitle">Accorcia Appunti</string>
     <string name="feat_standby_apps_desc">Ottimizza attività delle app in background</string>
     <string name="feat_power_saving_desc">Configura le policies del risparmio energetico</string>
     <string name="feat_notification_snoozing_title">Posticipa le notifiche</string>

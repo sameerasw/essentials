@@ -50,7 +50,6 @@ import com.sameerasw.essentials.services.tiles.SoundModeTileService
 import com.sameerasw.essentials.services.tiles.StayAwakeTileService
 import com.sameerasw.essentials.services.tiles.TapToWakeTileService
 import com.sameerasw.essentials.services.tiles.UiBlurTileService
-import com.sameerasw.essentials.services.tiles.UrlShortenerTileService
 import com.sameerasw.essentials.services.tiles.UsbDebuggingTileService
 import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.essentials.utils.PermissionUtils
@@ -412,14 +411,6 @@ object QSTileRegistry {
                 listOf("WRITE_SECURE_SETTINGS"),
                 R.string.feat_shut_up_desc,
                 R.string.cat_privacy,
-            ),
-            QSTileInfo(
-                R.string.tile_url_shortener,
-                R.drawable.rounded_link_24,
-                UrlShortenerTileService::class.java,
-                emptyList(),
-                R.string.tile_url_shortener_subtitle,
-                R.string.cat_utils,
             ),
         )
 

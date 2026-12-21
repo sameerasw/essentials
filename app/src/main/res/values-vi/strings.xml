@@ -1992,8 +1992,6 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="about_desc_heads_up_notifications">Hiển thị hoặc ẩn thông báo bật lên của hệ thống.
 
 Khi ẩn, thông báo vẫn sẽ đến âm thầm trong vùng làm mờ mà không làm ảnh hưởng đến màn hình của bạn.</string>
-    <string name="tile_url_shortener">Thu gọn URL</string>
-    <string name="tile_url_shortener_subtitle">Thu gọn bảng nhớ tạm</string>
     <string name="tile_heads_up_notifications">Thông báo quan trọng</string>
     <string name="screen_locked_disable_notification_interactions_title">Vô hiệu hóa tương tác thông báo</string>
     <string name="screen_locked_disable_notification_interactions_desc">Chặn việc kéo thanh thông báo và Cài đặt nhanh xuống khi đang ở chế độ khóa màn hình</string>

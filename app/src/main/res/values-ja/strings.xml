@@ -2559,23 +2559,6 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="shorten_root_button">短縮化</string>
     <string name="link_preview_show_preview">リンクのプレビューを表示</string>
     <string name="link_preview_show_images">画像を表示</string>
-    <string name="shorten_history_empty_title">短縮したリンクはありません</string>
-    <string name="shorten_history_empty_desc">短縮したリンクは、迅速な共有とQRコードアクセス用にここに保存されます。</string>
-    <string name="shorten_expiry_label">リンクの有効期限</string>
-    <string name="shorten_custom_alias_label">カスタムエイリアス (任意)</string>
-    <string name="shorten_custom_alias_hint">例：ポートフォリオ、夏のセール</string>
-    <string name="shorten_passcode_label">パスコード保護 (任意)</string>
-    <string name="shorten_passcode_hint">例：1234 または secret</string>
-    <string name="shorten_url_title">リンクを短縮</string>
-    <string name="shorten_settings_title">短縮化の設定</string>
-    <string name="shorten_settings_custom_domain_title">カスタムドメイン</string>
-    <string name="shorten_settings_custom_domain_desc">個人用短縮サービスエッジエンドポイントを設定</string>
-    <string name="shorten_settings_auto_copy_title">リンクを自動でコピー</string>
-    <string name="shorten_settings_auto_copy_desc">生成された短縮リンクを自動的にクリップボードにコピーします</string>
-    <string name="shorten_settings_auto_strip_title">ストリップトラッキング</string>
-    <string name="shorten_settings_auto_strip_desc">マーケティング、テレメトリ、トラッキングパラメータをクリーンアップ</string>
-    <string name="shorten_settings_notification_title">アクション通知</string>
-    <string name="shorten_settings_notification_desc">通知にクイックコピーと共有ボタンを表示する</string>
     <string name="link_edit_title">リンクを編集</string>
     <string name="keyboard_user_dictionary_title">ユーザー辞書 (ワード学習)</string>
     <string name="keyboard_manage_learned_words">ワード学習を管理</string>
@@ -2596,7 +2579,6 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="tile_haptics">感触</string>
     <string name="tile_restart_systemui">システムUIを再起動</string>
     <string name="tile_default_launcher">デフォルトのランチャー</string>
-    <string name="tile_url_shortener">URLを短縮</string>
     <string name="tile_data_sim">データSIM</string>
     <string name="tile_lock">ロック</string>
     <string name="about_desc_heads_up_notifications">システムのヘッドアップ通知ポップアップを表示または非表示にします。
@@ -2604,7 +2586,6 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
 非表示にした場合でも、通知は画面上にポップアップすることなく、静かにシェードに表示されます。</string>
     <string name="about_desc_haptics">システムの振動とタッチフィードバックを同時に切り替えます。システム設定の変更権限が必要です。</string>
     <string name="about_desc_default_launcher">クイック設定タイルから、システムのデフォルトのホーム画面ピッカーを開きます。</string>
-    <string name="tile_url_shortener_subtitle">クリップボードのリンクを短縮</string>
     <string name="about_desc_duo_tile">クイック設定からDuoカメラのリングオーバーレイをオンまたはオフにします。</string>
     <string name="about_desc_island_tile">クイック設定から Island 通知オーバーレイのオン/オフを切り替えます。</string>
     <string name="about_desc_data_sim">モバイルデータを次のアクティブなSIMに切り替えます。電話の状態を読み取る権限とShizukuまたはrootが必要です。選択したSIMはモバイルデータも有効になっています。</string>

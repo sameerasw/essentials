@@ -2689,7 +2689,6 @@
     <string name="island_notif_themed_bubble_title">Цветные пузыри иконки приложения </string>
     <string name="perm_local_network_title">Доступ к локальной сети </string>
     <string name="perm_sensitive_notifications_title">Прочтитать чувствительные уведомления </string>
-    <string name="tile_url_shortener">Сокращение URL </string>
     <string name="feat_text_snippets_desc">Расширить текст</string>
     <string name="about_desc_text_snippets">Создавайте настраиваемые ярлыки, которые расширяются до полных фраз, ссылок или шаблонов, когда вы вводите префикс триггера (например;, : или @) или нажимаете пробел. </string>
     <string name="pixel_searchbar_tap_action">Действие при нажатии</string>

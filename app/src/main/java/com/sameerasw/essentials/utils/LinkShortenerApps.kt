@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.net.Uri
 import androidx.core.graphics.drawable.toBitmap
 
 object LinkShortenerApps {
@@ -33,7 +34,7 @@ object LinkShortenerApps {
     }
 
     fun send(context: Context, packageName: String, url: String): Boolean {
-        val clean = outgoing(context, url) ?: return false
+        val clean = outgoing(url) ?: return false
         val intent = Intent(ACTION)
             .setPackage(packageName)
             .putExtra(Intent.EXTRA_TEXT, clean)
@@ -56,14 +57,32 @@ object LinkShortenerApps {
         }
     }
 
-    private fun outgoing(context: Context, url: String): String? {
+    private fun outgoing(url: String): String? {
         val trimmed = url.trim()
         if (!trimmed.startsWith("http://", true) && !trimmed.startsWith("https://", true)) return null
         if (trimmed.any { it.isISOControl() }) return null
-        return if (UrlShortener.isAutoStripTrackingEnabled(context)) {
-            UrlShortener.cleanTrackingParameters(trimmed)
-        } else {
-            trimmed
-        }
+        return stripTracking(trimmed)
     }
+
+    private fun stripTracking(url: String): String =
+        try {
+            val uri = Uri.parse(url)
+            val builder = uri.buildUpon().clearQuery()
+            for (param in uri.queryParameterNames) {
+                if (param.lowercase() !in TRACKING_KEYS) {
+                    for (value in uri.getQueryParameters(param)) {
+                        builder.appendQueryParameter(param, value)
+                    }
+                }
+            }
+            builder.build().toString()
+        } catch (_: Exception) {
+            url
+        }
+
+    private val TRACKING_KEYS = setOf(
+        "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+        "fbclid", "gclid", "dclid", "igshid", "si", "ref", "ref_src", "feature",
+        "_ga", "_gl", "mc_cid", "mc_eid", "yclid", "mkt_tok", "trk",
+    )
 }
