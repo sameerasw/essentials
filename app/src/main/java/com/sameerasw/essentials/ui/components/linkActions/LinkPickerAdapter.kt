@@ -635,13 +635,15 @@ fun LinkPickerScreen(
                                         showQrSheet = true
                                     },
                                 ),
-                                LinkActionItem(
-                                    titleRes = R.string.shorten_root_button,
-                                    iconRes = R.drawable.rounded_smart_button_24,
-                                    onClick = {
-                                        showShortenSheet = true
-                                    },
-                                ),
+                                if (LinkShortenerApps.enabled) {
+                                    LinkActionItem(
+                                        titleRes = R.string.shorten_root_button,
+                                        iconRes = R.drawable.rounded_smart_button_24,
+                                        onClick = {
+                                            showShortenSheet = true
+                                        },
+                                    )
+                                } else null,
                                 LinkActionItem(
                                     titleRes = R.string.label_settings,
                                     iconRes = R.drawable.rounded_settings_24,

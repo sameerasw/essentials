@@ -119,7 +119,7 @@ fun FloatingWithContent(
     var qrContentUri by remember { mutableStateOf(uri.toString()) }
 
     val isFloatingSupported = remember { WindowingUtils.isFloatingModeSupported(context) }
-    val shortenerApps = remember { LinkShortenerApps.installed(context) }
+    val shortenerApps = remember { if (LinkShortenerApps.enabled) LinkShortenerApps.installed(context) else emptyList() }
     var showRecommendSheet by remember { mutableStateOf(false) }
 
     Column(
@@ -171,7 +171,7 @@ fun FloatingWithContent(
                 },
             )
 
-            if (shortenerApps.isEmpty()) {
+            if (LinkShortenerApps.enabled && shortenerApps.isEmpty()) {
                 IconToggleItem(
                     title = stringResource(R.string.app_btl_link),
                     iconRes = R.drawable.rounded_smart_button_24,

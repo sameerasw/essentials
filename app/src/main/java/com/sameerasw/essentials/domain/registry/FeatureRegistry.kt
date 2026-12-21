@@ -22,6 +22,7 @@ import android.content.Intent
 import android.os.Build
 import com.sameerasw.essentials.EssentialsApp
 import com.sameerasw.essentials.FeatureSettingsActivity
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.controller.CaffeinateController
@@ -3446,5 +3447,5 @@ object FeatureRegistry {
                     enabled: Boolean,
                 ) = viewModel.toggleLockdownMode()
             },
-        )
+        ).filter { it.id != "Link shorteners" || BuildConfig.LINK_SHORTENER_ENABLED }
 }

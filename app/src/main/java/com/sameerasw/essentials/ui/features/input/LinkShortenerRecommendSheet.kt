@@ -37,7 +37,7 @@ import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.LinkShortenerApps
 
-const val RECOMMENDED_SHORTENER_URL = "https://github.com/Balajitechlabs/btl-link"
+const val RECOMMENDED_SHORTENER_URL = "https://github.com/balajitechlabs/btl-link-app"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -7,9 +7,12 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.core.graphics.drawable.toBitmap
+import com.sameerasw.essentials.BuildConfig
 
 object LinkShortenerApps {
     const val ACTION = "com.sameerasw.essentials.action.SHORTEN_LINK"
+
+    val enabled: Boolean get() = BuildConfig.LINK_SHORTENER_ENABLED
 
     data class App(
         val packageName: String,
