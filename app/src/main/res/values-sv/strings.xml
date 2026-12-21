@@ -25,12 +25,12 @@
     <string name="action_customize">Customize</string>
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
-    <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
+    <string name="modes_none_active">Inget aktivt</string>
+    <string name="tab_modes">Lägen</string>
     <string name="modes_active_count">%1$d active</string>
-    <string name="modes_empty">No modes yet</string>
+    <string name="modes_empty">Inga lägen än</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
-    <string name="action_new_mode">New mode</string>
+    <string name="action_new_mode">Nytt läge</string>
     <string name="mode_editor_edit_title">Edit mode</string>
     <string name="mode_name_hint">Mode name</string>
     <string name="mode_system_settings">Open in system settings</string>
@@ -474,7 +474,7 @@
     <string name="feat_link_actions_desc">Hantera länkar med flera appar</string>
     <string name="feat_snooze_notifications_title">Snooze systemaviseringar</string>
     <string name="feat_snooze_notifications_desc">Snooze beständiga aviseringar</string>
-    <string name="feat_qs_tiles_title">Snabbinställningar brickor</string>
+    <string name="feat_qs_tiles_title">Snabbinställningsbrickor</string>
     <string name="feat_qs_tiles_desc">Visa alla</string>
     <string name="feat_button_remap_title">Ommapning av knapp</string>
     <string name="feat_button_remap_desc">Mappa om hårdvaruknappåtgärder</string>
@@ -1273,11 +1273,11 @@
     <string name="feat_input_actions_title">Input och åtgärder</string>
     <string name="feat_input_actions_desc">Styr din enhet med lätthet</string>
     <string name="feat_widgets_title">Widgets</string>
-    <string name="feat_widgets_desc">En blick på din startskärm</string>
-    <string name="feat_display_visuals_title">Visa</string>
-    <string name="feat_display_visuals_desc">Visuals för att förbättra din upplevelse</string>
-    <string name="feat_watch_title">Titta</string>
-    <string name="feat_watch_desc">Integrationer med WearOS</string>
+    <string name="feat_widgets_desc">Ett ögonkast på din hemskärm</string>
+    <string name="feat_display_visuals_title">Visning</string>
+    <string name="feat_display_visuals_desc">Ting för att förbättra din upplevelse</string>
+    <string name="feat_watch_title">Klocka</string>
+    <string name="feat_watch_desc">Integration med WearOS</string>
     <string name="watch_no_companion_title">Ingen klocka upptäckt</string>
     <string name="watch_no_companion_desc">Det verkar som att du inte har Essentials Wear-kompanjonsappen installerad på din klocka.</string>
     <string name="watch_install_companion_action">Installera Companion</string>
@@ -1630,7 +1630,7 @@
     <string name="island_blur_check_window">Systemets fönsteroskärpa är på</string>
     <string name="island_blur_check_power">Batterisparläget är av</string>
     <string name="island_blur_check_layer">Öns oskärpelager ritas</string>
-    <string name="what_is_this">What is this?</string>
+    <string name="what_is_this">Vad är detta?</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
@@ -1998,4 +1998,12 @@
     <string name="label_ripple_animation">Vågrörelse animation</string>
     <string name="setting_hidden_debugging_title">Dold debugging support</string>
     <string name="settings_genai_automation_desc">Använd enhetens Gemini Nano till hjälp för att skapa automatisering via beskrivning. </string>
+    <string name="label_device_battery">Batteri</string>
+    <string name="feat_daily_wallpaper_title">Bakgrund</string>
+    <string name="feat_daily_wallpaper_desc">Daglig kuraterad och live bakgrund</string>
+    <string name="feat_power_battery_title">Energi och batteri</string>
+    <string name="feat_power_battery_desc">Optimera energiförbrukningen</string>
+    <string name="feat_networks_title">Nätverk</string>
+    <string name="feat_networks_desc">Styr radio och nätverk</string>
+    <string name="diy_no_automations">Ingen automatisering än</string>
 </resources>
