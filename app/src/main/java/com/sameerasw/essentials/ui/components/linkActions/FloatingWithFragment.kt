@@ -101,6 +101,8 @@ import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.QrCodeGenerator
+import com.sameerasw.essentials.ui.features.input.LinkShortenerRecommendSheet
+import com.sameerasw.essentials.utils.LinkShortenerApps
 import com.sameerasw.essentials.utils.UrlShortener
 import com.sameerasw.essentials.utils.WindowingUtils
 import kotlinx.coroutines.launch
@@ -120,6 +122,8 @@ fun FloatingWithContent(
     var showShortenSheet by remember { mutableStateOf(openShortenInitially) }
 
     val isFloatingSupported = remember { WindowingUtils.isFloatingModeSupported(context) }
+    val shortenerApps = remember { LinkShortenerApps.installed(context) }
+    var showRecommendSheet by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -180,7 +184,37 @@ fun FloatingWithContent(
                     showShortenSheet = true
                 },
             )
+
+            if (shortenerApps.isEmpty()) {
+                IconToggleItem(
+                    title = stringResource(R.string.app_btl_link),
+                    iconRes = R.drawable.rounded_smart_button_24,
+                    showToggle = false,
+                    onClick = { showRecommendSheet = true },
+                )
+            }
+
+            shortenerApps.forEach { app ->
+                IconToggleItem(
+                    title = app.label,
+                    showToggle = false,
+                    leadingIcon = {
+                        Image(
+                            bitmap = app.icon.asImageBitmap(),
+                            contentDescription = null,
+                            modifier = Modifier.size(32.dp),
+                        )
+                    },
+                    onClick = {
+                        if (LinkShortenerApps.send(context, app.packageName, uri.toString())) onFinish()
+                    },
+                )
+            }
         }
+    }
+
+    if (showRecommendSheet) {
+        LinkShortenerRecommendSheet(onDismissRequest = { showRecommendSheet = false })
     }
 
     if (showShortenSheet) {

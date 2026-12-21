@@ -2228,4 +2228,9 @@
     <string name="duo_shadow_title">그림자</string>
     <string name="island_inline_peek_title">인라인 미리보기 사용</string>
     <string name="island_inline_peek_info">일부 알림을 아일랜드 안에 표시하여 보조 버블을 대체하거나 공간을 많이 차지하지 않습니다.</string>
+    <string name="feat_link_shorteners_title">Link shorteners</string>
+    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
+    <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
+    <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
+    <string name="link_shorteners_get">Get the app</string>
 </resources>

@@ -114,6 +114,9 @@
             <action android:name="com.sameerasw.island.PROVIDER" />
         </intent>
         <intent>
+            <action android:name="com.sameerasw.essentials.action.SHORTEN_LINK" />
+        </intent>
+        <intent>
             <action android:name="com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG" />
         </intent>
         <intent>
@@ -374,6 +377,13 @@
             android:exported="false"
             android:label="@string/tab_app_updates_title"
             android:theme="@style/Theme.Essentials"></activity>
+        <activity
+            android:name=".ui.activities.LinkShortenerSheetActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Essentials.Translucent"></activity>
         <activity
             android:name=".ui.activities.ColorPickerActivity"
             android:excludeFromRecents="true"
