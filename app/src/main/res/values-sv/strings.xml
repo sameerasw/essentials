@@ -14,7 +14,7 @@
     <string name="screen_off_widget_label">Tom skärm av widget</string>
     <string name="app_freezing_tile_label">App fryser</string>
     <string name="flashlight_pulse_tile_label">Ficklampa Pulse</string>
-    <string name="check_pre_releases_label">Kolla efter förreleaser</string>
+    <string name="check_pre_releases_label">Kolla efter försläpp</string>
     <string name="check_pre_releases_desc">Kan vara instabil</string>
     <string name="label_default_tab">Default tab</string>
     <string name="label_toolbar">Anpassa verktygsfält</string>
@@ -1109,7 +1109,7 @@
     <!-- QS / Activities -->
     <!-- About Section -->
     <!-- Help & Guides -->
-    <string name="help_guides_title">Help &amp; Guides</string>
+    <string name="help_guides_title">Hjälp &amp; Guider</string>
     <string name="need_more_support_reach_out">Behöver du mer support? Sträcka ut,</string>
     <string name="action_collapse">Kollapsa</string>
     <string name="action_expand">Expandera</string>
@@ -2006,4 +2006,8 @@
     <string name="feat_networks_title">Nätverk</string>
     <string name="feat_networks_desc">Styr radio och nätverk</string>
     <string name="diy_no_automations">Ingen automatisering än</string>
+    <string name="instruction_section_battery_saver_title">Hur fungerar Energi och Batteri inställningar? </string>
+    <string name="instruction_section_genai_title">Enhetens GenAI (Gemini Nano)</string>
+    <string name="instruction_section_freezetags_title">Frys Appar &amp; Smart Frysning</string>
+    <string name="instruction_section_backup_title">Backup &amp; Återställning</string>
 </resources>
