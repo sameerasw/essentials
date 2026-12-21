@@ -584,7 +584,7 @@ private fun IslandRootContent(
             outgoing = null
             launch { contentAlpha.animateTo(1f, motionTween(durationMillis = 180)) }
             launch { contentMotion.animateTo(0f, IslandMotion.contentSpring()) }
-            delay(IslandMotion.COLLAPSE_MS + 400L)
+            delay(IslandMotion.COLLAPSE_MS + IslandMotion.wall(400L))
             if (dragCommitted) {
                 dragCommitted = false
                 collapse.animateTo(0f, IslandMotion.settle())
@@ -2021,7 +2021,7 @@ private fun IslandRootContent(
                     var switchMode = downMode
                     suspend fun awaitNextContent(focused: IslandItem) {
                         quietContentChange = true
-                        val changed = withTimeoutOrNull(600L) {
+                        val changed = withTimeoutOrNull(IslandMotion.wall(600L)) {
                             snapshotFlow { currentState.focused }.first {
                                 it !== focused && (focused.contentId == null || it?.contentId != focused.contentId)
                             }
@@ -2337,7 +2337,13 @@ private fun IslandRootContent(
                         .onSizeChanged {
                             target = it
                             layerSizes[layerKey] = it
-                            if (key.stage == IslandStage.Compact) compactSize = it
+                            if (key.stage == IslandStage.Compact) {
+                                compactSize = it
+                                if (dragCommitted && previewCompactSize[0] > 0) {
+                                    previewCompactSize[0] = it.width.coerceAtLeast(minSurfaceWidth)
+                                    previewCompactSize[1] = it.height
+                                }
+                            }
                         }
                         .graphicsLayer {
                             alpha = (if (pending) 0f else contentAlpha.value) * growGate(0.3f, 0.5f) *

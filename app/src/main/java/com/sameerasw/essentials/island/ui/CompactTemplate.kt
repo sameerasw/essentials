@@ -211,7 +211,7 @@ fun CompactTemplate(
         androidx.compose.runtime.LaunchedEffect(target) { shown = target }
         androidx.compose.runtime.LaunchedEffect(index >= units.size, units.size) {
             if (index >= units.size) {
-                kotlinx.coroutines.delay(IslandMotion.COMPACT_MS + 80L)
+                kotlinx.coroutines.delay(IslandMotion.COMPACT_MS + IslandMotion.wall(80L))
                 if (linger[0] > units.size) {
                     linger[0] = units.size
                     trim.intValue++
