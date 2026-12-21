@@ -79,8 +79,8 @@
     <string name="app_lock_description">Säkra dina appar med biometrisk autentisering. Låsta appar kräver autentisering när de startas, förblir olåsta tills skärmen stängs av.</string>
     <string name="app_lock_warning">Tänk på att detta inte är en robust lösning eftersom detta bara är en 3:e parts applikation. Om du behöver stark säkerhet, överväg att använda Private Space eller andra sådana funktioner.</string>
     <string name="app_lock_biometric_note">En annan anmärkning, den biometriska autentiseringsprompten låter dig bara använda STARK säkra klassmetoder. Säkerhetsmetoder för ansiktsupplåsning i SWAG klass i enheter som Pixel 7 kommer bara att kunna använda de tillgängliga andra STARKA autentiseringsmetoderna som fingeravtryck eller nål.</string>
-    <string name="setting_use_usage_access_title">Use usage access</string>
-    <string name="setting_use_usage_access_desc">Instead of accessibility (Freeze, App Lock, Dynamic Night Light)</string>
+    <string name="setting_use_usage_access_title">Tillämpa användningsåtkomst</string>
+    <string name="setting_use_usage_access_desc">Istället för tillgänglighet (Frys, App Lås, Dynamisk nattlampa)</string>
     <!-- Button Remap -->
     <string name="button_remap_enable_title">Aktivera ommappning av knapp</string>
     <string name="button_remap_use_shizuku_title">Använd Shizuku eller Root eller Root</string>
@@ -1990,4 +1990,12 @@
     <string name="settings_genai_automation_title">Aktivera GenAI</string>
     <string name="btn_export_config">Exportera konfig</string>
     <string name="btn_import_config">Importera konfig</string>
+    <string name="setting_enable_unsupported_features_title">Aktivera icke-stödda funktioner</string>
+    <string name="setting_enable_unsupported_features_desc">Visa OEM-specifika eller förlegade funktioner som normalt är dolda.</string>
+    <string name="setting_show_legacy_features_title">Visa arvsfunktioner</string>
+    <string name="setting_show_legacy_features_desc">Dessa funktioner blir troligen inte uppdaterade på grund av tekniska begränsningar eller vara icke essentiella. </string>
+    <string name="label_motion_blur">Rörelse oskärpa</string>
+    <string name="label_ripple_animation">Vågrörelse animation</string>
+    <string name="setting_hidden_debugging_title">Dold debugging support</string>
+    <string name="settings_genai_automation_desc">Använd enhetens Gemini Nano till hjälp för att skapa automatisering via beskrivning. </string>
 </resources>
