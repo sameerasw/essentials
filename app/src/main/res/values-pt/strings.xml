@@ -2516,23 +2516,6 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em rec
     <string name="link_preview_show_images">Mostrar imagens</string>
     <string name="label_share_with">Compartilhar</string>
     <string name="link_edit_title">Editar Link</string>
-    <string name="shorten_settings_title">Ajustes do Encurtador</string>
-    <string name="shorten_settings_custom_domain_title">Domínio Customizado</string>
-    <string name="shorten_settings_custom_domain_desc">Configure o endpoint do seu encurtador pessoal</string>
-    <string name="shorten_settings_auto_copy_title">Automaticamente Copiar o Link</string>
-    <string name="shorten_settings_auto_strip_title">Remover o Rastreamento</string>
-    <string name="shorten_settings_auto_copy_desc">Copiar link encurtado para a área de transferência automaticamente</string>
-    <string name="shorten_settings_auto_strip_desc">Remover parâmetros de marketing, telemetria e rastreamento</string>
-    <string name="shorten_settings_notification_title">Notificação de Ação</string>
-    <string name="shorten_settings_notification_desc">Mostrar botões de Copiar e Compartilhar em notificações</string>
-    <string name="shorten_history_empty_title">Nenhum link curto ainda</string>
-    <string name="shorten_history_empty_desc">Links que você encurtar serão salvos aqui para acesso rápido</string>
-    <string name="shorten_expiry_label">Expirar em</string>
-    <string name="shorten_custom_alias_label">Alias Customizado (opcional)</string>
-    <string name="shorten_passcode_label">Proteção por Código (opcional)</string>
-    <string name="shorten_passcode_hint">ex. \"1234\" ou \"segredo\"</string>
-    <string name="shorten_custom_alias_hint">ex. \"portifolio\", \"oferta-de-verao\"</string>
-    <string name="shorten_url_title">Encurtar Link</string>
     <string name="feat_aod_wallpaper_media_section_title">Mídia </string>
     <string name="feat_aod_wallpaper_extended_section_title">Informações extras</string>
     <string name="feat_aod_wallpaper_extended_media">Mostrar informações da reprodução </string>
@@ -2654,4 +2637,9 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="duo_shadow_title">Sombra</string>
     <string name="island_inline_peek_title">Usar espiada integrada</string>
     <string name="island_inline_peek_info">Mostra alguns alertas dentro da ilha, sem substituir as bolhas secundárias nem ocupar tanto espaço.</string>
+    <string name="feat_link_shorteners_title">Link shorteners</string>
+    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
+    <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
+    <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
+    <string name="link_shorteners_get">Get the app</string>
 </resources>

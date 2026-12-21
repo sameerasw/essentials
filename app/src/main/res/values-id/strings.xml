@@ -480,18 +480,10 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="qr_code_title">Kode QR</string>
     <string name="shorten_root_button">Perpendek</string>
     <string name="label_settings">Pengaturan</string>
-    <string name="shorten_settings_title">Pengaturan pemendek</string>
-    <string name="shorten_settings_custom_domain_title">Domain kustom</string>
     <string name="link_preview_show_preview">Tampilkan pratinjau tautan</string>
     <string name="link_preview_show_images">Tampilkan gambar</string>
     <string name="label_share_with">Bagikan</string>
-    <string name="shorten_url_title">Perpendek Tautan</string>
-    <string name="shorten_custom_alias_label">Alias khusus (Opsional)</string>
-    <string name="shorten_passcode_label">Perlindungan kode sandi (Opsional)</string>
-    <string name="shorten_settings_auto_copy_title">Salin tautan otomatis</string>
-    <string name="shorten_settings_auto_copy_desc">Salin tautan pendek yang dihasilkan ke papan clip secara otomatis</string>
     <string name="btn_grant_all_permissions">mengizinkan semua perizinan</string>
-    <string name="shorten_expiry_label">Tautan kedaluwarsa dalam</string>
     <string name="island_section_placement">Penempatan</string>
     <string name="island_section_visuals">Tampilan</string>
     <string name="island_section_duration">Pengaturan Waktu</string>
@@ -751,4 +743,9 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="duo_shadow_title">Bayangan</string>
     <string name="island_inline_peek_title">Gunakan intip sebaris</string>
     <string name="island_inline_peek_info">Menampilkan beberapa peringatan di dalam island, tanpa mengambil alih gelembung sekunder atau banyak ruang.</string>
+    <string name="feat_link_shorteners_title">Link shorteners</string>
+    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
+    <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
+    <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
+    <string name="link_shorteners_get">Get the app</string>
 </resources>

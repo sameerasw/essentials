@@ -117,6 +117,8 @@ import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.ui.features.input.LinkShortenerRecommendSheet
+import com.sameerasw.essentials.utils.LinkShortenerApps
 import com.sameerasw.essentials.island.remote.AirSyncLink
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.translation.TranslatableText
@@ -210,7 +212,6 @@ fun LinkPickerScreen(
     modifier: Modifier = Modifier,
     demo: Boolean = false,
     initialTab: Int = 0,
-    initialOpenShorten: Boolean = false,
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -223,8 +224,7 @@ fun LinkPickerScreen(
 
     // Search & tab state
     var searchQuery by remember { mutableStateOf("") }
-    var selectedTab by remember { mutableIntStateOf(if (initialOpenShorten) 2 else initialTab) }
-    var autoOpenShortenInTools by remember { mutableStateOf(initialOpenShorten) }
+    var selectedTab by remember { mutableIntStateOf(initialTab) }
 
     val settingsRepository = remember { SettingsRepository(context) }
 
@@ -298,7 +298,8 @@ fun LinkPickerScreen(
 
     val isFloatingSupported = remember { WindowingUtils.isFloatingModeSupported(context) }
     var showQrSheet by remember { mutableStateOf(false) }
-    var showShortenSheet by remember { mutableStateOf(initialOpenShorten) }
+    var showShortenSheet by remember { mutableStateOf(false) }
+    val shortenerApps = remember { LinkShortenerApps.installed(context) }
 
     var isMacConnected by remember {
         mutableStateOf(
@@ -634,13 +635,15 @@ fun LinkPickerScreen(
                                         showQrSheet = true
                                     },
                                 ),
-                                LinkActionItem(
-                                    titleRes = R.string.shorten_root_button,
-                                    iconRes = R.drawable.rounded_smart_button_24,
-                                    onClick = {
-                                        showShortenSheet = true
-                                    },
-                                ),
+                                if (LinkShortenerApps.enabled) {
+                                    LinkActionItem(
+                                        titleRes = R.string.shorten_root_button,
+                                        iconRes = R.drawable.rounded_smart_button_24,
+                                        onClick = {
+                                            showShortenSheet = true
+                                        },
+                                    )
+                                } else null,
                                 LinkActionItem(
                                     titleRes = R.string.label_settings,
                                     iconRes = R.drawable.rounded_settings_24,
@@ -984,9 +987,10 @@ fun LinkPickerScreen(
     }
 
     if (showShortenSheet) {
-        ShortenUrlSheet(
-            uri = currentUri,
-            onDismiss = { showShortenSheet = false },
+        LinkShortenerRecommendSheet(
+            apps = shortenerApps,
+            link = currentUri.toString(),
+            onDismissRequest = { showShortenSheet = false },
         )
     }
 

@@ -22,6 +22,7 @@ import android.content.Intent
 import android.os.Build
 import com.sameerasw.essentials.EssentialsApp
 import com.sameerasw.essentials.FeatureSettingsActivity
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.controller.CaffeinateController
@@ -1734,6 +1735,33 @@ object FeatureRegistry {
                 ) {}
             },
             object : Feature(
+                id = "Link shorteners",
+                title = R.string.feat_link_shorteners_title,
+                iconRes = R.drawable.rounded_smart_button_24,
+                category = R.string.cat_interaction,
+                description = R.string.feat_link_shorteners_desc,
+                aboutDescription = R.string.about_desc_link_shorteners,
+                showToggle = false,
+                parentFeatureId = "Input",
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = false
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) {}
+
+                override fun onClick(
+                    context: Context,
+                    viewModel: MainViewModel,
+                ) {
+                    context.startActivity(
+                        Intent(context, com.sameerasw.essentials.ui.activities.LinkShortenerSheetActivity::class.java),
+                    )
+                }
+            },
+            object : Feature(
                 id = "Power and Battery",
                 title = R.string.feat_power_saving_title,
                 iconRes = R.drawable.rounded_battery_charging_60_24,
@@ -3419,5 +3447,5 @@ object FeatureRegistry {
                     enabled: Boolean,
                 ) = viewModel.toggleLockdownMode()
             },
-        )
+        ).filter { it.id != "Link shorteners" || BuildConfig.LINK_SHORTENER_ENABLED }
 }
