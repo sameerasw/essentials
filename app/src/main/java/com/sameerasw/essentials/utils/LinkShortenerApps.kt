@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import androidx.core.graphics.drawable.toBitmap
 import com.sameerasw.essentials.BuildConfig
+import com.sameerasw.essentials.data.repository.SettingsRepository
 
 object LinkShortenerApps {
     const val ACTION = "com.sameerasw.essentials.action.SHORTEN_LINK"
@@ -34,6 +35,19 @@ object LinkShortenerApps {
                 )
             }
             .sortedBy { it.label.lowercase() }
+    }
+
+    fun defaultPackage(context: Context, apps: List<App>): String? {
+        val settings = SettingsRepository(context)
+        val saved = settings.getLinkShortenerDefaultPackage()
+        if (apps.any { it.packageName == saved }) return saved
+        val only = apps.singleOrNull()?.packageName ?: return null
+        settings.setLinkShortenerDefaultPackage(only)
+        return only
+    }
+
+    fun rememberDefault(context: Context, packageName: String) {
+        SettingsRepository(context).setLinkShortenerDefaultPackage(packageName)
     }
 
     fun send(context: Context, packageName: String, url: String): Boolean {

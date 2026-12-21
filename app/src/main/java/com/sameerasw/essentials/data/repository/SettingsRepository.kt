@@ -577,6 +577,7 @@ class SettingsRepository(
         const val KEY_REFRESH_RATE_DEFAULT_PEAK_INFINITY = "refresh_rate_default_peak_infinity"
         const val KEY_LINK_PREVIEW_ENABLED = "link_preview_enabled"
         const val KEY_LINK_PREVIEW_IMAGES_ENABLED = "link_preview_images_enabled"
+        const val KEY_LINK_SHORTENER_DEFAULT_PACKAGE = "link_shortener_default_package"
 
         // Duo
         const val KEY_DUO_ENABLED = "duo_enabled"
@@ -4366,6 +4367,9 @@ class SettingsRepository(
 
     fun isLinkPreviewImagesEnabled(): Boolean = getBoolean(KEY_LINK_PREVIEW_IMAGES_ENABLED, true)
     fun setLinkPreviewImagesEnabled(enabled: Boolean) = putBoolean(KEY_LINK_PREVIEW_IMAGES_ENABLED, enabled)
+
+    fun getLinkShortenerDefaultPackage(): String? = getString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE)
+    fun setLinkShortenerDefaultPackage(packageName: String?) = putString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE, packageName)
 
     fun isDuoEnabled(): Boolean = getBoolean(KEY_DUO_ENABLED, false)
     fun setDuoEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ENABLED, enabled)
