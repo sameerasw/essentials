@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Kolla efter förreleaser</string>
     <string name="check_pre_releases_desc">Kan vara instabil</string>
     <string name="label_default_tab">Default tab</string>
-    <string name="label_toolbar">Stilisera verktygsrad</string>
+    <string name="label_toolbar">Anpassa verktygsfält</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -1977,9 +1977,9 @@
     <string name="island_inline_peek_info">Visar vissa aviseringar inuti ön utan att ta över de sekundära bubblorna eller så mycket plats.</string>
     <string name="settings_translations_section">Översättningar</string>
     <string name="label_notify_new_updates">Meddela vid ny uppdatering</string>
-    <string name="settings_section_customizations">Stilalternativ</string>
+    <string name="settings_section_customizations">Anpassningar</string>
     <string name="setting_app_icon_title">Appikon</string>
-    <string name="setting_app_icon_desc">Ändra hemskärmikonens stil</string>
+    <string name="setting_app_icon_desc">Anpassa hemskärmsikonen</string>
     <string name="haptic_mode_stronger">Tydligare</string>
     <string name="settings_permissions_all">Alla behörigheter</string>
     <string name="settings_section_more">Mer</string>
