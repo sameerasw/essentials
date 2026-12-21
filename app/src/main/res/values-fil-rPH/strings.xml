@@ -83,8 +83,8 @@
     <string name="app_lock_description">Secure your apps with biometric authentication. Locked apps will require authentication when launching, Stays unlocked until the screen turns off.</string>
     <string name="app_lock_warning">Beware that this is not a robust solution as this is only a 3rd party application. If you need strong security, consider using Private Space or other such features.</string>
     <string name="app_lock_biometric_note">Another note, the biometric authentication prompt only lets you use STRONG secure class methods. Face unlock security methods in WEAK class in devices such as Pixel 7 will only be able to utilize the available other STRONG auth methods such as fingerprint or pin.</string>
-    <string name="setting_use_usage_access_title">Use usage access</string>
-    <string name="setting_use_usage_access_desc">Instead of accessibility (Freeze, App Lock, Dynamic Night Light)</string>
+    <string name="setting_use_usage_access_title">Gamitin ang access sa paggamit </string>
+    <string name="setting_use_usage_access_desc">Sa halip na accessibility (I-freeze, App Lock, Dynamic Night Light) </string>
     <!-- Button Remap -->
     <string name="button_remap_enable_title">Enable Button Remap</string>
     <string name="button_remap_use_shizuku_title">Use Shizuku or Root</string>
@@ -458,8 +458,8 @@
     <string name="search_no_results">No results for \"%1$s\"</string>
     <string name="search_results_title">Search Results</string>
     <string name="requires_following_permissions">%1$s requires following permissions</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
-    <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
+    <string name="setting_enable_unsupported_features_title">Paganahin ang mga hindi sinusuportahang feature </string>
+    <string name="setting_enable_unsupported_features_desc">Ipakita ang mga feature na partikular sa OEM o mga paulit-ulit na feature na nakatago bilang default. </string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
     <string name="unsupported_features_confirm">Enable anyway</string>
@@ -821,10 +821,10 @@
     <string name="unit_seconds">%d seconds</string>
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
-    <string name="action_restart_systemui">Restart SystemUI</string>
+    <string name="action_restart_systemui">I-restart SystemUI</string>
     <string name="action_remove_device_admin">Remove device admin</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
-    <string name="desc_restart_systemui">Kills and restarts SystemUI process to apply some changes immediately</string>
+    <string name="desc_restart_systemui">Pinapatay at muling sinisimulan ang proseso ng SystemUI upang agad na mailapat ang ilang mga pagbabago </string>
     <string name="tile_restart_systemui">SystemUI Restart</string>
     <string name="tile_restart_systemui_subtitle_restart">Now</string>
     <string name="about_desc_restart_systemui_tile">Easily restart SystemUI directly from your Quick Settings panel. Helpful to quickly resolve status bar glitches or apply system UI modifications immediately. Requires root or Shizuku shell access.</string>
@@ -1795,7 +1795,7 @@
     <string name="translation_warning_point3_desc">Submissions automatically create or update a dedicated pull request on GitHub under your account.</string>
     <string name="translation_warning_do_not_show">Do not show again</string>
     <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>
-    <string name="label_shake_for_help">Shake for help</string>
+    <string name="label_shake_for_help">Iling para sa tulong </string>
     <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
     <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
     <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>
@@ -2249,9 +2249,9 @@
     <string name="duo_shadow_title">Anino</string>
     <string name="island_inline_peek_title">Gamitin ang inline peek</string>
     <string name="island_inline_peek_info">Ipinapakita ang ilang alerto sa loob ng island, nang hindi inaagaw ang mga pangalawang bubble o ang ganoong kalaking espasyo.</string>
-    <string name="feat_link_shorteners_title">Link shorteners</string>
-    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
-    <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
-    <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
-    <string name="link_shorteners_get">Get the app</string>
+    <string name="label_haptics_title">Mga Haptic</string>
+    <string name="setting_hidden_debugging_title">Nakatagong suporta sa pag-debug </string>
+    <string name="settings_section_more">Higit pa </string>
+    <string name="setting_force_flashlight_controls_title">Pilitin paganahin ang mga kontrol ng flashlight </string>
+    <string name="setting_force_flashlight_controls_desc">Maaari nitong masira ang camera app o magdulot ng mga anomalya </string>
 </resources>

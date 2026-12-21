@@ -766,7 +766,7 @@
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
     <string name="action_restart_systemui">Riavvia UI Sistema</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">Rimuovi amministratore dispositivo</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Chiude e riavvia il processo di UI Sistema per applicare immediatamente alcune modifiche</string>
     <string name="msg_error_load_release_notes">Couldn\'t load the release note</string>
@@ -1361,8 +1361,8 @@
     <string name="label_window_animation_scale">Scala di animazione della finestra</string>
     <string name="about_desc_text_animations">Adjust how your whole system looks and feels.\n\nChange the font scale and weight, the display scale (smallest width), and the animation speeds for windows, transitions and animators. You can also set the screen timeout and auto rotate.\n\nSwitch between Default and Glove mode profiles in one tap. Glove mode adjusts the UI scale and increases touch sensitivity so the screen responds better with gloves or screen protectors. A Quick Settings tile is available to toggle it quickly.\n\nSome settings may require advanced permissions or a device reboot for certain apps to reflect changes. Shizuku or root permission may be necessary for scale adjustments.</string>
     <string name="about_desc_screen_refresh_rate">Set a custom screen refresh rate using Shizuku. Fixed mode locks both the minimum and peak refresh rate to one value, while range mode lets you define separate minimum and peak values. Reset clears the custom override and returns the device to its system-managed refresh behavior.</string>
-    <string name="refresh_rate_section_mode">Mode</string>
-    <string name="refresh_rate_section_values">Refresh Rate</string>
+    <string name="refresh_rate_section_mode">Modalità</string>
+    <string name="refresh_rate_section_values">Frequenza di Aggiornamento</string>
     <string name="refresh_rate_mode_fixed">Fixed</string>
     <string name="refresh_rate_mode_range">Range</string>
     <string name="refresh_rate_fixed_title">Fixed refresh rate</string>
@@ -1523,9 +1523,9 @@
     <string name="label_roundness">Arrotondamento</string>
     <string name="label_color_tone">Lightness</string>
     <string name="label_variation">Variation</string>
-    <string name="label_color">Color</string>
+    <string name="label_color">Colore</string>
     <string name="label_style_font">Style &amp; Font</string>
-    <string name="about_title">About</string>
+    <string name="about_title">Informazioni</string>
     <string name="color_default">Default</string>
     <string name="color_red">Red</string>
     <string name="color_green">Green</string>

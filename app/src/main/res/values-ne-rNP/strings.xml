@@ -18,10 +18,10 @@
     <string name="screen_off_widget_label">Empty screen off widget</string>
     <string name="app_freezing_tile_label">App Freezing</string>
     <string name="flashlight_pulse_tile_label">Flashlight Pulse</string>
-    <string name="check_pre_releases_label">Check for pre-releases</string>
-    <string name="check_pre_releases_desc">Might be unstable</string>
+    <string name="check_pre_releases_label">पूर्व रिलिज क लागि जाँच गर्नुहोस् </string>
+    <string name="check_pre_releases_desc">बिग्रन सक्छ</string>
     <string name="label_default_tab">Default tab</string>
-    <string name="label_toolbar">Customize toolbar</string>
+    <string name="label_toolbar">टुलबार अनुकूलित गर्नुहोस्</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -97,8 +97,8 @@
     <string name="flashlight_options_title">Flashlight options</string>
     <string name="flashlight_options_desc">Adjust fading and other settings</string>
     <string name="setting_pitch_black_theme_title">Pitch black theme</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="setting_app_color_title">ए‌प कलर</string>
+    <string name="setting_use_system_font_title">सिस्टम फन्ट प्रयोग गर्नुहोस्</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
@@ -799,11 +799,11 @@
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure some basic settings to get started.</string>
     <string name="label_app_settings">App Settings</string>
-    <string name="label_app_language">Language</string>
+    <string name="label_app_language">भाषा</string>
     <string name="label_haptic_feedback">Haptic Feedback</string>
     <string name="label_updates">Updates</string>
-    <string name="label_auto_check_updates">Auto check for updates</string>
-    <string name="desc_auto_check_updates">Check for updates at app launch</string>
+    <string name="label_auto_check_updates">अपडेटहरूको लागि स्वतः जाँच गर्नुहोस्</string>
+    <string name="desc_auto_check_updates">एप खोल्दा गर्दा अपडेटहरू जाँच गर्नुहोस्</string>
     <string name="action_all_set">All Set</string>
     <string name="action_check_whats_new">Check What\'s New?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
@@ -1084,7 +1084,7 @@
         <item>timeout</item>
     </string-array>
     <string name="label_keyboard_always_dark">Always dark theme</string>
-    <string name="label_keyboard_pitch_black">Pitch black theme</string>
+    <string name="label_keyboard_pitch_black">पिच ब्ल्याक थिम</string>
     <string name="label_keyboard_clipboard_enabled">Clipboard History</string>
     <string name="label_keyboard_long_press_symbols">Long press for symbols</string>
     <string name="label_keyboard_accented_characters">Accented characters</string>
@@ -1552,11 +1552,11 @@
     <string name="feat_aod_force_turn_off_desc">Force turn off the AOD when no notifications. Requires accessibility permission.</string>
     <string name="feat_auto_accessibility_title">Auto accessibility</string>
     <string name="feat_auto_accessibility_desc">Automatically grants the accessibility permission on app launch if missing using WRITE_SECURE_SETTINGS.</string>
-    <string name="label_help_guide">Help and Guides</string>
+    <string name="label_help_guide">मद्दत र गाईडहरु</string>
     <string name="tab_your_android">Your Android</string>
     <string name="label_device_storage">Storage</string>
     <string name="label_device_ram">Memory</string>
-    <string name="label_use_blur">Use blur</string>
+    <string name="label_use_blur">ब्लरको प्रयोग गर्नुहोस्</string>
     <string name="desc_use_blur">Enable progressive blur elements across the UI</string>
     <string name="msg_blur_compatibility_error">Blur is disabled on this device to prevent a known display bug on Samsung devices with Android 15 or below.</string>
     <string name="setting_swipe_tabs_title">Swipe between tabs</string>
@@ -2030,7 +2030,7 @@
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
     <string name="action_reset_tour">Reset tour</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">UI डिजाइन</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -2228,9 +2228,10 @@
     <string name="duo_shadow_title">छाया</string>
     <string name="island_inline_peek_title">इनलाइन पिक प्रयोग गर्नुहोस्</string>
     <string name="island_inline_peek_info">केही अलर्टहरू सहायक बबलहरू नहटाई र धेरै ठाउँ नलिई आइल्यान्डभित्रै देखाउँछ।</string>
-    <string name="feat_link_shorteners_title">Link shorteners</string>
-    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
-    <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
-    <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
-    <string name="link_shorteners_get">Get the app</string>
+    <string name="label_notify_new_updates">नयाँ अपडेटको लागि सूचित गर्नु</string>
+    <string name="setting_app_icon_title">एप आइकन</string>
+    <string name="setting_app_icon_desc">होम स्क्रिन लन्चर आइकन अनुकूलित गर्नुहोस्</string>
+    <string name="label_ripple_animation">रीपल एनिमेसन </string>
+    <string name="label_motion_blur">मोसन ब्लर</string>
+    <string name="label_haptics_title">स्पर्शविद्हरू</string>
 </resources>

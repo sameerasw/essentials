@@ -2,7 +2,7 @@
 <resources>
     <string name="label_customization">Özelleştirme</string>
     <string name="label_beta">BETA</string>
-    <string name="shut_up_attempt_shizuku_restart">Shizuku\'yu yeniden başlatmayı deneyin</string>
+    <string name="shut_up_attempt_shizuku_restart">Shizuku\'yu yeniden başlatmayı dene</string>
     <string name="shut_up_shizuku_restart_warning_title">Shizuku Yeniden Başlatma Uyarısı</string>
     <string name="shut_up_shizuku_restart_warning_message">Kablosuz hata ayıklama etkinleştirildiğinden, Shizuku servisleri otomatik olarak başlamamış olabilir ve bu da dondurma işleminin çalışmamasına neden olabilir. Shizuku\'yu yeniden başlatmayı deneme seçeneğini de etkinleştirmeyi düşünün</string>
     <string name="accessibility_service_description"><b>Essentials Erişilebilirlik Servisi</b>\n\nBu servis bazı gelişmiş özellikler için gereklidir:\n\n<b>Fiziksel Tuş Atama:</b>\nEkran kapalıyken bile ses tuşlarını algılayıp Fener gibi özellikleri aktif etmeyi sağlar.\n\n<b>Uygulama Başına Ayarlar:</b>\nDinamik Gece Işığı, Bildirim Aydınlatma Renkleri ve Uygulama Kilitleme gibi özelliklere spesifik profiller ayarlamak için şu anda kullanılan uygulamayı gözetler.\n\n<b>Ekran Kontrolu:</b>\nUygulamaların ekranı kapatmasına ve ekran durumunu değiştirmesine olanak sağlar (Ekrana Çift Tıklama veya bir Widget gibi)\n\n<b>Güvenlik:</b>\nEkran kapalıyken açık olan uygulamayı tespit ederek izin verilmeyen değişiklikleri engeller.\n\n<small>Yazılı olan bilgiler veya kullanıcı bilgileri toplanmaz veya aktarılmaz.</small></string>
@@ -1165,7 +1165,7 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="bug_report_option_share_logs_desc">Günlükleri ve ayrıntıları ekleyin</string>
     <string name="bug_report_device_info">Cihaz Bilgisi</string>
     <string name="bug_report_raw_json">Ham Rapor</string>
-    <string name="action_report_github">GitHub\'ta Sorun oluştur</string>
+    <string name="action_report_github">GitHub\'da Sorun oluştur</string>
     <string name="action_report_email">E-posta Raporu</string>
     <string name="action_copy_clipboard">Panoya kopyala</string>
     <string name="bug_report_email_subject">Temel Hata Raporu</string>
@@ -1452,7 +1452,7 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <string name="live_wallpaper_playback_trigger_title">Oynat</string>
     <string name="live_wallpaper_trigger_unlock">Kilit açıldığında</string>
     <string name="live_wallpaper_trigger_screen_on">Ekran açıldığında</string>
-    <string name="live_wallpaper_loop">Döngü</string>
+    <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
     <string name="live_wallpaper_source_title">Wallpaper</string>
     <string name="live_wallpaper_source_daily">Daily</string>
@@ -1511,10 +1511,10 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <string name="feat_disable_rotation_suggestion_desc">Otomatik döndürme kapalıyken döndürme düğmesini göstermeyin</string>
     <string name="shut_up_toast_active">Uygulama susturuldu</string>
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
-    <string name="shut_up_tile_config_title">Hızlı ayar kutucuğu</string>
+    <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">Susturma özellikleri geri döndü</string>
-    <string name="shut_up_custom_settings">Custom settings</string>
-    <string name="shut_up_custom_setting_add">Add setting</string>
+    <string name="shut_up_custom_settings">Özel ayarlar</string>
+    <string name="shut_up_custom_setting_add">Ayar ekle</string>
     <string name="shut_up_custom_setting_launch">On launch</string>
     <string name="shut_up_custom_setting_restore">On restore</string>
     <string name="shut_up_custom_setting_original">Original</string>
@@ -1623,7 +1623,12 @@ Ve ayarın etkili olması için birden fazla kez uygulanması gerekebilir.</stri
     <string name="feat_standby_apps_desc">Uygulama arka plan etkinliklerini optimize edin</string>
     <string name="feat_standby_apps_title">Beklemedeki uygulamalar</string>
     <string name="feat_power_saving_desc">Enerji tasarrufu politikalarını yapılandırın</string>
-    <string name="about_desc_standby_apps">Android uygulamalarının bekleme modlarını (Aktif, Çalışma kümesi, Sık, Nadir, Kısıtlı) yöneterek arka planda uygulama yürütmesini, ağ kullanımını ve pil tüketimini kontrol edin.</string>
+    <string name="about_desc_standby_apps">Arka plan uygulama yürütmesini, ağ kullanımını ve pil tüketimini kontrol etmek için Android Uygulama Bekleme Kovalarını yönetin.
+
+• Aktif Uygulama - Uygulama çok yakın zamanda kullanılmış.
+• Çalışan küme - Düzenli veya günlük olarak kullanılan; işler ve alarmlar hafifçe ertelenir.
+• Sık - Haftalık olarak kullanılan; arka plan çalışmaları daha fazla ertelenir. • Nadir - Çok nadiren kullanılan; işler, alarmlar ve arka plan internet kullanımı büyük ölçüde sınırlandırılır.
+• Kısıtlı - En düşük öncelik (Android 12+); günde yaklaşık bir kez toplu işler ve günde bir alarm. En iyi pil tasarrufu, zamanlanmış bildirimleri durdurur.</string>
     <string name="feat_smart_pixels_desc">Güç tasarrufu için pikselleri karartın</string>
     <string name="feat_smart_pixels_title">Akıllı pikseller</string>
     <string name="about_desc_smart_pixels">Erişilebilirlik hizmetini kullanarak OLED ekranlarda güç tasarrufu sağlamak için ekran üzerine özelleştirilebilir, karartılmış piksellerden oluşan kareli bir desen yerleştirin.</string>
@@ -2323,12 +2328,10 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_secondary_bubble_title">İkincil baloncuk</string>
     <string name="island_navigation_hide_while_driving_title">Sürüşte gizle</string>
     <string name="island_action_open_label">Open Island</string>
-    <string name="tile_accessibility">Erişilebilirlik</string>
+    <string name="tile_accessibility">Accessibility</string>
     <string name="tile_accessibility_on">Services on</string>
     <string name="tile_accessibility_off">Services off</string>
-    <string name="about_desc_accessibility_tile">Tek bir dokunuşla tüm erişilebilirlik hizmetlerini kapatın ve başka bir dokunuşla geri getirin.
-
-Erişilebilirlik hizmetleri etkinleştirildiğinde çalışmayı reddeden uygulamalar için kullanışlıdır.</string>
+    <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
     <string name="island_gesture_hints_title">Dokunma ipuçlarını göster</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
@@ -2409,7 +2412,7 @@ Erişilebilirlik hizmetleri etkinleştirildiğinde çalışmayı reddeden uygula
     <string name="config_import_error_wrong_feature">This config is for a different feature</string>
     <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
     <string name="config_import_error_empty">Nothing in this file can be imported</string>
-    <string name="config_gallery_browse">Galeriye göz atın</string>
+    <string name="config_gallery_browse">Browse the Gallery</string>
     <string name="config_publish_title">Publish to gallery</string>
     <string name="config_publish_desc">This is posted publicly on GitHub with your username, phone model, Android version and screen size, and anyone can use it under CC0. It appears in the gallery on sameerasw.com after a review. Please hide anything private in the screenshot first.</string>
     <string name="config_publish_description_label">Description (optional)</string>
@@ -2682,12 +2685,12 @@ Erişilebilirlik hizmetleri etkinleştirildiğinde çalışmayı reddeden uygula
     <string name="island_hide_in_owner_app_title">Komplikasyonları uygulama içerisinde gizle</string>
     <string name="feat_live_updates_desc">Durum çubuğu çipindeki bilgileriniz</string>
     <string name="feat_media_chip_title">Medya çipi</string>
-    <string name="feat_media_chip_desc">Medya oynatılırken uygulamayı ve parçayı sistem çipinde gösterin</string>
+    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
     <string name="about_desc_media_chip">Medya başlatıldığında, değiştirildiğinde veya devam ettirildiğinde uygulama simgesini ve parçayı gösteren bir sistem çipi görüntüler. Bu, çok katı bir sistem açılır penceresi etrafında oluşturulmuş oldukça deneysel bir özelliktir, bu nedenle metin sabittir ve cihazlar ve Android sürümleri arasında farklı şekilde davranabilir. Shizuku gerektirir.</string>
-    <string name="media_chip_new_track">New track</string>
+    <string name="media_chip_new_track">Yeni parça</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>
-    <string name="media_chip_undo">Undo</string>
+    <string name="media_chip_undo">Geri al</string>
     <string name="live_updates_enable_title">Canlı güncellemeleri etkinleştir</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
@@ -2696,7 +2699,7 @@ Erişilebilirlik hizmetleri etkinleştirildiğinde çalışmayı reddeden uygula
     <string name="live_updates_media_chip_song">Song</string>
     <string name="live_updates_media_chip_artist">Artist</string>
     <string name="live_updates_media_like_title">Replace previous with like</string>
-    <string name="live_updates_temporary_duration_title">Show changes for</string>
+    <string name="live_updates_temporary_duration_title">Değişiklikleri göster</string>
     <string name="live_updates_seconds">%1$ds</string>
     <string name="live_updates_calendar_lead_title">Show before start</string>
     <string name="live_updates_any_time">Any time</string>
@@ -2704,8 +2707,8 @@ Erişilebilirlik hizmetleri etkinleştirildiğinde çalışmayı reddeden uygula
     <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
     <string name="live_updates_media_chip_liked">Liked</string>
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
-    <string name="live_updates_marquee_title">Scroll long chip text</string>
-    <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
+    <string name="live_updates_marquee_title">Uzun çip metnini kaydır</string>
+    <string name="hide_clock_on_launcher_title">Launcher\'da zamanı gizle</string>
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
@@ -2761,15 +2764,15 @@ Erişilebilirlik hizmetleri etkinleştirildiğinde çalışmayı reddeden uygula
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
     <string name="diy_action_clear_recents">Clear recents</string>
-    <string name="setting_force_mobile_layout_title">Mobil düzeni zorla</string>
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
     <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
     <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
-    <string name="freeze_save_last_selection_title">Save last selection</string>
-    <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
+    <string name="freeze_save_last_selection_title">Son seçimi kaydet</string>
+    <string name="freeze_save_last_selection_desc">Dondurulmuş uygulamalarda en son kullanılan sıralama ve filtreleri saklayın</string>
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
     <string name="island_live_order_priority">Priority</string>
@@ -2812,9 +2815,10 @@ Erişilebilirlik hizmetleri etkinleştirildiğinde çalışmayı reddeden uygula
     <string name="notification_report_copy">Panoya kopyala</string>
     <string name="notification_report_privacy_notice">Bu; mesajlar, isimler, tek kullanımlık kodlar ve medya başlıkları gibi kişisel veya hassas verileri içerebilir. Yalnızca ihtiyacınız olanı seçin ve paylaşmadan önce gözden geçirin.</string>
     <string name="btn_clear_all_crash_logs">Tümünü temizle</string>
-    <string name="feat_link_shorteners_title">Link shorteners</string>
-    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
-    <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
-    <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
-    <string name="link_shorteners_get">Get the app</string>
+    <string name="notification_report_media">Medya</string>
+    <string name="shut_up_restore_keyboard">Klavyeyi geri yükle</string>
+    <string name="bug_report_field_app_version">Uygulama sürümü</string>
+    <string name="bug_report_field_device">Cihaz modeli</string>
+    <string name="island_travel_resume">Devam ettir</string>
+    <string name="diy_wait_duration">Süre</string>
 </resources>
