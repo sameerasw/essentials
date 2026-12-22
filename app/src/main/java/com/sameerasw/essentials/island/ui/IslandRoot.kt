@@ -26,6 +26,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import kotlin.math.hypot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -676,10 +677,17 @@ private fun IslandRootContent(
         actions.onLongPress(itemKey)
     }
 
+    val openSize = remember { arrayOf(IntSize.Zero) }
+    val fullEffectPx = with(density) { FULL_EFFECT_HEIGHT.toPx() }
+    fun expandStrength(height: Int): Float =
+        MIN_EFFECT + (1f - MIN_EFFECT) * ((height - compactSize.height.coerceAtLeast(minSurfaceHeight)) / fullEffectPx).coerceIn(0f, 1f)
+    fun collapseStrength(): Float = expandStrength(openSize[0].height)
+
     // Non-gesture collapses replay the swipe path: scrub progress to 1, then hand over to compact.
     DisposableEffect(Unit) {
         registerCollapseAnimator { commit ->
             scope.launch {
+                IslandHaptics.collapseStart(context, collapseStrength())
                 if (dismissOffset.value != 0f) launch { dismissOffset.animateTo(0f, IslandMotion.release()) }
                 val finished = try {
                     collapse.animateTo(1f, IslandMotion.collapseProgress())
@@ -1160,6 +1168,32 @@ private fun IslandRootContent(
         snapshotFlow { !IslandShade.isOpen && IslandShade.pull >= GULP_AT }.collect { swallowed ->
             if (swallowed) launch { gulp.animateTo(0f, motionSpring(0.32f, 420f), initialVelocity = GULP_VELOCITY) }
         }
+    }
+    val opened = stage == IslandStage.Expanded || stage == IslandStage.Line
+    SideEffect { if (opened && target.height > 0) openSize[0] = target }
+    LaunchedEffect(opened) {
+        if (opened || openSize[0] == IntSize.Zero || stage != IslandStage.Compact) return@LaunchedEffect
+        val open = openSize[0]
+        val strength = collapseStrength()
+        openSize[0] = IntSize.Zero
+        snapshotFlow {
+            val floorHeight = compactSize.height.coerceAtLeast(minSurfaceHeight)
+            val floorWidth = compactSize.width.coerceAtLeast(minSurfaceWidth)
+            liveSurfaceHeight.intValue <= floorHeight + (open.height - floorHeight).coerceAtLeast(0) * (1f - GULP_AT) + 1 &&
+                liveSurfaceWidth.intValue <= floorWidth + (open.width - floorWidth).coerceAtLeast(0) * (1f - GULP_AT) + 1
+        }.first { it }
+        IslandHaptics.collapseEnd(context, strength)
+        scope.launch { gulp.animateTo(0f, motionSpring(0.32f, 420f), initialVelocity = GULP_VELOCITY * strength) }
+    }
+    val fullyExpanded = stage == IslandStage.Expanded
+    LaunchedEffect(fullyExpanded) {
+        if (!fullyExpanded || inspection) return@LaunchedEffect
+        withFrameNanos {}
+        snapshotFlow {
+            val floor = compactSize.height.coerceAtLeast(minSurfaceHeight)
+            expandedHeight[0] > floor && liveSurfaceHeight.intValue >= floor + (expandedHeight[0] - floor) * EXPANDED_AT
+        }.first { it }
+        IslandHaptics.collapseEnd(context, expandStrength(expandedHeight[0]))
     }
 
     val queuePresence = animateFloatAsState(if (queueShown) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "queuePresence")
@@ -2243,7 +2277,7 @@ private fun IslandRootContent(
                                 val commit = crossed || pullVelocity > 2f
                                 scope.launch {
                                     if (commit) {
-                                        IslandHaptics.commit(context)
+                                        IslandHaptics.collapseStart(context, collapseStrength())
                                         collapse.animateTo(1f, IslandMotion.collapseCommit())
                                         dragCommitted = true
                                         actions.onCollapse()
@@ -2525,6 +2559,9 @@ private fun IslandRootContent(
 
 private const val BOND_DELAY_MS = 3000L
 private const val GULP_AT = 0.86f
+private const val EXPANDED_AT = 0.97f
+private const val MIN_EFFECT = 0.3f
+private val FULL_EFFECT_HEIGHT = 360.dp
 private const val HOLD_DELAY_MS = 120L
 private const val HOLD_MS = 420
 private const val GULP_VELOCITY = 13f

@@ -25,6 +25,8 @@ object IslandHaptics {
     fun swipeRumbleStop(context: Context) = HapticUtil.stopHoldHaptic(context)
     fun swipeDetach(context: Context) = HapticUtil.performDetachHaptic(context)
     fun shadeMerge(context: Context) = HapticUtil.performDetachHaptic(context, 0.3f)
+    fun collapseStart(context: Context, strength: Float) = HapticUtil.performCustomHaptic(context, strength)
+    fun collapseEnd(context: Context, strength: Float) = HapticUtil.performDetachHaptic(context, 0.3f * strength)
     fun swipeAttach(context: Context) = HapticUtil.performCustomHaptic(context, 0.3f)
     fun wiggle(context: Context) = HapticUtil.performCustomHaptic(context, 0.15f)
     fun button(context: Context) = HapticUtil.performCustomHaptic(context, 0.5f)
