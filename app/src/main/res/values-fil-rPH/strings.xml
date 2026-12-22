@@ -2282,4 +2282,9 @@
     <string name="flavor_change_title">Change flavor</string>
     <string name="feat_networks_title">Mga Network </string>
     <string name="feat_networks_desc"> I-kontrolin ang mga radio at mga network</string>
+    <string name="setting_hidden_debugging_help_1">Sa Android 17 QPR1, nagpakilala ang Google ng pagbabago kung saan nakatago ang mga opsyon ng developer at status ng mga opsyon sa pag-debug ng USB para sa mga 3rd party na app at palaging nag-uulat ng 0. </string>
+    <string name="setting_hidden_debugging_help_2">Nakakatulong ito upang malabanan ang garbage banking at iba pang app gamit ang mga BS na hakbang sa seguridad na nilalabanan din natin gamit ang feature na Shut Up. </string>
+    <string name="setting_hidden_debugging_help_3">Ngunit sinisira rin nito ang pag-detect para sa Essentials. Sa kasong ito, paganahin ang opsyong ito upang magamit ang Shizuku shell upang matukoy ang status na posible pa rin. Tandaan na ang wireless debugging ay hindi nakatago. </string>
+    <string name="setting_hidden_debugging_auto_title">Awtomatikong detect</string>
+    <string name="setting_hidden_debugging_auto_help">Siguraduhing naka-enable ang mga opsyon ng developer at USB debugging </string>
 </resources>
