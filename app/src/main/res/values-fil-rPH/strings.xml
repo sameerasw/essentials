@@ -1188,7 +1188,7 @@
     <!-- QS / Activities -->
     <!-- About Section -->
     <!-- Help & Guides -->
-    <string name="help_guides_title">Help &amp; Guides</string>
+    <string name="help_guides_title">Tulong at Mga Gabay </string>
     <string name="need_more_support_reach_out">Need more support? Reach out,</string>
     <string name="action_collapse">Collapse</string>
     <string name="action_expand">Expand</string>
@@ -1198,29 +1198,80 @@
     <string name="error_no_email_app">No email app available</string>
     <string name="instruction_step_image_description">Step %1$d Image</string>
     <!-- Instructions Content -->
-    <string name="instruction_section_perms_title">Accessibility, Notification and Overlay permissions</string>
-    <string name="instruction_step_perms_1">You may get this access denied message if you try to grant sensitive permissions such as accessibility, notification listener or overlay permissions. To grant it, check the steps below.</string>
-    <string name="instruction_step_perms_2">1. Go to app info page of Essentials.</string>
-    <string name="instruction_step_perms_3">2. Open the 3-dot menu and select \'Allow restricted settings\'. You may have to authenticate with biometrics. Once done, Try to grant the permission again.</string>
+    <string name="instruction_section_perms_title">Mga pahintulot sa Accessibility, Notification at Overlay </string>
+    <string name="instruction_step_perms_1">Maaari mong matanggap ang mensaheng ito na tinanggihan ang access kung susubukan mong magbigay ng mga sensitibong pahintulot tulad ng accessibility, notification listener o mga pahintulot sa overlay. Para ibigay ito, tingnan ang mga hakbang sa ibaba. </string>
+    <string name="instruction_step_perms_2">1. Pumunta sa pahina ng impormasyon ng app ng Essentials. </string>
+    <string name="instruction_step_perms_3">2. Buksan ang 3-dot menu at piliin ang \'Payagan ang mga pinaghihigpitang setting\'. Maaaring kailanganin mong magpatotoo gamit ang biometrics. Kapag tapos na, subukang ibigay muli ang pahintulot. </string>
     <string name="instruction_section_shizuku_title">Shizuku</string>
-    <string name="instruction_section_shizuku_desc">Shizuku is a powerful tool that allows apps to use system APIs directly with ADB or root permissions. It is required for features like Maps min mode, App Freezer. And will assist with granting some permissions such as WRITE_SECURE_SETTINGS. \n\nBut the Play Store version of Shizuku might be outdated and will probably be unusable on recent Android versions so in that case, please get the latest version from the github or an up-to-date fork of it.</string>
+    <string name="instruction_section_shizuku_desc">Ang Shizuku ay isang makapangyarihang tool na nagbibigay-daan sa mga app na direktang gumamit ng mga system API gamit ang mga pahintulot ng ADB o root. Kinakailangan ito para sa mga feature tulad ng Maps min mode, App Freezer. At makakatulong sa pagbibigay ng ilang pahintulot tulad ng WRITE_SECURE_SETTINGS.
+
+Ngunit ang bersyon ng Shizuku sa Play Store ay maaaring luma na at malamang na hindi na magagamit sa mga kamakailang bersyon ng Android kaya sa ganitong kaso, mangyaring kunin ang pinakabagong bersyon mula sa github o isang updated na fork nito. </string>
     <string name="instruction_section_maps_title">Maps power saving mode</string>
-    <string name="instruction_section_maps_desc">This feature automatically triggers Google Maps power saving mode on supported Android devices. A community member discovered that it is still usable by launching the maps minMode activity with root privileges. \n\nAnd then, I had it automated with Tasker to automatically trigger when the screen turns off during a navigation session and then was able to achieve the same with just runtime Shizuku permissions. \n\nIt is intended to overlay the navigation experience, so you may see an occasional message about landscape mode not being supported. That is not avoidable by the app and you can ignore it.</string>
-    <string name="instruction_section_freeze_title">What is freeze?</string>
-    <string name="instruction_section_freeze_desc">Pause and stay away from app distractions while saving a little bit of power preventing apps running in the background. Suitable for rarely used apps. \n\nNot recommended for any communication services as they will not notify you in an emergency unless you unfreeze them. \n\nHighly advised to not freeze system apps as they can lead to system instability. Proceed with caution, You were warned. \n\nInspired by Hail &lt;3</string>
-    <string name="instruction_section_security_title">Are app lock and screen locked security actually secure?</string>
-    <string name="instruction_section_security_desc">Absolutely not. \n\nAny 3rd party application can not 100% interfere with regular device interactions and even the app lock is only an overlay above selected apps to prevent interacting with them. There are workarounds and it is not foolproof. \n\nSame goes with the screen locked security feature which detects someone trying to interact with the network tiles which for some reason are still accessible for anyone on Pixels. So if they try hard enough they might still be able to change them and especially if you have a flight mode QS tile added, this app can not prevent interactions with it. \n\nThese features are made just as experiments for light usage and would never recommend as strong security and privacy solutions. \n\nSecure alternatives:\n - App lock: Private Space and Secure folder on Pixels and Samsung\n - Preventing mobile networks access: Make sure your theft protection and offline/ power off find my device settings are on. You may look into Graphene OS as well.</string>
-    <string name="instruction_section_battery_saver_title">How does Power and Battery settings work?</string>
-    <string name="instruction_section_battery_saver_desc">These settings directly override Android\'s internal Battery Saver policy constants (specifically the global settings table property: battery_saver_constants).\n\nWhen Android activates battery saver mode, it reads these keys to determine which system features should be restricted (such as lowering screen brightness, disabling AOD, restricting GPS location access, or putting applications to sleep).\n\nIf you modify these values, your custom battery saver policy will take effect the next time Battery Saver is turned on. You can reset to defaults at any time using the button at the bottom of the screen. WRITE_SECURE_SETTINGS permission is required to write these system configurations.</string>
+    <string name="instruction_section_maps_desc">Awtomatikong nati-trigger ng feature na ito ang Google Maps power saving mode sa mga sinusuportahang Android device. Natuklasan ng isang miyembro ng komunidad na magagamit pa rin ito sa pamamagitan ng paglulunsad ng maps minMode activity na may mga root privilege.
+
+At pagkatapos, ginawa ko itong awtomatiko gamit ang Tasker para awtomatikong mag-trigger kapag nag-off ang screen habang nasa isang navigation session at nagawa ko rin itong gawin gamit lamang ang runtime Shizuku permissions.
+
+Layunin nitong i-overlay ang karanasan sa navigation, kaya maaaring makakita ka ng paminsan-minsang mensahe tungkol sa hindi suportado ng landscape mode. Hindi ito maiiwasan ng app at maaari mo itong balewalain. </string>
+    <string name="instruction_section_freeze_title">Ano ang pagyelo? </string>
+    <string name="instruction_section_freeze_desc">I-pause at iwasan ang mga pang-abala ng app habang nakakatipid ng kaunting kuryente para maiwasan ang pagtakbo ng mga app sa background. Angkop para sa mga app na bihirang gamitin.
+
+Hindi inirerekomenda para sa anumang serbisyo sa komunikasyon dahil hindi ka nila aabisuhan sa oras ng emergency maliban kung ia-unfreeze mo ang mga ito.
+
+Lubos na ipinapayo na huwag i-freeze ang mga system app dahil maaari itong humantong sa kawalang-tatag ng system. Magpatuloy nang may pag-iingat, binalaan ka.
+
+Inspirasyon ng Hail &lt;3 </string>
+    <string name="instruction_section_security_title">Ligtas ba talaga ang seguridad ng app lock at screen lock? </string>
+    <string name="instruction_section_security_desc">Hinding-hindi.
+
+Hindi kayang 100% makagambala ng anumang 3rd party application sa mga regular na interaksyon ng device at maging ang app lock ay isa lamang overlay sa mga piling app para maiwasan ang interaksyon sa mga ito. May mga workaround at hindi ito sigurado.
+
+Ganito rin ang feature ng seguridad na naka-lock sa screen na nakakakita ng isang taong sinusubukang makipag-ugnayan sa mga network tile na sa ilang kadahilanan ay naa-access pa rin ng sinuman sa Pixels. Kaya kung magsisikap sila nang husto, maaari pa rin nilang baguhin ang mga ito at lalo na kung mayroon kang idinagdag na flight mode QS tile, hindi mapipigilan ng app na ito ang mga interaksyon dito.
+
+Ang mga feature na ito ay ginawa lamang bilang mga eksperimento para sa magaan na paggamit at hindi kailanman irerekomenda bilang matibay na solusyon sa seguridad at privacy.
+
+Mga ligtas na alternatibo:
+- App lock: Private Space at Secure folder sa Pixels at Samsung
+- Pag-iwas sa pag-access sa mga mobile network: Siguraduhing naka-on ang iyong proteksyon sa pagnanakaw at offline/power off na mga setting ng find my device. Maaari mo ring tingnan ang Graphene OS. </string>
+    <string name="instruction_section_battery_saver_title">Paano gumagana ang mga setting ng Power at Baterya? </string>
+    <string name="instruction_section_battery_saver_desc">Direktang pinapalitan ng mga setting na ito ang mga internal Battery Saver policy constant ng Android (partikular na ang global settings table property: battery_saver_constants).
+
+Kapag in-activate ng Android ang battery saver mode, binabasa nito ang mga key na ito upang matukoy kung aling mga feature ng system ang dapat paghigpitan (tulad ng pagpapababa ng liwanag ng screen, pag-disable ng AOD, paghihigpit sa access sa lokasyon ng GPS, o pag-sleep ng mga application).
+
+Kung babaguhin mo ang mga value na ito, magkakabisa ang iyong custom na battery saver policy sa susunod na i-on ang Battery Saver. Maaari kang mag-reset sa mga default anumang oras gamit ang button sa ibaba ng screen. Kinakailangan ang pahintulot na WRITE_SECURE_SETTINGS upang isulat ang mga configuration ng system na ito. </string>
     <string name="about_desc_power_battery">Fine-tune Android\'s internal Battery Saver constants policy. Customize behavior such as brightness limit, location throttling, vibration toggle, background sync deferrals, and sensor states when battery saver is turned on.</string>
-    <string name="instruction_section_lighting_title">Notification lighting does not work</string>
-    <string name="instruction_section_lighting_desc">It depends on the OEM. Some like OneUI does not seem to allow overlays above the AOD preventing the lighting effects being shown. In this case, try the ambient display as a workaround. </string>
-    <string name="instruction_section_button_title">Button remap does not work while display is off</string>
-    <string name="instruction_section_button_desc">Some OEMs limit the accessibility service reporting once the display is actually off but they may still work while the AOD is on. \nIn this case, you may able to use button remaps with AOD on but not with off. \n\nAs a workaround, you will need to use Shizuku permissions and turn on the \'Use Shizuku or Root\' toggle in button remap settings which identifies and listen to hardware input events.\nThis is not guaranteed to work on all devices and needs testing.\n\nAnd even if it\'s on, Shizuku method only will be used when it\'s needed. Otherwise it will always fallback to Accessibility which also handles the blocking of the actual input during long press.</string>
-    <string name="instruction_section_flashlight_title">Flashlight brightness does not work</string>
-    <string name="instruction_section_flashlight_desc">Only a limited number of devices got hardware and software support adjusting the flashlight intensity. \n\n\'The minimum version of Android is 13 (SDK33).\nFlashlight brightness control only supports HAL version 3.8 and higher, so among the supported devices, the latest ones (For example, Pixel 6/7, Samsung S23, etc.)\'\npolodarb/Flashlight-Tiramisu</string>
-    <string name="instruction_section_about_title">What the hell is this app?</string>
-    <string name="instruction_section_about_desc">Good question,\n\nI always wanted to extract the most out of my devices as I\'ve been a rooted user for ever since I got my first Project Treble device. And I\'ve been loving the Tasker app which is like the god when comes automation and utilizing every possible API and internal features of Android.\n\nSo I am not unrooted and back on stock Android beta experience and wanted to get the most out from what is possible with given privileges. Might as well share them. So with my beginner knowledge in Kotlin Jetpack and with the support of many research and assist tools and also the great community, I built an all-in-one app containing everything I wanted to be in my Android with given permissions. And here it is.\n\nFeature requests are welcome, I will consider and see if they are achievable with available permissions and my skills. Nowadays what is not possible. :)\n\nWhy not on Play Store?\nI don\'t wanna risk getting my Developer account banned due to the highly sensitive and internal permissions and APIs being used in the app. But with the way Android sideloading is headed, let\'s see what we have to do. I do understand the concerns of sideloaded apps being malicious.\nWhile we are at the topic, Checkout my other app AirSync if you are a mac + Android user. *shameless plug*\n\nEnjoy, Keep building! (っ◕‿◕)っ</string>
+    <string name="instruction_section_lighting_title">Hindi gumagana ang ilaw ng notification </string>
+    <string name="instruction_section_lighting_desc">Depende ito sa OEM. Ang ilan tulad ng OneUI ay tila hindi pinapayagan ang mga overlay sa ibabaw ng AOD na pumipigil sa pagpapakita ng mga epekto ng ilaw. Sa kasong ito, subukan ang ambient display bilang solusyon. </string>
+    <string name="instruction_section_button_title">Hindi gumagana ang pag-remap ng button habang naka-off ang display </string>
+    <string name="instruction_section_button_desc">Nililimitahan ng ilang OEM ang pag-uulat ng serbisyo ng accessibility kapag naka-off na ang display ngunit maaari pa rin silang gumana habang naka-on ang AOD.
+
+Sa kasong ito, maaari mong gamitin ang mga button remap nang naka-on ang AOD ngunit hindi kapag naka-off.
+
+Bilang solusyon, kakailanganin mong gamitin ang mga pahintulot ng Shizuku at i-on ang toggle na \'Gamitin ang Shizuku o Root\' sa mga setting ng button remap na tumutukoy at nakikinig sa mga kaganapan sa input ng hardware.
+
+Hindi ito garantisado na gagana sa lahat ng device at nangangailangan ng pagsubok.
+
+At kahit na naka-on ito, ang paraan ng Shizuku ay gagamitin lamang kapag kinakailangan. Kung hindi, palagi itong babalik sa Accessibility na humahawak din sa pagharang ng aktwal na input habang matagal na pinipindot. </string>
+    <string name="instruction_section_flashlight_title">Hindi gumagana ang liwanag ng flashlight </string>
+    <string name="instruction_section_flashlight_desc">Limitado lamang ang bilang ng mga device na may suporta sa hardware at software na nag-aayos ng intensidad ng flashlight.
+
+\'Ang minimum na bersyon ng Android ay 13 (SDK33).
+Ang kontrol sa liwanag ng flashlight ay sumusuporta lamang sa HAL bersyon 3.8 at mas mataas pa, kaya sa mga sinusuportahang device, ang mga pinakabago (Halimbawa, Pixel 6/7, Samsung S23, atbp.)\'
+polodarb/Flashlight-Tiramisu </string>
+    <string name="instruction_section_about_title">Ano ba naman itong app na ito? </string>
+    <string name="instruction_section_about_desc">Magandang tanong,
+
+Matagal ko nang gustong masulit ang aking mga device dahil isa na akong rooted user simula nang makuha ko ang aking unang Project Treble device. At gustung-gusto ko ang Tasker app na parang diyos pagdating sa automation at paggamit ng bawat posibleng API at internal features ng Android.
+
+Kaya hindi ako unrooted at babalik sa stock Android beta experience at gusto kong masulit ang mga posible gamit ang mga ibinigay na pribilehiyo. Mas mabuting ibahagi ko na lang ang mga ito. Kaya gamit ang aking kaalaman bilang baguhan sa Kotlin Jetpack at sa suporta ng maraming research at assist tools at pati na rin ang mahusay na komunidad, bumuo ako ng isang all-in-one app na naglalaman ng lahat ng gusto kong maging nasa aking Android na may mga ibinigay na pahintulot. At narito na.
+
+Malugod na tinatanggap ang mga kahilingan sa feature, isasaalang-alang ko at titingnan kung makakamit ko ang mga ito gamit ang mga available na pahintulot at aking mga kasanayan. Sa panahon ngayon, ang mga hindi posible. :)
+
+Bakit hindi sa Play Store?
+Ayokong ipagsapalaran na ma-ban ang aking Developer account dahil sa sensitibo at internal na mga pahintulot at API na ginagamit sa app. Pero dahil sa magiging sideloading ng Android, tingnan natin kung ano ang dapat nating gawin. Naiintindihan ko ang mga pangamba tungkol sa pagiging malisyoso ng mga sideloaded app.
+
+Habang nasa paksa tayo, tingnan ang isa ko pang app na AirSync kung ikaw ay gumagamit ng Mac + Android. *walanghiya na plug*
+
+Mag-enjoy, Ipagpatuloy ang pagbuo! (っ◕‿◕)っ </string>
     <!-- Bug Reporting -->
     <string name="toast_bug_report_copied">Bug report copied to clipboard</string>
     <string name="bug_report_title">Bug report</string>
@@ -1435,13 +1486,13 @@
     <string name="feat_safe_volume_title">Disable safe volume warning</string>
     <string name="feat_safe_volume_desc">Suppress loud volume dialog</string>
     <string name="about_desc_safe_volume">European regulations require smartphones to warn when going above certain volume levels (85dB). This warning must be shown once after every reboot or after 20 hours of continuous music playback. Use this toggle to disable it permanently.</string>
-    <string name="instruction_section_safe_volume_title">Why disable safe volume warnings?</string>
-    <string name="instruction_section_safe_volume_desc">To protect hearing, EU regulations mandate a popup warning when volume exceeds 85dB. Since this popup triggers once after every boot or after 20 cumulative hours of audio output, it can disrupt media playback. Enabling this bypasses the restriction permanently by writing to the audio_safe_volume_state Global setting.</string>
+    <string name="instruction_section_safe_volume_title">Bakit hindi paganahin ang mga babala sa ligtas na volume? </string>
+    <string name="instruction_section_safe_volume_desc">Para protektahan ang pandinig, nag-aatas ang mga regulasyon ng EU ng babala para sa popup kapag ang volume ay lumampas sa 85dB. Dahil ang popup na ito ay nagti-trigger nang isang beses pagkatapos ng bawat boot o pagkatapos ng 20 pinagsama-samang oras ng audio output, maaari nitong maantala ang pag-playback ng media. Ang pag-enable nito ay permanenteng makakaiwas sa paghihigpit sa pamamagitan ng pagsusulat sa setting na audio_safe_volume_state Global. </string>
     <string name="feat_notification_snoozing_title">Notification snoozing</string>
     <string name="feat_notification_snoozing_desc">Reschedule notifications</string>
     <string name="about_desc_notification_snoozing">Enable the notification snooze button on the notifications, and configure the custom interval options and default duration to defer notifications for later viewing.</string>
-    <string name="instruction_section_notification_snoozing_title">How to use Notification Snoozing?</string>
-    <string name="instruction_section_notification_snoozing_desc">Once enabled, swipe down or slightly pull a notification to expose the snooze (clock) icon/ or long press or tap the snooze button if already visible. Tap it to reschedule. The available durations and the default snooze time can be customized inside the settings menu. Writes to secure settings and global settings properties.</string>
+    <string name="instruction_section_notification_snoozing_title">Paano gamitin ang Pag-snooze ng Notification? </string>
+    <string name="instruction_section_notification_snoozing_desc">Kapag na-enable na, mag-swipe pababa o bahagyang hilahin ang isang notification para i-expose ang snooze (orasan) icon/ o pindutin nang matagal o i-tap ang snooze button kung nakikita na. I-tap ito para i-reschedule. Maaaring i-customize ang mga available na tagal at ang default na oras ng snooze sa loob ng menu ng mga setting. Nagsusulat sa mga secure na setting at mga global na setting property. </string>
     <string name="title_snooze_durations">Snooze Durations</string>
     <string name="label_snooze_default">Default snooze time</string>
     <string name="label_snooze_option_1">Option 1</string>
@@ -2290,4 +2341,26 @@
     <string name="settings_permissions_all">Lahat ng mga permisyon</string>
     <string name="label_ripple_animation">Animasyon ng ripple </string>
     <string name="label_motion_blur">Malabo na paggalaw </string>
+    <string name="instruction_section_genai_title">GenAI sa Device (Gemini Nano) </string>
+    <string name="instruction_section_genai_desc">Lokal na pinapagana ng Google Gemini Nano sa pamamagitan ng serbisyo ng sistema ng AICore ng Android. Nagpapatupad ng mga foundation model sa device para sa pinahusay na privacy ng user nang hindi nagpapadala ng data sa mga remote server.
+
+• Mga Kinakailangan at AICore: Gumagamit ng mga ML Kit GenAI Prompt API sa mga sinusuportahang device (tulad ng Pixel 9/10 series, Galaxy S25/S26, atbp.) na nagpapatakbo ng Android AICore.
+• Limitasyon sa Foreground ng App: Ang inference ng GenAI API ay pinapayagan lamang kapag ang app ay nasa itaas na foreground.
+• Quota at Pagpatupad: Nakabatay sa baterya at mga quota ng inference ng AICore kada app. Ang mga feature ay ganap na tumatakbo offline kapag nakumpleto na ang pag-download ng modelo ng AICore.
+• Mga Awtomatikong Konteksto: Ang mga kahilingan sa pag-prompt ng mapa sa mga DIY trigger, estado, tag ng app, at malalim na setting nang lokal sa device. </string>
+    <string name="instruction_section_freezetags_title">I-freeze ang mga App at Smart Freezing </string>
+    <string name="instruction_section_freezetags_desc">Ayusin at i-batch ang mga freeze background application gamit ang mga custom na App Tag.
+
+• Mga Custom na Tag: Gumawa ng mga custom na tag na may mga custom na kulay (hal. Social, Mga Laro, Trabaho).
+• Mga Target na Panuntunan: Magtalaga ng proteksyon na Huwag Mag-auto-Freeze sa mga kritikal na app para manatiling aktibo ang mga ito.
+• Pagsasama ng Awtomasyon: Awtomatikong i-trigger ang mga aksyon na freeze o unfreeze sa buong tag batay sa mga trigger ng device, mga palugit ng oras, o mga paglulunsad ng app. </string>
+    <string name="instruction_section_diy_desc">Gumawa ng malalakas at pasadyang mga gawain na iniayon sa iyong pang-araw-araw na paggamit.
+
+• Mga Awtomatikong Pag-trigger: Mga panuntunang nakabatay sa kaganapan na nagpapatakbo ng mga partikular na aksyon kapag nangyari ang isang kaganapan (hal. kapag ang charger ay nadiskonekta, nagti-trigger ng Haptic Vibration).
+• Mga Awtomatikong Estado: Mga panuntunang nakabatay sa kundisyon na nagpapatakbo ng Mga Pagkilos sa Pagpasok kapag pumapasok sa isang estado (hal. Pag-charge o Time Window) at Mga Pagkilos sa Paglabas kapag umaalis dito.
+• Mga Awtomatikong App: Awtomatikong maglalapat ng mga profile o mag-freeze/mag-unfreeze ng mga tag kapag naglulunsad o lumalabas sa mga tinukoy na application. </string>
+    <string name="instruction_section_backup_desc">Pangalagaan at ilipat ang iyong custom na setup sa iba\'t ibang device.
+
+• I-export ang Config: Bumuo ng JSON backup ng iyong mga DIY Automation, App Tag, Tile configuration, at custom na kagustuhan.
+• I-import ang Config: Madaling ibalik ang iyong naka-save na setup file nang hindi muling kino-configure ang mga indibidwal na setting. </string>
 </resources>
