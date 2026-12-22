@@ -21,14 +21,14 @@
     <string name="check_pre_releases_label">I-check ang mga pre-release</string>
     <string name="check_pre_releases_desc">Might be unstable</string>
     <string name="label_default_tab">Default tab</string>
-    <string name="label_toolbar">Customize toolbar</string>
-    <string name="toolbar_section_hidden">Hidden from toolbar</string>
+    <string name="label_toolbar">I-customize ang toolbar </string>
+    <string name="toolbar_section_hidden">Nakatago mula sa toolbar </string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
-    <string name="toolbar_show_tab_names">Show tab names</string>
+    <string name="toolbar_show_tab_names">Ipakita ang mga pangalan ng tab </string>
     <string name="toolbar_show_tab_names_unavailable">Tab names can only be shown when the toolbar has up to %1$d items. Hide some tabs to make room for their names.</string>
     <string name="action_customize">Customize</string>
     <string name="header_greeting_name">Kamusta %1$s!</string>
-    <string name="label_your_name">Your name</string>
+    <string name="label_your_name">Ang iyong pangalan </string>
     <string name="modes_none_active">None active</string>
     <string name="tab_modes">Mga Mode </string>
     <string name="modes_active_count">%1$d active</string>
@@ -98,7 +98,7 @@
     <string name="flashlight_options_desc">Adjust fading and other settings</string>
     <string name="setting_pitch_black_theme_title">Pitch black theme</string>
     <string name="setting_app_color_title">Kulay ng App</string>
-    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="setting_use_system_font_title">Gamitin ang font ng sistema </string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
@@ -1084,7 +1084,7 @@
         <item>timeout</item>
     </string-array>
     <string name="label_keyboard_always_dark">Always dark theme</string>
-    <string name="label_keyboard_pitch_black">Pitch black theme</string>
+    <string name="label_keyboard_pitch_black">Tema ng madilim na kadiliman </string>
     <string name="label_keyboard_clipboard_enabled">Clipboard History</string>
     <string name="label_keyboard_long_press_symbols">Long press for symbols</string>
     <string name="label_keyboard_accented_characters">Accented characters</string>
@@ -1556,10 +1556,10 @@
     <string name="tab_your_android">Your Android</string>
     <string name="label_device_storage">Storage</string>
     <string name="label_device_ram">Memory</string>
-    <string name="label_use_blur">Use blur</string>
+    <string name="label_use_blur">Gamitin ang blur </string>
     <string name="desc_use_blur">Enable progressive blur elements across the UI</string>
     <string name="msg_blur_compatibility_error">Blur is disabled on this device to prevent a known display bug on Samsung devices with Android 15 or below.</string>
-    <string name="setting_swipe_tabs_title">Swipe between tabs</string>
+    <string name="setting_swipe_tabs_title">Mag-swipe sa pagitan ng mga tab </string>
     <string name="setting_swipe_tabs_desc">In home screen</string>
     <!-- Empty State Actions -->
     <string name="msg_no_apps_frozen">No apps selected to freeze.</string>
@@ -2030,7 +2030,7 @@
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
     <string name="action_reset_tour">Reset tour</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Disenyo ng UI </string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -2138,7 +2138,7 @@
     <string name="island_brief_app_search_title">Mag-swipe pababa sa Brief para maghanap ng app</string>
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Maghanap ng app</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">Bilis ng pag-scroll ng teksto </string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Update ng app sa relo</string>
     <string name="wear_update_action">I-update ang relo</string>
@@ -2287,4 +2287,7 @@
     <string name="setting_hidden_debugging_help_3">Ngunit sinisira rin nito ang pag-detect para sa Essentials. Sa kasong ito, paganahin ang opsyong ito upang magamit ang Shizuku shell upang matukoy ang status na posible pa rin. Tandaan na ang wireless debugging ay hindi nakatago. </string>
     <string name="setting_hidden_debugging_auto_title">Awtomatikong detect</string>
     <string name="setting_hidden_debugging_auto_help">Siguraduhing naka-enable ang mga opsyon ng developer at USB debugging </string>
+    <string name="settings_permissions_all">Lahat ng mga permisyon</string>
+    <string name="label_ripple_animation">Animasyon ng ripple </string>
+    <string name="label_motion_blur">Malabo na paggalaw </string>
 </resources>
