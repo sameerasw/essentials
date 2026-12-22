@@ -30,7 +30,7 @@
     <string name="header_greeting_name">Kamusta %1$s!</string>
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
+    <string name="tab_modes">Mga Mode </string>
     <string name="modes_active_count">%1$d active</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
@@ -510,8 +510,8 @@
     <string name="label_restore_mode">Restore mode</string>
     <string name="feat_snooze_notifications_title">Snooze system notifications</string>
     <string name="feat_snooze_notifications_desc">Snooze persistent notifications</string>
-    <string name="feat_qs_tiles_title">Quick settings tiles</string>
-    <string name="feat_qs_tiles_desc">View all</string>
+    <string name="feat_qs_tiles_title">Mga tile para sa mabilisang setting </string>
+    <string name="feat_qs_tiles_desc">Tingnan lahat </string>
     <string name="feat_button_remap_title">Button remap</string>
     <string name="feat_button_remap_desc">Remap hardware button actions</string>
     <string name="feat_dynamic_night_light_title">Dynamic night light</string>
@@ -530,9 +530,9 @@
     <string name="feat_freeze_title">Freeze</string>
     <string name="feat_freeze_desc">Disable rarely used apps</string>
     <string name="feat_watermark_title">Watermark</string>
-    <string name="feat_watermark_desc">Add EXIF data and logos to photos</string>
+    <string name="feat_watermark_desc">Magdagdag ng EXIF data at mga logo sa mga larawan </string>
     <string name="feat_daily_wallpaper_title">Wallpaper</string>
-    <string name="feat_daily_wallpaper_desc">Daily curated and live wallpaper</string>
+    <string name="feat_daily_wallpaper_desc">Pang-araw-araw na curated at live na wallpaper</string>
     <string name="label_wallpaper_apply">Apply Wallpaper</string>
     <string name="label_wallpaper_by">Photo by</string>
     <string name="label_wallpaper_applied">Wallpaper applied successfully</string>
@@ -727,7 +727,7 @@
     <string name="perm_battery_optimization_desc">Ensure the service is not killed by the system to save power.</string>
     <!-- Tabs -->
     <string name="tab_freeze">Freeze</string>
-    <string name="tab_freeze_title">Frozen</string>
+    <string name="tab_freeze_title">Nagyelo </string>
     <string name="tab_diy">DIY</string>
     <string name="tab_apps">Apps</string>
     <string name="tab_freeze_subtitle">Disabled apps</string>
@@ -1346,20 +1346,20 @@
     <string name="search_sound_mode_show_slider_desc">Show volume slider in tile</string>
     <string name="search_sound_mode_behavior_title">Cycle Behavior</string>
     <string name="search_sound_mode_behavior_desc">Choose modes to cycle through</string>
-    <string name="feat_sound_haptics_title">Sound and Haptics</string>
-    <string name="feat_sound_haptics_desc">Volume and haptic features</string>
-    <string name="feat_security_privacy_title">Security and Privacy</string>
-    <string name="feat_security_privacy_desc">Protect and secure your device</string>
-    <string name="feat_notifications_alerts_title">Notifications and Alerts</string>
-    <string name="feat_notifications_alerts_desc">Never miss your priorities</string>
-    <string name="feat_input_actions_title">Input and Actions</string>
-    <string name="feat_input_actions_desc">Control your device with ease</string>
-    <string name="feat_widgets_title">Widgets</string>
-    <string name="feat_widgets_desc">At a glance on your home screen</string>
-    <string name="feat_display_visuals_title">Display</string>
-    <string name="feat_display_visuals_desc">Visuals to enhance your experience</string>
+    <string name="feat_sound_haptics_title">Tunog at Mga Haptic </string>
+    <string name="feat_sound_haptics_desc">Mga tampok ng volume at haptic</string>
+    <string name="feat_security_privacy_title">Seguridad at Pagkapribado </string>
+    <string name="feat_security_privacy_desc">Protektahan at i-secure ang iyong device </string>
+    <string name="feat_notifications_alerts_title">Mga Abiso at Alerto</string>
+    <string name="feat_notifications_alerts_desc">Huwag kailanman palampasin ang iyong mga prayoridad</string>
+    <string name="feat_input_actions_title">Mga Input at Aksyon </string>
+    <string name="feat_input_actions_desc">Kontrolin ang iyong device nang madali </string>
+    <string name="feat_widgets_title">Mga Widget </string>
+    <string name="feat_widgets_desc">Sa isang sulyap sa iyong home screen </string>
+    <string name="feat_display_visuals_title">Ipakita</string>
+    <string name="feat_display_visuals_desc">Mga visual upang mapahusay ang iyong karanasan</string>
     <string name="feat_watch_title">Watch</string>
-    <string name="feat_watch_desc">Integrations with WearOS</string>
+    <string name="feat_watch_desc">Mga integrasyon sa WearOS </string>
     <string name="watch_no_companion_title">No Watch detected</string>
     <string name="watch_no_companion_desc">It looks like you do not have the Essentials Wear companion app installed on your watch.</string>
     <string name="watch_install_companion_action">Install Companion</string>
@@ -1377,8 +1377,8 @@
     <string name="feat_sync_location_reached_desc">To be shown in device tile</string>
     <string name="perm_watch_write_secure_title">Watch Secure Settings</string>
     <string name="perm_watch_write_secure_desc">Requires secure settings write permission on your Watch. Grant it using the ADB command below.</string>
-    <string name="feat_power_battery_title">Power and battery</string>
-    <string name="feat_power_battery_desc">Configure the power saving policies</string>
+    <string name="feat_power_battery_title">Kusog at baterya </string>
+    <string name="feat_power_battery_desc">I-configure ang mga patakaran sa pagtitipid ng kuryente </string>
     <string name="label_low_power_trigger_level">Custom trigger level</string>
     <string name="desc_low_power_trigger_level">for power saving</string>
     <string name="title_battery_saver_general">General Settings</string>
@@ -2280,4 +2280,6 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="feat_networks_title">Mga Network </string>
+    <string name="feat_networks_desc"> I-kontrolin ang mga radio at mga network</string>
 </resources>
