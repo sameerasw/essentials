@@ -87,7 +87,7 @@
     <string name="setting_use_usage_access_desc">Вместо специальных возможностей (Заморозка, блокировка приложения, динамическая ночная подсветка)</string>
     <!-- Button Remap -->
     <string name="button_remap_enable_title">Включить переназначение кнопок</string>
-    <string name="button_remap_use_shizuku_title">Использовать Shizuku или Root</string>
+    <string name="button_remap_use_shizuku_title">Использовать Shizuku</string>
     <string name="button_remap_use_shizuku_desc">Работает с выключенным экраном (рекомендуется)</string>
     <string name="shizuku_not_running_toast">Shizuku не запущен</string>
     <string name="shizuku_detected_prefix">Обнаружено %1$s</string>
@@ -2020,7 +2020,7 @@
     <string name="island_neural_expressive_title">Анимация при расширении</string>
     <string name="island_neural_expressive_always_title">Всегда показывать при расширении</string>
     <string name="island_statusbar_aware_width_title">Ширина панели состояния </string>
-    <string name="island_secondary_bubble_title">Дополнительные пузырьки</string>
+    <string name="island_secondary_bubble_title">Второй пузырёк</string>
     <string name="island_max_items_title">Максимальное количество отображаемых предметов</string>
     <string name="duo_action_horizontal_slide_brightness">Яркость</string>
     <string name="island_keep_on_landscape_title">Показывать в горизонтальном режиме</string>
@@ -2825,7 +2825,7 @@
     <string name="action_licenses_and_credits">Лицензии</string>
     <string name="setting_force_mobile_layout_title">Force mobile layout</string>
     <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
-    <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
+    <string name="island_always_gestures_portrait_only_title">только в портрете</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
@@ -2908,4 +2908,8 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="island_enable_title">Включить остров</string>
+    <string name="island_notif_filter_apps_desc">Показ уведомлений только из приложений, которые вы выбираете </string>
+    <string name="island_notif_condensed_info_title">стиль выглядывания </string>
+    <string name="island_notif_peek_style_full">обычный</string>
 </resources>
