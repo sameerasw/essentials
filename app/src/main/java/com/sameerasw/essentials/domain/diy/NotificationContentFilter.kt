@@ -50,19 +50,23 @@ enum class NotificationContentFilter(
         private val LINK_REGEX = Regex("""(?i)\b(?:https?://|www\.)\S+""")
         private val EMAIL_REGEX = Regex("""(?i)\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b""")
         private val PHONE_CANDIDATE_REGEX =
-            Regex("""(?<![\dA-Za-z])\+?(?:\(\d{2,4}\)|\d{1,4})(?:[\s.-]?\(?\d{2,4}\)?){1,4}(?![\dA-Za-z])""")
-        private val ISO_DATE_REGEX = Regex("""^\d{4}-\d{2}-\d{2}$""")
+            Regex(
+                """(?<![\w+]|\d[.,:/-])(?:""" +
+                    """\+\d{1,3}(?:[ .-]?\(\d{1,4}\))?(?:[ .-]?\d{1,12}){1,5}|""" +
+                    """\(\d{2,4}\)[ .-]?\d{3,4}[ .-]?\d{3,4}|""" +
+                    """(?:1[ .-])?\d{3}([ .-])\d{3}\1\d{4}|""" +
+                    """0\d([ .-])\d{2}(?:\2\d{2}){3}|""" +
+                    """0\d{2,4}[ -]\d{3,4}[ -]?\d{3,4}|""" +
+                    """0\d{9}|""" +
+                    """\d{3}-\d{4}""" +
+                    """)(?!\w|[.,:/-]\d)""",
+            )
         private val MENTION_REGEX = Regex("""(?<![A-Za-z0-9._%+-])@[A-Za-z0-9_][A-Za-z0-9_.-]{0,31}\b""")
         private val HASHTAG_REGEX = Regex("""(?<![A-Za-z0-9_])#[A-Za-z0-9_]+\b""")
         private val ALL_CAPS_REGEX = Regex("""(?<![\p{L}\p{N}])\p{Lu}{3,}(?![\p{L}\p{N}])""")
 
         private fun containsPhoneNumber(text: String): Boolean =
-            PHONE_CANDIDATE_REGEX.findAll(text).any { match ->
-                val raw = match.value
-                if (ISO_DATE_REGEX.matches(raw)) return@any false
-                val digitCount = raw.count { it.isDigit() }
-                digitCount in 7..15
-            }
+            PHONE_CANDIDATE_REGEX.findAll(text).any { match -> match.value.count { it.isDigit() } in 7..15 }
 
         private fun containsCurrencySymbol(text: String): Boolean {
             var i = 0

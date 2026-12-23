@@ -84,6 +84,21 @@ class NotificationTriggerTest {
         assertTrue(phoneTrigger.matches(chat, "Alex", "Dial 555-1234"))
         assertFalse(phoneTrigger.matches(chat, "Alex", "Code 123456"))
         assertFalse(phoneTrigger.matches(chat, "Calendar", "Date 2026-12-22"))
+        assertTrue(phoneTrigger.matches(chat, "Alex", "+94 77 123 4567"))
+        assertTrue(phoneTrigger.matches(chat, "Alex", "+15551234567"))
+        assertTrue(phoneTrigger.matches(chat, "Alex", "Call 0771234567."))
+        assertTrue(phoneTrigger.matches(chat, "Alex", "077 123 4567"))
+        assertTrue(phoneTrigger.matches(chat, "Alex", "011-2345678"))
+        assertTrue(phoneTrigger.matches(chat, "Alex", "020 7946 0958"))
+        assertTrue(phoneTrigger.matches(chat, "Alex", "01 23 45 67 89"))
+        assertTrue(phoneTrigger.matches(chat, "Alex", "1-800-555-1234"))
+        assertFalse(phoneTrigger.matches(chat, "Alex", "Your OTP is 48291374"))
+        assertFalse(phoneTrigger.matches(chat, "Alex", "Order 48291374 shipped"))
+        assertFalse(phoneTrigger.matches(chat, "Alex", "Meeting 2026-12-23 14:30"))
+        assertFalse(phoneTrigger.matches(chat, "Alex", "Due 23-12-2026"))
+        assertFalse(phoneTrigger.matches(chat, "Alex", "Server 192.168.100.1 down"))
+        assertFalse(phoneTrigger.matches(chat, "Alex", "Balance 1 250 000"))
+        assertFalse(phoneTrigger.matches(chat, "Alex", "You earned +50 points"))
     }
 
     @Test
