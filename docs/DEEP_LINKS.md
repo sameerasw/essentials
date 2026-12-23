@@ -345,6 +345,7 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 - `https://sameerasw.com/essentials/open/island-visuals`
 - `https://sameerasw.com/essentials/open/island-visuals/island_balance_compact`
 - `https://sameerasw.com/essentials/open/island-visuals/island_persistent_order`
+- `https://sameerasw.com/essentials/open/island-visuals/island_motion_blur`
 
 ### Link actions
 

@@ -289,6 +289,7 @@ class MainViewModel : ViewModel() {
     val isIslandBackdropBlur = mutableStateOf(false)
     val islandBackdropBlurRadius = mutableFloatStateOf(40f)
     val isIslandProgressiveBlur = mutableStateOf(true)
+    val isIslandMotionBlur = mutableStateOf(false)
     val isIslandStatusBarAwareWidth = mutableStateOf(false)
     val isIslandStatusBarIgnoreNotifications = mutableStateOf(true)
     val isDebugUiMarginOverlay = mutableStateOf(false)
@@ -2663,6 +2664,7 @@ class MainViewModel : ViewModel() {
         isIslandBackdropBlur.value = settingsRepository.isIslandBackdropBlurEnabled()
         islandBackdropBlurRadius.floatValue = settingsRepository.getIslandBackdropBlurRadius()
         isIslandProgressiveBlur.value = settingsRepository.isIslandProgressiveBlurEnabled()
+        isIslandMotionBlur.value = settingsRepository.isIslandMotionBlurEnabled()
         isIslandStatusBarAwareWidth.value = settingsRepository.isIslandStatusBarAwareWidthEnabled()
         isIslandStatusBarIgnoreNotifications.value = settingsRepository.isIslandStatusBarIgnoreNotificationsEnabled()
         isDebugUiMarginOverlay.value = settingsRepository.isDebugUiMarginOverlayEnabled()
@@ -6341,6 +6343,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNeuralExpressiveAlways(enabled: Boolean) {
         isIslandNeuralExpressiveAlways.value = enabled
         settingsRepository.setIslandNeuralExpressiveAlwaysEnabled(enabled)
+    }
+
+    fun setIslandMotionBlur(enabled: Boolean) {
+        isIslandMotionBlur.value = enabled
+        settingsRepository.setIslandMotionBlurEnabled(enabled)
     }
 
     fun setIslandProgressiveBlur(enabled: Boolean) {

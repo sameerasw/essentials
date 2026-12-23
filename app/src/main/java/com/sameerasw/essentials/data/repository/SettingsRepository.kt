@@ -782,6 +782,7 @@ class SettingsRepository(
         const val KEY_ISLAND_BACKDROP_BLUR = "island_backdrop_blur"
         const val KEY_ISLAND_BACKDROP_BLUR_RADIUS = "island_backdrop_blur_radius"
         const val KEY_ISLAND_PROGRESSIVE_BLUR = "island_progressive_blur"
+        const val KEY_ISLAND_MOTION_BLUR = "island_motion_blur"
         const val KEY_ISLAND_STATUSBAR_AWARE_WIDTH = "island_statusbar_aware_width_v2"
         private const val LEGACY_KEY_ISLAND_STATUSBAR_AWARE_WIDTH = "island_statusbar_aware_width"
         private const val LEGACY_KEY_ISLAND_STATUSBAR_AWARE_WIDTH_RESET_V1 = "island_statusbar_aware_width_reset_v1"
@@ -5379,6 +5380,9 @@ class SettingsRepository(
     fun isIslandProgressiveBlurEnabled(): Boolean = getBoolean(KEY_ISLAND_PROGRESSIVE_BLUR, !com.sameerasw.essentials.utils.DeviceUtils.isLowEndDevice(context))
 
     fun setIslandProgressiveBlurEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PROGRESSIVE_BLUR, enabled)
+
+    fun isIslandMotionBlurEnabled(): Boolean = getBoolean(KEY_ISLAND_MOTION_BLUR, false)
+    fun setIslandMotionBlurEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MOTION_BLUR, enabled)
 
     fun setIslandTransparencyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_TRANSPARENCY, enabled)
 
