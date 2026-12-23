@@ -6,8 +6,7 @@ import java.util.concurrent.ConcurrentHashMap
 object CompactCellWidths {
     private val widths = ConcurrentHashMap<String, Int>()
 
-    @Volatile
-    var nearSide = 0
+    val nearSide = mutableIntStateOf(0)
 
     @Volatile
     var onChange: (() -> Unit)? = null

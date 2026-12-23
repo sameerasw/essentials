@@ -16,6 +16,7 @@ import com.sameerasw.essentials.island.ui.activityBubbleIcons
 import com.sameerasw.essentials.island.ui.OVERLAP_MAX
 import com.sameerasw.essentials.island.ui.inlineBubbleCell
 import com.sameerasw.essentials.island.ui.inlinePeekCells
+import com.sameerasw.essentials.island.ui.overlapLeadFactor
 import com.sameerasw.essentials.island.ui.overlapMinFactor
 import com.sameerasw.essentials.island.ui.overlapSlots
 import kotlin.math.abs
@@ -528,8 +529,8 @@ class IslandController(
         fun SideBubble?.fitted() = if (shrink) this?.singleIcon() else this
         val hub = (if (split) bubbleOwner?.sideBubble else merged ?: bubbleOwner?.sideBubble).fitted()
         val activities = merged.takeIf { split }.fitted()
-        val hubFactor = hub?.let { overlapMinFactor(it.icons) } ?: 0f
-        val activityFactor = activities?.let { overlapMinFactor(it.icons) } ?: 0f
+        val hubFactor = hub?.let { overlapLeadFactor(it.icons) } ?: 0f
+        val activityFactor = activities?.let { overlapLeadFactor(it.icons) } ?: 0f
         val hubCells = if (hub != null) ceil(hubFactor).toInt() else 0
         val activityCells = if (activities != null) ceil(activityFactor).toInt() else 0
         val hubWidth = hub?.let { compactBubbleWidth(it.cells.coerceAtLeast(1), false) } ?: 0f
@@ -537,9 +538,8 @@ class IslandController(
         val hubOnRight = bubbleOnRight && center
         val leftWidth = if (hubOnRight) activityWidth else hubWidth
         val rightWidth = if (hubOnRight) hubWidth else activityWidth
-        // A lone split bubble is weighed like any single bubble, on its own side
         val paired = split && hub != null && activities != null
-        val mirrored = center && if (!paired && leftWidth != rightWidth) rightWidth > leftWidth else bubbleOnRight
+        val mirrored = center && if (leftWidth != rightWidth) rightWidth > leftWidth else bubbleOnRight
         fun CompactArrangement.flipped() = if (mirrored) CompactArrangement(after, before, visibleItems) else this
         val bubbleCount = listOfNotNull(hub, activities).size
         val pool = inline?.let(::listOf) ?: items.values.filter {
@@ -560,12 +560,12 @@ class IslandController(
             },
             anchor,
             maxCells = maxCells,
-            leftExtra = if (paired) 0 else abs(hubCells - activityCells),
-            balance = balanceCompact || paired,
+            leftExtra = abs(hubCells - activityCells),
+            balance = balanceCompact,
             persistentOrder = persistentOrder,
             highFirst = bubbleCount > 0 || mirrored,
             cellWidth = compactCellWidth,
-            leftExtraWidth = if (paired) 0f else abs(leftWidth - rightWidth),
+            leftExtraWidth = abs(leftWidth - rightWidth),
             previous = _state.value.arrangement.flipped(),
             fits = compactFits?.let { fits ->
                 val leftHub = if (hubOnRight) activityFactor else hubFactor
@@ -577,7 +577,7 @@ class IslandController(
                 }
                 wrapped
             },
-        ).flipped().let { if (paired) it.keepingSide(_state.value.arrangement) else it }
+        ).flipped().let { if (paired && leftWidth == rightWidth) it.keepingSide(_state.value.arrangement) else it }
         val focusedKey = expandedKey ?: peekKey
         val stage = when {
             feedbackActive && !suppressed && expandedKey == null && peekKey == null -> IslandStage.Compact
