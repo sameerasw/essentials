@@ -267,6 +267,7 @@ class MainViewModel : ViewModel() {
     val islandExpandedRoundness = mutableFloatStateOf(24f)
     val islandFontScale = mutableFloatStateOf(1f)
     val islandAnimationSpeed = mutableFloatStateOf(1f)
+    val islandAnimationBounce = mutableFloatStateOf(0.5f)
     val isIslandHideInOwnerApp = mutableStateOf(false)
     val isIslandHideMediaInOwnerApp = mutableStateOf(false)
     val isIslandHideOnShade = mutableStateOf(false)
@@ -2636,6 +2637,7 @@ class MainViewModel : ViewModel() {
         islandExpandedRoundness.floatValue = settingsRepository.getIslandExpandedRoundness()
         islandFontScale.floatValue = settingsRepository.getIslandFontScale()
         islandAnimationSpeed.floatValue = settingsRepository.getIslandAnimationSpeed()
+        islandAnimationBounce.floatValue = settingsRepository.getIslandAnimationBounce()
         isIslandHideInOwnerApp.value = settingsRepository.isIslandHideInOwnerAppEnabled()
         isIslandHideMediaInOwnerApp.value = settingsRepository.isIslandHideMediaInOwnerAppEnabled()
         isIslandHideOnShade.value = settingsRepository.isIslandHideOnShadeEnabled()
@@ -6402,6 +6404,11 @@ class MainViewModel : ViewModel() {
     fun setIslandAnimationSpeed(value: Float) {
         islandAnimationSpeed.floatValue = value
         settingsRepository.setIslandAnimationSpeed(value)
+    }
+
+    fun setIslandAnimationBounce(value: Float) {
+        islandAnimationBounce.floatValue = value
+        settingsRepository.setIslandAnimationBounce(value)
     }
 
     fun setIslandFontScale(value: Float) {

@@ -1,6 +1,9 @@
 package com.sameerasw.essentials.island.ui
 
+import android.os.Build
 import androidx.compose.animation.core.snap
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -62,7 +65,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -75,6 +77,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -259,7 +262,8 @@ private fun IslandRootContent(
             bonded = false
         }
     }
-    val bond by animateFloatAsState(if (bonded) 1f else 0f, motionSpring(Spring.DampingRatioNoBouncy, 220f), label = "islandBond")
+    val bondState = animateFloatAsState(if (bonded) 1f else 0f, motionSpring(Spring.DampingRatioNoBouncy, 220f), label = "islandBond")
+    val bond = bondState.value
     val presence by animateFloatAsState(targetSpec.cameraPresence, motionSpring(Spring.DampingRatioNoBouncy, 300f), label = "cameraPresence")
     val spec = if (presence == 1f && bond == 0f) {
         targetSpec
@@ -285,14 +289,28 @@ private fun IslandRootContent(
     val expandedCornerPx = with(density) { spec.expandedCorner.toPx() }
     val seamCornerPx = with(density) { IslandAttachment.SEAM_CORNER.toPx() }
     val attachmentPresence = remember { Animatable(0f) }
+    val surfaceAnim = remember { IslandSurfaceAnimator(compactHeightPx / 2f) }
+    val collapse = remember { Animatable(0f) }
+    val squash = remember { Animatable(0f) }
+    val dismissPull = remember { Animatable(0f) }
+    fun liveCornerOverride(): Float? =
+        if (surfaceAnim.initialized && collapse.value <= 0f && squash.value <= 0f && dismissPull.value <= 0f) surfaceAnim.corner.value else null
     val surfaceShape = remember(compactHeightPx, expandedCornerPx, seamCornerPx) {
         object : Shape {
-            override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
-                seamedSurfaceOutline(size, compactHeightPx, expandedCornerPx, seamCornerPx, attachmentPresence.value)
+            override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+                val b = bondState.value
+                if (b > 0f) {
+                    val t = ((size.height - compactHeightPx) / compactHeightPx).coerceIn(0f, 1f)
+                    val r = (compactHeightPx / 2f + (expandedCornerPx - compactHeightPx / 2f) * t).coerceAtMost(size.height / 2f)
+                    val top = CornerRadius(r * (1f - b))
+                    val bottom = CornerRadius(r)
+                    return Outline.Rounded(RoundRect(size.toRect(), top, top, bottom, bottom))
+                }
+                return seamedSurfaceOutline(size, compactHeightPx, expandedCornerPx, seamCornerPx, attachmentPresence.value, liveCornerOverride())
+            }
         }
     }
 
-    val collapse = remember { Animatable(0f) }
     val collapsingStage = stage == IslandStage.Expanded || stage == IslandStage.Line
     // Stepped, and only read where a colour depends on it, so a collapse does not recompose the island every frame
     val collapseStep by rememberStepped { collapse.value }
@@ -506,8 +524,6 @@ private fun IslandRootContent(
     val morphOrigin = remember { FloatArray(2) }
     val contentShiftPx = with(density) { 10.dp.toPx() }
     // Hidden: the width shrinks to a circle first, then the circle shrinks to nothing, so it never turns oval.
-    val squash = remember { Animatable(0f) }
-    val dismissPull = remember { Animatable(0f) }
     val vanish = remember { Animatable(0f) }
     val holdSize = remember { IntArray(2) }
     val previewCompactSize = remember { IntArray(2) }
@@ -576,6 +592,7 @@ private fun IslandRootContent(
             previousStage = stage
             lastKey = key
             outgoing = null
+            surfaceAnim.contentBlur.snapTo(0f)
             launch { contentAlpha.animateTo(1f, motionTween(durationMillis = 180)) }
             launch { contentMotion.animateTo(0f, IslandMotion.contentSpring()) }
             delay(IslandMotion.COLLAPSE_MS + IslandMotion.wall(400L))
@@ -597,8 +614,10 @@ private fun IslandRootContent(
         if (morphing) {
             outgoingAlpha.snapTo(contentAlpha.value)
             outgoingMotion.snapTo(0f)
+            surfaceAnim.outgoingBlur.snapTo(0f)
             contentMotion.snapTo(0f)
             contentAlpha.snapTo(0f)
+            surfaceAnim.contentBlur.snapTo(0f)
             outgoing = leaving
             morph.begin(leaving, key)
             morph.progress.snapTo(0f)
@@ -614,21 +633,25 @@ private fun IslandRootContent(
         if (handOver) {
             outgoingAlpha.snapTo(contentAlpha.value)
             outgoingMotion.snapTo(contentMotion.value)
+            surfaceAnim.outgoingBlur.snapTo(surfaceAnim.contentBlur.value)
         }
-        // Shrinking content mirrors the outgoing layer: it rises from below while fading in, once that layer is mostly gone.
-        contentMotion.snapTo(if (growing) -1f else 1f)
+        // Both entering and leaving content scale & cross-blur in-place like Islet (0.84 -> 1.0 enter, 1.0 -> 0.9 exit).
+        contentMotion.snapTo(-1f)
         contentAlpha.snapTo(0f)
+        surfaceAnim.contentBlur.snapTo(if (handOver) 1f else 0f)
         if (handOver) {
             outgoing = leaving
             launch {
-                launch { outgoingMotion.animateTo(if (growing) 1f else -1f, IslandMotion.collapseFloat()) }
-                outgoingAlpha.animateTo(0f, motionTween(durationMillis = if (key.stage == IslandStage.Hidden) 320 else 90))
+                launch { outgoingMotion.animateTo(1f, IslandMotion.contentScaleOut()) }
+                launch { surfaceAnim.outgoingBlur.animateTo(1f, IslandMotion.contentBlur()) }
+                outgoingAlpha.animateTo(0f, motionTween(durationMillis = if (key.stage == IslandStage.Hidden) 260 else 120))
                 if (outgoing == leaving) outgoing = null
             }
         }
         lastKey = key
-        launch { contentMotion.animateTo(0f, if (growing) IslandMotion.contentSpring() else IslandMotion.collapseFloat()) }
-        contentAlpha.animateTo(1f, motionTween(durationMillis = if (growing) 200 else 160, delayMillis = if (handOver) 60 else 0))
+        launch { contentMotion.animateTo(0f, IslandMotion.contentScaleIn()) }
+        launch { surfaceAnim.contentBlur.animateTo(0f, IslandMotion.contentBlur()) }
+        contentAlpha.animateTo(1f, motionTween(durationMillis = 250, delayMillis = if (handOver) 70 else 0))
     }
     // Net upward lift of the expanded surface: scale outset, capped so it never rises above the screen, minus the user offset.
     val outsetPx = with(density) {
@@ -676,20 +699,13 @@ private fun IslandRootContent(
         MIN_EFFECT + (1f - MIN_EFFECT) * ((height - compactSize.height.coerceAtLeast(minSurfaceHeight)) / fullEffectPx).coerceIn(0f, 1f)
     fun collapseStrength(): Float = expandStrength(openSize[0].height)
 
-    // Non-gesture collapses replay the swipe path: scrub progress to 1, then hand over to compact.
+    // Non-gesture collapses hand over directly to Compact so DriveSurfaceAnimator runs Islet's
+    // independent staggered width/height/corner collapse springs + cross-blur.
     DisposableEffect(Unit) {
         registerCollapseAnimator { commit ->
             scope.launch {
                 IslandHaptics.collapseStart(context, collapseStrength())
                 if (dismissOffset.value != 0f) launch { dismissOffset.animateTo(0f, IslandMotion.release()) }
-                val finished = try {
-                    collapse.animateTo(1f, IslandMotion.collapseProgress())
-                    true
-                } catch (_: CancellationException) {
-                    // Interrupted by another animation (a drag, or the stage already changed): still hand over.
-                    false
-                }
-                dragCommitted = finished
                 commit()
             }
         }
@@ -986,6 +1002,27 @@ private fun IslandRootContent(
     }
     fun attachmentSeam(): Float = attachmentPresence.value.coerceIn(0f, 1f)
     fun attachmentDrop(): Float = if (attachmentSize.height > 0) (attachmentSize.height + attachmentGapPx) * attachmentSeam() else 0f
+
+    DriveSurfaceAnimator(
+        animator = surfaceAnim,
+        stage = stage,
+        briefFocused = stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY,
+        liveResize = IslandLiveResize.active,
+        bubblesResizing = bubblesResizing,
+        compactSettled = compactSettled,
+        snapCollapse = dragCommitted && stage == IslandStage.Compact,
+        inspection = inspection,
+        compactHeightPx = compactHeightPx,
+        expandedCornerPx = expandedCornerPx,
+        seamCornerPx = seamCornerPx,
+        seam = ::attachmentSeam,
+        onSettled = {
+            if (dragCommitted && currentState.stage != IslandStage.Expanded && currentState.stage != IslandStage.Line) {
+                dragCommitted = false
+                scope.launch { collapse.snapTo(0f) }
+            }
+        },
+    )
     
     val itemEntries by IslandItemsState.entries.collectAsState()
     val liveFocused = stage == IslandStage.Expanded && itemEntries.any { it.item.key == focusedItem?.key }
@@ -1176,7 +1213,6 @@ private fun IslandRootContent(
                 liveSurfaceWidth.intValue <= floorWidth + (open.width - floorWidth).coerceAtLeast(0) * (1f - GULP_AT) + 1
         }.first { it }
         IslandHaptics.collapseEnd(context, strength)
-        scope.launch { gulp.animateTo(0f, motionSpring(0.32f, 420f), initialVelocity = GULP_VELOCITY * strength) }
     }
     val fullyExpanded = stage == IslandStage.Expanded
     LaunchedEffect(fullyExpanded) {
@@ -1296,7 +1332,15 @@ private fun IslandRootContent(
                 }
             }
         }
-        LiquidBridges(liquidField)
+        val sweepStep by rememberStepped { sweepAlpha.value }
+        val outlineFade = (1f - bond) * (1f - sweepStep)
+        val liveOutline = outlineFor(outlineFade)
+        LiquidBridges(
+            liquidField,
+            metaball = true,
+            outlineColor = liveOutline,
+            outlineThickness = spec.outlineThickness * (0.35f + 0.65f * outlineAlpha),
+        )
         val pillGapPx = with(density) { 8.dp.roundToPx() }
         AnimatedVisibility(
             visible = queueShown,
@@ -1496,6 +1540,7 @@ private fun IslandRootContent(
                 }
                 val liveBubble by rememberUpdatedState(bubbleData)
                 val hold = remember { Animatable(0f) }
+                val bubblePress = remember { Animatable(0f) }
                 LaunchedEffect(bubbleData) { if (dragX.value != 0f) dragX.snapTo(0f) }
                 val bubbleBond = remember {
                     LiquidBond(slot.id, presence = {
@@ -1572,7 +1617,8 @@ private fun IslandRootContent(
                                 }
                                 alpha = (1f - (abs(dragX.value) / maxDrag).coerceIn(0f, 0.8f)) * appear
                                 compositingStrategy = CompositingStrategy.ModulateAlpha
-                                val appearScale = if (fades && !absorbing && dismissPull.value <= 0f) 0.6f + 0.4f * appear else 1f
+                                val appearScale = (if (fades && !absorbing && dismissPull.value <= 0f) 0.6f + 0.4f * appear else 1f) *
+                                    (1f + 0.08f * bubblePress.value)
                                 scaleX = appearScale
                                 scaleY = appearScale
                                 val bubbleW = slot.widthLive().coerceAtLeast(1).toFloat()
@@ -1614,15 +1660,31 @@ private fun IslandRootContent(
                                 }
                             }
                             .pointerInput(Unit) {
-                                detectTapGestures {
-                                    IslandHaptics.tap(context)
-                                    slot.absorbing = true
-                                    liveBubble.onOpen()
-                                    scope.launch {
-                                        delay(IslandMotion.COLLAPSE_MS.toLong())
-                                        if (!slot.tucking) slot.absorbing = false
-                                    }
-                                }
+                                detectTapGestures(
+                                    onPress = {
+                                        val downAt = android.os.SystemClock.uptimeMillis()
+                                        val downJob = scope.launch { bubblePress.animateTo(1f, motionSpring(0.55f, 520f)) }
+                                        try {
+                                            tryAwaitRelease()
+                                        } finally {
+                                            downJob.cancel()
+                                            scope.launch {
+                                                val rem = CompactJellyState.PRESS_MIN_MS - (android.os.SystemClock.uptimeMillis() - downAt)
+                                                if (rem > 0L) delay(rem)
+                                                bubblePress.animateTo(0f, CompactJellyState.JellySpring)
+                                            }
+                                        }
+                                    },
+                                    onTap = {
+                                        IslandHaptics.tap(context)
+                                        slot.absorbing = true
+                                        liveBubble.onOpen()
+                                        scope.launch {
+                                            delay(IslandMotion.COLLAPSE_MS.toLong())
+                                            if (!slot.tucking) slot.absorbing = false
+                                        }
+                                    },
+                                )
                             }
                             .pointerInput(spec.swipeDismiss, towardCamera, stage) {
                                 val collapseRange = 120.dp.toPx()
@@ -1730,9 +1792,6 @@ private fun IslandRootContent(
             else -> fallbackCompact
         }
         val collapseEnd by animateIntSizeAsState(collapseEndTarget, IslandMotion.compactSize, label = "collapseEnd")
-        val sweepStep by rememberStepped { sweepAlpha.value }
-        val outlineFade = (1f - bond) * (1f - sweepStep)
-        val liveOutline = outlineFor(outlineFade)
         SideEffect {
             IslandSurfaceBridge.publishOutline(
                 liveOutline?.toArgb(),
@@ -1758,9 +1817,7 @@ private fun IslandRootContent(
                 .offset { IntOffset(shake.value.roundToInt(), (-edgeShift.floatValue - surfaceTopPx * bond - hideLift()).roundToInt()) }
                 .compactJelly(jelly, jellyRangePx)
                 .islandSwallow { gulp.value }
-                .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f)) {
-                    dismissPull.value <= 0f && (squash.value <= 0f || currentState.stage == IslandStage.Hidden)
-                }
+                .liquid(surfaceLiquid, TransformOrigin(0.5f, 0f)) { false }
                 .graphicsLayer {
                     scaleX = 1f - vanish.value
                     scaleY = 1f - vanish.value
@@ -1819,31 +1876,45 @@ private fun IslandRootContent(
                         color = shadowColor.copy(alpha = spec.pulseOpacity * p).toArgb(),
                     )
                 }
-                .liquidNecks(liquidField)
+                .liquidNecks(liquidField, metaball = true)
                 .graphicsLayer {
                     alpha = (if (visible) 1f else 0f) * (1f - if (bubbleOnlyLayout) bubblesProgress() else 0f)
-                    // Corner follows the live height so it can never outrun the size animation.
-                    val seam = attachmentSeam()
-                    shape = when {
-                        bond > 0f -> bondedShape(bond, compactHeightPx, expandedCornerPx)
-                        seam > 0f -> seamedSurfaceShape(compactHeightPx, expandedCornerPx, seamCornerPx, seam)
-                        else -> surfaceShape
-                    }
+                    // Corner follows the live height/spring via the remembered surfaceShape without per-frame allocations.
+                    shape = surfaceShape
                     clip = true
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        val edgeBlurPx = if (!layeredSurface && liquidField.gooStrength <= 0.03f && surfaceAnim.morphBlur > 0.15f) {
+                            (surfaceAnim.morphBlur * MORPH_BLUR_SHAPE_DP).dp.toPx()
+                        } else {
+                            0f
+                        }
+                        renderEffect = surfaceAnim.cachedShapeBlur(edgeBlurPx)
+                    }
                 }
                 .drawBehind {
                     val fill = maxOf(1f - detachedAmount(), collapse.value.coerceIn(0f, 1f))
                     drawRect(Color.Black.copy(alpha = fill))
                 }
                 .onGloballyPositioned { coordinates ->
-                    val host = visualRootCoordinates
-                    if (host != null && host.isAttached && coordinates.isAttached) {
-                        val w = coordinates.size.width.toFloat()
-                        val h = coordinates.size.height.toFloat()
-                        val points = listOf(Offset.Zero, Offset(w, 0f), Offset(0f, h), Offset(w, h))
-                            .map { host.localPositionOf(coordinates, it) }
-                        if (points.all { it.x.isFinite() && it.y.isFinite() }) {
-                            visualBounds = Rect(points.minOf { it.x }, points.minOf { it.y }, points.maxOf { it.x }, points.maxOf { it.y })
+                    if (activeOwner != null) {
+                        val host = visualRootCoordinates
+                        if (host != null && host.isAttached && coordinates.isAttached) {
+                            val w = coordinates.size.width.toFloat()
+                            val h = coordinates.size.height.toFloat()
+                            val p0 = host.localPositionOf(coordinates, Offset.Zero)
+                            val p1 = host.localPositionOf(coordinates, Offset(w, 0f))
+                            val p2 = host.localPositionOf(coordinates, Offset(0f, h))
+                            val p3 = host.localPositionOf(coordinates, Offset(w, h))
+                            if (p0.x.isFinite() && p0.y.isFinite() && p1.x.isFinite() && p1.y.isFinite() &&
+                                p2.x.isFinite() && p2.y.isFinite() && p3.x.isFinite() && p3.y.isFinite()
+                            ) {
+                                visualBounds = Rect(
+                                    minOf(p0.x, p1.x, p2.x, p3.x),
+                                    minOf(p0.y, p1.y, p2.y, p3.y),
+                                    maxOf(p0.x, p1.x, p2.x, p3.x),
+                                    maxOf(p0.y, p1.y, p2.y, p3.y),
+                                )
+                            }
                         }
                     }
                     if (coordinates.isAttached) {
@@ -1931,36 +2002,21 @@ private fun IslandRootContent(
                 .layout { measurable, constraints ->
                     val p = measurable.measure(constraints)
                     val floorW = if (stage == IslandStage.Compact) maxOf(minSurfaceWidth, compactFloorWidth()) else minSurfaceWidth
-                    val w = p.width.coerceAtLeast(floorW)
-                    val h = p.height.coerceAtLeast(minSurfaceHeight)
-                    layout(w, h) { p.place(centeredX(w, p.width), 0) }
-                }
-                .animateContentSize(
-                    animationSpec = when {
-                        IslandLiveResize.active || (stage == IslandStage.Compact && bubblesResizing) -> snap()
-                        stage == IslandStage.Expanded && focusedItem?.key == BriefPlugin.ITEM_KEY -> IslandMotion.sizeSteady
-                        stage == IslandStage.Expanded || stage == IslandStage.Line -> IslandMotion.size
-                        stage == IslandStage.Compact && compactSettled -> IslandMotion.compactSize
-                        else -> IslandMotion.collapseSize
-                    },
-                    alignment = when {
-                        spec.growDirection > 0 -> Alignment.TopStart
-                        spec.growDirection < 0 -> Alignment.TopEnd
-                        else -> Alignment { size, space, _ -> IntOffset(centeredX(space.width, size.width), 0) }
-                    },
-                    finishedListener = { _, _ ->
-                        if (dragCommitted && currentState.stage != IslandStage.Expanded && currentState.stage != IslandStage.Line) {
-                            dragCommitted = false
-                            scope.launch { collapse.animateTo(0f, IslandMotion.settle()) }
-                        }
-                    },
-                )
-                .layout { measurable, constraints ->
-                    val p = measurable.measure(constraints)
-                    val floorW = if (stage == IslandStage.Compact) maxOf(minSurfaceWidth, compactFloorWidth()) else minSurfaceWidth
-                    growTarget[0] = p.width.coerceAtLeast(floorW)
-                    growTarget[1] = p.height.coerceAtLeast(minSurfaceHeight)
-                    layout(p.width, p.height) { p.place(0, 0) }
+                    val tw = p.width.coerceAtLeast(floorW)
+                    val th = p.height.coerceAtLeast(minSurfaceHeight)
+                    growTarget[0] = tw
+                    growTarget[1] = th
+                    surfaceAnim.desiredWidth = tw
+                    surfaceAnim.desiredHeight = th
+                    surfaceAnim.desiredStage = stage
+                    val w = if (surfaceAnim.initialized) surfaceAnim.width.value.roundToInt().coerceAtLeast(floorW) else tw
+                    val h = if (surfaceAnim.initialized) surfaceAnim.height.value.roundToInt().coerceAtLeast(minSurfaceHeight) else th
+                    val x = when {
+                        spec.growDirection > 0 -> 0
+                        spec.growDirection < 0 -> w - p.width
+                        else -> centeredX(w, p.width)
+                    }
+                    layout(w, h) { p.place(x, 0) }
                 }
                 .pointerInput(Unit) {
                     awaitEachGesture {
@@ -2296,228 +2352,71 @@ private fun IslandRootContent(
                     )
                 },
         ) {
-            val item = key.itemKey?.let { state.items[it] ?: lastItems[it] }
-            // The frame the key changes on is drawn before the effect above runs: draw it as the handover's first frame
-            // (old content fully visible, new content transparent) instead of flashing the new content.
-            val previewing = key.stage == IslandStage.Expanded || key.stage == IslandStage.Line
-            val pending = key != lastKey && !(dragCommitted && !previewing)
-            val shownOutgoing = (if (pending && lastKey.stage != IslandStage.Hidden && !dismissCommitted) lastKey else outgoing)
-                ?.takeIf { it != key }
-            val cardCorner = if (key.stage == IslandStage.Expanded) spec.expandedCorner else spec.compactHeight / 2
-            val layerAlign = when {
-                spec.growDirection > 0 -> Alignment.TopStart
-                spec.growDirection < 0 -> Alignment.TopEnd
-                else -> Alignment.TopCenter
-            }
-            val queuedNext = pinnedReveal ?: item?.queue?.next?.takeIf { item.dismissible }
-            val slideReveal = queuedNext != null && !spec.dismissDown
-            if (showDismissReveal && slideReveal && queuedNext != null) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .graphicsLayer {
-                            val offset = dismissOffset.value
-                            translationX = offset - sign(offset) * size.width
-                        },
-                    contentAlignment = layerAlign,
-                ) {
-                    StageContent(key.stage, queuedNext, state, spec, actions, interactive = false)
-                }
-            } else if (showDismissReveal && spec.gestureHints && item?.dismissible == true && !spec.dismissDown) {
-                DismissReveal(
-                    fromStart = revealDirection > 0f,
-                    progress = { (abs(dismissOffset.value) / dismissThresholdPx).coerceIn(0f, 1f) },
-                    corner = cardCorner,
-                    modifier = Modifier.matchParentSize(),
-                )
-            }
-            val backdrop = backdropSlot.content
-            if (!layeredSurface && key.stage == IslandStage.Expanded && backdrop != null) {
-                Box(
-                    Modifier
-                        .layout { measurable, _ ->
-                            val p = measurable.measure(Constraints.fixed(surfaceSize.width.coerceAtLeast(0), surfaceSize.height.coerceAtLeast(0)))
-                            layout(0, 0) { p.place(0, 0) }
-                        }
-                        .graphicsLayer {
-                            alpha = contentAlpha.value * growGate(0.3f, 0.5f) * (1f - collapse.value * 1.6f).coerceIn(0f, 1f) *
-                                if (surfaceSize.width > 0 && !slideReveal) (1f - abs(dismissOffset.value) / surfaceSize.width * 0.6f).coerceIn(0f, 1f) else 1f
-                            translationX = dismissOffset.value + wiggle.value
-                            val sliding = dismissOffset.value != 0f
-                            shape = RoundedCornerShape(if (sliding) cardCorner.toPx() else 0f)
-                            clip = sliding
-                        }
-                        .drawBehind { if (dismissOffset.value != 0f) drawRect(Color.Black) },
-                ) { backdrop() }
-            }
-            Box(contentAlignment = layerAlign) {
-            // Keyed, so the leaving layer keeps its composition (a Line marquee doesn't restart when it becomes outgoing).
-            for (layerKey in listOfNotNull(shownOutgoing, key)) key(layerKey) {
-                val current = layerKey == key
-                val providedLeading = inlineQueue.takeIf { current && inlineLineQueue }
-                val layerModifier = if (current) {
-                    Modifier
-                        .layout { measurable, constraints ->
-                            val p = measurable.measure(constraints)
-                            if (key.stage == IslandStage.Expanded) {
-                                expandedHeight[0] = p.height
-                                if (layeredSurface) visualExpandedSize = IntSize(p.width, p.height)
-                            }
-                            layout(p.width, p.height) { p.place(0, 0) }
-                        }
-                        .onSizeChanged {
-                            target = it
-                            layerSizes[layerKey] = it
-                            if (key.stage == IslandStage.Compact) {
-                                compactSize = it
-                                if (dragCommitted && previewCompactSize[0] > 0) {
-                                    previewCompactSize[0] = it.width.coerceAtLeast(minSurfaceWidth)
-                                    previewCompactSize[1] = it.height
-                                }
-                            }
-                        }
-                        .graphicsLayer {
-                            alpha = (if (pending) 0f else contentAlpha.value) * growGate(0.3f, 0.5f) *
-                                (if (previewing) 1f - collapse.value * 1.6f else 1f).coerceIn(0f, 1f) *
-                                (if (carouselDrag || carouselActive || slideReveal || surfaceSize.width <= 0) 1f else (1f - abs(dismissOffset.value) / surfaceSize.width * 0.6f).coerceIn(0f, 1f)) *
-                                (if (surfaceSize.height > 0) (1f - dropOffset.value / surfaceSize.height).coerceIn(0f, 1f) else 1f)
-                            translationX = if (carouselActive) {
-                                carouselStart + (carouselDir * size.width - carouselStart) * carouselProgress.value - carouselDir * size.width
-                            } else {
-                                dismissOffset.value + wiggle.value
-                            }
-                            val m = contentMotion.value - if (previewing) collapse.value.coerceIn(0f, 1f) else 0f
-                            // Only shrink (growing entry, drag preview); rising in from below keeps its size.
-                            val scale = 1f + contentScaleFor(key.stage, spec.bondFlatExpanded) * m.coerceAtMost(0f)
-                            scaleX = scale
-                            scaleY = scale
-                            translationY = contentShiftPx * m + edgeCorrection(key.stage) + dropOffset.value
-                            transformOrigin = TransformOrigin(contentOriginX, 0f)
-                            val sliding = !carouselActive && !carouselDrag && (dismissOffset.value != 0f || dropOffset.value != 0f)
-                            shape = RoundedCornerShape(if (sliding) cardCorner.toPx() else 0f)
-                            clip = sliding
-                        }
-                        .drawBehind { if (dismissOffset.value != 0f && backdrop == null && !layeredSurface) drawRect(Color.Black) }
-                        .drawWithContent {
-                            if (carouselActive) {
-                                translate(left = carouselDir * size.width) { drawLayer(carouselSnapshot) }
-                                if (carouselReady) drawContent()
-                            } else {
-                                if (carouselDrag) carouselSnapshot.record { this@drawWithContent.drawContent() }
-                                drawContent()
-                            }
-                        }
-                } else {
-                    Modifier
-                        .layout { measurable, _ ->
-                            val last = layerSizes[layerKey]
-                            val p = measurable.measure(if (last != null) Constraints.fixed(last.width, last.height) else Constraints())
-                            val x = when {
-                                spec.growDirection > 0 -> 0
-                                spec.growDirection < 0 -> -p.width
-                                else -> -p.width / 2
-                            }
-                            layout(0, 0) { p.place(x, 0) }
-                        }
-                        .graphicsLayer {
-                            val m = if (pending) contentMotion.value else outgoingMotion.value
-                            alpha = if (pending) contentAlpha.value else minOf(outgoingAlpha.value, leaveGate(0.35f))
-                            val scale = 1f + contentScaleFor(layerKey.stage, spec.bondFlatExpanded) * m
-                            scaleX = scale
-                            scaleY = scale
-                            translationY = contentShiftPx * m + edgeCorrection(layerKey.stage)
-                            transformOrigin = TransformOrigin(contentOriginX, 0f)
-                        }
-                }
-                val layerItem = if (current) item else layerKey.itemKey?.let { state.items[it] ?: lastItems[it] }
-                val layerLayered = layerItem?.expandedSurfaceStyle == ExpandedSurfaceStyle.Layered
-                Box(layerModifier) {
-                    CompositionLocalProvider(
-                        LocalIslandBackdropSlot provides if (layerLayered) backdropSink else backdropSlot.takeIf { current },
-                        LocalIslandCollapse provides { if (current) collapse.value else 0f },
-                        LocalIslandSurfaceAccent provides remember(layerKey, current) { { color: Color -> if (current) layerKey.itemKey?.let { reportedAccents[it] = color } } },
-                        LocalLineInset provides if (current) lineInsets else (0.dp to 0.dp),
-                        LocalLineLeading provides inlineQueue.takeIf { current && inlineLineQueue },
-                        LocalIslandMorph provides remember(layerKey) { IslandMorphLayer(morph, layerKey) },
-                    ) {
-                        StageContent(
-                            layerKey.stage, layerItem, state, spec, actions, interactive = current,
-                            onCellTap = ::handleTap,
-                            onCellLongPress = ::handleLongPress,
-                            bubble = mainCompact,
-                            splitBubble = splitCompact,
-                            onSlack = { if (current) compactSlack.intValue = it },
-                            onBaseWidth = { if (current) compactBaseWidth.intValue = it },
-                            onNeed = { main, split ->
-                                if (current) {
-                                    compactNeed.intValue = main
-                                    compactNeedSplit.intValue = split
-                                }
-                            },
-                        )
-                    }
-                }
-            }
-            Spacer(
-                Modifier
-                    .matchParentSize()
-                    .onGloballyPositioned {
-                        val origin = it.boundsInRoot().topLeft
-                        morphOrigin[0] = origin.x
-                        morphOrigin[1] = origin.y
-                    }
-                    .drawBehind { if (morph.running) morph.draw(this, Offset(morphOrigin[0], morphOrigin[1])) },
+            IslandSurfaceBody(
+                key = key,
+                lastKey = lastKey,
+                outgoing = outgoing,
+                state = state,
+                lastItems = lastItems,
+                spec = spec,
+                actions = actions,
+                dragCommitted = dragCommitted,
+                dismissCommitted = dismissCommitted,
+                layeredSurface = layeredSurface,
+                surfaceSize = { surfaceSize },
+                minSurfaceWidth = minSurfaceWidth,
+                surfaceAnim = surfaceAnim,
+                collapse = collapse,
+                dismissOffset = dismissOffset,
+                dropOffset = dropOffset,
+                wiggle = wiggle,
+                contentAlpha = contentAlpha,
+                contentMotion = contentMotion,
+                outgoingAlpha = outgoingAlpha,
+                outgoingMotion = outgoingMotion,
+                carouselSnapshot = carouselSnapshot,
+                carouselProgress = carouselProgress,
+                carouselDrag = carouselDrag,
+                carouselActive = carouselActive,
+                carouselReady = carouselReady,
+                carouselDir = carouselDir,
+                carouselStart = carouselStart,
+                pinnedReveal = pinnedReveal,
+                showDismissReveal = showDismissReveal,
+                revealDirection = revealDirection,
+                dismissThresholdPx = dismissThresholdPx,
+                backdropSlot = backdropSlot,
+                backdropSink = backdropSink,
+                expandedHeight = expandedHeight,
+                layerSizes = layerSizes,
+                previewCompactSize = previewCompactSize,
+                morphOrigin = morphOrigin,
+                morph = morph,
+                swipeIntent = swipeIntent,
+                showPreview = showPreview,
+                contentShiftPx = contentShiftPx,
+                contentOriginX = contentOriginX,
+                lineInsets = lineInsets,
+                inlineQueue = inlineQueue,
+                inlineLineQueue = inlineLineQueue,
+                mainCompact = mainCompact,
+                splitCompact = splitCompact,
+                reportedAccents = reportedAccents,
+                growGate = ::growGate,
+                leaveGate = ::leaveGate,
+                edgeCorrection = ::edgeCorrection,
+                onTargetSize = { target = it },
+                onCompactSize = { compactSize = it },
+                onVisualExpandedSize = { visualExpandedSize = it },
+                onCellTap = ::handleTap,
+                onCellLongPress = ::handleLongPress,
+                onSlack = { compactSlack.intValue = it },
+                onBaseWidth = { compactBaseWidth.intValue = it },
+                onNeed = { main, split ->
+                    compactNeed.intValue = main
+                    compactNeedSplit.intValue = split
+                },
             )
-            SwipeIntentChip(
-                intent = swipeIntent.takeIf { key.stage == IslandStage.Expanded && spec.gestureHints },
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = spec.expandedOutset + spec.expandedTopPadding + spec.compactHeight + 4.dp),
-            )
-            if (previewing && showPreview) {
-                // Compact content fades in underneath the finger, so release only has to finish the motion.
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .graphicsLayer {
-                            val t = collapse.value.coerceIn(0f, 1f)
-                            alpha = ((t - 0.15f) / 0.45f).coerceIn(0f, 1f)
-                            val m = 1f - t
-                            val scale = 1f + contentScaleFor(IslandStage.Compact) * m
-                            scaleX = scale
-                            scaleY = scale
-                            translationY = contentShiftPx * m + edgeCorrection(IslandStage.Compact)
-                            transformOrigin = TransformOrigin(contentOriginX, 0f)
-                        },
-                    contentAlignment = layerAlign,
-                ) {
-                    Box(
-                        Modifier.layout { measurable, constraints ->
-                            val p = measurable.measure(Constraints(maxHeight = constraints.maxHeight))
-                            val empty = state.arrangement.visibleItems.isEmpty() && state.sideBubble == null && state.splitBubble == null
-                            previewCompactSize[0] = if (empty) 0 else p.width.coerceAtLeast(minSurfaceWidth)
-                            previewCompactSize[1] = p.height
-                            layout(p.width, p.height) { p.place(0, 0) }
-                        },
-                    ) {
-                        CompactTemplate(
-                            state = state,
-                            spec = spec,
-                            onCellTap = {},
-                            onCellLongPress = {},
-                            bubble = mainCompact,
-                            splitBubble = splitCompact,
-                            onSlack = { compactSlack.intValue = it },
-                            onBaseWidth = { compactBaseWidth.intValue = it },
-                            onNeed = { main, split ->
-                                compactNeed.intValue = main
-                                compactNeedSplit.intValue = split
-                            },
-                        )
-                    }
-                }
-            }
-            }
         }
         if (showCameraRing) {
             val ringColor = com.sameerasw.essentials.island.ui.components.islandAccent()
@@ -2563,6 +2462,457 @@ private const val HOLD_DELAY_MS = 120L
 private const val HOLD_MS = 420
 private const val GULP_VELOCITY = 13f
 private const val ANIMATION_STEPS = 12
+private const val MORPH_BLUR_FULL_SPEED = 1200f
+private const val MORPH_BLUR_CONTENT_DP = 3.5f
+private const val MORPH_BLUR_SHAPE_DP = 1.0f
+private const val MORPH_BLUR_MIN_DELTA_DP = 24f
+private const val CONTENT_TRANSITION_BLUR_DP = 16.0f
+
+private fun resolveItem(
+    key: String?,
+    items: Map<String, IslandItem>,
+    fallback: Map<String, IslandItem>,
+): IslandItem? = if (key == null) null else items[key] ?: fallback[key]
+
+@Composable
+private fun BoxScope.IslandSurfaceBody(
+    key: ContentKey,
+    lastKey: ContentKey,
+    outgoing: ContentKey?,
+    state: IslandUiState,
+    lastItems: Map<String, IslandItem>,
+    spec: IslandLayoutSpec,
+    actions: IslandActions,
+    dragCommitted: Boolean,
+    dismissCommitted: Boolean,
+    layeredSurface: Boolean,
+    surfaceSize: () -> IntSize,
+    minSurfaceWidth: Int,
+    surfaceAnim: IslandSurfaceAnimator,
+    collapse: Animatable<Float, *>,
+    dismissOffset: Animatable<Float, *>,
+    dropOffset: Animatable<Float, *>,
+    wiggle: Animatable<Float, *>,
+    contentAlpha: Animatable<Float, *>,
+    contentMotion: Animatable<Float, *>,
+    outgoingAlpha: Animatable<Float, *>,
+    outgoingMotion: Animatable<Float, *>,
+    carouselSnapshot: androidx.compose.ui.graphics.layer.GraphicsLayer,
+    carouselProgress: Animatable<Float, *>,
+    carouselDrag: Boolean,
+    carouselActive: Boolean,
+    carouselReady: Boolean,
+    carouselDir: Float,
+    carouselStart: Float,
+    pinnedReveal: IslandItem?,
+    showDismissReveal: Boolean,
+    revealDirection: Float,
+    dismissThresholdPx: Float,
+    backdropSlot: IslandBackdropSlot,
+    backdropSink: IslandBackdropSlot,
+    expandedHeight: IntArray,
+    layerSizes: MutableMap<Any, IntSize>,
+    previewCompactSize: IntArray,
+    morphOrigin: FloatArray,
+    morph: IslandMorph,
+    swipeIntent: SwipeIntent?,
+    showPreview: Boolean,
+    contentShiftPx: Float,
+    contentOriginX: Float,
+    lineInsets: Pair<Dp, Dp>,
+    inlineQueue: LineLeading,
+    inlineLineQueue: Boolean,
+    mainCompact: CompactBubble,
+    splitCompact: CompactBubble,
+    reportedAccents: MutableMap<String, Color>,
+    growGate: (Float, Float) -> Float,
+    leaveGate: (Float) -> Float,
+    edgeCorrection: (IslandStage) -> Float,
+    onTargetSize: (IntSize) -> Unit,
+    onCompactSize: (IntSize) -> Unit,
+    onVisualExpandedSize: (IntSize) -> Unit,
+    onCellTap: (String) -> Unit,
+    onCellLongPress: (String) -> Unit,
+    onSlack: (Int) -> Unit,
+    onBaseWidth: (Int) -> Unit,
+    onNeed: (Int, Int) -> Unit,
+) {
+    val item = resolveItem(key.itemKey, state.items, lastItems)
+    // The frame the key changes on is drawn before the effect above runs: draw it as the handover's first frame
+    // (old content fully visible, new content transparent) instead of flashing the new content.
+    val previewing = key.stage == IslandStage.Expanded || key.stage == IslandStage.Line
+    val pending = key != lastKey && !(dragCommitted && !previewing)
+    val shownOutgoing = (if (pending && lastKey.stage != IslandStage.Hidden && !dismissCommitted) lastKey else outgoing)
+        ?.takeIf { it != key }
+    val cardCorner = if (key.stage == IslandStage.Expanded) spec.expandedCorner else spec.compactHeight / 2
+    val layerAlign = when {
+        spec.growDirection > 0 -> Alignment.TopStart
+        spec.growDirection < 0 -> Alignment.TopEnd
+        else -> Alignment.TopCenter
+    }
+    val queuedNext = pinnedReveal ?: item?.queue?.next?.takeIf { item.dismissible }
+    val slideReveal = queuedNext != null && !spec.dismissDown
+    if (showDismissReveal && slideReveal && queuedNext != null) {
+        Box(
+            Modifier
+                .matchParentSize()
+                .graphicsLayer {
+                    val offset = dismissOffset.value
+                    translationX = offset - sign(offset) * size.width
+                },
+            contentAlignment = layerAlign,
+        ) {
+            StageContent(key.stage, queuedNext, state, spec, actions, interactive = false)
+        }
+    } else if (showDismissReveal && spec.gestureHints && item?.dismissible == true && !spec.dismissDown) {
+        DismissReveal(
+            fromStart = revealDirection > 0f,
+            progress = { (abs(dismissOffset.value) / dismissThresholdPx).coerceIn(0f, 1f) },
+            corner = cardCorner,
+            modifier = Modifier.matchParentSize(),
+        )
+    }
+    val backdrop = backdropSlot.content
+    if (!layeredSurface && key.stage == IslandStage.Expanded && backdrop != null) {
+        Box(
+            Modifier
+                .layout { measurable, _ ->
+                    val sz = surfaceSize()
+                    val p = measurable.measure(Constraints.fixed(sz.width.coerceAtLeast(0), sz.height.coerceAtLeast(0)))
+                    layout(0, 0) { p.place(0, 0) }
+                }
+                .graphicsLayer {
+                    val sz = surfaceSize()
+                    alpha = contentAlpha.value * (1f - collapse.value * 1.6f).coerceIn(0f, 1f) *
+                        if (sz.width > 0 && !slideReveal) (1f - abs(dismissOffset.value) / sz.width * 0.6f).coerceIn(0f, 1f) else 1f
+                    translationX = dismissOffset.value + wiggle.value
+                    val sliding = dismissOffset.value != 0f
+                    shape = RoundedCornerShape(if (sliding) cardCorner.toPx() else 0f)
+                    clip = sliding
+                }
+                .drawBehind { if (dismissOffset.value != 0f) drawRect(Color.Black) },
+        ) { backdrop() }
+    }
+    Box(contentAlignment = layerAlign) {
+        // Keyed, so the leaving layer keeps its composition (a Line marquee doesn't restart when it becomes outgoing).
+        for (layerKey in listOfNotNull(shownOutgoing, key)) key(layerKey) {
+            val current = layerKey == key
+            val layerModifier = if (current) {
+                Modifier
+                    .layout { measurable, constraints ->
+                        val p = measurable.measure(constraints)
+                        if (key.stage == IslandStage.Expanded) {
+                            expandedHeight[0] = p.height
+                            if (layeredSurface) onVisualExpandedSize(IntSize(p.width, p.height))
+                        }
+                        layout(p.width, p.height) { p.place(0, 0) }
+                    }
+                    .onSizeChanged {
+                        onTargetSize(it)
+                        layerSizes[layerKey] = it
+                        if (key.stage == IslandStage.Compact) {
+                            onCompactSize(it)
+                            if (dragCommitted && previewCompactSize[0] > 0) {
+                                previewCompactSize[0] = it.width.coerceAtLeast(minSurfaceWidth)
+                                previewCompactSize[1] = it.height
+                            }
+                        }
+                    }
+                    .graphicsLayer {
+                        val sz = surfaceSize()
+                        alpha = (if (pending) 0f else contentAlpha.value) *
+                            (if (previewing) 1f - collapse.value * 1.6f else 1f).coerceIn(0f, 1f) *
+                            (if (carouselDrag || carouselActive || slideReveal || sz.width <= 0) 1f else (1f - abs(dismissOffset.value) / sz.width * 0.6f).coerceIn(0f, 1f)) *
+                            (if (sz.height > 0) (1f - dropOffset.value / sz.height).coerceIn(0f, 1f) else 1f)
+                        translationX = if (carouselActive) {
+                            carouselStart + (carouselDir * size.width - carouselStart) * carouselProgress.value - carouselDir * size.width
+                        } else {
+                            dismissOffset.value + wiggle.value
+                        }
+                        val m = contentMotion.value - if (previewing) collapse.value.coerceIn(0f, 1f) else 0f
+                        // Islet-style in-place scale (0.84 -> 1.0 on enter) without vertical slide.
+                        val scale = 1f + 0.16f * m.coerceAtMost(0f)
+                        scaleX = scale
+                        scaleY = scale
+                        translationY = edgeCorrection(key.stage) + dropOffset.value
+                        transformOrigin = TransformOrigin(contentOriginX, 0.5f)
+                        val sliding = !carouselActive && !carouselDrag && (dismissOffset.value != 0f || dropOffset.value != 0f)
+                        shape = RoundedCornerShape(if (sliding) cardCorner.toPx() else 0f)
+                        clip = sliding
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            val b = (surfaceAnim.contentBlur.value * CONTENT_TRANSITION_BLUR_DP + surfaceAnim.morphBlur * MORPH_BLUR_CONTENT_DP).dp.toPx()
+                            renderEffect = surfaceAnim.cachedContentBlur(b)
+                        }
+                    }
+                    .drawBehind { if (dismissOffset.value != 0f && backdrop == null && !layeredSurface) drawRect(Color.Black) }
+                    .drawWithContent {
+                        if (carouselActive) {
+                            translate(left = carouselDir * size.width) { drawLayer(carouselSnapshot) }
+                            if (carouselReady) drawContent()
+                        } else {
+                            if (carouselDrag) carouselSnapshot.record { this@drawWithContent.drawContent() }
+                            drawContent()
+                        }
+                    }
+            } else {
+                Modifier
+                    .layout { measurable, _ ->
+                        val last = layerSizes[layerKey]
+                        val p = measurable.measure(if (last != null) Constraints.fixed(last.width, last.height) else Constraints())
+                        val x = when {
+                            spec.growDirection > 0 -> 0
+                            spec.growDirection < 0 -> -p.width
+                            else -> -p.width / 2
+                        }
+                        layout(0, 0) { p.place(x, 0) }
+                    }
+                    .graphicsLayer {
+                        val m = if (pending) contentMotion.value else outgoingMotion.value
+                        alpha = if (pending) contentAlpha.value else outgoingAlpha.value
+                        // Islet-style in-place scale-out (1.0 -> 0.90) with full overlapping cross-blur.
+                        val scale = 1f - 0.10f * abs(m).coerceIn(0f, 1f)
+                        scaleX = scale
+                        scaleY = scale
+                        translationY = edgeCorrection(layerKey.stage)
+                        transformOrigin = TransformOrigin(contentOriginX, 0.5f)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            val b = (surfaceAnim.outgoingBlur.value * CONTENT_TRANSITION_BLUR_DP).dp.toPx()
+                            renderEffect = surfaceAnim.cachedOutgoingBlur(b)
+                        }
+                    }
+            }
+            val layerItem = if (current) item else resolveItem(layerKey.itemKey, state.items, lastItems)
+            val layerLayered = layerItem?.expandedSurfaceStyle == ExpandedSurfaceStyle.Layered
+            Box(layerModifier) {
+                CompositionLocalProvider(
+                    LocalIslandBackdropSlot provides if (layerLayered) backdropSink else backdropSlot.takeIf { current },
+                    LocalIslandCollapse provides { if (current) collapse.value else 0f },
+                    LocalIslandSurfaceAccent provides remember(layerKey, current) { { color: Color -> if (current) layerKey.itemKey?.let { reportedAccents[it] = color } } },
+                    LocalLineInset provides if (current) lineInsets else (0.dp to 0.dp),
+                    LocalLineLeading provides inlineQueue.takeIf { current && inlineLineQueue },
+                    LocalIslandMorph provides remember(layerKey) { IslandMorphLayer(morph, layerKey) },
+                ) {
+                    StageContent(
+                        layerKey.stage, layerItem, state, spec, actions, interactive = current,
+                        onCellTap = onCellTap,
+                        onCellLongPress = onCellLongPress,
+                        bubble = mainCompact,
+                        splitBubble = splitCompact,
+                        onSlack = { if (current) onSlack(it) },
+                        onBaseWidth = { if (current) onBaseWidth(it) },
+                        onNeed = { main, split -> if (current) onNeed(main, split) },
+                    )
+                }
+            }
+        }
+        Spacer(
+            Modifier
+                .matchParentSize()
+                .onGloballyPositioned {
+                    val origin = it.boundsInRoot().topLeft
+                    morphOrigin[0] = origin.x
+                    morphOrigin[1] = origin.y
+                }
+                .drawBehind { if (morph.running) morph.draw(this, Offset(morphOrigin[0], morphOrigin[1])) },
+        )
+        SwipeIntentChip(
+            intent = if (key.stage == IslandStage.Expanded && spec.gestureHints) swipeIntent else null,
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = spec.expandedOutset + spec.expandedTopPadding + spec.compactHeight + 4.dp),
+        )
+        if (previewing && showPreview) {
+            // Compact content fades in underneath the finger, so release only has to finish the motion.
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .graphicsLayer {
+                        val t = collapse.value.coerceIn(0f, 1f)
+                        alpha = ((t - 0.15f) / 0.45f).coerceIn(0f, 1f)
+                        val m = 1f - t
+                        val scale = 1f + contentScaleFor(IslandStage.Compact) * m
+                        scaleX = scale
+                        scaleY = scale
+                        translationY = contentShiftPx * m + edgeCorrection(IslandStage.Compact)
+                        transformOrigin = TransformOrigin(contentOriginX, 0f)
+                    },
+                contentAlignment = layerAlign,
+            ) {
+                Box(
+                    Modifier.layout { measurable, constraints ->
+                        val p = measurable.measure(Constraints(maxHeight = constraints.maxHeight))
+                        val empty = state.arrangement.visibleItems.isEmpty() && state.sideBubble == null && state.splitBubble == null
+                        previewCompactSize[0] = if (empty) 0 else p.width.coerceAtLeast(minSurfaceWidth)
+                        previewCompactSize[1] = p.height
+                        layout(p.width, p.height) { p.place(0, 0) }
+                    },
+                ) {
+                    CompactTemplate(
+                        state = state,
+                        spec = spec,
+                        onCellTap = {},
+                        onCellLongPress = {},
+                        bubble = mainCompact,
+                        splitBubble = splitCompact,
+                        onSlack = onSlack,
+                        onBaseWidth = onBaseWidth,
+                        onNeed = onNeed,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@androidx.compose.runtime.Stable
+private class IslandSurfaceAnimator(initialCornerPx: Float) {
+    val width = Animatable(0f)
+    val height = Animatable(0f)
+    val corner = Animatable(initialCornerPx)
+    val contentBlur = Animatable(0f)
+    val outgoingBlur = Animatable(0f)
+    var initialized by mutableStateOf(false)
+    var desiredWidth by mutableIntStateOf(0)
+    var desiredHeight by mutableIntStateOf(0)
+    var desiredStage by mutableStateOf<IslandStage?>(null)
+    var lastTargetArea = 0f
+    var morphBlur by mutableFloatStateOf(0f)
+
+    private var cachedContentRadius = -1f
+    private var cachedContentEffect: BlurEffect? = null
+    private var cachedOutgoingRadius = -1f
+    private var cachedOutgoingEffect: BlurEffect? = null
+    private var cachedShapeRadius = -1f
+    private var cachedShapeEffect: BlurEffect? = null
+
+    fun cachedContentBlur(radiusPx: Float): BlurEffect? {
+        if (radiusPx <= 0.75f) return null
+        val q = radiusPx.roundToInt().toFloat()
+        if (cachedContentRadius != q || cachedContentEffect == null) {
+            cachedContentRadius = q
+            cachedContentEffect = BlurEffect(q, q, TileMode.Decal)
+        }
+        return cachedContentEffect
+    }
+
+    fun cachedOutgoingBlur(radiusPx: Float): BlurEffect? {
+        if (radiusPx <= 0.75f) return null
+        val q = radiusPx.roundToInt().toFloat()
+        if (cachedOutgoingRadius != q || cachedOutgoingEffect == null) {
+            cachedOutgoingRadius = q
+            cachedOutgoingEffect = BlurEffect(q, q, TileMode.Decal)
+        }
+        return cachedOutgoingEffect
+    }
+
+    fun cachedShapeBlur(radiusPx: Float): BlurEffect? {
+        if (radiusPx <= 0.5f) return null
+        val q = (radiusPx * 2f).roundToInt() / 2f
+        if (cachedShapeRadius != q || cachedShapeEffect == null) {
+            cachedShapeRadius = q
+            cachedShapeEffect = BlurEffect(q, q, TileMode.Decal)
+        }
+        return cachedShapeEffect
+    }
+}
+
+@Composable
+private fun DriveSurfaceAnimator(
+    animator: IslandSurfaceAnimator,
+    stage: IslandStage,
+    briefFocused: Boolean,
+    liveResize: Boolean,
+    bubblesResizing: Boolean,
+    compactSettled: Boolean,
+    snapCollapse: Boolean,
+    inspection: Boolean,
+    compactHeightPx: Float,
+    expandedCornerPx: Float,
+    seamCornerPx: Float,
+    seam: () -> Float,
+    onSettled: () -> Unit,
+) {
+    val density = LocalDensity.current
+    val targetW = animator.desiredWidth
+    val targetH = animator.desiredHeight
+    val measuredStage = animator.desiredStage
+    val shouldSnap = inspection || !animator.initialized || liveResize || snapCollapse || (stage == IslandStage.Compact && bubblesResizing)
+    LaunchedEffect(targetW, targetH, measuredStage, stage, briefFocused, liveResize, bubblesResizing, snapCollapse) {
+        if (targetW <= 0 || targetH <= 0 || measuredStage != stage) return@LaunchedEffect
+        val targetCorner = surfaceCornerPx(targetH.toFloat(), compactHeightPx, expandedCornerPx, seam(), seamCornerPx)
+        if (shouldSnap) {
+            animator.width.snapTo(targetW.toFloat())
+            animator.height.snapTo(targetH.toFloat())
+            animator.corner.snapTo(targetCorner)
+            animator.lastTargetArea = targetW.toFloat() * targetH.toFloat()
+            animator.morphBlur = 0f
+            animator.initialized = true
+            onSettled()
+            return@LaunchedEffect
+        }
+        val area = targetW.toFloat() * targetH.toFloat()
+        val expanding = area >= animator.lastTargetArea - 0.5f
+        animator.lastTargetArea = area
+        val wSpec: androidx.compose.animation.core.SpringSpec<Float>
+        val hSpec: androidx.compose.animation.core.SpringSpec<Float>
+        val rSpec: androidx.compose.animation.core.SpringSpec<Float>
+        when {
+            briefFocused -> {
+                wSpec = IslandMotion.steadyAxisSpec()
+                hSpec = IslandMotion.steadyAxisSpec()
+                rSpec = IslandMotion.steadyAxisSpec()
+            }
+            stage == IslandStage.Compact && compactSettled -> {
+                wSpec = IslandMotion.compactAxisSpec()
+                hSpec = IslandMotion.compactAxisSpec()
+                rSpec = IslandMotion.compactAxisSpec()
+            }
+            else -> {
+                wSpec = IslandMotion.widthSpec(expanding)
+                hSpec = IslandMotion.heightSpec(expanding)
+                rSpec = IslandMotion.radiusSpec(expanding)
+            }
+        }
+        coroutineScope {
+            launch { animator.width.animateTo(targetW.toFloat(), wSpec) }
+            launch { animator.height.animateTo(targetH.toFloat(), hSpec) }
+            launch { animator.corner.animateTo(targetCorner, rSpec) }
+        }
+        onSettled()
+    }
+
+    LaunchedEffect(targetW, targetH, measuredStage, shouldSnap) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || shouldSnap || targetW <= 0 || targetH <= 0 || measuredStage != stage) {
+            animator.morphBlur = 0f
+            return@LaunchedEffect
+        }
+        val invDensity = 1f / density.density
+        val deltaDp = (abs(targetW - animator.width.value) + abs(targetH - animator.height.value)) * invDensity
+        if (deltaDp < MORPH_BLUR_MIN_DELTA_DP) {
+            animator.morphBlur = 0f
+            return@LaunchedEffect
+        }
+        var lastW = animator.width.value
+        var lastH = animator.height.value
+        var lastT = withFrameNanos { it }
+        while (true) {
+            val settled = withFrameNanos { now ->
+                val dt = ((now - lastT) / 1_000_000_000f).coerceAtLeast(0.001f)
+                lastT = now
+                val w = animator.width.value
+                val h = animator.height.value
+                val speedDp = (abs(w - lastW) + abs(h - lastH)) * invDensity / dt
+                lastW = w
+                lastH = h
+                val wanted = (speedDp / MORPH_BLUR_FULL_SPEED).coerceIn(0f, 1f)
+                animator.morphBlur = animator.morphBlur * 0.55f + wanted * 0.45f
+                abs(w - targetW) < 0.5f && abs(h - targetH) < 0.5f && animator.morphBlur < 0.02f
+            }
+            if (settled) break
+        }
+        animator.morphBlur = 0f
+    }
+}
 
 @Composable
 private fun rememberStepped(read: () -> Float): State<Float> =
@@ -2576,16 +2926,30 @@ private fun surfaceCornerPx(height: Float, compactHeightPx: Float, expandedCorne
 
 private fun seamCorner(corner: Float, seamCornerPx: Float, seam: Float): Float = corner + (minOf(seamCornerPx, corner) - corner) * seam
 
-private fun seamedSurfaceOutline(size: Size, compactHeightPx: Float, expandedCornerPx: Float, seamCornerPx: Float, seam: Float): Outline {
-    val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx, seam, seamCornerPx)
-    val top = CornerRadius(r)
-    val bottom = CornerRadius(seamCorner(r, seamCornerPx, seam.coerceIn(0f, 1f)))
+private fun seamedSurfaceOutline(
+    size: Size,
+    compactHeightPx: Float,
+    expandedCornerPx: Float,
+    seamCornerPx: Float,
+    seam: Float,
+    cornerOverride: Float? = null,
+): Outline {
+    val baseR = cornerOverride?.coerceAtMost(minOf(size.width, size.height) / 2f)
+        ?: surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx, seam, seamCornerPx)
+    val top = CornerRadius(baseR)
+    val bottom = CornerRadius(seamCorner(baseR, seamCornerPx, seam.coerceIn(0f, 1f)))
     return Outline.Rounded(RoundRect(size.toRect(), top, top, bottom, bottom))
 }
 
-private fun seamedSurfaceShape(compactHeightPx: Float, expandedCornerPx: Float, seamCornerPx: Float, seam: Float): Shape = object : Shape {
+private fun seamedSurfaceShape(
+    compactHeightPx: Float,
+    expandedCornerPx: Float,
+    seamCornerPx: Float,
+    seam: Float,
+    cornerOverride: Float? = null,
+): Shape = object : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
-        seamedSurfaceOutline(size, compactHeightPx, expandedCornerPx, seamCornerPx, seam)
+        seamedSurfaceOutline(size, compactHeightPx, expandedCornerPx, seamCornerPx, seam, cornerOverride)
 }
 
 private fun bondedShape(progress: Float, compactHeightPx: Float, expandedCornerPx: Float): Shape = object : Shape {

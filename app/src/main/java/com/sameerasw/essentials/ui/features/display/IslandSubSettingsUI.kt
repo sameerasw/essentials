@@ -1087,7 +1087,20 @@ fun IslandVisualsSettingsUI(
                     modifier = Modifier.highlight("island_neural_expressive_always", highlightSetting),
                 )
             }
-        
+
+            ConfigSliderItem(
+                title = stringResource(R.string.island_animation_bounce_title),
+                value = viewModel.islandAnimationBounce.floatValue,
+                onValueChange = {
+                    HapticUtil.performUIHaptic(view)
+                    viewModel.setIslandAnimationBounce(it)
+                },
+                valueRange = 0f..1f,
+                increment = 0.05f,
+                iconRes = R.drawable.rounded_waves_24,
+                valueFormatter = { "${(it * 100).toInt()}%" },
+                modifier = Modifier.highlight("island_animation_bounce", highlightSetting),
+            )
         }
 
         IslandSettingsSection(R.string.island_section_icon_color) {

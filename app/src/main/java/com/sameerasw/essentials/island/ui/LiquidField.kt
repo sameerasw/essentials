@@ -1,11 +1,17 @@
 package com.sameerasw.essentials.island.ui
 
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.RenderEffect
+import android.graphics.Shader
+import android.os.Build
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -22,16 +28,24 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.channels.Channel
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 class LiquidBond(
@@ -53,6 +67,10 @@ class LiquidField {
     private val nodes = mutableStateMapOf<String, Node>()
     private val links = HashMap<String, Link>()
     private var tick by mutableIntStateOf(0)
+    var gooStrength by mutableFloatStateOf(0f)
+        private set
+    var activeBounds by mutableStateOf(Rect.Zero)
+        private set
     private val wake = Channel<Unit>(Channel.CONFLATED)
 
     fun report(bounds: Rect, bond: LiquidBond) {
@@ -80,13 +98,19 @@ class LiquidField {
 
     private fun step(dt: Float): Boolean {
         var moving = false
+        var maxGoo = 0f
+        var minL = Float.POSITIVE_INFINITY
+        var minT = Float.POSITIVE_INFINITY
+        var maxR = Float.NEGATIVE_INFINITY
+        var maxB = Float.NEGATIVE_INFINITY
         val live = HashSet<String>()
         forEachPair { a, b ->
             val key = a.bond.id + "|" + b.bond.id
             live += key
             val link = links.getOrPut(key) { Link() }
             val gap = gapBetween(a.bounds, b.bounds)
-            if (min(a.bond.presence(), b.bond.presence()) <= 0f) {
+            val presence = min(a.bond.presence(), b.bond.presence())
+            if (presence <= 0f) {
                 link.broken = true
                 link.strength = 0f
                 link.velocity = 0f
@@ -110,9 +134,19 @@ class LiquidField {
                 link.strength += link.velocity * h
                 remaining -= h
             }
+            val effective = link.strength.coerceIn(0f, 1f) * presence
+            if (effective > maxGoo) maxGoo = effective
+            if (effective > MIN_DRAW) {
+                minL = min(minL, min(a.bounds.left, b.bounds.left))
+                minT = min(minT, min(a.bounds.top, b.bounds.top))
+                maxR = max(maxR, max(a.bounds.right, b.bounds.right))
+                maxB = max(maxB, max(a.bounds.bottom, b.bounds.bottom))
+            }
             if (abs(link.strength - target) > EPSILON || abs(link.velocity) > EPSILON || (gap > 0f && !link.broken)) moving = true
         }
         links.keys.retainAll(live)
+        gooStrength = smooth(maxGoo)
+        activeBounds = if (minL < maxR && minT < maxB) Rect(minL, minT, maxR, maxB) else Rect.Zero
         tick++
         return moving
     }
@@ -139,6 +173,45 @@ class LiquidField {
     private inline fun forEachPair(block: (Node, Node) -> Unit) {
         val ordered = nodes.values.sortedBy { it.bond.id }
         for (i in ordered.indices) for (j in i + 1 until ordered.size) block(ordered[i], ordered[j])
+    }
+
+    private fun metaballRect(node: Node, local: Rect, otherLocal: Rect): Rect {
+        if (node.bond.id != "surface" && local.width > local.height * 1.15f) {
+            val d = local.height
+            return if (local.center.x < otherLocal.center.x) {
+                Rect(local.right - d, local.top, local.right, local.bottom)
+            } else {
+                Rect(local.left, local.top, local.left + d, local.bottom)
+            }
+        }
+        return local
+    }
+
+    fun drawMetaballs(scope: DrawScope, origin: Offset, color: Color, growPx: Float = 0f) {
+        tick
+        val solid = color.copy(alpha = 1f)
+        val drawn = HashSet<String>()
+        forEachPair { a, b ->
+            val link = links[a.bond.id + "|" + b.bond.id] ?: return@forEachPair
+            val presence = min(a.bond.presence(), b.bond.presence())
+            val strength = link.strength.coerceIn(0f, 1f) * presence
+            if (strength < MIN_DRAW) return@forEachPair
+            val first = a.bounds.translate(-origin)
+            val second = b.bounds.translate(-origin)
+            if (abs(first.center.y - second.center.y) > min(first.height, second.height) / 2f) return@forEachPair
+            if (drawn.add(a.bond.id)) {
+                val base = metaballRect(a, first, second)
+                val rect = if (growPx > 0f) base.inflate(growPx) else base
+                val r = min(a.bond.radius(base), min(base.width, base.height) / 2f) + growPx
+                scope.drawRoundRect(solid, rect.topLeft, rect.size, CornerRadius(r, r))
+            }
+            if (drawn.add(b.bond.id)) {
+                val base = metaballRect(b, second, first)
+                val rect = if (growPx > 0f) base.inflate(growPx) else base
+                val r = min(b.bond.radius(base), min(base.width, base.height) / 2f) + growPx
+                scope.drawRoundRect(solid, rect.topLeft, rect.size, CornerRadius(r, r))
+            }
+        }
     }
 
     fun draw(scope: DrawScope, origin: Offset, color: Color, cutOut: Boolean = false) {
@@ -294,22 +367,144 @@ class LiquidField {
     }
 }
 
+private const val GOO_MIN = 0.03f
+private val MAX_GOO_DP = 9.dp
+
 @Composable
-fun LiquidBridges(field: LiquidField, color: Color = Color.Black, modifier: Modifier = Modifier) {
+fun LiquidBridges(
+    field: LiquidField,
+    color: Color = Color.Black,
+    modifier: Modifier = Modifier,
+    metaball: Boolean = false,
+    outlineColor: Color? = null,
+    outlineThickness: Dp = 0.dp,
+) {
     LaunchedEffect(field) { field.run() }
     var origin by remember { mutableStateOf(Offset.Zero) }
-    Box(
-        modifier
-            .fillMaxSize()
-            .onGloballyPositioned { origin = it.positionInRoot() }
-            .graphicsLayer()
-            .drawBehind { field.draw(this, origin, color) },
-    )
+    if (metaball && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val density = LocalDensity.current
+        val maxGooPx = with(density) { MAX_GOO_DP.toPx() }
+        val outlinePx = with(density) { outlineThickness.toPx() }
+        val thresholdFilter = remember {
+            ColorMatrixColorFilter(
+                ColorMatrix(
+                    floatArrayOf(
+                        1f, 0f, 0f, 0f, 0f,
+                        0f, 1f, 0f, 0f, 0f,
+                        0f, 0f, 1f, 0f, 0f,
+                        0f, 0f, 0f, 26f, -26f * 128f,
+                    ),
+                ),
+            )
+        }
+        val boxOffset = remember { IntArray(2) }
+        val cachedRadius = remember { FloatArray(1) { -1f } }
+        val cachedEffect = remember { arrayOfNulls<androidx.compose.ui.graphics.RenderEffect>(1) }
+        fun resolveEffect(goo: Float): androidx.compose.ui.graphics.RenderEffect? {
+            val r = ((maxGooPx * goo) * 2f).roundToInt() / 2f
+            val clamped = r.coerceAtLeast(0.5f)
+            if (cachedRadius[0] != clamped || cachedEffect[0] == null) {
+                cachedRadius[0] = clamped
+                cachedEffect[0] = RenderEffect.createColorFilterEffect(
+                    thresholdFilter,
+                    RenderEffect.createBlurEffect(clamped, clamped, Shader.TileMode.DECAL),
+                ).asComposeRenderEffect()
+            }
+            return cachedEffect[0]
+        }
+        val tightBoxModifier = Modifier.layout { measurable, _ ->
+            val goo = field.gooStrength
+            val bounds = field.activeBounds
+            if (goo <= GOO_MIN || bounds.isEmpty) {
+                boxOffset[0] = 0
+                boxOffset[1] = 0
+                val p = measurable.measure(Constraints.fixed(0, 0))
+                layout(0, 0) { p.place(0, 0) }
+            } else {
+                val pad = (maxGooPx * 2.5f + outlinePx).roundToInt()
+                val left = (bounds.left - origin.x).roundToInt() - pad
+                val top = (bounds.top - origin.y).roundToInt() - pad
+                val right = (bounds.right - origin.x).roundToInt() + pad
+                val bottom = (bounds.bottom - origin.y).roundToInt() + pad
+                val w = (right - left).coerceAtLeast(0)
+                val h = (bottom - top).coerceAtLeast(0)
+                boxOffset[0] = left
+                boxOffset[1] = top
+                val p = measurable.measure(Constraints.fixed(w, h))
+                layout(w, h) { p.place(left, top) }
+            }
+        }
+        Box(
+            modifier
+                .fillMaxSize()
+                .onGloballyPositioned { origin = it.positionInRoot() },
+        ) {
+            if (outlineColor != null && outlinePx > 0f && outlineColor.alpha > 0.01f) {
+                Box(
+                    tightBoxModifier
+                        .graphicsLayer {
+                            val goo = field.gooStrength
+                            if (goo > GOO_MIN) {
+                                alpha = outlineColor.alpha
+                                renderEffect = resolveEffect(goo)
+                                compositingStrategy = CompositingStrategy.Offscreen
+                            } else {
+                                alpha = 0f
+                                renderEffect = null
+                                compositingStrategy = CompositingStrategy.Auto
+                            }
+                        }
+                        .drawBehind {
+                            if (field.gooStrength > GOO_MIN) {
+                                field.drawMetaballs(
+                                    this,
+                                    Offset(origin.x + boxOffset[0], origin.y + boxOffset[1]),
+                                    outlineColor,
+                                    growPx = outlinePx,
+                                )
+                            }
+                        },
+                )
+            }
+            Box(
+                tightBoxModifier
+                    .graphicsLayer {
+                        val goo = field.gooStrength
+                        if (goo > GOO_MIN) {
+                            renderEffect = resolveEffect(goo)
+                            compositingStrategy = CompositingStrategy.Offscreen
+                        } else {
+                            renderEffect = null
+                            compositingStrategy = CompositingStrategy.Auto
+                        }
+                    }
+                    .drawBehind {
+                        if (field.gooStrength > GOO_MIN) {
+                            field.drawMetaballs(
+                                this,
+                                Offset(origin.x + boxOffset[0], origin.y + boxOffset[1]),
+                                color,
+                            )
+                        }
+                    },
+            )
+        }
+    } else {
+        Box(
+            modifier
+                .fillMaxSize()
+                .onGloballyPositioned { origin = it.positionInRoot() }
+                .graphicsLayer()
+                .drawBehind { field.draw(this, origin, color) },
+        )
+    }
 }
 
-// Drawn as part of the main island, over its shadow and glow but under its body and content
+// Drawn as part of the main island, over its shadow and glow but under its body and content.
+// On API 31+ with metaball enabled, LiquidBridges handles the metaball fusion via RenderEffect.
 @Composable
-fun Modifier.liquidNecks(field: LiquidField, color: Color = Color.Black): Modifier {
+fun Modifier.liquidNecks(field: LiquidField, color: Color = Color.Black, metaball: Boolean = false): Modifier {
+    if (metaball && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return this
     var origin by remember { mutableStateOf(Offset.Zero) }
     return onGloballyPositioned { origin = it.positionInRoot() }
         .drawBehind { field.draw(this, origin, color, cutOut = true) }

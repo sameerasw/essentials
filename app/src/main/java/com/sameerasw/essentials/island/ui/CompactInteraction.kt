@@ -1,6 +1,7 @@
 package com.sameerasw.essentials.island.ui
 
 import android.content.Context
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -28,9 +29,18 @@ class CompactJellyState {
     val press = Animatable(0f)
     val stretchX = Animatable(0f)
     val stretchY = Animatable(0f)
+    private var pressStartMs = 0L
 
-    suspend fun pressDown() = press.animateTo(1f, motionSpring(0.6f, 900f))
-    suspend fun pressUp() = press.animateTo(0f, JellySpring)
+    suspend fun pressDown() {
+        pressStartMs = SystemClock.uptimeMillis()
+        press.animateTo(1f, motionSpring(0.55f, 520f))
+    }
+
+    suspend fun pressUp() {
+        val remaining = PRESS_MIN_MS - (SystemClock.uptimeMillis() - pressStartMs)
+        if (remaining > 0L) delay(remaining)
+        press.animateTo(0f, JellySpring)
+    }
 
     suspend fun releaseStretch(velocityX: Float, velocityY: Float) = coroutineScope {
         launch { stretchX.animateTo(0f, JellySpring, velocityX) }
@@ -38,10 +48,12 @@ class CompactJellyState {
     }
 
     companion object {
-        const val PRESS_SCALE = 0.035f
+        val PRESS_GROWTH_DP = 10.dp
+        const val PRESS_MAX_EXTRA = 0.085f
+        const val PRESS_MIN_MS = 115L
         const val MAX_STRETCH_X = 0.10f
         const val MAX_STRETCH_Y = 0.28f
-        val JellySpring = spring<Float>(dampingRatio = 0.42f, stiffness = 520f)
+        val JellySpring = spring<Float>(dampingRatio = 0.48f, stiffness = 520f)
     }
 }
 
@@ -51,7 +63,9 @@ fun rememberCompactJellyState() = remember { CompactJellyState() }
 private fun rubber(distance: Float, range: Float, max: Float) = max * (1f - exp(-abs(distance) / range))
 
 fun Modifier.compactJelly(state: CompactJellyState, rangePx: Float): Modifier = graphicsLayer {
-    val press = 1f + CompactJellyState.PRESS_SCALE * state.press.value
+    val widthPx = size.width.coerceAtLeast(1f)
+    val extra = minOf(CompactJellyState.PRESS_GROWTH_DP.toPx() / widthPx, CompactJellyState.PRESS_MAX_EXTRA)
+    val press = 1f + extra * state.press.value
     val sx = state.stretchX.value
     val sy = state.stretchY.value.coerceAtLeast(0f)
     scaleX = press * (1f + rubber(sx, rangePx, CompactJellyState.MAX_STRETCH_X))
