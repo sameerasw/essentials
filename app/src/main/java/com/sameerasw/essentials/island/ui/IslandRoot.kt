@@ -700,6 +700,7 @@ private fun IslandRootContent(
         edgeShift.floatValue - if (layerStage == IslandStage.Expanded) outsetPx else 0f
     val bubbleSizePx = with(density) { spec.compactHeight.roundToPx() }
     val compactSlack = remember { mutableIntStateOf(0) }
+    val compactShift = remember { mutableFloatStateOf(0f) }
     val slideFeedback by IslandSlideFeedback.state.collectAsState()
     val feedbackTakeover = slideFeedback.let {
         it is SlideFeedback.Level || it is SlideFeedback.Sound || (it != null && state.arrangement.visibleItems.isEmpty())
@@ -711,7 +712,6 @@ private fun IslandRootContent(
     val hasCompactCells = state.arrangement.before.isNotEmpty() || state.arrangement.after.isNotEmpty()
     val bubbleOnlyLayout = !hasCompactCells && spec.cameraPresence <= 0f
     val bubbleRight = spec.growDirection > 0 || (spec.growDirection == 0 && spec.bubbleOnRight)
-    val splitSides = spec.splitBubbles && spec.growDirection == 0 && state.splitBubble != null && state.sideBubble != null
 
     @Composable
     fun rememberBubbleSlot(
@@ -782,11 +782,13 @@ private fun IslandRootContent(
         val bubbleMaxIcons = data?.maxIcons?.let { chosen ->
             val gap = with(density) { spec.contentGap.toPx() }
             val needLeft = need
-            val sideRoom = with(density) { spec.lineWidth.toPx() - cameraSlotPx } / 2f
+            val limit = if (right) com.sameerasw.essentials.island.state.CompactSideLimits.right.intValue else com.sameerasw.essentials.island.state.CompactSideLimits.left.intValue
+            val defaultRoom = with(density) { spec.lineWidth.toPx() - cameraSlotPx } / 2f
+            val sideRoom = if (limit == Int.MAX_VALUE) defaultRoom else minOf(defaultRoom, limit.toFloat())
             val room = if (needLeft >= 0) {
                 sideRoom - needLeft - gap
             } else {
-                sideRoom * 2f - maxOf(fallbackCompact.width, compactBaseWidth.intValue) - gap
+                defaultRoom * 2f - maxOf(fallbackCompact.width, compactBaseWidth.intValue) - gap
             }
             val icons = data?.icons.orEmpty()
             val overflow = data?.overflow ?: com.sameerasw.essentials.island.model.QueueOverflow.Number
@@ -893,16 +895,12 @@ private fun IslandRootContent(
         motionSpring(Spring.DampingRatioNoBouncy, 300f),
         label = "unbalancedShift",
     )
-    fun unsplitShiftPx(): Float {
-        if (spec.balanceCompact && spec.growDirection == 0 && slotProgress(splitSlot) > 0.001f) {
-            val balance = slots.sumOf { ((bubbleGapPx + it.widthLive()) * slotProgress(it) * (1f - 2f * it.side()) / 2f).toDouble() }
-            return balance.toFloat() * splitBlend
+    fun restingShiftPx(): Float {
+        if (spec.growDirection == 0 && slotProgress(splitSlot) > 0.001f) {
+            return compactShift.floatValue * splitBlend
         }
         return maxOf(slotProgress(mainSlot), unbalancedShift) * slackAnim.value / 2f * balanceSign()
     }
-    fun pairedProgress(): Float =
-        if (spec.splitBubbles && spec.growDirection == 0) minOf(slotProgress(mainSlot), slotProgress(splitSlot)) else 0f
-    fun restingShiftPx(): Float = unsplitShiftPx() * (1f - pairedProgress())
     val lineShift = remember { Animatable(0f) }
     val shiftHold = remember { FloatArray(1) }
     fun widthProgress(): Float = ((squash.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
@@ -915,7 +913,7 @@ private fun IslandRootContent(
         shiftHold[0] = (lineShift.value * (1f - collapse.value.coerceIn(0f, 1f)) + restingShiftPx()) * centering()
         val shift = shiftHold[0].roundToInt()
         if (currentState.stage != IslandStage.Compact || spec.growDirection != 0 || cameraSlotPx == 0) return shift
-        val limit = ((width - cameraSlotPx) / 2 - CompactCellWidths.nearSide).coerceAtLeast(0)
+        val limit = ((width - cameraSlotPx) / 2 - CompactCellWidths.nearSide.intValue).coerceAtLeast(0)
         return shift.coerceIn(-limit, limit)
     }
     val liveSurfaceHeight = remember { mutableIntStateOf(0) }
@@ -1097,14 +1095,14 @@ private fun IslandRootContent(
     LaunchedEffect(
         target, windowWidth, stage, queueShown, pillSize, lineInsetActive, mainSlot.shown, hasCompactCells,
         bubbleOnlyLayout, condensedLineActive, queueWidthPx, mainSlot.widthPx, slackTarget, bubbleRight, spec.balanceCompact, attachmentShown, attachmentSize,
-        splitSlot.shown, splitSlot.widthPx, splitSides,
+        splitSlot.shown, splitSlot.widthPx, compactShift.floatValue,
     ) {
         if (target == IntSize.Zero || windowWidth == 0) return@LaunchedEffect
         val g = if (stage == IslandStage.Expanded) outsetPx.roundToInt() else 0
         val shift = when {
             spec.growDirection != 0 || condensedLineActive -> 0
             lineInsetActive -> (queueWidthPx + bubbleGapPx) / 2
-            splitSides -> 0
+            splitSlot.shown && hasCompactCells -> if (feedbackTakeover && stage == IslandStage.Compact) 0 else compactShift.floatValue.roundToInt()
             (mainSlot.shown || (!spec.balanceCompact && stage == IslandStage.Compact)) && hasCompactCells -> if (bubbleRight && spec.balanceCompact) -slackTarget / 2 else slackTarget / 2
             else -> 0
         }
@@ -2447,6 +2445,7 @@ private fun IslandRootContent(
                             bubble = mainCompact,
                             splitBubble = splitCompact,
                             onSlack = { if (current) compactSlack.intValue = it },
+                            onShift = { if (current) compactShift.floatValue = it },
                             onBaseWidth = { if (current) compactBaseWidth.intValue = it },
                             onNeed = { main, split ->
                                 if (current) {
@@ -2508,6 +2507,7 @@ private fun IslandRootContent(
                             bubble = mainCompact,
                             splitBubble = splitCompact,
                             onSlack = { compactSlack.intValue = it },
+                            onShift = { compactShift.floatValue = it },
                             onBaseWidth = { compactBaseWidth.intValue = it },
                             onNeed = { main, split ->
                                 compactNeed.intValue = main
@@ -2665,6 +2665,7 @@ private fun StageContent(
     bubble: CompactBubble = CompactBubble(),
     splitBubble: CompactBubble = CompactBubble(),
     onSlack: (Int) -> Unit = {},
+    onShift: (Float) -> Unit = {},
     onBaseWidth: (Int) -> Unit = {},
     onNeed: (bubbleSide: Int, splitSide: Int) -> Unit = { _, _ -> },
 ) {
@@ -2685,6 +2686,7 @@ private fun StageContent(
                     bubble = bubble,
                     splitBubble = splitBubble,
                     onSlack = onSlack,
+                    onShift = onShift,
                     onBaseWidth = onBaseWidth,
                     onNeed = onNeed,
                 )

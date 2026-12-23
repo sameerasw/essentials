@@ -247,4 +247,60 @@ class IslandControllerTest {
         assertEquals(true, dismissed)
         assertEquals(IslandStage.Expanded, stage)
     }
+
+    @Test fun splitBubblesUseRoomierSideWhenLiveActivityCrowdsOppositeSide() {
+        controller.secondaryBubbleEnabled = true
+        controller.splitBubbles = true
+        controller.expandedBubbles = true
+        controller.compactFits = { before, after, _, _, _ ->
+            if (after.isNotEmpty() || before.size > 1) null else before.size
+        }
+        val notifications = IslandItem(
+            key = "notifications",
+            priority = 10,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("notifications.icon") {}),
+            compactVisible = false,
+            sideBubble = SideBubble(
+                priority = SideBubblePriority.NOTIFICATION,
+                onOpen = {},
+                icons = listOf(StackIcon("n1") {}, StackIcon("n2") {}),
+            ),
+        )
+        val flashlight = IslandItem(
+            key = "flashlight",
+            priority = 20,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("flashlight.icon") {}),
+            compactVisible = false,
+            sideBubble = SideBubble(
+                priority = SideBubblePriority.PROGRESS,
+                onOpen = {},
+                icons = listOf(StackIcon("flash", widthFactor = 2.3f) {}),
+                cells = 3,
+            ),
+        )
+        val time = IslandItem(
+            key = "time",
+            priority = 0,
+            placement = CompactPlacement.Pinned,
+            compact = listOf(CompactCell("time") {}),
+        )
+        val battery = IslandItem(
+            key = "battery",
+            priority = 1,
+            placement = CompactPlacement.Pinned,
+            compact = listOf(CompactCell("battery") {}),
+        )
+        controller.setItems("notifications", listOf(notifications))
+        controller.setItems("flashlight", listOf(flashlight))
+        controller.setItems("time", listOf(time))
+        controller.setItems("battery", listOf(battery))
+
+        val s = controller.state.value
+        assertEquals(IslandStage.Compact, s.stage)
+        assertEquals(listOf("time"), s.arrangement.before)
+        assertEquals(emptyList<String>(), s.arrangement.after)
+        assertEquals(setOf("time"), s.arrangement.visibleItems)
+    }
 }

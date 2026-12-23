@@ -1218,27 +1218,22 @@ class IslandCoordinator(
         val cell = geo.contentSize.toInt()
         val spacing = geo.contentGap.toInt()
         val inset = geo.edgeInset.toInt()
-        fun need(keys: List<String>, hub: Float): Int =
-            if (keys.isEmpty() && hub <= 0f) 0 else keys.sumOf { CompactCellWidths.get(it) ?: cell } + spacing * keys.size + inset +
-                if (hub > 0f) (geo.compactHeight * hub).roundToInt() + spacing else 0
+        fun need(keys: List<String>, hub: Float): Int {
+            val body = if (keys.isEmpty()) 0 else keys.sumOf { CompactCellWidths.get(it) ?: cell } + spacing * keys.size + inset
+            val bubble = if (hub > 0f) (geo.compactHeight * hub).roundToInt() + spacing else 0
+            return body + bubble
+        }
         val slack = if (growing) (GROW_SLACK_DP * density).toInt() else 0
         val (leftRoom, rightRoom) = sideRooms()
         val left = if (leftRoom == Int.MAX_VALUE) leftRoom else leftRoom - slack
         val right = if (rightRoom == Int.MAX_VALUE) rightRoom else rightRoom - slack
         val needLeft = need(before, leftHub)
         val needRight = need(after, rightHub)
-        if (needLeft > left || needRight > right) return null
-        val symmetric = geo.anchor == CameraAnchor.Center && leftHub > 0f && rightHub > 0f &&
-            settings.isIslandSecondaryBubbleEnabled() && settings.isIslandSecondaryBubbleSplitEnabled()
-        if (symmetric) {
-            val bodyLeft = need(before, 0f)
-            val bodyRight = need(after, 0f)
-            val body = maxOf(bodyLeft, bodyRight)
-            if (body + (needLeft - bodyLeft) > left || body + (needRight - bodyRight) > right) return null
-        }
+        if (before.isNotEmpty() && needLeft > left) return null
+        if (after.isNotEmpty() && needRight > right) return null
         val mirrored = geo.anchor == CameraAnchor.Center && leftHub <= 0f && rightHub <= 0f && settings.isIslandBalanceCompactEnabled()
         if (mirrored && maxOf(needLeft, needRight) > minOf(left, right)) return null
-        return maxOf(needLeft, needRight)
+        return maxOf(if (before.isEmpty()) 0 else needLeft, if (after.isEmpty()) 0 else needRight)
     }
 
     private var lastContentSuppressed = false

@@ -246,6 +246,9 @@ fun overlapOverflow(maxIcons: Int, overflow: QueueOverflow): QueueOverflow = if 
 fun overlapMinFactor(icons: List<StackIcon>): Float =
     (icons.firstOrNull()?.widthFactor ?: 1f).coerceAtLeast(1f) + if (icons.size > 1) OVERFLOW_STEP else 0f
 
+fun overlapLeadFactor(icons: List<StackIcon>): Float =
+    (icons.firstOrNull()?.widthFactor ?: 1f).coerceAtLeast(1f)
+
 fun overlapExtraWidth(icons: List<StackIcon>, size: Dp, maxIcons: Int = OVERLAP_MAX, overflow: QueueOverflow = QueueOverflow.Number): Dp =
     queueVisible(icons, overlapSlots(icons, maxIcons), overflow).fold(0.dp) { acc, icon -> acc + size * (icon.widthFactor - 1f).coerceAtLeast(0f) }
 
