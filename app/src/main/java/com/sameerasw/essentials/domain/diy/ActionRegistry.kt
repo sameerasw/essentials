@@ -29,6 +29,7 @@ object ActionRegistry {
     fun getCategories(
         sdkInt: Int = Build.VERSION.SDK_INT,
         screenOnOnly: Boolean? = null,
+        includeNotificationTriggerActions: Boolean = false,
     ): List<ActionCategory> {
         val connectivityActions =
             listOf(
@@ -97,6 +98,9 @@ object ActionRegistry {
                 add(Action.CustomSettings())
                 add(Action.Wait())
                 add(Action.SendNotification())
+                if (includeNotificationTriggerActions) {
+                    add(Action.DismissTriggerNotification)
+                }
                 add(Action.CircleToSearch())
                 add(Action.TurnOffBackGesture)
                 add(Action.TurnOnBackGesture)

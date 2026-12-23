@@ -117,6 +117,7 @@ fun LinkShortenerRecommendSheet(
                                 )
                             },
                             onClick = {
+                                LinkShortenerApps.rememberDefault(context, app.packageName)
                                 if (link != null) {
                                     LinkShortenerApps.send(context, app.packageName, link)
                                 } else {

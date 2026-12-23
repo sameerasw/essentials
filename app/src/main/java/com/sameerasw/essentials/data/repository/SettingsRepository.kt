@@ -44,6 +44,7 @@ import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.ui.core.pickers.NetworkType
 import com.sameerasw.essentials.utils.DuoBatteryLevels
+import com.sameerasw.essentials.utils.QsTileBackup
 import com.sameerasw.essentials.utils.RootUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.ShizukuUtils
@@ -477,6 +478,7 @@ class SettingsRepository(
 
         const val KEY_PINNED_FEATURES = "pinned_features"
         const val KEY_PINNED_QS_TILES = "pinned_qs_tiles"
+        const val KEY_PENDING_QS_TILES = "pending_qs_tiles"
         const val KEY_SECURE_SENSITIVE_TILES = "secure_sensitive_tiles"
         const val KEY_LIKE_SONG_TOAST_ENABLED = "like_song_toast_enabled"
         const val KEY_LIKE_SONG_AOD_OVERLAY_ENABLED = "like_song_aod_overlay_enabled"
@@ -577,6 +579,7 @@ class SettingsRepository(
         const val KEY_REFRESH_RATE_DEFAULT_PEAK_INFINITY = "refresh_rate_default_peak_infinity"
         const val KEY_LINK_PREVIEW_ENABLED = "link_preview_enabled"
         const val KEY_LINK_PREVIEW_IMAGES_ENABLED = "link_preview_images_enabled"
+        const val KEY_LINK_SHORTENER_DEFAULT_PACKAGE = "link_shortener_default_package"
 
         // Duo
         const val KEY_DUO_ENABLED = "duo_enabled"
@@ -2299,7 +2302,9 @@ class SettingsRepository(
                         key == KEY_SNOOZE_DISCOVERED_CHANNELS ||
                         key == KEY_MAPS_DISCOVERED_CHANNELS ||
                         key == KEY_SHUT_UP_ORIGINAL_SETTINGS ||
-                        key == "battery_history_points"
+                        key == "battery_history_points" ||
+                        key == KEY_PENDING_QS_TILES ||
+                        key.endsWith(QsTileBackup.ADDED_SUFFIX)
                     ) {
                         return@forEach
                     }
@@ -2320,6 +2325,7 @@ class SettingsRepository(
                 }
                 allConfigs[fileName] = wrapperMap
             }
+            allConfigs[QsTileBackup.SECTION] = QsTileBackup.exportSection(context)
 
             gson.toJson(allConfigs)
         } catch (e: Exception) {
@@ -2396,8 +2402,9 @@ class SettingsRepository(
                         KEY_MAPS_DISCOVERED_CHANNELS,
                         KEY_SHUT_UP_ORIGINAL_SETTINGS,
                     )
-                val macBatteryKeys = p.all.keys.filter { it.startsWith("mac_battery_") }
-                (keysToPreserve + macBatteryKeys).forEach { key ->
+                val deviceStateKeys =
+                    p.all.keys.filter { it.startsWith("mac_battery_") || it.endsWith(QsTileBackup.ADDED_SUFFIX) }
+                (keysToPreserve + deviceStateKeys).forEach { key ->
                     if (p.contains(key)) {
                         preservedValues[key] = p.all[key]
                     }
@@ -2432,6 +2439,8 @@ class SettingsRepository(
                                 key == KEY_SHIZUKU_AUTH_TOKEN ||
                                 key == KEY_EXTERNAL_CONTROL_TOKEN ||
                                 key == KEY_UNSPLASH_ACCESS_KEY ||
+                                key == KEY_PENDING_QS_TILES ||
+                                key.endsWith(QsTileBackup.ADDED_SUFFIX) ||
                                 key.startsWith(LEGACY_WEATHER_API_KEY_PREFIX)
                             ) {
                                 return@forEach
@@ -2459,6 +2468,8 @@ class SettingsRepository(
                         }
                     }.apply()
             }
+            val backupTiles = QsTileBackup.fromConfigs(allConfigs).filterKeys { QsTileBackup.resolve(context, it) != null }
+            if (backupTiles.isNotEmpty()) savePendingQsTiles(backupTiles)
             true
         } catch (e: Exception) {
             e.printStackTrace()
@@ -2570,6 +2581,23 @@ class SettingsRepository(
     fun savePinnedFeatures(features: List<String>) {
         val json = gson.toJson(features)
         putString(KEY_PINNED_FEATURES, json)
+    }
+
+    fun getPendingQsTiles(): Map<String, QsTileBackup.Placement> =
+        try {
+            val type = object : TypeToken<Map<String, Map<String, Any>>>() {}.type
+            val section: Map<String, Map<String, Any>>? = gson.fromJson(prefs.getString(KEY_PENDING_QS_TILES, null), type)
+            QsTileBackup.fromSection(section.orEmpty())
+        } catch (e: Exception) {
+            emptyMap()
+        }
+
+    fun savePendingQsTiles(tiles: Map<String, QsTileBackup.Placement>) {
+        if (tiles.isEmpty()) {
+            remove(KEY_PENDING_QS_TILES)
+        } else {
+            putString(KEY_PENDING_QS_TILES, gson.toJson(QsTileBackup.toSection(tiles)))
+        }
     }
 
     /**
@@ -4366,6 +4394,9 @@ class SettingsRepository(
 
     fun isLinkPreviewImagesEnabled(): Boolean = getBoolean(KEY_LINK_PREVIEW_IMAGES_ENABLED, true)
     fun setLinkPreviewImagesEnabled(enabled: Boolean) = putBoolean(KEY_LINK_PREVIEW_IMAGES_ENABLED, enabled)
+
+    fun getLinkShortenerDefaultPackage(): String? = getString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE)
+    fun setLinkShortenerDefaultPackage(packageName: String?) = putString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE, packageName)
 
     fun isDuoEnabled(): Boolean = getBoolean(KEY_DUO_ENABLED, false)
     fun setDuoEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ENABLED, enabled)

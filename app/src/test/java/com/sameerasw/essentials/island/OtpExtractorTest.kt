@@ -77,6 +77,94 @@ class OtpExtractorTest {
     }
 
     @Test
+    fun ignoresNumbersInsideLinks() {
+        assertNull(code("Verify your invite: https://meet.example.com/j/39863700"))
+        assertNull(code("Join the call\nhttps://zoom.us/j/39863700?pwd=AB12CD"))
+        assertNull(code("Join by phone, PIN in tel.meet/abc-defg-hij?pin=39863700"))
+        assertNull(code("Use this link to verify www.example.com/39863700"))
+        assertEquals("482913", code("Your code is 482913. Or open https://example.com/verify/77120455"))
+        assertEquals("482913", code("https://example.com/verify/77120455\n482913 is your code"))
+    }
+
+    @Test
+    fun ignoresMeetingDialInNumbers() {
+        assertNull(code("Invitation: POS Wrapped 2026 @ Wed Dec 23, 2026 12pm\nJoin by phone\n(MX) +52 55 3986 3700\nPIN: 398 637 001#"))
+        assertNull(code("Join by phone +1 (555) 372-8396 PIN: 398637001#"))
+        assertNull(code("Meeting ID: 863 9863 7000, no passcode"))
+        assertEquals("482913", code("Sent to +15551234567. 482913 is your code"))
+        assertEquals("482913", code("+15551234567 482913 is your code"))
+    }
+
+    @Test
+    fun ignoresNonOtpCodePhrases() {
+        assertNull(code("Error code 5003 while syncing"))
+        assertNull(code("Zip code 85001 delivery update"))
+        assertNull(code("Postal code: 85001"))
+        assertNull(code("Código postal 85000"))
+        assertNull(code("Código de error 5003"))
+        assertNull(code("Your promo code is SAVE20"))
+        assertEquals("482913", code("Error code 5003. Your verification code is 482913"))
+    }
+
+    @Test
+    fun ignoresIdentifiersDiscountsAndDialInPins() {
+        assertNull(code("Verify your payment. Transaction 48291374 completed"))
+        assertNull(code("Verify your payment. Transaction ID: 48291374"))
+        assertNull(code("Case 482913: we need verification documents"))
+        assertNull(code("Your package 48291374 needs a delivery code"))
+        assertNull(code("Build 48213 failed: code signing error"))
+        assertNull(code("PR 21920: fix verification flow"))
+        assertNull(code("Use code SAVE20 for 20% off"))
+        assertNull(code("Usa el código AHORRA20 y obtén descuento"))
+        assertNull(code("Join by phone PIN: 39863700#"))
+    }
+
+    @Test
+    fun keepsCodesBesideDiscountsCaseAndHash() {
+        assertEquals("482913", code("Your verification code is 482913 - get 10% off your next order"))
+        assertEquals("482913", code("Your OTP 482913 unlocks your discount"))
+        assertEquals("482913", code("Use code 482913 to claim your discount"))
+        assertEquals("482913", code("In any case 482913 is your verification code"))
+        assertEquals("482913", code("Your code is 482913#"))
+        assertEquals("482913", code("Enter 482913# to verify"))
+    }
+
+    @Test
+    fun keepsRealCodesNearFilteredWords() {
+        assertEquals("482913", code("Your OTP for this transaction is 482913"))
+        assertEquals("482913", code("Transaction code: 482913"))
+        assertEquals("482913", code("Just in case, your code is 482913"))
+        assertEquals("482913", code("Use code 482913 to turn off 2FA"))
+        assertEquals("4821", code("Your package pickup code is 4821"))
+    }
+
+    @Test
+    fun ignoresFrenchItalianAndPortugueseNonOtpCodes() {
+        assertNull(code("Code postal 75001"))
+        assertNull(code("Code erreur 5003"))
+        assertNull(code("Code d'erreur : 5003"))
+        assertNull(code("Votre code de réduction : ETE20"))
+        assertNull(code("Codice postale 20121"))
+        assertNull(code("Codice di errore 5003"))
+        assertNull(code("Codice sconto ESTATE20"))
+        assertNull(code("Código de erro 5003"))
+        assertNull(code("Código de desconto VERAO20"))
+        assertNull(code("Código de descuento VERANO20"))
+        assertNull(code("Use o código VERAO20 e ganhe desconto"))
+        assertNull(code("Verifique o código da transação 48291374"))
+        assertNull(code("Codice di consegna per il pacco 48291374"))
+    }
+
+    @Test
+    fun keepsFrenchItalianAndPortugueseCodes() {
+        assertEquals("482913", code("Votre code de vérification est 482913"))
+        assertEquals("482913", code("Il tuo codice di verifica è 482913"))
+        assertEquals("482913", code("Seu código de verificação é 482913"))
+        assertEquals("482913", code("O código da sua transação é 482913"))
+        assertEquals("482913", code("Code erreur 5003. Votre code de vérification est 482913"))
+    }
+
+    @Test
     fun domainBoundNeedsADigit() {
         assertNull(code("Ping alex@acme.com #engineering before the code freeze"))
     }

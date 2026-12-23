@@ -387,7 +387,7 @@ fun AutomationEditorScreen(
                 is Trigger.BluetoothDisconnected -> trigger.deviceAddress.isNotBlank()
                 is Trigger.WifiConnected -> trigger.ssid.isNotBlank()
                 is Trigger.WifiDisconnected -> trigger.ssid.isNotBlank()
-                is Trigger.NotificationReceived -> trigger.packageName.isNotBlank() || trigger.textContains.isNotBlank()
+                is Trigger.NotificationReceived -> trigger.isConfigured
                 is Trigger.ArriveAtLocation -> trigger.latitude != 0.0 || trigger.longitude != 0.0
                 is Trigger.LeaveLocation -> trigger.latitude != 0.0 || trigger.longitude != 0.0
                 else -> true
@@ -1275,6 +1275,9 @@ fun AutomationEditorScreen(
                                 }
 
                                 val isInOut = automationType == Automation.Type.STATE || automationType == Automation.Type.APP
+                                val includeNotificationTriggerActions =
+                                    automationType == Automation.Type.TRIGGER &&
+                                        selectedTrigger is Trigger.NotificationReceived
                                 ActionSequenceEditor(
                                     viewModel = viewModel,
                                     actions =
@@ -1293,7 +1296,12 @@ fun AutomationEditorScreen(
                                     screenOnOnly = false,
                                     listKey = if (isInOut) selectedActionTab else automationType,
                                     emptyText = stringResource(R.string.diy_no_actions),
-                                    categories = remember { ActionRegistry.getCategories() },
+                                    categories =
+                                        remember(includeNotificationTriggerActions) {
+                                            ActionRegistry.getCategories(
+                                                includeNotificationTriggerActions = includeNotificationTriggerActions,
+                                            )
+                                        },
                                 )
                                 Spacer(
                                     modifier =

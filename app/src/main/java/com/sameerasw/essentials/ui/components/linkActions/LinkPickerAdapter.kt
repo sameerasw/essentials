@@ -640,7 +640,12 @@ fun LinkPickerScreen(
                                         titleRes = R.string.shorten_root_button,
                                         iconRes = R.drawable.rounded_smart_button_24,
                                         onClick = {
-                                            showShortenSheet = true
+                                            val pkg = LinkShortenerApps.defaultPackage(context, shortenerApps)
+                                            if (pkg != null && LinkShortenerApps.send(context, pkg, currentUri.toString())) {
+                                                onFinish()
+                                            } else {
+                                                showShortenSheet = true
+                                            }
                                         },
                                     )
                                 } else null,

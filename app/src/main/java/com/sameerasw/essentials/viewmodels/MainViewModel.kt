@@ -79,6 +79,7 @@ import com.sameerasw.essentials.domain.model.SearchableItem
 import com.sameerasw.essentials.domain.model.Snippet
 import com.sameerasw.essentials.domain.model.SystemShortcutsState
 import com.sameerasw.essentials.domain.model.UpdateInfo
+import com.sameerasw.essentials.domain.registry.QSTileRegistry
 import com.sameerasw.essentials.domain.registry.SearchRegistry
 import com.sameerasw.essentials.services.AppUpdateWorker
 import com.sameerasw.essentials.services.CaffeinateWakeLockService
@@ -100,6 +101,7 @@ import com.sameerasw.essentials.utils.RefreshRateUtils
 import com.sameerasw.essentials.utils.RootUtils
 import com.sameerasw.essentials.utils.ScreenshotCleaner
 import com.sameerasw.essentials.utils.PrivilegedMode
+import com.sameerasw.essentials.utils.QsTileBackup
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.StatusBarInsetsUtils
 import com.sameerasw.essentials.utils.ShizukuUtils
@@ -541,6 +543,7 @@ class MainViewModel : ViewModel() {
     val isWhatsNewVisible = mutableStateOf(false)
     val dnsPresets = mutableStateListOf<DnsPreset>()
     val addedQSTiles = mutableStateOf<Set<String>>(emptySet())
+    val pendingQsTiles = mutableStateOf<Map<String, QsTileBackup.Placement>>(emptyMap())
     val isHideGestureBarEnabled = mutableStateOf(false)
     val isHideGestureBarOnLauncherEnabled = mutableStateOf(false)
     val isCircleToSearchGestureEnabled = mutableStateOf(false)
@@ -10373,29 +10376,7 @@ class MainViewModel : ViewModel() {
     }
 
     fun updateAddedQSTiles(context: Context) {
-        var tilesString = ""
-        try {
-            tilesString = Settings.Secure.getString(context.contentResolver, "sysui_qs_tiles") ?: ""
-        } catch (e: Exception) {
-            // sysui_qs_tiles is restricted on Android 14+ (API 34+) for apps targeting API 34+
-            e.printStackTrace()
-        }
-
-        if (tilesString.isBlank() && ShellUtils.hasPermission(context)) {
-            try {
-                tilesString = ShellUtils.runCommandWithOutput(context, "settings get secure sysui_qs_tiles", notifyOnError = false) ?: ""
-                if (tilesString == "null") tilesString = ""
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-
-        val fromSecureSettings =
-            tilesString
-                .split(",")
-                .map { it.trim() }
-                .filter { it.isNotBlank() }
-                .toSet()
+        val fromSecureSettings = QsTileBackup.readSystemTiles(context).toSet()
 
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         val fromPrefs =
@@ -10406,6 +10387,60 @@ class MainViewModel : ViewModel() {
                 .toSet()
 
         addedQSTiles.value = fromSecureSettings + fromPrefs
+        refreshPendingQsTiles(context)
+    }
+
+    fun refreshPendingQsTiles(context: Context) {
+        if (!::settingsRepository.isInitialized) return
+        val saved = settingsRepository.getPendingQsTiles()
+        if (saved.isEmpty()) {
+            pendingQsTiles.value = emptyMap()
+            return
+        }
+        val added = addedQSTiles.value + QsTileBackup.ownTilePositions(addedQSTiles.value.toList(), context.packageName).keys
+        val remaining = saved.filterKeys { it !in added }
+        if (remaining != saved) settingsRepository.savePendingQsTiles(remaining)
+
+        val unsupported =
+            if (isEnableUnsupportedFeatures.value) {
+                emptySet()
+            } else {
+                QSTileRegistry
+                    .getAllTiles(context)
+                    .filterNot { it.isSupported(context) }
+                    .map { it.serviceClass.name }
+                    .toSet()
+            }
+        pendingQsTiles.value = remaining.filterKeys { it !in unsupported }
+    }
+
+    fun dismissPendingQsTiles() {
+        settingsRepository.savePendingQsTiles(emptyMap())
+        pendingQsTiles.value = emptyMap()
+    }
+
+    suspend fun restorePendingQsTiles(context: Context) {
+        QsTileBackup.restoreWithShell(context, pendingQsTiles.value)
+        updateAddedQSTiles(context)
+        val remaining = QsTileBackup.inOrder(pendingQsTiles.value).mapNotNull { QsTileBackup.resolve(context, it) }
+        if (remaining.isEmpty()) return
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            Toast.makeText(context, context.getString(R.string.qs_tile_requires_android_13), Toast.LENGTH_SHORT).show()
+            return
+        }
+        for (tile in remaining) {
+            val result = QsTileBackup.requestAdd(context, tile)
+            if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+                result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED
+            ) {
+                val className = tile.component.className
+                settingsRepository.putBoolean(className + QsTileBackup.ADDED_SUFFIX, true)
+                addedQSTiles.value += className
+                refreshPendingQsTiles(context)
+            } else if (result != android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED) {
+                break
+            }
+        }
     }
 
     // Daily Wallpaper Support

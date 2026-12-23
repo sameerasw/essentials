@@ -131,7 +131,7 @@ android {
         buildConfigField("int", "WHATS_NEW_COUNTER", whatsNewCounter.toString())
         buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "10")
         buildConfigField("boolean", "DEV_BUILD", "false")
-        buildConfigField("boolean", "LINK_SHORTENER_ENABLED", "false")
+        buildConfigField("boolean", "LINK_SHORTENER_ENABLED", "true")
 
         manifestPlaceholders["airsyncBridgePermission"] = "com.sameerasw.permission.ESSENTIALS_AIRSYNC_BRIDGE"
         manifestPlaceholders["externalControlPermissionGroup"] = "com.sameerasw.essentials.permission-group.EXTERNAL_CONTROL"
