@@ -212,7 +212,7 @@
     <string name="freeze_pick_apps_desc">Pilih aplikasi mana yang harus dibekukan </string>
     <string name="freeze_show_in_launcher_title">Munculkan di peluncur</string>
     <string name="freeze_show_in_launcher_desc">Tambahkan pintasan peluncur untuk kemudahan mengakses</string>
-    <string name="settings_section_automation">Automasi</string>
+    <string name="settings_section_automation">Otomatisasi </string>
     <string name="freeze_when_locked_title">Bekukan ketika mengunci</string>
     <string name="freeze_delay_title">Jeda pembekuan</string>
     <string name="delay_immediate">Langsung</string>
@@ -236,7 +236,7 @@
     <!-- Notification Lighting -->
     <string name="notification_lighting_screen_off_title">Hanya tampilkan ketika layar mati</string>
     <string name="notification_lighting_skip_silent_title">Lewati notifikasi bisu</string>
-    <string name="notification_lighting_skip_persistent_title">Skip persistent notifications</string>
+    <string name="notification_lighting_skip_persistent_title">Lewati notifikasi permanen</string>
     <string name="settings_section_flashlight_pulse">Flashlight Pulse</string>
     <string name="flashlight_pulse_title">Lampu kilat berdetak</string>
     <string name="flashlight_pulse_facedown_title">Hanya saat menghadapi ke bawah</string>
@@ -272,7 +272,7 @@
     <string name="settings_section_ambient_display">Ambient display</string>
     <string name="ambient_display_title">Ambient display</string>
     <string name="ambient_display_hint">Berguna ketika kamu tidak menggunakan AOD.</string>
-    <string name="ambient_display_desc">Wake screen and show lighting</string>
+    <string name="ambient_display_desc">Bangunkan layar dan tampilkan pencahayaan </string>
     <string name="ambient_show_lock_screen_title">Munculkan layar kunci</string>
     <string name="ambient_show_lock_screen_desc">No black overlay</string>
     <!-- Tiles -->
@@ -514,8 +514,8 @@
     <string name="feat_qs_tiles_desc">Lihat semua</string>
     <string name="feat_button_remap_title">Atur ulang tombol</string>
     <string name="feat_button_remap_desc">Atur ulang aksi tombol fisik</string>
-    <string name="feat_dynamic_night_light_title">Dynamic night light</string>
-    <string name="feat_dynamic_night_light_desc">Toggle night light based on app</string>
+    <string name="feat_dynamic_night_light_title">Cahaya malam dinamis</string>
+    <string name="feat_dynamic_night_light_desc">Atur cahaya malam tergantung aplikasi </string>
     <string name="feat_screen_locked_security_title">Keamanan layar kunci</string>
     <string name="feat_app_lock_title">Kunci aplikasi</string>
     <string name="feat_app_lock_desc">Lindungi aplikasi dengan Biometrik</string>
@@ -568,16 +568,16 @@
     <string name="watermark_exif_date">Date &amp; Time</string>
     <string name="watermark_move_to_top">Pindah ke Atas</string>
     <string name="watermark_left_align">Align Left</string>
-    <string name="watermark_text_size_brand">Brand Size</string>
-    <string name="watermark_text_size_data">Data Size</string>
+    <string name="watermark_text_size_brand">Ukuran merek</string>
+    <string name="watermark_text_size_data">Ukuran data</string>
     <string name="watermark_text_size_custom">Text Size</string>
     <string name="watermark_font_options">Font Size</string>
     <string name="watermark_custom_text">Custom Text</string>
     <string name="watermark_custom_text_hint">Enter your text...</string>
     <string name="watermark_spacing">Spacing</string>
-    <string name="watermark_border_width">Border Width</string>
-    <string name="watermark_border_corners">Round Corners</string>
-    <string name="watermark_color_section">Color</string>
+    <string name="watermark_border_width">Tebal border</string>
+    <string name="watermark_border_corners">Kebulatan sudut</string>
+    <string name="watermark_color_section">Warna</string>
     <string name="watermark_logo_section">Logo</string>
     <string name="watermark_logo_show">Tampilkan Logo</string>
     <string name="watermark_logo_size">Logo Size</string>
@@ -787,7 +787,7 @@ Izin ini hanya perlu diberikan sekali.</string>
     <string name="sentry_mode_off">Mati</string>
     <string name="sentry_mode_auto">Otomatis</string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
-    <string name="simulate_crash">Simulate crash</string>
+    <string name="simulate_crash">Simulasikan crash</string>
     <string name="welcome_title">Selamat datang di Essentials</string>
     <string name="welcome_subtitle">Toolbox untuk para penggemar Android</string>
     <string name="welcome_developer_attribution">oleh sameerasw.com</string>
@@ -1613,7 +1613,7 @@ polodarb/Flashlight-Tiramisu</string>
     <!-- Empty State Actions -->
     <string name="msg_no_apps_frozen">Belum ada aplikasi yang dibekukan </string>
     <string name="action_get_started">Mulai bekukan</string>
-    <string name="action_new_automation">Automasi baru</string>
+    <string name="action_new_automation">Otomatisasi baru</string>
     <string name="action_add_repository">Tambah repositori </string>
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Describe the issue or provide feedback…</string>
@@ -1679,7 +1679,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
     <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
-    <string name="wallpaper_album_art_link">Album art on wallpaper</string>
+    <string name="wallpaper_album_art_link">Art album pada wallpaper</string>
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
     <string name="live_wallpaper_video_title">Video</string>
@@ -1796,16 +1796,16 @@ polodarb/Flashlight-Tiramisu</string>
     <!-- Pocket Mode -->
     <string name="feat_pocket_mode_title">Mode saku</string>
     <string name="feat_pocket_mode_desc">Cegah salah sentuh saat di saku</string>
-    <string name="pocket_mode_use_light_title">Use light sensor</string>
-    <string name="pocket_mode_use_light_desc">Use ambient light level in addition to proximity for better accuracy</string>
+    <string name="pocket_mode_use_light_title">Gunakan sensor cahaya</string>
+    <string name="pocket_mode_use_light_desc">Gunakan level cahaya sekitar sebagai perkiraan untuk meningkatkan akurasi</string>
     <string name="pocket_mode_active">Pocket mode active</string>
     <string name="pocket_mode_dismiss_hint">Press any volume key to dismiss</string>
     <string name="pocket_mode_warning">Peringatan: Pada perangkat tanpa sensor yang memadai, mengaktifkan mode saku mungkin merusak deep sleep dan menyebabkan konsumsi baterai lebih tinggi.</string>
     <string name="pocket_mode_exclude_apps_title">Kecualikan aplikasi</string>
     <string name="pocket_mode_exclude_apps_desc">Pilih aplikasi dimana mode saku tidak berlaku. Mode saku secara default tak akan bekerja saat streaming atau gaming.</string>
-    <string name="pocket_mode_trigger_delay_title">Trigger delay</string>
-    <string name="pocket_mode_lock_screen_only_title">Lock screen only</string>
-    <string name="pocket_mode_lock_screen_only_desc">Only trigger pocket mode when the device is locked</string>
+    <string name="pocket_mode_trigger_delay_title">Delay picu</string>
+    <string name="pocket_mode_lock_screen_only_title">Hanya saat layar terkunci </string>
+    <string name="pocket_mode_lock_screen_only_desc">Hanya picu mode saku saat layar dikunci</string>
     <!-- Developer Settings & Wallpaper Check -->
     <string name="import_config_sheet_title">Restore Configuration</string>
     <string name="import_config_sheet_desc">Choose how you want to restore the configuration.</string>
@@ -1906,7 +1906,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_mode_default">Default</string>
     <string name="island_launcher_mode_hide">Hide in launcher</string>
     <string name="island_launcher_mode_only">Only in launcher</string>
-    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_title">Rotasi layar</string>
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_provider_chip_title">Show as a chip</string>
@@ -1958,11 +1958,12 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
     <string name="island_section_interactions">Interaksi</string>
     <string name="island_section_gestures">Gestur</string>
-    <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape</string>
-    <string name="island_section_attachments">Attachments</string>
-    <string name="island_attachments_title">Allow app attachments</string>
-    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_section_expanded">Island yang diperbesar </string>
+    <string name="island_section_landscape">Landscape and Notch</string>
+    <string name="island_section_attachments">Lampiran</string>
+    <string name="island_attachments_title">Izinkan lampiran aplikasi</string>
+    <string name="island_attachments_info">Izinkan aplikasi yang terhubung konten ekstra dibawah island yang diperbesar, seperti lirik synced dibawah pemutar media.
+Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa menonaktifkannya satu-satu di opsi island.</string>
     <string name="island_provider_attachments_title">Allow attachments</string>
     <string name="island_section_experimental">Experimental</string>
     <string name="island_padding_around_title">Padding sekeliling</string>
@@ -2066,9 +2067,9 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="diy_import_paste">Paste from clipboard</string>
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Stack individual timers</string>
-    <string name="island_brief_live_activities_title">Live activities</string>
+    <string name="island_brief_live_activities_title">Aktivitas langsung</string>
     <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
-    <string name="island_notif_peek_on_landscape_title">Line peek on landscape</string>
+    <string name="island_notif_peek_on_landscape_title">Garis sekilas pada mode lanskap </string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
     <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
     <string name="diy_import_clipboard_empty">Clipboard is empty</string>
@@ -2178,7 +2179,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_cutout_gap_title">Rongga kamera</string>
     <string name="island_expanded_scale_title">Skala perbesar</string>
     <string name="island_expanded_scale_desc">Perbesar island secara rata disetiap sisi</string>
-    <string name="island_carousel_scale_title">Carousel scale</string>
+    <string name="island_carousel_scale_title">Skala carousel</string>
     <string name="island_expanded_width_title">Lebar pembesaran</string>
     <string name="island_expanded_offset_y_title">Offset vertikal pembesaran</string>
     <string name="island_expanded_roundness_title">Radius sudut pembesaran</string>
@@ -2201,8 +2202,8 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="duo_material_you_title">Gunakan warna Material You</string>
     <string name="island_themed_text_title">Warna text bertema</string>
     <string name="island_call_options_title">Telepon</string>
-    <string name="duo_show_time_title">Jam</string>
-    <string name="duo_show_media_title">Playback media</string>
+    <string name="duo_show_time_title">Waktu</string>
+    <string name="duo_show_media_title">Pemutaran media</string>
     <string name="duo_show_battery_title">Baterai</string>
     <string name="island_devices_battery_section">Perangkat</string>
     <string name="island_live_updates_title">Update langsung</string>
@@ -2222,13 +2223,13 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_media_keep_when_paused_title">Tetap tampilkan saat dijeda</string>
     <string name="island_media_show_previous_title">Tampilkan tombol mundur</string>
     <string name="island_media_show_like_title">Tampilkan tombol like</string>
-    <string name="island_media_show_other_actions_title">Other</string>
-    <string name="island_media_buttons_title">Buttons</string>
-    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_show_other_actions_title">Lainnya</string>
+    <string name="island_media_buttons_title">Tombol</string>
+    <string name="island_media_button_shuffle_title">Acak </string>
     <string name="island_media_button_repeat_title">Repeat</string>
-    <string name="island_media_button_dislike_title">Dislike</string>
-    <string name="island_media_button_playlist_title">Add to playlist</string>
-    <string name="island_media_button_radio_title">Start radio</string>
+    <string name="island_media_button_dislike_title">Tidak suka</string>
+    <string name="island_media_button_playlist_title">Tambah ke playlist </string>
+    <string name="island_media_button_radio_title">Mulai radio</string>
     <string name="duo_media_skip_apps_title">Pilih aplikasi untuk diabaikan </string>
     <string name="island_battery_peek_alerts_title">Tampilkan peringatan intip</string>
     <string name="island_battery_only_low_title">Hanya tampilkan saat daya rendah</string>
@@ -2267,9 +2268,9 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_show_when_unlocked">Terbuka</string>
     <string name="island_show_when_screen_on">Layar menyala</string>
     <string name="island_show_when_always">Selalu</string>
-    <string name="island_secondary_bubble_title">Bubble sekunder</string>
+    <string name="island_secondary_bubble_title">Bubble kedua</string>
     <string name="island_secondary_bubble_side_title">Penempatan bubble kedua</string>
-    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_title">Lebih banyak aktivitas langsung ke arah %1$s</string>
     <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">Tampilkan dalam bubble</string>
     <string name="island_brief_only_title">Hanya tampilkan di ringkasan</string>
@@ -2382,7 +2383,7 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="app_icon_legacy">Lama</string>
     <string name="instruction_section_genai_title"> GenAI dalam perangkat (Gemini Nano)</string>
     <string name="instruction_section_freezetags_title">Bekukan aplikasi &amp; pembekuan pintar</string>
-    <string name="instruction_section_diy_title">Automasi DIY</string>
+    <string name="instruction_section_diy_title">Otomatisasi DIY</string>
     <string name="instruction_section_backup_title">Cadangkan &amp; pulihkan</string>
     <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
@@ -2397,25 +2398,22 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_device_state_unlocked">Tidak terkunci</string>
     <string name="island_device_state_desc">Tampilkan status kunci perangkat</string>
     <string name="label_seasonal_effects">Efek musiman</string>
-    <string name="diy_no_automations">Belum ada automasi</string>
+    <string name="diy_no_automations">Belum ada otomatisasi </string>
     <string name="cat_sync">Sinkronisasi </string>
     <string name="watch_notif_sync_title">Notifikasi</string>
     <string name="watch_notif_sync_desc">Hanya untuk launcher </string>
     <string name="qs_secure_sensitive_tiles_title">Amankan tombol sensitif</string>
     <string name="qs_secure_sensitive_tiles_desc">Minta buka kunci sebelum memicu tombol sensitif </string>
     <string name="instruction_section_backup_desc">Amankan dan transfer setup kustom mu di beberapa perangkat.
-
-• Ekspor konfig: Buat file backup JSON dari automasi DIY, tag aplikasi, konfigurasi tombol, dan preferensi kustom.
+ • Ekspor konfig: Buat file backup JSON dari automasi DIY, tag aplikasi, konfigurasi tombol, dan preferensi kustom. 
 • Impor konfig: Dengan mudah pulihkan konfig yang sudah diekspor tanpa susah payah atur ulang semuanya.</string>
-    <string name="instruction_section_diy_desc">Buat rutin kustom yang sesuai dengan penggunaan harianmu.
-
-• Picu automasi: Buat aturan yang berjalan dibawah aksi tertentu setelah sesuatu terjadi (misal: kalau charger dicabut, picu getaran haptik).
-• Atur automasi: Aturan yang berjalan saat memasuki kondisi tertentu (misal: isi daya atau waktu jendela).
-• Automasi aplikasi: Secara otomatis atur profil atau bekukan/hentikan pembekuan tag tertentu saat membuka atau menutup aplikasi tertentu.</string>
-    <string name="instruction_section_freezetags_desc">Rapikan dan bekukan aplikasi latar belakang secara massal dengan tag kustom.
-
-• Tag kustom: Buat tag kustom dengan warna pilihanmu (misal: Sosial, Game, Kerja).
-• Aturan target: Cegah aplikasi kritis dibekukan dengan menggunakan proteksi pembekuan.
+    <string name="instruction_section_diy_desc">Buat rutin kustom yang sesuai dengan penggunaan harianmu. 
+• Picu otomatisasi: Buat aturan yang berjalan dibawah aksi tertentu setelah sesuatu terjadi (misal: kalau charger dicabut, picu getaran haptik). 
+• Atur otomatisasi: Aturan yang berjalan saat memasuki kondisi tertentu (misal: isi daya atau waktu jendela). 
+• Otomatisasi aplikasi: Secara otomatis atur profil atau bekukan/hentikan pembekuan tag tertentu saat membuka atau menutup aplikasi tertentu.</string>
+    <string name="instruction_section_freezetags_desc">Rapikan dan bekukan aplikasi latar belakang secara massal dengan tag kustom. 
+• Tag kustom: Buat tag kustom dengan warna pilihanmu (misal: Sosial, Game, Kerja). 
+• Aturan target: Cegah aplikasi kritis dibekukan dengan menggunakan proteksi pembekuan. 
 • Integrasi automasi: Picu pembekuan atau hentikan pembekuan untuk tag tertentu berdasarkan pemicu perangkat, waktu jendela, atau aplikasi yang dibuka.</string>
     <string name="freeze_tags_section_title">Tag</string>
     <string name="freeze_tags_empty">Belum ada tag</string>
@@ -2475,7 +2473,7 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Cari aplikasi</string>
     <string name="label_marquee_speed">Text scroll speed</string>
-    <string name="island_available_when_title">Available when</string>
+    <string name="island_available_when_title">Tersedia saat</string>
     <string name="wear_update_title">Pembaruan aplikasi jam</string>
     <string name="wear_update_action">Perbarui jam</string>
     <string name="wear_update_manual">Instal versi ini di jam secara manual. Pembaruan berikutnya bisa dikirim dari sini.</string>
@@ -2508,9 +2506,9 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
     <string name="diy_action_clear_recents">Clear recents</string>
-    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
-    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
-    <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
+    <string name="setting_force_mobile_layout_title">Paksa layout ponsel</string>
+    <string name="island_notif_skip_chat_pictures_title">Lewati gambar chat untuk</string>
+    <string name="island_always_gestures_portrait_only_title">Hanya saat mode potret</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
@@ -2586,4 +2584,46 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="island_enable_title">Aktifkan Island</string>
+    <string name="island_brief_show_alarm_title">Tampilkan alarm yang akan datang</string>
+    <string name="app_tasker_island">Integrasi Tasker Island</string>
+    <string name="island_brief_desc">Lihat ringkasan info tentang apa yang terjadi</string>
+    <string name="diy_category_calendar">Kalender</string>
+    <string name="island_time_chip_title">Tampilkan di chip </string>
+    <string name="hilight_repeats_title">Ulangi</string>
+    <string name="island_brief_title">Ringkasan</string>
+    <string name="island_suppress_system_heads_up_title">Sembunyikan banner notifikasi sistem</string>
+    <string name="duo_tap_for_brief_title">Tekan untuk membuka ringkasan</string>
+    <string name="feat_lockscreen_shortcuts_desc">Jalankan aksi tertentu dari layar kunci </string>
+    <string name="conscious_gate_delay_title">Delay jeda</string>
+    <string name="conscious_gate_reappear_title">Munculkan lagi saat digunakan</string>
+    <string name="conscious_gate_reappear_desc">Tampilkan gerbang sadar lagi setelah penggunaan berulang</string>
+    <string name="conscious_gate_appearance_title">Tampilan gerbang sadar</string>
+    <string name="conscious_gate_preview_button">Lihat preview gerbang sadar </string>
+    <string name="conscious_gate_description">Tambah jeda pengingat singkat sebelum membuka aplikasi yang sering dibuka, seperti media sosial.</string>
+    <string name="conscious_gate_feel_every_second_title">Rasakan setiap detik terbuang </string>
+    <string name="conscious_gate_select_apps_title">Pilih aplikasi</string>
+    <string name="conscious_gate_select_apps_desc">Pilih aplikasi mana yang harus menampilkan gerbang sadar sebelum dibuka </string>
+    <string name="freeze_tag_color_coded_title">Tag berwarna</string>
+    <string name="freeze_tag_color_coded_desc">Tampilkan tag berwarna di daftar aplikasi </string>
+    <string name="btn_export_config">Expor Konfig</string>
+    <string name="btn_import_config">Impor Konfig</string>
+    <string name="action_extract_notification_data">Ekstrak data notifikasi </string>
+    <string name="feat_text_snippets_title">Cuplikan teks</string>
+    <string name="feat_text_snippets_desc">Perbesar teks</string>
+    <string name="snippets_empty_subtitle">Tekan + untuk membuat pintasan </string>
+    <string name="snippets_empty_title">Belum ada cuplikan </string>
+    <string name="island_always_bond_title">Notch kamera</string>
+    <string name="island_notif_hub_title">Pusat notifikasi </string>
+    <string name="island_notif_hub_desc">Ganti notifikasi bar status dengan island </string>
+    <string name="island_notif_section_sources">Pilih notifikasi </string>
+    <string name="island_notif_filter_apps_title">Filter aplikasi</string>
+    <string name="island_notif_filter_apps_desc">Hanya tampilkan dari aplikasi yang kamu pilih </string>
+    <string name="island_caffeinate_show_time_title">Tampilkan waktu</string>
+    <string name="island_notif_follow_dnd_title">Ikuti pengaturan mode jangan ganggu</string>
+    <string name="island_notif_follow_dnd_desc">Sembunyikan notifikasi yang disenyapkan mode jangan ganggu</string>
+    <string name="island_notif_section_heads_up">Perhatian</string>
+    <string name="island_notif_section_in_island">Pada island</string>
+    <string name="island_otp_section">Kode OTP</string>
+    <string name="island_otp_enabled_title">Deteksi kode OTP</string>
 </resources>
