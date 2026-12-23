@@ -355,21 +355,29 @@ fun SettingsContent(
         }
     }
 
+    val exportScope = rememberCoroutineScope()
     val exportLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.CreateDocument("application/json"),
         ) { uri ->
             uri?.let {
-                try {
-                    context.contentResolver.openOutputStream(it)?.use { outputStream ->
-                        viewModel.exportConfigs(context, outputStream)
-                        Toast
-                            .makeText(context, context.getString(R.string.settings_config_exported), Toast.LENGTH_SHORT)
-                            .show()
+                exportScope.launch {
+                    try {
+                        val exported =
+                            withContext(Dispatchers.IO) {
+                                context.contentResolver.openOutputStream(it)?.use { outputStream ->
+                                    viewModel.exportConfigs(context, outputStream)
+                                }
+                            }
+                        if (exported != null) {
+                            Toast
+                                .makeText(context, context.getString(R.string.settings_config_exported), Toast.LENGTH_SHORT)
+                                .show()
+                        }
+                    } catch (e: Exception) {
+                        Toast.makeText(context, context.getString(R.string.settings_config_export_failed), Toast.LENGTH_SHORT).show()
+                        e.printStackTrace()
                     }
-                } catch (e: Exception) {
-                    Toast.makeText(context, context.getString(R.string.settings_config_export_failed), Toast.LENGTH_SHORT).show()
-                    e.printStackTrace()
                 }
             }
         }
