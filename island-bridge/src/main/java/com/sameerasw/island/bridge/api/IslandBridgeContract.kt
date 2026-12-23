@@ -58,21 +58,11 @@ object IslandBridgeContract {
         "app_color_variant",
         "ui_design",
         "swipe_tabs",
-        "duo_battery_charging_color_enabled",
-        "duo_battery_charging_color",
-        "duo_battery_power_save_color_enabled",
-        "duo_battery_power_save_color",
-        "duo_battery_low_color_enabled",
-        "duo_battery_low_color",
-        "duo_battery_critical_color_enabled",
-        "duo_battery_critical_color",
-        "duo_battery_low_level",
-        "duo_battery_critical_level",
         "status_glance_calendar_timeframe",
         "status_glance_calendar_selected_calendars",
         "status_glance_calendar_show_all_day",
     )
 
     fun isIslandSetting(key: String): Boolean =
-        key.startsWith("island_") || key.substringBefore('@') in SHARED_SETTING_KEYS
+        key.startsWith("island_") || key.startsWith("duo_") || key.substringBefore('@') in SHARED_SETTING_KEYS
 }
