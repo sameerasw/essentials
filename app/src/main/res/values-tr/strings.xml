@@ -1967,7 +1967,7 @@ Düğme yeniden eşleme bir ses seviyesi tuşu için uzun basma eylemi varsa, o 
     <string name="island_section_interactions">Etkileşimler</string>
     <string name="island_section_gestures">Etkileşimler</string>
     <string name="island_section_expanded">Genişletilmiş ada</string>
-    <string name="island_section_landscape">Yatay mod</string>
+    <string name="island_section_landscape">Yatay mod ve çentik</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Uygulama eklentilerine izin ver</string>
     <string name="island_attachments_info">Bağlı olan uygulamaların ekstra bilgisini bir şekil olarak genişletilmiş ada içerisinde gösterir. Bunu kapalı tutarak her uygulamadan gelen eklentiyi gizlersiniz. Ayrıca bunu sadece tek bir uygulamada ayarlamak için ada ayarlarından yapabilirsiniz.</string>
@@ -2323,7 +2323,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_providers_title">Ada uygulamaları</string>
     <string name="duo_section_actions">Eylemler</string>
     <string name="island_gesture_visuals_hint">Ada üzerindeki ses seviyesi, parlaklık ve ses modu değişikliklerini görmek için Zaman ve pil özelliğini açın.</string>
-    <string name="island_secondary_bubble_title">İkincil baloncuklar</string>
+    <string name="island_secondary_bubble_title">İkincil baloncuk</string>
     <string name="island_navigation_hide_while_driving_title">Sürüşte gizle</string>
     <string name="island_action_open_label">Open Island</string>
     <string name="tile_accessibility">Accessibility</string>
@@ -2844,4 +2844,10 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="island_enable_title">Ada\'yı etkinleştir</string>
+    <string name="island_notif_filter_apps_desc">Sadece seçtiğin uygulamalardan gelen bildirimleri göster</string>
+    <string name="feat_link_shorteners_title">Bağlantı kısaltıcıları</string>
+    <string name="feat_link_shorteners_desc">Bağlantıları kısaltma uygulamalarına gönder</string>
+    <string name="about_desc_link_shorteners">Bu cihazda yüklü olan kısaltma uygulamaları bağlantı sayfasında görünür. Birine dokunmak, bağlantıyı o uygulamaya gönderir ve uygulama buradan itibaren işlemi devralır.</string>
+    <string name="back_gesture_automation_note">Geri Hareketini Kapat otomasyon eylemi, Geri Hareketini Aç çalışana kadar bu uygulamaları geçersiz kılar.</string>
 </resources>
