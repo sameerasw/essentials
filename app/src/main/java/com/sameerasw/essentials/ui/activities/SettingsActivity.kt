@@ -331,9 +331,14 @@ fun SettingsContent(
             try {
                 context.contentResolver.openInputStream(uri)?.use { inputStream ->
                     if (viewModel.importConfigs(context, inputStream, keepPrefs)) {
-                        Toast
-                            .makeText(context, context.getString(R.string.settings_config_imported), Toast.LENGTH_SHORT)
-                            .show()
+                        val pendingTiles = viewModel.pendingQsTiles.value.size
+                        val message =
+                            if (pendingTiles > 0) {
+                                context.resources.getQuantityString(R.plurals.settings_config_imported_tiles, pendingTiles, pendingTiles)
+                            } else {
+                                context.getString(R.string.settings_config_imported)
+                            }
+                        Toast.makeText(context, message, if (pendingTiles > 0) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
                     } else {
                         Toast
                             .makeText(context, context.getString(R.string.settings_config_import_failed), Toast.LENGTH_SHORT)
@@ -350,21 +355,29 @@ fun SettingsContent(
         }
     }
 
+    val exportScope = rememberCoroutineScope()
     val exportLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.CreateDocument("application/json"),
         ) { uri ->
             uri?.let {
-                try {
-                    context.contentResolver.openOutputStream(it)?.use { outputStream ->
-                        viewModel.exportConfigs(context, outputStream)
-                        Toast
-                            .makeText(context, context.getString(R.string.settings_config_exported), Toast.LENGTH_SHORT)
-                            .show()
+                exportScope.launch {
+                    try {
+                        val exported =
+                            withContext(Dispatchers.IO) {
+                                context.contentResolver.openOutputStream(it)?.use { outputStream ->
+                                    viewModel.exportConfigs(context, outputStream)
+                                }
+                            }
+                        if (exported != null) {
+                            Toast
+                                .makeText(context, context.getString(R.string.settings_config_exported), Toast.LENGTH_SHORT)
+                                .show()
+                        }
+                    } catch (e: Exception) {
+                        Toast.makeText(context, context.getString(R.string.settings_config_export_failed), Toast.LENGTH_SHORT).show()
+                        e.printStackTrace()
                     }
-                } catch (e: Exception) {
-                    Toast.makeText(context, context.getString(R.string.settings_config_export_failed), Toast.LENGTH_SHORT).show()
-                    e.printStackTrace()
                 }
             }
         }

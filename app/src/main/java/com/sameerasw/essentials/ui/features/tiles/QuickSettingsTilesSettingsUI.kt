@@ -36,14 +36,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -99,10 +104,13 @@ import com.sameerasw.essentials.ui.modifiers.rememberCopyLinkAction
 import com.sameerasw.essentials.ui.modifiers.CopyLinkMenuItem
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.utils.DeviceUtils
+import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.PermissionUtils
+import com.sameerasw.essentials.utils.QsTileBackup
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun QuickSettingsTilesSettingsUI(
@@ -217,6 +225,8 @@ fun QuickSettingsTilesSettingsUI(
     ) {
         Spacer(modifier = Modifier.height(contentPadding.calculateTopPadding()))
         Spacer(modifier = Modifier.height(16.dp))
+
+        RestoreTilesBanner(viewModel)
 
         val isSecureSensitiveTilesEnabled by viewModel.isSecureSensitiveTilesEnabled
         RoundedCardContainer(
@@ -503,6 +513,66 @@ fun QuickSettingsTilesSettingsUI(
         }
 
         Spacer(modifier = Modifier.height(contentPadding.calculateBottomPadding()))
+    }
+}
+
+@Composable
+private fun RestoreTilesBanner(viewModel: MainViewModel) {
+    val context = LocalContext.current
+    val view = LocalView.current
+    val scope = rememberCoroutineScope()
+    val addedTiles by viewModel.addedQSTiles
+    val includeUnsupportedFeatures by viewModel.isEnableUnsupportedFeatures
+    val pendingTiles by viewModel.pendingQsTiles
+    var isRestoring by remember { mutableStateOf(false) }
+
+    LaunchedEffect(addedTiles, includeUnsupportedFeatures) {
+        viewModel.refreshPendingQsTiles(context)
+    }
+
+    if (pendingTiles.isEmpty()) return
+    val labels = QsTileBackup.inOrder(pendingTiles).mapNotNull { QsTileBackup.resolve(context, it)?.label }
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = pluralStringResource(R.plurals.qs_tiles_restore_title, pendingTiles.size, pendingTiles.size),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(text = labels.joinToString(), style = MaterialTheme.typography.bodyMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    enabled = !isRestoring,
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        isRestoring = true
+                        scope.launch {
+                            try {
+                                viewModel.restorePendingQsTiles(context)
+                            } finally {
+                                isRestoring = false
+                            }
+                        }
+                    },
+                ) {
+                    TranslatableText(R.string.qs_tiles_restore_action)
+                }
+                TextButton(
+                    enabled = !isRestoring,
+                    onClick = {
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.dismissPendingQsTiles()
+                    },
+                ) {
+                    TranslatableText(R.string.action_dismiss)
+                }
+            }
+        }
     }
 }
 
