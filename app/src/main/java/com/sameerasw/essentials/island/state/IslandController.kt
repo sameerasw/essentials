@@ -16,7 +16,6 @@ import com.sameerasw.essentials.island.ui.activityBubbleIcons
 import com.sameerasw.essentials.island.ui.OVERLAP_MAX
 import com.sameerasw.essentials.island.ui.inlineBubbleCell
 import com.sameerasw.essentials.island.ui.inlinePeekCells
-import com.sameerasw.essentials.island.ui.overlapLeadFactor
 import com.sameerasw.essentials.island.ui.overlapMinFactor
 import com.sameerasw.essentials.island.ui.overlapSlots
 import kotlin.math.abs
@@ -72,6 +71,7 @@ class IslandController(
     private val liveUrgent = mutableSetOf<String>()
     private var liveSortedByPriority = false
     private var rotation: QueueRotation? = null
+    private var pairedInputs: PairedInputs? = null
 
     fun setBubbledSources(sources: Set<String>) {
         if (bubbledSources == sources) return
@@ -529,8 +529,8 @@ class IslandController(
         fun SideBubble?.fitted() = if (shrink) this?.singleIcon() else this
         val hub = (if (split) bubbleOwner?.sideBubble else merged ?: bubbleOwner?.sideBubble).fitted()
         val activities = merged.takeIf { split }.fitted()
-        val hubFactor = hub?.let { overlapLeadFactor(it.icons) } ?: 0f
-        val activityFactor = activities?.let { overlapLeadFactor(it.icons) } ?: 0f
+        val hubFactor = hub?.let { overlapMinFactor(it.icons) } ?: 0f
+        val activityFactor = activities?.let { overlapMinFactor(it.icons) } ?: 0f
         val hubCells = if (hub != null) ceil(hubFactor).toInt() else 0
         val activityCells = if (activities != null) ceil(activityFactor).toInt() else 0
         val hubWidth = hub?.let { compactBubbleWidth(it.cells.coerceAtLeast(1), false) } ?: 0f
@@ -545,31 +545,35 @@ class IslandController(
         val pool = inline?.let(::listOf) ?: items.values.filter {
             it.compactVisible && !(usesBubbleOnly && it.key == bubbleOwner?.key) && !(mediaBubble != null && it.key == mediaItem?.key) && it.key !in chipKeys
         }
+        val entries = pool.map { item ->
+            CompactEntry(
+                item.key,
+                item.effectivePriority,
+                item.placement == CompactPlacement.Pinned,
+                item.compact.filterNot { it.soloOnly }.map { it.key },
+                item.compact.filter { it.soloOnly }.map { it.key },
+                item.needsCompanyAtCenter,
+                item.companionOnly,
+                chipsEnabled && item.chip,
+            )
+        }
+        val leftHub = if (hubOnRight) activityFactor else hubFactor
+        val rightHub = if (hubOnRight) hubFactor else activityFactor
+        val inputs = if (paired) PairedInputs(entries, bubbleOnRight, balanceCompact, persistentOrder, maxCells) else null
+        val sameInputs = inputs != null && inputs == pairedInputs
+        pairedInputs = inputs
         val arrangement = CompactLayoutEngine.arrange(
-            pool.map { item ->
-                CompactEntry(
-                    item.key,
-                    item.effectivePriority,
-                    item.placement == CompactPlacement.Pinned,
-                    item.compact.filterNot { it.soloOnly }.map { it.key },
-                    item.compact.filter { it.soloOnly }.map { it.key },
-                    item.needsCompanyAtCenter,
-                    item.companionOnly,
-                    chipsEnabled && item.chip,
-                )
-            },
+            entries,
             anchor,
             maxCells = maxCells,
             leftExtra = abs(hubCells - activityCells),
-            balance = balanceCompact,
+            balance = balanceCompact || paired,
             persistentOrder = persistentOrder,
             highFirst = bubbleCount > 0 || mirrored,
             cellWidth = compactCellWidth,
             leftExtraWidth = abs(leftWidth - rightWidth),
             previous = _state.value.arrangement.flipped(),
             fits = compactFits?.let { fits ->
-                val leftHub = if (hubOnRight) activityFactor else hubFactor
-                val rightHub = if (hubOnRight) hubFactor else activityFactor
                 val shown = (_state.value.arrangement.before + _state.value.arrangement.after).toSet()
                 val wrapped: (List<String>, List<String>) -> Int? = { before, after ->
                     val growing = (before + after).any { it !in shown }
@@ -577,7 +581,13 @@ class IslandController(
                 }
                 wrapped
             },
-        ).flipped().let { if (paired && leftWidth == rightWidth) it.keepingSide(_state.value.arrangement) else it }
+        ).flipped().let { next ->
+            val current = _state.value.arrangement
+            val fits = compactFits
+            val stays = paired && next.canStayAs(current, sameInputs) &&
+                (fits == null || fits(current.before, current.after, leftHub, rightHub, false) != null)
+            if (stays) current else next
+        }
         val focusedKey = expandedKey ?: peekKey
         val stage = when {
             feedbackActive && !suppressed && expandedKey == null && peekKey == null -> IslandStage.Compact
@@ -611,11 +621,20 @@ class IslandController(
         onStateChanged?.invoke(_state.value)
     }
 
-    // With a bubble on each side either side is balanced, so a lone cell stays put
-    private fun CompactArrangement.keepingSide(previous: CompactArrangement): CompactArrangement {
+    private data class PairedInputs(
+        val entries: List<CompactEntry>,
+        val bubbleOnRight: Boolean,
+        val balance: Boolean,
+        val persistentOrder: Boolean,
+        val maxCells: Int,
+    )
+
+    // Bubbles resizing on both sides shouldn't make the cells between them swap sides
+    private fun CompactArrangement.canStayAs(previous: CompactArrangement, sameInputs: Boolean): Boolean {
+        if (visibleItems != previous.visibleItems) return false
         val lone = visibleItems.size == 1 && (before.isEmpty() || after.isEmpty())
         val moved = before == previous.after && after == previous.before
-        return if (lone && moved) CompactArrangement(after, before, visibleItems) else this
+        return (lone && moved) || (sameInputs && (before + after).toSet() == (previous.before + previous.after).toSet())
     }
 
     private class LiveEntry(val key: String, val narrow: StackIcon, val wide: StackIcon?, val urgent: Boolean = false, val priority: Int = IslandPriority.DEFAULT)

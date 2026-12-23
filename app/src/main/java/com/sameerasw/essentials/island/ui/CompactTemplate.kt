@@ -343,7 +343,7 @@ fun CompactTemplate(
         val splitSide = if (centered) splitBubble.side().coerceIn(0f, 1f) else 0f
         val splitOnRight = splitSide >= 0.5f
         fun reserveOf(hub: SideBubble?, now: Int, slot: CompactBubble): Int = hub?.let {
-            minOf(now, (spec.compactHeight.toPx() * overlapLeadFactor(it.icons)).roundToInt() + spec.contentGap.roundToPx())
+            minOf(now, (spec.compactHeight.toPx() * overlapMinFactor(it.icons)).roundToInt() + spec.contentGap.roundToPx())
         } ?: (slot.extent().coerceAtLeast(0) * slot.progress().coerceIn(0f, 1f)).roundToInt()
         val hubReserve = reserveOf(state.sideBubble, bubbleNow, bubble)
         val activityReserve = if (centered) reserveOf(state.splitBubble, splitNow, splitBubble) else 0

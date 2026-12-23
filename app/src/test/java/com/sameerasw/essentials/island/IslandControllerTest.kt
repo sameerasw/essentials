@@ -11,6 +11,7 @@ import com.sameerasw.essentials.island.model.SideBubble
 import com.sameerasw.essentials.island.model.SideBubblePriority
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.state.Cancellable
+import com.sameerasw.essentials.island.state.CompactWidthFit
 import com.sameerasw.essentials.island.state.DelayScheduler
 import com.sameerasw.essentials.island.state.IslandController
 import org.junit.Assert.assertEquals
@@ -248,59 +249,76 @@ class IslandControllerTest {
         assertEquals(IslandStage.Expanded, stage)
     }
 
-    @Test fun splitBubblesUseRoomierSideWhenLiveActivityCrowdsOppositeSide() {
+    private fun bubbleItem(key: String, bubblePriority: Int, icons: Int, widthFactor: Float = 1f, cells: Int = icons) = IslandItem(
+        key = key,
+        priority = 10,
+        placement = CompactPlacement.Dynamic,
+        compact = listOf(CompactCell("$key.icon") {}),
+        compactVisible = false,
+        sideBubble = SideBubble(
+            priority = bubblePriority,
+            onOpen = {},
+            icons = List(icons) { StackIcon("$key$it", widthFactor = widthFactor) {} },
+            cells = cells,
+        ),
+    )
+
+    private fun pinned(key: String, priority: Int) = IslandItem(
+        key = key,
+        priority = priority,
+        placement = CompactPlacement.Pinned,
+        compact = listOf(CompactCell(key) {}),
+    )
+
+    private fun notifications(count: Int) =
+        controller.setItems("notifications", listOf(bubbleItem("notifications", SideBubblePriority.NOTIFICATION, count)))
+
+    private fun splitWithFlashlight(vararg cells: String) {
         controller.secondaryBubbleEnabled = true
         controller.splitBubbles = true
         controller.expandedBubbles = true
-        controller.compactFits = { before, after, _, _, _ ->
-            if (after.isNotEmpty() || before.size > 1) null else before.size
-        }
-        val notifications = IslandItem(
-            key = "notifications",
-            priority = 10,
-            placement = CompactPlacement.Dynamic,
-            compact = listOf(CompactCell("notifications.icon") {}),
-            compactVisible = false,
-            sideBubble = SideBubble(
-                priority = SideBubblePriority.NOTIFICATION,
-                onOpen = {},
-                icons = listOf(StackIcon("n1") {}, StackIcon("n2") {}),
-            ),
-        )
-        val flashlight = IslandItem(
-            key = "flashlight",
-            priority = 20,
-            placement = CompactPlacement.Dynamic,
-            compact = listOf(CompactCell("flashlight.icon") {}),
-            compactVisible = false,
-            sideBubble = SideBubble(
-                priority = SideBubblePriority.PROGRESS,
-                onOpen = {},
-                icons = listOf(StackIcon("flash", widthFactor = 2.3f) {}),
-                cells = 3,
-            ),
-        )
-        val time = IslandItem(
-            key = "time",
-            priority = 0,
-            placement = CompactPlacement.Pinned,
-            compact = listOf(CompactCell("time") {}),
-        )
-        val battery = IslandItem(
-            key = "battery",
-            priority = 1,
-            placement = CompactPlacement.Pinned,
-            compact = listOf(CompactCell("battery") {}),
-        )
-        controller.setItems("notifications", listOf(notifications))
-        controller.setItems("flashlight", listOf(flashlight))
-        controller.setItems("time", listOf(time))
-        controller.setItems("battery", listOf(battery))
+        cells.forEachIndexed { i, key -> controller.setItems(key, listOf(pinned(key, i))) }
+        controller.setItems("flashlight", listOf(bubbleItem("flashlight", SideBubblePriority.PROGRESS, 1, 2.3f, 3)))
+        notifications(1)
+    }
 
-        val s = controller.state.value
-        assertEquals(IslandStage.Compact, s.stage)
-        assertEquals(listOf("time"), s.arrangement.before)
-        assertEquals(emptyList<String>(), s.arrangement.after)
-        assertEquals(setOf("time"), s.arrangement.visibleItems)
+    private fun useRooms(left: Int, right: Int) {
+        val fit = CompactWidthFit(left, right, cell = 72, spacing = 12, inset = 16, bubbleHeight = 108f, mirrored = true)
+        controller.compactFits = { before, after, leftHub, rightHub, _ -> fit.measure(before, after, leftHub, rightHub) { 90 } }
+    }
+
+    private val arrangement get() = controller.state.value.arrangement
+
+    @Test fun splitBubblesUseRoomierSideWhenLiveActivityCrowdsOppositeSide() {
+        useRooms(left = 480, right = 300)
+        splitWithFlashlight("time", "battery")
+        notifications(2)
+        assertEquals(setOf("time", "battery"), arrangement.visibleItems)
+        assertEquals(setOf("time", "battery"), arrangement.before.toSet())
+        assertEquals(emptyList<String>(), arrangement.after)
+    }
+
+    @Test fun cellsKeepTheirSideWhileSplitBubblesResize() {
+        for (balance in listOf(true, false)) {
+            for (cells in listOf(arrayOf("time"), arrayOf("time", "battery"))) {
+                val fresh = IslandControllerTest()
+                fresh.controller.balanceCompact = balance
+                fresh.splitWithFlashlight(*cells)
+                val start = fresh.arrangement
+                for (count in listOf(2, 3, 4, 5, 2)) {
+                    fresh.notifications(count)
+                    assertEquals("balance=$balance count=$count", start, fresh.arrangement)
+                }
+            }
+        }
+    }
+
+    @Test fun cellsMoveWhenTheirSideRunsOut() {
+        useRooms(left = 480, right = 480)
+        splitWithFlashlight("time")
+        assertEquals(listOf("time"), arrangement.before)
+        useRooms(left = 200, right = 480)
+        controller.relayout()
+        assertEquals(listOf("time"), arrangement.after)
     }
 }
