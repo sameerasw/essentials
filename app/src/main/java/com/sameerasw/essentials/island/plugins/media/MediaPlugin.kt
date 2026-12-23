@@ -452,7 +452,11 @@ class MediaPlugin : BaseIslandPlugin() {
     }
 
     private fun like() {
-        context.sendBroadcast(Intent(NotificationListener.ACTION_LIKE_CURRENT_SONG).setPackage(context.packageName))
+        context.sendBroadcast(
+            Intent(NotificationListener.ACTION_LIKE_CURRENT_SONG)
+                .setPackage(context.packageName)
+                .putExtra(NotificationListener.EXTRA_LIKE_TARGET_PACKAGE, active?.packageName),
+        )
         refreshLiked()
     }
 
