@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
@@ -67,6 +68,7 @@ fun Switch(
                             painter = painterResource(R.drawable.rounded_check_24),
                             contentDescription = null,
                             modifier = Modifier.size(SwitchDefaults.IconSize),
+                            tint = if (enabled) MaterialTheme.colorScheme.primary else LocalContentColor.current,
                         )
                     }
                 } else {
