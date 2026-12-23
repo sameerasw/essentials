@@ -283,7 +283,7 @@ fun IslandSettingsUI(
             cornerRadius = 24.dp,
         ) {
             IconToggleItem(
-                iconRes = R.drawable.rounded_calendar_today_24,
+                iconRes = R.drawable.rounded_grid_view_24,
                 title = stringResource(R.string.island_brief_title),
                 description = stringResource(R.string.island_brief_desc),
                 isChecked = viewModel.isIslandBriefEnabled.value,

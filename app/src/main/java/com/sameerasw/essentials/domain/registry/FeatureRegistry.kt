@@ -1174,7 +1174,7 @@ object FeatureRegistry {
             object : Feature(
                 id = ISLAND_BRIEF_FEATURE_ID,
                 title = R.string.island_brief_title,
-                iconRes = R.drawable.rounded_calendar_today_24,
+                iconRes = R.drawable.rounded_grid_view_24,
                 category = R.string.cat_interface,
                 description = R.string.island_brief_desc,
                 showToggle = false,
@@ -1301,7 +1301,7 @@ object FeatureRegistry {
                     listOf(
                         SearchSetting(
                             R.string.island_notif_filter_apps_title,
-                            R.string.island_notif_filter_apps_desc,
+                            R.string.action_select_apps,
                             "island_notif_filter_apps",
                         ),
                         SearchSetting(

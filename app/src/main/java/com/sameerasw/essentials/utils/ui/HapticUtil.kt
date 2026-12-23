@@ -472,6 +472,7 @@ object HapticUtil {
         performCustomHaptic(view.context, strength)
     }
 
+    @Suppress("DEPRECATION")
     private fun vibrateWithTouchAttributes(vibrator: Vibrator, effect: VibrationEffect) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val attrs = VibrationAttributes.Builder()

@@ -782,7 +782,7 @@ fun DuoSettingsUI(
                 exit = shrinkVertically() + fadeOut(),
             ) {
                 IconToggleItem(
-                    iconRes = R.drawable.rounded_calendar_today_24,
+                    iconRes = R.drawable.rounded_grid_view_24,
                     title = stringResource(R.string.duo_tap_for_brief_title),
                     isChecked = viewModel.isDuoTapForBrief.value,
                     onCheckedChange = { checked ->

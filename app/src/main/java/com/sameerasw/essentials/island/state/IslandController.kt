@@ -543,7 +543,7 @@ class IslandController(
         fun CompactArrangement.flipped() = if (mirrored) CompactArrangement(after, before, visibleItems) else this
         val bubbleCount = listOfNotNull(hub, activities).size
         val pool = inline?.let(::listOf) ?: items.values.filter {
-            it.compactVisible && !(usesBubbleOnly && it.key == bubbleOwner?.key) && !(mediaBubble != null && it.key == mediaItem?.key) && it.key !in chipKeys
+            it.compactVisible && !(usesBubbleOnly && it.key == bubbleOwner.key) && !(mediaBubble != null && it.key == mediaItem.key) && it.key !in chipKeys
         }
         val entries = pool.map { item ->
             CompactEntry(

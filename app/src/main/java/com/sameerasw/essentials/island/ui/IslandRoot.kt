@@ -790,8 +790,8 @@ private fun IslandRootContent(
             } else {
                 defaultRoom * 2f - maxOf(fallbackCompact.width, compactBaseWidth.intValue) - gap
             }
-            val icons = data?.icons.orEmpty()
-            val overflow = data?.overflow ?: com.sameerasw.essentials.island.model.QueueOverflow.Number
+            val icons = data.icons
+            val overflow = data.overflow
             fun drawnPx(max: Int): Float = with(density) {
                 (stackOverlapWidth(icons.size, spec.compactHeight, overlapSlots(icons, max), overflow) +
                     overlapExtraWidth(icons, spec.compactHeight, max, overflow)).toPx()
@@ -2174,7 +2174,7 @@ private fun IslandRootContent(
                                 val commit = target != null && focused != null && (crossed || flung)
                                 val width = size.width.toFloat().coerceAtLeast(1f)
                                 scope.launch {
-                                    if (!commit || focused == null || target == null) {
+                                    if (!commit) {
                                         dismissOffset.animateTo(0f, IslandMotion.fling(), initialVelocity = v.x)
                                         carouselDrag = false
                                         return@launch
@@ -2213,7 +2213,7 @@ private fun IslandRootContent(
                                 val flung = v.y > 1500f
                                 val commit = focused?.dismissible == true && (crossed || flung)
                                 scope.launch {
-                                    if (!commit || focused == null) {
+                                    if (!commit) {
                                         dropOffset.animateTo(0f, IslandMotion.fling(), initialVelocity = v.y)
                                         return@launch
                                     }
@@ -2240,7 +2240,7 @@ private fun IslandRootContent(
                                 val dir = if ((if (flung) v.x else dismissOffset.value) > 0f) 1f else -1f
                                 val commit = focused?.dismissible == true && (crossed || flung)
                                 scope.launch {
-                                    if (!commit || focused == null) {
+                                    if (!commit) {
                                         dismissOffset.animateTo(0f, IslandMotion.fling(), initialVelocity = v.x)
                                         return@launch
                                     }
@@ -2314,7 +2314,7 @@ private fun IslandRootContent(
             }
             val queuedNext = pinnedReveal ?: item?.queue?.next?.takeIf { item.dismissible }
             val slideReveal = queuedNext != null && !spec.dismissDown
-            if (showDismissReveal && slideReveal && queuedNext != null) {
+            if (showDismissReveal && slideReveal) {
                 Box(
                     Modifier
                         .matchParentSize()

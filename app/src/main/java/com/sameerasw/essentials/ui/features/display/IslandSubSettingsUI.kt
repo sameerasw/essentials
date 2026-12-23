@@ -64,6 +64,7 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
 import com.sameerasw.essentials.ui.core.pickers.ISLAND_ICON_PASTEL_COLORS
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.core.sheets.AppCategoryPicker
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.features.consciousgate.CONSCIOUS_GATE_FEATURE_ID
@@ -1726,7 +1727,6 @@ fun IslandNotificationSettingsUI(
             IconToggleItem(
                 iconRes = R.drawable.rounded_filter_alt_24,
                 title = stringResource(R.string.island_notif_filter_apps_title),
-                description = stringResource(R.string.island_notif_filter_apps_desc),
                 isChecked = viewModel.isIslandNotifFilterApps.value,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)
@@ -1740,16 +1740,28 @@ fun IslandNotificationSettingsUI(
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically(),
             ) {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_apps_24,
-                    title = stringResource(R.string.action_select_apps),
-                    showToggle = false,
-                    onClick = {
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        showFilterAppsSheet = true
-                    },
-                    modifier = Modifier.highlight("action_select_apps", highlightSetting),
-                )
+                val includeLabel = stringResource(R.string.island_notif_filter_mode_include)
+                val skipLabel = stringResource(R.string.island_notif_filter_mode_skip)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    SegmentedPicker(
+                        items = listOf(SettingsRepository.ISLAND_NOTIF_FILTER_MODE_INCLUDE, SettingsRepository.ISLAND_NOTIF_FILTER_MODE_SKIP),
+                        selectedItem = viewModel.islandNotifFilterMode.value,
+                        onItemSelected = { viewModel.setIslandNotifFilterMode(it) },
+                        labelProvider = { if (it == SettingsRepository.ISLAND_NOTIF_FILTER_MODE_SKIP) skipLabel else includeLabel },
+                        title = R.string.island_notif_filter_apps_title,
+                        modifier = Modifier.fillMaxWidth().highlight("island_notif_filter_mode", highlightSetting),
+                    )
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_apps_24,
+                        title = stringResource(R.string.action_select_apps),
+                        modifier = Modifier.highlight("action_select_apps", highlightSetting),
+                        showToggle = false,
+                        onClick = {
+                            HapticUtil.performVirtualKeyHaptic(view)
+                            showFilterAppsSheet = true
+                        },
+                    )
+                }
             }
 
             IconToggleItem(
@@ -2047,6 +2059,13 @@ fun IslandNotificationSettingsUI(
             onLoadApps = { viewModel.loadIslandNotifFilterApps() },
             onSaveApps = { _, apps -> viewModel.saveIslandNotifFilterApps(apps) },
             onAppToggle = { _, pkg, enabled -> viewModel.updateIslandNotifFilterApp(pkg, enabled) },
+            categoryPicker = remember {
+                AppCategoryPicker(
+                    loadCategories = { viewModel.loadNotificationCategories(context, it) },
+                    loadSelection = { viewModel.loadIslandNotifFilterCategories() },
+                    onSelectionChange = { viewModel.saveIslandNotifFilterCategories(it) },
+                )
+            },
             context = context,
         )
     }

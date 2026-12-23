@@ -38,6 +38,7 @@ object NotificationRepostFilter {
         lastContent.remove(key)
     }
 
+    @Suppress("DEPRECATION")
     private fun messageTimeOf(n: Notification): Long? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return null
         val extras = n.extras
@@ -48,6 +49,7 @@ object NotificationRepostFilter {
         return newest ?: n.`when`.takeIf { it > 0 }
     }
 
+    @Suppress("DEPRECATION")
     private fun contentOf(n: Notification): String {
         val extras = n.extras
         val lastMessage = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

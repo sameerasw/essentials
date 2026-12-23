@@ -11,6 +11,14 @@ package com.sameerasw.essentials.ui.core.sheets
 
 import android.content.Context
 import androidx.compose.foundation.Image
+import android.util.Log
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,13 +37,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import com.sameerasw.essentials.ui.core.controls.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,6 +57,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -60,6 +71,8 @@ import com.sameerasw.essentials.ui.components.menus.AppSortChip
 import com.sameerasw.essentials.ui.components.menus.rememberAppComparator
 import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.domain.model.NotificationApp
+import com.sameerasw.essentials.domain.model.NotificationCategory
+import com.sameerasw.essentials.domain.model.withCategory
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.AppToggleItem
 import com.sameerasw.essentials.utils.AppUtil
@@ -67,6 +80,12 @@ import com.sameerasw.essentials.utils.HapticUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+class AppCategoryPicker(
+    val loadCategories: suspend (List<String>) -> Map<String, List<NotificationCategory>>,
+    val loadSelection: () -> Map<String, Map<String, Boolean>>,
+    val onSelectionChange: (Map<String, Map<String, Boolean>>) -> Unit,
+)
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -83,8 +102,9 @@ fun AppSelectionSheet(
     restrictSystemApps: Boolean = false,
     showInvertSelection: Boolean = true,
     hideSystemAppsByDefault: Boolean = false,
+    categoryPicker: AppCategoryPicker? = null,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     val view = LocalView.current
     var searchQuery by remember { mutableStateOf("") }
     var selectedApps by remember { mutableStateOf<List<NotificationApp>>(emptyList()) }
@@ -96,6 +116,15 @@ fun AppSelectionSheet(
     val settings = remember { SettingsRepository(context) }
     var sort by remember { mutableStateOf(AppSort.fromName(settings.getString(SettingsRepository.KEY_APP_PICKER_SORT))) }
     val appComparator = rememberAppComparator(selectedApps, sort)
+    var categories by remember { mutableStateOf<Map<String, List<NotificationCategory>>>(emptyMap()) }
+    var categorySelection by remember { mutableStateOf<Map<String, Map<String, Boolean>>>(emptyMap()) }
+    var expandedApp by remember { mutableStateOf<String?>(null) }
+
+    fun selectCategories(next: Map<String, Map<String, Boolean>>) {
+        if (next == categorySelection) return
+        categorySelection = next
+        categoryPicker?.onSelectionChange?.invoke(next)
+    }
 
     // Load apps when sheet opens
     LaunchedEffect(Unit) {
@@ -123,8 +152,13 @@ fun AppSelectionSheet(
                         emptySet()
                     }
 
+                val savedCategories = categoryPicker?.loadSelection?.invoke().orEmpty()
+                val knownCategories = categoryPicker?.loadCategories?.invoke(merged.map { it.packageName }).orEmpty()
+
                 withContext(Dispatchers.Main) {
                     restrictedPackages = restricted
+                    categorySelection = savedCategories
+                    categories = knownCategories
                     selectedApps = merged
                     initialEnabledPackageNames =
                         merged.filter { it.isEnabled }.map { it.packageName }.toSet()
@@ -229,6 +263,10 @@ fun AppSelectionSheet(
                                     val isVisible = !app.isSystemApp || showSystemApps || app.isEnabled
                                     if (isVisible) app.copy(isEnabled = !app.isEnabled) else app
                                 }
+                            val inverted = updatedList.zip(selectedApps).filter { (new, old) -> new.isEnabled != old.isEnabled }.mapTo(HashSet()) { it.first.packageName }
+                            selectCategories(
+                                categorySelection.mapValues { (name, chosen) -> if (name in inverted) chosen.mapValues { !it.value } else chosen },
+                            )
                             selectedApps = updatedList
                             scope.launch(Dispatchers.IO) {
                                 onSaveApps(
@@ -296,45 +334,93 @@ fun AppSelectionSheet(
                     }
                 }
             } else {
+                val expandedIndex = filteredApps.indexOfFirst { it.packageName == expandedApp }
                 itemsIndexed(filteredApps, key = { _, app -> app.packageName }) { index, app ->
-                    val top = if (index == 0) 24.dp else 0.dp
-                    val bottom = if (index == filteredApps.lastIndex) 24.dp else 0.dp
-                    AppToggleItem(
-                        icon = app.icon,
-                        title = app.appName,
-                        packageName = app.packageName,
-                        isSystemApp = app.isSystemApp,
-                        isChecked = app.isEnabled,
-                        modifier =
-                            Modifier
-                                .padding(bottom = if (index == filteredApps.lastIndex) 16.dp else 2.dp)
-                                .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)),
-                        onCheckedChange = { isChecked ->
-                            val updatedList =
-                                selectedApps.map {
-                                    if (it.packageName == app.packageName) it.copy(isEnabled = isChecked) else it
+                    val expanded = index == expandedIndex
+                    val first = index == 0
+                    val last = index == filteredApps.lastIndex
+                    val afterExpanded = expandedIndex >= 0 && index == expandedIndex + 1
+                    val beforeExpanded = index == expandedIndex - 1
+                    val top by animateDpAsState(if (first || expanded || afterExpanded) 24.dp else 4.dp, label = "topCorner")
+                    val bottom by animateDpAsState(if (last || expanded || beforeExpanded) 24.dp else 4.dp, label = "bottomCorner")
+                    val sectionTop by animateDpAsState(if (expanded && !first) 14.dp else 0.dp, label = "sectionTop")
+                    val sectionBottom by animateDpAsState(if (last || expanded) 16.dp else 2.dp, label = "sectionBottom")
+                    val appCategories = categories[app.packageName].orEmpty()
+                    val appBottom by animateDpAsState(if (expanded) 4.dp else if (last || beforeExpanded) 24.dp else 4.dp, label = "appBottomCorner")
+                    val arrowRotation by animateFloatAsState(if (expanded) 180f else 0f, label = "categoryArrow")
+                    Column(Modifier.padding(top = sectionTop, bottom = sectionBottom)) {
+                        AppToggleItem(
+                            icon = app.icon,
+                            title = app.appName,
+                            packageName = app.packageName,
+                            isSystemApp = app.isSystemApp,
+                            isChecked = app.isEnabled,
+                            modifier = Modifier.clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = appBottom, bottomEnd = appBottom)),
+                            trailingAction = if (appCategories.isEmpty()) null else {
+                                {
+                                    IconButton(
+                                        onClick = {
+                                            HapticUtil.performVirtualKeyHaptic(view)
+                                            expandedApp = if (expanded) null else app.packageName
+                                        },
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.rounded_keyboard_arrow_down_24),
+                                            contentDescription = stringResource(R.string.action_show_categories),
+                                            tint = if (app.packageName in categorySelection) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.rotate(arrowRotation),
+                                        )
+                                    }
+                                }
+                            },
+                            onCheckedChange = { isChecked ->
+                                val updatedList =
+                                    selectedApps.map {
+                                        if (it.packageName == app.packageName) it.copy(isEnabled = isChecked) else it
+                                    }
+
+                                updatedList.find { it.packageName == app.packageName }?.let {
+                                    onAppToggle?.invoke(context, it.packageName, it.isEnabled)
                                 }
 
-                            // If toggled via switch, update specific app then save all
-                            updatedList.find { it.packageName == app.packageName }?.let {
-                                onAppToggle?.invoke(context, it.packageName, it.isEnabled)
+                                selectedApps = updatedList
+                                selectCategories(categorySelection - app.packageName)
+                                scope.launch(Dispatchers.IO) {
+                                    onSaveApps(
+                                        context,
+                                        updatedList.map {
+                                            AppSelection(
+                                                it.packageName,
+                                                it.isEnabled,
+                                            )
+                                        },
+                                    )
+                                }
+                            },
+                        )
+                        AnimatedVisibility(
+                            visible = expanded,
+                            enter = fadeIn() + expandVertically(),
+                            exit = fadeOut() + shrinkVertically(),
+                        ) {
+                            Column {
+                                appCategories.forEachIndexed { i, category ->
+                                    val end = if (i == appCategories.lastIndex) bottom else 4.dp
+                                    AppToggleItem(
+                                        title = category.name,
+                                        checkbox = true,
+                                        isChecked = categorySelection[app.packageName]?.get(category.id) ?: app.isEnabled,
+                                        modifier = Modifier
+                                            .padding(start = 16.dp, top = 2.dp)
+                                            .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = end, bottomEnd = end)),
+                                        onCheckedChange = { selected ->
+                                            selectCategories(categorySelection.withCategory(app.packageName, category.id, selected, app.isEnabled))
+                                        },
+                                    )
+                                }
                             }
-
-                            selectedApps = updatedList
-                            scope.launch(Dispatchers.IO) {
-                                // Use updatedList here to ensure we save the new state
-                                onSaveApps(
-                                    context,
-                                    updatedList.map {
-                                        AppSelection(
-                                            it.packageName,
-                                            it.isEnabled,
-                                        )
-                                    },
-                                )
-                            }
-                        },
-                    )
+                        }
+                    }
                 }
             }
         }
@@ -350,7 +436,7 @@ fun SingleAppSelectionSheet(
     context: Context = LocalContext.current,
     includeSystemApps: Boolean = true,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     val view = LocalView.current
     var searchQuery by remember { mutableStateOf("") }
     var apps by remember { mutableStateOf<List<NotificationApp>>(emptyList()) }
