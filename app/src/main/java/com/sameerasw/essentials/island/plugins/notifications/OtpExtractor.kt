@@ -48,13 +48,18 @@ object OtpExtractor {
     )
 
     private val IDENTIFIER_BEFORE = Regex(
-        "\\b(transaction|transacci[oó]n|transa[cç][aã]o|transazione|case|caso|" +
+        "\\b(transaction|transacci[oó]n|transa[cç][aã]o|transazione|(?<!\\b(any|that|in|en) )(case|caso)|" +
             "package|paquete|pacote|pacco|colis|build|pr)(\\s+(id|no\\.?|number|n[uú]mero)\\s*:?)?\\s*$",
         RegexOption.IGNORE_CASE,
     )
 
     private val DISCOUNT_AFTER = Regex(
         "^[^.\\n]{0,20}(\\d\\s?%|\\b(discount|descuento|desconto|sconto|r[eé]duction)\\b)",
+        RegexOption.IGNORE_CASE,
+    )
+
+    private val DIAL_IN = Regex(
+        "\\b(join|joining|dial([- ]in)?|by phone|meeting|conference|unirse|reuni[oó]n|r[eé]union|riunione|reuni[aã]o)\\b",
         RegexOption.IGNORE_CASE,
     )
 
@@ -92,9 +97,11 @@ object OtpExtractor {
         if (CURRENCY_AFTER.containsMatchIn(text.substring(range.last + 1, minOf(text.length, range.last + 12)))) return false
         if (NOT_A_CODE_BEFORE.containsMatchIn(before)) return false
         if (IDENTIFIER_BEFORE.containsMatchIn(before)) return false
-        if (DISCOUNT_AFTER.containsMatchIn(text.substring(range.last + 1))) return false
+        val isAnnouncedNumber = value.none { it.isLetter() } && KEYWORD_RIGHT_BEFORE.containsMatchIn(before)
+        if (!isAnnouncedNumber && DISCOUNT_AFTER.containsMatchIn(text.substring(range.last + 1))) return false
         if (after.matches(Regex("^[.,:/]\\d.*", RegexOption.DOT_MATCHES_ALL))) return false
-        if (after.startsWith("%") || after.startsWith("#")) return false
+        if (after.startsWith("%")) return false
+        if (after.startsWith("#") && DIAL_IN.containsMatchIn(text)) return false
         if (before.matches(Regex(".*\\d[.,:/]$", RegexOption.DOT_MATCHES_ALL))) return false
         val digits = value.filter { it.isDigit() }
         if (digits.length == value.length && digits.length == 4 && digits.toInt() in 1900..2099) {

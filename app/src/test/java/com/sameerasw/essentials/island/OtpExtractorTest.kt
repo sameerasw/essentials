@@ -120,6 +120,16 @@ class OtpExtractorTest {
     }
 
     @Test
+    fun keepsCodesBesideDiscountsCaseAndHash() {
+        assertEquals("482913", code("Your verification code is 482913 - get 10% off your next order"))
+        assertEquals("482913", code("Your OTP 482913 unlocks your discount"))
+        assertEquals("482913", code("Use code 482913 to claim your discount"))
+        assertEquals("482913", code("In any case 482913 is your verification code"))
+        assertEquals("482913", code("Your code is 482913#"))
+        assertEquals("482913", code("Enter 482913# to verify"))
+    }
+
+    @Test
     fun keepsRealCodesNearFilteredWords() {
         assertEquals("482913", code("Your OTP for this transaction is 482913"))
         assertEquals("482913", code("Transaction code: 482913"))
