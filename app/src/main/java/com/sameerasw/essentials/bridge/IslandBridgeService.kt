@@ -10,6 +10,7 @@ import android.os.IBinder
 import android.util.Log
 import com.google.gson.Gson
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.modes.ModesController
 import com.sameerasw.essentials.domain.modes.ModesRepository
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
@@ -83,14 +84,13 @@ class IslandBridgeService : Service() {
         override fun openMediaOutput(): Unit = trusted(Unit) { MediaOutputSwitcher.open(applicationContext) }
 
         override fun runLongPressAction(): Unit = trusted(Unit) {
-            val action = SettingsRepository(applicationContext).getIslandLongPressAction() ?: return@trusted
-            scope.launch {
-                try {
-                    CombinedActionExecutor.execute(ScreenOffAccessibilityService.instance ?: applicationContext, action)
-                } catch (e: Exception) {
-                    Log.w(TAG, "Long press action failed", e)
-                }
-            }
+            execute(SettingsRepository(applicationContext).getIslandLongPressAction())
+        }
+
+        override fun reportDuo(running: Boolean): Unit = trusted(Unit) { ExternalIsland.reportDuo(running) }
+
+        override fun runDuoAction(gesture: String?): Unit = trusted(Unit) {
+            execute(SettingsRepository(applicationContext).getDuoAction(gesture))
         }
 
         override fun setBrightness(value: Float): Boolean =
@@ -153,6 +153,17 @@ class IslandBridgeService : Service() {
         override fun exportIslandConfig(): String? = trusted(null) {
             val values = getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE).all
             Gson().toJson(mapOf(SettingsRepository.PREFS_NAME to IslandConfigExport.entries(values)))
+        }
+    }
+
+    private fun execute(action: Action?) {
+        action ?: return
+        scope.launch {
+            try {
+                CombinedActionExecutor.execute(ScreenOffAccessibilityService.instance ?: applicationContext, action)
+            } catch (e: Exception) {
+                Log.w(TAG, "Action failed", e)
+            }
         }
     }
 

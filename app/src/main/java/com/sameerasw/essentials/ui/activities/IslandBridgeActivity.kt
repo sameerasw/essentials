@@ -33,6 +33,10 @@ class IslandBridgeActivity : ComponentActivity() {
                 if (ExternalIsland.isTrusted(caller)) openLongPressSettings()
                 finish()
             }
+            intent?.action == IslandBridgeContract.ACTION_DUO_SETTINGS -> {
+                if (ExternalIsland.isTrusted(caller)) openDuoSettings(intent.getStringExtra(IslandBridgeContract.EXTRA_GESTURE))
+                finish()
+            }
             intent?.action != IslandBridgeContract.ACTION_APPROVE -> finish()
             ExternalIsland.isTrusted(caller) -> {
                 setResult(RESULT_OK)
@@ -42,10 +46,16 @@ class IslandBridgeActivity : ComponentActivity() {
         }
     }
 
-    private fun openLongPressSettings() {
+    private fun openLongPressSettings() = openSettings(ISLAND_INTERACTIONS_FEATURE_ID)
+
+    private fun openDuoSettings(gesture: String?) =
+        openSettings("Duo", gesture?.takeIf { it in IslandBridgeContract.DUO_GESTURES }?.let { "duo_${it}_action" })
+
+    private fun openSettings(feature: String, highlight: String? = null) {
         startActivity(
             Intent(this, FeatureSettingsActivity::class.java)
-                .putExtra("feature", ISLAND_INTERACTIONS_FEATURE_ID)
+                .putExtra("feature", feature)
+                .putExtra("highlight_setting", highlight)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )
     }

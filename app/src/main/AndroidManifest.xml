@@ -1889,6 +1889,7 @@
             <intent-filter>
                 <action android:name="com.sameerasw.essentials.action.APPROVE_ISLAND" />
                 <action android:name="com.sameerasw.essentials.action.ISLAND_LONG_PRESS_SETTINGS" />
+                <action android:name="com.sameerasw.essentials.action.ISLAND_DUO_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

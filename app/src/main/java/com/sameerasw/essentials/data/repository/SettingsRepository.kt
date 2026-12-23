@@ -49,6 +49,7 @@ import com.sameerasw.essentials.utils.QsTileBackup
 import com.sameerasw.essentials.utils.RootUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.ShizukuUtils
+import com.sameerasw.island.bridge.api.IslandBridgeContract
 import kotlin.math.abs
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -4687,6 +4688,14 @@ class SettingsRepository(
 
     fun getDuoCustomColor(): String = getString(KEY_DUO_CUSTOM_COLOR, "#FFFFFF") ?: "#FFFFFF"
     fun setDuoCustomColor(colorHex: String) = putString(KEY_DUO_CUSTOM_COLOR, colorHex)
+
+    fun getDuoAction(gesture: String?): Action? = when (gesture) {
+        IslandBridgeContract.DUO_TAP -> getDuoTapAction()
+        IslandBridgeContract.DUO_DOUBLE_TAP -> getDuoDoubleTapAction()
+        IslandBridgeContract.DUO_LONG_PRESS -> getDuoLongPressAction()
+        IslandBridgeContract.DUO_SWIPE_DOWN -> getDuoSwipeDownAction()
+        else -> null
+    }
 
     fun getDuoTapAction(): Action? = getRemapAction(KEY_DUO_TAP_ACTION)
     fun setDuoTapAction(action: Action?) = setRemapAction(KEY_DUO_TAP_ACTION, action)

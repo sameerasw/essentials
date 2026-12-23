@@ -26,4 +26,6 @@ interface IIslandBridge {
     Bundle getHotspotUsage();
     String getVpnOwner();
     String exportIslandConfig();
+    oneway void reportDuo(boolean running);
+    oneway void runDuoAction(String gesture);
 }

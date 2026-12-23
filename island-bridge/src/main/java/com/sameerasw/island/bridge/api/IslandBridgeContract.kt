@@ -1,17 +1,28 @@
 package com.sameerasw.island.bridge.api
 
 object IslandBridgeContract {
-    const val VERSION = 1
+    const val VERSION = 2
 
     const val ACTION_BIND = "com.sameerasw.essentials.action.ISLAND_BRIDGE"
     const val ACTION_APPROVE = "com.sameerasw.essentials.action.APPROVE_ISLAND"
     const val ACTION_LONG_PRESS_SETTINGS = "com.sameerasw.essentials.action.ISLAND_LONG_PRESS_SETTINGS"
+    const val ACTION_DUO_SETTINGS = "com.sameerasw.essentials.action.ISLAND_DUO_SETTINGS"
+    const val EXTRA_GESTURE = "gesture"
 
     val HOST_PACKAGES = listOf("com.sameerasw.essentials", "com.sameerasw.essentials.debug")
     val CLIENT_PACKAGES = listOf("com.sameerasw.island", "com.sameerasw.island.debug")
 
     const val STATUS_FEATURES = "features"
     const val STATUS_LONG_PRESS_LABEL = "long_press_label"
+
+    // Labels by gesture, only for gestures with an action. Missing before version 2
+    const val STATUS_DUO_ACTIONS = "duo_actions"
+
+    const val DUO_TAP = "tap"
+    const val DUO_DOUBLE_TAP = "double_tap"
+    const val DUO_LONG_PRESS = "long_press"
+    const val DUO_SWIPE_DOWN = "swipe_down"
+    val DUO_GESTURES = setOf(DUO_TAP, DUO_DOUBLE_TAP, DUO_LONG_PRESS, DUO_SWIPE_DOWN)
 
     const val FEATURE_STATUS_BAR = "status_bar"
     const val FEATURE_HEADS_UP = "heads_up"

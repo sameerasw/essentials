@@ -31,11 +31,20 @@ object ExternalIsland {
     private const val KEY_PACKAGE = "package"
     private const val KEY_FINGERPRINT = "fingerprint"
     private const val KEY_RUNNING = "running"
+    private const val KEY_DUO_RUNNING = "duo_running"
     private const val KEY_HEADS_UP = "heads_up_suppressed"
     private const val KEY_STATUS_BAR = "status_bar_hidden"
     private const val REQUESTER_ID = "ExternalIsland"
     private const val RETURN_DELAY_MS = 500L
     private const val HANDOVER_DELAY_MS = 1_000L
+
+    private val ACTION_KEYS = setOf(
+        SettingsRepository.KEY_ISLAND_LONG_PRESS_ACTION,
+        SettingsRepository.KEY_DUO_TAP_ACTION,
+        SettingsRepository.KEY_DUO_DOUBLE_TAP_ACTION,
+        SettingsRepository.KEY_DUO_LONG_PRESS_ACTION,
+        SettingsRepository.KEY_DUO_SWIPE_DOWN_ACTION,
+    )
 
     private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
     private val worker = Executors.newSingleThreadExecutor { Thread(it, "island-bridge").apply { isDaemon = true } }
@@ -48,6 +57,11 @@ object ExternalIsland {
 
     @Volatile
     var active = false
+        private set
+
+    // Duo can run there with the island off, and the built-in one stays off meanwhile
+    @Volatile
+    var duoActive = false
         private set
 
     @Volatile
@@ -72,7 +86,7 @@ object ExternalIsland {
     private val clientDeath = IBinder.DeathRecipient { onClientDied() }
 
     private val settingsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == SettingsRepository.KEY_ISLAND_LONG_PRESS_ACTION) pushStatus()
+        if (key in ACTION_KEYS) pushStatus()
     }
 
     fun init(context: Context) {
@@ -90,7 +104,8 @@ object ExternalIsland {
         )
         app.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
             .registerOnSharedPreferenceChangeListener(settingsListener)
-        active = isRunning()
+        active = isRunning(KEY_RUNNING)
+        duoActive = isRunning(KEY_DUO_RUNNING)
         if (!active) worker.execute(::restore)
     }
 
@@ -163,9 +178,14 @@ object ExternalIsland {
         notifyChanged()
     }
 
-    private fun isRunning(): Boolean {
+    fun reportDuo(running: Boolean) {
+        prefs.edit { putBoolean(KEY_DUO_RUNNING, running) }
+        refresh()
+    }
+
+    private fun isRunning(key: String): Boolean {
         val approved = _approvedPackage.value ?: return false
-        if (!prefs.getBoolean(KEY_RUNNING, false)) return false
+        if (!prefs.getBoolean(key, false)) return false
         return Settings.Secure.getString(app.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
             .orEmpty()
             .split(':')
@@ -174,7 +194,13 @@ object ExternalIsland {
 
     @Synchronized
     private fun refresh() {
-        val running = isRunning()
+        val duo = isRunning(KEY_DUO_RUNNING)
+        if (duo != duoActive) {
+            duoActive = duo
+            // The one that leaves fades out first
+            mainHandler.postDelayed({ onChanged?.invoke() }, if (duo) 0L else RETURN_DELAY_MS)
+        }
+        val running = isRunning(KEY_RUNNING)
         if (running == active) return
         active = running
         if (!running) {
@@ -261,11 +287,18 @@ object ExternalIsland {
         }
         if (shell || PermissionUtils.canWriteSecureSettings(app)) features += IslandBridgeContract.FEATURE_HEADS_UP
         if (SoundModeHandler(app).canChangeMode()) features += IslandBridgeContract.FEATURE_SOUND_MODE
+        val settings = SettingsRepository(app)
+        val duoActions = Bundle().apply {
+            IslandBridgeContract.DUO_GESTURES.forEach { gesture ->
+                settings.getDuoAction(gesture)?.let { putString(gesture, app.getString(it.title)) }
+            }
+        }
         return Bundle().apply {
+            putBundle(IslandBridgeContract.STATUS_DUO_ACTIONS, duoActions)
             putStringArrayList(IslandBridgeContract.STATUS_FEATURES, features)
             putString(
                 IslandBridgeContract.STATUS_LONG_PRESS_LABEL,
-                SettingsRepository(app).getIslandLongPressAction()?.let { app.getString(it.title) },
+                settings.getIslandLongPressAction()?.let { app.getString(it.title) },
             )
         }
     }
