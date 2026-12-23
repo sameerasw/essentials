@@ -100,6 +100,7 @@ data class ChronometerEntry(
 
 object ChronometerRepository {
     private const val EXTRA_COUNT_DOWN = "android.chronometerCountDown"
+    private const val EXTRA_SUBSTITUTE_APP_NAME = "android.substName"
     private const val RINGING_SLACK_MS = 1_000L
 
     
@@ -294,7 +295,7 @@ object ChronometerRepository {
             title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.takeIf { it.isNotBlank() }
                 ?: metric?.label?.takeIf { it.isNotBlank() }
                 ?: custom?.let { customViewTitle(it) }
-                ?: extras.getString(Notification.EXTRA_SUBSTITUTE_APP_NAME)?.takeIf { motoRecorder }
+                ?: extras.getString(EXTRA_SUBSTITUTE_APP_NAME)?.takeIf { motoRecorder }
                 ?: context.getString(R.string.island_recording_default).takeIf { recorder },
             countDown = countDown,
             base = base,
