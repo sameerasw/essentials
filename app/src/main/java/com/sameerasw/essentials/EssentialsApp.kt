@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials
 
+import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.ui.state.MarqueeSpeed
 import com.sameerasw.essentials.ui.theme.UiDesignState
 import android.app.Application
@@ -69,6 +70,7 @@ class EssentialsApp : Application() {
         } catch (_: Throwable) {
         }
 
+        ExternalIsland.init(this)
         PorterShizukuBridge.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
         ShizukuUtils.initialize()
         com.sameerasw.essentials.utils.CarConnectionMonitor

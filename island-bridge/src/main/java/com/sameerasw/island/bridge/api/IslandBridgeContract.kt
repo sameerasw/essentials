@@ -1,0 +1,67 @@
+package com.sameerasw.island.bridge.api
+
+object IslandBridgeContract {
+    const val VERSION = 1
+
+    const val ACTION_BIND = "com.sameerasw.essentials.action.ISLAND_BRIDGE"
+    const val ACTION_APPROVE = "com.sameerasw.essentials.action.APPROVE_ISLAND"
+    const val ACTION_LONG_PRESS_SETTINGS = "com.sameerasw.essentials.action.ISLAND_LONG_PRESS_SETTINGS"
+
+    val HOST_PACKAGES = listOf("com.sameerasw.essentials", "com.sameerasw.essentials.debug")
+    val CLIENT_PACKAGES = listOf("com.sameerasw.island", "com.sameerasw.island.debug")
+
+    const val STATUS_FEATURES = "features"
+    const val STATUS_LONG_PRESS_LABEL = "long_press_label"
+
+    const val FEATURE_STATUS_BAR = "status_bar"
+    const val FEATURE_HEADS_UP = "heads_up"
+    const val FEATURE_SOUND_MODE = "sound_mode"
+    const val FEATURE_BUBBLES = "bubbles"
+
+    const val BATTERY_NAME = "name"
+    const val BATTERY_ADDRESS = "address"
+    const val BATTERY_LEVEL = "level"
+    const val BATTERY_LEFT = "left"
+    const val BATTERY_RIGHT = "right"
+    const val BATTERY_CASE = "case"
+
+    const val MODE_NAME = "name"
+    const val MODE_TYPE = "type"
+    const val MODE_ICON = "icon"
+
+    const val HOTSPOT_CLIENTS = "clients"
+    const val HOTSPOT_BYTES = "bytes"
+
+    val STATUS_BAR_FLAGS = setOf("system-icons", "clock", "notification-icons")
+
+    // Settings Island reads that Essentials keeps outside the island_ prefix
+    val SHARED_SETTING_KEYS = setOf(
+        "app_haptics_enabled",
+        "app_haptics_mode",
+        "flashlight_fade_enabled",
+        "freeze_selected_apps",
+        "use_system_font",
+        "airsync_connection_enabled",
+        "show_bluetooth_devices",
+        "battery_separate_channels",
+        "battery_show_percentage",
+        "battery_widget_max_devices",
+        "marquee_speed",
+        "duo_battery_charging_color_enabled",
+        "duo_battery_charging_color",
+        "duo_battery_power_save_color_enabled",
+        "duo_battery_power_save_color",
+        "duo_battery_low_color_enabled",
+        "duo_battery_low_color",
+        "duo_battery_critical_color_enabled",
+        "duo_battery_critical_color",
+        "duo_battery_low_level",
+        "duo_battery_critical_level",
+        "status_glance_calendar_timeframe",
+        "status_glance_calendar_selected_calendars",
+        "status_glance_calendar_show_all_day",
+    )
+
+    fun isIslandSetting(key: String): Boolean =
+        key.startsWith("island_") || key.substringBefore('@') in SHARED_SETTING_KEYS
+}

@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.IslandChips
 import com.sameerasw.essentials.island.gestures.CompactGestureController
@@ -404,7 +405,7 @@ class IslandCoordinator(
     fun updateState() {
         mainHandler.post {
             if (!settings.isIslandEnabled()) controller.restoreIsland()
-            val shouldRun = settings.isIslandEnabled() && !isWindowSuppressed
+            val shouldRun = settings.isIslandEnabled() && !ExternalIsland.active && !isWindowSuppressed
             if (shouldRun) start() else stop(animate = true)
             if (running) {
                 applyConfig()
@@ -643,7 +644,7 @@ class IslandCoordinator(
 
     private var attachRetries = 0
     private val attachRetry = Runnable {
-        if (!running && settings.isIslandEnabled() && !isWindowSuppressed) start()
+        if (!running && settings.isIslandEnabled() && !ExternalIsland.active && !isWindowSuppressed) start()
     }
 
     private fun scheduleAttachRetry() {

@@ -32,6 +32,7 @@ import android.os.SystemClock
 import android.os.Vibrator
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
+import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.model.AppSelection
@@ -475,8 +476,15 @@ class ScreenOffAccessibilityService :
         islandOverlayHandler.onCameraOccupiedChanged = { duoOverlayHandler.setIslandVisible(it) }
         islandOverlayHandler.onExpandedChanged = { duoOverlayHandler.setIslandExpanded(it) }
         duoOverlayHandler.openBrief = { islandOverlayHandler.openBrief() }
-        islandOverlayHandler.onDismissedChanged = { duoOverlayHandler.setIslandDismissed(it) }
-        duoOverlayHandler.showIsland = { islandOverlayHandler.showDismissed() }
+        islandOverlayHandler.onDismissedChanged = { if (!ExternalIsland.active) duoOverlayHandler.setIslandDismissed(it) }
+        duoOverlayHandler.showIsland = {
+            if (ExternalIsland.active) ExternalIsland.showDismissed() else islandOverlayHandler.showDismissed()
+        }
+        ExternalIsland.onChanged = {
+            islandOverlayHandler.updateState()
+            duoOverlayHandler.setIslandDismissed(ExternalIsland.active && ExternalIsland.dismissed)
+            duoOverlayHandler.updateState()
+        }
         statusGlanceHandler = StatusGlanceHandler(this)
         statusBarSectionsDebugHandler = com.sameerasw.essentials.services.handlers.StatusBarSectionsDebugHandler(this)
         lockscreenShortcutsHandler = LockscreenShortcutsHandler(this, flashlightHandler)
@@ -492,6 +500,7 @@ class ScreenOffAccessibilityService :
         wallpaperDockHandler.start()
         smartPixelsHandler.init()
         duoOverlayHandler.init()
+        if (ExternalIsland.active) duoOverlayHandler.setIslandDismissed(ExternalIsland.dismissed)
         statusGlanceHandler.init()
         lockWallpaperAlbumArtHandler.init()
         AppVolumeController.updateState(this)
@@ -758,6 +767,7 @@ class ScreenOffAccessibilityService :
         buttonRemapHandler.isVolumeDialogVisible = false
         omniGestureOverlayHandler.removeOverlay()
         smartPixelsHandler.destroy()
+        ExternalIsland.onChanged = null
         duoOverlayHandler.destroy()
         islandOverlayHandler.onDestroy()
         statusGlanceHandler.destroy()

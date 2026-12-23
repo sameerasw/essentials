@@ -1,0 +1,264 @@
+package com.sameerasw.essentials.bridge
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.database.ContentObserver
+import android.os.Bundle
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.RemoteException
+import android.provider.Settings
+import android.util.Log
+import androidx.core.content.edit
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.services.handlers.SoundModeHandler
+import com.sameerasw.essentials.utils.PermissionUtils
+import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.StatusBarManager
+import com.sameerasw.island.bridge.api.IIslandClient
+import com.sameerasw.island.bridge.api.IslandBridgeContract
+import com.sameerasw.island.sdk.IslandIdentity
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import java.util.concurrent.Executors
+
+// The standalone Island app. While it runs, the built-in island stays off
+object ExternalIsland {
+    private const val TAG = "ExternalIsland"
+    private const val PREFS_NAME = "island_bridge"
+    private const val KEY_PACKAGE = "package"
+    private const val KEY_FINGERPRINT = "fingerprint"
+    private const val KEY_RUNNING = "running"
+    private const val KEY_HEADS_UP = "heads_up_suppressed"
+    private const val KEY_STATUS_BAR = "status_bar_hidden"
+    private const val REQUESTER_ID = "ExternalIsland"
+
+    private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
+    private val worker = Executors.newSingleThreadExecutor { Thread(it, "island-bridge").apply { isDaemon = true } }
+
+    private lateinit var app: Context
+    private lateinit var prefs: SharedPreferences
+
+    private val _approvedPackage = MutableStateFlow<String?>(null)
+    val approvedPackage = _approvedPackage.asStateFlow()
+
+    @Volatile
+    var active = false
+        private set
+
+    @Volatile
+    var dismissible = false
+        private set
+
+    @Volatile
+    var dismissed = false
+        private set
+
+    @Volatile
+    var headsUpSuppressed = false
+        private set
+
+    // Called on the main thread when the app starts, stops or gets dismissed
+    @Volatile
+    var onChanged: (() -> Unit)? = null
+
+    private var client: IIslandClient? = null
+    private var staleStatusBar = false
+
+    private val clientDeath = IBinder.DeathRecipient { onClientDied() }
+
+    private val settingsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == SettingsRepository.KEY_ISLAND_LONG_PRESS_ACTION) pushStatus()
+    }
+
+    fun init(context: Context) {
+        app = context.applicationContext
+        prefs = app.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        _approvedPackage.value = prefs.getString(KEY_PACKAGE, null)
+        headsUpSuppressed = prefs.getBoolean(KEY_HEADS_UP, false)
+        staleStatusBar = prefs.getBoolean(KEY_STATUS_BAR, false)
+        app.contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES),
+            false,
+            object : ContentObserver(mainHandler) {
+                override fun onChange(selfChange: Boolean) = worker.execute(::refresh)
+            },
+        )
+        app.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
+            .registerOnSharedPreferenceChangeListener(settingsListener)
+        active = isRunning()
+        if (!active) worker.execute(::restore)
+    }
+
+    fun isTrusted(packageName: String?): Boolean {
+        val approved = _approvedPackage.value ?: return false
+        if (packageName != approved || packageName !in IslandBridgeContract.CLIENT_PACKAGES) return false
+        val pinned = prefs.getString(KEY_FINGERPRINT, null) ?: return false
+        return IslandIdentity.fingerprint(app, approved) == pinned
+    }
+
+    fun isTrustedUid(uid: Int): Boolean =
+        app.packageManager.getPackagesForUid(uid)?.any(::isTrusted) == true
+
+    fun approve(packageName: String): Boolean {
+        val fingerprint = IslandIdentity.fingerprint(app, packageName) ?: return false
+        prefs.edit {
+            putString(KEY_PACKAGE, packageName)
+            putString(KEY_FINGERPRINT, fingerprint)
+        }
+        _approvedPackage.value = packageName
+        return true
+    }
+
+    fun revoke() {
+        prefs.edit {
+            remove(KEY_PACKAGE)
+            remove(KEY_FINGERPRINT)
+        }
+        _approvedPackage.value = null
+        worker.execute {
+            // Tells Island that it lost access
+            send { it.onStatusChanged(null) }
+            dropClient()
+            restore()
+            refresh()
+        }
+    }
+
+    @Synchronized
+    fun connect(newClient: IIslandClient): Bundle {
+        dropClient()
+        try {
+            newClient.asBinder().linkToDeath(clientDeath, 0)
+            client = newClient
+        } catch (_: RemoteException) {
+        }
+        clearStaleStatusBar()
+        return status()
+    }
+
+    @Synchronized
+    private fun dropClient() {
+        client?.asBinder()?.let { runCatching { it.unlinkToDeath(clientDeath, 0) } }
+        client = null
+    }
+
+    // Island restarts by itself, so the built-in one only returns once its accessibility service is off
+    private fun onClientDied() = worker.execute {
+        synchronized(this) { client = null }
+        restore()
+        refresh()
+    }
+
+    fun report(running: Boolean, dismissible: Boolean, dismissed: Boolean) {
+        prefs.edit { putBoolean(KEY_RUNNING, running) }
+        this.dismissible = dismissible
+        this.dismissed = dismissed
+        refresh()
+        notifyChanged()
+    }
+
+    private fun isRunning(): Boolean {
+        val approved = _approvedPackage.value ?: return false
+        if (!prefs.getBoolean(KEY_RUNNING, false)) return false
+        return Settings.Secure.getString(app.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            .orEmpty()
+            .split(':')
+            .any { it.startsWith("$approved/") }
+    }
+
+    @Synchronized
+    private fun refresh() {
+        val running = isRunning()
+        if (running == active) return
+        active = running
+        if (!running) {
+            prefs.edit { putBoolean(KEY_RUNNING, false) }
+            dismissed = false
+            restore()
+        }
+        notifyChanged()
+    }
+
+    private fun notifyChanged() {
+        mainHandler.post { onChanged?.invoke() }
+    }
+
+    @Synchronized
+    fun hideStatusBar(flags: Set<String>) {
+        val allowed = flags intersect IslandBridgeContract.STATUS_BAR_FLAGS
+        if (allowed.isEmpty()) {
+            StatusBarManager.requestRestore(app, REQUESTER_ID)
+        } else {
+            StatusBarManager.requestDisable(app, REQUESTER_ID, allowed)
+        }
+        if (prefs.getBoolean(KEY_STATUS_BAR, false) != allowed.isNotEmpty() && !staleStatusBar) {
+            prefs.edit { putBoolean(KEY_STATUS_BAR, allowed.isNotEmpty()) }
+        }
+    }
+
+    @Synchronized
+    fun suppressHeadsUp(suppressed: Boolean) {
+        if (suppressed == headsUpSuppressed) return
+        headsUpSuppressed = suppressed
+        prefs.edit { putBoolean(KEY_HEADS_UP, suppressed) }
+        SettingsRepository(app).applyHeadsUpSuppression()
+    }
+
+    private fun restore() {
+        hideStatusBar(emptySet())
+        suppressHeadsUp(false)
+        clearStaleStatusBar()
+    }
+
+    // Icons can stay hidden if Essentials stopped before it could show them again
+    @Synchronized
+    private fun clearStaleStatusBar() {
+        if (!staleStatusBar || !ShellUtils.hasPermission(app)) return
+        staleStatusBar = false
+        prefs.edit { putBoolean(KEY_STATUS_BAR, false) }
+        StatusBarManager.reassertFlags(app)
+    }
+
+    fun onPrivilegesChanged() {
+        if (!::app.isInitialized) return
+        worker.execute { clearStaleStatusBar() }
+        pushStatus()
+    }
+
+    private fun pushStatus() = worker.execute { send { it.onStatusChanged(status()) } }
+
+    fun openBrief() = send { it.openBrief() }
+
+    fun openHub() = send { it.openHub() }
+
+    fun showDismissed() = send { it.showDismissed() }
+
+    private fun send(block: (IIslandClient) -> Unit) {
+        val target = synchronized(this) { client } ?: return
+        try {
+            block(target)
+        } catch (e: RemoteException) {
+            Log.w(TAG, "Island did not receive the call", e)
+        }
+    }
+
+    private fun status(): Bundle {
+        val shell = ShellUtils.isAvailable(app) && ShellUtils.hasPermission(app)
+        val features = ArrayList<String>()
+        if (shell) {
+            features += IslandBridgeContract.FEATURE_STATUS_BAR
+            features += IslandBridgeContract.FEATURE_BUBBLES
+        }
+        if (shell || PermissionUtils.canWriteSecureSettings(app)) features += IslandBridgeContract.FEATURE_HEADS_UP
+        if (SoundModeHandler(app).canChangeMode()) features += IslandBridgeContract.FEATURE_SOUND_MODE
+        return Bundle().apply {
+            putStringArrayList(IslandBridgeContract.STATUS_FEATURES, features)
+            putString(
+                IslandBridgeContract.STATUS_LONG_PRESS_LABEL,
+                SettingsRepository(app).getIslandLongPressAction()?.let { app.getString(it.title) },
+            )
+        }
+    }
+}

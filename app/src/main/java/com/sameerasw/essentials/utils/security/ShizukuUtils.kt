@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.utils
 
+import com.sameerasw.essentials.bridge.ExternalIsland
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.IBinder
@@ -68,6 +69,7 @@ object ShizukuUtils {
             binder = Shizuku.getBinder()
             try {
                 StatusBarManager.onShizukuBinderReceived(com.sameerasw.essentials.EssentialsApp.context)
+                ExternalIsland.onPrivilegesChanged()
             } catch (_: Throwable) {
             }
         }
@@ -77,6 +79,7 @@ object ShizukuUtils {
             binder = null
             try {
                 StatusBarManager.onShizukuBinderDead()
+                ExternalIsland.onPrivilegesChanged()
             } catch (_: Throwable) {
             }
         }

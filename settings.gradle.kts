@@ -29,4 +29,5 @@ rootProject.name = "Essentials"
 include(":app")
 include(":stub")
 include(":island-sdk")
+include(":island-bridge")
 include(":island-sdk-compose")
