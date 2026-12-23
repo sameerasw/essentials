@@ -2160,12 +2160,12 @@
     <string name="feat_live_updates_desc">Your info in the status bar chip</string>
     <string name="feat_media_chip_title">Media chip</string>
     <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
-    <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
-    <string name="media_chip_new_track">New track</string>
+    <string name="about_desc_media_chip">Mostra un chip di sistema con l\'icona dell\'app e il brano quando la riproduzione multimediale inizia, cambia o riprende. Questa è una funzionalità ancora in fase sperimentale, basata su un pop-up di sistema molto rigido, quindi la dicitura è fissa e potrebbe comportarsi in modo diverso a seconda del dispositivo e della versione di Android. Richiede Shizuku.</string>
+    <string name="media_chip_new_track">Nuova traccia</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>
-    <string name="media_chip_undo">Undo</string>
-    <string name="live_updates_enable_title">Enable Live updates</string>
+    <string name="media_chip_undo">Annulla</string>
+    <string name="live_updates_enable_title">Abilita gli aggiornamenti in tempo reale</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
     <string name="live_updates_battery_until_full">%1$s until full</string>
@@ -2177,7 +2177,7 @@
     <string name="live_updates_seconds">%1$ds</string>
     <string name="live_updates_calendar_lead_title">Show before start</string>
     <string name="live_updates_any_time">Any time</string>
-    <string name="live_updates_sound_mode_keep_title">Keep showing while active</string>
+    <string name="live_updates_sound_mode_keep_title">Continua a visualizzare mentre è attivo</string>
     <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
     <string name="live_updates_media_chip_liked">Liked</string>
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
@@ -2335,4 +2335,9 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="island_enable_title">Abilita Island</string>
+    <string name="island_travel_resume">Riprendi</string>
+    <string name="diy_wait_duration">Durata</string>
+    <string name="feature_reset_info_desc">Ripristina tutte le impostazioni di Essentials relative a questa funzionalità ai valori predefiniti. Le impostazioni di sistema e le autorizzazioni non vengono modificate.</string>
+    <string name="duo_media_skip_apps_title">Seleziona le app da saltare</string>
 </resources>
