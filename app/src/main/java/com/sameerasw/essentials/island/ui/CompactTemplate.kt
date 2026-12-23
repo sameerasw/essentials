@@ -155,7 +155,6 @@ fun CompactTemplate(
     bubble: CompactBubble = CompactBubble(),
     splitBubble: CompactBubble = CompactBubble(),
     onSlack: (Int) -> Unit = {},
-    onShift: (Float) -> Unit = {},
     onBaseWidth: (Int) -> Unit = {},
     onNeed: (bubbleSide: Int, splitSide: Int) -> Unit = { _, _ -> },
 ) {
@@ -462,7 +461,6 @@ fun CompactTemplate(
             leftSide = (mirrored + (balancedLeft - mirrored) * t).roundToInt().coerceAtMost(bodyLimitLeft)
             rightSide = (mirrored + (balancedRight - mirrored) * t).roundToInt().coerceAtMost(bodyLimitRight)
         }
-        onShift((rightSide - leftSide) / 2f)
         onBaseWidth(minOf(mirrored, bodyLimitLeft, bodyLimitRight) * 2 + cameraSlot)
         onNeed(
             if (bubbleOnRight) needRight else needLeft,
