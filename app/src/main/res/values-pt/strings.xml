@@ -1595,7 +1595,6 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="duo_desc">Isso não dobra </string>
     <string name="island_title">Ilha</string>
     <string name="island_desc">ilha dinâmica </string>
-    <string name="island_enable_title">ativar a ilha dinâmica</string>
     <string name="island_camera_position_title">Posição da câmera </string>
     <string name="island_camera_position_center">Centro</string>
     <string name="island_camera_position_left">esquerda</string>

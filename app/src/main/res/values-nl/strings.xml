@@ -1723,7 +1723,6 @@
     <string name="duo_action_horizontal_slide_title">Opzij vegen</string>
     <string name="island_title">Eiland</string>
     <string name="island_desc">Dynamisch eiland</string>
-    <string name="island_enable_title">Zet Eiland aan</string>
     <string name="island_camera_position_title">Camera positie</string>
     <string name="island_camera_position_left">Links</string>
     <string name="island_camera_position_center">Midden</string>

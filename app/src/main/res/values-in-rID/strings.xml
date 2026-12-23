@@ -2156,7 +2156,6 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="feat_power_saving_title">Hemat daya</string>
     <string name="feat_power_saving_desc">Konfigurasi kebijakan hemat daya</string>
     <string name="label_apply_after_reboot">Atur setelah reboot</string>
-    <string name="island_enable_title">Aktifkan Island</string>
     <string name="island_section_placement">Penempatan</string>
     <string name="island_section_visuals">Tampilan</string>
     <string name="island_section_behavior">Perilaku</string>

@@ -1978,7 +1978,6 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_like_while_playing_title">Yêu thích nhạc khi đang phát</string>
     <string name="duo_action_horizontal_slide_track">Đổi bài hát</string>
     <string name="duo_action_horizontal_slide_track_desc">Chỉ hoạt động khi đang phát nhạc</string>
-    <string name="island_enable_title">Bật Island</string>
     <string name="feat_aod_wallpaper_desc">Sử dụng lớp phủ</string>
     <string name="feat_aod_wallpaper_disable_on_dnd">Vô hiệu hóa khi ở chế độ Không làm phiền (DND)</string>
     <string name="setting_show_legacy_features_title">Hiển thị các tính năng cũ</string>

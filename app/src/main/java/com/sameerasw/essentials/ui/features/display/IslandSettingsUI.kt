@@ -223,7 +223,7 @@ fun IslandSettingsUI(
         ) {
             IconToggleItem(
                 iconRes = R.drawable.rounded_notifications_unread_24,
-                title = stringResource(R.string.island_enable_title),
+                title = stringResource(R.string.island_title),
                 isChecked = viewModel.isIslandEnabled.value,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)

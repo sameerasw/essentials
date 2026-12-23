@@ -3645,7 +3645,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_title">Арал</string>
     <string name="island_desc">Динамикалық арал</string>
     <string name="about_desc_island_tile">Жылдам параметрлерден арал хабарландыру қабатын қосыңыз немесе өшіріңіз.</string>
-    <string name="island_enable_title">Аралды қосыңыз</string>
     <string name="island_enable_desc">Динамикалық аралды көрсету</string>
     <string name="island_section_position">Позиция және өлшемдер</string>
     <string name="island_section_placement">Орналасқан жері</string>

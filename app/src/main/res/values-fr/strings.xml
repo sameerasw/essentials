@@ -1715,7 +1715,6 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="status_glance_action_swipe_right_title">Swiper vers la droite </string>
     <string name="status_glance_show_calendar_title">Évenements</string>
     <string name="feat_aod_wallpaper_title">Fond d\'écran sur AOD</string>
-    <string name="island_enable_title">Activer Island</string>
     <string name="island_show_calls_title">Appels</string>
     <string name="island_show_timers_title">Minuteurs et chronomètres</string>
     <string name="duo_action_horizontal_slide_sound_mode">Mode de sonnerie</string>

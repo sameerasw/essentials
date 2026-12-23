@@ -1879,7 +1879,6 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="conscious_gate_feel_every_second_title">無駄にした時間を感じる</string>
     <string name="conscious_gate_preview_button">ゲート画面のプレビューを確認する</string>
     <string name="feat_aod_wallpaper_desc">オーバーレイを使用する</string>
-    <string name="island_enable_title">アイランドを有効にする</string>
     <string name="island_enable_desc">Dynamic Islandを表示する</string>
     <string name="island_max_width_title">最大幅</string>
     <string name="island_peek_width_title">ピークの幅</string>

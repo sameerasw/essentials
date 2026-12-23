@@ -1780,7 +1780,6 @@ Devam et düğmesi birkaç saniyeliğine devre dışı kalır; böylece karar ve
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="island_title">Ada</string>
     <string name="island_desc">Dinamik ada</string>
-    <string name="island_enable_title">Ada\'yı etkinleştir</string>
     <string name="island_enable_desc">Dinamik adayı göster</string>
     <string name="about_desc_aod_wallpaper">Ayarlanabilir opaklık, bulanıklık, vinyet ve siyah eşiği seçenekleriyle, Her Zaman Açık Ekran\'da saatin arkasında duvar kağıdınızı bir katman olarak gösterir. Ayrıca özel bir görsel seçebilir veya o sırada çalan müziğin albüm kapağını görüntüleyebilirsiniz.
 

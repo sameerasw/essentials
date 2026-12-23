@@ -1643,7 +1643,6 @@
     <string name="duo_action_swipe_down_title">Trascina in basso</string>
     <string name="duo_action_horizontal_slide_title">Trascina in orizzontale</string>
     <string name="island_desc">Isola dinamica</string>
-    <string name="island_enable_title">Abilita Island</string>
     <string name="island_section_placement">Posizionamento</string>
     <string name="island_section_visuals">Aspetto</string>
     <string name="island_section_duration">Durata</string>
