@@ -16,6 +16,7 @@ import com.sameerasw.essentials.services.handlers.SoundModeHandler
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.StatusBarManager
+import com.sameerasw.essentials.utils.backdrop.BackdropLumaSampler
 import com.sameerasw.island.bridge.api.IIslandClient
 import com.sameerasw.island.bridge.api.IslandBridgeContract
 import com.sameerasw.island.sdk.HostGrantStore
@@ -161,11 +162,13 @@ object ExternalIsland {
     private fun dropClient() {
         client?.asBinder()?.let { runCatching { it.unlinkToDeath(clientDeath, 0) } }
         client = null
+        IslandContrast.stop()
     }
 
     // Island restarts by itself, so the built-in one only returns once its accessibility service is off
     private fun onClientDied() = worker.execute {
         synchronized(this) { client = null }
+        IslandContrast.stop()
         restore()
         refresh()
     }
@@ -269,6 +272,8 @@ object ExternalIsland {
 
     fun showDismissed() = send { it.showDismissed() }
 
+    fun reportBackdrop(backdrop: Int) = send { it.onBackdropChanged(backdrop) }
+
     private fun send(block: (IIslandClient) -> Unit) {
         val target = synchronized(this) { client } ?: return
         try {
@@ -284,6 +289,7 @@ object ExternalIsland {
         if (shell) {
             features += IslandBridgeContract.FEATURE_STATUS_BAR
             features += IslandBridgeContract.FEATURE_BUBBLES
+            if (BackdropLumaSampler.isSupported(app)) features += IslandBridgeContract.FEATURE_ADAPTIVE_CONTRAST
         }
         if (shell || PermissionUtils.canWriteSecureSettings(app)) features += IslandBridgeContract.FEATURE_HEADS_UP
         if (SoundModeHandler(app).canChangeMode()) features += IslandBridgeContract.FEATURE_SOUND_MODE

@@ -3,11 +3,13 @@ package com.sameerasw.essentials.bridge
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.graphics.Rect
 import android.media.AudioManager
 import android.os.Binder
 import android.os.Bundle
 import android.os.IBinder
 import android.util.Log
+import android.view.SurfaceControl
 import com.google.gson.Gson
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.diy.Action
@@ -92,6 +94,13 @@ class IslandBridgeService : Service() {
         override fun runDuoAction(gesture: String?): Unit = trusted(Unit) {
             execute(SettingsRepository(applicationContext).getDuoAction(gesture))
         }
+
+        override fun startBackdrop(displayId: Int, layer: SurfaceControl?, area: Rect?): Unit = trusted(Unit) {
+            if (area == null || area.isEmpty) return@trusted
+            IslandContrast.start(applicationContext, displayId, layer, area, ExternalIsland::reportBackdrop)
+        }
+
+        override fun stopBackdrop(): Unit = trusted(Unit) { IslandContrast.stop() }
 
         override fun setBrightness(value: Float): Boolean =
             trusted(false) { !value.isNaN() && brightness.set(value.coerceIn(0f, 1f)) }

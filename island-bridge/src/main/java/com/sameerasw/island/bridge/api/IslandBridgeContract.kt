@@ -1,7 +1,7 @@
 package com.sameerasw.island.bridge.api
 
 object IslandBridgeContract {
-    const val VERSION = 2
+    const val VERSION = 3
 
     const val ACTION_BIND = "com.sameerasw.essentials.action.ISLAND_BRIDGE"
     const val ACTION_APPROVE = "com.sameerasw.essentials.action.APPROVE_ISLAND"
@@ -28,6 +28,11 @@ object IslandBridgeContract {
     const val FEATURE_HEADS_UP = "heads_up"
     const val FEATURE_SOUND_MODE = "sound_mode"
     const val FEATURE_BUBBLES = "bubbles"
+    const val FEATURE_ADAPTIVE_CONTRAST = "adaptive_contrast"
+
+    const val BACKDROP_UNKNOWN = 0
+    const val BACKDROP_DARK = 1
+    const val BACKDROP_LIGHT = 2
 
     const val BATTERY_NAME = "name"
     const val BATTERY_ADDRESS = "address"

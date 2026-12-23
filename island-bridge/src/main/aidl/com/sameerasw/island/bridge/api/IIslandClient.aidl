@@ -8,4 +8,5 @@ oneway interface IIslandClient {
     void openHub();
     void showDismissed();
     void onStatusChanged(in Bundle status);
+    void onBackdropChanged(int backdrop);
 }

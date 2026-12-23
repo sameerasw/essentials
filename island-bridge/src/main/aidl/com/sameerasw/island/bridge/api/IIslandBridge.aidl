@@ -1,6 +1,8 @@
 package com.sameerasw.island.bridge.api;
 
+import android.graphics.Rect;
 import android.os.Bundle;
+import android.view.SurfaceControl;
 
 import com.sameerasw.island.bridge.api.IIslandClient;
 
@@ -28,4 +30,7 @@ interface IIslandBridge {
     String exportIslandConfig();
     oneway void reportDuo(boolean running);
     oneway void runDuoAction(String gesture);
+    // Reports through onBackdropChanged until stopped. The layer is the caller's own window, which is left out
+    oneway void startBackdrop(int displayId, in @nullable SurfaceControl layer, in Rect area);
+    oneway void stopBackdrop();
 }
