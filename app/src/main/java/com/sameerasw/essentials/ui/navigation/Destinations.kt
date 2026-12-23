@@ -12,6 +12,7 @@ package com.sameerasw.essentials.ui.navigation
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
@@ -26,10 +27,29 @@ import com.sameerasw.essentials.domain.modes.ModesController
 import com.sameerasw.essentials.domain.modes.ModesRepository
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
+import com.sameerasw.essentials.ui.activities.LinkShortenerSheetActivity
+import com.sameerasw.essentials.ui.activities.WatermarkActivity
 import com.sameerasw.essentials.utils.BiometricSecurityHelper
 
 object Destinations {
     fun feature(featureId: String): Feature? = FeatureRegistry.ALL_FEATURES.find { it.id == featureId }
+
+    // Features that open in their own activity instead of a settings screen
+    private fun standaloneIntent(
+        context: Context,
+        featureId: String,
+    ): Intent? =
+        when (featureId) {
+            "Link shorteners" -> Intent(context, LinkShortenerSheetActivity::class.java)
+            "Watermark" -> Intent(context, WatermarkActivity::class.java)
+            else -> null
+        }
+
+    fun featureIntent(
+        context: Context,
+        featureId: String,
+        highlightKey: String? = null,
+    ): Intent = standaloneIntent(context, featureId) ?: AppRoutes.toIntent(context, featureRoute(featureId, highlightKey))
 
     fun featureRoute(
         featureId: String,
@@ -117,9 +137,9 @@ object Destinations {
         val activity = context as? FragmentActivity
         val guard = authGuard(featureId, route)
         if (activity != null && guard != null) {
-            BiometricSecurityHelper.runWithAuth(activity, guard, { context.startActivity(AppRoutes.toIntent(context, route)) })
+            BiometricSecurityHelper.runWithAuth(activity, guard, { context.startActivity(featureIntent(context, featureId, highlightKey)) })
         } else {
-            context.startActivity(AppRoutes.toIntent(context, route))
+            context.startActivity(featureIntent(context, featureId, highlightKey))
         }
     }
 
@@ -130,6 +150,11 @@ object Destinations {
     ) {
         ModesRepository.init(activity.applicationContext)
         DIYRepository.init(activity.applicationContext)
+        val standalone = (target as? DeepLinkTarget.Feature)?.let { standaloneIntent(activity, it.featureId) }
+        if (standalone != null) {
+            activity.startActivity(standalone)
+            return
+        }
         val route = route(target)
         val guard = (target as? DeepLinkTarget.Feature)?.let { authGuard(it.featureId, route) }
         if (guard != null) {
