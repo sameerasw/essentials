@@ -23,6 +23,7 @@ import com.sameerasw.island.sdk.HostGrantStore
 import com.sameerasw.island.sdk.IslandIdentity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
 // The standalone Island app. While it runs, the built-in island stays off
@@ -33,6 +34,7 @@ object ExternalIsland {
     private const val KEY_FINGERPRINT = "fingerprint"
     private const val KEY_RUNNING = "running"
     private const val KEY_DUO_RUNNING = "duo_running"
+    private const val KEY_BUILT_IN_PREFIX = "built_in_"
     private const val KEY_HEADS_UP = "heads_up_suppressed"
     private const val KEY_STATUS_BAR = "status_bar_hidden"
     private const val REQUESTER_ID = "ExternalIsland"
@@ -83,6 +85,13 @@ object ExternalIsland {
 
     private var client: IIslandClient? = null
     private var staleStatusBar = false
+
+    // The overlays that can be switched there. Null until a version that supports it says so
+    @Volatile
+    private var switches: Set<OverlaySwitch>? = null
+
+    // What was asked for, until Island reports back
+    private val requested = ConcurrentHashMap<OverlaySwitch, Boolean>()
 
     private val clientDeath = IBinder.DeathRecipient { onClientDied() }
 
@@ -162,12 +171,21 @@ object ExternalIsland {
     private fun dropClient() {
         client?.asBinder()?.let { runCatching { it.unlinkToDeath(clientDeath, 0) } }
         client = null
+        clearSwitches()
         IslandContrast.stop()
+    }
+
+    private fun clearSwitches() {
+        switches = null
+        requested.clear()
     }
 
     // Island restarts by itself, so the built-in one only returns once its accessibility service is off
     private fun onClientDied() = worker.execute {
-        synchronized(this) { client = null }
+        synchronized(this) {
+            client = null
+            clearSwitches()
+        }
         IslandContrast.stop()
         restore()
         refresh()
@@ -178,17 +196,48 @@ object ExternalIsland {
         this.dismissible = dismissible
         this.dismissed = dismissed
         refresh()
+        requested.remove(OverlaySwitch.ISLAND)
         notifyChanged()
     }
 
     fun reportDuo(running: Boolean) {
         prefs.edit { putBoolean(KEY_DUO_RUNNING, running) }
         refresh()
+        requested.remove(OverlaySwitch.DUO)
     }
 
-    private fun isRunning(key: String): Boolean {
+    fun reportSwitches(duo: Boolean) {
+        switches = if (duo) setOf(OverlaySwitch.ISLAND, OverlaySwitch.DUO) else setOf(OverlaySwitch.ISLAND)
+    }
+
+    fun canSwitch(overlay: OverlaySwitch): Boolean = switches?.contains(overlay) == true && hasAccessibility()
+
+    fun isOn(overlay: OverlaySwitch): Boolean = requested[overlay] ?: when (overlay) {
+        OverlaySwitch.ISLAND -> active
+        OverlaySwitch.DUO -> duoActive
+    }
+
+    fun switch(overlay: OverlaySwitch, enabled: Boolean) {
+        if (isOn(overlay) == enabled) return
+        requested[overlay] = enabled
+        send {
+            when (overlay) {
+                OverlaySwitch.ISLAND -> it.setIslandEnabled(enabled)
+                OverlaySwitch.DUO -> it.setDuoEnabled(enabled)
+            }
+        }
+    }
+
+    // Whether the built-in one was showing when it was last switched off
+    fun wasBuiltIn(overlay: OverlaySwitch): Boolean = prefs.getBoolean(KEY_BUILT_IN_PREFIX + overlay.name, false)
+
+    fun rememberBuiltIn(overlay: OverlaySwitch, builtIn: Boolean) =
+        prefs.edit { putBoolean(KEY_BUILT_IN_PREFIX + overlay.name, builtIn) }
+
+    private fun isRunning(key: String): Boolean = prefs.getBoolean(key, false) && hasAccessibility()
+
+    private fun hasAccessibility(): Boolean {
         val approved = _approvedPackage.value ?: return false
-        if (!prefs.getBoolean(key, false)) return false
         return Settings.Secure.getString(app.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
             .orEmpty()
             .split(':')
@@ -200,6 +249,7 @@ object ExternalIsland {
         val duo = isRunning(KEY_DUO_RUNNING)
         if (duo != duoActive) {
             duoActive = duo
+            if (duo) rememberBuiltIn(OverlaySwitch.DUO, false)
             // The one that leaves fades out first
             mainHandler.postDelayed({ onChanged?.invoke() }, if (duo) 0L else RETURN_DELAY_MS)
         }
@@ -211,6 +261,7 @@ object ExternalIsland {
             dismissed = false
             restore()
         } else {
+            rememberBuiltIn(OverlaySwitch.ISLAND, false)
             // Island attaches to its apps again once the built-in one has let go of them
             mainHandler.postDelayed(::pushStatus, HANDOVER_DELAY_MS)
         }

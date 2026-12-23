@@ -9,4 +9,6 @@ oneway interface IIslandClient {
     void showDismissed();
     void onStatusChanged(in Bundle status);
     void onBackdropChanged(int backdrop);
+    void setIslandEnabled(boolean enabled);
+    void setDuoEnabled(boolean enabled);
 }

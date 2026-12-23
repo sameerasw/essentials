@@ -102,6 +102,8 @@ class IslandBridgeService : Service() {
 
         override fun stopBackdrop(): Unit = trusted(Unit) { IslandContrast.stop() }
 
+        override fun reportSwitches(duo: Boolean): Unit = trusted(Unit) { ExternalIsland.reportSwitches(duo) }
+
         override fun setBrightness(value: Float): Boolean =
             trusted(false) { !value.isNaN() && brightness.set(value.coerceIn(0f, 1f)) }
 

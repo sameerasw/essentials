@@ -1,7 +1,7 @@
 package com.sameerasw.island.bridge.api
 
 object IslandBridgeContract {
-    const val VERSION = 3
+    const val VERSION = 4
 
     const val ACTION_BIND = "com.sameerasw.essentials.action.ISLAND_BRIDGE"
     const val ACTION_APPROVE = "com.sameerasw.essentials.action.APPROVE_ISLAND"

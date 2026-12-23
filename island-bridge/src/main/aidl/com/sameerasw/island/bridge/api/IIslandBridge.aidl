@@ -33,4 +33,6 @@ interface IIslandBridge {
     // Reports through onBackdropChanged until stopped. The layer is the caller's own window, which is left out
     oneway void startBackdrop(int displayId, in @nullable SurfaceControl layer, in Rect area);
     oneway void stopBackdrop();
+    // Tells that the client can be switched on and off from here, and whether its Duo is in use
+    oneway void reportSwitches(boolean duo);
 }

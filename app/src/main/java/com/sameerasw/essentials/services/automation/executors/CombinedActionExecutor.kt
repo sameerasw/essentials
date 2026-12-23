@@ -40,6 +40,7 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.bridge.OverlaySwitch
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.controller.CaffeinateController
@@ -644,18 +645,18 @@ object CombinedActionExecutor {
                             Action.OverlayMode.ON -> true
                             Action.OverlayMode.TOGGLE -> !current
                         }
-                    resolve(action.duo, settings.isDuoEnabled())?.let(settings::setDuoEnabled)
-                    resolve(action.island, settings.isIslandEnabled())?.let(settings::setIslandEnabled)
+                    resolve(action.duo, OverlaySwitch.DUO.isOn(settings))?.let { OverlaySwitch.DUO.set(settings, it) }
+                    resolve(action.island, OverlaySwitch.ISLAND.isOn(settings))?.let { OverlaySwitch.ISLAND.set(settings, it) }
                     resolve(action.statusGlance, settings.isStatusGlanceEnabled())?.let(settings::setStatusGlanceEnabled)
                 }
                 is Action.TurnOffBackGesture -> withContext(Dispatchers.IO) { SettingsRepository(context).backGesture.turnOff() }
                 is Action.TurnOnBackGesture -> withContext(Dispatchers.IO) { SettingsRepository(context).backGesture.turnOn() }
-                is Action.TurnOnDuo -> SettingsRepository(context).setDuoEnabled(true)
-                is Action.TurnOffDuo -> SettingsRepository(context).setDuoEnabled(false)
-                is Action.ToggleDuo -> SettingsRepository(context).let { it.setDuoEnabled(!it.isDuoEnabled()) }
-                is Action.TurnOnIsland -> SettingsRepository(context).setIslandEnabled(true)
-                is Action.TurnOffIsland -> SettingsRepository(context).setIslandEnabled(false)
-                is Action.ToggleIsland -> SettingsRepository(context).let { it.setIslandEnabled(!it.isIslandEnabled()) }
+                is Action.TurnOnDuo -> OverlaySwitch.DUO.set(SettingsRepository(context), true)
+                is Action.TurnOffDuo -> OverlaySwitch.DUO.set(SettingsRepository(context), false)
+                is Action.ToggleDuo -> OverlaySwitch.DUO.toggle(SettingsRepository(context))
+                is Action.TurnOnIsland -> OverlaySwitch.ISLAND.set(SettingsRepository(context), true)
+                is Action.TurnOffIsland -> OverlaySwitch.ISLAND.set(SettingsRepository(context), false)
+                is Action.ToggleIsland -> OverlaySwitch.ISLAND.toggle(SettingsRepository(context))
                 is Action.TurnOnStatusGlance -> SettingsRepository(context).setStatusGlanceEnabled(true)
                 is Action.TurnOffStatusGlance -> SettingsRepository(context).setStatusGlanceEnabled(false)
                 is Action.ToggleStatusGlance -> SettingsRepository(context).let { it.setStatusGlanceEnabled(!it.isStatusGlanceEnabled()) }
