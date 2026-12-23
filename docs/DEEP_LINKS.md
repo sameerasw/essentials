@@ -299,6 +299,13 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 - `https://sameerasw.com/essentials/open/island-media/island_media_button_radio`
 - `https://sameerasw.com/essentials/open/island-media/island_media_show_other_actions`
 
+### Island notch
+
+- `https://sameerasw.com/essentials/open/island-notch`
+- `https://sameerasw.com/essentials/open/island-notch/island_bond_edge`
+- `https://sameerasw.com/essentials/open/island-notch/island_bond_scale`
+- `https://sameerasw.com/essentials/open/island-notch/island_always_bond`
+
 ### Island notifications
 
 - `https://sameerasw.com/essentials/open/island-notifications`
@@ -324,8 +331,14 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 - `https://sameerasw.com/essentials/open/island-placement/island_statusbar_aware_width`
 - `https://sameerasw.com/essentials/open/island-placement/island_expanded_scale`
 - `https://sameerasw.com/essentials/open/island-placement/island_carousel_scale`
-- `https://sameerasw.com/essentials/open/island-placement/island_secondary_bubble`
-- `https://sameerasw.com/essentials/open/island-placement/island_move_live_activities`
+
+### Island secondary bubbles
+
+- `https://sameerasw.com/essentials/open/island-secondary-bubbles`
+- `https://sameerasw.com/essentials/open/island-secondary-bubbles/island_secondary_bubble`
+- `https://sameerasw.com/essentials/open/island-secondary-bubbles/island_secondary_bubble_side`
+- `https://sameerasw.com/essentials/open/island-secondary-bubbles/island_secondary_bubbles_count`
+- `https://sameerasw.com/essentials/open/island-secondary-bubbles/island_move_live_activities`
 
 ### Island visuals
 
@@ -336,6 +349,10 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 ### Link actions
 
 - `https://sameerasw.com/essentials/open/link-actions`
+
+### Link shorteners
+
+- `https://sameerasw.com/essentials/open/link-shorteners`
 
 ### Live updates
 

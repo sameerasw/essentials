@@ -2050,7 +2050,7 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
-    <string name="island_secondary_bubble_title">Sekundäre Blase</string>
+    <string name="island_secondary_bubble_title">Sekundäre Blasen</string>
     <string name="island_balance_compact_title">Visuell ausgewogene, kompakte Insel</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Neuronale ausdrucksstarke erweiterte Animationen</string>
@@ -2208,7 +2208,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_section_interactions">Interaktionen</string>
     <string name="island_section_gestures">Gesten</string>
     <string name="island_section_expanded">Erweiterte Insel</string>
-    <string name="island_section_landscape">Querformat </string>
+    <string name="island_section_landscape">Querformat</string>
     <string name="island_section_attachments">Anhänge</string>
     <string name="island_attachments_title">App-Anhänge zulassen</string>
     <string name="island_attachments_info">Verknüpfte Apps können so zusätzliche Inhalte in einem separaten Bereich unterhalb der erweiterten Insel anzeigen, beispielsweise synchronisierte Liedtexte unter dem Mediaplayer. Deaktiviere diese Option, um die angezeigten Inhalte für alle Apps auszublenden. Du kannst die Anzeige auch für einzelne Apps in den Insel-Einstellungen deaktivieren.</string>
@@ -2860,4 +2860,5 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="island_notif_filter_mode_include">Only selected</string>
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Notch</string>
 </resources>

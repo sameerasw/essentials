@@ -1852,7 +1852,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Isla expandida</string>
-    <string name="island_section_landscape">Horizontal y notch</string>
+    <string name="island_section_landscape">Horizontal</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Permitir uniones</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1960,7 +1960,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_navigation_expand_title">Expandir antes de una curva</string>
     <string name="island_navigation_peek_after_expand_title">Mantener de manera compacta</string>
     <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
-    <string name="island_secondary_bubble_title">Burbuja secundaria</string>
+    <string name="island_secondary_bubble_title">Burbujas secundarias</string>
     <string name="island_balance_compact_title">Isla compacta visualmente equilibrada</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Animación expresiva</string>
@@ -2707,4 +2707,5 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_notif_filter_mode_include">Only selected</string>
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Notch</string>
 </resources>

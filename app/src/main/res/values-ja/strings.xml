@@ -1958,7 +1958,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_section_interactions">インタラクション</string>
     <string name="island_section_gestures">ジェスチャー</string>
     <string name="island_section_expanded">展開時の Island</string>
-    <string name="island_section_landscape">横画面とノッチ</string>
+    <string name="island_section_landscape">横画面</string>
     <string name="island_section_attachments">アタッチメント</string>
     <string name="island_attachments_title">アプリのアタッチメントを許可</string>
     <string name="island_attachments_info">接続されたアプリが、展開されたアイランドの下に添付された図形内に、メディアプレーヤーの下に同期された歌詞などの追加コンテンツを表示できるようにします。すべてのアプリの添付ファイルを非表示にするには、これをオフにします。また、アイランドオプションで個々のアプリの添付ファイルをオフにすることもできます。</string>
@@ -2364,7 +2364,7 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_progressive_blur_title">プログレッシブぼかしアニメーション</string>
     <string name="island_section_icon_color">アイコンの色</string>
     <string name="app_colors_custom">カスタム</string>
-    <string name="island_secondary_bubble_title">2つ目のバブル</string>
+    <string name="island_secondary_bubble_title">セカンダリバブル</string>
     <string name="island_section_hiding">非表示</string>
     <string name="island_hide_in_fullscreen_title">全画面で非表示にする</string>
     <string name="island_section_statusbar">ステータスバー</string>
@@ -3155,4 +3155,5 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_notif_filter_mode_include">Only selected</string>
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">ノッチ</string>
 </resources>

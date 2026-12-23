@@ -66,6 +66,14 @@ class DeepLinksTest {
     }
 
     @Test
+    fun oldPlacementLinksOpenTheNewPages() {
+        fun open(key: String) = DeepLinks.parseSegments(listOf(DeepLinks.HOST, "island-placement", key))
+        assertEquals(DeepLinkTarget.Feature("Island secondary bubbles", "island_move_live_activities"), open("island_move_live_activities"))
+        assertEquals(DeepLinkTarget.Feature("Island notch", "island_always_bond"), open("island_always_bond"))
+        assertEquals(DeepLinkTarget.Feature("Island placement", "island_keep_on_landscape"), open("island_keep_on_landscape"))
+    }
+
+    @Test
     fun tabsRoundTrip() {
         DIYTabs.entries.forEach { tab ->
             assertEquals(

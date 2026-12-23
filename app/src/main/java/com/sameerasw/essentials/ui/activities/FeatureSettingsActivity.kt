@@ -116,7 +116,11 @@ import com.sameerasw.essentials.ui.features.display.IslandInteractionsSettingsUI
 import com.sameerasw.essentials.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.IslandMediaSettingsUI
 import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_NOTCH_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.IslandNotchSettingsUI
+import com.sameerasw.essentials.ui.features.display.IslandSecondaryBubblesSettingsUI
 import com.sameerasw.essentials.ui.features.display.ISLAND_SUB_PAGE_IDS
 import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.IslandBehaviorSettingsUI
@@ -1441,6 +1445,22 @@ private fun FeatureSettingsContent(
 
                             ISLAND_PLACEMENT_FEATURE_ID -> {
                                 IslandPlacementSettingsUI(
+                                    viewModel = viewModel,
+                                    modifier = Modifier.padding(top = 16.dp),
+                                    highlightSetting = highlightSetting,
+                                )
+                            }
+
+                            ISLAND_SECONDARY_BUBBLES_FEATURE_ID -> {
+                                IslandSecondaryBubblesSettingsUI(
+                                    viewModel = viewModel,
+                                    modifier = Modifier.padding(top = 16.dp),
+                                    highlightSetting = highlightSetting,
+                                )
+                            }
+
+                            ISLAND_NOTCH_FEATURE_ID -> {
+                                IslandNotchSettingsUI(
                                     viewModel = viewModel,
                                     modifier = Modifier.padding(top = 16.dp),
                                     highlightSetting = highlightSetting,

@@ -15,7 +15,9 @@ import com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_NOTCH_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
 import android.content.Context
 import android.content.Intent
@@ -1015,15 +1017,82 @@ object FeatureRegistry {
                             R.string.island_carousel_scale_title,
                             "island_carousel_scale",
                         ),
+                    ),
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = true
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) {}
+            },
+            object : Feature(
+                id = ISLAND_SECONDARY_BUBBLES_FEATURE_ID,
+                title = R.string.island_secondary_bubble_title,
+                iconRes = R.drawable.rounded_bubble_24,
+                category = R.string.cat_interface,
+                description = R.string.island_secondary_bubble_title,
+                showToggle = false,
+                parentFeatureId = "Island",
+                isVisibleInMain = false,
+                searchableSettings =
+                    listOf(
                         SearchSetting(
                             R.string.island_secondary_bubble_title,
-                            R.string.island_section_placement,
+                            R.string.island_secondary_bubble_title,
                             "island_secondary_bubble",
+                        ),
+                        SearchSetting(
+                            R.string.island_secondary_bubble_side_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_secondary_bubble_side",
+                        ),
+                        SearchSetting(
+                            R.string.island_secondary_bubbles_count_title,
+                            R.string.island_secondary_bubble_title,
+                            "island_secondary_bubbles_count",
                         ),
                         SearchSetting(
                             R.string.island_move_live_activities_search_title,
                             R.string.island_secondary_bubble_title,
                             "island_move_live_activities",
+                        ),
+                    ),
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = true
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) {}
+            },
+            object : Feature(
+                id = ISLAND_NOTCH_FEATURE_ID,
+                title = R.string.island_section_notch,
+                iconRes = R.drawable.rounded_arrow_drop_down_24,
+                category = R.string.cat_interface,
+                description = R.string.island_section_notch,
+                showToggle = false,
+                parentFeatureId = "Island",
+                isVisibleInMain = false,
+                searchableSettings =
+                    listOf(
+                        SearchSetting(
+                            R.string.island_bond_edge_title,
+                            R.string.island_section_notch,
+                            "island_bond_edge",
+                        ),
+                        SearchSetting(
+                            R.string.island_bond_scale_title,
+                            R.string.island_section_notch,
+                            "island_bond_scale",
+                        ),
+                        SearchSetting(
+                            R.string.island_always_bond_title,
+                            R.string.island_section_notch,
+                            "island_always_bond",
                         ),
                     ),
             ) {
