@@ -24,6 +24,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,7 +50,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Card
@@ -149,6 +149,7 @@ private data class LinkActionItem(
     val titleRes: Int,
     val iconRes: Int,
     val onClick: () -> Unit,
+    val onMore: (() -> Unit)? = null,
 )
 
 private const val TAG = "LinkPickerScreen"
@@ -541,6 +542,15 @@ fun LinkPickerScreen(
                             }
                         }
 
+                        val shorten: (Boolean) -> Unit = { direct ->
+                            val pkg = LinkShortenerApps.defaultPackage(context, shortenerApps)
+                            if (pkg != null && LinkShortenerApps.send(context, pkg, currentUri.toString(), direct)) {
+                                onFinish()
+                            } else {
+                                showShortenSheet = true
+                            }
+                        }
+
                         val actionItems = remember(isFloatingSupported, isMacConnected) {
                             listOfNotNull(
                                 if (isMacConnected) {
@@ -639,14 +649,8 @@ fun LinkPickerScreen(
                                     LinkActionItem(
                                         titleRes = R.string.shorten_root_button,
                                         iconRes = R.drawable.rounded_smart_button_24,
-                                        onClick = {
-                                            val pkg = LinkShortenerApps.defaultPackage(context, shortenerApps)
-                                            if (pkg != null && LinkShortenerApps.send(context, pkg, currentUri.toString())) {
-                                                onFinish()
-                                            } else {
-                                                showShortenSheet = true
-                                            }
-                                        },
+                                        onClick = { shorten(true) },
+                                        onMore = { shorten(false) },
                                     )
                                 } else null,
                                 LinkActionItem(
@@ -659,93 +663,119 @@ fun LinkPickerScreen(
                             )
                         }
 
-                        val actionCarouselState = rememberCarouselState { actionItems.size }
-                        HorizontalMultiBrowseCarousel(
-                            state = actionCarouselState,
-                            preferredItemWidth = 110.dp,
-                            itemSpacing = 4.dp,
+                        Row(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
-                                    .height(44.dp),
-                        ) { index ->
-                            val action = actionItems[index]
-                            Box(modifier = Modifier.fillMaxSize()) {
-                                Surface(
-                                    onClick = {
-                                        HapticUtil.performVirtualKeyHaptic(view)
-                                        action.onClick()
-                                    },
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = MaterialTheme.colorScheme.surfaceBright,
-                                    modifier = Modifier.fillMaxSize().maskClip(RoundedCornerShape(16.dp)),
-                                ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.Center,
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(id = action.iconRes),
-                                            contentDescription = null,
-                                            modifier = Modifier.size(18.dp),
-                                            tint = MaterialTheme.colorScheme.onSurface,
-                                        )
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        TranslatableText(
-                                            stringResId = action.titleRes,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1,
-                                        )
-                                    }
-                                }
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            actionItems.forEach { action ->
+                                Box {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Surface(
+                                            onClick = {
+                                                HapticUtil.performVirtualKeyHaptic(view)
+                                                action.onClick()
+                                            },
+                                            shape =
+                                                if (action.onMore != null) {
+                                                    RoundedCornerShape(16.dp, 4.dp, 4.dp, 16.dp)
+                                                } else {
+                                                    RoundedCornerShape(16.dp)
+                                                },
+                                            color = MaterialTheme.colorScheme.surfaceBright,
+                                            modifier = Modifier.height(56.dp),
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 20.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(id = action.iconRes),
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(20.dp),
+                                                    tint = MaterialTheme.colorScheme.onSurface,
+                                                )
+                                                TranslatableText(
+                                                    stringResId = action.titleRes,
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    maxLines = 1,
+                                                )
+                                            }
+                                        }
 
-                                if (action.titleRes == R.string.label_settings) {
-                                    SegmentedDropdownMenu(
-                                        expanded = showSettingsMenu,
-                                        onDismissRequest = { showSettingsMenu = false },
-                                    ) {
-                                        SegmentedDropdownMenuItem(
-                                            text = { TranslatableText(stringResId = R.string.link_preview_show_preview) },
-                                            onClick = {
-                                                val next = !isLinkPreviewEnabled
-                                                isLinkPreviewEnabled = next
-                                                settingsRepository.setLinkPreviewEnabled(next)
-                                            },
-                                            trailingIcon = {
-                                                Switch(
-                                                    checked = isLinkPreviewEnabled,
-                                                    onCheckedChange = { checked ->
-                                                        HapticUtil.performVirtualKeyHaptic(view)
-                                                        isLinkPreviewEnabled = checked
-                                                        settingsRepository.setLinkPreviewEnabled(checked)
-                                                    },
-                                                )
-                                            },
-                                        )
-                                        SegmentedDropdownMenuItem(
-                                            text = { TranslatableText(stringResId = R.string.link_preview_show_images) },
-                                            onClick = {
-                                                if (isLinkPreviewEnabled) {
-                                                    val next = !isLinkPreviewImagesEnabled
-                                                    isLinkPreviewImagesEnabled = next
-                                                    settingsRepository.setLinkPreviewImagesEnabled(next)
+                                        action.onMore?.let { onMore ->
+                                            Surface(
+                                                onClick = {
+                                                    HapticUtil.performVirtualKeyHaptic(view)
+                                                    onMore()
+                                                },
+                                                shape = RoundedCornerShape(4.dp, 16.dp, 16.dp, 4.dp),
+                                                color = MaterialTheme.colorScheme.surfaceBright,
+                                                modifier = Modifier.size(width = 48.dp, height = 56.dp),
+                                            ) {
+                                                Box(contentAlignment = Alignment.Center) {
+                                                    Icon(
+                                                        painter = painterResource(id = R.drawable.rounded_chevron_right_24),
+                                                        contentDescription = stringResource(R.string.content_desc_more_options),
+                                                        modifier = Modifier.size(20.dp),
+                                                        tint = MaterialTheme.colorScheme.onSurface,
+                                                    )
                                                 }
-                                            },
-                                            enabled = isLinkPreviewEnabled,
-                                            trailingIcon = {
-                                                Switch(
-                                                    checked = isLinkPreviewImagesEnabled,
-                                                    enabled = isLinkPreviewEnabled,
-                                                    onCheckedChange = { checked ->
-                                                        HapticUtil.performVirtualKeyHaptic(view)
-                                                        isLinkPreviewImagesEnabled = checked
-                                                        settingsRepository.setLinkPreviewImagesEnabled(checked)
-                                                    },
-                                                )
-                                            },
-                                        )
+                                            }
+                                        }
+                                    }
+
+                                    if (action.titleRes == R.string.label_settings) {
+                                        SegmentedDropdownMenu(
+                                            expanded = showSettingsMenu,
+                                            onDismissRequest = { showSettingsMenu = false },
+                                        ) {
+                                            SegmentedDropdownMenuItem(
+                                                text = { TranslatableText(stringResId = R.string.link_preview_show_preview) },
+                                                onClick = {
+                                                    val next = !isLinkPreviewEnabled
+                                                    isLinkPreviewEnabled = next
+                                                    settingsRepository.setLinkPreviewEnabled(next)
+                                                },
+                                                trailingIcon = {
+                                                    Switch(
+                                                        checked = isLinkPreviewEnabled,
+                                                        onCheckedChange = { checked ->
+                                                            HapticUtil.performVirtualKeyHaptic(view)
+                                                            isLinkPreviewEnabled = checked
+                                                            settingsRepository.setLinkPreviewEnabled(checked)
+                                                        },
+                                                    )
+                                                },
+                                            )
+                                            SegmentedDropdownMenuItem(
+                                                text = { TranslatableText(stringResId = R.string.link_preview_show_images) },
+                                                onClick = {
+                                                    if (isLinkPreviewEnabled) {
+                                                        val next = !isLinkPreviewImagesEnabled
+                                                        isLinkPreviewImagesEnabled = next
+                                                        settingsRepository.setLinkPreviewImagesEnabled(next)
+                                                    }
+                                                },
+                                                enabled = isLinkPreviewEnabled,
+                                                trailingIcon = {
+                                                    Switch(
+                                                        checked = isLinkPreviewImagesEnabled,
+                                                        enabled = isLinkPreviewEnabled,
+                                                        onCheckedChange = { checked ->
+                                                            HapticUtil.performVirtualKeyHaptic(view)
+                                                            isLinkPreviewImagesEnabled = checked
+                                                            settingsRepository.setLinkPreviewImagesEnabled(checked)
+                                                        },
+                                                    )
+                                                },
+                                            )
+                                        }
                                     }
                                 }
                             }
