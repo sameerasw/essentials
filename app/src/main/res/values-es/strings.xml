@@ -785,10 +785,18 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="about_desc_essentials_on_display">Essentials On Display muestra una superposición de Now Playing en tu pantalla de bloqueo cuando hay música en reproducción y cambia el estado de la reproducción. \n\nSi tu dispositivo no admite superposiciones sobre el AOD, puedes usar el salvapantallas Ambience añadido en los ajustes de Android como alternativa mientras el dispositivo está cargando.</string>
     <string name="about_desc_notification_lighting">Iluminación de notificaciones añade un hermoso efecto de iluminación en los bordes cuando recibes notificaciones.\n\nPuedes personalizar el estilo de la animación, los colores y el comportamiento. Funciona incluso cuando la pantalla está apagada (dependiendo del OEM) o por encima de la aplicación que estés usando. Elige las aplicaciones, la prioridad de las notificaciones o el comportamiento que debería activar el efecto desde los controles disponibles. Si tu OEM no admite superposiciones sobre la pantalla AOD, usa la opción de Pantalla ambiente que se encuentra más abajo.</string>
     <string name="about_desc_screen_off_widget">Apaga la pantalla fácilmente con un toque en un widget transparente y redimensionable que no añade iconos ni desordena tu pantalla de inicio.</string>
-    <string name="about_desc_statusbar_icons">Take full control over your status bar.\n\nHide individual icons like WiFi, Bluetooth, or cellular data, hide all system or notification icons at once, or only hide system icons while the device is locked. Smart visibility can hide mobile data automatically when WiFi is connected or in certain modes.\n\nYou can also show seconds in the clock, change its position or hide it, show the battery percentage, hide the camera and microphone chips, or hide the entire status bar. Some advanced flags need Shizuku or Root.\n\nThese are AOSP controls, so your device OS might not respect all of them.</string>
+    <string name="about_desc_statusbar_icons">Toma el control total de tu barra de estado. 
+
+Oculta iconos individuales como WiFi, Bluetooth o datos móviles, oculta todos los iconos del sistema o de notificaciones a la vez, o oculta solo los iconos del sistema mientras el dispositivo está bloqueado. La visibilidad inteligente puede ocultar datos móviles automáticamente cuando el WiFi está conectado o en ciertos modos. 
+
+También puedes mostrar segundos en el reloj, cambiar su posición o ocultarlo, mostrar el porcentaje de batería, ocultar los chips de cámara y micrófono, o ocultar toda la barra de estado. Algunas banderas avanzadas necesitan Shizuku o Root
+
+Estos son controles AOSP, así que el sistema operativo de tu dispositivo puede que no los respete todos.</string>
     <string name="about_desc_caffeinate">Cafeína evita que la pantalla se apague automáticamente.\n\nMantiene la pantalla activa durante un tiempo específico o indefinidamente. Útil cuando lees artículos largos o sigues una receta.</string>
     <string name="about_desc_maps_power_saving">Obtén el modo de ahorro de energía exclusivo de Google Maps para la serie Pixel 10, con un fondo totalmente negro minimalista que se muestra sobre tu pantalla de bloqueo en cualquier dispositivo Android. Inicia una sesión de navegación, apaga la pantalla y vuelve a encenderla.</string>
-    <string name="about_desc_flashlight_pulse">Pulse the flashlight when you receive a notification.\n\nOn devices with hardware support for flashlight dimming, the pulse is smoothly animated.</string>
+    <string name="about_desc_flashlight_pulse">Da destellos la linterna cuando recibas una notificación. 
+
+En dispositivos con soporte de hardware para la atenuación de linternas, el pulso se anima de forma fluida.</string>
     <string name="about_desc_snooze_notifications">Posponer notificaciones del sistema molestas y persistentes que no se pueden modificar por defecto. \n\nEspera a que llegue la notificación y luego entra en esta función, donde aparecerá el canal de notificación correspondiente. Selecciónalo para posponerlo la próxima vez.\n\nCualquier notificación pospuesta seguirá estando disponible en tu historial de notificaciones en Android.</string>
     <string name="about_desc_quick_settings_tiles">Añade mosaicos personalizados a tu panel de Ajustes rápidos.\n\nMantén pulsado cualquiera de ellos para saber qué hace.</string>
     <string name="about_desc_button_remap">Reasigna los botones físicos de tu dispositivo para realizar diferentes acciones y accesos directos.\n\nPersonaliza lo que ocurre cuando mantienes pulsados los botones de volumen bajo ciertas condiciones. \n\nAlgunos comportamientos, como el apagado de pantalla o los controles de la linterna, pueden depender del OEM y no funcionar en todos los dispositivos como se espera. Algunos casos pueden solucionarse usando permisos de Shizuku, pero es posible que no ofrezcan la misma experiencia debido a cómo están implementados.</string>
@@ -833,7 +841,11 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="about_desc_bubbles">Activa/desactiva las burbujas flotantes de notificaciones.\n\nActiva o desactiva rápidamente el ajuste del sistema para las burbujas de conversación.</string>
     <string name="about_desc_sensitive_content">Oculta el contenido sensible en la pantalla de bloqueo\n\nActiva o desactiva si el contenido de las notificaciones se muestra u oculta cuando el dispositivo está bloqueado.</string>
     <string name="about_desc_tap_to_wake">Activar/desactivar la función de tocar para activar.\n\nPermite activar o desactivar la opción de encender la pantalla con un toque.</string>
-    <string name="about_desc_aod">Control the Always On Display from one place. Turn it on or off, and quickly check the time, notifications and other info at a glance while the screen is off.\n\nYou can also force it to turn off when there are no notifications, and show your wallpaper behind the clock using an overlay.\n\nWriting secure settings permission is required to toggle it, and accessibility is needed for the force turn off option.</string>
+    <string name="about_desc_aod">Controla la pantalla Always On desde un solo lugar. Enciéndela o apágala y comprueba rápidamente la hora, las notificaciones y otra información de un vistazo mientras la pantalla está apagada. 
+
+También puedes forzar que se apague cuando no haya notificaciones, y mostrar tu fondo de pantalla detrás del reloj usando una superposición. 
+
+Se requiere permiso para escribir la configuración segura para activarlo, y la accesibilidad es necesaria para la opción de desactivar forzadamente. </string>
     <string name="about_desc_notification_glance">Controla automáticamente tu Pantalla siempre activa según tus notificaciones. 
 Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla siempre activa permanecerá encendida hasta que descartes la notificación, asegurando que no te pierdas información importante sin gastar batería cuando no hay avisos.</string>
     <string name="about_desc_mono_audio">Combina los canales de audio en mono.\n\nÚtil cuando usas un solo auricular o con fines de accesibilidad.</string>
@@ -1728,7 +1740,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="duo_show_media_title">Reproduccion de medios</string>
     <string name="duo_show_progress_title">Progreso de notificaciones</string>
     <string name="duo_show_flashlight_title">Linterna</string>
-    <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_match_island_colors_title">Combinar con los colores de la isla</string>
     <string name="duo_adaptive_contrast_title">Contraste adaptativo</string>
     <string name="duo_adaptive_contrast_info">El anillo Duo normalmente sigue el tema claro u oscuro del sistema, así que puede confundirse con la app que hay detrás. El contraste adaptativo elige claro u oscuro según lo que realmente hay detrás del anillo.\n\nAndroid solo mide el brillo medio de esa zona, como hace con la barra de navegación. No se toma ninguna captura y ningún contenido de la pantalla llega a la app.\n\nRequiere Android 12 o posterior con Shizuku, Porter o root (no Dhizuku). Se actualiza como máximo una vez por segundo, se pausa con la pantalla apagada y no tiene efecto con un contorno Duo activado.</string>
     <string name="duo_material_you_title">Usar colores Material You</string>
@@ -1852,7 +1864,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Isla expandida</string>
-    <string name="island_section_landscape">Horizontal</string>
+    <string name="island_section_landscape">Horizontal y notch</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Permitir uniones</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1925,7 +1937,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="status_glance_hide_when_locked_desc">Ocultar el chip mientras el dispositivo está bloqueado. </string>
     <string name="duo_tap_for_brief_title">Ver Actividades</string>
     <string name="duo_dot_size_title">Tamaño del punto de estado</string>
-    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_title">Contorno</string>
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
     <string name="duo_arc_thickness_title">Grosor del Anillo</string>
@@ -1960,7 +1972,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_navigation_expand_title">Expandir antes de una curva</string>
     <string name="island_navigation_peek_after_expand_title">Mantener de manera compacta</string>
     <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
-    <string name="island_secondary_bubble_title">Burbujas secundarias</string>
+    <string name="island_secondary_bubble_title">Burbuja secundaria</string>
     <string name="island_balance_compact_title">Isla compacta visualmente equilibrada</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Animación expresiva</string>
@@ -2574,13 +2586,13 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="app_sort_name">Nombre</string>
     <string name="app_sort_install_time">Fecha de instalación</string>
     <string name="feat_live_updates_desc">Tu informacion en una tarjeta de la barra de estado</string>
-    <string name="feat_media_chip_title">Media chip</string>
-    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
-    <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
-    <string name="media_chip_new_track">New track</string>
+    <string name="feat_media_chip_title">Chip multimedia</string>
+    <string name="feat_media_chip_desc">Mostrar la aplicación y el seguimiento en un chip del sistema cuando se reproduce contenido multimedia</string>
+    <string name="about_desc_media_chip">Muestra un chip del sistema con el icono de la app y la pista cuando el contenido se inicia, cambia o reanuda. Esta es una función muy experimental construida alrededor de un pop de sistema muy estricto, así que la redacción es fija y puede comportarse de forma diferente entre dispositivos y versiones de Android. Requiere Shizuku.</string>
+    <string name="media_chip_new_track">Nueva pista</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>
-    <string name="media_chip_undo">Undo</string>
+    <string name="media_chip_undo">Pausar</string>
     <string name="live_updates_enable_title">Habilitar Actualizaciones en vivo</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
@@ -2598,7 +2610,7 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="live_updates_media_chip_liked">Liked</string>
     <string name="live_updates_starlink_only_offline_title">Solo mostrar cuando esta inactivo</string>
     <string name="live_updates_marquee_title">Desplazamiento del texto largo de la tarjeta</string>
-    <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
+    <string name="hide_clock_on_launcher_title">Ocultar tiempo en el launcher</string>
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
@@ -2725,4 +2737,13 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="island_enable_title">Habilitar Isla</string>
+    <string name="island_notif_filter_apps_desc">Solo mostrar notificaciones de las apps que selecciones</string>
+    <string name="app_colors_card_title">Establecer colores personalizados</string>
+    <string name="app_colors_card_desc">Anular el color elegido para cada aplicación</string>
+    <string name="island_travel_resume">Resumir</string>
+    <string name="sound_mode_shizuku_info">Debido a las limitaciones de AOSP, Android trata el modo silencioso como DND (No Molestar). Pero con Shizuku podemos anularlo. Usará Shizuku dinámicamente si está disponible o volverá al modo DND normal.</string>
+    <string name="about_desc_app_volume">Reduce el volumen de audio de una app por sí solo, sin cambiar el volumen multimedia para todo lo demás. Elige un nivel para cada app y se aplica cada vez que esa app reproduce sonido, incluso en segundo plano. 
+
+Los niveles solo pueden bajar desde el volumen normal, nunca por encima de él. Algunos juegos y aplicaciones de audio de baja latencia pueden ignorar el nivel. Shizuku debe estar funcionando para que se apliquen nuevos niveles, así que inícialo de nuevo tras reiniciarlo.</string>
 </resources>
