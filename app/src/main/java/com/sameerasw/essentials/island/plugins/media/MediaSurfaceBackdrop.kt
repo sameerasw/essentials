@@ -1,6 +1,5 @@
 package com.sameerasw.essentials.island.plugins.media
 
-import android.graphics.BlurMaskFilter
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.toArgb
@@ -45,6 +44,7 @@ import com.sameerasw.essentials.island.plugins.media.particles.MediaVisualGeomet
 import kotlin.math.max
 import kotlin.math.min
 import com.sameerasw.essentials.island.ui.MovingGlowLink
+import com.sameerasw.essentials.island.ui.SoftRoundRect
 import com.sameerasw.essentials.island.ui.drawMovingGlow
 import com.sameerasw.essentials.island.ui.movingGlowFrame
 import com.sameerasw.essentials.island.ui.rememberMovingGlowClock
@@ -62,27 +62,18 @@ private fun surfaceGradient(rect: Rect, camera: MediaCameraGeometry?, clearance:
     return SurfaceGradient(camera?.center ?: Offset(rect.center.x, rect.top + rect.height * 0.175f), radiusX, radiusY, stops)
 }
 
-private class GlowLayer {
-    val path = android.graphics.Path().apply { fillType = android.graphics.Path.FillType.EVEN_ODD }
-    val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    var maskRadius = -1f
-}
-
 private fun cornerRadii(top: Float, bottom: Float) = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom)
 
-private fun DrawScope.innerGlow(layer: GlowLayer, rect: Rect, corner: Float, bottomCorner: Float, color: Color, radius: Float, spread: Float, dy: Float) {
-    val innerCorner = (corner - spread).coerceAtLeast(0f)
-    val innerBottom = (bottomCorner - spread).coerceAtLeast(0f)
-    val reach = radius * 2f + abs(dy) + spread
-    layer.path.rewind()
-    layer.path.addRect(rect.left - reach, rect.top - reach, rect.right + reach, rect.bottom + reach, android.graphics.Path.Direction.CW)
-    layer.path.addRoundRect(rect.left + spread, rect.top + spread + dy, rect.right - spread, rect.bottom - spread + dy, cornerRadii(innerCorner, innerBottom), android.graphics.Path.Direction.CW)
-    if (layer.maskRadius != radius) {
-        layer.maskRadius = radius
-        layer.paint.maskFilter = if (radius > 0f) BlurMaskFilter(radius / 2f, BlurMaskFilter.Blur.NORMAL) else null
-    }
-    layer.paint.color = color.toArgb()
-    drawContext.canvas.nativeCanvas.drawPath(layer.path, layer.paint)
+private fun DrawScope.innerGlow(rect: Rect, corner: Float, bottomCorner: Float, color: Color, radius: Float, spread: Float, dy: Float) {
+    SoftRoundRect.drawAround(
+        drawContext.canvas.nativeCanvas,
+        rect.left + spread, rect.top + spread + dy, rect.right - spread, rect.bottom - spread + dy,
+        topCorner = (corner - spread).coerceAtLeast(0f),
+        bottomCorner = (bottomCorner - spread).coerceAtLeast(0f),
+        blur = radius / 2f,
+        reach = radius * 2f + abs(dy) + spread * 2f,
+        color = color.toArgb(),
+    )
 }
 
 private val MovingGlowBand = 110.dp
@@ -112,8 +103,6 @@ fun MediaSurface(
     val glowSourceState = rememberUpdatedState(glowSource.takeIf { moving })
     val glowClock = rememberMovingGlowClock(moving)
     val hsv = remember { FloatArray(3) }
-    val softGlow = remember { GlowLayer() }
-    val rimGlow = remember { GlowLayer() }
     val cardPath = remember { Path() }
     val blurModifier = if (!transparent || !progressiveBlur) Modifier else Modifier.blur {
         edgeTreatment = if (geometry != null) BlurredEdgeTreatment.Unbounded else BlurredEdgeTreatment.Rectangle
@@ -223,9 +212,9 @@ fun MediaSurface(
                                     hsv = hsv,
                                 )
                             } else {
-                                innerGlow(softGlow, rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.6f * glowIntensity * tame).coerceAtMost(1f)), radius, 4.dp.toPx(), dy)
+                                innerGlow(rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.6f * glowIntensity * tame).coerceAtMost(1f)), radius, 4.dp.toPx(), dy)
                             }
-                            innerGlow(rimGlow, rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.5f * glowIntensity * tame).coerceAtMost(1f)), 3.dp.toPx(), 0f, 0f)
+                            innerGlow(rect, cornerPx, bottomPx, accentColor.copy(alpha = (0.5f * glowIntensity * tame).coerceAtMost(1f)), 3.dp.toPx(), 0f, 0f)
                         }
                     },
             )

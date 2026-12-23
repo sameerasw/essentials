@@ -14,8 +14,10 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.core.graphics.ColorUtils
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.ui.ShadowBlurCache
+import com.sameerasw.essentials.island.ui.SHADOW_BLUR_SCALE
+import com.sameerasw.essentials.island.ui.SoftRoundRect
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
@@ -126,8 +128,6 @@ class DuoOverlayView(context: Context) : View(context) {
     var shadowColor: Int = Color.BLACK
     var islandShadowWhen: String? = null
 
-    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-    private val shadowFilter = ShadowBlurCache()
     private val shadowHole = Path()
     private val islandShadowPath = Path()
 
@@ -1755,10 +1755,15 @@ class DuoOverlayView(context: Context) : View(context) {
         // Where the island casts its own shadow it covers its whole reach, so the two never stack
         val reach = if (islandCastsShadow()) shadowBlurPx + shadowSpreadPx + abs(shadowOffsetYPx) else 0f
         if (buildIslandPath(islandShadowPath, -reach)) clipOut(canvas, islandShadowPath)
-        shadowPaint.color = shadowColor
-        shadowPaint.alpha = alpha
-        shadowPaint.maskFilter = shadowFilter.filter(shadowBlurPx)
-        canvas.drawCircle(cx, cy + shadowOffsetYPx, radius + shadowSpreadPx, shadowPaint)
+        val cast = radius + shadowSpreadPx
+        val castY = cy + shadowOffsetYPx
+        SoftRoundRect.draw(
+            canvas,
+            cx - cast, castY - cast, cx + cast, castY + cast,
+            corner = cast,
+            blur = shadowBlurPx * SHADOW_BLUR_SCALE,
+            color = ColorUtils.setAlphaComponent(shadowColor, alpha),
+        )
         canvas.restore()
     }
 

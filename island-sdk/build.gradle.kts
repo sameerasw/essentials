@@ -24,4 +24,5 @@ android {
 
 dependencies {
     implementation(libs.gson)
+    testImplementation("junit:junit:4.13.2")
 }

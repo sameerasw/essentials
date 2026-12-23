@@ -116,7 +116,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
-import android.graphics.BlurMaskFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -331,14 +330,8 @@ private fun IslandRootContent(
     }
 
     val pulseAccent = state.items[state.focusedKey]?.accent
-    val pulsePaint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG) }
-    val pulseBlur = remember(spec.pulseBlur, density) {
-        with(density) { spec.pulseBlur.toPx() }.takeIf { it > 0f }?.let { BlurMaskFilter(it * 0.866f, BlurMaskFilter.Blur.NORMAL) }
-    }
     val compactOutline = state.items[MediaPlugin.ITEM_KEY]?.accent
         ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.let { it.outlineAccent ?: it.accent } }
-    val shadowPaint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG) }
-    val shadowBlurCache = remember { ShadowBlurCache() }
     val shadowFactor = animateFloatAsState(
         when {
             !spec.shadow -> 0f
@@ -1801,10 +1794,12 @@ private fun IslandRootContent(
                     val spread = spec.shadowSpread.toPx() * bloom
                     val dy = spec.shadowOffsetY.toPx() * bloom
                     val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx) + spread
-                    shadowPaint.color = shadowAccent.copy(alpha = spec.shadowOpacity * shown).toArgb()
-                    shadowPaint.maskFilter = shadowBlurCache.filter(spec.shadowBlur.toPx() * bloom)
-                    drawContext.canvas.nativeCanvas.drawRoundRect(
-                        -spread, -spread + dy, size.width + spread, size.height + spread + dy, r, r, shadowPaint,
+                    SoftRoundRect.draw(
+                        drawContext.canvas.nativeCanvas,
+                        -spread, -spread + dy, size.width + spread, size.height + spread + dy,
+                        corner = r,
+                        blur = spec.shadowBlur.toPx() * bloom * SHADOW_BLUR_SCALE,
+                        color = shadowAccent.copy(alpha = spec.shadowOpacity * shown).toArgb(),
                     )
                 }
                 .drawBehind {
@@ -1815,11 +1810,13 @@ private fun IslandRootContent(
                     val spread = spec.pulseSpread.toPx()
                     val dy = spec.pulseOffsetY.toPx()
                     val r = surfaceCornerPx(size.height, compactHeightPx, expandedCornerPx) + spread
-                    pulsePaint.color = shadowColor.copy(alpha = spec.pulseOpacity * p).toArgb()
-                    pulsePaint.maskFilter = pulseBlur
                     val reach = if (effectP > 0f) size.width * sweep.value else size.width
-                    drawContext.canvas.nativeCanvas.drawRoundRect(
-                        -spread, -spread + dy, reach + spread, size.height + spread + dy, r, r, pulsePaint,
+                    SoftRoundRect.draw(
+                        drawContext.canvas.nativeCanvas,
+                        -spread, -spread + dy, reach + spread, size.height + spread + dy,
+                        corner = r,
+                        blur = spec.pulseBlur.toPx() * SHADOW_BLUR_SCALE,
+                        color = shadowColor.copy(alpha = spec.pulseOpacity * p).toArgb(),
                     )
                 }
                 .liquidNecks(liquidField)

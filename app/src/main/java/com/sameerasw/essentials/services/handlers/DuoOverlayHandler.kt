@@ -53,6 +53,7 @@ import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.ActiveNotificationAlert
 import com.sameerasw.essentials.domain.model.AppSelection
@@ -533,7 +534,7 @@ class DuoOverlayHandler(
     }
 
     fun updateState() {
-        if (!settingsRepository.isDuoEnabled()) {
+        if (!settingsRepository.isDuoEnabled() || ExternalIsland.duoActive) {
             removeOverlay()
             return
         }

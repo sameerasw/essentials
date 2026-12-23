@@ -1,0 +1,1 @@
+-keep class com.sameerasw.island.bridge.api.** { *; }

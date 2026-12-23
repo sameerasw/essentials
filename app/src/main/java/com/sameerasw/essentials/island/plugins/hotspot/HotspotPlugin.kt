@@ -2,16 +2,11 @@ package com.sameerasw.essentials.island.plugins.hotspot
 
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
-import android.app.usage.NetworkStats
-import android.app.usage.NetworkStatsManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.net.ConnectivityManager
-import android.net.wifi.WifiManager
 import android.text.format.Formatter
-import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -42,22 +37,18 @@ import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.components.IslandIcon
-import com.sameerasw.essentials.utils.PermissionUtils
-import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.HotspotReader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 class HotspotPlugin : BaseIslandPlugin() {
     override val id = "hotspot"
 
     override val settingKeys = setOf(SettingsRepository.KEY_ISLAND_SHOW_HOTSPOT)
 
-    private val stats by lazy { context.getSystemService(NetworkStatsManager::class.java) }
-    private val wifi by lazy { context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager }
     private var enabled = false
     private var windowStart = 0L
     private var baseline: Long? = null
@@ -76,7 +67,7 @@ class HotspotPlugin : BaseIslandPlugin() {
             context.registerReceiver(receiver, IntentFilter(ACTION_AP_STATE))
         } catch (_: Exception) {
         }
-        setEnabled(readApEnabled())
+        setEnabled(HotspotReader.isEnabled(context))
     }
 
     override fun onStop() {
@@ -120,49 +111,14 @@ class HotspotPlugin : BaseIslandPlugin() {
 
     private suspend fun poll() {
         while (true) {
-            val total = withContext(Dispatchers.IO) { readTetheredBytes() }
-            val count = withContext(Dispatchers.IO) { readClientCount() }
+            val total = withContext(Dispatchers.IO) { HotspotReader.tetheredBytes(context, windowStart) }
+            val count = withContext(Dispatchers.IO) { HotspotReader.clientCount(context) }
             if (ctx == null || !enabled) return
             if (total != null && baseline == null) baseline = total
             bytes = total?.let { (it - (baseline ?: it)).coerceAtLeast(0L) }
             clients = count
             render()
             delay(POLL_MS)
-        }
-    }
-
-    private fun readApEnabled(): Boolean = try {
-        HiddenApiBypass.invoke(WifiManager::class.java, wifi, "isWifiApEnabled") as? Boolean ?: false
-    } catch (_: Exception) {
-        false
-    }
-
-    private fun readClientCount(): Int? {
-        val c = ctx?.service ?: return null
-        if (!ShellUtils.isAvailable(c) || !ShellUtils.hasPermission(c)) return null
-        val dump = ShellUtils.runCommandWithOutput(c, "dumpsys tethering", notifyOnError = false) ?: return null
-        return TetheringDump.clientCount(dump)
-    }
-
-    private fun readTetheredBytes(): Long? {
-        if (!PermissionUtils.hasUsageStatsPermission(context)) return null
-        return try {
-            val now = System.currentTimeMillis()
-            // Mobile covers the usual case; Wi-Fi covers Pixels sharing a Wi-Fi connection.
-            listOf(ConnectivityManager.TYPE_MOBILE, ConnectivityManager.TYPE_WIFI).sumOf { type ->
-                stats.queryDetailsForUid(type, null, windowStart, now, NetworkStats.Bucket.UID_TETHERING).use { s ->
-                    val bucket = NetworkStats.Bucket()
-                    var total = 0L
-                    while (s.hasNextBucket()) {
-                        s.getNextBucket(bucket)
-                        total += bucket.rxBytes + bucket.txBytes
-                    }
-                    total
-                }
-            }
-        } catch (e: Exception) {
-            Log.d(TAG, "Tethered bytes query failed", e)
-            null
         }
     }
 
@@ -196,7 +152,6 @@ class HotspotPlugin : BaseIslandPlugin() {
 
     companion object {
         const val KEY = "hotspot"
-        private const val TAG = "HotspotPlugin"
         private const val ACTION_AP_STATE = "android.net.wifi.WIFI_AP_STATE_CHANGED"
         private const val EXTRA_AP_STATE = "wifi_state"
         private const val AP_STATE_ENABLED = 13

@@ -107,6 +107,7 @@ class NotificationListener : NotificationListenerService() {
         )
 
         const val ACTION_LIKE_CURRENT_SONG = "com.sameerasw.essentials.ACTION_LIKE_CURRENT_SONG"
+        const val EXTRA_LIKE_TARGET_PACKAGE = "like_target_package"
         const val ACTION_REQUEST_AMBIENT_GLANCE =
             "com.sameerasw.essentials.ACTION_REQUEST_AMBIENT_GLANCE"
 
@@ -299,7 +300,7 @@ class NotificationListener : NotificationListenerService() {
                 intent: Intent?,
             ) {
                 if (intent?.action == ACTION_LIKE_CURRENT_SONG) {
-                    handleLikeSongAction()
+                    handleLikeSongAction(intent.getStringExtra(EXTRA_LIKE_TARGET_PACKAGE))
                 } else if (intent?.action == ACTION_REQUEST_AMBIENT_GLANCE) {
                     populateActiveUnreadNotifications()
                     handleRequestAmbientGlance()
@@ -657,7 +658,7 @@ class NotificationListener : NotificationListenerService() {
         }
     }
 
-    private fun handleLikeSongAction() {
+    private fun handleLikeSongAction(targetPackage: String?) {
         try {
             val mediaSessionManager =
                 getSystemService(MEDIA_SESSION_SERVICE) as android.media.session.MediaSessionManager
@@ -675,10 +676,14 @@ class NotificationListener : NotificationListenerService() {
                     true,
                 )
 
-            // STRICT: Only target playing sessions
+            // STRICT: Only target playing sessions unless a player was picked
             val activeSession =
                 sessions.firstOrNull {
-                    it.playbackState?.state == android.media.session.PlaybackState.STATE_PLAYING
+                    if (targetPackage != null) {
+                        it.packageName == targetPackage
+                    } else {
+                        it.playbackState?.state == android.media.session.PlaybackState.STATE_PLAYING
+                    }
                 } ?: return
 
             if (isLikedState(activeSession)) {
@@ -1969,8 +1974,7 @@ class NotificationListener : NotificationListenerService() {
 
         if (bitmap == null) {
             try {
-                val appIconDrawable = AppIconUtil.islandAppIcon(this, sbn.packageName)
-                bitmap = AppUtil.drawableToBitmap(appIconDrawable)
+                bitmap = AppIconUtil.islandAppIconBitmap(this, sbn.packageName)
             } catch (_: Exception) {}
         }
 
@@ -2417,8 +2421,7 @@ class NotificationListener : NotificationListenerService() {
 
         var appIcon: Bitmap? = null
         try {
-            val appIconDrawable = AppIconUtil.islandAppIcon(this, sbn.packageName)
-            appIcon = AppUtil.drawableToBitmap(appIconDrawable)
+            appIcon = AppIconUtil.islandAppIconBitmap(this, sbn.packageName)
         } catch (_: Exception) {}
 
         val EXTRA_CONVERSATION_ICON_KEY = "android.conversationIcon"
@@ -2466,37 +2469,17 @@ class NotificationListener : NotificationListenerService() {
 
         var bitmap: Bitmap? = if (skipChatPicture) null else if (groupName != null) chatIcon else personAvatar
         if (bitmap == null && !skipChatPicture) {
-            try {
-                val largeIcon = notif.getLargeIcon()
-                if (largeIcon != null) {
-                    val drawable = largeIcon.loadDrawable(this)
-                    if (drawable != null) {
-                        bitmap = AppUtil.drawableToBitmap(drawable)
-                    }
-                }
-            } catch (_: Exception) {}
-        }
-
-        if (bitmap == null) {
-            try {
-                val smallIcon = notif.smallIcon
-                if (smallIcon != null) {
-                    val drawable = smallIcon.loadDrawable(this)
-                    if (drawable != null) {
-                        bitmap = AppUtil.drawableToBitmap(drawable)
-                    }
-                }
-            } catch (_: Exception) {}
-        }
-
-        if (bitmap == null) {
-            bitmap = appIcon
+            bitmap = largeIconBitmap
         }
 
         var smallIconBitmap: Bitmap? = null
         try {
             notif.smallIcon?.loadDrawable(this)?.let { smallIconBitmap = AppUtil.drawableToBitmap(it) }
         } catch (_: Exception) {}
+
+        if (bitmap == null) {
+            bitmap = smallIconBitmap ?: appIcon
+        }
 
         val themedBubble = SettingsRepository(this).isIslandNotifThemedBubbleActive()
         val paletteSource = if (themedBubble) {

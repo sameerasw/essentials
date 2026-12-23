@@ -14,6 +14,8 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import androidx.annotation.RequiresApi
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.bridge.ExternalIsland
+import com.sameerasw.essentials.bridge.OverlaySwitch
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.PermissionUtils
 
@@ -23,15 +25,15 @@ class DuoTileService : BaseTileService() {
 
     override fun getTileLabel(): String = getString(R.string.duo_title)
 
-    override fun getTileSubtitle(): String = getString(if (settings.isDuoEnabled()) R.string.on else R.string.off)
+    override fun getTileSubtitle(): String = getString(if (OverlaySwitch.DUO.isOn(settings)) R.string.on else R.string.off)
 
-    override fun hasFeaturePermission(): Boolean = PermissionUtils.isAccessibilityServiceEnabled(this)
+    override fun hasFeaturePermission(): Boolean = ExternalIsland.canSwitch(OverlaySwitch.DUO) || PermissionUtils.isAccessibilityServiceEnabled(this)
 
     override fun getTileIcon(): Icon = Icon.createWithResource(this, R.drawable.rounded_motion_play_24)
 
-    override fun getTileState(): Int = if (settings.isDuoEnabled()) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+    override fun getTileState(): Int = if (OverlaySwitch.DUO.isOn(settings)) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
 
     override fun onTileClick() {
-        settings.setDuoEnabled(!settings.isDuoEnabled())
+        OverlaySwitch.DUO.toggle(settings)
     }
 }

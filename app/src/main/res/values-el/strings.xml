@@ -2024,4 +2024,8 @@
     <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
     <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
     <string name="link_shorteners_get">Get the app</string>
+    <string name="island_bridge_app_title">Connected Island app</string>
+    <string name="island_bridge_approve_title">Let Island use Essentials?</string>
+    <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
+    <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
 </resources>

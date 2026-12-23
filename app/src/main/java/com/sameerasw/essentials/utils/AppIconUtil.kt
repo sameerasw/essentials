@@ -20,6 +20,7 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.util.LruCache
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.AppIcon
 
@@ -50,7 +51,25 @@ object AppIconUtil {
         }
     }
 
-    fun islandAppIcon(context: Context, packageName: String): Drawable {
+    private const val CACHED_ICONS = 48
+    private const val MAX_ICON_PX = 192
+
+    private val icons = LruCache<String, Bitmap>(CACHED_ICONS)
+    private val monochromeIcons = LruCache<String, Bitmap>(CACHED_ICONS)
+
+    // Shared, so every notification of an app shows the same bitmap
+    fun islandAppIconBitmap(context: Context, packageName: String): Bitmap {
+        val themed = SettingsRepository(context).getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false)
+        val key = "${versionKey(context, packageName)}|$themed"
+        return icons[key]
+            ?: AppUtil.drawableToBitmap(islandAppIcon(context, packageName), maxSize = MAX_ICON_PX).also { icons.put(key, it) }
+    }
+
+    // The install path changes with every update
+    private fun versionKey(context: Context, packageName: String) =
+        "$packageName|${context.packageManager.getApplicationInfo(packageName, 0).sourceDir}|${context.resources.configuration.densityDpi}"
+
+    private fun islandAppIcon(context: Context, packageName: String): Drawable {
         val pm = context.packageManager
         val icon = pm.getApplicationIcon(packageName)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return icon
@@ -60,10 +79,12 @@ object AppIconUtil {
 
     fun monochromeAppIcon(context: Context, packageName: String): Bitmap? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return null
+        val key = runCatching { versionKey(context, packageName) }.getOrNull() ?: return null
+        monochromeIcons[key]?.let { return it }
         val pm = context.packageManager
         val icon = runCatching { pm.getApplicationIcon(packageName) }.getOrNull() ?: return null
         val adaptive = monochromeCandidate(pm, packageName, icon) ?: return null
-        return (themed(context, adaptive) as? BitmapDrawable)?.bitmap
+        return (themed(context, adaptive) as? BitmapDrawable)?.bitmap?.also { monochromeIcons.put(key, it) }
     }
 
     @androidx.annotation.RequiresApi(Build.VERSION_CODES.TIRAMISU)

@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
+import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.IslandChips
 import com.sameerasw.essentials.island.gestures.CompactGestureController
@@ -82,6 +83,7 @@ import com.sameerasw.essentials.island.plugins.timer.TimerPlugin
 import com.sameerasw.essentials.island.plugins.travel.TravelPlugin
 import com.sameerasw.essentials.island.remote.ProviderPriorities
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
+import com.sameerasw.essentials.island.provider.EssentialsIslandService
 import com.sameerasw.essentials.island.remote.RemoteProvidersPlugin
 import com.sameerasw.essentials.island.state.CameraAnchor
 import com.sameerasw.essentials.island.state.CameraGeometry
@@ -404,7 +406,7 @@ class IslandCoordinator(
     fun updateState() {
         mainHandler.post {
             if (!settings.isIslandEnabled()) controller.restoreIsland()
-            val shouldRun = settings.isIslandEnabled() && !isWindowSuppressed
+            val shouldRun = settings.isIslandEnabled() && !ExternalIsland.active && !isWindowSuppressed
             if (shouldRun) start() else stop(animate = true)
             if (running) {
                 applyConfig()
@@ -560,6 +562,7 @@ class IslandCoordinator(
     }
 
     fun updateConsciousGateState() {
+        EssentialsIslandService.refreshConsciousGate()
         mainHandler.post { plugins.filterIsInstance<ConsciousGatePlugin>().forEach { it.refresh() } }
     }
 
@@ -643,7 +646,7 @@ class IslandCoordinator(
 
     private var attachRetries = 0
     private val attachRetry = Runnable {
-        if (!running && settings.isIslandEnabled() && !isWindowSuppressed) start()
+        if (!running && settings.isIslandEnabled() && !ExternalIsland.active && !isWindowSuppressed) start()
     }
 
     private fun scheduleAttachRetry() {
@@ -690,7 +693,10 @@ class IslandCoordinator(
         val geo = geometry ?: return
         windowHost.onOutsideTouch = ::onOutsideTouch
         windowHost.hiddenTouch = hiddenGestures::onTouch
-        IslandShade.onOpenChanged = { open -> if (open) showShade() else shadeWindow.setInteractive(false) }
+        IslandShade.onOpenChanged = { open ->
+            windowHost.onShadeOpenChanged()
+            if (open) showShade() else shadeWindow.setInteractive(false)
+        }
         val attached = windowHost.attach(geo) {
             val state by controller.state.collectAsState()
             IslandThemed { layoutSpec ->

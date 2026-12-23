@@ -15,6 +15,7 @@ import android.provider.Settings
 import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.controller.BackGestureController
@@ -48,6 +49,7 @@ import com.sameerasw.essentials.utils.QsTileBackup
 import com.sameerasw.essentials.utils.RootUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.ShizukuUtils
+import com.sameerasw.island.bridge.api.IslandBridgeContract
 import kotlin.math.abs
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -4412,7 +4414,8 @@ class SettingsRepository(
     fun setDuoShowWhenIslandDismissedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, enabled)
 
     fun isDuoOnlyWhenIslandDismissed(): Boolean =
-        isDuoEnabled() && isIslandEnabled() && isIslandDismissibleEnabled() && isDuoShowWhenIslandDismissedEnabled() &&
+        isDuoEnabled() && isDuoShowWhenIslandDismissedEnabled() &&
+            (if (ExternalIsland.active) ExternalIsland.dismissible else isIslandEnabled() && isIslandDismissibleEnabled()) &&
             !isDuoIslandCombinedSetting()
 
     fun isDuoKeepInFullscreenEnabled(): Boolean = getBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, false)
@@ -4430,7 +4433,7 @@ class SettingsRepository(
     fun setDuoIslandCombinedMode(mode: String) = putString(KEY_DUO_ISLAND_COMBINED_MODE, mode)
 
     // Only effective while both features are on
-    fun isDuoIslandCombined(): Boolean = isDuoIslandCombinedSetting() && isDuoEnabled() && isIslandEnabled()
+    fun isDuoIslandCombined(): Boolean = isDuoIslandCombinedSetting() && isDuoEnabled() && isIslandEnabled() && !ExternalIsland.active
 
     fun isDuoTapForBriefEnabled(): Boolean = getBoolean(KEY_DUO_TAP_FOR_BRIEF, false)
     fun setDuoTapForBriefEnabled(enabled: Boolean) = putBoolean(KEY_DUO_TAP_FOR_BRIEF, enabled)
@@ -4685,6 +4688,14 @@ class SettingsRepository(
 
     fun getDuoCustomColor(): String = getString(KEY_DUO_CUSTOM_COLOR, "#FFFFFF") ?: "#FFFFFF"
     fun setDuoCustomColor(colorHex: String) = putString(KEY_DUO_CUSTOM_COLOR, colorHex)
+
+    fun getDuoAction(gesture: String?): Action? = when (gesture) {
+        IslandBridgeContract.DUO_TAP -> getDuoTapAction()
+        IslandBridgeContract.DUO_DOUBLE_TAP -> getDuoDoubleTapAction()
+        IslandBridgeContract.DUO_LONG_PRESS -> getDuoLongPressAction()
+        IslandBridgeContract.DUO_SWIPE_DOWN -> getDuoSwipeDownAction()
+        else -> null
+    }
 
     fun getDuoTapAction(): Action? = getRemapAction(KEY_DUO_TAP_ACTION)
     fun setDuoTapAction(action: Action?) = setRemapAction(KEY_DUO_TAP_ACTION, action)
@@ -5627,7 +5638,7 @@ class SettingsRepository(
     fun setIslandLiveUpdatesExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_LIVE_UPDATES_EXPANDED, enabled)
 
     fun applyHeadsUpSuppression(suppress: Boolean = isIslandEnabled() && isIslandSuppressSystemHeadsUpEnabled()) {
-        val targetValue = if (suppress) 0 else 1
+        val targetValue = if ((suppress && !ExternalIsland.active) || ExternalIsland.headsUpSuppressed) 0 else 1
         try {
             android.provider.Settings.Global.putInt(
                 context.contentResolver,

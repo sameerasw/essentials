@@ -255,7 +255,7 @@ Limits: surface requests only work on Android 11 and later; the surface is never
 Installing a provider is not enough. Nothing flows until the user approves it, and both sides pin each other.
 
 1. **User approval in Essentials.** Island settings, Island apps lists installed providers. Turning one on opens an Essentials bottom sheet with the provider's icon, its description, what a provider can do and its signing key. The provider never draws any approval UI.
-2. **Pairing.** On Allow, Essentials briefly binds the provider and calls `grantHost()`. The provider accepts only a caller whose package is on its allow list (`IslandSchema.ALLOWED_HOSTS`, currently `com.sameerasw.essentials`), stores the grant with Essentials' signing certificate and returns true. Override `onHostGrantRequested(hostPackage)` to refuse.
+2. **Pairing.** On Allow, Essentials briefly binds the provider and calls `grantHost()`. The provider accepts only a caller whose package is on its allow list (`IslandSchema.ALLOWED_HOSTS`, currently `com.sameerasw.essentials` and `com.sameerasw.island`), stores the grant with Essentials' signing certificate and returns true. Override `onHostGrantRequested(hostPackage)` to refuse.
 3. **Pinning.** Essentials stores the provider's signing certificate. Every connect re-checks both: the provider only serves a caller whose package and certificate match its stored grant, and Essentials only binds a provider whose certificate still matches.
 4. **No grant, no data.** Every binder call is checked against the grant, including `attach`, actions and surface requests. If the provider reports it is not authorised, Essentials turns the provider off and stops retrying.
 5. **Revocation.** Turning the provider off in Essentials calls `revokeHost()`. A provider can also revoke from its own settings with `HostGrantStore.revoke(hostPackage)`; Overcast lists approved hosts with a switch for this.
@@ -274,6 +274,8 @@ An approved provider is added automatically to the ordered list in Island settin
 
 ## Lifecycle and gotchas
 
+- Several hosts can be attached at once, for example Essentials and the Island app. `onAttached` runs for each one, and everything you send through `IslandHostHandle` reaches all of them. `onHostDetached` runs only when the last one leaves, so restart your publisher in `onAttached` instead of starting a second one. Builds with an older SDK serve only the last host.
+- `HostInfo.growDirection` is 0 for a centred camera, 1 when it is on the left and -1 on the right. Leave `cameraSlotWidthPx` free there if you draw in the camera row.
 - The service is bound when the island starts and unbound when it stops. Rebinds after process death use exponential backoff from 2 s to 60 s.
 - After `onHostDetached` clear anything tied to the host; after the next `onAttached` publish again.
 - Item and cell keys must be unique. Cell keys share a namespace with the other items on the island, so prefix them with your item key.

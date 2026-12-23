@@ -100,6 +100,7 @@ data class ChronometerEntry(
 
 object ChronometerRepository {
     private const val EXTRA_COUNT_DOWN = "android.chronometerCountDown"
+    private const val EXTRA_SUBSTITUTE_APP_NAME = "android.substName"
     private const val RINGING_SLACK_MS = 1_000L
 
     
@@ -158,10 +159,16 @@ object ChronometerRepository {
     // Google Recorder posts a custom media-style view with no chronometer extras; `when` is the recording start.
     private const val RECORDER_PACKAGE = "com.google.android.apps.recorder"
     private const val RECORDER_CHANNEL = "Record"
+    private const val SYSTEMUI_PACKAGE = "com.android.systemui"
+    private const val MOTO_RECORDER_CHANNEL = "screen_recording"
     private const val DESKCLOCK_PACKAGE = "com.google.android.deskclock"
 
     private fun isRecorderSession(sbn: StatusBarNotification): Boolean =
         sbn.packageName == RECORDER_PACKAGE && sbn.notification.channelId == RECORDER_CHANNEL && sbn.isOngoing
+
+    private fun isMotoScreenRecorder(sbn: StatusBarNotification): Boolean =
+        sbn.packageName == SYSTEMUI_PACKAGE && sbn.notification.channelId == MOTO_RECORDER_CHANNEL && sbn.isOngoing &&
+            (sbn.notification.bigContentView ?: sbn.notification.contentView) != null
 
     private fun isDeskClockCustom(sbn: StatusBarNotification): Boolean =
         sbn.packageName == DESKCLOCK_PACKAGE &&
@@ -169,7 +176,7 @@ object ChronometerRepository {
 
     fun isCandidate(sbn: StatusBarNotification): Boolean {
         val n = sbn.notification
-        if (isRecorderSession(sbn)) return true
+        if (isRecorderSession(sbn) || isMotoScreenRecorder(sbn)) return true
         if (CallNotificationParser.isCall(sbn) || n.category == Notification.CATEGORY_TRANSPORT) return false
         if (n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return false
         if (isDeskClockCustom(sbn) && !hasProgress(n.extras)) return true
@@ -193,7 +200,8 @@ object ChronometerRepository {
             return
         }
         val metric = timeMetric(extras)
-        val recorder = isRecorderSession(sbn)
+        val motoRecorder = isMotoScreenRecorder(sbn)
+        val recorder = isRecorderSession(sbn) || motoRecorder
         val now = System.currentTimeMillis()
         val running: Boolean
         val countDown: Boolean
@@ -256,7 +264,7 @@ object ChronometerRepository {
             null
         }
         val appIcon = previous?.appIcon ?: try {
-            AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(context, sbn.packageName))
+            AppIconUtil.islandAppIconBitmap(context, sbn.packageName)
         } catch (_: Exception) {
             null
         }
@@ -287,12 +295,15 @@ object ChronometerRepository {
             title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.takeIf { it.isNotBlank() }
                 ?: metric?.label?.takeIf { it.isNotBlank() }
                 ?: custom?.let { customViewTitle(it) }
+                ?: extras.getString(EXTRA_SUBSTITUTE_APP_NAME)?.takeIf { motoRecorder }
                 ?: context.getString(R.string.island_recording_default).takeIf { recorder },
             countDown = countDown,
             base = base,
             running = running,
             frozenMillis = frozen,
-            actions = notifActions.ifEmpty { custom?.let { customViewActions(it) }.orEmpty() },
+            actions = notifActions.ifEmpty {
+                custom?.let { if (motoRecorder) motoRecorderActions(context, it, running) else customViewActions(it) }.orEmpty()
+            },
             contentIntent = n.contentIntent,
             postedAt = sbn.postTime,
             timers = timers.takeIf { it.size > 1 }.orEmpty(),
@@ -373,6 +384,23 @@ object ChronometerRepository {
         }
         walk(root)
         return found.distinctBy { it.title }
+    }
+
+    private fun motoRecorderActions(context: Context, root: View, running: Boolean): List<ChronometerAction> {
+        val titles = mapOf(
+            "pause_resume_button" to if (running) R.string.location_reached_pause else R.string.location_reached_resume,
+            "stop_button" to R.string.action_stop,
+        )
+        val found = ArrayList<ChronometerAction>()
+        fun walk(v: View) {
+            if (v.id != View.NO_ID && v.hasOnClickListeners() && v.visibility == View.VISIBLE) {
+                val name = runCatching { v.resources.getResourceEntryName(v.id) }.getOrNull()
+                titles[name]?.let { found += ChronometerAction(context.getString(it), null) { v.performClick() } }
+            }
+            if (v is ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
+        }
+        walk(root)
+        return found
     }
 
     @Synchronized

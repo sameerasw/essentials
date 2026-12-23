@@ -13,7 +13,8 @@ object IslandSchema {
     const val META_SETTINGS_ACTIVITY = "com.sameerasw.island.provider.settings"
 
     const val DEFAULT_HOST_PACKAGE = "com.sameerasw.essentials"
-    val ALLOWED_HOSTS = setOf(DEFAULT_HOST_PACKAGE)
+    const val ISLAND_HOST_PACKAGE = "com.sameerasw.island"
+    val ALLOWED_HOSTS = setOf(DEFAULT_HOST_PACKAGE, ISLAND_HOST_PACKAGE)
 }
 
 object IslandAnchor {

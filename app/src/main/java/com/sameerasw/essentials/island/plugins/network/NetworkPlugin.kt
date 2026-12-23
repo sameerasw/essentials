@@ -28,7 +28,7 @@ import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.model.PluginRequest
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.components.IslandIcon
-import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.VpnOwner
 import com.sameerasw.essentials.utils.WifiUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -238,14 +238,7 @@ class NetworkPlugin : BaseIslandPlugin() {
         val ownerUid = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) connectivity.getNetworkCapabilities(network)?.ownerUid else null
         val pkg =
             packageFor(ownerUid)
-                ?: Settings.Secure.getString(context.contentResolver, "always_on_vpn_app")?.takeIf { it.isNotBlank() }
-                ?: if (ShellUtils.isAvailable(context) && ShellUtils.hasPermission(context)) {
-                    ShellUtils.runCommandWithOutput(context, "dumpsys connectivity", notifyOnError = false)
-                        ?.let { VPN_OWNER_REGEX.find(it)?.groupValues?.get(1)?.toIntOrNull() }
-                        ?.let { packageFor(it) }
-                } else {
-                    null
-                }
+                ?: VpnOwner.lookup(context)
         return pkg?.let { runCatching { pm.getApplicationLabel(pm.getApplicationInfo(it, 0)).toString() }.getOrNull() }
     }
 
@@ -328,7 +321,6 @@ class NetworkPlugin : BaseIslandPlugin() {
         const val WIFI_KEY = "network.wifi"
         const val AIRPLANE_KEY = "network.airplane"
         const val VPN_KEY = "network.vpn"
-        private val VPN_OWNER_REGEX = Regex("""Transports: VPN[^\n]*?OwnerUid: (\d+)""")
         private const val WIFI_LOST_SETTLE_MS = 4000L
     }
 }

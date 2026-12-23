@@ -13,6 +13,8 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 object LinkShortenerApps {
     const val ACTION = "com.sameerasw.essentials.action.SHORTEN_LINK"
 
+    private const val EXTRA_DIRECT_SHORTEN = "com.sameerasw.essentials.extra.DIRECT_SHORTEN"
+
     val enabled: Boolean get() = BuildConfig.LINK_SHORTENER_ENABLED
 
     data class App(
@@ -50,11 +52,12 @@ object LinkShortenerApps {
         SettingsRepository(context).setLinkShortenerDefaultPackage(packageName)
     }
 
-    fun send(context: Context, packageName: String, url: String): Boolean {
+    fun send(context: Context, packageName: String, url: String, direct: Boolean = false): Boolean {
         val clean = outgoing(url) ?: return false
         val intent = Intent(ACTION)
             .setPackage(packageName)
             .putExtra(Intent.EXTRA_TEXT, clean)
+            .putExtra(EXTRA_DIRECT_SHORTEN, direct)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         return try {
             context.startActivity(intent)

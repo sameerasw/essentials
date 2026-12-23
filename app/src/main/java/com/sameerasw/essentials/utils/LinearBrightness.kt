@@ -35,6 +35,13 @@ class LinearBrightness(private val context: Context) {
         return (gamma * 100f).roundToInt()
     }
 
+    fun set(value: Float): Boolean {
+        if (!ShellUtils.isAvailable(context) || !ShellUtils.hasPermission(context)) return false
+        val (min, max) = range()
+        submit((min + value * (max - min)).coerceIn(maxOf(min, MIN_LINEAR), max))
+        return true
+    }
+
     fun percent(): Int = (gammaOf(read()) * 100f).roundToInt()
 
     private fun info(): Any? =

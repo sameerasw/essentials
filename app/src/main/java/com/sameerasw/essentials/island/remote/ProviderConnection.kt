@@ -269,6 +269,7 @@ class ProviderConnection(
             powerSave = DeviceUtils.isPowerSaveMode(context),
             supportsAttachments = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R,
             supportsCardShapes = true,
+            growDirection = snapshot?.growDirection ?: 0,
         )
     }
 
@@ -364,6 +365,7 @@ class ProviderConnection(
             compactHeightPx = (spec.compactHeight.value * density).roundToInt(),
             cameraSlotWidthPx = (spec.cameraSlotWidth.value * density).roundToInt(),
             cornerPx = (spec.expandedCorner.value * density).roundToInt(),
+            growDirection = spec.growDirection,
         )
         if (next == layout) return
         layout = next
@@ -390,6 +392,7 @@ class ProviderConnection(
         val compactHeightPx: Int,
         val cameraSlotWidthPx: Int,
         val cornerPx: Int,
+        val growDirection: Int,
     )
 
     private companion object {

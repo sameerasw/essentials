@@ -1,7 +1,5 @@
 package com.sameerasw.essentials.island.ui
 
-import android.graphics.BlurMaskFilter
-import android.graphics.Paint
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -38,8 +36,6 @@ internal fun IslandAttachmentSurface(
     val animate = active && !powerSave && spec.glowIntensity > 0f && (lights || beat != null)
     val animateState = rememberUpdatedState(animate)
     val clock = rememberMovingGlowClock(animate)
-    val rimPaint = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE } }
-    val rimPath = remember { android.graphics.Path() }
     val hsv = remember { FloatArray(3) }
     Box(
         modifier
@@ -59,8 +55,7 @@ internal fun IslandAttachmentSurface(
                     Brush.verticalGradient(listOf(Color.Black, Color.Black))
                 }
                 val rimWidth = 2.dp.toPx()
-                rimPaint.strokeWidth = rimWidth
-                rimPaint.maskFilter = BlurMaskFilter(3.dp.toPx(), BlurMaskFilter.Blur.NORMAL)
+                val rimBlur = 3.dp.toPx()
                 onDrawBehind {
                     if (w <= 0f || h <= 0f) return@onDrawBehind
                     drawRect(body)
@@ -79,22 +74,17 @@ internal fun IslandAttachmentSurface(
                         fromBottom = false,
                         hsv = hsv,
                     )
-                    rimPaint.shader = android.graphics.LinearGradient(
-                        0f, 0f, 0f, h * 0.6f,
-                        color.copy(alpha = ((if (frame.onBeat) 0.45f + 0.45f * frame.pulse else 0.7f) * strength).coerceAtMost(1f)).toArgb(),
-                        0,
-                        android.graphics.Shader.TileMode.CLAMP,
+                    SoftRoundRect.drawRim(
+                        drawContext.canvas.nativeCanvas,
+                        width = w,
+                        height = h,
+                        topCorner = topCorner().coerceAtMost(minOf(w, h) / 2f),
+                        bottomCorner = cornerPx,
+                        thickness = rimWidth,
+                        fadeTo = h * 0.6f,
+                        blur = rimBlur,
+                        color = color.copy(alpha = ((if (frame.onBeat) 0.45f + 0.45f * frame.pulse else 0.7f) * strength).coerceAtMost(1f)).toArgb(),
                     )
-                    val inset = rimWidth / 2f
-                    val rimCorner = (cornerPx - inset).coerceAtLeast(0f)
-                    val rimTop = (topCorner().coerceAtMost(minOf(w, h) / 2f) - inset).coerceAtLeast(0f)
-                    rimPath.rewind()
-                    rimPath.addRoundRect(
-                        inset, inset, w - inset, h - inset,
-                        floatArrayOf(rimTop, rimTop, rimTop, rimTop, rimCorner, rimCorner, rimCorner, rimCorner),
-                        android.graphics.Path.Direction.CW,
-                    )
-                    drawContext.canvas.nativeCanvas.drawPath(rimPath, rimPaint)
                 }
             },
     )

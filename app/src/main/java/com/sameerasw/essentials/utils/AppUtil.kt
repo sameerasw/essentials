@@ -26,6 +26,7 @@ import com.sameerasw.essentials.domain.model.NotificationApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.roundToInt
 
 object AppUtil {
     fun hasSystemFlag(
@@ -240,13 +241,15 @@ object AppUtil {
     fun drawableToBitmap(
         drawable: android.graphics.drawable.Drawable,
         size: Int? = null,
+        maxSize: Int = Int.MAX_VALUE,
     ): Bitmap {
         if (drawable is BitmapDrawable && size == null) {
             return drawable.bitmap
         }
 
-        val width = size ?: drawable.intrinsicWidth.coerceAtLeast(1)
-        val height = size ?: drawable.intrinsicHeight.coerceAtLeast(1)
+        val scale = (maxSize.toFloat() / maxOf(drawable.intrinsicWidth, drawable.intrinsicHeight, 1)).coerceAtMost(1f)
+        val width = size ?: (drawable.intrinsicWidth * scale).roundToInt().coerceAtLeast(1)
+        val height = size ?: (drawable.intrinsicHeight * scale).roundToInt().coerceAtLeast(1)
 
         val bitmap =
             Bitmap.createBitmap(

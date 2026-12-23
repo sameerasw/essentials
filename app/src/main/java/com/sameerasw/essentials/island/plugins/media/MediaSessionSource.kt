@@ -116,6 +116,8 @@ class MediaSessionSource(
         )
         private val NOT_LIKE_WORDS = listOf("playlist", "queue")
         private val LIKED_WORDS = listOf("unheart", "unlike", "unfavorite", "undo like", "remove like", "remove from", "取消收藏")
+        private const val MEDIA3_ICON_EXTRA = "androidx.media3.session.EXTRAS_KEY_COMMAND_BUTTON_ICON_COMPAT"
+        private val MEDIA3_FILLED_LIKE_ICONS = setOf(0xfe87d, 0xfe8dc, 0xfe838)
         private val actionIcons = LruCache<String, Bitmap>(32)
         private val iconNames = LruCache<String, String>(32)
 
@@ -177,6 +179,7 @@ class MediaSessionSource(
         fun hasFilledLikeIcon(context: Context, controller: MediaController): Boolean =
             controller.playbackState?.customActions.orEmpty().any { action ->
                 if (!isLikeAction(action)) return@any false
+                if (action.extras?.getInt(MEDIA3_ICON_EXTRA) in MEDIA3_FILLED_LIKE_ICONS) return@any true
                 val name = iconName(context, controller.packageName, action.icon)
                 name.contains("filled", true) && !name.contains("unfilled", true)
             }
@@ -211,7 +214,7 @@ class MediaSessionSource(
         }
 
         fun appIcon(context: Context, packageName: String): Bitmap? = try {
-            AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(context, packageName))
+            AppIconUtil.islandAppIconBitmap(context, packageName)
         } catch (_: Exception) {
             null
         }

@@ -1855,6 +1855,46 @@
             android:exported="false" />
 
         <service
+            android:name=".bridge.IslandBridgeService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.sameerasw.essentials.action.ISLAND_BRIDGE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".island.provider.EssentialsIslandService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.sameerasw.island.PROVIDER" />
+            </intent-filter>
+            <meta-data
+                android:name="com.sameerasw.island.provider.label"
+                android:value="@string/app_name" />
+            <meta-data
+                android:name="com.sameerasw.island.provider.description"
+                android:value="@string/island_provider_essentials_description" />
+            <meta-data
+                android:name="com.sameerasw.island.provider.priority"
+                android:value="40" />
+        </service>
+
+        <activity
+            android:name=".ui.activities.IslandBridgeActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@style/Theme.Essentials.Translucent">
+            <intent-filter>
+                <action android:name="com.sameerasw.essentials.action.APPROVE_ISLAND" />
+                <action android:name="com.sameerasw.essentials.action.ISLAND_LONG_PRESS_SETTINGS" />
+                <action android:name="com.sameerasw.essentials.action.ISLAND_DUO_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <service
             android:name=".appfunctions.EssentialsAppFunctionService"
             android:exported="true"
             android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"

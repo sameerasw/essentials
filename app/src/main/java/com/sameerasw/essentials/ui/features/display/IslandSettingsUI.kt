@@ -14,6 +14,7 @@ import androidx.compose.runtime.key
 import androidx.compose.material3.IconButton
 import com.sameerasw.essentials.translation.TranslatableText
 import sh.calvin.reorderable.ReorderableColumn
+import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.remote.ProviderDiscovery
@@ -238,6 +239,19 @@ fun IslandSettingsUI(
                 },
                 modifier = Modifier.highlight("island_enabled", highlightSetting),
             )
+
+            val islandApp by ExternalIsland.approvedPackage.collectAsState()
+            if (islandApp != null) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_shield_24,
+                    title = stringResource(R.string.island_bridge_app_title),
+                    isChecked = true,
+                    onCheckedChange = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        ExternalIsland.revoke()
+                    },
+                )
+            }
         }
 
         RoundedCardContainer(
