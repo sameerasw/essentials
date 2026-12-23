@@ -274,6 +274,8 @@ An approved provider is added automatically to the ordered list in Island settin
 
 ## Lifecycle and gotchas
 
+- Several hosts can be attached at once, for example Essentials and the Island app. `onAttached` runs for each one, and everything you send through `IslandHostHandle` reaches all of them. `onHostDetached` runs only when the last one leaves, so restart your publisher in `onAttached` instead of starting a second one. Builds with an older SDK serve only the last host.
+- `HostInfo.growDirection` is 0 for a centred camera, 1 when it is on the left and -1 on the right. Leave `cameraSlotWidthPx` free there if you draw in the camera row.
 - The service is bound when the island starts and unbound when it stops. Rebinds after process death use exponential backoff from 2 s to 60 s.
 - After `onHostDetached` clear anything tied to the host; after the next `onAttached` publish again.
 - Item and cell keys must be unique. Cell keys share a namespace with the other items on the island, so prefix them with your item key.

@@ -18,6 +18,7 @@ import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.StatusBarManager
 import com.sameerasw.island.bridge.api.IIslandClient
 import com.sameerasw.island.bridge.api.IslandBridgeContract
+import com.sameerasw.island.sdk.HostGrantStore
 import com.sameerasw.island.sdk.IslandIdentity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,6 +34,8 @@ object ExternalIsland {
     private const val KEY_HEADS_UP = "heads_up_suppressed"
     private const val KEY_STATUS_BAR = "status_bar_hidden"
     private const val REQUESTER_ID = "ExternalIsland"
+    private const val RETURN_DELAY_MS = 500L
+    private const val HANDOVER_DELAY_MS = 1_000L
 
     private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
     private val worker = Executors.newSingleThreadExecutor { Thread(it, "island-bridge").apply { isDaemon = true } }
@@ -116,6 +119,7 @@ object ExternalIsland {
             remove(KEY_PACKAGE)
             remove(KEY_FINGERPRINT)
         }
+        _approvedPackage.value?.let(HostGrantStore(app)::revoke)
         _approvedPackage.value = null
         worker.execute {
             // Tells Island that it lost access
@@ -177,12 +181,16 @@ object ExternalIsland {
             prefs.edit { putBoolean(KEY_RUNNING, false) }
             dismissed = false
             restore()
+        } else {
+            // Island attaches to its apps again once the built-in one has let go of them
+            mainHandler.postDelayed(::pushStatus, HANDOVER_DELAY_MS)
         }
         notifyChanged()
     }
 
     private fun notifyChanged() {
-        mainHandler.post { onChanged?.invoke() }
+        // The built-in island waits for Island to detach first
+        mainHandler.postDelayed({ onChanged?.invoke() }, if (active) 0L else RETURN_DELAY_MS)
     }
 
     @Synchronized

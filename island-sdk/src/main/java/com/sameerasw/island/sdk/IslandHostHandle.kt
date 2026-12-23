@@ -2,14 +2,15 @@ package com.sameerasw.island.sdk
 
 import android.graphics.Bitmap
 import android.os.Bundle
+import android.os.RemoteException
 
-class IslandHostHandle internal constructor(private val host: IIslandHost) {
+class IslandHostHandle internal constructor(private val hosts: () -> List<IIslandHost>) {
     fun publish(payload: IslandPayload, assets: Map<String, Bitmap> = emptyMap()) {
         val (schema, json, bundle) = IslandCodec.encode(payload, assets)
-        host.publish(schema, json, bundle)
+        toAll { it.publish(schema, json, bundle) }
     }
 
-    fun snapshot(itemKey: String, bitmap: Bitmap) = host.snapshot(itemKey, bitmap)
+    fun snapshot(itemKey: String, bitmap: Bitmap) = toAll { it.snapshot(itemKey, bitmap) }
 
     fun peek(itemKey: String, durationMs: Long = 0L, sticky: Boolean = false) = send(
         itemKey, HostRequestType.PEEK,
@@ -40,6 +41,13 @@ class IslandHostHandle internal constructor(private val host: IIslandHost) {
     )
 
     private fun send(itemKey: String, type: String, args: Bundle = Bundle()) {
-        host.request(itemKey, type, args)
+        toAll { it.request(itemKey, type, args) }
+    }
+
+    private fun toAll(block: (IIslandHost) -> Unit) = hosts().forEach { host ->
+        try {
+            block(host)
+        } catch (_: RemoteException) {
+        }
     }
 }

@@ -83,6 +83,7 @@ import com.sameerasw.essentials.island.plugins.timer.TimerPlugin
 import com.sameerasw.essentials.island.plugins.travel.TravelPlugin
 import com.sameerasw.essentials.island.remote.ProviderPriorities
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
+import com.sameerasw.essentials.island.provider.EssentialsIslandService
 import com.sameerasw.essentials.island.remote.RemoteProvidersPlugin
 import com.sameerasw.essentials.island.state.CameraAnchor
 import com.sameerasw.essentials.island.state.CameraGeometry
@@ -561,6 +562,7 @@ class IslandCoordinator(
     }
 
     fun updateConsciousGateState() {
+        EssentialsIslandService.refreshConsciousGate()
         mainHandler.post { plugins.filterIsInstance<ConsciousGatePlugin>().forEach { it.refresh() } }
     }
 

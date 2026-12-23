@@ -23,7 +23,7 @@ object ProviderDiscovery {
         val intent = Intent(IslandSchema.SERVICE_ACTION)
         return pm.queryIntentServices(intent, PackageManager.GET_META_DATA).mapNotNull { resolved ->
             val service = resolved.serviceInfo ?: return@mapNotNull null
-            if (!service.exported) return@mapNotNull null
+            if (!service.exported || service.packageName == context.packageName) return@mapNotNull null
             val meta = service.metaData
             ProviderInfo(
                 packageName = service.packageName,

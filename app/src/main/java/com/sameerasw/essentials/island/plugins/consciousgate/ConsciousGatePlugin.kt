@@ -1,22 +1,11 @@
 package com.sameerasw.essentials.island.plugins.consciousgate
 
 import com.sameerasw.essentials.utils.AppIconUtil
-import com.sameerasw.essentials.island.ui.components.MarqueeText
-import android.content.Context
-import android.os.PowerManager
 import android.graphics.Bitmap
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Modifier
-import com.sameerasw.essentials.island.ui.components.CameraRow
 import com.sameerasw.essentials.island.ui.components.RollingText
-import androidx.compose.material3.Text
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.ExpandedContent
@@ -25,12 +14,8 @@ import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.plugins.launchPackage
-import com.sameerasw.essentials.island.ui.IslandTextStyles
 import com.sameerasw.essentials.island.ui.components.IslandBitmap
-import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.utils.AppUtil
-import com.sameerasw.essentials.utils.HapticUtil
-import java.util.Locale
 
 class ConsciousGatePlugin : BaseIslandPlugin() {
     override val id = "conscious_gate"
@@ -50,33 +35,25 @@ class ConsciousGatePlugin : BaseIslandPlugin() {
     override fun refresh() {
         val c = ctx ?: return
         c.mainHandler.removeCallbacks(tick)
-        val session = if (settings.isIslandShowConsciousGateEnabled()) {
-            ScreenOffAccessibilityService.instance?.getActiveConsciousGateSession()
-        } else {
-            null
-        }
-        val remaining = session?.let {
-            (it.durationMillis - (System.currentTimeMillis() - it.startTimeMillis).coerceAtLeast(0L)).coerceAtLeast(0L)
-        } ?: 0L
-        if (session == null || remaining <= 0L) {
+        val gate = GateState.read(settings)
+        if (gate == null) {
             lastHapticSecond = -1L
             publish(null)
             return
         }
 
-        val totalSec = remaining / 1000L
-        val timer = String.format(Locale.getDefault(), "%02d:%02d", totalSec / 60L, totalSec % 60L)
-        if (cachedPkg != session.packageName || cachedIcon == null) {
-            cachedPkg = session.packageName
+        val timer = gate.timer
+        if (cachedPkg != gate.packageName || cachedIcon == null) {
+            cachedPkg = gate.packageName
             cachedIcon = try {
-                AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(context, session.packageName))
+                AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(context, gate.packageName))
             } catch (_: Exception) {
                 null
             }
         }
         val icon = cachedIcon
         val label = context.getString(R.string.conscious_gate_island_wasting_time)
-        val pkg = session.packageName
+        val pkg = gate.packageName
 
         publish(
             IslandItem(
@@ -88,35 +65,16 @@ class ConsciousGatePlugin : BaseIslandPlugin() {
                     CompactCell("gate.timer", edgePadded = true) { RollingText(timer) },
                 ),
                 line = LineContent(icon = { IslandBitmap(icon, 24.dp, circle = true) }, start = label, end = timer),
-                expanded = ExpandedContent { scope ->
-                    Column(Modifier.padding(scope.spec.expandedOutset).padding(top = scope.spec.expandedTopPadding, bottom = scope.spec.expandedBottomPadding)) {
-                        scope.CameraRow(
-                            title = label,
-                            start = {
-                                IslandBitmap(icon, scope.spec.cellSize, circle = true)
-                            },
-                        )
-                        RollingText(
-                            text = timer,
-                            style = IslandTextStyles.compact.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
-                            modifier = Modifier.padding(horizontal = scope.spec.expandedPadding + scope.spec.expandedCorner * 0.35f),
-                        )
-                    }
-                },
+                expanded = ExpandedContent { scope -> ConsciousGateExpanded(label, timer, icon, scope) },
                 onOpen = { launchPackage(context, pkg) },
             ),
         )
 
-        if (lastHapticSecond != totalSec) {
-            lastHapticSecond = totalSec
-            val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
-            val interactive = context.getSystemService(PowerManager::class.java)?.isInteractive != false
-            if (interactive && prefs.getBoolean("conscious_gate_feel_every_second", false)) {
-                HapticUtil.performHapticForService(context, HapticFeedbackType.SUBTLE)
-            }
+        if (lastHapticSecond != gate.secondsLeft) {
+            lastHapticSecond = gate.secondsLeft
+            feelGateSecond(context)
         }
-        val delay = (remaining % 1000L).let { if (it == 0L) 1000L else it }.coerceIn(50L, 1000L)
-        c.mainHandler.postDelayed(tick, delay)
+        c.mainHandler.postDelayed(tick, gate.nextTickMs)
     }
 
     companion object {

@@ -19,6 +19,8 @@ data class HostInfo(
     val powerSave: Boolean = false,
     val supportsAttachments: Boolean = false,
     val supportsCardShapes: Boolean = false,
+    // 0 when the camera is centred, 1 when it is on the left, -1 on the right
+    val growDirection: Int = 0,
 ) {
     fun toBundle(): Bundle = Bundle().apply {
         putString(KEY_PACKAGE, hostPackage)
@@ -37,6 +39,7 @@ data class HostInfo(
         putBoolean(KEY_POWER_SAVE, powerSave)
         putBoolean(KEY_ATTACHMENTS, supportsAttachments)
         putBoolean(KEY_CARD_SHAPES, supportsCardShapes)
+        putInt(KEY_GROW, growDirection)
     }
 
     companion object {
@@ -56,6 +59,7 @@ data class HostInfo(
         private const val KEY_POWER_SAVE = "power_save"
         private const val KEY_ATTACHMENTS = "attachments"
         private const val KEY_CARD_SHAPES = "card_shapes"
+        private const val KEY_GROW = "grow_direction"
 
         fun fromBundle(bundle: Bundle): HostInfo = HostInfo(
             hostPackage = bundle.getString(KEY_PACKAGE).orEmpty(),
@@ -74,6 +78,7 @@ data class HostInfo(
             powerSave = bundle.getBoolean(KEY_POWER_SAVE, false),
             supportsAttachments = bundle.getBoolean(KEY_ATTACHMENTS, false),
             supportsCardShapes = bundle.getBoolean(KEY_CARD_SHAPES, false),
+            growDirection = bundle.getInt(KEY_GROW, 0),
         )
     }
 }
