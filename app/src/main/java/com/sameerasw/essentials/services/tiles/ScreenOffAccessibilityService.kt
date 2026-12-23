@@ -331,7 +331,10 @@ class ScreenOffAccessibilityService :
         android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == SettingsRepository.KEY_DEBUG_UI_MARGIN_OVERLAY) {
                 statusBarSectionsDebugHandler.start()
-            } else if (key == SettingsRepository.KEY_ISLAND_HIDE_LIVE_UPDATES) {
+            } else if (key == SettingsRepository.KEY_ISLAND_HIDE_LIVE_UPDATES ||
+                key == SettingsRepository.KEY_ISLAND_LIVE_UPDATES_FILTER_APPS ||
+                key == SettingsRepository.KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS
+            ) {
                 LiveUpdateSnoozer.onSettingChanged()
             } else if (key == "circle_to_search_gesture_enabled" ||
                 key == "circle_to_search_gesture_height" ||

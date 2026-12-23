@@ -19,6 +19,8 @@ class SharedSettingSchemaTest {
             "island_devices_battery_order",
             "island_media_excluded_apps",
             "island_timers_selected_apps",
+            "island_live_updates_filter_apps",
+            "island_live_updates_selected_apps",
             "island_notif_filter_apps_list",
             "island_notif_expand_apps_list",
             "island_notif_skip_chat_picture_apps_list",

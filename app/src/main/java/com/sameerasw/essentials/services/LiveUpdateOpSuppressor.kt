@@ -44,12 +44,16 @@ object LiveUpdateOpSuppressor {
             (sbn.notification.flags and Notification.FLAG_PROMOTED_ONGOING) != 0
 
     fun suppress(listener: NotificationListener) {
-        val promoted =
+        val liveUpdates =
             try {
-                listener.activeNotifications.orEmpty().filter { isPromoted(it) && !isReposting(it.key) }
+                listener.activeNotifications.orEmpty().filter { LiveUpdateSnoozer.isLiveUpdate(it) }
             } catch (_: Exception) {
                 return
             }
+        // The op covers the whole app, so an app is only left alone when none of its live updates are on the island
+        val filtered = liveUpdates.groupBy { it.packageName }.filterValues { it.all(listener::isFilteredLiveUpdate) }.keys
+        if (filtered.isNotEmpty()) restore(listener) { it in filtered }
+        val promoted = liveUpdates.filter { it.packageName !in filtered && isPromoted(it) && !isReposting(it.key) }
         if (promoted.isEmpty()) return
         val context = listener.applicationContext
         executor.execute {
@@ -64,9 +68,12 @@ object LiveUpdateOpSuppressor {
         }
     }
 
-    fun restore(listener: NotificationListener) {
+    fun restore(
+        listener: NotificationListener,
+        only: (String) -> Boolean = { true },
+    ) {
         val context = listener.applicationContext
-        val saved = savedState(context)
+        val saved = savedState(context).filterKeys(only)
         if (saved.isEmpty()) return
         val active =
             try {

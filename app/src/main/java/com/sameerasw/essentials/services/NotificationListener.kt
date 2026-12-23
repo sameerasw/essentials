@@ -2239,11 +2239,23 @@ class NotificationListener : NotificationListenerService() {
     }
 
     private fun isHandledAsProgress(sbn: StatusBarNotification): Boolean {
-        if (!SettingsRepository(applicationContext).isIslandNotifKeepProgressEnabled()) return false
+        if (!SettingsRepository(applicationContext).isIslandNotifKeepProgressEnabled() || !hasProgress(sbn)) return false
+        return isLiveUpdateAllowed(sbn)
+    }
+
+    private fun hasProgress(sbn: StatusBarNotification): Boolean {
         val extras = sbn.notification?.extras ?: return false
         return extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0) > 0 ||
             extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false)
     }
+
+    private fun isLiveUpdateAllowed(sbn: StatusBarNotification): Boolean =
+        SettingsRepository(applicationContext).getIslandLiveUpdatesAllowedApps()?.contains(sbn.packageName) != false
+
+    // Left out of the island by the app filter, and not shown by the timer, call or navigation items either
+    fun isFilteredLiveUpdate(sbn: StatusBarNotification): Boolean =
+        sbn.packageName != packageName && hasProgress(sbn) && !isLiveUpdateAllowed(sbn) &&
+            !isShownByDedicatedFeature(sbn) && !ChronometerRepository.isCandidate(sbn)
 
     fun hubAlertsAsync(onResult: (List<ActiveNotificationAlert>) -> Unit) {
         runOffMain {

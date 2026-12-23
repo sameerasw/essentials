@@ -983,6 +983,8 @@ class SettingsRepository(
         const val ISLAND_NOTIF_PEEK_STYLE_EXPANDED = "expanded"
         const val KEY_ISLAND_NOTIF_KEEP_PROGRESS = "island_notif_keep_progress"
         const val KEY_ISLAND_LIVE_UPDATES_EXPANDED = "island_live_updates_expanded"
+        const val KEY_ISLAND_LIVE_UPDATES_FILTER_APPS = "island_live_updates_filter_apps"
+        const val KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS = "island_live_updates_selected_apps"
         const val KEY_ISLAND_NOTIF_QUEUE = "island_notif_queue"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SIDE = "island_secondary_bubble_side"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SPLIT = "island_secondary_bubble_split"
@@ -5636,6 +5638,21 @@ class SettingsRepository(
 
     fun isIslandLiveUpdatesExpandedEnabled(): Boolean = getBoolean(KEY_ISLAND_LIVE_UPDATES_EXPANDED, false)
     fun setIslandLiveUpdatesExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_LIVE_UPDATES_EXPANDED, enabled)
+
+    fun isIslandLiveUpdatesFilterAppsEnabled(): Boolean = getBoolean(KEY_ISLAND_LIVE_UPDATES_FILTER_APPS, false)
+    fun setIslandLiveUpdatesFilterAppsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_LIVE_UPDATES_FILTER_APPS, enabled)
+    fun loadIslandLiveUpdatesSelectedApps() = loadAppSelection(KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS)
+    fun saveIslandLiveUpdatesSelectedApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS, apps)
+    fun updateIslandLiveUpdatesAppSelection(packageName: String, enabled: Boolean) =
+        updateAppSelection(KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS, packageName, enabled)
+
+    // Null when every app is allowed
+    fun getIslandLiveUpdatesAllowedApps(): Set<String>? =
+        if (isIslandLiveUpdatesFilterAppsEnabled()) {
+            loadIslandLiveUpdatesSelectedApps().filter { it.isEnabled }.mapTo(HashSet()) { it.packageName }
+        } else {
+            null
+        }
 
     fun applyHeadsUpSuppression(suppress: Boolean = isIslandEnabled() && isIslandSuppressSystemHeadsUpEnabled()) {
         val targetValue = if ((suppress && !ExternalIsland.active) || ExternalIsland.headsUpSuppressed) 0 else 1
