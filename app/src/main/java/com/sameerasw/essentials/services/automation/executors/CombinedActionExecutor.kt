@@ -148,6 +148,7 @@ object CombinedActionExecutor {
     suspend fun executeAll(
         context: Context,
         actions: List<Action>,
+        triggerNotificationKey: String? = null,
     ) {
         actions.forEachIndexed { index, action ->
             if (index > 0) delay(ACTION_SEQUENCE_GAP_MS)
@@ -158,7 +159,12 @@ object CombinedActionExecutor {
                 return@forEachIndexed
             }
             try {
-                execute(context, action, fromAutomation = true)
+                execute(
+                    context,
+                    action,
+                    fromAutomation = true,
+                    triggerNotificationKey = triggerNotificationKey,
+                )
             } catch (e: Exception) {
                 Log.e("CombinedActionExecutor", "Action ${action::class.simpleName} failed", e)
                 AutomationFailureNotifier.notifyFailure(context, action, e.message ?: e::class.java.simpleName)
@@ -172,6 +178,7 @@ object CombinedActionExecutor {
         context: Context,
         action: Action,
         fromAutomation: Boolean = false,
+        triggerNotificationKey: String? = null,
     ) {
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
             when (action) {
@@ -180,6 +187,8 @@ object CombinedActionExecutor {
                 is Action.TurnOffCaffeinate -> CaffeinateController.cancelAll(context)
                 is Action.Wait -> delay(action.seconds * 1000L)
                 is Action.SendNotification -> AutomationNotificationPoster.post(context, action)
+                is Action.DismissTriggerNotification ->
+                    triggerNotificationKey?.let { NotificationListener.dismissNotification(it) }
                 is Action.TurnOffLowPower -> setLowPowerMode(context, false)
                 is Action.SetChargingMode ->
                     com.sameerasw.essentials.utils.battery.ChargingModeUtil
