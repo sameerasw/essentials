@@ -132,7 +132,6 @@ import com.sameerasw.essentials.ui.core.cards.FeatureCard
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.features.tiles.QSTilesSearchResultCard
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
-import com.sameerasw.essentials.ui.navigation.AppRoutes
 import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
@@ -616,7 +615,7 @@ fun PixelSearchResultsScreen(
             }
             hasEssentials -> {
                 val setting = settingResults.first().searchableItem
-                context.startActivity(AppRoutes.toIntent(context, Destinations.featureRoute(setting.featureKey, setting.targetSettingHighlightKey)))
+                context.startActivity(Destinations.featureIntent(context, setting.featureKey, setting.targetSettingHighlightKey))
                 onFinish()
             }
             hasShortcuts -> {
@@ -1203,7 +1202,7 @@ fun PixelSearchResultsScreen(
                                         onToggle = {},
                                         onClick = {
                                             HapticUtil.performVirtualKeyHaptic(view)
-                                            context.startActivity(AppRoutes.toIntent(context, Destinations.featureRoute(setting.featureKey, setting.targetSettingHighlightKey)))
+                                            context.startActivity(Destinations.featureIntent(context, setting.featureKey, setting.targetSettingHighlightKey))
                                             onFinish()
                                         },
                                         containerColor = if (isTopmost) highlightColor else normalCardColor,
