@@ -172,6 +172,13 @@ sealed interface Action {
     }
 
     @Keep
+    data object DismissTriggerNotification : Action {
+        override val title: Int = R.string.diy_action_dismiss_notification
+        override val icon: Int = R.drawable.rounded_notifications_off_24
+        override val permissions: List<String> = listOf("NOTIFICATION_LISTENER")
+    }
+
+    @Keep
     data object TurnOffLowPower : Action {
         override val title: Int = R.string.diy_action_low_power_off
         override val icon: Int = R.drawable.rounded_battery_android_frame_shield_24

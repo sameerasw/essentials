@@ -32,8 +32,9 @@ class NotificationModule : AutomationModule {
         object : NotificationListener.NotificationAlertListener {
             override fun onNotificationAlertPosted(alert: ActiveNotificationAlert) {
                 val context = appContext ?: return
-                run(context) { trigger ->
-                    trigger is Trigger.NotificationReceived && trigger.matches(alert.packageName, alert.title, alert.text)
+                run(context, triggerNotificationKey = alert.key) { trigger ->
+                    trigger is Trigger.NotificationReceived &&
+                        trigger.matches(alert.packageName, alert.title, alert.text, alert.expandedText.orEmpty())
                 }
             }
 
@@ -76,13 +77,18 @@ class NotificationModule : AutomationModule {
 
     private fun run(
         context: Context,
+        triggerNotificationKey: String? = null,
         matches: (Trigger) -> Boolean,
     ) {
         scope.launch {
             automations
                 .filter { it.type == Automation.Type.TRIGGER && it.trigger?.let(matches) == true }
                 .forEach { automation ->
-                    CombinedActionExecutor.executeAll(context, automation.actionList)
+                    CombinedActionExecutor.executeAll(
+                        context,
+                        automation.actionList,
+                        triggerNotificationKey = triggerNotificationKey,
+                    )
                 }
         }
     }

@@ -483,11 +483,17 @@ private fun automationSummary(automation: Automation): String? {
                 is Trigger.BluetoothDisconnected -> trigger.deviceName.ifBlank { null }
                 is Trigger.WifiConnected -> trigger.ssid.ifBlank { null }
                 is Trigger.WifiDisconnected -> trigger.ssid.ifBlank { null }
-                is Trigger.NotificationReceived ->
+                is Trigger.NotificationReceived -> {
+                    val filterLabels =
+                        trigger.activeContentFilters
+                            .sortedBy { it.ordinal }
+                            .map { stringResource(it.labelRes) }
                     listOfNotNull(
                         trigger.appName.ifBlank { null },
                         trigger.textContains.ifBlank { null }?.let { "\"$it\"" },
+                        filterLabels.takeIf { it.isNotEmpty() }?.joinToString(", "),
                     ).joinToString(" · ").ifBlank { null }
+                }
                 is Trigger.SystemMetric -> systemMetricText(context, trigger.metric, trigger.comparison)
                 else -> null
             }
