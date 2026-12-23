@@ -15,6 +15,9 @@ import com.sameerasw.essentials.domain.configshare.ConfigGallery
 import com.sameerasw.essentials.domain.diy.Automation as DiyAutomation
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
+import com.sameerasw.essentials.ui.features.display.ISLAND_NOTCH_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
 
 sealed interface DeepLinkTarget {
     data class Feature(
@@ -67,6 +70,19 @@ object DeepLinks {
 
     // Old slug -> current feature id, so shared links survive a feature rename
     val legacySlugs: Map<String, String> = emptyMap()
+
+    // Settings that left the Placement page, so links shared before that still open them
+    private val movedFromPlacement: Map<String, String> =
+        listOf(
+            "island_secondary_bubble",
+            "island_secondary_bubble_side",
+            "island_secondary_bubble_side_title_picker",
+            "island_secondary_bubbles_count",
+            "island_move_live_activities",
+            "island_live_order_picker",
+        ).associateWith { ISLAND_SECONDARY_BUBBLES_FEATURE_ID } +
+            listOf("island_bond_edge", "island_bond_scale", "island_always_bond", "island_bond_keep_gap")
+                .associateWith { ISLAND_NOTCH_FEATURE_ID }
 
     private val webPrefixSegments = WEB_PATH_PREFIX.split('/')
 
@@ -158,7 +174,8 @@ object DeepLinks {
         }
 
         val featureId = findFeatureId(first) ?: return null
-        return DeepLinkTarget.Feature(featureId, second)
+        val moved = second?.takeIf { featureId == ISLAND_PLACEMENT_FEATURE_ID }?.let(movedFromPlacement::get)
+        return DeepLinkTarget.Feature(moved ?: featureId, second)
     }
 
     fun findFeatureId(segment: String): String? {

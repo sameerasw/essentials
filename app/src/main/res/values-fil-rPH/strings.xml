@@ -2261,4 +2261,6 @@
     <string name="island_notif_filter_mode_include">Only selected</string>
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
+    <string name="island_secondary_bubble_title">Secondary bubbles</string>
+    <string name="island_section_notch">Notch</string>
 </resources>
