@@ -1125,6 +1125,11 @@ object FeatureRegistry {
                             R.string.island_section_visuals,
                             "island_persistent_order",
                         ),
+                        SearchSetting(
+                            R.string.label_motion_blur,
+                            R.string.island_section_visuals,
+                            "island_motion_blur",
+                        ),
                     ),
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true

@@ -47,6 +47,7 @@ data class IslandLayoutSpec(
     val backdropBlur: Boolean = false,
     val backdropBlurRadius: Dp = 40.dp,
     val progressiveBlur: Boolean = true,
+    val motionBlur: Boolean = false,
     val landscape: Boolean = false,
     val cameraAnchor: CameraAnchor = CameraAnchor.Center,
     val outlineColor: Color? = null,
