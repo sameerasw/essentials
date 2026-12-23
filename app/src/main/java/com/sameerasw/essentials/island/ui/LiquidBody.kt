@@ -27,6 +27,23 @@ import kotlin.math.pow
 import kotlin.math.sqrt
 import kotlin.math.tanh
 
+// Originales
+/*val stiffness: Float = 420f,
+val damping: Float = 0.38f,
+val sizeGain: Float = 0.025f,
+val travelGain: Float = 0.03f,
+val maxStretch: Float = 0.16f,
+val volume: Float = 0.85f,*/
+
+// iOS
+/*
+val stiffness: Float = 420f,
+val damping: Float = 0.62f,
+val sizeGain: Float = 0.012f,
+val travelGain: Float = 0.018f,
+val maxStretch: Float = 0.06f,
+val volume: Float = 0.85f,
+*/
 @Immutable
 data class LiquidSpec(
     val stiffness: Float = 420f,
@@ -38,7 +55,7 @@ data class LiquidSpec(
 ) {
     companion object {
         val Surface = LiquidSpec()
-        val Droplet = LiquidSpec(stiffness = 520f, damping = 0.34f, sizeGain = 0.035f, travelGain = 0.05f, maxStretch = 0.22f)
+        val Droplet = LiquidSpec(stiffness = 480f, damping = 0.48f, sizeGain = 0.025f, travelGain = 0.035f, maxStretch = 0.14f)
     }
 }
 
@@ -170,7 +187,9 @@ fun Modifier.liquid(
     origin: TransformOrigin = TransformOrigin.Center,
     stretches: () -> Boolean = { true },
 ): Modifier =
-    this.then(LiquidTrackElement(body)).graphicsLayer { if (stretches()) body.applyTo(this, origin) }
+    this
+        .then(LiquidTrackElement(body))
+        .graphicsLayer { if (stretches()) body.applyTo(this, origin) }
 
 private class LiquidTrackElement(val body: LiquidBody) : ModifierNodeElement<LiquidTrackNode>() {
     override fun create() = LiquidTrackNode(body)
