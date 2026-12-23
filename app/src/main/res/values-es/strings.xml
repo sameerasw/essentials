@@ -2507,7 +2507,6 @@ Esto le permite a Essentials automatizarse y reiniciar Shizuku en demanda cuando
     <string name="island_call_ring_shake_title">Agitar si esta sonando</string>
     <string name="island_time_leading_zero_title">Mostrar con 0</string>
     <string name="island_otp_bypass_filter_title">Mostrar codigo de cualquier app</string>
-    <string name="island_notif_filter_apps_desc">Solo mostrar notificaciones de las apps que selecciones</string>
     <string name="island_notif_hub_chat_pictures">Preferir imagenes del chat</string>
     <string name="island_sound_mode_vibrate_shake_title">Agitar si se cambia a Vibrar</string>
     <string name="island_alarm_options_title">Opciones de alarma</string>
@@ -2706,4 +2705,7 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
 </resources>

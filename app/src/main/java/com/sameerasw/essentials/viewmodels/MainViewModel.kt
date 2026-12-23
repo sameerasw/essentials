@@ -61,6 +61,9 @@ import com.sameerasw.essentials.domain.modes.ModesController
 import com.sameerasw.essentials.domain.modes.ModesRepository
 import com.sameerasw.essentials.domain.model.AppIcon
 import com.sameerasw.essentials.domain.model.AppSelection
+import com.sameerasw.essentials.services.NotificationListener
+import com.sameerasw.essentials.domain.model.NotificationCategory
+import com.sameerasw.essentials.data.repository.NotificationCategoryStore
 import com.sameerasw.essentials.domain.model.BackGestureAppConfig
 import com.sameerasw.essentials.domain.model.AppStandbyInfo
 import com.sameerasw.essentials.domain.model.DnsPreset
@@ -367,6 +370,7 @@ class MainViewModel : ViewModel() {
     val isIslandNotifShowTime = mutableStateOf(true)
     val isIslandNotifFollowDnd = mutableStateOf(true)
     val isIslandNotifFilterApps = mutableStateOf(false)
+    val islandNotifFilterMode = mutableStateOf(SettingsRepository.ISLAND_NOTIF_FILTER_MODE_INCLUDE)
     val isIslandShowNotifications = mutableStateOf(true)
     val isIslandNotifHub = mutableStateOf(false)
     val islandNotifHubIcons = mutableIntStateOf(0)
@@ -1107,6 +1111,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NOTIF_FILTER_APPS ->
                         isIslandNotifFilterApps.value = settingsRepository.isIslandNotifFilterAppsEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_FILTER_MODE ->
+                        islandNotifFilterMode.value = settingsRepository.getIslandNotifFilterMode()
 
                     SettingsRepository.KEY_ISLAND_SHOW_NOTIFICATIONS ->
                         isIslandShowNotifications.value = settingsRepository.isIslandShowNotificationsEnabled()
@@ -2752,6 +2759,7 @@ class MainViewModel : ViewModel() {
         isIslandNotifShowTime.value = settingsRepository.isIslandNotifShowTimeEnabled()
         isIslandNotifFollowDnd.value = settingsRepository.isIslandNotifFollowDndEnabled()
         isIslandNotifFilterApps.value = settingsRepository.isIslandNotifFilterAppsEnabled()
+        islandNotifFilterMode.value = settingsRepository.getIslandNotifFilterMode()
         isIslandShowNotifications.value = settingsRepository.isIslandShowNotificationsEnabled()
         isIslandNotifHub.value = settingsRepository.isIslandNotifHubEnabled()
         islandNotifHubIcons.intValue = settingsRepository.getIslandNotifHubIcons()
@@ -6695,6 +6703,22 @@ class MainViewModel : ViewModel() {
 
     fun updateIslandNotifFilterApp(packageName: String, enabled: Boolean) {
         settingsRepository.updateIslandNotifFilterAppSelection(packageName, enabled)
+    }
+
+    fun setIslandNotifFilterMode(mode: String) {
+        islandNotifFilterMode.value = mode
+        settingsRepository.setIslandNotifFilterMode(mode)
+    }
+
+    fun loadIslandNotifFilterCategories(): Map<String, Map<String, Boolean>> = settingsRepository.getIslandNotifFilterCategories()
+
+    fun saveIslandNotifFilterCategories(categories: Map<String, Map<String, Boolean>>) = settingsRepository.setIslandNotifFilterCategories(categories)
+
+    fun loadNotificationCategories(context: Context, packageNames: List<String>): Map<String, List<NotificationCategory>> {
+        val listed = NotificationListener.instance?.categoriesOf(packageNames).orEmpty()
+        return packageNames.associateWith { name ->
+            (listed[name].orEmpty() + NotificationCategoryStore.of(context, name)).distinctBy { it.id }.sortedBy { it.name.lowercase() }
+        }.filterValues { it.isNotEmpty() }
     }
 
     fun setIslandTapToOpenExpanded(enabled: Boolean) {

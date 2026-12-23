@@ -221,11 +221,11 @@ private fun AppColorPickerContent(
                 }
             val backgroundModifier =
                 when {
-                    option == null || scheme == null -> Modifier.background(scheme?.primary ?: MaterialTheme.colorScheme.primaryContainer)
+                    option == null -> Modifier.background(scheme.primary)
                     option.isMix -> Modifier.background(Brush.linearGradient(listOf(scheme.primary, scheme.secondary, scheme.tertiary)))
                     else -> Modifier.background(scheme.primary)
                 }
-            val contentColor = scheme?.onPrimary ?: MaterialTheme.colorScheme.onPrimaryContainer
+            val contentColor = scheme.onPrimary
 
             var cardCenter by remember { mutableStateOf(Offset.Zero) }
             Box(

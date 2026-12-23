@@ -153,6 +153,7 @@ class IslandShadeWindow(
     private companion object {
         const val TAG = "IslandShadeWindow"
         const val GESTURE_NAV_MAX_DP = 32
+        @Suppress("DEPRECATION")
         const val BASE_FLAGS = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
             WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or

@@ -91,7 +91,7 @@ object CallNotificationParser {
         if (icon == null || icon.type != Icon.TYPE_RESOURCE) {
             null
         } else {
-            val pkg = icon.resPackage?.takeIf { it.isNotBlank() } ?: packageName
+            val pkg = icon.resPackage.takeIf { it.isNotBlank() } ?: packageName
             context.packageManager.getResourcesForApplication(pkg).getResourceEntryName(icon.resId)
         }
     } catch (_: Exception) {

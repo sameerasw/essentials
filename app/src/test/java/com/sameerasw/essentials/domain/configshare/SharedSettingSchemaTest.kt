@@ -22,6 +22,8 @@ class SharedSettingSchemaTest {
             "island_live_updates_filter_apps",
             "island_live_updates_selected_apps",
             "island_notif_filter_apps_list",
+            "island_notif_filter_mode",
+            "island_notif_filter_categories",
             "island_notif_expand_apps_list",
             "island_notif_skip_chat_picture_apps_list",
             "link_shortener_default_package",

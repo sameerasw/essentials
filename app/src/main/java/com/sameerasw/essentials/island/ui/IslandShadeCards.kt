@@ -791,6 +791,7 @@ private fun ShadeReply(onSend: (String) -> Unit, onCancel: () -> Unit) {
             if (text.isEmpty()) {
                 Text(stringResource(R.string.island_reply_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, maxLines = 1)
             }
+            @Suppress("DEPRECATION")
             BasicTextField(
                 value = text,
                 onValueChange = { text = it },
