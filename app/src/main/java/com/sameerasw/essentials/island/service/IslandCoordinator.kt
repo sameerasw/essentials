@@ -693,7 +693,10 @@ class IslandCoordinator(
         val geo = geometry ?: return
         windowHost.onOutsideTouch = ::onOutsideTouch
         windowHost.hiddenTouch = hiddenGestures::onTouch
-        IslandShade.onOpenChanged = { open -> if (open) showShade() else shadeWindow.setInteractive(false) }
+        IslandShade.onOpenChanged = { open ->
+            windowHost.onShadeOpenChanged()
+            if (open) showShade() else shadeWindow.setInteractive(false)
+        }
         val attached = windowHost.attach(geo) {
             val state by controller.state.collectAsState()
             IslandThemed { layoutSpec ->

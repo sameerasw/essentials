@@ -264,7 +264,7 @@ object ChronometerRepository {
             null
         }
         val appIcon = previous?.appIcon ?: try {
-            AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(context, sbn.packageName))
+            AppIconUtil.islandAppIconBitmap(context, sbn.packageName)
         } catch (_: Exception) {
             null
         }

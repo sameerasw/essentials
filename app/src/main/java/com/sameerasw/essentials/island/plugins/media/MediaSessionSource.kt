@@ -214,7 +214,7 @@ class MediaSessionSource(
         }
 
         fun appIcon(context: Context, packageName: String): Bitmap? = try {
-            AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(context, packageName))
+            AppIconUtil.islandAppIconBitmap(context, packageName)
         } catch (_: Exception) {
             null
         }

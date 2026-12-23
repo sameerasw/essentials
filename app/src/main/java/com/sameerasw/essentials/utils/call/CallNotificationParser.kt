@@ -194,7 +194,7 @@ object CallNotificationParser {
         }
         val appName = extras.getCharSequence(EXTRA_APP_LABEL)?.toString()?.takeIf { it.isNotBlank() }
             ?: appInfo?.let { runCatching { pm.getApplicationLabel(it).toString() }.getOrNull() }
-        val appIcon = runCatching { AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(context, sbn.packageName)) }.getOrNull()
+        val appIcon = runCatching { AppIconUtil.islandAppIconBitmap(context, sbn.packageName) }.getOrNull()
 
         return NotificationCall(
             key = sbn.key,

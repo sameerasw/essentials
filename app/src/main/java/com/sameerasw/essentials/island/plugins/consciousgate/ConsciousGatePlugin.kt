@@ -15,7 +15,6 @@ import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.plugins.launchPackage
 import com.sameerasw.essentials.island.ui.components.IslandBitmap
-import com.sameerasw.essentials.utils.AppUtil
 
 class ConsciousGatePlugin : BaseIslandPlugin() {
     override val id = "conscious_gate"
@@ -46,7 +45,7 @@ class ConsciousGatePlugin : BaseIslandPlugin() {
         if (cachedPkg != gate.packageName || cachedIcon == null) {
             cachedPkg = gate.packageName
             cachedIcon = try {
-                AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(context, gate.packageName))
+                AppIconUtil.islandAppIconBitmap(context, gate.packageName)
             } catch (_: Exception) {
                 null
             }

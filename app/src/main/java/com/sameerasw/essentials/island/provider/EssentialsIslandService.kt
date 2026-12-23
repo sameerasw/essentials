@@ -45,7 +45,6 @@ import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
 import com.sameerasw.essentials.services.LocationReachedService
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.utils.AppIconUtil
-import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IslandAction
 import com.sameerasw.island.sdk.IslandActionType
@@ -292,7 +291,7 @@ class EssentialsIslandService : ComposeIslandProviderService() {
     private fun gateIconFor(packageName: String): Bitmap? {
         gateIcon?.takeIf { it.first == packageName }?.let { return it.second }
         val bitmap = runCatching {
-            AppUtil.drawableToBitmap(AppIconUtil.islandAppIcon(this, packageName)).scaledToIcon()
+            AppIconUtil.islandAppIconBitmap(this, packageName).scaledToIcon()
         }.getOrNull()
         gateIcon = packageName to bitmap
         return bitmap

@@ -79,6 +79,7 @@ object SharedOverlayWindow {
         this.context = context
         if (root == null) this.wm = wm
         detach(layer)
+        if (layer == Layer.Duo && windowRect != null && !focusable) setWindowRect(null, focusable = false)
         if (!ensureWindow(context, wm)) return false
         val entry = Entry(view, rect)
         entries[layer] = entry
