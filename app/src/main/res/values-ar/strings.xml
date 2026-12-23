@@ -3445,7 +3445,6 @@
     <string name="island_title">الجزيرة</string>
     <string name="island_desc">الجزيرة الديناميكية</string>
     <string name="about_desc_island_tile">تشغيل أو إيقاف تراكب إشعارات الجزيرة من الإعدادات السريعة.</string>
-    <string name="island_enable_title">تفعيل الجزيرة</string>
     <string name="island_enable_desc">عرض الجزيرة الديناميكية</string>
     <string name="island_section_position">الموضع والأبعاد</string>
     <string name="island_section_placement">التثبيت</string>

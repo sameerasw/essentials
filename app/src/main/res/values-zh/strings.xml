@@ -1686,7 +1686,6 @@
     <string name="setting_show_legacy_features_desc">由于技术限制限制或这些功能为非必要，它们可能不会收到更新。</string>
     <string name="island_title">灵动岛</string>
     <string name="island_desc">仿照灵动岛的飘浮通知胶囊</string>
-    <string name="island_enable_title">启用灵动岛</string>
     <string name="island_camera_position_title">摄像头位置</string>
     <string name="island_camera_position_left">左侧</string>
     <string name="island_camera_position_center">中间</string>
