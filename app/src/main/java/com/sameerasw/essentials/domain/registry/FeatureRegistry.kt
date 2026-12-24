@@ -9,16 +9,16 @@
 
 package com.sameerasw.essentials.domain.registry
 
-import com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_NOTCH_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_DURATION_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_BRIEF_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_MEDIA_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_NOTCH_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_VISUALS_FEATURE_ID
 import android.content.Context
 import android.content.Intent
 import android.os.Build

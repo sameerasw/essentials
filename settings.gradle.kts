@@ -1,3 +1,5 @@
+import java.util.Properties
+
 pluginManagement {
     repositories {
         google()
@@ -31,3 +33,25 @@ include(":stub")
 include(":island-sdk")
 include(":island-bridge")
 include(":island-sdk-compose")
+
+val localProps = Properties().apply {
+    val file = file("local.properties")
+    if (file.isFile) file.inputStream().use(::load)
+}
+
+val islandDir: File = file(
+    providers.gradleProperty("islandDir").orNull?.takeIf { it.isNotBlank() }
+        ?: localProps.getProperty("island.dir")?.takeIf { it.isNotBlank() }
+        ?: "../Island",
+)
+
+if (!File(islandDir, "island-core/build.gradle.kts").isFile) {
+    throw GradleException(
+        "Island directory '${islandDir.absolutePath}' has no island-core module. " +
+            "Clone https://github.com/sameerasw/Island next to this repository, " +
+            "or set 'island.dir=/path/to/Island' in local.properties (or -PislandDir=...).",
+    )
+}
+
+include(":island-core")
+project(":island-core").projectDir = File(islandDir, "island-core")

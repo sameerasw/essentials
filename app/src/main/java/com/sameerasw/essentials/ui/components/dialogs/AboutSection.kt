@@ -48,7 +48,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -74,9 +73,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.compose.material3.toShape
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.island.remote.AirSyncLink
-import com.sameerasw.essentials.island.remote.InlineInstall
-import com.sameerasw.essentials.island.remote.OvercastLink
+import com.sameerasw.island.remote.AirSyncLink
+import com.sameerasw.island.remote.InlineInstall
+import com.sameerasw.island.remote.OvercastLink
 import com.sameerasw.essentials.ui.core.sheets.LicensesBottomSheet
 import com.sameerasw.essentials.utils.HapticUtil
 

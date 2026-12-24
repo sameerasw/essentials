@@ -9,7 +9,7 @@
 
 package com.sameerasw.essentials.services
 
-import com.sameerasw.essentials.utils.call.CallStateRepository
+import com.sameerasw.island.utils.call.CallStateRepository
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent

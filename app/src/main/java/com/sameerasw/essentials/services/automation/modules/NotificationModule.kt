@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.services.automation.modules
 
+import com.sameerasw.island.service.IslandNotificationListener
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -7,8 +8,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import com.sameerasw.essentials.domain.diy.Automation
 import com.sameerasw.essentials.domain.diy.Trigger
-import com.sameerasw.essentials.domain.model.ActiveNotificationAlert
-import com.sameerasw.essentials.services.NotificationListener
+import com.sameerasw.island.domain.model.ActiveNotificationAlert
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +29,7 @@ class NotificationModule : AutomationModule {
     private var dndOn = false
 
     private val alertListener =
-        object : NotificationListener.NotificationAlertListener {
+        object : IslandNotificationListener.NotificationAlertListener {
             override fun onNotificationAlertPosted(alert: ActiveNotificationAlert) {
                 val context = appContext ?: return
                 run(context, triggerNotificationKey = alert.key) { trigger ->
@@ -60,11 +60,11 @@ class NotificationModule : AutomationModule {
         appContext = context.applicationContext
         dndOn = isDndOn(context)
         context.registerReceiver(dndReceiver, IntentFilter(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED))
-        NotificationListener.addNotificationAlertListener(alertListener)
+        IslandNotificationListener.addNotificationAlertListener(alertListener)
     }
 
     override fun stop(context: Context) {
-        NotificationListener.removeNotificationAlertListener(alertListener)
+        IslandNotificationListener.removeNotificationAlertListener(alertListener)
         try {
             context.unregisterReceiver(dndReceiver)
         } catch (e: Exception) { }

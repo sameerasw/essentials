@@ -96,7 +96,10 @@ object ExternalIsland {
     private val clientDeath = IBinder.DeathRecipient { onClientDied() }
 
     private val settingsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key in ACTION_KEYS) pushStatus()
+        if (key in ACTION_KEYS) {
+            pushStatus()
+            LocalBridge.refresh()
+        }
     }
 
     fun init(context: Context) {
@@ -313,6 +316,7 @@ object ExternalIsland {
         if (!::app.isInitialized) return
         worker.execute { clearStaleStatusBar() }
         pushStatus()
+        LocalBridge.refresh()
     }
 
     private fun pushStatus() = worker.execute { send { it.onStatusChanged(status()) } }
@@ -334,7 +338,7 @@ object ExternalIsland {
         }
     }
 
-    private fun status(): Bundle {
+    fun features(): ArrayList<String> {
         val shell = ShellUtils.isAvailable(app) && ShellUtils.hasPermission(app)
         val features = ArrayList<String>()
         if (shell) {
@@ -344,6 +348,10 @@ object ExternalIsland {
         }
         if (shell || PermissionUtils.canWriteSecureSettings(app)) features += IslandBridgeContract.FEATURE_HEADS_UP
         if (SoundModeHandler(app).canChangeMode()) features += IslandBridgeContract.FEATURE_SOUND_MODE
+        return features
+    }
+
+    private fun status(): Bundle {
         val settings = SettingsRepository(app)
         val duoActions = Bundle().apply {
             IslandBridgeContract.DUO_GESTURES.forEach { gesture ->
@@ -352,7 +360,7 @@ object ExternalIsland {
         }
         return Bundle().apply {
             putBundle(IslandBridgeContract.STATUS_DUO_ACTIONS, duoActions)
-            putStringArrayList(IslandBridgeContract.STATUS_FEATURES, features)
+            putStringArrayList(IslandBridgeContract.STATUS_FEATURES, features())
             putString(
                 IslandBridgeContract.STATUS_LONG_PRESS_LABEL,
                 settings.getIslandLongPressAction()?.let { app.getString(it.title) },

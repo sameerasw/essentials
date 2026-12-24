@@ -15,9 +15,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
-import com.sameerasw.essentials.domain.model.ActiveNotificationAlert
-import com.sameerasw.essentials.domain.model.NotificationActionItem
-import kotlin.random.Random
+import com.sameerasw.island.domain.model.ActiveNotificationAlert
+import com.sameerasw.island.domain.model.NotificationActionItem
 
 object TestNotificationUtil {
 

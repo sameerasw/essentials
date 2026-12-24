@@ -11,7 +11,9 @@ Architecture conventions, state management patterns, UI component reuse and serv
 3. **Clone Repository**:
    ```bash
    git clone https://github.com/sameerasw/essentials.git
+   git clone https://github.com/sameerasw/Island.git
    ```
+   Keep both side by side, since the island and Duo come from `island-core` in the Island repository. If it is somewhere else, set `island.dir=/path/to/Island` in `local.properties`.
 4. **Target Branch**: Ensure all branches and pull requests are based on and targeted to merge back into **`develop`**.
 5. **Shizuku / Root**: Many privileged features require [Shizuku](https://shizuku.rikka.app/) or Root for testing on your device or emulator.
 

@@ -1,6 +1,5 @@
 package com.sameerasw.essentials.ui.activities
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,10 +13,8 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.bridge.ExternalIsland
-import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.island.bridge.api.IslandBridgeContract
@@ -46,18 +43,10 @@ class IslandBridgeActivity : ComponentActivity() {
         }
     }
 
-    private fun openLongPressSettings() = openSettings(ISLAND_INTERACTIONS_FEATURE_ID)
+    private fun openLongPressSettings() = startActivity(IslandGestureActivity.intent(this, IslandGestureActivity.ISLAND_LONG_PRESS))
 
-    private fun openDuoSettings(gesture: String?) =
-        openSettings("Duo", gesture?.takeIf { it in IslandBridgeContract.DUO_GESTURES }?.let { "duo_${it}_action" })
-
-    private fun openSettings(feature: String, highlight: String? = null) {
-        startActivity(
-            Intent(this, FeatureSettingsActivity::class.java)
-                .putExtra("feature", feature)
-                .putExtra("highlight_setting", highlight)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-        )
+    private fun openDuoSettings(gesture: String?) {
+        if (gesture in IslandBridgeContract.DUO_GESTURES) startActivity(IslandGestureActivity.intent(this, gesture.orEmpty()))
     }
 
     private fun askApproval(caller: String) {

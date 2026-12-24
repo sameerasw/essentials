@@ -71,8 +71,8 @@ import com.sameerasw.essentials.ui.components.menus.AppSortChip
 import com.sameerasw.essentials.ui.components.menus.rememberAppComparator
 import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.domain.model.NotificationApp
-import com.sameerasw.essentials.domain.model.NotificationCategory
-import com.sameerasw.essentials.domain.model.withCategory
+import com.sameerasw.island.domain.model.NotificationCategory
+import com.sameerasw.island.domain.model.withCategory
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.AppToggleItem
 import com.sameerasw.essentials.utils.AppUtil

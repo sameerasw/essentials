@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.utils
 
+import com.sameerasw.island.service.IslandNotificationListener
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.PendingIntent
@@ -37,8 +38,8 @@ import android.widget.ProgressBar
 import android.widget.RemoteViews
 import android.widget.TextView
 import com.sameerasw.essentials.BuildConfig
-import com.sameerasw.essentials.island.plugins.media.MediaSessionSource
-import com.sameerasw.essentials.services.LiveUpdateSnoozer
+import com.sameerasw.island.plugins.media.MediaSessionSource
+import com.sameerasw.island.service.LiveUpdateSnoozer
 import com.sameerasw.essentials.services.NotificationListener
 import org.json.JSONArray
 import org.json.JSONObject
@@ -62,7 +63,7 @@ object NotificationReportUtil {
         val snoozed =
             LiveUpdateSnoozer.snoozedNotifications() +
                 runCatching { listener.snoozedNotifications?.toList() }.getOrNull().orEmpty()
-        val islandKeys = NotificationListener.getProgressNotifications().map { it.key }.toSet()
+        val islandKeys = IslandNotificationListener.getProgressNotifications().map { it.key }.toSet()
         val ranking = runCatching { listener.currentRanking }.getOrNull()
 
         val notifications =

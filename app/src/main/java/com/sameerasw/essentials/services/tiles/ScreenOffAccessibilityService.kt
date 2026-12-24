@@ -33,12 +33,14 @@ import android.os.Vibrator
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import com.sameerasw.essentials.bridge.ExternalIsland
+import com.sameerasw.essentials.bridge.LocalBridge
+import com.sameerasw.essentials.island.provider.EssentialsIslandService
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.services.InputEventListenerService
 import rikka.shizuku.Shizuku
-import com.sameerasw.essentials.services.LiveUpdateSnoozer
+import com.sameerasw.island.service.LiveUpdateSnoozer
 import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.services.handlers.AmbientGlanceHandler
 import com.sameerasw.essentials.services.handlers.AodForceTurnOffHandler
@@ -46,9 +48,9 @@ import com.sameerasw.essentials.services.handlers.AodWallpaperOverlayHandler
 import com.sameerasw.essentials.services.handlers.LockWallpaperAlbumArtHandler
 import com.sameerasw.essentials.services.handlers.AppFlowHandler
 import com.sameerasw.essentials.services.handlers.ButtonRemapHandler
-import com.sameerasw.essentials.services.handlers.DuoOverlayHandler
+import com.sameerasw.island.duo.DuoController
 import com.sameerasw.essentials.services.handlers.FlashlightHandler
-import com.sameerasw.essentials.island.service.IslandCoordinator
+import com.sameerasw.island.service.IslandCoordinator
 import com.sameerasw.essentials.services.handlers.NotificationLightingHandler
 import com.sameerasw.essentials.services.handlers.SnippetExpansionHandler
 import com.sameerasw.essentials.services.handlers.OmniGestureOverlayHandler
@@ -101,7 +103,7 @@ class ScreenOffAccessibilityService :
     private lateinit var pocketModeHandler: PocketModeHandler
     private lateinit var faceUnlockBrightnessHandler: FaceUnlockBrightnessHandler
     private lateinit var smartPixelsHandler: com.sameerasw.essentials.services.handlers.SmartPixelsHandler
-    private lateinit var duoOverlayHandler: DuoOverlayHandler
+    private lateinit var duoOverlayHandler: DuoController
     lateinit var islandOverlayHandler: IslandCoordinator
     private lateinit var statusGlanceHandler: StatusGlanceHandler
     private lateinit var screenshotShareCleanupHandler: ScreenshotShareCleanupHandler
@@ -331,11 +333,6 @@ class ScreenOffAccessibilityService :
         android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == SettingsRepository.KEY_DEBUG_UI_MARGIN_OVERLAY) {
                 statusBarSectionsDebugHandler.start()
-            } else if (key == SettingsRepository.KEY_ISLAND_HIDE_LIVE_UPDATES ||
-                key == SettingsRepository.KEY_ISLAND_LIVE_UPDATES_FILTER_APPS ||
-                key == SettingsRepository.KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS
-            ) {
-                LiveUpdateSnoozer.onSettingChanged()
             } else if (key == "circle_to_search_gesture_enabled" ||
                 key == "circle_to_search_gesture_height" ||
                 key == "circle_to_search_gesture_width" ||
@@ -386,21 +383,15 @@ class ScreenOffAccessibilityService :
                 }
                 aodWallpaperOverlayHandler.updateState()
                 if (key == SettingsRepository.KEY_AOD_WALLPAPER_MEDIA_EXCLUDED_APPS) {
-                    duoOverlayHandler.updateState()
+                    duoOverlayHandler.update()
                     statusGlanceHandler.updateState()
                 }
             } else if (key == SettingsRepository.KEY_WALLPAPER_ALBUM_ART_LOCK ||
                 key == SettingsRepository.KEY_WALLPAPER_MEDIA_EXCLUDED_APPS
             ) {
                 lockWallpaperAlbumArtHandler.updateState()
-            } else if (key?.startsWith("duo_") == true ||
-                key?.startsWith(SettingsRepository.KEY_ISLAND_SHADOW) == true ||
-                key == SettingsRepository.KEY_DUO_ENABLED ||
-                key == SettingsRepository.KEY_ISLAND_ENABLED ||
-                key == SettingsRepository.KEY_ISLAND_DISMISSIBLE ||
-                key == SettingsRepository.KEY_ENABLE_UNSUPPORTED_FEATURES
-            ) {
-                duoOverlayHandler.updateState()
+            } else if (key == SettingsRepository.KEY_ENABLE_UNSUPPORTED_FEATURES) {
+                duoOverlayHandler.update()
             } else if (key == SettingsRepository.KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP) {
                 SettingsRepository(this).applyHeadsUpSuppression()
             } else if (key?.startsWith("status_glance_") == true ||
@@ -471,22 +462,28 @@ class ScreenOffAccessibilityService :
         smartPixelsHandler =
             com.sameerasw.essentials.services.handlers
                 .SmartPixelsHandler(this)
-        duoOverlayHandler = DuoOverlayHandler(this)
         islandOverlayHandler = IslandCoordinator(this)
-        islandOverlayHandler.onVisibilityChanged = {
-            LiveUpdateSnoozer.onIslandVisibility(this, it)
-        }
+        islandOverlayHandler.isYielding = ExternalIsland.active
+        duoOverlayHandler = DuoController(
+            this,
+            openBrief = { if (ExternalIsland.active) ExternalIsland.openBrief() else islandOverlayHandler.openBrief() },
+            showIsland = { if (ExternalIsland.active) ExternalIsland.showDismissed() else islandOverlayHandler.showDismissed() },
+        )
+        duoOverlayHandler.isYielding = ExternalIsland.duoActive
+        islandOverlayHandler.onVisibilityChanged = LiveUpdateSnoozer::onIslandVisibility
         islandOverlayHandler.onCameraOccupiedChanged = { duoOverlayHandler.setIslandVisible(it) }
         islandOverlayHandler.onExpandedChanged = { duoOverlayHandler.setIslandExpanded(it) }
-        duoOverlayHandler.openBrief = { islandOverlayHandler.openBrief() }
+        islandOverlayHandler.onLauncherChanged = { duoOverlayHandler.setOnLauncher(it) }
         islandOverlayHandler.onDismissedChanged = { if (!ExternalIsland.active) duoOverlayHandler.setIslandDismissed(it) }
-        duoOverlayHandler.showIsland = {
-            if (ExternalIsland.active) ExternalIsland.showDismissed() else islandOverlayHandler.showDismissed()
-        }
         ExternalIsland.onChanged = {
-            islandOverlayHandler.updateState()
+            islandOverlayHandler.isYielding = ExternalIsland.active
+            duoOverlayHandler.isYielding = ExternalIsland.duoActive
             duoOverlayHandler.setIslandDismissed(ExternalIsland.active && ExternalIsland.dismissed)
-            duoOverlayHandler.updateState()
+            duoOverlayHandler.update()
+        }
+        LocalBridge.onChanged = {
+            islandOverlayHandler.onBridgeChanged()
+            duoOverlayHandler.onBridgeChanged()
         }
         statusGlanceHandler = StatusGlanceHandler(this)
         statusBarSectionsDebugHandler = com.sameerasw.essentials.services.handlers.StatusBarSectionsDebugHandler(this)
@@ -502,7 +499,6 @@ class ScreenOffAccessibilityService :
         screenshotAutoCleanHandler.register()
         wallpaperDockHandler.start()
         smartPixelsHandler.init()
-        duoOverlayHandler.init()
         if (ExternalIsland.active) duoOverlayHandler.setIslandDismissed(ExternalIsland.dismissed)
         statusGlanceHandler.init()
         lockWallpaperAlbumArtHandler.init()
@@ -512,6 +508,11 @@ class ScreenOffAccessibilityService :
 
     fun getActiveConsciousGateSession(): AppFlowHandler.ConsciousGateSession? =
         if (::appFlowHandler.isInitialized) appFlowHandler.getActiveConsciousGateSession() else null
+
+    fun updateConsciousGate() {
+        EssentialsIslandService.refreshConsciousGate()
+        if (::islandOverlayHandler.isInitialized) islandOverlayHandler.refreshPlugin("conscious_gate")
+    }
 
     private fun setupReceivers() {
         screenReceiver =
@@ -527,7 +528,7 @@ class ScreenOffAccessibilityService :
                             ambientGlanceHandler.dismissImmediately()
                             aodForceTurnOffHandler.removeOverlay()
                             aodWallpaperOverlayHandler.onScreenOn()
-                            duoOverlayHandler.onScreenOn()
+                            duoOverlayHandler.setScreenOff(false)
                             statusGlanceHandler.onScreenOn()
                             faceUnlockBrightnessHandler.onScreenOn()
                             lockscreenShortcutsHandler.onScreenOn()
@@ -552,7 +553,7 @@ class ScreenOffAccessibilityService :
                             updateInputEventListener()
                             ambientGlanceHandler.checkAndShowOnScreenOff()
                             aodWallpaperOverlayHandler.onScreenOff()
-                            duoOverlayHandler.onScreenOff()
+                            duoOverlayHandler.setScreenOff(true)
                             statusGlanceHandler.onScreenOff()
                             lockscreenShortcutsHandler.onScreenOff()
                             appVolumeOverlayHandler.onScreenOff()
@@ -591,12 +592,12 @@ class ScreenOffAccessibilityService :
 
                         "CONSCIOUS_GATE_CONFIRMED" -> {
                             intent?.getStringExtra("package_name")?.let { appFlowHandler.onConsciousGateConfirmed(it) }
-                            islandOverlayHandler.updateConsciousGateState()
+                            updateConsciousGate()
                         }
 
                         "CONSCIOUS_GATE_CLOSED" -> {
                             intent?.getStringExtra("package_name")?.let { appFlowHandler.onConsciousGateClosed(it) }
-                            islandOverlayHandler.updateConsciousGateState()
+                            updateConsciousGate()
                         }
 
                         FlashlightActionReceiver.ACTION_TOGGLE,
@@ -687,7 +688,7 @@ class ScreenOffAccessibilityService :
         updateSnippetTextListening()
         wallpaperDockHandler.updateEventSubscription()
         updateOmniOverlay()
-        com.sameerasw.essentials.island.service.SharedOverlayWindow.revalidate()
+        com.sameerasw.island.service.SharedOverlayWindow.revalidate()
         duoOverlayHandler.restart()
         statusGlanceHandler.restart()
         islandOverlayHandler.restart()
@@ -771,6 +772,8 @@ class ScreenOffAccessibilityService :
         omniGestureOverlayHandler.removeOverlay()
         smartPixelsHandler.destroy()
         ExternalIsland.onChanged = null
+        LocalBridge.onChanged = null
+        LiveUpdateSnoozer.release()
         duoOverlayHandler.destroy()
         islandOverlayHandler.onDestroy()
         statusGlanceHandler.destroy()
@@ -853,9 +856,8 @@ class ScreenOffAccessibilityService :
     private fun applyDetectedPackage(detectedPackage: String) {
         appFlowHandler.onPackageChanged(detectedPackage)
         screenshotShareCleanupHandler.onForegroundPackage(appFlowHandler.currentPackage)
-        duoOverlayHandler.onForegroundPackage(appFlowHandler.currentPackage)
         islandOverlayHandler.onForegroundPackage(detectedPackage)
-        islandOverlayHandler.updateConsciousGateState()
+        updateConsciousGate()
     }
 
     private val isResolvingPackage = AtomicBoolean(false)
@@ -1094,7 +1096,7 @@ class ScreenOffAccessibilityService :
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         updateOmniOverlay() // Force refresh overlay on rotation
-        duoOverlayHandler.onConfigurationChanged(newConfig)
+        duoOverlayHandler.onConfigurationChanged()
         islandOverlayHandler.onConfigurationChanged()
         statusGlanceHandler.onConfigurationChanged(newConfig)
         ambientGlanceHandler.onConfigurationChanged()
@@ -1235,14 +1237,14 @@ class ScreenOffAccessibilityService :
                 intent
                     .getStringExtra("package_name")
                     ?.let { appFlowHandler.onConsciousGateConfirmed(it) }
-                islandOverlayHandler.updateConsciousGateState()
+                updateConsciousGate()
             }
 
             "CONSCIOUS_GATE_CLOSED" -> {
                 intent
                     .getStringExtra("package_name")
                     ?.let { appFlowHandler.onConsciousGateClosed(it) }
-                islandOverlayHandler.updateConsciousGateState()
+                updateConsciousGate()
                 performGlobalAction(GLOBAL_ACTION_HOME)
             }
 

@@ -15,9 +15,6 @@ import com.sameerasw.essentials.ui.features.mediachip.MediaChipSettingsUI
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.navigation.LocalSelectedFeatureIds
-import androidx.fragment.app.FragmentActivity
-import android.content.Intent
-import android.content.ContextWrapper
 import android.content.Context
 import android.app.Activity
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
@@ -31,9 +28,6 @@ import android.os.Bundle
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.widget.Toast
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -71,7 +65,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -82,7 +75,6 @@ import com.sameerasw.essentials.domain.configshare.ParsedConfig
 import com.sameerasw.essentials.domain.model.Snippet
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.essentials.ui.components.ConfigGalleryChip
-import com.sameerasw.essentials.ui.components.EssentialsFloatingToolbar
 import com.sameerasw.essentials.ui.components.animations.LottieFeatureAnimation
 import com.sameerasw.essentials.ui.components.linkActions.LinkPickerScreen
 import com.sameerasw.essentials.ui.core.cards.FeatureCard
@@ -106,29 +98,9 @@ import com.sameerasw.essentials.ui.features.system.CaffeinateSettingsUI
 import com.sameerasw.essentials.ui.features.system.CalendarSyncSettingsUI
 import com.sameerasw.essentials.ui.features.display.AodWallpaperPreviewCard
 import com.sameerasw.essentials.ui.features.display.AodWallpaperSettingsUI
-import com.sameerasw.essentials.ui.features.display.DuoSettingsUI
-import com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.IslandBriefSettingsUI
-import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.IslandInteractionsSettingsUI
-import com.sameerasw.essentials.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.IslandMediaSettingsUI
-import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_NOTCH_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.IslandNotchSettingsUI
-import com.sameerasw.essentials.ui.features.display.IslandSecondaryBubblesSettingsUI
-import com.sameerasw.essentials.ui.features.display.ISLAND_SUB_PAGE_IDS
-import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.IslandBehaviorSettingsUI
-import com.sameerasw.essentials.ui.features.display.IslandDurationSettingsUI
-import com.sameerasw.essentials.ui.features.display.IslandNotificationSettingsUI
-import com.sameerasw.essentials.ui.features.display.IslandPlacementSettingsUI
-import com.sameerasw.essentials.ui.features.display.IslandSettingsUI
-import com.sameerasw.essentials.ui.features.display.IslandVisualsSettingsUI
+import com.sameerasw.essentials.ui.features.display.IslandFeaturePage
+import com.sameerasw.essentials.ui.features.display.IslandSettingLinks
+import com.sameerasw.island.ui.features.display.ISLAND_SUB_PAGE_IDS
 import com.sameerasw.essentials.ui.features.display.StatusGlanceSettingsUI
 import com.sameerasw.essentials.ui.features.system.DynamicNightLightSettingsUI
 import com.sameerasw.essentials.ui.features.system.EssentialsOnDisplaySettingsUI
@@ -174,10 +146,8 @@ import com.sameerasw.essentials.ui.features.watch.WatchSettingsUI
 import com.sameerasw.essentials.ui.features.watch.WatchUpdatesRow
 import com.sameerasw.essentials.ui.features.watch.WatchfaceSettingsUI
 import com.sameerasw.essentials.ui.features.widgets.WidgetStackSettingsUI
-import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import com.sameerasw.essentials.ui.modifiers.LocalWhatsNewScope
-import com.sameerasw.essentials.ui.modifiers.progressiveBlur
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.utils.BiometricSecurityHelper
@@ -1427,100 +1397,8 @@ private fun FeatureSettingsContent(
                                 )
                             }
 
-                            "Duo" -> {
-                                DuoSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            "Island" -> {
-                                IslandSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_PLACEMENT_FEATURE_ID -> {
-                                IslandPlacementSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_SECONDARY_BUBBLES_FEATURE_ID -> {
-                                IslandSecondaryBubblesSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_NOTCH_FEATURE_ID -> {
-                                IslandNotchSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_VISUALS_FEATURE_ID -> {
-                                IslandVisualsSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_DURATION_FEATURE_ID -> {
-                                IslandDurationSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_BEHAVIOR_FEATURE_ID -> {
-                                IslandBehaviorSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_INTERACTIONS_FEATURE_ID -> {
-                                IslandInteractionsSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_NOTIFICATIONS_FEATURE_ID -> {
-                                IslandNotificationSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_MEDIA_FEATURE_ID -> {
-                                IslandMediaSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
-                            }
-
-                            ISLAND_BRIEF_FEATURE_ID -> {
-                                IslandBriefSettingsUI(
-                                    viewModel = viewModel,
-                                    modifier = Modifier.padding(top = 16.dp),
-                                    highlightSetting = highlightSetting,
-                                )
+                            in IslandSettingLinks.featureIds -> {
+                                IslandFeaturePage(featureId, viewModel, highlightSetting)
                             }
 
                             "Status glance" -> {

@@ -1,18 +1,18 @@
 package com.sameerasw.essentials.island.plugins.travel
 
-import com.sameerasw.essentials.island.ui.components.islandAccent
+import com.sameerasw.island.ui.components.islandAccent
 
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.model.CompactCell
-import com.sameerasw.essentials.island.model.CompactPlacement
-import com.sameerasw.essentials.island.model.ExpandedContent
-import com.sameerasw.essentials.island.model.IslandItem
-import com.sameerasw.essentials.island.model.IslandPriority
-import com.sameerasw.essentials.island.model.LineContent
-import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
-import com.sameerasw.essentials.island.ui.components.IslandIcon
-import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.island.model.CompactCell
+import com.sameerasw.island.model.CompactPlacement
+import com.sameerasw.island.model.ExpandedContent
+import com.sameerasw.island.model.IslandItem
+import com.sameerasw.island.model.IslandPriority
+import com.sameerasw.island.model.LineContent
+import com.sameerasw.island.plugins.BaseIslandPlugin
+import com.sameerasw.island.ui.components.IslandIcon
+import com.sameerasw.island.ui.components.RollingText
 import com.sameerasw.essentials.services.LocationReachedService
 
 class TravelPlugin : BaseIslandPlugin() {

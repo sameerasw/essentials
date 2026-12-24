@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services.handlers
 
+import com.sameerasw.island.service.IslandNotificationListener
 import android.accessibilityservice.AccessibilityService
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
@@ -1057,7 +1058,7 @@ class AodWallpaperOverlayHandler(
             val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
             if (!title.isNullOrBlank()) {
                 val hashToUse = kotlin.math.abs("${title}_$artist".hashCode().toLong())
-                bitmap = NotificationListener.getCachedBitmap(hashToUse)
+                bitmap = IslandNotificationListener.getCachedBitmap(hashToUse)
                 if (bitmap == null) {
                     val artFile = File(service.cacheDir, "art_$hashToUse.png")
                     if (artFile.exists()) {
@@ -1071,7 +1072,7 @@ class AodWallpaperOverlayHandler(
         }
 
         if (bitmap == null) {
-            bitmap = NotificationListener.getLatestArtBitmap()
+            bitmap = IslandNotificationListener.getLatestArtwork()
         }
         if (bitmap == null) {
             val tempArtFile = File(service.cacheDir, "temp_album_art.png")

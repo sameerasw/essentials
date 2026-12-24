@@ -10,8 +10,8 @@ import android.os.SystemClock
 import androidx.core.graphics.scale
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.plugins.accentFrom
-import com.sameerasw.essentials.island.plugins.media.MediaSessionSource
+import com.sameerasw.island.plugins.accentFrom
+import com.sameerasw.island.plugins.media.MediaSessionSource
 import com.sameerasw.essentials.liveupdates.LiveUpdate
 import com.sameerasw.essentials.liveupdates.LiveUpdateAction
 import com.sameerasw.essentials.liveupdates.LiveUpdateProgress

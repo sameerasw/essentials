@@ -29,7 +29,7 @@ import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
-import com.sameerasw.essentials.ui.features.display.sheets.IslandPrefToggle
+import com.sameerasw.island.ui.features.display.sheets.IslandPrefToggle
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlin.math.roundToInt

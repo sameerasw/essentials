@@ -263,6 +263,7 @@ dependencies {
     implementation(libs.androidx.wear.remote.interactions)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.gson)
+    implementation(project(":island-core"))
     implementation(project(":island-sdk"))
     implementation(project(":island-sdk-compose"))
     implementation(project(":island-bridge"))

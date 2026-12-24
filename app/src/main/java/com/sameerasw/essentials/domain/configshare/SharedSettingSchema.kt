@@ -10,10 +10,10 @@ import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.HexColor
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.IntRange
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.LongRange
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.NameSet
-import com.sameerasw.essentials.island.model.IslandPriorityEntries
-import com.sameerasw.essentials.island.model.QueueOverflow
-import com.sameerasw.essentials.island.plugins.brief.BriefSections
-import com.sameerasw.essentials.island.plugins.media.MediaPlayerStyle
+import com.sameerasw.island.model.IslandPriorityEntries
+import com.sameerasw.island.model.QueueOverflow
+import com.sameerasw.island.plugins.brief.BriefSections
+import com.sameerasw.island.plugins.media.MediaPlayerStyle
 import com.sameerasw.essentials.ui.core.pickers.NetworkType
 
 // New settings are not shared until they are listed here

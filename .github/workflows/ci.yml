@@ -51,6 +51,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Checkout Island for island-core
+        uses: actions/checkout@v4
+        with:
+          repository: sameerasw/Island
+          ref: develop
+          path: Island
+          sparse-checkout: |
+            island-core
+
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v4
 
@@ -73,7 +82,7 @@ jobs:
           chmod +x gradlew
 
       - name: Run unit tests and assemble debug APK
-        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace --no-daemon
+        run: ./gradlew testDebugUnitTest assembleDebug -PislandDir=Island --stacktrace --no-daemon
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4

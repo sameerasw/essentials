@@ -2,9 +2,9 @@ package com.sameerasw.essentials.island.provider
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.sameerasw.essentials.island.model.IslandExpandedScope
-import com.sameerasw.essentials.island.state.CameraAnchor
-import com.sameerasw.essentials.island.ui.IslandLayoutSpec
+import com.sameerasw.island.model.IslandExpandedScope
+import com.sameerasw.island.state.CameraAnchor
+import com.sameerasw.island.ui.IslandLayoutSpec
 import com.sameerasw.island.sdk.HostInfo
 
 internal class HostedExpandedScope(

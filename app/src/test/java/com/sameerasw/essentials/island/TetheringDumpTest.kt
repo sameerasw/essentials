@@ -1,6 +1,6 @@
 package com.sameerasw.essentials.island
 
-import com.sameerasw.essentials.island.plugins.hotspot.TetheringDump
+import com.sameerasw.essentials.utils.TetheringDump
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

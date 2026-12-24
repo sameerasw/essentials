@@ -15,9 +15,9 @@ import com.sameerasw.essentials.domain.configshare.ConfigGallery
 import com.sameerasw.essentials.domain.diy.Automation as DiyAutomation
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
-import com.sameerasw.essentials.ui.features.display.ISLAND_NOTCH_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_NOTCH_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
 
 sealed interface DeepLinkTarget {
     data class Feature(

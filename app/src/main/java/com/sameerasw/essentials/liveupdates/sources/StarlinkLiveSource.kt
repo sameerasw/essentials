@@ -7,10 +7,10 @@ import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.plugins.starlink.StarlinkClient
-import com.sameerasw.essentials.island.plugins.starlink.StarlinkSpeedFormat
-import com.sameerasw.essentials.island.plugins.starlink.StarlinkState
-import com.sameerasw.essentials.island.plugins.starlink.StarlinkStatus
+import com.sameerasw.island.plugins.starlink.StarlinkClient
+import com.sameerasw.island.plugins.starlink.StarlinkSpeedFormat
+import com.sameerasw.island.plugins.starlink.StarlinkState
+import com.sameerasw.island.plugins.starlink.StarlinkStatus
 import com.sameerasw.essentials.liveupdates.LiveUpdate
 import com.sameerasw.essentials.liveupdates.LiveUpdateSource
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier

@@ -13,9 +13,10 @@ import android.os.PowerManager
 import androidx.compose.ui.graphics.toArgb
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.plugins.timebattery.BatteryStatus
-import com.sameerasw.essentials.island.plugins.timebattery.batteryStateColor
-import com.sameerasw.essentials.island.plugins.timebattery.readBatteryStatus
+import com.sameerasw.island.data.IslandSettings
+import com.sameerasw.island.plugins.timebattery.BatteryStatus
+import com.sameerasw.island.plugins.timebattery.batteryStateColor
+import com.sameerasw.island.plugins.timebattery.readBatteryStatus
 import com.sameerasw.essentials.liveupdates.LiveUpdate
 import com.sameerasw.essentials.liveupdates.LiveUpdateProgress
 import com.sameerasw.essentials.liveupdates.LiveUpdateSource
@@ -87,7 +88,7 @@ class BatteryLiveSource : LiveUpdateSource(LiveUpdatesPlugins.BATTERY) {
                 else -> R.string.island_show_battery_title
             },
         )
-        val color = batteryStateColor(settings, current)?.toArgb()
+        val color = batteryStateColor(IslandSettings(context), current)?.toArgb()
         publish(
             LiveUpdate(
                 sourceId = id,

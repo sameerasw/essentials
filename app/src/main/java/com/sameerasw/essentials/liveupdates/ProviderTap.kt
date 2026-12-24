@@ -6,14 +6,14 @@ import android.content.Intent
 import android.content.ServiceConnection
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.remote.PayloadValidator
-import com.sameerasw.essentials.island.remote.ProviderDiscovery
-import com.sameerasw.essentials.island.remote.ProviderFeed
-import com.sameerasw.essentials.island.remote.ProviderTrustStore
+import com.sameerasw.island.data.IslandSettings
+import com.sameerasw.island.remote.PayloadValidator
+import com.sameerasw.island.remote.ProviderDiscovery
+import com.sameerasw.island.remote.ProviderFeed
+import com.sameerasw.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.island.sdk.HostInfo
 import com.sameerasw.island.sdk.IIslandHost
@@ -117,7 +117,7 @@ class ProviderTap(
                 }
             }
         }
-        if (!ProviderTrustStore(settings).isVerified(context, packageName)) return
+        if (!ProviderTrustStore(IslandSettings(context)).isVerified(context, packageName)) return
         val intent = Intent(IslandSchema.SERVICE_ACTION).setComponent(info.component)
         val bound = try {
             context.bindService(intent, callback, Context.BIND_AUTO_CREATE)

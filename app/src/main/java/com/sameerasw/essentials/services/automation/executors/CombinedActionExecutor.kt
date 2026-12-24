@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services.automation.executors
 
+import com.sameerasw.island.service.IslandNotificationListener
 import android.app.ActivityManager
 import android.app.KeyguardManager
 import android.app.NotificationManager
@@ -189,7 +190,7 @@ object CombinedActionExecutor {
                 is Action.Wait -> delay(action.seconds * 1000L)
                 is Action.SendNotification -> AutomationNotificationPoster.post(context, action)
                 is Action.DismissTriggerNotification ->
-                    triggerNotificationKey?.let { NotificationListener.dismissNotification(it) }
+                    triggerNotificationKey?.let { IslandNotificationListener.dismissNotification(it) }
                 is Action.TurnOffLowPower -> setLowPowerMode(context, false)
                 is Action.SetChargingMode ->
                     com.sameerasw.essentials.utils.battery.ChargingModeUtil
