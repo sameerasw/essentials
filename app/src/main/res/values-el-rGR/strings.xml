@@ -20,7 +20,7 @@
     <string name="flashlight_pulse_tile_label">Παλμός φακού</string>
     <string name="check_pre_releases_label">Ελέγξτε για προ-κυκλοφορίες</string>
     <string name="check_pre_releases_desc">Μπορεί να είναι ασταθής</string>
-    <string name="label_default_tab">Default tab</string>
+    <string name="label_default_tab">Προεπιλεγμένη καρτέλα</string>
     <string name="label_toolbar">Customize toolbar</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
@@ -83,8 +83,8 @@
     <string name="app_lock_description">Ασφαλίστε τις εφαρμογές σας με βιομετρικό έλεγχο ταυτότητας. Οι κλειδωμένες εφαρμογές θα απαιτούν έλεγχο ταυτότητας κατά την εκκίνηση. Παραμένει ξεκλείδωτη μέχρι να απενεργοποιηθεί η οθόνη.</string>
     <string name="app_lock_warning">Προσέξτε ότι αυτή δεν είναι μια ισχυρή λύση, καθώς πρόκειται μόνο για μια εφαρμογή τρίτου κατασκευαστή. Εάν χρειάζεστε ισχυρή ασφάλεια, σκεφτείτε να χρησιμοποιήσετε τον ιδιωτικό χώρο ή άλλες τέτοιες λειτουργίες.</string>
     <string name="app_lock_biometric_note">Μια άλλη σημείωση, η προτροπή βιομετρικού ελέγχου ταυτότητας σάς επιτρέπει να χρησιμοποιείτε μόνο μεθόδους STRONG ασφαλούς κλάσης. Οι μέθοδοι ασφαλείας με το Face Unlock στην κατηγορία WEAK σε συσκευές όπως το Pixel 7 θα μπορούν να χρησιμοποιούν μόνο τις διαθέσιμες άλλες μεθόδους STRONG auth, όπως το δακτυλικό αποτύπωμα ή η καρφίτσα.</string>
-    <string name="setting_use_usage_access_title">Use usage access</string>
-    <string name="setting_use_usage_access_desc">Instead of accessibility (Freeze, App Lock, Dynamic Night Light)</string>
+    <string name="setting_use_usage_access_title">Χρήση δεδομένων χρήσης εφαρμογών</string>
+    <string name="setting_use_usage_access_desc">Αντί για προσβασιμότητα (Πάγωμα εφαρμογών, κλείδωμα εφαρμογών, Αυτόματη λειτουργία νύχτας)</string>
     <!-- Button Remap -->
     <string name="button_remap_enable_title">Ενεργοποίηση επαναχάρτωσης κουμπιών</string>
     <string name="button_remap_use_shizuku_title">Χρησιμοποιήστε Shizuku ή Root ή Root</string>
@@ -97,8 +97,8 @@
     <string name="flashlight_options_title">Επιλογές φακού</string>
     <string name="flashlight_options_desc">Προσαρμόστε το ξεθώριασμα και άλλες ρυθμίσεις</string>
     <string name="setting_pitch_black_theme_title">Μαύρο θέμα</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="setting_app_color_title">Χρώμα εφαρμογής </string>
+    <string name="setting_use_system_font_title">Χρησιμοποιήστε την γραμματοσειρά συστήματος </string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
@@ -241,7 +241,7 @@
     <string name="flashlight_pulse_title">Παλμός φακού</string>
     <string name="flashlight_pulse_facedown_title">Μόνο με το πρόσωπο προς τα κάτω</string>
     <string name="flashlight_pulse_same_as_lighting_title">Ίδιες εφαρμογές με το φωτισμό ειδοποιήσεων</string>
-    <string name="flashlight_pulse_max_brightness">Max brightness</string>
+    <string name="flashlight_pulse_max_brightness">Μέγιστη φωτεινότητα</string>
     <string name="flashlight_pulse_disable_on_dnd_title">Do not trigger on DND</string>
     <string name="flashlight_pulse_preview">Preview pulse</string>
     <string name="settings_section_style">Στυλ</string>
@@ -348,7 +348,7 @@
     <string name="warning_title">⚠️ ΠΡΟΕΙΔΟΠΟΙΗΣΗ</string>
     <string name="screen_locked_security_auth_enable">Πραγματοποιήστε έλεγχο ταυτότητας για να ενεργοποιήσετε την ασφάλεια κλειδωμένης οθόνης</string>
     <string name="screen_locked_security_auth_disable">Πραγματοποιήστε έλεγχο ταυτότητας για να απενεργοποιήσετε την ασφάλεια κλειδωμένης οθόνης</string>
-    <string name="screen_locked_security_desc">Disable quick setting tiles when the device is locked</string>
+    <string name="screen_locked_security_desc">Απενεργοποιήστε τα quick setting tiles οταν η συσκευή σας είναι κλειδωμένη </string>
     <string name="search_disable_qs_locked_title">Disable QS Locked</string>
     <string name="search_disable_qs_locked_desc">Prevent expanding Quick Settings when device is locked</string>
     <!-- Sound Mode -->
@@ -433,8 +433,8 @@
     <string name="feat_circle_to_search_gesture_desc">Long-press the bottom area to trigger Circle to Search</string>
     <string name="feat_circle_to_search_gesture_height_title">Gesture zone height</string>
     <string name="feat_circle_to_search_gesture_height_desc">Adjust the height of the touch area at the bottom</string>
-    <string name="feat_other_customizations_title">Other customizations</string>
-    <string name="feat_other_customizations_desc">Additional system tweaks and modifications</string>
+    <string name="feat_other_customizations_title">Λοιπές προσαρμογές</string>
+    <string name="feat_other_customizations_desc">Επιπλέον τροποποιήσεις και προσαρμογές συστήματος</string>
     <string name="status_bar_icons_disclaimer">Λάβετε υπόψη ότι η υλοποίηση αυτών των επιλογών μπορεί να εξαρτάται από τον OEM και ορισμένες μπορεί να μην είναι καθόλου λειτουργικές.</string>
     <!-- Network Type Picker -->
     <string name="network_type_other">Αλλος</string>
@@ -458,8 +458,8 @@
     <string name="search_no_results">Δεν υπάρχουν αποτελέσματα για \"%1$s\"</string>
     <string name="search_results_title">Αποτελέσματα αναζήτησης</string>
     <string name="requires_following_permissions">%1$s απαιτεί τα ακόλουθα δικαιώματα</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
-    <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
+    <string name="setting_enable_unsupported_features_title">Ενεργοποίηση μη υποστηριζόμενων λειτουργιών </string>
+    <string name="setting_enable_unsupported_features_desc">Εμφάνιση λειτουργιών που αφορούν συγκεκριμένα τον OEM ή περιττών λειτουργιών που είναι κρυφές από προεπιλογή.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
     <string name="unsupported_features_confirm">Enable anyway</string>
@@ -505,7 +505,7 @@
     <string name="diy_editor_edit_title">Επεξεργασία Αυτοματισμού</string>
     <string name="feat_link_actions_title">Συνδέστε ενέργειες</string>
     <string name="feat_link_actions_desc">Χειριστείτε συνδέσμους με πολλές εφαρμογές</string>
-    <string name="feat_flashlight_title">Flashlight</string>
+    <string name="feat_flashlight_title">Φακός </string>
     <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
     <string name="label_restore_mode">Restore mode</string>
     <string name="feat_snooze_notifications_title">Αναβολή ειδοποιήσεων συστήματος</string>
@@ -531,8 +531,8 @@
     <string name="feat_freeze_desc">Απενεργοποιήστε τις εφαρμογές που χρησιμοποιούνται σπάνια</string>
     <string name="feat_watermark_title">Αφανής σφραγίδα χάρτου</string>
     <string name="feat_watermark_desc">Προσθέστε δεδομένα και λογότυπα EXIF ​​στις φωτογραφίες</string>
-    <string name="feat_daily_wallpaper_title">Wallpaper</string>
-    <string name="feat_daily_wallpaper_desc">Daily curated handpicked wallpaper</string>
+    <string name="feat_daily_wallpaper_title">Ταπετσαρία </string>
+    <string name="feat_daily_wallpaper_desc">Καθημερινή ανανέωση ταπετσαρίας και ζωντανή ταπετσαρία</string>
     <string name="label_wallpaper_apply">Apply Wallpaper</string>
     <string name="label_wallpaper_by">Photo by</string>
     <string name="label_wallpaper_applied">Wallpaper applied successfully</string>
@@ -544,7 +544,7 @@
     <string name="feat_always_on_display_title">Πάντα στην οθόνη</string>
     <string name="feat_always_on_display_desc">Εμφάνιση ώρας και πληροφοριών ενώ η οθόνη είναι απενεργοποιημένη</string>
     <string name="feat_calendar_sync_title">Συγχρονισμός Ημερολογίου</string>
-    <string name="feat_calendar_sync_desc">Sync your phone calendar to your watch</string>
+    <string name="feat_calendar_sync_desc">Συγχρονίστε το ημερολόγιό σας στο ρολόι σας</string>
     <string name="feat_lock_from_watch_title">Lock from Watch</string>
     <string name="feat_lock_from_watch_desc">Lock your phone remotely</string>
     <string name="remote_lock_mode_title">Lock Mode</string>
@@ -684,7 +684,7 @@
     <string name="perm_shizuku_grant_title">Χορήγηση άδειας</string>
     <string name="perm_shizuku_grant_desc">Απαιτείται για την εκτέλεση εντολών εξοικονόμησης ενέργειας κατά την πλοήγηση στους χάρτες.</string>
     <string name="req_shizuku">Απαιτεί Shizuku ή Root</string>
-    <string name="perm_root_title">Root Access</string>
+    <string name="perm_root_title">Root Πρόσβαση </string>
     <string name="perm_root_desc">Απαιτούνται δικαιώματα για ενέργειες συστήματος που χρησιμοποιούν δικαιώματα Root.</string>
     <string name="perm_notif_listener_title">Ακρόαση ειδοποιήσεων</string>
     <string name="perm_notif_listener_desc_maps">Απαιτεί πρόσβαση του ακροατή ειδοποιήσεων για την παρακολούθηση της κατάστασης πλοήγησης στους Χάρτες Google και την ενεργοποίηση της εξοικονόμησης ενέργειας όταν δεν πλοηγείται.</string>
@@ -779,9 +779,9 @@
     <string name="label_settings">Ρυθμίσεις</string>
     <string name="action_report_bug">Αναφορά σφάλματος</string>
     <!-- Sentry Crash Reporting -->
-    <string name="sentry_report_mode_title">Crash reporting</string>
-    <string name="sentry_mode_off">Off</string>
-    <string name="sentry_mode_auto">Auto</string>
+    <string name="sentry_report_mode_title">Αναφορά σφαλμάτων </string>
+    <string name="sentry_mode_off">Κλειστό </string>
+    <string name="sentry_mode_auto">Αυτόματο </string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
     <string name="simulate_crash">Simulate crash</string>
     <string name="welcome_title">Welcome to Essentials</string>
@@ -799,11 +799,11 @@
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure some basic settings to get started.</string>
     <string name="label_app_settings">App Settings</string>
-    <string name="label_app_language">Language</string>
-    <string name="label_haptic_feedback">Haptic Feedback</string>
+    <string name="label_app_language">Γλώσσα </string>
+    <string name="label_haptic_feedback">Απτικά</string>
     <string name="label_updates">Updates</string>
-    <string name="label_auto_check_updates">Auto check for updates</string>
-    <string name="desc_auto_check_updates">Check for updates at app launch</string>
+    <string name="label_auto_check_updates">Αυτόματος έλεγχος για ενημερώσεις</string>
+    <string name="desc_auto_check_updates">Αυτόματος έλεγχος για ενημερώσεις στην έναρξη της εφαρμογής</string>
     <string name="action_all_set">All Set</string>
     <string name="action_check_whats_new">Check What\'s New?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
@@ -821,10 +821,10 @@
     <string name="unit_seconds">%d seconds</string>
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
-    <string name="action_restart_systemui">Restart SystemUI</string>
+    <string name="action_restart_systemui">Επανακίνηση SystemUI</string>
     <string name="action_remove_device_admin">Remove device admin</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
-    <string name="desc_restart_systemui">Kills and restarts SystemUI process to apply some changes immediately</string>
+    <string name="desc_restart_systemui">Σταματάει και ξεκινάει το SystemUI για να εφαρμόσει κάποιες αλλαγές αμέσως </string>
     <string name="tile_restart_systemui">SystemUI Restart</string>
     <string name="tile_restart_systemui_subtitle_restart">Now</string>
     <string name="about_desc_restart_systemui_tile">Easily restart SystemUI directly from your Quick Settings panel. Helpful to quickly resolve status bar glitches or apply system UI modifications immediately. Requires root or Shizuku shell access.</string>
@@ -1354,7 +1354,7 @@
     <string name="feat_notifications_alerts_desc">Μην χάνετε ποτέ τις προτεραιότητές σας</string>
     <string name="feat_input_actions_title">Εισαγωγή και Ενέργειες</string>
     <string name="feat_input_actions_desc">Ελέγξτε τη συσκευή σας με ευκολία</string>
-    <string name="feat_widgets_title">Widgets</string>
+    <string name="feat_widgets_title">Γραφικά στοιχεία </string>
     <string name="feat_widgets_desc">Με μια ματιά στην αρχική σας οθόνη</string>
     <string name="feat_display_visuals_title">Επίδειξη</string>
     <string name="feat_display_visuals_desc">Οπτικά για να βελτιώσετε την εμπειρία σας</string>
@@ -1377,8 +1377,8 @@
     <string name="feat_sync_location_reached_desc">To be shown in device tile</string>
     <string name="perm_watch_write_secure_title">Watch Secure Settings</string>
     <string name="perm_watch_write_secure_desc">Requires secure settings write permission on your Watch. Grant it using the ADB command below.</string>
-    <string name="feat_power_battery_title">Power and battery</string>
-    <string name="feat_power_battery_desc">Configure the power saving policies</string>
+    <string name="feat_power_battery_title">Μπαταρία</string>
+    <string name="feat_power_battery_desc">Βελτιστοποίηση της κατανάλωσης μπαταρίας</string>
     <string name="label_low_power_trigger_level">Custom trigger level</string>
     <string name="desc_low_power_trigger_level">for power saving</string>
     <string name="title_battery_saver_general">General Settings</string>
@@ -1432,13 +1432,13 @@
     <string name="soundtrigger_mode_allow">Allow</string>
     <string name="soundtrigger_mode_restrict">Restrict</string>
     <string name="soundtrigger_mode_critical">Critical Only</string>
-    <string name="feat_safe_volume_title">Disable safe volume warning</string>
-    <string name="feat_safe_volume_desc">Suppress loud volume dialog</string>
+    <string name="feat_safe_volume_title">Απενεργοποίηση προειδοποίησης ασφαλούς έντασης</string>
+    <string name="feat_safe_volume_desc">Καταστολή προειδοποίησης υψηλής έντασης</string>
     <string name="about_desc_safe_volume">European regulations require smartphones to warn when going above certain volume levels (85dB). This warning must be shown once after every reboot or after 20 hours of continuous music playback. Use this toggle to disable it permanently.</string>
     <string name="instruction_section_safe_volume_title">Why disable safe volume warnings?</string>
     <string name="instruction_section_safe_volume_desc">To protect hearing, EU regulations mandate a popup warning when volume exceeds 85dB. Since this popup triggers once after every boot or after 20 cumulative hours of audio output, it can disrupt media playback. Enabling this bypasses the restriction permanently by writing to the audio_safe_volume_state Global setting.</string>
-    <string name="feat_notification_snoozing_title">Notification snoozing</string>
-    <string name="feat_notification_snoozing_desc">Reschedule notifications</string>
+    <string name="feat_notification_snoozing_title">Αναβολή ειδοποίησεων</string>
+    <string name="feat_notification_snoozing_desc">Επαναπρογραμματισμός ειδοποιήσεων</string>
     <string name="about_desc_notification_snoozing">Enable the notification snooze button on the notifications, and configure the custom interval options and default duration to defer notifications for later viewing.</string>
     <string name="instruction_section_notification_snoozing_title">How to use Notification Snoozing?</string>
     <string name="instruction_section_notification_snoozing_desc">Once enabled, swipe down or slightly pull a notification to expose the snooze (clock) icon/ or long press or tap the snooze button if already visible. Tap it to reschedule. The available durations and the default snooze time can be customized inside the settings menu. Writes to secure settings and global settings properties.</string>
@@ -1510,8 +1510,8 @@
     <string name="label_apps">Εφαρμογές</string>
     <string name="feat_text_animations_title">Κλίμακα και κινούμενα σχέδια</string>
     <string name="feat_text_animations_desc">Προσαρμόστε την κλίμακα συστήματος και τα κινούμενα σχέδια</string>
-    <string name="feat_screen_refresh_rate_title">Screen Refresh Rate</string>
-    <string name="feat_screen_refresh_rate_desc">Set a fixed or ranged screen refresh rate</string>
+    <string name="feat_screen_refresh_rate_title">Ρυθμός ανανέωσης οθόνης</string>
+    <string name="feat_screen_refresh_rate_desc"> Όρισε μια σταθερή τιμή ή ένα εύρος τιμών για τον ρυθμό ανανέωσης της οθόνης </string>
     <string name="settings_section_text">Κείμενο</string>
     <string name="label_font_scale">Κλίμακα γραμματοσειράς</string>
     <string name="label_font_weight">Βάρος γραμματοσειράς</string>
@@ -1559,7 +1559,7 @@
     <string name="label_use_blur">Χρησιμοποιήστε θαμπάδα</string>
     <string name="desc_use_blur">Ενεργοποιήστε τα στοιχεία προοδευτικού θαμπώματος σε όλη τη διεπαφή χρήστη</string>
     <string name="msg_blur_compatibility_error">Το Blur είναι απενεργοποιημένο σε αυτήν τη συσκευή για να αποτρέψει ένα γνωστό σφάλμα οθόνης σε συσκευές Samsung με Android 15 ή νεότερη έκδοση.</string>
-    <string name="setting_swipe_tabs_title">Swipe between tabs</string>
+    <string name="setting_swipe_tabs_title">Σάρωση μεταξύ καρτελών</string>
     <string name="setting_swipe_tabs_desc">In home screen</string>
     <!-- Empty State Actions -->
     <string name="msg_no_apps_frozen">Δεν έχουν επιλεγεί εφαρμογές για πάγωμα.</string>
@@ -1639,8 +1639,8 @@
     <string name="custom_video">Custom video</string>
     <string name="about_desc_live_wallpaper">Set your favorite video as your home screen wallpaper. Choose between triggering the animation upon unlocking or simply whenever the screen turns on for a dynamic experience.</string>
     <!-- Shut-Up! Feature -->
-    <string name="feat_shut_up_title">Shut-Up!</string>
-    <string name="feat_shut_up_desc">I know what I\'m doing</string>
+    <string name="feat_shut_up_title">Σκάσε</string>
+    <string name="feat_shut_up_desc">Ξέρω τι κάνω </string>
     <string name="shut_up_description">Shut-Up! bypasses app restrictions and checks for developer options, accessibility and debugging by dynamically hiding them when you launch sensitive apps. \n\nUse the custom shortcuts to ensure settings are hidden before the app launches.</string>
     <string name="shut_up_select_apps_title">Select Apps</string>
     <string name="shut_up_select_apps_desc">Choose apps to apply Shut-Up! logic</string>
@@ -1670,8 +1670,8 @@
     <string name="shut_up_auto_archive_action_freeze">Freeze now</string>
     <string name="shut_up_auto_archive_action_abort">Abort</string>
     <!-- Lock Screen Clock -->
-    <string name="feat_lock_screen_clock_title">Lock screen clock</string>
-    <string name="feat_lock_screen_clock_desc">Customize lock screen clock on Pixels</string>
+    <string name="feat_lock_screen_clock_title">Ρολόι οθόνης κλειδώματος</string>
+    <string name="feat_lock_screen_clock_desc">Προσαρμογή ρολογιού κλειδώματος οθόνης σε συσκευές Pixel</string>
     <string name="about_desc_lock_screen_clock">Change the lock screen clock style on Pixels. Select from the available clock faces provided by the System UI. Some old styles might not be available.</string>
     <string name="lock_screen_clock_bignum">Big Number</string>
     <string name="lock_screen_clock_calligraphy">Calligraphy</string>
@@ -1745,8 +1745,8 @@
     <string name="action_restart_shizuku">Restart Shizuku</string>
     <string name="toast_enter_shizuku_token">Please enter Shizuku auth token in settings first</string>
     <!-- Pocket Mode -->
-    <string name="feat_pocket_mode_title">Pocket mode</string>
-    <string name="feat_pocket_mode_desc">Prevent accidental touches while in pocket</string>
+    <string name="feat_pocket_mode_title">Λειτουργία τσέπης</string>
+    <string name="feat_pocket_mode_desc">Αποτροπή τυχαίων αγγιγμάτων ενώ το τηλέφωνό σας βρίσκεται στην τσέπη</string>
     <string name="pocket_mode_use_light_title">Use light sensor</string>
     <string name="pocket_mode_use_light_desc">Use ambient light level in addition to proximity for better accuracy</string>
     <string name="pocket_mode_active">Pocket mode active</string>
@@ -1769,9 +1769,9 @@
     <string name="label_wallpaper_a_few_minutes">a few minutes</string>
     <!-- In-App Translation Mode -->
     <string name="settings_translations_section">Translations</string>
-    <string name="settings_translate_mode">Translation Mode</string>
-    <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
-    <string name="settings_translated_texts">Translated</string>
+    <string name="settings_translate_mode">Λειτουργία μεταγλώττισης </string>
+    <string name="settings_translate_mode_desc">Αγγίξτε παρατεταμένα οποιοδήποτε κείμενο για να το μεταφράσετε και να συνεισφέρετε στην κοινότητα</string>
+    <string name="settings_translated_texts">Μεταφρασμένα </string>
     <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>
     <string name="translation_submit">Submit</string>
     <string name="translation_discard">Discard</string>
@@ -1795,7 +1795,7 @@
     <string name="translation_warning_point3_desc">Submissions automatically create or update a dedicated pull request on GitHub under your account.</string>
     <string name="translation_warning_do_not_show">Do not show again</string>
     <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>
-    <string name="label_shake_for_help">Shake for help</string>
+    <string name="label_shake_for_help">Κούνησε για βοήθεια </string>
     <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
     <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
     <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>

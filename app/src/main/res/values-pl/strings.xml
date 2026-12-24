@@ -495,7 +495,7 @@
     <string name="feat_freeze_desc">Wyłącz rzadko używane aplikacje</string>
     <string name="feat_watermark_title">Znak wodny</string>
     <string name="feat_watermark_desc">Dodaj dane EXIF ​​i logo do zdjęć</string>
-    <string name="feat_always_on_display_title">Always on Display</string>
+    <string name="feat_always_on_display_title">Zawsze na wyświetlaczu</string>
     <string name="feat_always_on_display_desc">Pokazuj godzinę i informacje, gdy ekran jest wyłączony</string>
     <string name="feat_calendar_sync_title">Synchronizacja kalendarza</string>
     <string name="feat_calendar_sync_desc">Synchronizuj kalendarz telefonu z zegarkiem</string>

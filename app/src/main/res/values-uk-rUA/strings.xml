@@ -20,7 +20,7 @@
     <string name="flashlight_pulse_tile_label">Імпульсний ліхтарик</string>
     <string name="check_pre_releases_label">Перевірте попередні випуски</string>
     <string name="check_pre_releases_desc">Може бути нестабільним</string>
-    <string name="label_default_tab">Default tab</string>
+    <string name="label_default_tab">Вкладка за замовчуванням </string>
     <string name="label_toolbar">Customize toolbar</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
@@ -30,8 +30,8 @@
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
-    <string name="modes_active_count">%1$d active</string>
+    <string name="tab_modes">Режими</string>
+    <string name="modes_active_count">%1$d активно</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
     <string name="action_new_mode">New mode</string>
@@ -97,8 +97,8 @@
     <string name="flashlight_options_title">Варіанти ліхтарика</string>
     <string name="flashlight_options_desc">Налаштуйте згасання та інші параметри</string>
     <string name="setting_pitch_black_theme_title">Безпросвітна темна тема</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="setting_app_color_title">Колір додатку</string>
+    <string name="setting_use_system_font_title">Використовувати системний шрифт</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
@@ -158,9 +158,9 @@
     <string name="flashlight_always_off_title">Завжди вимикайте ліхтарик</string>
     <string name="flashlight_always_off_desc">Навіть коли дисплей увімкнено</string>
     <string name="flashlight_pocket_title">Pocket detection</string>
-    <string name="flashlight_pocket_desc">Turn off flashlight when phone is in your pocket</string>
+    <string name="flashlight_pocket_desc">Вимкнути ліхтарик коли телефон в кармані</string>
     <string name="flashlight_overheat_title">Overheating prevention</string>
-    <string name="flashlight_overheat_desc">Lower brightness on longer period of use</string>
+    <string name="flashlight_overheat_desc">Зменшити яскравість під час довгих періодах використання</string>
     <string name="content_desc_settings">Налаштування</string>
     <!-- Caffeinate / Permissions -->
     <string name="permission_show_notification_title">Показати сповіщення</string>
@@ -417,13 +417,13 @@
     <string name="action_reset_all_icons">Скинути всі значки</string>
     <string name="status_bar_section_advanced">Більше налаштувань</string>
     <string name="stb_advanced_flags_title">Advanced (Requires Shizuku/Root)</string>
-    <string name="hide_all_system_icons_title">Hide all system icons</string>
+    <string name="hide_all_system_icons_title">Прибрати всі системні іконки</string>
     <string name="hide_all_system_icons_desc">Clear all non-notification icons from the status bar</string>
     <string name="hide_system_icons_locked_only_title">Only hide system icons when locked</string>
     <string name="hide_system_icons_locked_only_desc">Hides the status bar system icons when the device is locked and restores them upon unlock</string>
-    <string name="hide_clock_title">Hide clock</string>
+    <string name="hide_clock_title">Сховати годинник </string>
     <string name="hide_clock_desc">Completely remove the clock from the status bar</string>
-    <string name="hide_notification_icons_title">Hide notifications</string>
+    <string name="hide_notification_icons_title">Сховати сповіщення </string>
     <string name="hide_notification_icons_desc">Hide all incoming notification icons</string>
     <string name="feat_hide_gesture_bar_title">Hide gesture bar</string>
     <string name="feat_hide_gesture_bar_desc">In gesture navigation</string>
@@ -505,7 +505,7 @@
     <string name="diy_editor_edit_title">Редагувати автоматизацію</string>
     <string name="feat_link_actions_title">Дії за посиланнями</string>
     <string name="feat_link_actions_desc">Обробляйте посилання з кількома програмами</string>
-    <string name="feat_flashlight_title">Flashlight</string>
+    <string name="feat_flashlight_title">Ліхтарик </string>
     <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
     <string name="label_restore_mode">Restore mode</string>
     <string name="feat_snooze_notifications_title">Відкласти системні сповіщення</string>
@@ -531,8 +531,8 @@
     <string name="feat_freeze_desc">Вимкніть рідко використовувані програми</string>
     <string name="feat_watermark_title">Водяний знак</string>
     <string name="feat_watermark_desc">Додайте дані EXIF ​​і логотипи до фотографій</string>
-    <string name="feat_daily_wallpaper_title">Wallpaper</string>
-    <string name="feat_daily_wallpaper_desc">Daily curated handpicked wallpaper</string>
+    <string name="feat_daily_wallpaper_title">Шпалери </string>
+    <string name="feat_daily_wallpaper_desc">Щоденні відібрані шпалери</string>
     <string name="label_wallpaper_apply">Apply Wallpaper</string>
     <string name="label_wallpaper_by">Photo by</string>
     <string name="label_wallpaper_applied">Wallpaper applied successfully</string>
@@ -545,8 +545,8 @@
     <string name="feat_always_on_display_desc">Показувати час і інформацію, коли екран вимкнено</string>
     <string name="feat_calendar_sync_title">Синхронізація календаря</string>
     <string name="feat_calendar_sync_desc">Sync your phone calendar to your watch</string>
-    <string name="feat_lock_from_watch_title">Lock from Watch</string>
-    <string name="feat_lock_from_watch_desc">Lock your phone remotely</string>
+    <string name="feat_lock_from_watch_title">Блокування з годинника</string>
+    <string name="feat_lock_from_watch_desc">Заблокуй смартфон віддалено</string>
     <string name="remote_lock_mode_title">Lock Mode</string>
     <string name="remote_lock_mode_screen_off">Screen off</string>
     <string name="remote_lock_mode_lock">Lock</string>
@@ -779,9 +779,9 @@
     <string name="label_settings">Налаштування</string>
     <string name="action_report_bug">Повідомити про помилку</string>
     <!-- Sentry Crash Reporting -->
-    <string name="sentry_report_mode_title">Crash reporting</string>
-    <string name="sentry_mode_off">Off</string>
-    <string name="sentry_mode_auto">Auto</string>
+    <string name="sentry_report_mode_title">Звіт про збій</string>
+    <string name="sentry_mode_off">Вимкнено </string>
+    <string name="sentry_mode_auto">Автоматично </string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
     <string name="simulate_crash">Simulate crash</string>
     <string name="welcome_title">Welcome to Essentials</string>
@@ -799,7 +799,7 @@
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure some basic settings to get started.</string>
     <string name="label_app_settings">App Settings</string>
-    <string name="label_app_language">Language</string>
+    <string name="label_app_language">Мова</string>
     <string name="label_haptic_feedback">Haptic Feedback</string>
     <string name="label_updates">Updates</string>
     <string name="label_auto_check_updates">Auto check for updates</string>
@@ -821,10 +821,10 @@
     <string name="unit_seconds">%d seconds</string>
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
-    <string name="action_restart_systemui">Restart SystemUI</string>
+    <string name="action_restart_systemui">Перезапустити системний інтерфейс</string>
     <string name="action_remove_device_admin">Remove device admin</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
-    <string name="desc_restart_systemui">Kills and restarts SystemUI process to apply some changes immediately</string>
+    <string name="desc_restart_systemui">Перезапускає системний інтерфейс, аби застосувати деякі зміни миттєво </string>
     <string name="tile_restart_systemui">SystemUI Restart</string>
     <string name="tile_restart_systemui_subtitle_restart">Now</string>
     <string name="about_desc_restart_systemui_tile">Easily restart SystemUI directly from your Quick Settings panel. Helpful to quickly resolve status bar glitches or apply system UI modifications immediately. Requires root or Shizuku shell access.</string>
@@ -1367,18 +1367,18 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Кастомізація</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
-    <string name="feat_sync_sound_mode_title">Sync sound mode</string>
-    <string name="feat_sync_sound_mode_desc">Automatically sync with watch</string>
-    <string name="feat_sync_location_reached_title">Sync Are we there yet status</string>
-    <string name="feat_sync_location_reached_desc">To be shown in device tile</string>
+    <string name="feat_sync_sound_mode_title">Синхронізація режим звуку</string>
+    <string name="feat_sync_sound_mode_desc">Автоматична синхронізація з годинником </string>
+    <string name="feat_sync_location_reached_title">Синхронізація режиму \"Ми вже на місці\" </string>
+    <string name="feat_sync_location_reached_desc">Показ в плитках </string>
     <string name="perm_watch_write_secure_title">Watch Secure Settings</string>
     <string name="perm_watch_write_secure_desc">Requires secure settings write permission on your Watch. Grant it using the ADB command below.</string>
-    <string name="feat_power_battery_title">Power and battery</string>
-    <string name="feat_power_battery_desc">Configure the power saving policies</string>
+    <string name="feat_power_battery_title">Живлення та акумулятор </string>
+    <string name="feat_power_battery_desc">Налаштовує режими енергозбереження </string>
     <string name="label_low_power_trigger_level">Custom trigger level</string>
     <string name="desc_low_power_trigger_level">for power saving</string>
     <string name="title_battery_saver_general">General Settings</string>
@@ -1432,13 +1432,13 @@
     <string name="soundtrigger_mode_allow">Allow</string>
     <string name="soundtrigger_mode_restrict">Restrict</string>
     <string name="soundtrigger_mode_critical">Critical Only</string>
-    <string name="feat_safe_volume_title">Disable safe volume warning</string>
-    <string name="feat_safe_volume_desc">Suppress loud volume dialog</string>
+    <string name="feat_safe_volume_title">Вимкнути попередження про безпечну гучність </string>
+    <string name="feat_safe_volume_desc">Прибирає діалог \"небезпечної гучності\" </string>
     <string name="about_desc_safe_volume">European regulations require smartphones to warn when going above certain volume levels (85dB). This warning must be shown once after every reboot or after 20 hours of continuous music playback. Use this toggle to disable it permanently.</string>
     <string name="instruction_section_safe_volume_title">Why disable safe volume warnings?</string>
     <string name="instruction_section_safe_volume_desc">To protect hearing, EU regulations mandate a popup warning when volume exceeds 85dB. Since this popup triggers once after every boot or after 20 cumulative hours of audio output, it can disrupt media playback. Enabling this bypasses the restriction permanently by writing to the audio_safe_volume_state Global setting.</string>
-    <string name="feat_notification_snoozing_title">Notification snoozing</string>
-    <string name="feat_notification_snoozing_desc">Reschedule notifications</string>
+    <string name="feat_notification_snoozing_title">Відкладання сповіщень </string>
+    <string name="feat_notification_snoozing_desc">Переносить сповіщення </string>
     <string name="about_desc_notification_snoozing">Enable the notification snooze button on the notifications, and configure the custom interval options and default duration to defer notifications for later viewing.</string>
     <string name="instruction_section_notification_snoozing_title">How to use Notification Snoozing?</string>
     <string name="instruction_section_notification_snoozing_desc">Once enabled, swipe down or slightly pull a notification to expose the snooze (clock) icon/ or long press or tap the snooze button if already visible. Tap it to reschedule. The available durations and the default snooze time can be customized inside the settings menu. Writes to secure settings and global settings properties.</string>
@@ -1510,8 +1510,8 @@
     <string name="label_apps">програми</string>
     <string name="feat_text_animations_title">Масштаб і анімація</string>
     <string name="feat_text_animations_desc">Налаштуйте системний масштаб і анімацію</string>
-    <string name="feat_screen_refresh_rate_title">Screen Refresh Rate</string>
-    <string name="feat_screen_refresh_rate_desc">Set a fixed or ranged screen refresh rate</string>
+    <string name="feat_screen_refresh_rate_title">Частота оновлення екрану </string>
+    <string name="feat_screen_refresh_rate_desc">Встанови фіксовану або автоматичну частоту оновлення </string>
     <string name="settings_section_text">текст</string>
     <string name="label_font_scale">Масштаб шрифту</string>
     <string name="label_font_weight">Товщина шрифту</string>
@@ -1639,8 +1639,8 @@
     <string name="custom_video">Custom video</string>
     <string name="about_desc_live_wallpaper">Set your favorite video as your home screen wallpaper. Choose between triggering the animation upon unlocking or simply whenever the screen turns on for a dynamic experience.</string>
     <!-- Shut-Up! Feature -->
-    <string name="feat_shut_up_title">Shut-Up!</string>
-    <string name="feat_shut_up_desc">I know what I\'m doing</string>
+    <string name="feat_shut_up_title">Стули пельку! </string>
+    <string name="feat_shut_up_desc">Я знаю, що я роблю </string>
     <string name="shut_up_description">Shut-Up! bypasses app restrictions and checks for developer options, accessibility and debugging by dynamically hiding them when you launch sensitive apps. \n\nUse the custom shortcuts to ensure settings are hidden before the app launches.</string>
     <string name="shut_up_select_apps_title">Select Apps</string>
     <string name="shut_up_select_apps_desc">Choose apps to apply Shut-Up! logic</string>
@@ -1653,8 +1653,8 @@
     <string name="shut_up_shortcut_created">Shortcut created for %s</string>
     <string name="feat_disable_rotation_suggestion_title">Disable rotation suggestion</string>
     <string name="feat_disable_rotation_suggestion_desc">Do not show the rotation button when auto-rotate is off</string>
-    <string name="feat_pixel_searchbar_title">Pixel searchbar</string>
-    <string name="feat_pixel_searchbar_desc">Set Essentials as the default search provider for the home screen search bar in Pixel Launcher.</string>
+    <string name="feat_pixel_searchbar_title">Пошук Pixel</string>
+    <string name="feat_pixel_searchbar_desc">Встанови Essentials як пошук за замовчуванням для домашнього екрану Pixel Launcher </string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="shut_up_toast_active">App got shut up</string>
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
@@ -1670,8 +1670,8 @@
     <string name="shut_up_auto_archive_action_freeze">Freeze now</string>
     <string name="shut_up_auto_archive_action_abort">Abort</string>
     <!-- Lock Screen Clock -->
-    <string name="feat_lock_screen_clock_title">Lock screen clock</string>
-    <string name="feat_lock_screen_clock_desc">Customize lock screen clock on Pixels</string>
+    <string name="feat_lock_screen_clock_title">Годинник на екрані блокування </string>
+    <string name="feat_lock_screen_clock_desc">Кастомізуй годинник на екрані блокування Pixel </string>
     <string name="about_desc_lock_screen_clock">Change the lock screen clock style on Pixels. Select from the available clock faces provided by the System UI. Some old styles might not be available.</string>
     <string name="lock_screen_clock_bignum">Big Number</string>
     <string name="lock_screen_clock_calligraphy">Calligraphy</string>
@@ -1681,7 +1681,7 @@
     <string name="lock_screen_clock_inflate">Inflate</string>
     <string name="lock_screen_clock_metro">Metro</string>
     <string name="lock_screen_clock_numoverlap">Number Overlap</string>
-    <string name="lock_screen_clock_weather">Weather</string>
+    <string name="lock_screen_clock_weather">Погода</string>
     <string name="lock_screen_clock_select_label">Select Clock Style</string>
     <string name="lock_screen_clock_current_label">Current</string>
     <string name="lock_screen_clock_apply_label">Apply</string>
@@ -1769,9 +1769,9 @@
     <string name="label_wallpaper_a_few_minutes">a few minutes</string>
     <!-- In-App Translation Mode -->
     <string name="settings_translations_section">Translations</string>
-    <string name="settings_translate_mode">Translation Mode</string>
-    <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
-    <string name="settings_translated_texts">Translated</string>
+    <string name="settings_translate_mode">Режим перекладу</string>
+    <string name="settings_translate_mode_desc">Тривале натискання будь-якого тексту для перекладу та внеску в спільноту</string>
+    <string name="settings_translated_texts">Перекладено </string>
     <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>
     <string name="translation_submit">Submit</string>
     <string name="translation_discard">Discard</string>

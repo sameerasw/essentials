@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="label_customization">Customization</string>
+    <string name="label_customization">Anpassungen</string>
     <string name="label_beta">BETA</string>
     <string name="shut_up_attempt_shizuku_restart">Attempt Shizuku restart</string>
     <string name="shut_up_shizuku_restart_warning_title">Shizuku Restart Warning</string>
     <string name="shut_up_shizuku_restart_warning_message">Since wireless debugging was toggled, Shizuku services might not have started automatically causing freezing to not function. Consider turning on attempt shizuku restart as well</string>
-    <string name="shut_up_restore_delay_title">Restoration Delay</string>
-    <string name="shut_up_restore_delay_desc">Wait time before restoring settings after exiting a Shut-Up! app</string>
+    <string name="shut_up_restore_delay_title">Wiederherstellungsverzögerung</string>
+    <string name="shut_up_restore_delay_desc">Wartezeit, bis die Einstellungen nach dem Beenden einer definierten App wiederhergestellt werden</string>
     <string name="accessibility_service_description"><b>Essentials Barrierefreiheitsdienst</b>\n\nDieser Dienst ist für die folgenden erweiterten Funktionen erforderlich:\n\n<b>• Neuzuordnung physischer Tasten:</b>\nErkennt das Drücken der Lautstärketasten auch bei ausgeschaltetem Display, um Aktionen wie die Taschenlampe auszulösen.\n\n<b>• Einstellungen pro App:</b>\nÜberwacht die aktuell aktive App, um bestimmte Profile für dynamisches Nachtlicht, Benachrichtigungsfarben und App-Sperre anzuwenden.\n\n<b>• Displaysteuerung:</b>\nErmöglicht es der App, das Display zu sperren (z. B. durch Doppeltippen oder Widgets) und Änderungen des Bildschirmstatus zu erkennen.\n\n<b>• Sicherheit:</b>\nVerhindert unbefugte Änderungen, indem der Fensterinhalt erkennt wird, wenn das Gerät gesperrt ist.\n\n<small>Es werden keine eingegebenen Texte oder sensiblen Benutzerdaten erfasst oder übertragen.</small></string>
     <string name="freeze_activity_title">Apps einfrieren</string>
     <string name="freeze_activity_subtitle">Deaktiviere Apps, welche selten verwendet werden</string>
@@ -21,43 +21,43 @@
     <string name="check_pre_releases_label">Prüfe nach Vorabversionen</string>
     <string name="check_pre_releases_desc">Könnte instabil sein</string>
     <string name="label_default_tab">Standardseite</string>
-    <string name="label_toolbar">Customize toolbar</string>
-    <string name="toolbar_section_hidden">Hidden from toolbar</string>
+    <string name="label_toolbar">Toolbar anpassen</string>
+    <string name="toolbar_section_hidden">Ausgeblendet</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
-    <string name="toolbar_show_tab_names">Show tab names</string>
-    <string name="toolbar_show_tab_names_unavailable">Tab names can only be shown when the toolbar has up to %1$d items. Hide some tabs to make room for their names.</string>
+    <string name="toolbar_show_tab_names">Tab-Namen zeigen</string>
+    <string name="toolbar_show_tab_names_unavailable">Die Namen der Tabs können nur angezeigt werden, wenn die Toolbar bis zu %1$d Elemente enthält. Blende einige Tabs aus, um Platz für deren Namen zu schaffen.</string>
     <string name="action_customize">Customize</string>
     <string name="header_greeting_name">Hello %1$s!</string>
-    <string name="label_your_name">Your name</string>
-    <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
-    <string name="modes_active_count">%1$d active</string>
-    <string name="modes_empty">No modes yet</string>
+    <string name="label_your_name">Dein Name</string>
+    <string name="modes_none_active">Keine aktiv</string>
+    <string name="tab_modes">Modi</string>
+    <string name="modes_active_count">%1$d aktiv</string>
+    <string name="modes_empty">Noch keine Modi</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
-    <string name="action_new_mode">New mode</string>
-    <string name="mode_editor_edit_title">Edit mode</string>
-    <string name="mode_name_hint">Mode name</string>
+    <string name="action_new_mode">Neuer Modus</string>
+    <string name="mode_editor_edit_title">Bearbeitungsmodus</string>
+    <string name="mode_name_hint">Name des Modus</string>
     <string name="mode_system_settings">Open in system settings</string>
-    <string name="mode_section_features">While active</string>
-    <string name="mode_section_freeze">Freeze apps</string>
-    <string name="mode_feature_mobile_data">Mobile data</string>
+    <string name="mode_section_features">Während aktiv</string>
+    <string name="mode_section_freeze">Apps einfrieren</string>
+    <string name="mode_feature_mobile_data">Mobile Daten</string>
     <string name="mode_feature_show_taps">Show taps</string>
-    <string name="mode_link_title">Link a system mode</string>
-    <string name="mode_link_none">No system modes left to link</string>
+    <string name="mode_link_title">Verknüpfe einen Systemmodus</string>
+    <string name="mode_link_none">Keine Systemmodi mehr zum Verknüpfen übrig</string>
     <string name="mode_unlink">Unlink</string>
-    <string name="mode_copy_id">Copy mode ID</string>
-    <string name="mode_section_conditions">Turn on automatically</string>
-    <string name="mode_condition_add">Add condition</string>
-    <string name="mode_condition_place">At a location</string>
+    <string name="mode_copy_id">ID des Modus kopieren</string>
+    <string name="mode_section_conditions">Automatisch aktivieren</string>
+    <string name="mode_condition_add">Bedingung hinzufügen</string>
+    <string name="mode_condition_place">An einem Standort</string>
     <string name="mode_condition_working_location_named">Working at %1$s</string>
     <string name="mode_condition_event_named">During “%1$s”</string>
-    <string name="mode_ask_before_activating">Ask before turning on</string>
+    <string name="mode_ask_before_activating">Vor dem Einschalten nachfragen</string>
     <string name="mode_confirm_title">Turn on %1$s?</string>
     <string name="mode_confirm_decline">Not now</string>
-    <string name="mode_exit_trip">Start a trip to</string>
+    <string name="mode_exit_trip">Beginne eine Reise nach</string>
     <string name="mode_exit_trip_empty">No saved destinations yet. Add one in Are we there yet?</string>
-    <string name="mode_trip_on_start">When it starts</string>
-    <string name="mode_trip_on_end">When it ends</string>
+    <string name="mode_trip_on_start">Wenn es beginnt</string>
+    <string name="mode_trip_on_end">Wenn es endet</string>
     <string name="mode_linked_to">Linked to %1$s</string>
     <string name="mode_owned">Essentials mode</string>
     <string name="tab_modes_desc">Turn Essentials and system modes into routines</string>
@@ -67,11 +67,11 @@
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
     <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
     <string name="diy_calendar_match">Match</string>
-    <string name="diy_calendar_title_contains">Event title contains</string>
-    <string name="diy_calendar_working_location">Working location only</string>
+    <string name="diy_calendar_title_contains">Kalenderereigniss enthält</string>
+    <string name="diy_calendar_working_location">Nur Arbeitsorte</string>
     <string name="diy_calendar_working_location_name">Location, like Office</string>
     <string name="toolbar_tab_your_android_desc">Specs and track app updates</string>
-    <string name="toolbar_tab_freeze_no_apps">No apps</string>
+    <string name="toolbar_tab_freeze_no_apps">Keine apps</string>
     <!-- App Lock -->
     <string name="settings_section_security">Sicherheit</string>
     <string name="app_lock_enable_title">Aktiviere App-Sperre</string>
@@ -87,7 +87,7 @@
     <string name="setting_use_usage_access_desc">Statt des Barrierefreiheitsdienstes (Einfrieren, App-Sperre, Dynamisches Nachtlicht)</string>
     <!-- Button Remap -->
     <string name="button_remap_enable_title">Aktiviere Tastenneubelegung</string>
-    <string name="button_remap_use_shizuku_title">Use Shizuku</string>
+    <string name="button_remap_use_shizuku_title">Shizuku benutzen</string>
     <string name="button_remap_use_shizuku_desc">Funktioniert mit ausgeschaltetem Display (Empfohlen)</string>
     <string name="shizuku_not_running_toast">Shizuku läuft nicht</string>
     <string name="shizuku_detected_prefix">Erkannte %1$s</string>
@@ -97,10 +97,10 @@
     <string name="flashlight_options_title">Taschenlampenoptionen</string>
     <string name="flashlight_options_desc">Passe Überblendungen und andere Einstellungen an</string>
     <string name="setting_pitch_black_theme_title">Tiefschwarzes Design</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
+    <string name="setting_app_color_title">App-Farbe</string>
+    <string name="setting_use_system_font_title">Systemschrift nutzen</string>
+    <string name="app_color_variant_soft">Weich</string>
+    <string name="app_color_variant_bright">Hell</string>
     <string name="app_color_variant_neutral">Neutral</string>
     <string name="setting_pitch_black_theme_desc">Verwende im Dunkelmodus einen rein schwarzen Hintergrund</string>
     <string name="settings_section_haptic">Haptisches Feedback</string>
@@ -124,18 +124,18 @@
     <string name="like_song_settings_desc">Diese Funktion erfordert Zugriff auf Benachrichtigungen, um die aktuell wiedergegebenen Medien zu erkennen und die entsprechende Aktion auszulösen. Bitte aktiviere diese Funktion unten.</string>
     <string name="like_song_toast_enabled">Toast-Nachricht anzeigen</string>
     <string name="like_song_aod_overlay_title">Overlay im AOD anzeigen</string>
-    <string name="feat_essentials_on_display_title">Essentials On Display</string>
-    <string name="feat_essentials_on_display_desc">Glance at media and info on AOD</string>
-    <string name="essentials_on_display_docked_mode_title">Docked mode</string>
-    <string name="essentials_on_display_docked_mode_desc">Keep the overlay visible indefinitely while music is playing on AOD</string>
+    <string name="feat_essentials_on_display_title">Essentials-on-Display</string>
+    <string name="feat_essentials_on_display_desc">Medien und Informationen im Always-on-Display auf einen Blick</string>
+    <string name="essentials_on_display_docked_mode_title">Dock-Modus</string>
+    <string name="essentials_on_display_docked_mode_desc">Das Overlay dauerhaft eingeblendet lassen, während Musik auf dem Always-on-Display läuft</string>
     <string name="essentials_on_display_respect_notifications_title">Respect new notifications</string>
     <string name="essentials_on_display_respect_notifications_desc">Briefly disable for new notifications</string>
     <string name="essentials_on_display_random_shapes_title">Zufällige Formen</string>
-    <string name="essentials_on_display_random_shapes_desc">Use various Material 3 shapes for the album art</string>
-    <string name="essentials_on_display_album_art_title">Album art</string>
+    <string name="essentials_on_display_random_shapes_desc">Verwendet verschiedene Material 3 Formen für das Albumcover</string>
+    <string name="essentials_on_display_album_art_title">Album-Cover</string>
     <string name="essentials_on_display_clock_title">Uhr</string>
     <string name="essentials_on_display_force_fill_while_charging_title">Immer verwenden beim Aufladen</string>
-    <string name="essentials_on_display_force_fill_while_charging_desc">Force Fill mode when the device is plugged in regardless of the selected mode</string>
+    <string name="essentials_on_display_force_fill_while_charging_desc">Erzwinge den Füllen-Modus, wenn das Gerät lädt.</string>
     <string name="label_size">Größe</string>
     <string name="feat_notification_glance_title">Blick auf die Benachrichtigungen</string>
     <string name="feat_notification_glance_desc">AOD eingeschaltet lassen, solange Benachrichtigungen ausstehen</string>
@@ -157,10 +157,10 @@
     <string name="settings_section_other">Weitere</string>
     <string name="flashlight_always_off_title">Die Taschenlampe immer ausschalten</string>
     <string name="flashlight_always_off_desc">Selbst wenn das Display an ist</string>
-    <string name="flashlight_pocket_title">Pocket detection</string>
-    <string name="flashlight_pocket_desc">Turn off flashlight when phone is in your pocket</string>
-    <string name="flashlight_overheat_title">Overheating prevention</string>
-    <string name="flashlight_overheat_desc">Lower brightness on longer period of use</string>
+    <string name="flashlight_pocket_title">Taschenerkennung</string>
+    <string name="flashlight_pocket_desc">Schaltet die Taschenlampe aus, wenn sich das Handy in einer Tasche befindet</string>
+    <string name="flashlight_overheat_title">Überhitzungsschutz</string>
+    <string name="flashlight_overheat_desc">Verringert die Helligkeit bei längerer Nutzung</string>
     <string name="content_desc_settings">Einstellungen</string>
     <!-- Caffeinate / Permissions -->
     <string name="permission_show_notification_title">Benachrichtigung anzeigen</string>
@@ -211,7 +211,7 @@
     <string name="freeze_pick_apps_title">Wähle Apps zum Einfrieren</string>
     <string name="freeze_pick_apps_desc">Wähle, welche Apps eingefroren werden können</string>
     <string name="freeze_show_in_launcher_title">In Start-app</string>
-    <string name="freeze_show_in_launcher_desc">Add a launcher shortcut for easier access</string>
+    <string name="freeze_show_in_launcher_desc">Füge eine Verknüpfung für einfacheren Zugriff hinzu</string>
     <string name="settings_section_automation">Automatisierung</string>
     <string name="freeze_when_locked_title">Einfrieren, beim Sperren</string>
     <string name="freeze_delay_title">Verzögerung beim Einfrieren</string>
@@ -242,7 +242,7 @@
     <string name="flashlight_pulse_facedown_title">Nur, wenn das Handy umgedreht ist</string>
     <string name="flashlight_pulse_same_as_lighting_title">Dieselben Apps wie beim Benachrichtigungslicht</string>
     <string name="flashlight_pulse_max_brightness">Maximale Helligkeit</string>
-    <string name="flashlight_pulse_disable_on_dnd_title">Do not trigger on DND</string>
+    <string name="flashlight_pulse_disable_on_dnd_title">Nicht auslösen bei Nicht stören</string>
     <string name="flashlight_pulse_preview">Preview pulse</string>
     <string name="settings_section_style">Stil</string>
     <string name="notification_lighting_stroke_adjustment_section">Aufleuchten anpassen</string>
@@ -263,8 +263,8 @@
     <string name="notification_lighting_sweep_pos_left">Links</string>
     <string name="notification_lighting_sweep_pos_center">Zentriert</string>
     <string name="notification_lighting_sweep_pos_right">Rechts</string>
-    <string name="notification_lighting_sweep_select_shapes_title">Select Shapes</string>
-    <string name="notification_lighting_sweep_select_shapes_desc">Choose which shapes are used in the sweep animation</string>
+    <string name="notification_lighting_sweep_select_shapes_title">Wähle Formen</string>
+    <string name="notification_lighting_sweep_select_shapes_desc">Wähle die Formen aus, die in der Sweep-Animation verwendet werden sollen</string>
     <string name="settings_section_animation">Animation</string>
     <string name="notification_lighting_pulse_count_title">Impulszahl</string>
     <string name="notification_lighting_pulse_duration_title">Impulsdauer</string>
@@ -281,7 +281,7 @@
     <string name="qs_tile_already_added">Bereits hinzugefügt</string>
     <string name="qs_tile_requires_android_13">Benötigt Android 13+</string>
     <string name="tile_ui_blur">UI-Unschärfe</string>
-    <string name="tile_bubbles">Bubbles</string>
+    <string name="tile_bubbles">Blasen</string>
     <string name="tile_sensitive_content">Sensible Inhalte</string>
     <string name="tile_tap_to_wake">Tippen zum Aufwecken</string>
     <string name="tile_aod">Always-on-Display</string>
@@ -303,7 +303,7 @@
     <string name="tile_developer_options">Entwickleroptionen</string>
     <string name="about_desc_developer_options">Schalte die Entwickleroptionen ganz einfach über eine Schnelleinstellungskachel um. Dadurch werden möglicherweise einige der angepassten Entwicklereinstellungen zurückgesetzt.</string>
     <string name="tile_refresh_rate">Bildwiederholfrequenz</string>
-    <string name="about_desc_refresh_rate_tile">Cycle between the system default and preset refresh rates directly from a Quick Settings tile using Shizuku.</string>
+    <string name="about_desc_refresh_rate_tile">Wechseln Sie mit Shizuku direkt über eine Schnellzugriffskachel zwischen der systemseitigen Standard- und der voreingestellten Bildwiederholfrequenz</string>
     <string name="nfc_tile_label">NFC</string>
     <string name="tile_private_dns">Privates DNS</string>
     <string name="tile_private_dns_auto">Auto</string>
@@ -339,8 +339,8 @@
     <string name="limit_to_80">Auf 80 % begrenzen</string>
     <string name="adaptive_charging">Adaptiv</string>
     <string name="deactivated">Nicht optimiert</string>
-    <string name="charge_opt_long_press_title">Toggle Options</string>
-    <string name="charge_opt_long_press_desc">Choose which charging modes to switch between when tapping the Quick Settings tile.</string>
+    <string name="charge_opt_long_press_title">Optionen</string>
+    <string name="charge_opt_long_press_desc">Wähle zwischen welchen Lademodi beim Tippen auf die Kachel in den Schnelleinstellungen gewechselt werden soll.</string>
     <string name="permission_missing">Fehlende Berechtigung</string>
     <!-- Screen Locked Security -->
     <string name="screen_locked_security_title">Sicherheit bei Bildschirmsperre</string>
@@ -418,23 +418,23 @@
     <string name="status_bar_section_advanced">Weitere Einstellungen</string>
     <string name="stb_advanced_flags_title">Fortgeschritten (Benötigt Shizuku/Root)</string>
     <string name="hide_all_system_icons_title">Verstecke alle System Icons</string>
-    <string name="hide_all_system_icons_desc">Clear all non-notification icons from the status bar</string>
+    <string name="hide_all_system_icons_desc">Entfernt alle Symbole aus der Statusleiste, die keine Benachrichtigungen darstellen</string>
     <string name="hide_system_icons_locked_only_title">Verstecke System Icons, nur wenn gesperrt</string>
     <string name="hide_system_icons_locked_only_desc">Versteckt die Statusleisten Symbole, wenn das Gerät gesperrt ist und zeigt diese nach dem entsperren wieder an</string>
     <string name="hide_clock_title">Verstecke die Uhr</string>
-    <string name="hide_clock_desc">Completely remove the clock from the status bar</string>
+    <string name="hide_clock_desc">Uhr vollständig aus der Statusleiste entfernen</string>
     <string name="hide_notification_icons_title">Benachrichtigungen verstecken</string>
     <string name="hide_notification_icons_desc">Alle eingehenden Benachrichtigungen verstecken</string>
-    <string name="feat_hide_gesture_bar_title">Hide gesture bar</string>
-    <string name="feat_hide_gesture_bar_desc">In gesture navigation</string>
+    <string name="feat_hide_gesture_bar_title">Gestenleiste ausblenden</string>
+    <string name="feat_hide_gesture_bar_desc">In der Gestennavigation</string>
     <string name="feat_hide_gesture_bar_on_launcher_title">In Start-app anzeigen</string>
-    <string name="feat_hide_gesture_bar_on_launcher_desc">Dynamically show the gesture bar only when on the home screen</string>
+    <string name="feat_hide_gesture_bar_on_launcher_desc">Zeigt dynamisch die Gestenleiste nur auf dem Startbildschirm </string>
     <string name="feat_circle_to_search_gesture_title">Circle to search Geste</string>
     <string name="feat_circle_to_search_gesture_desc">Halte den unteren Rand Bereich gedrückt, um Circle to Search zu starten</string>
     <string name="feat_circle_to_search_gesture_height_title">Gesture zone height</string>
     <string name="feat_circle_to_search_gesture_height_desc">Adjust the height of the touch area at the bottom</string>
-    <string name="feat_other_customizations_title">Other customizations</string>
-    <string name="feat_other_customizations_desc">Additional system tweaks and modifications</string>
+    <string name="feat_other_customizations_title">Weitere Anpassungen </string>
+    <string name="feat_other_customizations_desc">Zusätzliche Systemoptimierungen und Modifikationen</string>
     <string name="status_bar_icons_disclaimer">Bitte beachte, dass die Implementierung dieser Optionen vom OEM abhängen kann und einige möglicherweise überhaupt nicht funktionsfähig sind.</string>
     <!-- Network Type Picker -->
     <string name="network_type_other">Weitere</string>
@@ -458,8 +458,8 @@
     <string name="search_no_results">Keine Ergebnisse für \"%1$s\"</string>
     <string name="search_results_title">Suchergebnisse</string>
     <string name="requires_following_permissions">%1$s benötigt folgende Berechtigungen</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
-    <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
+    <string name="setting_enable_unsupported_features_title">Nicht unterstützte Funktionen aktivieren</string>
+    <string name="setting_enable_unsupported_features_desc">OEM-spezifische oder redundante Funktionen anzeigen, die standardmäßig ausgeblendet sind.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
     <string name="unsupported_features_confirm">Enable anyway</string>
@@ -505,8 +505,8 @@
     <string name="diy_editor_edit_title">Automatisierung bearbeiten</string>
     <string name="feat_link_actions_title">Link-Aktionen</string>
     <string name="feat_link_actions_desc">Links mit mehreren Apps verwalten</string>
-    <string name="feat_flashlight_title">Flashlight</string>
-    <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
+    <string name="feat_flashlight_title">Taschenlampe</string>
+    <string name="feat_flashlight_desc">Helligkeits-, Überblend- und Sicherheitssteuerung</string>
     <string name="label_restore_mode">Restore mode</string>
     <string name="feat_snooze_notifications_title">Systembenachrichtigungen stumm schalten</string>
     <string name="feat_snooze_notifications_desc">Persistente Benachrichtigungen stumm schalten</string>
@@ -531,14 +531,14 @@
     <string name="feat_freeze_desc">Selten verwendete Apps deaktivieren</string>
     <string name="feat_watermark_title">Wasserzeichen</string>
     <string name="feat_watermark_desc">Fotos mit EXIF-Daten und Logos versehen</string>
-    <string name="feat_daily_wallpaper_title">Wallpaper</string>
-    <string name="feat_daily_wallpaper_desc">Daily curated handpicked wallpaper</string>
-    <string name="label_wallpaper_apply">Apply Wallpaper</string>
+    <string name="feat_daily_wallpaper_title">Hintergrundbilder</string>
+    <string name="feat_daily_wallpaper_desc">Täglich kuratierte, handverlesene Hintergrundbilder</string>
+    <string name="label_wallpaper_apply">Hintergrundbild anwenden</string>
     <string name="label_wallpaper_by">Photo by</string>
     <string name="label_wallpaper_applied">Wallpaper applied successfully</string>
     <string name="label_wallpaper_apply_failed">Failed to apply wallpaper</string>
     <string name="label_wallpaper_applying">Applying new wallpaper</string>
-    <string name="label_wallpaper_auto_update">Auto-update</string>
+    <string name="label_wallpaper_auto_update">Automatische Aktualisierung</string>
     <string name="label_wallpaper_auto_update_desc">Checks twice a day for a new wallpaper on a background schedule</string>
     <string name="label_clear_custom_videos">Clear custom videos</string>
     <string name="feat_always_on_display_title">Always-on-Display</string>
@@ -550,10 +550,10 @@
     <string name="remote_lock_mode_title">Sperr Modi</string>
     <string name="remote_lock_mode_screen_off">Bildschirm aus</string>
     <string name="remote_lock_mode_lock">Sperren</string>
-    <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
+    <string name="remote_lock_mode_admin_note">Die Verwendung der Geräteadministratorsperre deaktiviert die Biometrie</string>
     <string name="watch_connected_status">Verbunden</string>
     <string name="watch_unknown_name">Unbekannte Uhr</string>
-    <string name="watermark_style_overlay">Overlay</string>
+    <string name="watermark_style_overlay">Überlagerung</string>
     <string name="watermark_style_frame">Rahmen</string>
     <string name="watermark_show_brand">Gerätemarke</string>
     <string name="watermark_show_exif">EXIF-Daten</string>
@@ -695,8 +695,8 @@
     <string name="perm_accessibility_desc_lighting">Benötigt, um das Benachrichtigungslicht bei neuen Benachrichtigungen auszulösen</string>
     <string name="perm_default_browser_title">Standardbrowser</string>
     <string name="perm_default_browser_desc">Benötigt für die effiziente Verwaltung von Links</string>
-    <string name="perm_install_packages_title">Install Unknown Apps</string>
-    <string name="perm_install_packages_desc">Required to automatically download and install application updates.</string>
+    <string name="perm_install_packages_title">Installieren unbekannter Apps</string>
+    <string name="perm_install_packages_desc">Benötigt, um Anwendungsupdates automatisch herunterzuladen und zu installieren.</string>
     <string name="action_install_update">Install Update</string>
     <string name="downloading_update_progress">Downloading update (%1$d%%)</string>
     <string name="update_download_failed">Download failed</string>
@@ -722,7 +722,7 @@
     <string name="perm_action_granted">Granted</string>
     <string name="perm_action_grant_shizuku">Grant using Shizuku</string>
     <string name="perm_action_grant_root">Grant using Root</string>
-    <string name="perm_write_secure_instructions">This permission can be granted either via a PC using ADB. Copy the ADB command and run on the shell.\n\nOr you can easily grant it using Shizuku from the below button.\n\nThis permission only needs to be granted once.</string>
+    <string name="perm_write_secure_instructions">permanentes sicheres Schreiben_i</string>
     <string name="perm_battery_optimization_title">Akkuoptimierung</string>
     <string name="perm_battery_optimization_desc">Stelle sicher, dass der Service nicht von dem System gestoppt wird, um Strom zu sparen.</string>
     <!-- Tabs -->
@@ -801,7 +801,7 @@
     <string name="label_app_settings">App-Einstellungen</string>
     <string name="label_app_language">Sprache</string>
     <string name="label_haptic_feedback">Haptisches Feedback</string>
-    <string name="label_updates">Updates</string>
+    <string name="label_updates">Aktualisierungen</string>
     <string name="label_auto_check_updates">Automatische Suche nach Updates</string>
     <string name="desc_auto_check_updates">Beim Start der App nach Updates suchen</string>
     <string name="action_all_set">Alles bereit</string>
@@ -816,18 +816,18 @@
     <string name="desc_increase_touch_sensitivity">Verstärken der Empfindlichkeit vom Bildschirm beim Verwenden von Handschuhen oder Bildschirmschutzglas</string>
     <string name="label_auto_rotate">Automatisches Drehen</string>
     <string name="desc_auto_rotate">Automatisches Drehen des Bildschirms, wenn das Gerät gedreht wird</string>
-    <string name="label_screen_timeout">Screen timeout</string>
+    <string name="label_screen_timeout">Bildschirm-Timeout</string>
     <string name="desc_screen_timeout">Wie lange der Bildschirm an bleibt bevor er aus geht</string>
     <string name="unit_seconds">%d Sekunden</string>
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d Minuten</string>
     <string name="action_restart_systemui">Oberfläche Neustarten</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">Geräteadministrator entfernen</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
-    <string name="desc_restart_systemui">Kills and restarts SystemUI process to apply some changes immediately</string>
-    <string name="tile_restart_systemui">SystemUI Restart</string>
+    <string name="desc_restart_systemui">Beendet und startet den SystemUI-Prozess sofort neu, um einige Änderungen zu übernehmen</string>
+    <string name="tile_restart_systemui">SystemUI neu starten</string>
     <string name="tile_restart_systemui_subtitle_restart">Now</string>
-    <string name="about_desc_restart_systemui_tile">Easily restart SystemUI directly from your Quick Settings panel. Helpful to quickly resolve status bar glitches or apply system UI modifications immediately. Requires root or Shizuku shell access.</string>
+    <string name="about_desc_restart_systemui_tile">Starten Sie SystemUl einfach direkt über Ihr Schnellzugriffsfeld neu. Hilfreich, um Fehler in der Statusleiste schnell zu beheben oder SystemUl-Änderungen sofort anzuwenden. Erfordert Root- oder Shizuku-Shell-Zugriff</string>
     <string name="msg_error_load_release_notes">Die Änderungshinweise konnten nicht geladen werden</string>
     <string name="action_view_on_web">Im Web anzeigen</string>
     <string name="action_done">Fertig</string>
@@ -836,18 +836,28 @@
     <string name="action_what_is_this">Was ist das?</string>
     <string name="update_available_title">Aktualisierung verfügbar</string>
     <string name="about_desc_your_android">Sieh dir deine Hardware- und Software-Spezifikationen im Detail an. Diese Informationen werden von GSMArena und den Systemeigenschaften abgerufen, um dir einen umfassenden Überblick über dein Android-Gerät zu geben.</string>
-    <string name="about_desc_essentials_on_display">Essentials On Display shows a Now Playing overlay on your lock screen when music is playing and playback changes. \n\nIf your device does not support overlays over AOD, you can opt for the Ambience screensaver added in your Android settings as an alternative while charging.</string>
+    <string name="about_desc_essentials_on_display">„Essentials On Display“ zeigt eine „Now Playing“-Anzeige auf dem Sperrbildschirm an, wenn Musik läuft und sich die Wiedergabe ändert.
+
+Falls Ihr Gerät keine Overlays über dem Always-On-Display (AOD) unterstützt, können Sie alternativ den in den Android-Einstellungen verfügbaren Bildschirmschoner „Ambiente“ verwenden, während das Gerät geladen wird.</string>
     <string name="about_desc_notification_lighting">Benachrichtigungslich sorgt für einen schönen Randbeleuchtungseffekt, wenn du eine Benachrichtigung erhälst.\n\nDu kannst den Animationsstil, die Farben und das Verhalten individuell anpassen. Die Funktion ist auch bei ausgeschaltetem Bildschirm (abhängig vom Hersteller) oder über der aktuellen App verfügbar. Wähle Apps, Benachrichtigungsprioritäten oder welches Verhalten das Benachrichtigungslich haben soll mit den entsprechen Steuerungselementen aus. Falls dein Hersteller Overlays über dem Always-On-Display nicht unterstützt, nutze die unten aufgeführte Option „Ambient-Display“.</string>
     <string name="about_desc_screen_off_widget">Schalten den Bildschirm ganz einfach mit einem Fingertipp auf ein transparentes, in der Größe anpassbares Widget aus, das deinen Startbildschirm weder mit Symbolen noch mit unnötigen Elementen überfüllt.</string>
-    <string name="about_desc_statusbar_icons">Take full control over your status bar.\n\nHide individual icons like WiFi, Bluetooth, or cellular data, hide all system or notification icons at once, or only hide system icons while the device is locked. Smart visibility can hide mobile data automatically when WiFi is connected or in certain modes.\n\nYou can also show seconds in the clock, change its position or hide it, show the battery percentage, hide the camera and microphone chips, or hide the entire status bar. Some advanced flags need Shizuku or Root.\n\nThese are AOSP controls, so your device OS might not respect all of them.</string>
+    <string name="about_desc_statusbar_icons">Übernehme die volle Kontrolle über deine Statusleiste.
+
+Blende einzelne Symbole wie WLAN, Bluetooth oder mobile Daten aus, alle System- oder Benachrichtigungssymbole gleichzeitig oder nur die Systemsymbole auf dem Sperrbildschirm. Die intelligente Sichtbarkeitsfunktion blendet mobile Daten automatisch aus, sobald eine WLAN-Verbindung besteht oder bestimmte Modi aktiviert sind.
+
+Du kannst außerdem die Sekundenanzeige der Uhr einblenden, deren Position ändern oder sie ausblenden, den Akkustand anzeigen, die Kamera- und Mikrofonchips ausblenden oder gleich die gesamte Statusleiste. Für einige erweiterte Funktionen wird Root oder Shizuku benötigt.
+
+Da es sich um AOSP-Steuerungen handelt, werden diese möglicherweise nicht von Ihrem Betriebssystem unterstützt.</string>
     <string name="about_desc_caffeinate">Mit „Koffein“ verhinderst du, dass sich der Bildschirm automatisch ausschaltet.\n\nHalten deinen Bildschirm für eine bestimmte Zeit oder auf unbestimmte Zeit aktiv. Dies ist nützlich, wenn du z. B. lange Artikel liest oder ein Rezept nachschlägst.</string>
     <string name="about_desc_maps_power_saving">Hole dir den exklusiven Energiesparmodus von Google Maps aus der Pixel 10-Serie mit dem minimalistischen, tiefschwarzen Hintergrund, der auf Ihrem Sperrbildschirm angezeigt wird auf jedes Android-Gerät. Starte eine Navigation, dann schalte den Bildschirm aus und wieder ein. </string>
     <string name="about_desc_flashlight_pulse">Pulse the flashlight when you receive a notification.\n\nOn devices with hardware support for flashlight dimming, the pulse is smoothly animated.</string>
     <string name="about_desc_snooze_notifications">Schalte lästige, hartnäckige Systembenachrichtigungen stumm, die standardmäßig nicht angepasst werden können. \n\nBitte warten, bis die Benachrichtigung erscheint, und rufe dann diese Funktion auf, in der der Benachrichtigungskanal aufgeführt wird. Wähle diesen aus, um die Benachrichtigung ab dem nächsten Mal stummzuschalten.\n\nAuf alle stummgeschalteten Benachrichtigungen kannst weiterhin über den Benachrichtigungsverlauf in Android zugreifen.</string>
     <string name="about_desc_quick_settings_tiles">Füge den Schnelleinstellungen benutzerdefinierte Kacheln hinzu.\n\nDrücke lange auf eine beliebige Kachel, um zu erfahren, welche Funktion sie hat.</string>
-    <string name="about_desc_button_remap">Remap your hardware buttons to perform different actions and shortcuts.\n\nCustomize what happens when you long press volume buttons with certain conditions. \n\nSome behavior such as screen off trigger or flashlight controls might be OEM dependent on their implementation and may not work on all devices as expected. Some scenarios could be worked around using Shizuku permissions but may not give the same experience due to the implementations.</string>
+    <string name="about_desc_button_remap">Belege deine Hardwaretasten neu, um verschiedene Aktionen und Tastenkombinationen auszuführen. Passe an, was passiert, wenn du die Lautstärketasten unter bestimmten Bedingungen lange drückst. Einige Verhaltensweisen, wie z.B. das Ausschalten des Bildschirms oder die Steuerung der Taschenlampe, können von der Implementierung des jeweiligen Herstellers abhängen und funktionieren möglicherweise nicht auf allen Geräten wie erwartet. Einige Szenarien können mithilfe von Shizuku-Berechtigungen umgangen werden, bieten aber aufgrund der Implementierungen möglicherweise nicht dasselbe Benutzererlebnis.</string>
     <string name="about_desc_dynamic_night_light">Schalte den Blaulichtfilter deines Bildschirms automatisch je nach der aktuell geöffneten App ein oder aus.</string>
-    <string name="about_desc_screen_locked_security">Enhance security when your device is locked.\n\nRestrict access to some sensitive QS tiles preventing unauthorized network modifications and further preventing them re-attempting to do so by increasing the animation speed to prevent touch spam.\n\nThis feature is not robust and may have flaws such as some tiles which allow toggling directly such as bluetooth or flight mode not being able to be prevented.</string>
+    <string name="about_desc_screen_locked_security">Erhöhe die Sicherheit, wenn dein Gerät gesperrt ist.
+
+Beschränke den Zugriff auf einige sensible Kacheln in den Schnelleinstellungen, um unbefugte Netzwerkänderungen zu verhindern und weitere Versuche zu unterbinden, indem die Animationsgeschwindigkeit erhöht wird, um Touch-Spam zu verhindern. Diese Funktion ist nicht robust und kann Fehler aufweisen, z.B. dass einige Kacheln, die ein direktes Umschalten ermöglichen, wie Bluetooth oder Flugmodus, nicht verhindert werden können.</string>
     <string name="about_desc_app_lock">Sichere deine Apps mit einer zusätzlichen Authentifizierungsebene.\n\nDie Authentifizierungsmethode deines Gerätesperrbildschirms wird verwendet, sofern sie den biometrischen Sicherheitsstandards der Klasse 3 gemäß den Android-Richtlinien entspricht.</string>
     <string name="about_desc_location_reached">Lass dich benachrichtigen, wenn du dich deinem Ziel näherst, damit du niemals mehr eine Haltestelle verpasst.\n\nÖffne Google Maps, drücke lange in der Nähe deines Ziels um einen Marker zu setzen und vergewissere dich, dass dort „Gesetzte Markierung“ angezeigt wird (ansonsten ist die Entfernungsberechnung möglicherweise ungenau). Teile den Standort anschließend mit der Essentials-App und starte die Verfolgung.</string>
     <string name="location_reached_add_title">Ziel hinzufügen</string>
@@ -875,28 +885,60 @@
     <string name="location_reached_eta_min">%1$d min</string>
     <string name="location_reached_eta_hr_min">%1$d Std. %2$d min</string>
     <string name="location_reached_service_remaining_with_eta">%1$s (%2$d%%) • %3$s to go</string>
-    <string name="about_desc_freeze">Freeze apps to stop them from running in the background.\n\nPrevent battery drain and data usage by completely freezing apps when you are not using them. They will be unfrozen instantly when you launch them. The apps will not show up in the app drawer and also will not show up for app updates in Play Store while frozen.</string>
-    <string name="about_desc_system_keyboard">A custom input method no-one asked for.\n\nIt is just an experiment. Multiple languages may not get support as it is a very complex and time consuming implementation.</string>
-    <string name="about_desc_batteries">Monitor battery levels of all your connected devices.\n\nSee the battery status of your Bluetooth headphones, watch, and other accessories in one place. Connect with AirSync application to display your mac battery level as well.</string>
-    <string name="about_desc_watermark">Add a custom caption/ watermark to your photos with EXIF data and device information.\n\nShare an image directly from other app to Essentials to easily add a watermark.</string>
-    <string name="about_desc_calendar_sync">Sync all your upcoming calendar schedule not matter the restrictions on Google accounts not letting to be added to wearOS devices due to work or school policies. \n\nMake sure to install the wearOS Essentials companion app to display the schedule in the app as well as in a tile or a complication.</string>
+    <string name="about_desc_freeze">Friere Apps ein, um zu verhindern, dass sie im Hintergrund ausgeführt werden.
+
+Verhindere Akku- und Datenverbrauch, indem du Apps vollständig einfrierst, wenn du sie nicht verwendest. Sie werden sofort wieder aktiviert, wenn du sie startest. Die Apps werden nicht in der App-Übersicht angezeigt und sind auch nicht im Play Store für App-Updates verfügbar, solange sie eingefroren sind</string>
+    <string name="about_desc_system_keyboard">Eine benutzerdefinierte Eingabemethode, nach der niemand gefragt hat.
+
+Es ist nur ein Experiment. Mehrere Sprachen werden möglicherweise nicht unterstützt, da es sich um eine sehr komplexe und zeitaufwändige Implementierung handelt</string>
+    <string name="about_desc_batteries">Überwache den Akkustand all deiner verbundenen Geräte.
+
+Sehe dir den Akkustatus deiner Bluetooth-Kopfhörer, deiner Smartwatch und anderem Zubehör an einem Ort an. Verbinde dich mit der AirSync-App, um auch den Akkustand deines Mac anzuzeigen.</string>
+    <string name="about_desc_watermark">Fügen deinen Fotos eine benutzerdefinierte Bildunterschrift/ein Wasserzeichen mit EXIF-Daten und Geräteinformationen hinzu. 
+
+Teile ein Bild direkt aus einer anderen App mit Essentials, um ganz einfach ein Wasserzeichen hinzuzufügen.</string>
+    <string name="about_desc_calendar_sync">Synchronisieren Sie Ihren gesamten anstehenden Kalender, unabhängig von den Einschränkungen, die Google-Konten aufgrund von Arbeits- oder Schulrichtlinien möglicherweise nicht zu WearOS-Geräten hinzufügen lassen.
+
+Stellen Sie sicher, dass Sie die WearOS Essentials-Begleit-App installieren, um den Zeitplan sowohl in der App als auch in einer Kachel oder Komplikation anzuzeigen</string>
     <string name="about_desc_app_updates">Keep track of updates for your installed apps.\n\nGet notified about available updates, view changelogs and install them easily with a tap.</string>
     <string name="about_desc_call_vibrations">Füge deinen Anrufen haptisches Feedback hinzu.\n\nDas Gerät vibriert, wenn eine Verbindung hergestellt, getrennt oder ein Anruf angenommen wird, sodass Sie eine taktile Rückmeldung erhalten, ohne auf den Bildschirm schauen zu müssen.</string>
-    <string name="about_desc_sound_mode_tile">Quickly toggle between Sound, Vibrate, and Silent modes.\n\nA convenient tile to change your ringer mode without using the volume buttons or settings. You can re-order the modes or disable any if not needed to customize the tile toggle to cycle behavior.</string>
-    <string name="about_desc_ui_blur">Easily toggle the system level blur depth effect across the OS.</string>
+    <string name="about_desc_sound_mode_tile">Wechseln Sie schnell zwischen den Modi „Ton“, „Vibration“ und „Lautlos“.
+
+Eine praktische Kachel, um den Klingelmodus ändern zu können, ohne die Lautstärketasten oder die Einstellungen nutzen zu müssen. Sie können die Reihenfolge der Modi ändern oder nicht benötigte Modi deaktivieren, um das Umschaltverhalten der Kachel individuell anzupassen.</string>
+    <string name="about_desc_ui_blur">Den systemweiten Unschärfe-Tiefeneffekt im gesamten Betriebssystem einfach umschalten</string>
     <string name="about_desc_bubbles">Enable or disable floating notification bubbles.\n\nQuickly toggle the system-wide setting for conversation bubbles.</string>
-    <string name="about_desc_sensitive_content">Hide sensitive content on the lock screen.\n\nToggle whether notification content is shown or hidden when your device is locked.</string>
+    <string name="about_desc_sensitive_content">Sensible Inhalte auf dem Sperrbildschirm ausblenden.
+
+Legen Sie fest, ob Benachrichtigungsinhalte angezeigt oder ausgeblendet werden, wenn Ihr Gerät gesperrt ist.</string>
     <string name="about_desc_tap_to_wake">Toggle tap to wake functionality.\n\nEnable or disable the ability to wake your screen with a tap.</string>
-    <string name="about_desc_aod">Control the Always On Display from one place. Turn it on or off, and quickly check the time, notifications and other info at a glance while the screen is off.\n\nYou can also force it to turn off when there are no notifications, and show your wallpaper behind the clock using an overlay.\n\nWriting secure settings permission is required to toggle it, and accessibility is needed for the force turn off option.</string>
+    <string name="about_desc_aod">Steuere das Always-On-Display zentral von einem Ort aus. Schalte es ein oder aus und behalte bei ausgeschaltetem Bildschirm Uhrzeit, Benachrichtigungen sowie weitere Informationen schnell im Blick.
+
+Zudem kannst du festlegen, dass sich das Display automatisch ausschaltet, wenn keine Benachrichtigungen vorliegen. Außerdem lässt sich dein Hintergrundbild mithilfe eines Overlays hinter der Uhr einblenden.
+
+Für das Ein- und Ausschalten ist die Berechtigung zum Ändern sicherer Systemeinstellungen („Secure Settings“) erforderlich; für die Option, das Display bei fehlenden Benachrichtigungen automatisch auszuschalten, wird zudem der Zugriff auf die Bedienungshilfen („Accessibility Services“) benötigt.</string>
     <string name="about_desc_notification_glance">Automatically control your Always On Display based on your notifications. When a message or alert arrives from a selected app, AOD will stay on until you dismiss the notification, ensuring you never miss important info without wasting battery when no alerts are present.</string>
-    <string name="about_desc_mono_audio">Combine audio channels into mono.\n\nUseful when using a single earbud or for accessibility purposes.</string>
-    <string name="about_desc_flashlight_tile">Toggle the flashlight.\n\nA Long pressing opens the controls for intensity adjustment which might need hardware implementation which some devices may lack.</string>
-    <string name="about_desc_stay_awake">Keep the screen awake while charging.\n\nPrevents the screen from sleeping as long as the device is connected to a power source which is suitable for developers during debugging.</string>
-    <string name="about_desc_nfc">Toggle NFC.\n\nQuickly enable or disable Near Field Communication for payments and pairing.</string>
-    <string name="about_desc_adaptive_brightness">Toggle adaptive brightness.\n\nEnable or disable automatic screen brightness adjustment based on ambient light.</string>
-    <string name="about_desc_private_dns">Toggle Private DNS.\n\nCycle through Off, Automatic, and Private DNS provider modes.</string>
-    <string name="about_desc_usb_debugging">Toggle USB Debugging.\n\nEnable or disable ADB debugging access directly from the quick settings.</string>
-    <string name="about_desc_color_picker">Launch the eye dropper tool to pick colors introduced in Android 17 BETA 2</string>
+    <string name="about_desc_mono_audio">Kombiniere Audiokanäle zu Mono.
+
+Nützlich bei Verwendung eines einzelnen Ohrhörers oder für Barrierefreiheitszwecke</string>
+    <string name="about_desc_flashlight_tile">Taschenlampe ein-/ausschalten.
+
+Langes Drücken öffnet die Steuerelemente zur Helligkeitsanpassung, die möglicherweise eine Hardware-Implementierung erfordert, die einigen Geräten fehlt</string>
+    <string name="about_desc_stay_awake">Hält den Bildschirm während des Ladevorgangs aktiv.
+
+Verhindert, dass der Bildschirm in den Ruhezustand wechselt, solange das Gerät an eine Stromquelle angeschlossen ist. Dies ist für Entwickler während des Debuggens geeignet</string>
+    <string name="about_desc_nfc">NFC umschalten.
+
+Nahfeldkommunikation für Zahlungen und Kopplung schnell aktivieren oder deaktivieren</string>
+    <string name="about_desc_adaptive_brightness">Adaptive Helligkeit umschalten.
+
+Automatische Bildschirmhelligkeitsanpassung basierend auf dem Umgebungslicht aktivieren oder deaktivieren</string>
+    <string name="about_desc_private_dns">Privaten DNS umschalten.
+
+Zwischen den Modi Aus, Automatisch und Privater DNS-Anbieter wechseln</string>
+    <string name="about_desc_usb_debugging">USB-Debugging umschalten.
+
+ADB-Debugging-Zugriff direkt über die Schnelleinstellungen aktivieren oder deaktivieren</string>
+    <string name="about_desc_color_picker">Starten Sie das Pipetten-Werkzeug zur Farbauswahl, das in Android 17 BETA 2 eingeführt wurde</string>
     <string name="about_desc_charge_optimization">Optimieren deine Akkulaufzeit, indem du die maximale Ladekapazität begrenzt oder die adaptive Ladefunktion aktivierst. Diese Funktion wurde speziell für Pixel-Geräte entwickelt, um eine lange Lebensdauer und gesunde Ladezyklen zu gewährleisten.\n\nBildnachweis: TebbeUbben/ChargeQuickTile</string>
     <string name="action_download">Herunterladen</string>
     <!-- DIY Section -->
@@ -911,7 +953,7 @@
     <string name="diy_time_range_selection_title">Select Time Range</string>
     <string name="diy_start_time_label">Start Zeit</string>
     <string name="diy_end_time_label">End Time</string>
-    <string name="diy_repeat_days_label">Repeat on</string>
+    <string name="diy_repeat_days_label">Wiederholen an</string>
     <string name="diy_state_charging">Lädt auf</string>
     <string name="diy_state_screen_on">Display an</string>
     <string name="diy_action_haptic">Vibrieren</string>
@@ -1210,13 +1252,23 @@
     <string name="instruction_section_freeze_desc">Pausiere und vermeide Ablenkungen durch Apps, während du ein wenig Strom sparst, indem du verhinderst, dass Apps im Hintergrund ausgeführt werden. Geeignet für selten verwendete Apps. \n\nNicht empfohlen für Kommunikationsdienste, da diese in Notfällen nicht benachrichtigen, es sei denn, du hebst die Sperre auf. \n\nEs wird dringend empfohlen, System-Apps nicht zu sperren, da dies zur Systeminstabilität führen kann. Gehe mit Vorsicht vor, du wurdest gewarnt. \n\nInspiriert von Hail &lt;3</string>
     <string name="instruction_section_security_title">Sind App-Sperre und Sicherheit bei Bildschirmsperre tatsächlich sicher?</string>
     <string name="instruction_section_security_desc">Definitiv nicht. \n\nKeine Drittanbieteranwendung kann die regulären Geräteinteraktionen zu 100 % beeinträchtigen, und selbst die App-Sperre ist nur eine Überlagerung ausgewählter Apps, um Interaktionen mit ihnen zu verhindern. Es gibt Umgehungsmöglichkeiten, und das ganze ist nicht hundertprozentig sicher. \n\nDas Gleiche gilt für die Sicherheitsfunktion zur Bildschirmsperre, die erkennt, wenn jemand versucht, mit den Netzwerk-Kacheln zu interagieren, die aus irgendeinem Grund für jeden auf Pixels weiterhin zugänglich sind. Wenn du dir also genug Mühe gibst, kannst du diese möglicherweise dennoch ändern, insbesondere wenn du die Schenlleinstellungs-Kachel für den Flugmodus hinzugefügt hast. Diese App kann Interaktionen damit nicht verhindern. \n\nDiese Funktionen sind nur als Experimente für den gelegentlichen Gebrauch gedacht und würden niemals als starke Sicherheits- und Datenschutzlösungen empfohlen werden. \n\nSichere Alternativen:\n - App-Sperre: Vertrauliches Profil und sicherer Ordner auf Pixel- und Samsung-Geräten\n - Verhindern des Zugriffs auf mobile Netzwerke: Stellen Sie sicher, dass Ihre Diebstahlschutz- und Offline-/Ausschalt-Einstellungen für „Mein Gerät finden” aktiviert sind. Eventuell möchtest du dir auch Graphene OS ansehen.</string>
-    <string name="instruction_section_battery_saver_title">How does Power and Battery settings work?</string>
-    <string name="instruction_section_battery_saver_desc">These settings directly override Android\'s internal Battery Saver policy constants (specifically the global settings table property: battery_saver_constants).\n\nWhen Android activates battery saver mode, it reads these keys to determine which system features should be restricted (such as lowering screen brightness, disabling AOD, restricting GPS location access, or putting applications to sleep).\n\nIf you modify these values, your custom battery saver policy will take effect the next time Battery Saver is turned on. You can reset to defaults at any time using the button at the bottom of the screen. WRITE_SECURE_SETTINGS permission is required to write these system configurations.</string>
-    <string name="about_desc_power_battery">Fine-tune Android\'s internal Battery Saver constants policy. Customize behavior such as brightness limit, location throttling, vibration toggle, background sync deferrals, and sensor states when battery saver is turned on.</string>
+    <string name="instruction_section_battery_saver_title">Wie funktionieren die Einstellungen für Stromversorgung und Akku?</string>
+    <string name="instruction_section_battery_saver_desc">Diese Einstellungen überschreiben direkt die internen Konstanten der Android-Batteriesparrichtlinie (insbesondere die globale Einstellungstabellen-Eigenschaft `battery_saver_constants`).
+
+Wenn Android den Energiesparmodus aktiviert, liest es diese Schlüssel, um zu bestimmen, welche Systemfunktionen eingeschränkt werden sollen (z. B. Bildschirmhelligkeit reduzieren, Always-on-Display deaktivieren, GPS-Standortzugriff einschränken oder Apps in den Ruhezustand versetzen).
+
+Wenn du diese Werte änderst, wird deine benutzerdefinierte Batteriesparrichtlinie beim nächsten Aktivieren des Batteriesparmodus wirksam. Du kannst die Standardeinstellungen jederzeit über die Schaltfläche am unteren Bildschirmrand wiederherstellen. Zum Schreiben dieser Systemkonfigurationen wird die Berechtigung `WRITE_SECURE_SETTINGS` benötigt.</string>
+    <string name="about_desc_power_battery">Optimieren Sie die internen Akkusparrichtlinien von Android. Passen Sie das Verhalten an, z. B. Helligkeitsbegrenzung, Standortdrosselung, Vibrationsfunktion, Verzögerung der Hintergrundsynchronisierung und Sensorzustände, wenn der Akkusparmodus aktiviert ist</string>
     <string name="instruction_section_lighting_title">Das Benachrichtigungslicht funktioniert nicht</string>
     <string name="instruction_section_lighting_desc">Das hängt vom OEM ab. Einige wie OneUI scheinen keine Überlagerungen über dem Always-On-Display zuzulassen, wodurch die Lichteffekte nicht angezeigt werden können. Versuche in diesem Fall, das Ambient-Display als Workaround zu verwenden. </string>
     <string name="instruction_section_button_title">Die Neuzuweisung der Tasten funktioniert nicht, wenn das Display ausgeschaltet ist</string>
-    <string name="instruction_section_button_desc">Some OEMs limit the accessibility service reporting once the display is actually off but they may still work while the AOD is on. \nIn this case, you may able to use button remaps with AOD on but not with off. \n\nAs a workaround, you will need to use Shizuku permissions and turn on the \'Use Shizuku\' toggle in button remap settings which identifies and listen to hardware input events.\nThis is not guaranteed to work on all devices and needs testing.\n\nAnd even if it\'s on, Shizuku method only will be used when it\'s needed. Otherwise it will always fallback to Accessibility which also handles the blocking of the actual input during long press.</string>
+    <string name="instruction_section_button_desc">Einige OEMs schränken die Meldungen des Barrierefreiheitsdienstes ein, sobald das Display ausgeschaltet ist. Bei aktiviertem Always-on-Display (AOD) funktionieren diese Dienste jedoch möglicherweise weiterhin.
+In diesem Fall kannst du die Tastenbelegung bei aktiviertem AOD anpassen, jedoch nicht bei deaktiviertem.
+
+Als Workaround wird Shizuku verwendet. Aktiviere dazu die Option „Shizuku verwenden“ in den Einstellungen für die Tastenbelegung. Dadurch werden Hardware-Eingabeereignisse erkannt und verarbeitet.
+Dies funktioniert nicht garantiert auf allen Geräten und muss getestet werden.
+
+Selbst wenn die Option aktiviert ist, wird die Shizuku-Methode nur bei Bedarf verwendet. Andernfalls greift das System auf die Barrierefreiheitsfunktionen zurück, die auch die Eingabe bei langem Drücken blockieren.</string>
     <string name="instruction_section_flashlight_title">Die Helligkeit der Taschenlampe funktioniert nicht</string>
     <string name="instruction_section_flashlight_desc">Nur eine begrenzte Anzahl von Geräten verfügt über Hardware- und Software-Unterstützung zur Einstellung der Taschenlampenintensität. \n\nDie Mindestversion von Android ist 13 (SDK33).\nDie Helligkeitseinstellung der Taschenlampe unterstützt nur HAL Version 3.8 und höher, daher gehören zu den unterstützten Geräten die neuesten Modelle (z. B. Pixel 6/7, Samsung S23 usw.).\'\npolodarb/Flashlight-Tiramisu</string>
     <string name="instruction_section_about_title">Was zum Teufel ist das für eine App?</string>
@@ -1301,7 +1353,9 @@
     <string name="feat_battery_notification_title">Batterie-Benachrichtigung</string>
     <string name="feat_battery_notification_desc">Dauerhafte Benachrichtigung zum Akkustatus</string>
     <string name="battery_notification_hint">Diese Benachrichtigung zeigt den Akkustand deines angeschlossenen Macs und deiner Bluetooth-Geräte an. In den Einstellungen des Akku-Widgets kannst du festlegen, welche Geräte angezeigt werden sollen.</string>
-    <string name="about_desc_battery_notification">Replicate the battery widget experience in your notification shade. It will show the battery levels of all your connected devices in a single persistent notification, updated in real-time. This includes your Mac (via AirSync) and Bluetooth accessories.</string>
+    <string name="about_desc_battery_notification">Übertragen Sie die Akku-Widget-Funktion in Ihre Benachrichtigungsleiste.
+
+Es zeigt den Akkustand all Ihrer verbundenen Geräte in einer einzigen, permanenten Benachrichtigung an, die in Echtzeit aktualisiert wird. Dies umfasst Ihren Mac (über AirSync) und Bluetooth-Zubehör</string>
     <string name="battery_notification_channel_name">Batteriestatus-Benachrichtigung</string>
     <string name="battery_notification_channel_desc">Persistent notification showing connected devices battery levels</string>
     <string name="perm_nearby_devices_title">Geräte in der Nähe</string>
@@ -1363,92 +1417,92 @@
     <string name="watch_no_companion_title">Keine Smartwatch erkannt</string>
     <string name="watch_no_companion_desc">Es scheint, als hättest du die Essentials Wear Begleit-App nicht auf deiner Smartwatch installiert.</string>
     <string name="watch_install_companion_action">Begleit-App installieren</string>
-    <string name="action_download_from_github">Download from GitHub</string>
-    <string name="watch_help_title">Install on Watch</string>
-    <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
-    <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
-    <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
-    <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
-    <string name="watch_controls_reorder_title">Reorder watch controls</string>
-    <string name="feat_sync_sound_mode_title">Sync sound mode</string>
-    <string name="feat_sync_sound_mode_desc">Automatically sync with watch</string>
-    <string name="feat_sync_location_reached_title">Sync Are we there yet status</string>
-    <string name="feat_sync_location_reached_desc">To be shown in device tile</string>
+    <string name="action_download_from_github">Von GitHub herunterladen</string>
+    <string name="watch_help_title">Auf der Smartwatch installieren</string>
+    <string name="watch_help_description">Um die Funktionen deiner Smartwatch nutzen zu können, musst du die Begleit-App „Essentials“ auf Ihrer Wear OS-Smartwatch installieren. Klicke auf die Schaltfläche unten, um den Play Store direkt auf deiner Smartwatch zu öffnen.</string>
+    <string name="watch_help_open_play_store">Auf der Smartwatch öffnen</string>
+    <string name="feat_watch_controls_title">Anpassen</string>
+    <string name="feat_watch_controls_desc">WearOS-App Steuerelemente anpassen</string>
+    <string name="watch_controls_long_press_hint">Zum Aktivieren oder Deaktivieren lange drücken</string>
+    <string name="watch_controls_reorder_title">Uhrensteuerung neu anordnen</string>
+    <string name="feat_sync_sound_mode_title">Tonmodus synchronisieren</string>
+    <string name="feat_sync_sound_mode_desc">Automatische Synchronisierung mit der Uhr</string>
+    <string name="feat_sync_location_reached_title">Synchronisiere \"Sind wir schon da?\" Status</string>
+    <string name="feat_sync_location_reached_desc">Wird auf der Gerätekachel angezeigt</string>
     <string name="perm_watch_write_secure_title">Watch Secure Settings</string>
     <string name="perm_watch_write_secure_desc">Requires secure settings write permission on your Watch. Grant it using the ADB command below.</string>
-    <string name="feat_power_battery_title">Power and battery</string>
-    <string name="feat_power_battery_desc">Configure the power saving policies</string>
-    <string name="label_low_power_trigger_level">Custom trigger level</string>
-    <string name="desc_low_power_trigger_level">for power saving</string>
-    <string name="title_battery_saver_general">General Settings</string>
-    <string name="title_battery_saver_display">Display &amp; Brightness</string>
-    <string name="title_battery_saver_power">Power &amp; Performance</string>
-    <string name="title_battery_saver_network">Network &amp; Sync</string>
-    <string name="title_battery_saver_sound_sensors">Sound &amp; Sensors</string>
-    <string name="title_battery_saver_location">Location &amp; GPS</string>
-    <string name="action_reset_battery_saver">Reset to Defaults</string>
+    <string name="feat_power_battery_title">Stromversorgung und Akku</string>
+    <string name="feat_power_battery_desc">Energiesparrichtlinien konfigurieren</string>
+    <string name="label_low_power_trigger_level">Benutzerdefinierter Auslöseschwellenwert</string>
+    <string name="desc_low_power_trigger_level">für den Energiesparmodus</string>
+    <string name="title_battery_saver_general">Allgemeine Einstellungen</string>
+    <string name="title_battery_saver_display">Anzeige &amp; Helligkeit</string>
+    <string name="title_battery_saver_power">Leistung &amp; Performance</string>
+    <string name="title_battery_saver_network">Netzwerk &amp; Synchronisierung</string>
+    <string name="title_battery_saver_sound_sensors">Ton &amp; Sensoren</string>
+    <string name="title_battery_saver_location">Standort &amp; GPS</string>
+    <string name="action_reset_battery_saver">Auf Standardeinstellungen zurücksetzen</string>
     <string name="msg_battery_saver_reset_success">Battery saver constants reset successfully</string>
-    <string name="label_advertise_is_enabled">Advertise Enabled</string>
-    <string name="desc_advertise_is_enabled">Report to applications that battery saver is enabled.</string>
+    <string name="label_advertise_is_enabled">Ankündigen aktivieren</string>
+    <string name="desc_advertise_is_enabled">Anwendungen melden, dass der Batteriesparmodus aktiviert ist.</string>
     <string name="label_enable_datasaver">Data Saver</string>
-    <string name="desc_enable_datasaver">Enable Data Saver to restrict background data usage.</string>
-    <string name="label_enable_night_mode">Force Dark/Night Mode</string>
-    <string name="desc_enable_night_mode">Force dark theme when battery saver is activated.</string>
-    <string name="label_disable_launch_boost">Disable Launch Boost</string>
-    <string name="desc_disable_launch_boost">Reduce CPU boosting during app startup to save power.</string>
-    <string name="label_disable_vibration">Disable Vibration</string>
-    <string name="desc_disable_vibration">Disable haptic feedback and vibrations globally.</string>
-    <string name="label_disable_animation">Disable Animations</string>
-    <string name="desc_disable_animation">Turn off window and system animations.</string>
-    <string name="label_defer_full_backup">Defer Full Backup</string>
-    <string name="desc_defer_full_backup">Postpone full system backups until battery saver is turned off.</string>
-    <string name="label_defer_keyvalue_backup">Defer Key-Value Backup</string>
-    <string name="desc_defer_keyvalue_backup">Postpone key-value backups.</string>
-    <string name="label_enable_firewall">Enable Firewall</string>
-    <string name="desc_enable_firewall">Enable net firewall to restrict background networking.</string>
-    <string name="label_enable_brightness_adjustment">Enable Brightness Reduction</string>
-    <string name="desc_enable_brightness_adjustment">Allow lowering the display brightness limit when saver is active.</string>
-    <string name="label_adjust_brightness_factor">Brightness Adjustment Factor</string>
-    <string name="label_force_all_apps_standby">Force Standby</string>
-    <string name="desc_force_all_apps_standby">Put all apps into App Standby bucket when active.</string>
-    <string name="label_force_background_check">Force Background Check</string>
-    <string name="desc_force_background_check">Enforce strict background service restrictions.</string>
-    <string name="label_disable_optional_sensors">Disable Optional Sensors</string>
-    <string name="desc_disable_optional_sensors">Disable power-hungry optional sensors like proximity, gyro, etc.</string>
-    <string name="label_disable_aod">Disable Always-on Display</string>
-    <string name="desc_disable_aod">Turn off Ambient / Always-on display.</string>
-    <string name="label_enable_quick_doze">Enable Quick Doze</string>
-    <string name="desc_enable_quick_doze">Enter Doze sleep mode faster when the screen turns off.</string>
-    <string name="label_location_mode">GPS / Location Mode</string>
-    <string name="desc_location_mode">Restrict location requests while battery saver is on.</string>
+    <string name="desc_enable_datasaver">Aktiviert den Datensparmodus, um die Datennutzung im Hintergrund einzuschränken.</string>
+    <string name="label_enable_night_mode">Dunkler/Nacht Modus erzwingen</string>
+    <string name="desc_enable_night_mode">Dunkles Design erzwingen, wenn der Energiesparmodus aktiviert ist.</string>
+    <string name="label_disable_launch_boost">Startboost deaktivieren</string>
+    <string name="desc_disable_launch_boost">Reduziert das CPU-Boosting beim Starten von Apps, um Strom zu sparen.</string>
+    <string name="label_disable_vibration">Vibrationen deaktivieren</string>
+    <string name="desc_disable_vibration">Deaktiviert haptisches Feedback und Vibrationen global.</string>
+    <string name="label_disable_animation">Animationen deaktivieren</string>
+    <string name="desc_disable_animation">Schalte Fenster- und Systemanimationen aus.</string>
+    <string name="label_defer_full_backup">Vollständige Backups zurückstellen</string>
+    <string name="desc_defer_full_backup">Verschiebt vollständige Systemsicherungen, bis der Energiesparmodus deaktiviert ist.</string>
+    <string name="label_defer_keyvalue_backup">Schlüssel-Wert-Backup zurückstellen</string>
+    <string name="desc_defer_keyvalue_backup">Schiebt Schlüssel-Wert-Backups auf.</string>
+    <string name="label_enable_firewall">Firewall aktivieren</string>
+    <string name="desc_enable_firewall">Aktiviert die Netzwerk-Firewall, um die Netzwerkaktivitäten im Hintergrund einzuschränken.</string>
+    <string name="label_enable_brightness_adjustment">Helligkeitsreduzierung aktivieren</string>
+    <string name="desc_enable_brightness_adjustment">Verringert die höchste Helligkeit, bei Verwendung des Energiesparmodus.</string>
+    <string name="label_adjust_brightness_factor">Helligkeitsanpassungsfaktor</string>
+    <string name="label_force_all_apps_standby">Standby erzwingen</string>
+    <string name="desc_force_all_apps_standby">Zwingt alle aktiven Apps in den App-Standby</string>
+    <string name="label_force_background_check">Hintergrundsüberprüfung erzwingen</string>
+    <string name="desc_force_background_check">Setzt strenge Beschränkungen für Hintergrunddienste durch.</string>
+    <string name="label_disable_optional_sensors">Optionale Sensoren deaktivieren</string>
+    <string name="desc_disable_optional_sensors">Deaktiviert stromhungrige optionale Sensoren wie Näherungssensor, Gyrosensor, …</string>
+    <string name="label_disable_aod">Always-on-Display deaktivieren </string>
+    <string name="desc_disable_aod">Schaltet das Ambiente- / Always-on-Display aus.</string>
+    <string name="label_enable_quick_doze">Schnelles Schlummern aktivieren</string>
+    <string name="desc_enable_quick_doze">Schneller in den Schlummer-Ruhezustand wechseln, wenn sich der Bildschirm ausschaltet.</string>
+    <string name="label_location_mode">GPS / Standort-Modus</string>
+    <string name="desc_location_mode">Standortanfragen einschränken, während der Energiesparmodus aktiviert ist.</string>
     <string name="location_mode_no_change">No Change</string>
     <string name="location_mode_gps_disabled">GPS Disabled</string>
     <string name="location_mode_all_disabled_when_screen_off">All Disabled (Screen Off)</string>
     <string name="location_mode_foreground_only">Foreground Only</string>
     <string name="location_mode_throttle">Throttled</string>
-    <string name="label_soundtrigger_mode">Sound Trigger Mode</string>
-    <string name="desc_soundtrigger_mode">Restrict assistant hotword detection (e.g. \"Hey Google\").</string>
+    <string name="label_soundtrigger_mode">Sound-Trigger-Modus</string>
+    <string name="desc_soundtrigger_mode">Schränkt die Erkennung des Aktivierungsworts für den Assistant ein (z. B. „Hey Google“).</string>
     <string name="soundtrigger_mode_allow">Allow</string>
     <string name="soundtrigger_mode_restrict">Restrict</string>
     <string name="soundtrigger_mode_critical">Critical Only</string>
-    <string name="feat_safe_volume_title">Disable safe volume warning</string>
-    <string name="feat_safe_volume_desc">Suppress loud volume dialog</string>
-    <string name="about_desc_safe_volume">European regulations require smartphones to warn when going above certain volume levels (85dB). This warning must be shown once after every reboot or after 20 hours of continuous music playback. Use this toggle to disable it permanently.</string>
-    <string name="instruction_section_safe_volume_title">Why disable safe volume warnings?</string>
-    <string name="instruction_section_safe_volume_desc">To protect hearing, EU regulations mandate a popup warning when volume exceeds 85dB. Since this popup triggers once after every boot or after 20 cumulative hours of audio output, it can disrupt media playback. Enabling this bypasses the restriction permanently by writing to the audio_safe_volume_state Global setting.</string>
-    <string name="feat_notification_snoozing_title">Notification snoozing</string>
-    <string name="feat_notification_snoozing_desc">Reschedule notifications</string>
-    <string name="about_desc_notification_snoozing">Enable the notification snooze button on the notifications, and configure the custom interval options and default duration to defer notifications for later viewing.</string>
-    <string name="instruction_section_notification_snoozing_title">How to use Notification Snoozing?</string>
-    <string name="instruction_section_notification_snoozing_desc">Once enabled, swipe down or slightly pull a notification to expose the snooze (clock) icon/ or long press or tap the snooze button if already visible. Tap it to reschedule. The available durations and the default snooze time can be customized inside the settings menu. Writes to secure settings and global settings properties.</string>
-    <string name="title_snooze_durations">Snooze Durations</string>
-    <string name="label_snooze_default">Default snooze time</string>
+    <string name="feat_safe_volume_title">Warnung vor sicherer Lautstärke deaktivieren</string>
+    <string name="feat_safe_volume_desc">Dialog für laute Lautstärke unterdrücken</string>
+    <string name="about_desc_safe_volume">Gemäß den europäischen Vorschriften müssen Smartphones eine Warnung ausgeben, sobald bestimmte Lautstärkepegel (85 dB) überschritten werden. Diese Warnung muss einmal nach jedem Neustart oder nach 20 Stunden ununterbrochener Musikwiedergabe angezeigt werden. Verwenden Sie diesen Schalter, um die Warnung dauerhaft zu deaktivieren.</string>
+    <string name="instruction_section_safe_volume_title">Warum sollten Warnungen zur sicheren Lautstärke deaktiviert werden?</string>
+    <string name="instruction_section_safe_volume_desc">Zum Schutz des Gehörs schreiben EU-Vorschriften eine Warnmeldung vor, sobald die Lautstärke 85 dB überschreitet. Da diese Meldung nach jedem Systemstart oder nach 20 Stunden Audiowiedergabe erscheint, kann sie die Medienwiedergabe stören. Durch Aktivieren dieser Option wird die Beschränkung dauerhaft umgangen, indem die globale Einstellung `audio_safe_volume_state` geändert wird.</string>
+    <string name="feat_notification_snoozing_title">Benachrichtigung stummschalten</string>
+    <string name="feat_notification_snoozing_desc">Benachrichtigungen neu planen</string>
+    <string name="about_desc_notification_snoozing">Aktiviere die Schlummertaste für Benachrichtigungen und konfiguriere die benutzerdefinierten Intervalloptionen und die Standarddauer, um Benachrichtigungen später anzuzeigen.</string>
+    <string name="instruction_section_notification_snoozing_title">Wie nutze ich \"Benachrichtigungen stummschalten\"?</string>
+    <string name="instruction_section_notification_snoozing_desc">Nach der Aktivierung, wische eine Benachrichtigung nach unten oder ziehe sie leicht nach oben, um das Schlummersymbol (Uhr) anzuzeigen. Alternativ kannst du die Schlummertaste gedrückt halten oder antippen, falls sie bereits sichtbar ist. Tippe darauf, um die Benachrichtigung neu zu planen. Die verfügbaren Dauern und die Standard-Schlummerzeit können in den Einstellungen angepasst werden. Die Funktion schreibt in Sicherheitseinstellungen und globale Einstellungen.</string>
+    <string name="title_snooze_durations">Schlummerzeiten</string>
+    <string name="label_snooze_default">Standard-Schlummerzeit</string>
     <string name="label_snooze_option_1">Option 1</string>
     <string name="label_snooze_option_2">Option 2</string>
     <string name="label_snooze_option_3">Option 3</string>
     <string name="label_snooze_option_4">Option 4</string>
-    <string name="action_reset_snooze">Reset Snooze Options</string>
+    <string name="action_reset_snooze">Setze Snooz Einstellungen zurück </string>
     <string name="msg_snooze_reset_success">Notification snooze options reset successfully</string>
     <string name="cat_interaction">Interaktion</string>
     <string name="cat_interface">Benutzeroberfläche</string>
@@ -1510,8 +1564,8 @@
     <string name="label_apps">Apps</string>
     <string name="feat_text_animations_title">Skalierung und Animationen</string>
     <string name="feat_text_animations_desc">Systemskalierung und Animationen anpassen</string>
-    <string name="feat_screen_refresh_rate_title">Screen Refresh Rate</string>
-    <string name="feat_screen_refresh_rate_desc">Set a fixed or ranged screen refresh rate</string>
+    <string name="feat_screen_refresh_rate_title">Bildwiederholrate</string>
+    <string name="feat_screen_refresh_rate_desc">Lege eine feste oder eine variable Bildschirmaktualisierungsrate fest</string>
     <string name="settings_section_text">Text</string>
     <string name="label_font_scale">Schriftskalierung</string>
     <string name="label_font_weight">Schriftstärke</string>
@@ -1524,20 +1578,26 @@
     <string name="label_animator_duration_scale">Animationsdauerfaktor</string>
     <string name="label_transition_animation_scale">Übergangsanimationsfaktor</string>
     <string name="label_window_animation_scale">Fensteranimationsfaktor</string>
-    <string name="about_desc_text_animations">Adjust how your whole system looks and feels.\n\nChange the font scale and weight, the display scale (smallest width), and the animation speeds for windows, transitions and animators. You can also set the screen timeout and auto rotate.\n\nSwitch between Default and Glove mode profiles in one tap. Glove mode adjusts the UI scale and increases touch sensitivity so the screen responds better with gloves or screen protectors. A Quick Settings tile is available to toggle it quickly.\n\nSome settings may require advanced permissions or a device reboot for certain apps to reflect changes. Shizuku or root permission may be necessary for scale adjustments.</string>
-    <string name="about_desc_screen_refresh_rate">Set a custom screen refresh rate using Shizuku. Fixed mode locks both the minimum and peak refresh rate to one value, while range mode lets you define separate minimum and peak values. Reset clears the custom override and returns the device to its system-managed refresh behavior.</string>
-    <string name="refresh_rate_section_mode">Mode</string>
-    <string name="refresh_rate_section_values">Refresh Rate</string>
-    <string name="refresh_rate_mode_fixed">Fixed</string>
-    <string name="refresh_rate_mode_range">Range</string>
-    <string name="refresh_rate_fixed_title">Fixed refresh rate</string>
-    <string name="refresh_rate_fixed_desc">Set both minimum and peak refresh rate to the same value</string>
-    <string name="refresh_rate_min_title">Minimum refresh rate</string>
-    <string name="refresh_rate_min_desc">Choose the lowest refresh rate the display may use</string>
-    <string name="refresh_rate_peak_title">Peak refresh rate</string>
-    <string name="refresh_rate_peak_desc">Choose the highest refresh rate the display may use</string>
+    <string name="about_desc_text_animations">Passe das Erscheinungsbild und die Bedienung des gesamten Systems an.
+
+Ändere Schriftgröße und -stärke, Anzeigeskalierung (kleinste Breite) sowie die Animationsgeschwindigkeiten für Fenster, Übergänge und Animationen. Du kannst außerdem die Bildschirmabschaltung und die automatische Drehung einstellen.
+
+Wechsel mit einem Fingertipp zwischen dem Standard- und dem Handschuhmodus. Der Handschuhmodus passt die UI-Skalierung an und erhöht die Berührungsempfindlichkeit, sodass der Bildschirm mit Handschuhen oder Displayschutzfolien besser reagiert. Über eine Schnellzugriffskachel kannst du den Modus schnell aktivieren.
+
+Für einige Einstellungen benötigen bestimmte Apps möglicherweise erweiterte Berechtigungen oder einen Neustart des Geräts, damit die Änderungen wirksam werden. Für Skalierungsanpassungen sind unter Umständen Shizuku- oder Root-Berechtigungen erforderlich.</string>
+    <string name="about_desc_screen_refresh_rate">Lege mithilfe von Shizuku eine benutzerdefinierte Bildwiederholrate fest. Der Modus „Fest“ fixiert sowohl die minimale als auch die maximale Bildwiederholrate auf einen einzigen Wert, während im Modus „Bereich“ separate Werte für das Minimum und das Maximum definiert werden können. Die Option „Zurücksetzen“ hebt die benutzerdefinierte Einstellung auf und stellt das vom System verwaltete Verhalten der Bildwiederholrate wieder her.</string>
+    <string name="refresh_rate_section_mode">Modus</string>
+    <string name="refresh_rate_section_values">Bildschirmaktualisierungsrate</string>
+    <string name="refresh_rate_mode_fixed">Fest</string>
+    <string name="refresh_rate_mode_range">Bereich</string>
+    <string name="refresh_rate_fixed_title">Feste Bildwiederholfrequenz</string>
+    <string name="refresh_rate_fixed_desc">Stelle sowohl die minimale als auch die maximale Bildwiederholfrequenz auf denselben Wert ein</string>
+    <string name="refresh_rate_min_title">Minimale Bildschirmaktualisierungsrate</string>
+    <string name="refresh_rate_min_desc">Wähle die niedrigste Bildwiederholrate, die das Display verwenden kann</string>
+    <string name="refresh_rate_peak_title">Maximale Bildschirmaktualisierungsrate</string>
+    <string name="refresh_rate_peak_desc">Wähle die höchste Bildwiederholrate, die das Display verwenden kann</string>
     <string name="refresh_rate_system_default">System</string>
-    <string name="refresh_rate_reset_desc">Remove the custom override and return to the system default refresh behavior</string>
+    <string name="refresh_rate_reset_desc">Entferne die benutzerdefinierte Überschreibung und stelle das standardmäßige Aktualisierungsverhalten des Systems wieder her.</string>
     <string name="msg_refresh_rate_permission_required">Shizuku permission required to adjust refresh rate</string>
     <string name="msg_refresh_rate_root_permission_required">Root permission required to adjust refresh rate</string>
     <string name="search_refresh_rate_mode_title">Refresh Rate Mode</string>
@@ -1549,7 +1609,7 @@
     <string name="search_refresh_rate_reset_title">Reset Refresh Rate</string>
     <string name="search_refresh_rate_reset_desc">Clear the custom refresh rate override</string>
     <string name="feat_aod_force_turn_off_title">Zwingen das AOD auszuschalten</string>
-    <string name="feat_aod_force_turn_off_desc">Force turn off the AOD when no notifications. Requires accessibility permission.</string>
+    <string name="feat_aod_force_turn_off_desc">Erzwingt das Ausschalten des Always-on-Displays, wenn keine Benachrichtigungen vorliegen. Erfordert die Berechtigung für Eingabehilfen.</string>
     <string name="feat_auto_accessibility_title">Auto accessibility</string>
     <string name="feat_auto_accessibility_desc">Automatically grants the accessibility permission on app launch if missing using WRITE_SECURE_SETTINGS.</string>
     <string name="label_help_guide">Hilfe und Anleitungen</string>
@@ -1559,8 +1619,8 @@
     <string name="label_use_blur">Unschärfe nutzen</string>
     <string name="desc_use_blur">Progressive Unschärfeelemente in der gesamten Benutzeroberfläche aktivieren</string>
     <string name="msg_blur_compatibility_error">Die Unschärfefunktion ist auf diesem Gerät deaktiviert, um einen bekannten Anzeigefehler auf Samsung-Geräten mit Android 15 oder niedriger zu vermeiden.</string>
-    <string name="setting_swipe_tabs_title">Swipe between tabs</string>
-    <string name="setting_swipe_tabs_desc">In home screen</string>
+    <string name="setting_swipe_tabs_title">Zwischen Tabs wischen</string>
+    <string name="setting_swipe_tabs_desc">Auf dem Startbildschirm </string>
     <!-- Empty State Actions -->
     <string name="msg_no_apps_frozen">Keine Apps zum Einfrieren ausgewählt.</string>
     <string name="action_get_started">Loslegen</string>
@@ -1588,12 +1648,12 @@
     <string name="msg_shizuku_root_required_system_lighting">Shizuku oder Root wird benötigt für System licht Effekte</string>
     <string name="notification_lighting_system_disclaimer">Made for Google Pixel. Might not be available on other devices.</string>
     <!-- Live Wallpaper -->
-    <string name="feat_live_wallpaper_title">Live wallpaper</string>
-    <string name="feat_live_wallpaper_desc">Set custom video as live wallpaper</string>
+    <string name="feat_live_wallpaper_title">Live-Hintergrundbild</string>
+    <string name="feat_live_wallpaper_desc">Benutzerdefiniertes Video als Live-Hintergrund festlegen</string>
     <string name="live_wallpaper_label">Live Wallpaper</string>
     <string name="live_wallpaper_description">A video live wallpaper that plays when unlocked.</string>
-    <string name="live_wallpaper_playback_trigger_title">Play when</string>
-    <string name="live_wallpaper_trigger_unlock">Unlock</string>
+    <string name="live_wallpaper_playback_trigger_title">Abspielen, wenn</string>
+    <string name="live_wallpaper_trigger_unlock">Entsperren</string>
     <string name="live_wallpaper_trigger_screen_on">Screen on</string>
     <string name="live_wallpaper_loop">Loop</string>
     <string name="live_wallpaper_progressive_blur">Progressive blur</string>
@@ -1630,7 +1690,7 @@
     <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
     <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
-    <string name="wallpaper_album_art_link">Album art on wallpaper</string>
+    <string name="wallpaper_album_art_link">Albumcover als Hintergrundbild</string>
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
     <string name="live_wallpaper_video_title">Video</string>
@@ -1639,11 +1699,11 @@
     <string name="custom_video">Custom video</string>
     <string name="about_desc_live_wallpaper">Set your favorite video as your home screen wallpaper. Choose between triggering the animation upon unlocking or simply whenever the screen turns on for a dynamic experience.</string>
     <!-- Shut-Up! Feature -->
-    <string name="feat_shut_up_title">Shut-Up!</string>
-    <string name="feat_shut_up_desc">I know what I\'m doing</string>
-    <string name="shut_up_description">Shut-Up! bypasses app restrictions and checks for developer options, accessibility and debugging by dynamically hiding them when you launch sensitive apps. \n\nUse the custom shortcuts to ensure settings are hidden before the app launches.</string>
-    <string name="shut_up_select_apps_title">Select Apps</string>
-    <string name="shut_up_select_apps_desc">Choose apps to apply Shut-Up! logic</string>
+    <string name="feat_shut_up_title">Halt die Klappe!</string>
+    <string name="feat_shut_up_desc">Ich weiß, was ich tue</string>
+    <string name="shut_up_description">Halt die Klappe! umgeht App-Beschränkungen und prüft Entwickleroptionen, Barrierefreiheit und Debugging, indem diese beim Starten sensibler Apps dynamisch ausgeblendet werden. Verwenden Sie die benutzerdefinierten Tastenkombinationen, um sicherzustellen, dass die Einstellungen vor dem Start der App ausgeblendet werden</string>
+    <string name="shut_up_select_apps_title">Apps auswählen </string>
+    <string name="shut_up_select_apps_desc">Wähle Apps, auf welche die Halt-die-Klappe!-Logik angewendet werden sollen</string>
     <string name="shut_up_settings_title">Shut-Up! Settings</string>
     <string name="shut_up_per_app_settings">Shut-Up! Features</string>
     <string name="shut_up_disable_dev_options">Disable Developer Options</string>
@@ -1651,10 +1711,10 @@
     <string name="shut_up_disable_wireless_debugging">Disable Wireless Debugging</string>
     <string name="shut_up_disable_accessibility">Disable Accessibility Services</string>
     <string name="shut_up_shortcut_created">Shortcut created for %s</string>
-    <string name="feat_disable_rotation_suggestion_title">Disable rotation suggestion</string>
-    <string name="feat_disable_rotation_suggestion_desc">Do not show the rotation button when auto-rotate is off</string>
-    <string name="feat_pixel_searchbar_title">Pixel searchbar</string>
-    <string name="feat_pixel_searchbar_desc">Set Essentials as the default search provider for the home screen search bar in Pixel Launcher.</string>
+    <string name="feat_disable_rotation_suggestion_title">Drehvorschlag deaktivieren</string>
+    <string name="feat_disable_rotation_suggestion_desc">Die Rotationstaste nicht anzeigen, wenn die automatische Drehung deaktiviert ist</string>
+    <string name="feat_pixel_searchbar_title">Suchtleiste ersetzen</string>
+    <string name="feat_pixel_searchbar_desc">Ersetzt die Standard-Suchleiste vom Pixel Launcher.</string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="shut_up_toast_active">App got shut up</string>
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
@@ -1670,9 +1730,9 @@
     <string name="shut_up_auto_archive_action_freeze">Freeze now</string>
     <string name="shut_up_auto_archive_action_abort">Abort</string>
     <!-- Lock Screen Clock -->
-    <string name="feat_lock_screen_clock_title">Lock screen clock</string>
-    <string name="feat_lock_screen_clock_desc">Customize lock screen clock on Pixels</string>
-    <string name="about_desc_lock_screen_clock">Change the lock screen clock style on Pixels. Select from the available clock faces provided by the System UI. Some old styles might not be available.</string>
+    <string name="feat_lock_screen_clock_title">Sperrbildschirmuhr</string>
+    <string name="feat_lock_screen_clock_desc">Uhr auf dem Sperrbildschirm von Pixel-Geräten anpassen</string>
+    <string name="about_desc_lock_screen_clock">Ändere den Stil der Sperrbildschirm-Uhr auf Pixel-Geräten. Wähle aus den vom System-UI bereitgestellten Uhrendesigns aus. Einige ältere Stile sind möglicherweise nicht verfügbar.</string>
     <string name="lock_screen_clock_bignum">Big Number</string>
     <string name="lock_screen_clock_calligraphy">Calligraphy</string>
     <string name="lock_screen_clock_flex">Flex</string>
@@ -1681,23 +1741,23 @@
     <string name="lock_screen_clock_inflate">Inflate</string>
     <string name="lock_screen_clock_metro">Metro</string>
     <string name="lock_screen_clock_numoverlap">Number Overlap</string>
-    <string name="lock_screen_clock_weather">Weather</string>
-    <string name="lock_screen_clock_select_label">Select Clock Style</string>
+    <string name="lock_screen_clock_weather">Wetter</string>
+    <string name="lock_screen_clock_select_label">Uhrenstil auswählen</string>
     <string name="lock_screen_clock_current_label">Current</string>
     <string name="lock_screen_clock_apply_label">Apply</string>
     <string name="lock_screen_clock_applied_toast">Clock style applied</string>
     <string name="lock_screen_clock_permission_required">WRITE_SECURE_SETTINGS permission required</string>
     <string name="lock_screen_clock_default">Default</string>
-    <string name="label_weight">Weight</string>
-    <string name="label_width">Width</string>
+    <string name="label_weight">Dicke</string>
+    <string name="label_width">Breite</string>
     <string name="label_grade">Grade</string>
-    <string name="label_roundness">Roundness</string>
-    <string name="label_color_tone">Lightness</string>
+    <string name="label_roundness">Rundheit</string>
+    <string name="label_color_tone">Farbton</string>
     <string name="label_variation">Variation</string>
-    <string name="label_color">Color</string>
+    <string name="label_color">Farbe</string>
     <string name="label_style_font">Style &amp; Font</string>
-    <string name="about_title">About</string>
-    <string name="color_default">Default</string>
+    <string name="about_title">Über</string>
+    <string name="color_default">Standard</string>
     <string name="color_red">Red</string>
     <string name="color_green">Green</string>
     <string name="color_blue">Blue</string>
@@ -1717,12 +1777,16 @@
     <!-- External Control Permission -->
     <string name="perm_external_control_label">control Essentials features</string>
     <string name="perm_external_control_desc">read, update and control Essentials features and settings</string>
-    <string name="pixel_searchbar_settings_title">Pixel Searchbar Customization</string>
-    <string name="pixel_searchbar_style_empty">Empty (Default)</string>
-    <string name="pixel_searchbar_style_date">Date</string>
-    <string name="pixel_searchbar_background_pill_title">Background pill</string>
-    <string name="pixel_searchbar_background_pill_desc">Show the date inside a container</string>
-    <string name="about_desc_pixel_searchbar">Replace the default Pixel Launcher search bar on your home screen. You can customize the content to show either nothing (Empty) or the current date. \n\nPlease note that enabling this may break Pixel Launcher At a Glance widgets (such as sports and finance widgets). \n\nAnd the setting may need to be applied multiple times to take effect.</string>
+    <string name="pixel_searchbar_settings_title">Anpassung der Pixel-Suchleiste</string>
+    <string name="pixel_searchbar_style_empty">Nichts</string>
+    <string name="pixel_searchbar_style_date">Datum</string>
+    <string name="pixel_searchbar_background_pill_title">Hintergrund-Pille</string>
+    <string name="pixel_searchbar_background_pill_desc">Zeigt das Datum in einem Container</string>
+    <string name="about_desc_pixel_searchbar">Ersetze die Standard-Suchleiste des Pixel Launchers auf deinem Startbildschirm. Du kannst die Anzeige so anpassen, dass entweder nichts (leer) oder das aktuelle Datum angezeigt wird.
+
+Bitte beachte, dass die Aktivierung dieser Funktion dazu führen kann, dass die „Auf einen Blick“-Widgets des Pixel Launchers (z. B. Sport- oder Finanz-Widgets) nicht mehr ordnungsgemäß funktionieren.
+
+Zudem muss die Einstellung unter Umständen mehrfach angewendet werden, damit sie wirksam wird.</string>
     <string name="label_replace_with">Replace with</string>
     <string name="pixel_searchbar_tap_action_title">Configure tap action</string>
     <string name="pixel_searchbar_tap_action_desc">Set up actions to trigger in DIY automations when tapped</string>
@@ -1737,26 +1801,26 @@
     <string name="pixel_searchbar_bind_permission_desc">Essentials needs permission to host widgets. Tap to grant.</string>
     <string name="pixel_searchbar_scraped_line1">Scraped title</string>
     <string name="pixel_searchbar_scraped_line2">Scraped subtitle</string>
-    <string name="pixel_searchbar_widget_padding_h">Horizontal padding</string>
-    <string name="pixel_searchbar_widget_padding_v">Vertical padding</string>
+    <string name="pixel_searchbar_widget_padding_h">Horizontaler Abstand</string>
+    <string name="pixel_searchbar_widget_padding_v">Vertikaler Abstand</string>
     <string name="pixel_searchbar_tap_action_enabled">Custom tap action</string>
     <string name="pixel_searchbar_tap_action_enabled_desc">Use DIY tap action instead of widget\'s own</string>
     <string name="pixel_searchbar_style_music">Music</string>
     <string name="action_restart_shizuku">Restart Shizuku</string>
     <string name="toast_enter_shizuku_token">Please enter Shizuku auth token in settings first</string>
     <!-- Pocket Mode -->
-    <string name="feat_pocket_mode_title">Pocket mode</string>
-    <string name="feat_pocket_mode_desc">Prevent accidental touches while in pocket</string>
-    <string name="pocket_mode_use_light_title">Use light sensor</string>
-    <string name="pocket_mode_use_light_desc">Use ambient light level in addition to proximity for better accuracy</string>
+    <string name="feat_pocket_mode_title">Taschenmodus</string>
+    <string name="feat_pocket_mode_desc">Verhindere versehentliche Berührungen in der Tasche</string>
+    <string name="pocket_mode_use_light_title">Lichtsensor verwenden</string>
+    <string name="pocket_mode_use_light_desc">Umgebungslicht zusätzlich zur Nähe für bessere Genauigkeit verwenden</string>
     <string name="pocket_mode_active">Pocket mode active</string>
     <string name="pocket_mode_dismiss_hint">Press any volume key to dismiss</string>
     <string name="pocket_mode_warning">Warning: On some devices with missing sensors, enabling Pocket Mode may break deep sleep and cause higher battery drain</string>
     <string name="pocket_mode_exclude_apps_title">Exclude apps</string>
     <string name="pocket_mode_exclude_apps_desc">Choose apps where Pocket Mode should not trigger. Pocket mode will not work when streaming or gaming by default</string>
-    <string name="pocket_mode_trigger_delay_title">Trigger delay</string>
-    <string name="pocket_mode_lock_screen_only_title">Lock screen only</string>
-    <string name="pocket_mode_lock_screen_only_desc">Only trigger pocket mode when the device is locked</string>
+    <string name="pocket_mode_trigger_delay_title">Auslöseverzögerung</string>
+    <string name="pocket_mode_lock_screen_only_title">Nur Sperrbildschirm</string>
+    <string name="pocket_mode_lock_screen_only_desc">Taschenmodus nur aktivieren, wenn das Gerät gesperrt ist</string>
     <!-- Developer Settings & Wallpaper Check -->
     <string name="import_config_sheet_title">Restore Configuration</string>
     <string name="import_config_sheet_desc">Choose how you want to restore the configuration.</string>
@@ -1768,11 +1832,11 @@
     <string name="label_wallpaper_hours">%1$d hours</string>
     <string name="label_wallpaper_a_few_minutes">a few minutes</string>
     <!-- In-App Translation Mode -->
-    <string name="settings_translations_section">Translations</string>
-    <string name="settings_translate_mode">Translation Mode</string>
-    <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
-    <string name="settings_translated_texts">Translated</string>
-    <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>
+    <string name="settings_translations_section">Übersetzungen</string>
+    <string name="settings_translate_mode">Übersetzungsmodus</string>
+    <string name="settings_translate_mode_desc">Halten Sie einen beliebigen Text gedrückt, um ihn zu übersetzen und zur Community beizutragen.</string>
+    <string name="settings_translated_texts">Übersetzt </string>
+    <string name="settings_translated_texts_desc">%d Änderung(en) ausstehend - Berühren, um einzureichen oder zu verwerfen</string>
     <string name="translation_submit">Submit</string>
     <string name="translation_discard">Discard</string>
     <string name="translation_menu_translate">Translate</string>
@@ -1794,8 +1858,12 @@
     <string name="translation_warning_point3_title">GitHub Pull Request</string>
     <string name="translation_warning_point3_desc">Submissions automatically create or update a dedicated pull request on GitHub under your account.</string>
     <string name="translation_warning_do_not_show">Do not show again</string>
-    <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>
-    <string name="label_shake_for_help">Shake for help</string>
+    <string name="about_desc_duo">Dies faltet nicht
+
+Dies ist eine Statusanzeige im Stil des iPhone Duo, welche den Akku-, Netzwerk- und Medienstatus zeigt, sowie weitere Informationen in einer kompakten, minimalistischen Benutzeroberfläche, idealerweise um die Kamera herum. Verschiedene Elemente können angezeigt und per Gesten bedient werden.
+
+Bei faltbaren Geräten bitte die automatische Kameraerkennung deaktivieren, falls diese nicht zuverlässig funktioniert. Richte Duo manuell an den Positionen deiner Innen- und Außenkamera aus. Essentials merkt sich dann die Anordnung.</string>
+    <string name="label_shake_for_help">Schütteln für Hilfe</string>
     <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
     <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
     <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>
@@ -1808,31 +1876,49 @@
     <string name="about_desc_wireless_display_certification">Shows the hidden wireless display certification options in Android\'s developer settings.\n\nThese options expose extra Wi-Fi display (Miracast) settings for testing and troubleshooting casting.</string>
     <string name="about_desc_sim_names">Rename the carrier display name shown for your active SIM cards.\n\nUseful to tell SIMs apart or to replace a carrier name you do not like. Requires advanced permissions such as Shizuku or root.</string>
     <string name="about_desc_watch_esim_install">Install an eSIM on your Pixel Watch even in regions where it is not officially supported.\n\nExperimental. It relies on a hidden screen in the Pixel Watch app that may change, and installation success cannot be confirmed here.</string>
-    <string name="about_desc_sync_sound_mode">Automatically keeps your watch sound mode in sync with your phone.\n\nWhen you switch your phone between sound, vibrate and silent, your watch follows.</string>
-    <string name="about_desc_sync_location_reached">Sends your Are we there yet status to your watch.\n\nThe status is shown in the device tile so you can see how close you are to your destination right from your wrist.</string>
-    <string name="about_desc_lock_from_watch">Lock your phone remotely from your watch.\n\nHandy if you left your phone somewhere and want to secure it right away.</string>
-    <string name="about_desc_watch_controls">Customize the controls shown on your watch.\n\nChoose which actions are available so the watch shows only what you need.</string>
-    <string name="about_desc_watchface">Customize the Essentials watchface on your Wear OS watch.\n\nChange its look and settings from your phone.</string>
-    <string name="about_desc_complications">Customize the complication widgets shown on your watchface.\n\nChoose which info appears and where, such as flashlight status or other glance items.</string>
-    <string name="about_desc_notification_sync">Sync notifications between your phone and your watch.\n\nThis is only used for the launcher and is not a full notification mirror.</string>
-    <string name="about_desc_call_sync">Sync call status between your phone and your watch.\n\nThis is only used for the launcher and is not a full call handler.</string>
+    <string name="about_desc_sync_sound_mode">Die Toneinstellungen deiner Smartwatch werden automatisch mit denen deines Smartphones synchronisiert.
+
+Wenn du auf deinem Smartphone zwischen Ton, Vibration und Stumm wechselst, passt sich deine Smartwatch automatisch an.</string>
+    <string name="about_desc_sync_location_reached">Sendet deinen \"Sind wir schon da?\"-Status an deine Smartwatch.
+
+Der Status wird in der Gerätekachel angezeigt, sodass du direkt am Handgelenk sehen kannst, wie nah du deinem Ziel bist.</string>
+    <string name="about_desc_lock_from_watch">Sperre dein Smartphone bequem von deiner Smartwatch aus.
+
+Praktisch, wenn du dein Smartphone irgendwo liegen gelassen hast und es sofort sperren möchtest.</string>
+    <string name="about_desc_watch_controls">Passe die Bedienelemente deiner Uhr individuell an.
+
+Wähle die verfügbaren Aktionen aus, sodass die Uhr nur die benötigten Informationen anzeigt.</string>
+    <string name="about_desc_watchface">Passe das Essentials-Zifferblatt auf deiner Wear OS-Smartwatch individuell an.
+
+Ändere Aussehen und Einstellungen bequem über dein Smartphone.</string>
+    <string name="about_desc_complications">Passe die auf deinem Zifferblatt angezeigten Komplikations-Widgets an.
+
+Wähle aus, welche Informationen wo angezeigt werden, z.B. den Taschenlampenstatus oder andere wichtige Informationen.</string>
+    <string name="about_desc_notification_sync">Synchronisiere Benachrichtigungen zwischen deinem Smartphone und deiner Smartwatch.
+
+Diese Funktion wird nur für den Launcher verwendet und spiegelt nicht alle Benachrichtigungen vollständig wider.</string>
+    <string name="about_desc_call_sync">Synchronisiert den Anrufstatus zwischen deinem Smartphone und deiner Smartwatch.
+
+Dies wird nur für den Launcher verwendet und ist keine vollständige Anrufverwaltung.</string>
     <string name="about_desc_mono_audio_tile">Quick Settings tile to toggle mono audio.\n\nMono audio plays the same sound in both ears, which helps when using a single earbud or if you have hearing difficulty in one ear.</string>
-    <string name="about_desc_back_gesture">Fine tune the system back gesture.\n\nAdjust the edge widths for the left and right gesture areas and set up per-app back gesture behavior. Requires secure settings permission.</string>
-    <string name="island_calendar_compact_time_title">Compact time</string>
+    <string name="about_desc_back_gesture">Optimiere die System-Zurückgeste.
+
+Passe die Breite der Ränder für die Gestenbereiche links und rechts an und lege das Verhalten der Zurückgeste für jede App individuell fest. Zugriff auf sichere Einstellungen erforderlich.</string>
+    <string name="island_calendar_compact_time_title">Kompakte Zeit</string>
     <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
-    <string name="feat_aod_wallpaper_compat_title">Compatibility mode</string>
-    <string name="feat_aod_wallpaper_compat_info_why">Some devices, especially on One UI, pause app animations while the always-on display is showing and skip drawing app windows. This can leave the AOD wallpaper half transparent or invisible, or stuck on screen after waking the device.</string>
-    <string name="feat_aod_wallpaper_compat_info_what">Compatibility mode turns off the fade animations of the wallpaper. The wallpaper appears at full strength right away, disappears instantly when the screen wakes, and image changes are applied without a crossfade. Turn it on only if the wallpaper looks faded, never shows, or stays after waking.</string>
+    <string name="feat_aod_wallpaper_compat_title">Kompatibilitätsmodus</string>
+    <string name="feat_aod_wallpaper_compat_info_why">Bei einigen Geräten, insbesondere unter One UI, werden App-Animationen pausiert, während das Always-On-Display (AOD) aktiv ist; zudem wird die Darstellung von App-Fenstern ausgesetzt. Dies kann dazu führen, dass das AOD-Hintergrundbild halbtransparent oder unsichtbar erscheint – oder dass es nach dem Aufwecken des Geräts weiterhin auf dem Bildschirm zu sehen bleibt.</string>
+    <string name="feat_aod_wallpaper_compat_info_what">Der Kompatibilitätsmodus deaktiviert die Ein- und Ausblendanimationen des Hintergrundbilds. Das Hintergrundbild erscheint sofort in voller Intensität, verschwindet beim Aufwachen des Bildschirms augenblicklich, und Bildwechsel erfolgen ohne Überblendeffekt. Aktiviere diesen Modus nur dann, wenn das Hintergrundbild verblasst aussieht, gar nicht erst angezeigt wird oder nach dem Aufwachen des Bildschirms weiterhin sichtbar bleibt.</string>
     <string name="feat_circle_to_search_gesture_hide_on_shade">Disable on statusbar expansion</string>
-    <string name="island_themed_app_icons_title">Use themed app icons</string>
-    <string name="island_time_day_suffix_title">Show date suffix</string>
+    <string name="island_themed_app_icons_title">Icon Farben ändern </string>
+    <string name="island_time_day_suffix_title">Tag anzeigen</string>
     <string name="island_time_tap_opens_clock_title">Tap to open clock</string>
     <string name="diy_cts_method_title">Trigger method</string>
     <string name="diy_cts_method_accessibility">Accessibility</string>
     <string name="diy_cts_method_shizuku">Shizuku / Root</string>
     <string name="island_media_use_art_color_title">Advertise album art color</string>
     <string name="island_media_player_style_title">Player style</string>
-    <string name="island_hide_media_in_owner_app_title">Hide media player inside the app</string>
+    <string name="island_hide_media_in_owner_app_title">Mediaplayer in der App ausblenden</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
     <string name="island_launcher_mode_title">Launcher</string>
     <string name="island_mode_default">Default</string>
@@ -1842,62 +1928,62 @@
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_provider_chip_title">Show as a chip</string>
-    <string name="island_tap_to_open_expanded_title">Tap to open when expanded</string>
-    <string name="island_statusbar_aware_width_title">Statusbar aware width</string>
+    <string name="island_tap_to_open_expanded_title">Zum Öffnen antippen (im ausgeklappten Zustand)</string>
+    <string name="island_statusbar_aware_width_title">Statusleisten bewusste Breite </string>
     <string name="debug_ui_margin_overlay_title">Debug UI margin overlay</string>
     <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
-    <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
+    <string name="island_neural_expressive_title">Neuronale ausdrucksstarke erweiterte Animationen</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
-    <string name="island_glow_intensity_title">Glow intensity</string>
-    <string name="island_glow_size_title">Glow size</string>
-    <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="island_glow_intensity_title">Glanzintensität</string>
+    <string name="island_glow_size_title">Glanzgröße</string>
+    <string name="duo_match_island_colors_title">Farben der Insel anpassen</string>
     <string name="duo_adaptive_contrast_title">Adaptiver Kontrast</string>
     <string name="duo_adaptive_contrast_info">Der Duo-Ring folgt normalerweise dem hellen oder dunklen Systemdesign und kann so in der App dahinter untergehen. Der adaptive Kontrast wählt hell oder dunkel danach, was tatsächlich hinter dem Ring liegt.\n\nAndroid misst nur die durchschnittliche Helligkeit dieses Bereichs, wie bei der Navigationsleiste. Es wird kein Screenshot erstellt und kein Bildschirminhalt erreicht die App.\n\nBenötigt Android 12 oder neuer mit Shizuku, Porter oder Root (nicht Dhizuku). Aktualisiert höchstens einmal pro Sekunde, pausiert bei ausgeschaltetem Bildschirm und wirkt nicht, solange eine Duo-Kontur aktiv ist.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
-    <string name="settings_reset_all_info_title">Reset Essentials data</string>
-    <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
-    <string name="island_prefer_still_title">Prefer still island</string>
-    <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Pulse for alerts</string>
+    <string name="settings_reset_all_info_title">Essentials-Daten zurücksetzen</string>
+    <string name="settings_reset_all_info_desc">Setzt alle Essentials-Einstellungen und -Daten auf den Ausgangszustand zurück. Systemeinstellungen, Berechtigungen sowie alle Änderungen, die Essentials auf Ihrem Gerät vorgenommen hat, etwa an den Sicherheitseinstellungen, werden nicht rückgängig gemacht.</string>
+    <string name="island_prefer_still_title">Stille Insel bevorzugen</string>
+    <string name="island_prefer_still_info">Die Animationen der Insel werden nach einigen Sekunden ohne Interaktion gestoppt, sodass die Bildwiederholfrequenz reduziert und Akku gespart werden kann. Medienvisualisierungen, Sekundenzähler und andere sich wiederholende Animationen werden pausiert, bis wieder mit der Insel interagiert wird.</string>
+    <string name="island_pulse_shadow_title">Pulsieren für neue Benachrichtigungen</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
-    <string name="island_dismiss_direction_title">Dismiss swipe</string>
+    <string name="island_dismiss_direction_title">Helligkeitsregler</string>
     <string name="island_dismiss_direction_horizontal">Horizontal</string>
-    <string name="island_dismiss_direction_down">Down</string>
+    <string name="island_dismiss_direction_down">Runter</string>
     <string name="island_media_bubble_title">Show as a bubble</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Erweitert lassen</string>
-    <string name="island_transparency_title">Island transparency</string>
-    <string name="island_transparency_intensity_title">Transparency intensity</string>
-    <string name="island_backdrop_blur_title">Backdrop blur</string>
-    <string name="island_backdrop_blur_incompatible_chip">Device is reporting incompatible</string>
+    <string name="island_transparency_title">Inseltransparenz</string>
+    <string name="island_transparency_intensity_title">Transparenzintensität</string>
+    <string name="island_backdrop_blur_title">Hintergrundunschärfe</string>
+    <string name="island_backdrop_blur_incompatible_chip">Das Gerät meldet Inkompatibilität</string>
     <string name="island_backdrop_blur_unavailable_os">Backdrop blur needs Android 12 or newer. This device runs an older version, so the system can\'t blur what is behind the island.</string>
     <string name="island_backdrop_blur_unavailable_disabled">Your system currently has window blur turned off. This usually happens when Battery Saver is on, when \"Disable window blurs\" is enabled in Developer options, or when the device doesn\'t support it. This option unlocks automatically once window blur is back on.</string>
-    <string name="island_backdrop_blur_unavailable_api">This device\'s system doesn\'t expose the blur feature the island needs for backdrop blur, so it can\'t be enabled here.</string>
+    <string name="island_backdrop_blur_unavailable_api">Das System dieses Geräts stellt die für die Hintergrundunschärfe benötigte Unschärfefunktion nicht zur Verfügung, daher kann sie hier nicht aktiviert werden.</string>
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
-    <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_backdrop_blur_radius_title">Unschärfe stärke</string>
     <string name="island_blur_check_os">Android 12 oder neuer</string>
     <string name="island_blur_check_api">Unschärfefunktion des Systems verfügbar</string>
     <string name="island_blur_check_window">Fensterunschärfe des Systems aktiviert</string>
     <string name="island_blur_check_power">Energiesparmodus aus</string>
     <string name="island_blur_check_layer">Unschärfeebene der Insel wird gezeichnet</string>
-    <string name="what_is_this">What is this?</string>
+    <string name="what_is_this">Was ist das?</string>
     <string name="label_feature_designed_by">Designed by</string>
-    <string name="label_how_to_use">How to use</string>
+    <string name="label_how_to_use">Anleitung</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
-    <string name="island_section_interactions">Interactions</string>
-    <string name="island_section_gestures">Gestures</string>
-    <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape</string>
-    <string name="island_section_attachments">Attachments</string>
-    <string name="island_attachments_title">Allow app attachments</string>
-    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_section_interactions">Interaktionen</string>
+    <string name="island_section_gestures">Gesten</string>
+    <string name="island_section_expanded">Erweiterte Insel</string>
+    <string name="island_section_landscape">Querformat</string>
+    <string name="island_section_attachments">Anhänge</string>
+    <string name="island_attachments_title">App-Anhänge zulassen</string>
+    <string name="island_attachments_info">Verknüpfte Apps können so zusätzliche Inhalte in einem separaten Bereich unterhalb der erweiterten Insel anzeigen, beispielsweise synchronisierte Liedtexte unter dem Mediaplayer. Deaktiviere diese Option, um die angezeigten Inhalte für alle Apps auszublenden. Du kannst die Anzeige auch für einzelne Apps in den Insel-Einstellungen deaktivieren.</string>
     <string name="island_provider_attachments_title">Allow attachments</string>
-    <string name="island_section_experimental">Experimental</string>
-    <string name="island_padding_around_title">Padding around</string>
+    <string name="island_section_experimental">Experimentel</string>
+    <string name="island_padding_around_title">Abstand rundherum</string>
     <string name="island_notif_lock_hidden_title">Hidden</string>
     <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
     <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
@@ -1907,7 +1993,7 @@
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_gesture_hints_title">Gestenhinweise anzeigen</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
     <string name="diy_action_location_on">Turn On Location</string>
     <string name="diy_action_location_off">Turn Off Location</string>
@@ -1933,18 +2019,18 @@
     <string name="island_starlink_alert_mast">Mast not vertical</string>
     <string name="island_starlink_alert_ethernet">Slow ethernet</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
-    <string name="island_persistent_order_title">Persistent ordering</string>
-    <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
+    <string name="island_persistent_order_title">Persistente Ordnung</string>
+    <string name="island_persistent_order_info">In diesem Modus wird die Reihenfolge priorisiert, anstatt sie für eine optimale Balance zu verschieben. Dies kann zu unerwarteten Abständen führen.</string>
+    <string name="island_timeout_after_marquee_title">Warten bis rollender Text fertig ist</string>
     <string name="island_calendar_icon_only_title">Icon only</string>
-    <string name="config_share_row_title">Share my config</string>
-    <string name="config_share_action_share">Share</string>
+    <string name="config_share_row_title">Meine Konfiguration teilen</string>
+    <string name="config_share_action_share">Teilen</string>
     <string name="config_share_action_import">Import</string>
-    <string name="config_share_save_file">Save to file</string>
+    <string name="config_share_save_file">In Datei speichern</string>
     <string name="config_share_saved">Config saved</string>
     <string name="config_share_failed">Couldn\'t share config</string>
-    <string name="config_share_sheet_title">Share config</string>
-    <string name="config_share_sheet_desc">Pick what to include. App lists, pairings and private data are never shared.</string>
+    <string name="config_share_sheet_title">Konfiguration teilen</string>
+    <string name="config_share_sheet_desc">Wähle aus, was einbezogen werden soll. App-Listen, Kopplungen und private Daten werden niemals geteilt.</string>
     <string name="config_share_section_placement">Placement</string>
     <string name="config_share_section_visuals">Visuals</string>
     <string name="config_share_section_plugins">Plugins</string>
@@ -2019,7 +2105,7 @@
     <string name="diy_action_show_taps_on">Turn On Show Taps</string>
     <string name="diy_action_show_taps_off">Turn Off Show Taps</string>
     <string name="diy_action_show_taps_toggle">Toggle Show Taps</string>
-    <string name="island_camera_gap_toggle_title">Camera gap</string>
+    <string name="island_camera_gap_toggle_title">Kameralücke</string>
     <string name="island_starlink_status_color_title">Status colors</string>
     <string name="island_starlink_offline">Offline</string>
     <string name="tour_toolbar">Long press the toolbar to customize it</string>
@@ -2030,23 +2116,23 @@
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
     <string name="action_reset_tour">Reset tour</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">UI-Design</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
-    <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
+    <string name="app_volume_ignore_focus_title">Audiofokus ignorieren</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
-    <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
+    <string name="feat_app_ops_title">App-Betrieb</string>
+    <string name="feat_app_ops_desc">Steuere, was jede App tun darf</string>
+    <string name="about_desc_app_ops">Durchsuche und änder die Arbeitsmodi einzelner Android-Apps, z. B. Hintergrundausführung, Zwischenablage lesen, Vibration oder Audiofokus. Wähle eine App aus, um alle ihre Funktionen anzuzeigen, oder wähle eine Funktion aus, um zu sehen, welche Apps diese nutzen. Erfordert Shizuku oder Root-Zugriff.</string>
     <string name="app_ops_apps_page">Apps</string>
-    <string name="app_ops_ops_page">Operations</string>
-    <string name="app_ops_system_apps">System apps</string>
+    <string name="app_ops_ops_page">Betrieb</string>
+    <string name="app_ops_system_apps">System-Apps</string>
     <string name="app_ops_scanning">Reading app ops…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
     <string name="app_ops_changed_count">%1$d changed</string>
     <string name="app_ops_add_app">Add app</string>
-    <string name="app_ops_section_used">Used or changed</string>
+    <string name="app_ops_section_used">Verwendet oder geändert</string>
     <string name="app_ops_section_other">Other operations</string>
     <string name="app_ops_last_used">Used %1$s ago</string>
     <string name="app_ops_uid_mode">UID mode</string>
@@ -2056,7 +2142,7 @@
     <string name="app_ops_mode_ignore">Ignore</string>
     <string name="app_ops_mode_deny">Deny</string>
     <string name="app_ops_mode_default">Default</string>
-    <string name="app_ops_reset_app">Reset all</string>
+    <string name="app_ops_reset_app">Alle zurücksetzen</string>
     <string name="app_ops_reset_done">App ops reset to defaults</string>
     <string name="app_ops_reset_failed">Couldn\'t reset app ops</string>
     <string name="app_ops_set_failed">Couldn\'t change %1$s</string>
@@ -2066,7 +2152,7 @@
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
     <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
-    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="feat_stay_on_weak_wifi_title">Bei schwachen WLAN verbunden bleiben</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Beim Laden weiter animieren</string>
@@ -2113,7 +2199,7 @@
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
     <string name="live_updates_marquee_title">Scroll long chip text</string>
     <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
-    <string name="island_dismissible_title">Dismissible island</string>
+    <string name="island_dismissible_title">Versteckbare Insel</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
     <string name="action_copy_link">Copy link</string>
@@ -2130,7 +2216,7 @@
     <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
     <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
     <string name="island_navigation_hide_in_app_title">Hide while the app is open</string>
-    <string name="island_move_live_activities_title">Move live activities to %1$s</string>
+    <string name="island_move_live_activities_title">Setze Live-Aktivitäten nach %1$s</string>
     <string name="island_move_live_activities_search_title">Move live activities to side</string>
     <string name="island_show_in_bubble_title">In einer Blase anzeigen</string>
     <string name="island_brief_only_title">Nur im Briefing anzeigen</string>
@@ -2158,7 +2244,7 @@
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
-    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="island_notif_expand_apps_title">Immer ausklappen für</string>
     <string name="diy_action_external_app">External app</string>
     <string name="diy_external_shortcut">Shortcut</string>
     <string name="diy_external_broadcast">Broadcast</string>
@@ -2186,16 +2272,16 @@
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
-    <string name="app_sort_recent">Recent</string>
+    <string name="app_sort_recent">Letzte</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
-    <string name="island_live_order_priority">Priority</string>
+    <string name="island_live_order_priority">Priorität</string>
     <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
     <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
     <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
-    <string name="island_shadow_title">Island shadow</string>
+    <string name="island_shadow_title">Insel Schatten</string>
     <string name="island_shadow_blur_title">Blur</string>
     <string name="island_shadow_spread_title">Spread</string>
     <string name="island_shadow_offset_y_title">Vertical offset</string>
@@ -2240,7 +2326,7 @@
     <string name="island_notif_filter_mode_include">Only selected</string>
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
-    <string name="island_secondary_bubble_title">Secondary bubbles</string>
+    <string name="island_secondary_bubble_title">Sekundäre Blasen</string>
     <string name="island_section_notch">Notch</string>
     <string name="flavor_title">Flavor</string>
     <string name="flavor_full">Full</string>

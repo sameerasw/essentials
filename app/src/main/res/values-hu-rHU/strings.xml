@@ -20,7 +20,7 @@
     <string name="flashlight_pulse_tile_label">Zseblámpa pulzus</string>
     <string name="check_pre_releases_label">Ellenőrizze az előzetes kiadásokat</string>
     <string name="check_pre_releases_desc">Lehet, hogy instabil</string>
-    <string name="label_default_tab">Default tab</string>
+    <string name="label_default_tab">Alapértelmezett oldal</string>
     <string name="label_toolbar">Customize toolbar</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
@@ -158,7 +158,7 @@
     <string name="flashlight_always_off_title">Mindig kapcsolja ki a zseblámpát</string>
     <string name="flashlight_always_off_desc">Még akkor is, ha a kijelző be van kapcsolva</string>
     <string name="flashlight_pocket_title">Pocket detection</string>
-    <string name="flashlight_pocket_desc">Turn off flashlight when phone is in your pocket</string>
+    <string name="flashlight_pocket_desc">Kapcsold ki a vakut, ha a telefon a zsebedben van</string>
     <string name="flashlight_overheat_title">Overheating prevention</string>
     <string name="flashlight_overheat_desc">Lower brightness on longer period of use</string>
     <string name="content_desc_settings">Beállítások elemre</string>
@@ -210,7 +210,7 @@
     <string name="action_import_freeze">Lefagyott alkalmazások listájának importálása</string>
     <string name="freeze_pick_apps_title">Válassza ki a lefagyasztani kívánt alkalmazásokat</string>
     <string name="freeze_pick_apps_desc">Válassza ki, mely alkalmazások fagyaszthatók le</string>
-    <string name="freeze_show_in_launcher_title">Show in launcher</string>
+    <string name="freeze_show_in_launcher_title">Megjelenítés az indítóban</string>
     <string name="freeze_show_in_launcher_desc">Add a launcher shortcut for easier access</string>
     <string name="settings_section_automation">Automatizálás</string>
     <string name="freeze_when_locked_title">Lefagy, ha zárva van</string>
@@ -387,7 +387,7 @@
     <string name="icon_alarm">Riasztás</string>
     <string name="icon_battery">Akkumulátor</string>
     <string name="icon_power_saving">Energiatakarékosság</string>
-    <string name="icon_data_saver">Data Saver</string>
+    <string name="icon_data_saver">Adatforgalom csökkentő</string>
     <string name="icon_rotation_lock">Forgászár</string>
     <string name="icon_location">Helyszín / GPS</string>
     <string name="icon_sync">Szinkronizál</string>
@@ -400,7 +400,7 @@
     <string name="icon_samsung_services">Samsung szolgáltatások</string>
     <string name="icon_ethernet">Ethernet</string>
     <!-- Status Bar Settings -->
-    <string name="stb_clock_seconds">Show Seconds in Clock</string>
+    <string name="stb_clock_seconds">Mutassa a másodperceket az órán</string>
     <string name="stb_battery_percentage">Akkumulátor százalék</string>
     <string name="stb_battery_percentage_always">Mindig</string>
     <string name="stb_battery_percentage_charging">Töltés</string>
@@ -417,14 +417,14 @@
     <string name="action_reset_all_icons">Állítsa vissza az összes ikont</string>
     <string name="status_bar_section_advanced">További beállítások</string>
     <string name="stb_advanced_flags_title">Advanced (Requires Shizuku/Root)</string>
-    <string name="hide_all_system_icons_title">Hide all system icons</string>
-    <string name="hide_all_system_icons_desc">Clear all non-notification icons from the status bar</string>
+    <string name="hide_all_system_icons_title">Minden rendszer ikon elrejtése</string>
+    <string name="hide_all_system_icons_desc">Minden nem értesítési ikon elrejtése az állapotsoron</string>
     <string name="hide_system_icons_locked_only_title">Only hide system icons when locked</string>
     <string name="hide_system_icons_locked_only_desc">Hides the status bar system icons when the device is locked and restores them upon unlock</string>
-    <string name="hide_clock_title">Hide clock</string>
-    <string name="hide_clock_desc">Completely remove the clock from the status bar</string>
-    <string name="hide_notification_icons_title">Hide notifications</string>
-    <string name="hide_notification_icons_desc">Hide all incoming notification icons</string>
+    <string name="hide_clock_title">Óra elrejtése</string>
+    <string name="hide_clock_desc">Teljesen eltávolítja az órát az állapotsorról</string>
+    <string name="hide_notification_icons_title">Értesítések elrejtése</string>
+    <string name="hide_notification_icons_desc">Elrejti az összes bejövő értesítési ikont</string>
     <string name="feat_hide_gesture_bar_title">Hide gesture bar</string>
     <string name="feat_hide_gesture_bar_desc">In gesture navigation</string>
     <string name="feat_hide_gesture_bar_on_launcher_title">Show on launcher</string>
@@ -433,8 +433,8 @@
     <string name="feat_circle_to_search_gesture_desc">Long-press the bottom area to trigger Circle to Search</string>
     <string name="feat_circle_to_search_gesture_height_title">Gesture zone height</string>
     <string name="feat_circle_to_search_gesture_height_desc">Adjust the height of the touch area at the bottom</string>
-    <string name="feat_other_customizations_title">Other customizations</string>
-    <string name="feat_other_customizations_desc">Additional system tweaks and modifications</string>
+    <string name="feat_other_customizations_title">Egyéb testreszabási lehetőségek</string>
+    <string name="feat_other_customizations_desc">További rendszerbeli finomhangolások és módosítások</string>
     <string name="status_bar_icons_disclaimer">Kérjük, vegye figyelembe, hogy ezen opciók megvalósítása az OEM-től függhet, és előfordulhat, hogy egyes opciók egyáltalán nem működnek.</string>
     <!-- Network Type Picker -->
     <string name="network_type_other">Más</string>
@@ -458,7 +458,7 @@
     <string name="search_no_results">Nincs találat a következőre \"%1$s\"</string>
     <string name="search_results_title">Keresési eredmények</string>
     <string name="requires_following_permissions">%1$s következő engedélyeket igényel</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Nem támogatott funkciók engedélyezése</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -505,7 +505,7 @@
     <string name="diy_editor_edit_title">Automatizálás szerkesztése</string>
     <string name="feat_link_actions_title">Linkműveletek</string>
     <string name="feat_link_actions_desc">Kezelje a hivatkozásokat több alkalmazással</string>
-    <string name="feat_flashlight_title">Flashlight</string>
+    <string name="feat_flashlight_title">Zseblámpa</string>
     <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
     <string name="label_restore_mode">Restore mode</string>
     <string name="feat_snooze_notifications_title">Rendszerértesítések elhalasztása</string>
@@ -521,7 +521,7 @@
     <string name="feat_app_lock_desc">Biztonságos alkalmazások biometrikus adatokkal</string>
     <string name="app_lock_auto_lock_delay_title">Auto lock delay</string>
     <string name="app_lock_auto_lock_delay_desc">After leaving the app</string>
-    <string name="app_lock_auto_lock_delay_none">None</string>
+    <string name="app_lock_auto_lock_delay_none">Semmi</string>
     <string name="app_lock_auto_lock_delay_1min">1 minute</string>
     <string name="app_lock_auto_lock_delay_5min">5 minutes</string>
     <string name="app_lock_auto_lock_delay_10min">10 minutes</string>
@@ -531,8 +531,8 @@
     <string name="feat_freeze_desc">Tiltsa le a ritkán használt alkalmazásokat</string>
     <string name="feat_watermark_title">Vízjel</string>
     <string name="feat_watermark_desc">Adjon hozzá EXIF-adatokat és logókat a fényképekhez</string>
-    <string name="feat_daily_wallpaper_title">Wallpaper</string>
-    <string name="feat_daily_wallpaper_desc">Daily curated handpicked wallpaper</string>
+    <string name="feat_daily_wallpaper_title">Háttérkép</string>
+    <string name="feat_daily_wallpaper_desc">Naponta válogatott élő háttérkép</string>
     <string name="label_wallpaper_apply">Apply Wallpaper</string>
     <string name="label_wallpaper_by">Photo by</string>
     <string name="label_wallpaper_applied">Wallpaper applied successfully</string>
@@ -544,9 +544,9 @@
     <string name="feat_always_on_display_title">Mindig a kijelzőn</string>
     <string name="feat_always_on_display_desc">Idő és információ megjelenítése kikapcsolt képernyő mellett</string>
     <string name="feat_calendar_sync_title">Naptár szinkronizálás</string>
-    <string name="feat_calendar_sync_desc">Sync your phone calendar to your watch</string>
-    <string name="feat_lock_from_watch_title">Lock from Watch</string>
-    <string name="feat_lock_from_watch_desc">Lock your phone remotely</string>
+    <string name="feat_calendar_sync_desc">Szinkronizálja a telefonja naptárát a karórájára</string>
+    <string name="feat_lock_from_watch_title">Zárolás óráról</string>
+    <string name="feat_lock_from_watch_desc">Zárold a telefonod távolról</string>
     <string name="remote_lock_mode_title">Lock Mode</string>
     <string name="remote_lock_mode_screen_off">Screen off</string>
     <string name="remote_lock_mode_lock">Lock</string>
@@ -780,7 +780,7 @@
     <string name="action_report_bug">Hiba bejelentése</string>
     <!-- Sentry Crash Reporting -->
     <string name="sentry_report_mode_title">Crash reporting</string>
-    <string name="sentry_mode_off">Off</string>
+    <string name="sentry_mode_off">Ki</string>
     <string name="sentry_mode_auto">Auto</string>
     <string name="sentry_crash_toast">Essentials crashed, Report sent</string>
     <string name="simulate_crash">Simulate crash</string>
@@ -799,17 +799,17 @@
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure some basic settings to get started.</string>
     <string name="label_app_settings">App Settings</string>
-    <string name="label_app_language">Language</string>
-    <string name="label_haptic_feedback">Haptic Feedback</string>
+    <string name="label_app_language">Nyelv</string>
+    <string name="label_haptic_feedback">Haptikus visszajelzés</string>
     <string name="label_updates">Updates</string>
-    <string name="label_auto_check_updates">Auto check for updates</string>
+    <string name="label_auto_check_updates">Frissítések automatikus keresése</string>
     <string name="desc_auto_check_updates">Check for updates at app launch</string>
     <string name="action_all_set">All Set</string>
     <string name="action_check_whats_new">Check What\'s New?</string>
     <string name="welcome_back_title">Welcome back to Essentials</string>
     <string name="action_see_whats_new">See what\'s new</string>
     <string name="label_mode_default">Default</string>
-    <string name="label_mode_glove">Glove mode</string>
+    <string name="label_mode_glove">Kesztyűs mód</string>
     <string name="tile_scale_animations">Glove Mode</string>
     <string name="about_desc_scale_animations_tile">Quickly toggle between Default and Glove mode UI profiles</string>
     <string name="label_increase_touch_sensitivity">Increase touch sensitivity</string>
@@ -821,7 +821,7 @@
     <string name="unit_seconds">%d seconds</string>
     <string name="unit_minute">1 minute</string>
     <string name="unit_minutes">%d minutes</string>
-    <string name="action_restart_systemui">Restart SystemUI</string>
+    <string name="action_restart_systemui">SystemUI újraindítása</string>
     <string name="action_remove_device_admin">Remove device admin</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Kills and restarts SystemUI process to apply some changes immediately</string>
@@ -1367,18 +1367,18 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
-    <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
+    <string name="feat_watch_controls_title">Testreszabás</string>
+    <string name="feat_watch_controls_desc">Vezérlők testreszabása</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
-    <string name="feat_sync_sound_mode_title">Sync sound mode</string>
-    <string name="feat_sync_sound_mode_desc">Automatically sync with watch</string>
-    <string name="feat_sync_location_reached_title">Sync Are we there yet status</string>
-    <string name="feat_sync_location_reached_desc">To be shown in device tile</string>
+    <string name="feat_sync_sound_mode_title">Hang mód</string>
+    <string name="feat_sync_sound_mode_desc">Automatikusan szinkronizálja az órájával</string>
+    <string name="feat_sync_location_reached_title">ott vagyunk már Státusz szinkronizálása</string>
+    <string name="feat_sync_location_reached_desc">Látható legyen az eszköz csempén</string>
     <string name="perm_watch_write_secure_title">Watch Secure Settings</string>
     <string name="perm_watch_write_secure_desc">Requires secure settings write permission on your Watch. Grant it using the ADB command below.</string>
-    <string name="feat_power_battery_title">Power and battery</string>
-    <string name="feat_power_battery_desc">Configure the power saving policies</string>
+    <string name="feat_power_battery_title">Energia és akkumulátor </string>
+    <string name="feat_power_battery_desc">Az energiafelhasználás optimalizálása</string>
     <string name="label_low_power_trigger_level">Custom trigger level</string>
     <string name="desc_low_power_trigger_level">for power saving</string>
     <string name="title_battery_saver_general">General Settings</string>
@@ -1432,13 +1432,13 @@
     <string name="soundtrigger_mode_allow">Allow</string>
     <string name="soundtrigger_mode_restrict">Restrict</string>
     <string name="soundtrigger_mode_critical">Critical Only</string>
-    <string name="feat_safe_volume_title">Disable safe volume warning</string>
-    <string name="feat_safe_volume_desc">Suppress loud volume dialog</string>
+    <string name="feat_safe_volume_title">Biztonságos hangerő figyelmeztetés letiltása</string>
+    <string name="feat_safe_volume_desc">Hangos hangerő párbeszédpanel elnémítása</string>
     <string name="about_desc_safe_volume">European regulations require smartphones to warn when going above certain volume levels (85dB). This warning must be shown once after every reboot or after 20 hours of continuous music playback. Use this toggle to disable it permanently.</string>
     <string name="instruction_section_safe_volume_title">Why disable safe volume warnings?</string>
     <string name="instruction_section_safe_volume_desc">To protect hearing, EU regulations mandate a popup warning when volume exceeds 85dB. Since this popup triggers once after every boot or after 20 cumulative hours of audio output, it can disrupt media playback. Enabling this bypasses the restriction permanently by writing to the audio_safe_volume_state Global setting.</string>
-    <string name="feat_notification_snoozing_title">Notification snoozing</string>
-    <string name="feat_notification_snoozing_desc">Reschedule notifications</string>
+    <string name="feat_notification_snoozing_title">Értesitések elhalasztása</string>
+    <string name="feat_notification_snoozing_desc">Értesítések átütemezése</string>
     <string name="about_desc_notification_snoozing">Enable the notification snooze button on the notifications, and configure the custom interval options and default duration to defer notifications for later viewing.</string>
     <string name="instruction_section_notification_snoozing_title">How to use Notification Snoozing?</string>
     <string name="instruction_section_notification_snoozing_desc">Once enabled, swipe down or slightly pull a notification to expose the snooze (clock) icon/ or long press or tap the snooze button if already visible. Tap it to reschedule. The available durations and the default snooze time can be customized inside the settings menu. Writes to secure settings and global settings properties.</string>
@@ -1510,7 +1510,7 @@
     <string name="label_apps">Alkalmazások elemre</string>
     <string name="feat_text_animations_title">Skála és animációk</string>
     <string name="feat_text_animations_desc">Állítsa be a rendszer léptékét és az animációkat</string>
-    <string name="feat_screen_refresh_rate_title">Screen Refresh Rate</string>
+    <string name="feat_screen_refresh_rate_title">Képernyő frissítési ráta</string>
     <string name="feat_screen_refresh_rate_desc">Set a fixed or ranged screen refresh rate</string>
     <string name="settings_section_text">Szöveg</string>
     <string name="label_font_scale">Betűméret</string>
@@ -1653,8 +1653,8 @@
     <string name="shut_up_shortcut_created">Shortcut created for %s</string>
     <string name="feat_disable_rotation_suggestion_title">Disable rotation suggestion</string>
     <string name="feat_disable_rotation_suggestion_desc">Do not show the rotation button when auto-rotate is off</string>
-    <string name="feat_pixel_searchbar_title">Pixel searchbar</string>
-    <string name="feat_pixel_searchbar_desc">Set Essentials as the default search provider for the home screen search bar in Pixel Launcher.</string>
+    <string name="feat_pixel_searchbar_title">Keresősáv cseréje</string>
+    <string name="feat_pixel_searchbar_desc">A Pixel Launcher alapértelmezett keresösávjának lecserélése. </string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="shut_up_toast_active">App got shut up</string>
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
@@ -1670,8 +1670,8 @@
     <string name="shut_up_auto_archive_action_freeze">Freeze now</string>
     <string name="shut_up_auto_archive_action_abort">Abort</string>
     <!-- Lock Screen Clock -->
-    <string name="feat_lock_screen_clock_title">Lock screen clock</string>
-    <string name="feat_lock_screen_clock_desc">Customize lock screen clock on Pixels</string>
+    <string name="feat_lock_screen_clock_title">Zárolt képernyő óra</string>
+    <string name="feat_lock_screen_clock_desc">Szabd személyre az órát a zárolt képernyőn Pixel telefonokon</string>
     <string name="about_desc_lock_screen_clock">Change the lock screen clock style on Pixels. Select from the available clock faces provided by the System UI. Some old styles might not be available.</string>
     <string name="lock_screen_clock_bignum">Big Number</string>
     <string name="lock_screen_clock_calligraphy">Calligraphy</string>
@@ -1697,7 +1697,7 @@
     <string name="label_color">Color</string>
     <string name="label_style_font">Style &amp; Font</string>
     <string name="about_title">About</string>
-    <string name="color_default">Default</string>
+    <string name="color_default">Alapértelmezett</string>
     <string name="color_red">Red</string>
     <string name="color_green">Green</string>
     <string name="color_blue">Blue</string>
@@ -1769,7 +1769,7 @@
     <string name="label_wallpaper_a_few_minutes">a few minutes</string>
     <!-- In-App Translation Mode -->
     <string name="settings_translations_section">Translations</string>
-    <string name="settings_translate_mode">Translation Mode</string>
+    <string name="settings_translate_mode">Fordító mód</string>
     <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
     <string name="settings_translated_texts">Translated</string>
     <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="label_customization">カスタマイズ</string>
     <string name="label_beta">ベータ</string>
-    <string name="shut_up_attempt_shizuku_restart">Attempt Shizuku restart</string>
+    <string name="shut_up_attempt_shizuku_restart">Shizukuを再起動する</string>
     <string name="shut_up_shizuku_restart_warning_title">Shizuku Restart Warning</string>
     <string name="shut_up_shizuku_restart_warning_message">Since wireless debugging was toggled, Shizuku services might not have started automatically causing freezing to not function. Consider turning on attempt shizuku restart as well</string>
     <string name="shut_up_restore_delay_title">設定の復元の遅延</string>
@@ -21,43 +21,43 @@
     <string name="check_pre_releases_label">プレリリースも確認する</string>
     <string name="check_pre_releases_desc">不安定になる可能性があります</string>
     <string name="label_default_tab">デフォルトのタブ</string>
-    <string name="label_toolbar">Customize toolbar</string>
-    <string name="toolbar_section_hidden">Hidden from toolbar</string>
+    <string name="label_toolbar">ツールバーをカスタマイズ</string>
+    <string name="toolbar_section_hidden">ツールバーから非表示</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
-    <string name="toolbar_show_tab_names">Show tab names</string>
+    <string name="toolbar_show_tab_names">タブの名前を表示</string>
     <string name="toolbar_show_tab_names_unavailable">Tab names can only be shown when the toolbar has up to %1$d items. Hide some tabs to make room for their names.</string>
     <string name="action_customize">Customize</string>
     <string name="header_greeting_name">Hello %1$s!</string>
-    <string name="label_your_name">Your name</string>
+    <string name="label_your_name">あなたの名前</string>
     <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
+    <string name="tab_modes">モード</string>
     <string name="modes_active_count">%1$d active</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
     <string name="action_new_mode">New mode</string>
-    <string name="mode_editor_edit_title">Edit mode</string>
+    <string name="mode_editor_edit_title">モードの編集</string>
     <string name="mode_name_hint">Mode name</string>
     <string name="mode_system_settings">Open in system settings</string>
-    <string name="mode_section_features">While active</string>
-    <string name="mode_section_freeze">Freeze apps</string>
-    <string name="mode_feature_mobile_data">Mobile data</string>
-    <string name="mode_feature_show_taps">Show taps</string>
+    <string name="mode_section_features">アクティブかを上書き</string>
+    <string name="mode_section_freeze">アプリをフリーズ</string>
+    <string name="mode_feature_mobile_data">モバイルデータ</string>
+    <string name="mode_feature_show_taps">タップを表示</string>
     <string name="mode_link_title">Link a system mode</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
     <string name="mode_copy_id">Copy mode ID</string>
-    <string name="mode_section_conditions">Turn on automatically</string>
-    <string name="mode_condition_add">Add condition</string>
-    <string name="mode_condition_place">At a location</string>
+    <string name="mode_section_conditions">自動でオンにする方法</string>
+    <string name="mode_condition_add">コンディションを追加</string>
+    <string name="mode_condition_place">現在位置</string>
     <string name="mode_condition_working_location_named">Working at %1$s</string>
     <string name="mode_condition_event_named">During “%1$s”</string>
     <string name="mode_ask_before_activating">Ask before turning on</string>
     <string name="mode_confirm_title">Turn on %1$s?</string>
     <string name="mode_confirm_decline">Not now</string>
-    <string name="mode_exit_trip">Start a trip to</string>
-    <string name="mode_exit_trip_empty">No saved destinations yet. Add one in Are we there yet?</string>
-    <string name="mode_trip_on_start">When it starts</string>
-    <string name="mode_trip_on_end">When it ends</string>
+    <string name="mode_exit_trip">旅行を開始</string>
+    <string name="mode_exit_trip_empty">目的地が保存されていません。まだ着かないの？で一つ追加してください。</string>
+    <string name="mode_trip_on_start">開始したとき</string>
+    <string name="mode_trip_on_end">終了したとき</string>
     <string name="mode_linked_to">Linked to %1$s</string>
     <string name="mode_owned">Essentials mode</string>
     <string name="tab_modes_desc">Turn Essentials and system modes into routines</string>
@@ -97,11 +97,11 @@
     <string name="flashlight_options_title">フラッシュライトの設定</string>
     <string name="flashlight_options_desc">フェードアウトなどの設定を調整</string>
     <string name="setting_pitch_black_theme_title">ブラックテーマにする</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
-    <string name="app_color_variant_neutral">Neutral</string>
+    <string name="setting_app_color_title">アプリカラー</string>
+    <string name="setting_use_system_font_title">システムフォントを使う</string>
+    <string name="app_color_variant_soft">ソフト</string>
+    <string name="app_color_variant_bright">明るめ</string>
+    <string name="app_color_variant_neutral">ナチュラル</string>
     <string name="setting_pitch_black_theme_desc">ダークモードでピュアブラックの背景にします</string>
     <string name="settings_section_haptic">触覚フィードバック</string>
     <string name="button_remap_section_long_press">長押しをリマップ</string>
@@ -127,11 +127,11 @@
     <string name="feat_essentials_on_display_title">Essentials on Display</string>
     <string name="feat_essentials_on_display_desc">AODにメディアと情報を表示</string>
     <string name="essentials_on_display_docked_mode_title">ドックモード</string>
-    <string name="essentials_on_display_docked_mode_desc">Keep the overlay visible indefinitely while music is playing on AOD</string>
+    <string name="essentials_on_display_docked_mode_desc">AODで音楽再生中はオーバーレイを常時表示</string>
     <string name="essentials_on_display_respect_notifications_title">新しい通知を尊重する</string>
     <string name="essentials_on_display_respect_notifications_desc">新しい通知が届いた際に一時的に無効にする</string>
     <string name="essentials_on_display_random_shapes_title">ランダムな形</string>
-    <string name="essentials_on_display_random_shapes_desc">Use various Material 3 shapes for the album art</string>
+    <string name="essentials_on_display_random_shapes_desc">アルバムアートにMaterial 3の形を使用する</string>
     <string name="essentials_on_display_album_art_title">アルバムアート</string>
     <string name="essentials_on_display_clock_title">時計</string>
     <string name="essentials_on_display_force_fill_while_charging_title">充電中は必ず使用</string>
@@ -159,8 +159,8 @@
     <string name="flashlight_always_off_desc">画面がオンのときも</string>
     <string name="flashlight_pocket_title">ポケット検出</string>
     <string name="flashlight_pocket_desc">デバイスがポケットに入るとフラッシュライトをオフにする</string>
-    <string name="flashlight_overheat_title">Overheating prevention</string>
-    <string name="flashlight_overheat_desc">Lower brightness on longer period of use</string>
+    <string name="flashlight_overheat_title">過熱防止</string>
+    <string name="flashlight_overheat_desc">長時間使用すると明るさが低下します</string>
     <string name="content_desc_settings">設定</string>
     <!-- Caffeinate / Permissions -->
     <string name="permission_show_notification_title">通知を表示</string>
@@ -336,11 +336,11 @@
     <string name="dns_preset_cleanbrowsing">CleanBrowsing</string>
     <string name="dns_preset_cleanbrowsing_hostname">adult-filter-dns.cleanbrowsing.org</string>
     <string name="tile_charge_optimization">充電中</string>
-    <string name="limit_to_80">Limit to 80%</string>
-    <string name="adaptive_charging">Adaptive</string>
-    <string name="deactivated">Not optimized</string>
-    <string name="charge_opt_long_press_title">Toggle Options</string>
-    <string name="charge_opt_long_press_desc">Choose which charging modes to switch between when tapping the Quick Settings tile.</string>
+    <string name="limit_to_80"> 80%に制限</string>
+    <string name="adaptive_charging">適応型</string>
+    <string name="deactivated">最適化なし</string>
+    <string name="charge_opt_long_press_title">オプションを選択</string>
+    <string name="charge_opt_long_press_desc">クイック設定タイルをタップしたときに切り替える充電モードを選択します。</string>
     <string name="permission_missing">Permission missing</string>
     <!-- Screen Locked Security -->
     <string name="screen_locked_security_title">ロック画面セキュリティ</string>
@@ -426,7 +426,7 @@
     <string name="hide_notification_icons_title">通知を隠す</string>
     <string name="hide_notification_icons_desc">すべての着信や通知アイコンを非表示にする</string>
     <string name="feat_hide_gesture_bar_title">ジェスチャーバーを隠す</string>
-    <string name="feat_hide_gesture_bar_desc">In gesture navigation</string>
+    <string name="feat_hide_gesture_bar_desc">ジェスチャーナビゲーションにおいて</string>
     <string name="feat_hide_gesture_bar_on_launcher_title">ランチャーに表示</string>
     <string name="feat_hide_gesture_bar_on_launcher_desc">ホーム画面にいるときのみ、ジェスチャーバーを動的に表示する</string>
     <string name="feat_circle_to_search_gesture_title">かこって検索ジェスチャー</string>
@@ -506,8 +506,8 @@
     <string name="feat_link_actions_title">リンクアクション</string>
     <string name="feat_link_actions_desc">リンクの処理を複数のアプリで行う</string>
     <string name="feat_flashlight_title">フラッシュライト</string>
-    <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
-    <string name="label_restore_mode">Restore mode</string>
+    <string name="feat_flashlight_desc">明るさ、フェード、安全な制御</string>
+    <string name="label_restore_mode">復元モード</string>
     <string name="feat_snooze_notifications_title">システム通知をスヌーズ</string>
     <string name="feat_snooze_notifications_desc">持続的な通知をスヌーズする</string>
     <string name="feat_qs_tiles_title">クイック設定タイル</string>
@@ -532,7 +532,7 @@
     <string name="feat_watermark_title">ウォーターマーク</string>
     <string name="feat_watermark_desc">写真にEXIFデータとロゴを追加する</string>
     <string name="feat_daily_wallpaper_title">壁紙</string>
-    <string name="feat_daily_wallpaper_desc">Daily curated handpicked wallpaper</string>
+    <string name="feat_daily_wallpaper_desc">毎日厳選されたライブ壁紙</string>
     <string name="label_wallpaper_apply">壁紙を適用</string>
     <string name="label_wallpaper_by">Photo by</string>
     <string name="label_wallpaper_applied">壁紙が適用されました</string>
@@ -695,9 +695,9 @@
     <string name="perm_accessibility_desc_lighting">新しい通知を検知して通知ライトを動作させるために必要</string>
     <string name="perm_default_browser_title">デフォルトブラウザ</string>
     <string name="perm_default_browser_desc">リンクを効率的に処理するために必要</string>
-    <string name="perm_install_packages_title">Install Unknown Apps</string>
-    <string name="perm_install_packages_desc">Required to automatically download and install application updates.</string>
-    <string name="action_install_update">Install Update</string>
+    <string name="perm_install_packages_title">不明なアプリをインストールする</string>
+    <string name="perm_install_packages_desc">アプリのアップデートを自動的にダウンロードしてインストールするために必要です。</string>
+    <string name="action_install_update">アップデートをインストール</string>
     <string name="downloading_update_progress">Downloading update (%1$d%%)</string>
     <string name="update_download_failed">Download failed</string>
     <string name="perm_accessibility_desc_remap">ハードウェアボタンイベントをインターセプトするために必要</string>
@@ -732,7 +732,7 @@
     <string name="tab_apps">アプリ</string>
     <string name="tab_freeze_subtitle">アプリを無効化</string>
     <string name="tab_diy_subtitle">自分で作る</string>
-    <string name="diy_header_caption">Automate essentials</string>
+    <string name="diy_header_caption">Essentials を自動化</string>
     <string name="freeze_header_caption">%1$d/%2$d apps</string>
     <string name="tab_apps_subtitle">アプリを探して管理</string>
     <string name="feat_app_updates_title">アプリアップデート</string>
@@ -822,12 +822,12 @@
     <string name="unit_minute">1分</string>
     <string name="unit_minutes">%d分</string>
     <string name="action_restart_systemui">システムUIを再起動</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">デバイス管理権限を削除</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">システムUIプロセスを終了して再起動し、変更を直ちに反映します</string>
-    <string name="tile_restart_systemui">SystemUI Restart</string>
+    <string name="tile_restart_systemui">システムUIを再起動</string>
     <string name="tile_restart_systemui_subtitle_restart">Now</string>
-    <string name="about_desc_restart_systemui_tile">Easily restart SystemUI directly from your Quick Settings panel. Helpful to quickly resolve status bar glitches or apply system UI modifications immediately. Requires root or Shizuku shell access.</string>
+    <string name="about_desc_restart_systemui_tile">クイック設定パネルからシステムUIを簡単に再起動できます。ステータスバーの不具合を素早く解決したり、システムUIの変更をすぐに適用したりするのに役立ちます。root権限またはShizukuシェルへのアクセスが必要です。</string>
     <string name="msg_error_load_release_notes">リリースノートを読み込めませんでした</string>
     <string name="action_view_on_web">ウェブで見る</string>
     <string name="action_done">完了</string>
@@ -839,10 +839,18 @@
     <string name="about_desc_essentials_on_display">Essentials on Displayは、音楽の再生中や再生内容が変更されたときに、ロック画面に再生中のオーバーレイを表示します。\n\nデバイスがAOD経由のオーバーレイをサポートしていない場合は、充電中に Android 設定で追加されたアンビエンス スクリーンセーバーを代替手段として選択できます。</string>
     <string name="about_desc_notification_lighting">通知ライトは、通知を受け取った際に美しいエッジライティング効果を追加します。\n\nアニメーションのスタイル、色、動作をカスタマイズできます。画面がオフの場合でも、または現在使用しているアプリの画面上に表示されている場合でも機能します(OEMによって異なります)。アプリ、通知の優先度、またはトリガーする動作を、指定されたコントロールから選択してください。お使いのOEMがAOD上のオーバーレイをサポートしていない場合は、下記のアンビエントディスプレイオプションをご利用ください。</string>
     <string name="about_desc_screen_off_widget">ホーム画面にアイコンや雑然としたものを追加しない、透明でサイズ変更可能なウィジェットをタップするだけで、簡単に画面をオフにできます。</string>
-    <string name="about_desc_statusbar_icons">Take full control over your status bar.\n\nHide individual icons like WiFi, Bluetooth, or cellular data, hide all system or notification icons at once, or only hide system icons while the device is locked. Smart visibility can hide mobile data automatically when WiFi is connected or in certain modes.\n\nYou can also show seconds in the clock, change its position or hide it, show the battery percentage, hide the camera and microphone chips, or hide the entire status bar. Some advanced flags need Shizuku or Root.\n\nThese are AOSP controls, so your device OS might not respect all of them.</string>
+    <string name="about_desc_statusbar_icons">ステータスバーを完全に制御できます。
+
+Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表示にしたり、すべてのシステムアイコンまたは通知アイコンを一度に非表示にしたり、デバイスがロックされている間だけシステムアイコンを非表示にしたりできます。スマート表示機能を使用すると、Wi-Fiが接続されているときや特定のモードでは、モバイルデータを自動的に非表示にできます。
+
+時計に秒を表示したり、その位置を変更したり、非表示にしたり、バッテリー残量を表示したり、カメラとマイクのチップを非表示にしたり、ステータスバー全体を非表示にすることもできます。一部の高度なフラグには、ShizukuまたはRootが必要です。
+
+これらはAOSPコントロールなので、デバイスのOSがすべてをサポートするとは限りません。</string>
     <string name="about_desc_caffeinate">カフェインは画面の自動オフを防止します。\n\n画面を一定時間または無期限に点灯させ続けます。長文記事の閲覧やレシピ参照時に便利です。</string>
     <string name="about_desc_maps_power_saving">Pixel 10シリーズ限定のGoogleマップ省電力モードを使います。Android端末のロック画面に表示される、最小限の真っ黒な背景が特徴です。ナビゲーションを開始し、画面をオフにしてから再度オンにしてみてください。 </string>
-    <string name="about_desc_flashlight_pulse">Pulse the flashlight when you receive a notification.\n\nOn devices with hardware support for flashlight dimming, the pulse is smoothly animated.</string>
+    <string name="about_desc_flashlight_pulse">通知を受信すると、フラッシュライトが点滅します。
+
+フラッシュライトの調光に対応したハードウェアを搭載したデバイスでは、点滅が滑らかにアニメーション表示されます。</string>
     <string name="about_desc_snooze_notifications">デフォルトでは変更できない、煩わしいシステム通知を一時停止します。\n\n通知が届くまで待ち、通知チャンネルが一覧表示されるこの画面を開いてください。次回から一時停止するチャンネルを選択してください。\n\n一時停止した通知は、Androidの通知履歴から引き続き確認可能です。</string>
     <string name="about_desc_quick_settings_tiles">クイック設定パネルにカスタムタイルを追加できます。\n\n各タイルを長押しすると、その機能を確認できます。</string>
     <string name="about_desc_button_remap">ハードウェアボタンを再割り当てして、異なる操作やショートカットを実行できます。\n\n特定の条件下で音量ボタンを長押しした際の動作をカスタマイズできます。\n\n画面オフ時のトリガーや懐中電灯の制御など、一部の動作はOEMメーカーの実装に依存するため、すべてのデバイスで期待通りに動作しない場合があります。Shizukuの権限を使用して回避できる場合もありますが、OEMによっては正常に動作しない可能性があります。</string>
@@ -887,7 +895,11 @@
     <string name="about_desc_bubbles">通知バブルを有効または無効にできます。\n\n会話バブルのシステム全体の設定を素早く切り替えます。</string>
     <string name="about_desc_sensitive_content">ロック画面で機密性の高いコンテンツを非表示にします。\n\nデバイスがロックされているときに通知コンテンツを表示するか非表示にするかを切り替えます。</string>
     <string name="about_desc_tap_to_wake">タップして起動する機能を切り替えます。\n\nタップで画面を起動する機能を有効または無効にします。</string>
-    <string name="about_desc_aod">Control the Always On Display from one place. Turn it on or off, and quickly check the time, notifications and other info at a glance while the screen is off.\n\nYou can also force it to turn off when there are no notifications, and show your wallpaper behind the clock using an overlay.\n\nWriting secure settings permission is required to toggle it, and accessibility is needed for the force turn off option.</string>
+    <string name="about_desc_aod">常時表示ディスプレイを1か所から制御できます。オン/オフを切り替えたり、画面がオフのときに時間、通知、その他の情報を一目で素早く確認できます。
+
+通知がないときは強制的にオフにしたり、オーバーレイを使用して時計の背後に壁紙を表示することもできます。
+
+切り替えるにはセキュリティ設定への書き込み権限が必要で、強制オフオプションにはアクセシビリティが必要です。</string>
     <string name="about_desc_notification_glance">Automatically control your Always On Display based on your notifications. When a message or alert arrives from a selected app, AOD will stay on until you dismiss the notification, ensuring you never miss important info without wasting battery when no alerts are present.</string>
     <string name="about_desc_mono_audio">音声チャンネルをモノラルに統合します。\n\n片方のイヤホンを使用する場合や、アクセシビリティの目的で便利です。</string>
     <string name="about_desc_flashlight_tile">フラッシュライトのオン/オフを切り替えます。\n\n長押しすると明るさ調整のコントロールが開きます。これはハードウェア実装が必要な場合があり、一部のデバイスでは対応していない可能性があります。</string>
@@ -1173,7 +1185,7 @@
     <!-- Updates -->
     <string name="status_up_to_date">最新です</string>
     <string name="warning_pre_release">これはプレリリース版であり、不安定な可能性があります。</string>
-    <string name="release_notes_format">Release Notes v%1$s</string>
+    <string name="release_notes_format">リリースノート v%1$s</string>
     <string name="action_view_on_github">GitHubを見る</string>
     <string name="action_download_apk">APKをダウンロード</string>
     <!-- Haptic Types -->
@@ -1210,13 +1222,25 @@
     <string name="instruction_section_freeze_desc">一時停止してアプリを邪魔することなく、バックグラウンドでアプリが動作しないようにすることで、電力を少し節約できます。あまり使用しないアプリに適しています。\n\nSNSなどの通信サービスは、フリーズを解除しない限り、緊急時に通知されないため、推奨されません。\n\nシステムアプリをフリーズするとシステムが不安定になる可能性があるため、フリーズしないことを強くおすすめします。注意して操作してください。警告しましたからね！\n\nInspired by Hail &lt;3</string>
     <string name="instruction_section_security_title">アプリロックとロック画面セキュリティは本当に安全ですか？</string>
     <string name="instruction_section_security_desc">絶対に安全とは限りません。\n\nサードパーティ製アプリは、通常のデバイス操作を100％妨害することはできません。アプリロックでさえ、特定のアプリとのやり取りを阻止するためのオーバーレイにすぎません。回避策としては有効でありますが、万全ではありません。\n\nロック画面セキュリティ機能も同様です。この機能は、ネットワークタイルへの操作を試みる人物を検出しますが、何らかの理由でPixelでは誰でもアクセスできます。そのため、十分に試行錯誤すれば、タイルを変更できる可能性があります。特に、機内モードのクイック設定タイルを追加している場合は、このアプリでタイルとのやり取りを阻止することはできません。\n\nこれらの機能は、軽い使用のための実験として作成されており、強力なセキュリティおよびプライバシーソリューションとして推奨されていません。\n\n安全な代替手段：\n・アプリロック：PixelやSamsungにあるプライベートスペースやセキュアフォルダ\n・ロック画面セキュリティ：盗難防止機能とオフラインや電源オフ時のデバイスを探す設定がオンになっていることを確認してください。Graphene OSも検討してみてください。</string>
-    <string name="instruction_section_battery_saver_title">How does Power and Battery settings work?</string>
-    <string name="instruction_section_battery_saver_desc">These settings directly override Android\'s internal Battery Saver policy constants (specifically the global settings table property: battery_saver_constants).\n\nWhen Android activates battery saver mode, it reads these keys to determine which system features should be restricted (such as lowering screen brightness, disabling AOD, restricting GPS location access, or putting applications to sleep).\n\nIf you modify these values, your custom battery saver policy will take effect the next time Battery Saver is turned on. You can reset to defaults at any time using the button at the bottom of the screen. WRITE_SECURE_SETTINGS permission is required to write these system configurations.</string>
-    <string name="about_desc_power_battery">Fine-tune Android\'s internal Battery Saver constants policy. Customize behavior such as brightness limit, location throttling, vibration toggle, background sync deferrals, and sensor states when battery saver is turned on.</string>
+    <string name="instruction_section_battery_saver_title">電源とバッテリーの設定はどのように機能しますか？</string>
+    <string name="instruction_section_battery_saver_desc">これらの設定は、Android の内部バッテリーセーバーポリシー定数 (具体的には、グローバル設定テーブルのプロパティ: battery_saver_constants) を直接上書きします。
+
+Android がバッテリーセーバーモードを有効にすると、これらのキーを読み取って、どのシステム機能を制限するか (画面の明るさを下げる、AOD を無効にする、GPS 位置情報へのアクセスを制限する、アプリケーションをスリープ状態にするなど) を決定します。
+
+これらの値を変更すると、カスタムバッテリーセーバーポリシーは、次回バッテリーセーバーがオンになったときに有効になります。画面下部のボタンを使用して、いつでもデフォルト設定に戻すことができます。これらのシステム構成を書き込むには、WRITE_SECURE_SETTINGS 権限が必要です。</string>
+    <string name="about_desc_power_battery">Androidの内部バッテリーセーバーポリシーを微調整します。バッテリーセーバーがオンのときの輝度制限、位置情報のスロットリング、バイブレーションの切り替え、バックグラウンド同期の遅延、センサーの状態などの動作をカスタマイズします。</string>
     <string name="instruction_section_lighting_title">通知ライトが機能しません</string>
     <string name="instruction_section_lighting_desc">OEMによって動作が異なります。OneUIなど、一部のOEMでは常時表示ディスプレイの上にオーバーレイを許可していないため、通知ライトが表示されません。この場合、回避策として、アンビエントディスプレイを試してください。 </string>
     <string name="instruction_section_button_title">画面がオフのときのボタンリマップが機能しません</string>
-    <string name="instruction_section_button_desc">Some OEMs limit the accessibility service reporting once the display is actually off but they may still work while the AOD is on. \nIn this case, you may able to use button remaps with AOD on but not with off. \n\nAs a workaround, you will need to use Shizuku permissions and turn on the \'Use Shizuku\' toggle in button remap settings which identifies and listen to hardware input events.\nThis is not guaranteed to work on all devices and needs testing.\n\nAnd even if it\'s on, Shizuku method only will be used when it\'s needed. Otherwise it will always fallback to Accessibility which also handles the blocking of the actual input during long press.</string>
+    <string name="instruction_section_button_desc">一部のOEMは、ディスプレイが実際にオフになるとアクセシビリティサービスのレポートを制限しますが、AODがオンの場合は動作する場合があります。
+
+この場合、AODがオンの場合はボタンのリマップを使用できますが、オフの場合は使用できません。
+
+回避策として、Shizukuの権限を使用し、ボタンのリマップ設定で「Shizukuを使用する」トグルをオンにする必要があります。これにより、ハードウェア入力イベントが識別され、リッスンされます。
+
+これはすべてのデバイスで動作することが保証されているわけではなく、テストが必要です。
+
+また、オンになっている場合でも、Shizukuメソッドは必要な場合にのみ使用されます。それ以外の場合は、常にアクセシビリティにフォールバックします。アクセシビリティは、長押し中の実際の入力のブロックも処理します。</string>
     <string name="instruction_section_flashlight_title">フラッシュライトの明るさ調整が機能しません</string>
     <string name="instruction_section_flashlight_desc">フラッシュライトの明るさ調整をハードウェアとソフトウェアでサポートしているデバイスは限られています。\n\n「Androidの最小バージョンは13 (SDK33) です。\nフラッシュライトの明るさ調整はHALバージョン3.8以降のみをサポートしているため、サポートされている中で最新のもの(例：Pixel 6/7、Samsung S23など)のみが対象です。」\npolodarb/Flashlight-Tiramisu</string>
     <string name="instruction_section_about_title">このアプリは一体何ですか？</string>
@@ -1366,69 +1390,69 @@
     <string name="action_download_from_github">GitHubからダウンロード</string>
     <string name="watch_help_title">ウォッチにインストール</string>
     <string name="watch_help_description">ウォッチの機能を利用するには、Wear OSウォッチにEssentialsコンパニオンアプリをインストールする必要があります。下のボタンをクリックすると、ウォッチでPlayストアが直接開きます。</string>
-    <string name="watch_help_open_play_store">Open on Watch</string>
+    <string name="watch_help_open_play_store">ウォッチで開く</string>
     <string name="feat_watch_controls_title">カスタマイズ</string>
     <string name="feat_watch_controls_desc">WearOSアプリのコントロールをカスタマイズする</string>
     <string name="watch_controls_long_press_hint">長押しでボタンの有効と無効を切り替える</string>
     <string name="watch_controls_reorder_title">ウォッチコントロールを並べ替え</string>
     <string name="feat_sync_sound_mode_title">サイレントモードの同期</string>
     <string name="feat_sync_sound_mode_desc">ウォッチと自動で同期します</string>
-    <string name="feat_sync_location_reached_title">Sync Are we there yet status</string>
-    <string name="feat_sync_location_reached_desc">To be shown in device tile</string>
+    <string name="feat_sync_location_reached_title">まだ着かないの？ステータスを同期</string>
+    <string name="feat_sync_location_reached_desc">デバイスタイルに表示</string>
     <string name="perm_watch_write_secure_title">Watch Secure Settings</string>
     <string name="perm_watch_write_secure_desc">Requires secure settings write permission on your Watch. Grant it using the ADB command below.</string>
-    <string name="feat_power_battery_title">Power and battery</string>
-    <string name="feat_power_battery_desc">Configure the power saving policies</string>
-    <string name="label_low_power_trigger_level">Custom trigger level</string>
-    <string name="desc_low_power_trigger_level">for power saving</string>
-    <string name="title_battery_saver_general">General Settings</string>
-    <string name="title_battery_saver_display">Display &amp; Brightness</string>
-    <string name="title_battery_saver_power">Power &amp; Performance</string>
-    <string name="title_battery_saver_network">Network &amp; Sync</string>
-    <string name="title_battery_saver_sound_sensors">Sound &amp; Sensors</string>
-    <string name="title_battery_saver_location">Location &amp; GPS</string>
-    <string name="action_reset_battery_saver">Reset to Defaults</string>
+    <string name="feat_power_battery_title">電源とバッテリー</string>
+    <string name="feat_power_battery_desc">バッテリーセーバーのポリシーを設定</string>
+    <string name="label_low_power_trigger_level">カスタムトリガー残量</string>
+    <string name="desc_low_power_trigger_level">バッテリーセーバーへの</string>
+    <string name="title_battery_saver_general">一般設定</string>
+    <string name="title_battery_saver_display">画面＆明るさ</string>
+    <string name="title_battery_saver_power">電源＆パフォーマンス</string>
+    <string name="title_battery_saver_network">ネットワーク＆同期</string>
+    <string name="title_battery_saver_sound_sensors">サウンド＆センサー</string>
+    <string name="title_battery_saver_location">位置情報＆GPS</string>
+    <string name="action_reset_battery_saver">デフォルトにリセット</string>
     <string name="msg_battery_saver_reset_success">Battery saver constants reset successfully</string>
-    <string name="label_advertise_is_enabled">Advertise Enabled</string>
-    <string name="desc_advertise_is_enabled">Report to applications that battery saver is enabled.</string>
+    <string name="label_advertise_is_enabled">報告の有効</string>
+    <string name="desc_advertise_is_enabled">バッテリーセーバーが有効になっていることを他のアプリに報告します。</string>
     <string name="label_enable_datasaver">Data Saver</string>
-    <string name="desc_enable_datasaver">Enable Data Saver to restrict background data usage.</string>
-    <string name="label_enable_night_mode">Force Dark/Night Mode</string>
-    <string name="desc_enable_night_mode">Force dark theme when battery saver is activated.</string>
-    <string name="label_disable_launch_boost">Disable Launch Boost</string>
-    <string name="desc_disable_launch_boost">Reduce CPU boosting during app startup to save power.</string>
-    <string name="label_disable_vibration">Disable Vibration</string>
-    <string name="desc_disable_vibration">Disable haptic feedback and vibrations globally.</string>
-    <string name="label_disable_animation">Disable Animations</string>
-    <string name="desc_disable_animation">Turn off window and system animations.</string>
-    <string name="label_defer_full_backup">Defer Full Backup</string>
-    <string name="desc_defer_full_backup">Postpone full system backups until battery saver is turned off.</string>
-    <string name="label_defer_keyvalue_backup">Defer Key-Value Backup</string>
-    <string name="desc_defer_keyvalue_backup">Postpone key-value backups.</string>
-    <string name="label_enable_firewall">Enable Firewall</string>
-    <string name="desc_enable_firewall">Enable net firewall to restrict background networking.</string>
-    <string name="label_enable_brightness_adjustment">Enable Brightness Reduction</string>
-    <string name="desc_enable_brightness_adjustment">Allow lowering the display brightness limit when saver is active.</string>
-    <string name="label_adjust_brightness_factor">Brightness Adjustment Factor</string>
-    <string name="label_force_all_apps_standby">Force Standby</string>
-    <string name="desc_force_all_apps_standby">Put all apps into App Standby bucket when active.</string>
-    <string name="label_force_background_check">Force Background Check</string>
-    <string name="desc_force_background_check">Enforce strict background service restrictions.</string>
-    <string name="label_disable_optional_sensors">Disable Optional Sensors</string>
-    <string name="desc_disable_optional_sensors">Disable power-hungry optional sensors like proximity, gyro, etc.</string>
-    <string name="label_disable_aod">Disable Always-on Display</string>
-    <string name="desc_disable_aod">Turn off Ambient / Always-on display.</string>
-    <string name="label_enable_quick_doze">Enable Quick Doze</string>
-    <string name="desc_enable_quick_doze">Enter Doze sleep mode faster when the screen turns off.</string>
-    <string name="label_location_mode">GPS / Location Mode</string>
-    <string name="desc_location_mode">Restrict location requests while battery saver is on.</string>
+    <string name="desc_enable_datasaver">データセーバーを有効にして、バックグラウンドでのデータ使用を制限します。</string>
+    <string name="label_enable_night_mode">ダークモードにする</string>
+    <string name="desc_enable_night_mode">バッテリーセーバーをオンにしたときにダークモードにする。</string>
+    <string name="label_disable_launch_boost">ブースト起動を無効化</string>
+    <string name="desc_disable_launch_boost">アプリ起動時のCPUブーストを抑えて電力を節約します。</string>
+    <string name="label_disable_vibration">バイブレーションを無効化</string>
+    <string name="desc_disable_vibration">感触フィードバックとバイブレーションを全体的に無効化します。</string>
+    <string name="label_disable_animation">アニメーションの無効化</string>
+    <string name="desc_disable_animation">ウインドウとシステムのアニメーションをオフにします。</string>
+    <string name="label_defer_full_backup">フルバックアップを延期</string>
+    <string name="desc_defer_full_backup">バッテリーセーバーがオフになるまで、システム全体のバックアップを延期します。</string>
+    <string name="label_defer_keyvalue_backup">キーバリューバックアップを延期</string>
+    <string name="desc_defer_keyvalue_backup">キーバリューバックアップを延期します。</string>
+    <string name="label_enable_firewall">ファイアウォールを有効化</string>
+    <string name="desc_enable_firewall">バックグラウンドネットワークを制限するためにネットワークファイアウォールを有効にします。</string>
+    <string name="label_enable_brightness_adjustment">明るさ低減を有効化</string>
+    <string name="desc_enable_brightness_adjustment">バッテリーセーバーが有効なときにディスプレイの明るさの上限を下げることを許可します。</string>
+    <string name="label_adjust_brightness_factor">明るさ調整の係数</string>
+    <string name="label_force_all_apps_standby">強制スタンバイ</string>
+    <string name="desc_force_all_apps_standby">すべてのアクティブなアプリをスタンバイバケットに入れます。</string>
+    <string name="label_force_background_check">強制バックグラウンドチェック</string>
+    <string name="desc_force_background_check">厳格なバックグラウンドサービス制限を適用します。</string>
+    <string name="label_disable_optional_sensors">オプションセンサーを無効化</string>
+    <string name="desc_disable_optional_sensors">近接センサー、ジャイロセンサーなどの電力消費の大きいオプションセンサーを無効にします。</string>
+    <string name="label_disable_aod">常にディスプレイを表示を無効化</string>
+    <string name="desc_disable_aod">アンビエント / 常にディスプレイを表示をオフにします。</string>
+    <string name="label_enable_quick_doze">クイックDozeを有効化</string>
+    <string name="desc_enable_quick_doze">画面がオフになったときに、より早くDozeスリープモードに入ります。</string>
+    <string name="label_location_mode">GPS / 位置情報モード</string>
+    <string name="desc_location_mode">バッテリーセーバーがオンになっている間、位置情報の要求を制限します。</string>
     <string name="location_mode_no_change">No Change</string>
     <string name="location_mode_gps_disabled">GPS Disabled</string>
     <string name="location_mode_all_disabled_when_screen_off">All Disabled (Screen Off)</string>
     <string name="location_mode_foreground_only">Foreground Only</string>
     <string name="location_mode_throttle">Throttled</string>
-    <string name="label_soundtrigger_mode">Sound Trigger Mode</string>
-    <string name="desc_soundtrigger_mode">Restrict assistant hotword detection (e.g. \"Hey Google\").</string>
+    <string name="label_soundtrigger_mode">サウンドトリガーモード</string>
+    <string name="desc_soundtrigger_mode">アシスタントのホットワード検出(例：「OK Google」)を制限します。</string>
     <string name="soundtrigger_mode_allow">Allow</string>
     <string name="soundtrigger_mode_restrict">Restrict</string>
     <string name="soundtrigger_mode_critical">Critical Only</string>
@@ -1440,15 +1464,15 @@
     <string name="feat_notification_snoozing_title">通知スヌーズ</string>
     <string name="feat_notification_snoozing_desc">通知を再度表示する</string>
     <string name="about_desc_notification_snoozing">通知の「スヌーズ」ボタンを有効にし、通知を後で確認するために延期する際の間隔オプションとデフォルトの延期時間を構成します。</string>
-    <string name="instruction_section_notification_snoozing_title">How to use Notification Snoozing?</string>
-    <string name="instruction_section_notification_snoozing_desc">Once enabled, swipe down or slightly pull a notification to expose the snooze (clock) icon/ or long press or tap the snooze button if already visible. Tap it to reschedule. The available durations and the default snooze time can be customized inside the settings menu. Writes to secure settings and global settings properties.</string>
-    <string name="title_snooze_durations">Snooze Durations</string>
-    <string name="label_snooze_default">Default snooze time</string>
-    <string name="label_snooze_option_1">Option 1</string>
-    <string name="label_snooze_option_2">Option 2</string>
-    <string name="label_snooze_option_3">Option 3</string>
-    <string name="label_snooze_option_4">Option 4</string>
-    <string name="action_reset_snooze">Reset Snooze Options</string>
+    <string name="instruction_section_notification_snoozing_title">通知スヌーズの使い方</string>
+    <string name="instruction_section_notification_snoozing_desc">有効にすると、通知を下にスワイプするか、少し引っ張ってスヌーズ（時計）アイコンを表示します。または、スヌーズボタンが既に表示されている場合は、長押しまたはタップします。タップすると、スヌーズを再スケジュールできます。利用可能な期間とデフォルトのスヌーズ時間は、設定メニュー内でカスタマイズできます。セキュリティ設定とグローバル設定プロパティに書き込みます。</string>
+    <string name="title_snooze_durations">スヌーズ遅延</string>
+    <string name="label_snooze_default">デフォルトのスヌーズ時間</string>
+    <string name="label_snooze_option_1">オプション１</string>
+    <string name="label_snooze_option_2">オプション２</string>
+    <string name="label_snooze_option_3">オプション３</string>
+    <string name="label_snooze_option_4">オプション４</string>
+    <string name="action_reset_snooze">スヌーズ設定をリセット</string>
     <string name="msg_snooze_reset_success">Notification snooze options reset successfully</string>
     <string name="cat_interaction">Interaction</string>
     <string name="cat_interface">Interface</string>
@@ -1524,7 +1548,13 @@
     <string name="label_animator_duration_scale">Animator再生時間スケール</string>
     <string name="label_transition_animation_scale">トランジションアニメスケール</string>
     <string name="label_window_animation_scale">ウィンドウアニメスケール</string>
-    <string name="about_desc_text_animations">Adjust how your whole system looks and feels.\n\nChange the font scale and weight, the display scale (smallest width), and the animation speeds for windows, transitions and animators. You can also set the screen timeout and auto rotate.\n\nSwitch between Default and Glove mode profiles in one tap. Glove mode adjusts the UI scale and increases touch sensitivity so the screen responds better with gloves or screen protectors. A Quick Settings tile is available to toggle it quickly.\n\nSome settings may require advanced permissions or a device reboot for certain apps to reflect changes. Shizuku or root permission may be necessary for scale adjustments.</string>
+    <string name="about_desc_text_animations">システム全体の見た目と操作感を調整します。
+
+フォントのスケールと太さ、表示スケール（最小幅）、ウィンドウ、トランジション、アニメーターのアニメーション速度を変更できます。画面のタイムアウトと自動回転も設定できます。
+
+デフォルトと手袋モードのプロファイルをワンタップで切り替えます。手袋モードでは、UIスケールを調整し、タッチ感度を高めることで、手袋やスクリーンプロテクターを装着した状態でも画面の反応が良くなります。クイック設定タイルを使用して、すばやく切り替えることができます。
+
+一部の設定では、変更を反映させるために、特定のアプリで高度な権限またはデバイスの再起動が必要になる場合があります。スケールの調整には、Shizukuまたはroot権限が必要になる場合があります。</string>
     <string name="about_desc_screen_refresh_rate">Shizukuを使用して、画面のリフレッシュレートをカスタマイズできます。「固定」モードでは、最小リフレッシュレートと最大リフレッシュレートを同じ値に固定します。「可変」モードでは、最小値と最大値を個別に設定できます。「リセット」を選択すると、カスタマイズ設定が解除され、デバイスはシステムが管理するリフレッシュレート設定に戻ります。</string>
     <string name="refresh_rate_section_mode">モード</string>
     <string name="refresh_rate_section_values">リフレッシュレート</string>
@@ -1630,7 +1660,7 @@
     <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
     <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
-    <string name="wallpaper_album_art_link">Album art on wallpaper</string>
+    <string name="wallpaper_album_art_link">アルバムアートを壁紙にする</string>
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
     <string name="live_wallpaper_video_title">動画</string>
@@ -1653,17 +1683,17 @@
     <string name="shut_up_shortcut_created">%s のショートカットが作成されました</string>
     <string name="feat_disable_rotation_suggestion_title">画面回転提案を無効化</string>
     <string name="feat_disable_rotation_suggestion_desc">自動回転がオフのときは、回転ボタンを表示しない</string>
-    <string name="feat_pixel_searchbar_title">Pixel searchbar</string>
-    <string name="feat_pixel_searchbar_desc">Set Essentials as the default search provider for the home screen search bar in Pixel Launcher.</string>
+    <string name="feat_pixel_searchbar_title">検索バーの置き換え</string>
+    <string name="feat_pixel_searchbar_desc">Pixelランチャーの検索バーを任意のものに置き換えます。</string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
     <string name="shut_up_toast_active">App got shut up</string>
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
-    <string name="shut_up_tile_config_title">Quick settings tile</string>
+    <string name="shut_up_tile_config_title">クイック設定タイル</string>
     <string name="shut_up_toast_restored">Shut up features returned</string>
-    <string name="shut_up_custom_settings">Custom settings</string>
-    <string name="shut_up_custom_setting_add">Add setting</string>
-    <string name="shut_up_custom_setting_launch">On launch</string>
-    <string name="shut_up_custom_setting_restore">On restore</string>
+    <string name="shut_up_custom_settings">カスタム設定</string>
+    <string name="shut_up_custom_setting_add">設定を追加</string>
+    <string name="shut_up_custom_setting_launch">起動時</string>
+    <string name="shut_up_custom_setting_restore">復元時</string>
     <string name="shut_up_custom_setting_original">Original</string>
     <string name="shut_up_auto_archive_notif_title">自動フリーズ</string>
     <string name="shut_up_auto_archive_notif_text">%1$s will be archived in %2$d seconds</string>
@@ -1718,7 +1748,7 @@
     <string name="perm_external_control_label">control Essentials features</string>
     <string name="perm_external_control_desc">read, update and control Essentials features and settings</string>
     <string name="pixel_searchbar_settings_title">Pixel 検索バーカスタマイズ</string>
-    <string name="pixel_searchbar_style_empty">Empty (Default)</string>
+    <string name="pixel_searchbar_style_empty">空白</string>
     <string name="pixel_searchbar_style_date">日付</string>
     <string name="pixel_searchbar_background_pill_title">背景ピル</string>
     <string name="pixel_searchbar_background_pill_desc">枠の中に日付を表示する</string>
@@ -1768,13 +1798,13 @@
     <string name="label_wallpaper_hours">%1$d hours</string>
     <string name="label_wallpaper_a_few_minutes">a few minutes</string>
     <!-- In-App Translation Mode -->
-    <string name="settings_translations_section">Translations</string>
-    <string name="settings_translate_mode">Translation Mode</string>
-    <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
-    <string name="settings_translated_texts">Translated</string>
-    <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>
+    <string name="settings_translations_section">翻訳</string>
+    <string name="settings_translate_mode">翻訳モード</string>
+    <string name="settings_translate_mode_desc">任意のテキストを長押しして翻訳、コミュニティへ投稿します</string>
+    <string name="settings_translated_texts">翻訳済み</string>
+    <string name="settings_translated_texts_desc">%d 個の編集が保存済み — タップして送信または破棄</string>
     <string name="translation_submit">Submit</string>
-    <string name="translation_discard">Discard</string>
+    <string name="translation_discard">破棄</string>
     <string name="translation_menu_translate">Translate</string>
     <string name="translation_menu_view">View All</string>
     <string name="translation_menu_dismiss">Dismiss</string>
@@ -1794,12 +1824,44 @@
     <string name="translation_warning_point3_title">GitHub Pull Request</string>
     <string name="translation_warning_point3_desc">Submissions automatically create or update a dedicated pull request on GitHub under your account.</string>
     <string name="translation_warning_do_not_show">Do not show again</string>
-    <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>
-    <string name="label_shake_for_help">Shake for help</string>
-    <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
-    <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
-    <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>
-    <string name="about_desc_face_illumination">Helps face unlock recognize you in the dark.\n\nWhen the screen wakes up in low light, Essentials lights up the screen with a soft tinted glow so the front camera can see your face. You can set the ambient light threshold that decides when it kicks in, pick the light tint, and choose whether it illuminates automatically on wake-up or only when you trigger it.\n\nIt can also trigger the unlock for you. Accessibility permission is required.</string>
+    <string name="about_desc_duo">これは折りたたみません
+
+iPhone Duo スタイルのステータスインジケーターで、バッテリー、ネットワーク、メディアの状態などを、コンパクトで最小限のUIに表示します。理想的にはカメラの周りに配置され、さまざまなアイテムを表示したり、ジェスチャーで操作したりできます。
+
+折りたたみ式デバイスの場合、「カメラの自動検出」オプションが信頼できない場合はオフにし、Duo を内側と外側のカメラの位置に手動で合わせると、Essentials がレイアウトを記憶します。</string>
+    <string name="label_shake_for_help">シェイクしてヘルプ</string>
+    <string name="about_desc_island">カメラの切り欠きの周りに表示される、Android端末用のダイナミックアイランドです。
+
+通知（クイック返信機能付き）、アルバムアートとコントロール付きのメディア、通話、タイマーとストップウォッチ、アラーム、カレンダーイベント、ナビゲーション、進捗状況の更新、テザリングとネットワークステータス、接続済みデバイス、懐中電灯、サイレントモード、カフェイン、旅行情報、時刻とバッテリー残量など、ライブ情報をコンパクトで拡張可能な1つのスペースに集約します。
+
+サードパーティ製アプリはアイランドと連携して独自のライブコンテンツを表示でき、許可するアプリを選択できます。
+
+タップ、スワイプアップ、スライドなどの簡単なジェスチャーで音量、明るさなどを調整したり、独自のタップアクションを割り当てたりできます
+
+カメラの位置とサイズ（自動検出）、幅、配置、グロー、アウトライン、パルスシャドウなどのビジュアル、拡大サイズと丸み、表示時間、表示内容とタイミング、システムヘッドアップとステータスバーアイコンの非表示、ロック画面のプライバシーオプションなど、ほぼすべてをカスタマイズできます。
+
+Duoと組み合わせることで、単一の統合カメラエリアとして使用することもできます。</string>
+    <string name="about_desc_pocket_mode">スマートフォンがポケットやバッグに入っているときに、誤って触れてしまうのを防ぎます。
+
+近接センサーが覆われている場合、ポケットモードではブロック画面が表示され、誤って触れても何も起こりません。音量キーを押すと解除できます。近接センサーと光センサーを併用して精度を高めたり、トリガー遅延を追加したり、デバイスがロックされているときのみトリガーするように設定することもできます。
+
+トリガーすべきでないアプリを除外できます。デフォルトでは、ストリーミング中やゲーム中は動作しません。
+
+アクセシビリティ権限が必要です。センサーが搭載されていない一部のデバイスでは、有効にするとディープスリープが中断され、バッテリーの消耗が激しくなる場合があります。</string>
+    <string name="about_desc_flashlight">フラッシュライトをより細かく制御できます。
+
+明るさを調整したり、スムーズにフェードイン/フェードアウトしたり、音量キーで強度を変更したりできます。
+
+ステータスバーに明るさをリアルタイムで表示します。
+
+スマートフォンをポケットに入れたときに自動的にオフにしたり、長時間使用中に過熱を防ぐために明るさを下げたり、ディスプレイがオンの状態でも常にオフにしたりできます。
+
+明るさの制御には、一部のデバイスが備えていないハードウェアサポートが必要です。</string>
+    <string name="about_desc_face_illumination">暗い場所で顔認証によるロック解除を補助します。
+
+画面が暗い場所で起動すると、Essentialsは画面を柔らかな色合いで点灯させ、フロントカメラが顔を認識できるようにします。起動する周囲の明るさのしきい値を設定したり、光の色合いを選択したり、起動時に自動的に点灯させるか、トリガーしたときだけ点灯させるかを選択できます。
+
+ロック解除をトリガーすることもできます。アクセシビリティ権限が必要です。</string>
     <string name="about_desc_link_actions">Choose how links open instead of being stuck with one app.\n\nWhen you open a link, Essentials lets you pick between multiple apps to handle it, with the option to open it in a bubble, copy it, share it or shorten it and create a QR code.</string>
     <string name="about_desc_daily_wallpaper">Keep your wallpaper fresh with a daily curated wallpaper, or set a live wallpaper.\n\nPick your wallpaper, review and queue the next wallpaper before it is applied, and manage your live wallpaper from one place.</string>
     <string name="about_desc_watch">Integrations between your phone and your Wear OS watch.\n\nInstall the Essentials companion on your watch to sync notifications and calls, lock your phone from the watch, customize the watchface and complications, sync sound mode and location status, install an eSIM and turn on wireless debugging remotely.</string>
@@ -1808,121 +1870,159 @@
     <string name="about_desc_wireless_display_certification">Shows the hidden wireless display certification options in Android\'s developer settings.\n\nThese options expose extra Wi-Fi display (Miracast) settings for testing and troubleshooting casting.</string>
     <string name="about_desc_sim_names">Rename the carrier display name shown for your active SIM cards.\n\nUseful to tell SIMs apart or to replace a carrier name you do not like. Requires advanced permissions such as Shizuku or root.</string>
     <string name="about_desc_watch_esim_install">Install an eSIM on your Pixel Watch even in regions where it is not officially supported.\n\nExperimental. It relies on a hidden screen in the Pixel Watch app that may change, and installation success cannot be confirmed here.</string>
-    <string name="about_desc_sync_sound_mode">Automatically keeps your watch sound mode in sync with your phone.\n\nWhen you switch your phone between sound, vibrate and silent, your watch follows.</string>
-    <string name="about_desc_sync_location_reached">Sends your Are we there yet status to your watch.\n\nThe status is shown in the device tile so you can see how close you are to your destination right from your wrist.</string>
-    <string name="about_desc_lock_from_watch">Lock your phone remotely from your watch.\n\nHandy if you left your phone somewhere and want to secure it right away.</string>
-    <string name="about_desc_watch_controls">Customize the controls shown on your watch.\n\nChoose which actions are available so the watch shows only what you need.</string>
-    <string name="about_desc_watchface">Customize the Essentials watchface on your Wear OS watch.\n\nChange its look and settings from your phone.</string>
-    <string name="about_desc_complications">Customize the complication widgets shown on your watchface.\n\nChoose which info appears and where, such as flashlight status or other glance items.</string>
-    <string name="about_desc_notification_sync">Sync notifications between your phone and your watch.\n\nThis is only used for the launcher and is not a full notification mirror.</string>
-    <string name="about_desc_call_sync">Sync call status between your phone and your watch.\n\nThis is only used for the launcher and is not a full call handler.</string>
+    <string name="about_desc_sync_sound_mode">スマートウォッチのサイレントモードをスマートフォンと自動的に同期させます。
+
+スマートフォンのサウンド、バイブレーション、サイレントモードを切り替えると、スマートウォッチもそれに合わせて切り替わります。</string>
+    <string name="about_desc_sync_location_reached">「まだ着かないの？」ステータスを時計に送信します。
+
+ステータスはデバイスのタイルに表示されるので、手首から目的地までの距離を確認できます。</string>
+    <string name="about_desc_lock_from_watch">スマートウォッチからスマートフォンを遠隔ロックできます。
+
+スマートフォンをどこかに置き忘れて、すぐに安全に保管したい場合に便利です。</string>
+    <string name="about_desc_watch_controls">ウォッチに表示されるコントロールをカスタマイズします。
+
+必要な操作だけを表示するように、利用可能な操作を選択します。</string>
+    <string name="about_desc_watchface">Wear OS ウォッチの Essentials ウォッチフェイスをカスタマイズします。
+
+スマートフォンから外観と設定を変更します。</string>
+    <string name="about_desc_complications">ウォッチフェイスに表示されるコンプリケーションウィジェットをカスタマイズします。
+
+懐中電灯の状態やその他の一目で確認できる項目など、表示する情報とその場所を選択します。</string>
+    <string name="about_desc_notification_sync">スマートフォンとスマートウォッチ間で通知を同期します。
+
+これはランチャーでのみ使用され、完全な通知ミラーではありません。</string>
+    <string name="about_desc_call_sync">スマートフォンとスマートウォッチ間で通話ステータスを同期します。
+
+これはランチャーでのみ使用され、完全な通話ハンドラーではありません。</string>
     <string name="about_desc_mono_audio_tile">Quick Settings tile to toggle mono audio.\n\nMono audio plays the same sound in both ears, which helps when using a single earbud or if you have hearing difficulty in one ear.</string>
-    <string name="about_desc_back_gesture">Fine tune the system back gesture.\n\nAdjust the edge widths for the left and right gesture areas and set up per-app back gesture behavior. Requires secure settings permission.</string>
-    <string name="island_calendar_compact_time_title">Compact time</string>
-    <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
-    <string name="feat_aod_wallpaper_compat_title">Compatibility mode</string>
-    <string name="feat_aod_wallpaper_compat_info_why">Some devices, especially on One UI, pause app animations while the always-on display is showing and skip drawing app windows. This can leave the AOD wallpaper half transparent or invisible, or stuck on screen after waking the device.</string>
-    <string name="feat_aod_wallpaper_compat_info_what">Compatibility mode turns off the fade animations of the wallpaper. The wallpaper appears at full strength right away, disappears instantly when the screen wakes, and image changes are applied without a crossfade. Turn it on only if the wallpaper looks faded, never shows, or stays after waking.</string>
-    <string name="feat_circle_to_search_gesture_hide_on_shade">Disable on statusbar expansion</string>
-    <string name="island_themed_app_icons_title">Use themed app icons</string>
-    <string name="island_time_day_suffix_title">Show date suffix</string>
-    <string name="island_time_tap_opens_clock_title">Tap to open clock</string>
-    <string name="diy_cts_method_title">Trigger method</string>
+    <string name="about_desc_back_gesture">システムの戻るジェスチャーを微調整します。
+
+左右のジェスチャー領域の端の幅を調整し、アプリごとの戻るジェスチャーの動作を設定します。セキュリティ設定の権限が必要です。</string>
+    <string name="island_calendar_compact_time_title">時間をコンパクトに表示</string>
+    <string name="island_calendar_hide_now_title">「現在」を非表示</string>
+    <string name="feat_aod_wallpaper_compat_title">互換モード</string>
+    <string name="feat_aod_wallpaper_compat_info_why">一部のデバイス、特にOne UIでは、常時表示ディスプレイが表示されている間、アプリのアニメーションが一時停止し、アプリウィンドウの描画がスキップされます。これにより、AODの壁紙が半透明になったり、見えなくなったり、デバイスのスリープ解除後に画面に表示されたままになることがあります。</string>
+    <string name="feat_aod_wallpaper_compat_info_what">互換モードでは、壁紙のフェードアニメーションがオフになります。壁紙はすぐにフルスクリーンで表示され、画面がスリープ解除されるとすぐに消え、画像の変更はクロスフェードなしに適用されます。壁紙がフェードしているように見える場合、まったく表示されない場合、またはスリープ解除後も残っている場合にのみオンにしてください。</string>
+    <string name="feat_circle_to_search_gesture_hide_on_shade">ステータスバーの拡張を無効化</string>
+    <string name="island_themed_app_icons_title">テーマ付きアプリのアイコンを使用</string>
+    <string name="island_time_day_suffix_title">日付の接尾辞を表示</string>
+    <string name="island_time_tap_opens_clock_title">タップして時計を開く</string>
+    <string name="diy_cts_method_title">トリガー方法</string>
     <string name="diy_cts_method_accessibility">Accessibility</string>
     <string name="diy_cts_method_shizuku">Shizuku / Root</string>
-    <string name="island_media_use_art_color_title">Advertise album art color</string>
-    <string name="island_media_player_style_title">Player style</string>
-    <string name="island_hide_media_in_owner_app_title">Hide media player inside the app</string>
-    <string name="island_show_on_update_title">Periodically show on updates</string>
-    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_media_use_art_color_title">アルバムアートの色を使用</string>
+    <string name="island_media_player_style_title">プレイヤーのスタイル</string>
+    <string name="island_hide_media_in_owner_app_title">アプリ内のメディアプレイヤーを非表示</string>
+    <string name="island_show_on_update_title">アップデート時に定期的に表示</string>
+    <string name="island_launcher_mode_title">ランチャー</string>
     <string name="island_mode_default">Default</string>
     <string name="island_launcher_mode_hide">Hide in launcher</string>
     <string name="island_launcher_mode_only">Only in launcher</string>
-    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_title">画面回転</string>
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_provider_chip_title">Show as a chip</string>
-    <string name="island_tap_to_open_expanded_title">Tap to open when expanded</string>
-    <string name="island_statusbar_aware_width_title">Statusbar aware width</string>
-    <string name="debug_ui_margin_overlay_title">Debug UI margin overlay</string>
-    <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
-    <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
-    <string name="island_neural_expressive_always_title">Always show on expansion</string>
-    <string name="island_glow_intensity_title">Glow intensity</string>
-    <string name="island_glow_size_title">Glow size</string>
-    <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="island_tap_to_open_expanded_title">展開時にタップして開く</string>
+    <string name="island_statusbar_aware_width_title">ステータスバー対応の幅</string>
+    <string name="debug_ui_margin_overlay_title">UIの位置をオーバーレイする</string>
+    <string name="island_statusbar_ignore_notifications_title">通知を無視</string>
+    <string name="island_neural_expressive_title">展開時は Neural Expressive アニメーション</string>
+    <string name="island_neural_expressive_always_title">エクスパンションを常に表示</string>
+    <string name="island_glow_intensity_title">グロー強度</string>
+    <string name="island_glow_size_title">グローの大きさ</string>
+    <string name="duo_match_island_colors_title">Island の色と一致させる</string>
     <string name="duo_adaptive_contrast_title">アダプティブコントラスト</string>
     <string name="duo_adaptive_contrast_info">Duoリングは通常、システムのライト/ダークテーマに従うため、背後のアプリに紛れることがあります。アダプティブコントラストは、リングの背後に実際にあるものに合わせて明暗を選びます。\n\nAndroidはナビゲーションバーと同様に、その領域の平均の明るさだけを測定します。スクリーンショットは撮らず、画面の内容がアプリに渡ることもありません。\n\nAndroid 12以降と、Shizuku、Porter、またはroot(Dhizukuは不可)が必要です。更新は最大1秒に1回で、画面オフ中は停止し、Duoの輪郭線がオンの間は効果がありません。</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
-    <string name="settings_reset_all_info_title">Reset Essentials data</string>
-    <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
-    <string name="island_prefer_still_title">Prefer still island</string>
-    <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Pulse for alerts</string>
-    <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
-    <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
-    <string name="island_dismiss_direction_title">Dismiss swipe</string>
-    <string name="island_dismiss_direction_horizontal">Horizontal</string>
-    <string name="island_dismiss_direction_down">Down</string>
-    <string name="island_media_bubble_title">Show as a bubble</string>
-    <string name="island_media_bubble_fill_art_title">Fill album art</string>
+    <string name="settings_reset_all_info_title">Essentials のデータを削除</string>
+    <string name="settings_reset_all_info_desc">Essentials のすべての設定とデータを初期状態にリセットします。システム設定、権限、およびセキュリティ設定など、Essentials がデバイス上で変更した内容は元に戻されません。</string>
+    <string name="island_prefer_still_title">静止画の Island を優先</string>
+    <string name="island_prefer_still_info">数秒間操作がないとアイランドのアニメーションが停止し、ディスプレイのリフレッシュレートを下げてバッテリーを節約します。メディアビジュアライザー、秒単位のカウンター、その他のループアニメーションは、アイランドを再度操作するまで一時停止します。</string>
+    <string name="island_pulse_shadow_title">アラート時に周りを発色</string>
+    <string name="island_statusbar_aware_width_info">すべてのデバイスで動作するとは限りません。PixelやAOSPに近いステータスバーを持つデバイスで最適に動作します。</string>
+    <string name="island_statusbar_aware_width_info_tip">これらのデバイスでも、ステータスバーに表示されるアイコンの数を減らして、アイランドにスペースを確保してみてください。</string>
+    <string name="island_dismiss_direction_title">スワイプして閉じる</string>
+    <string name="island_dismiss_direction_horizontal">横</string>
+    <string name="island_dismiss_direction_down">下</string>
+    <string name="island_media_bubble_title">バブルに表示</string>
+    <string name="island_media_bubble_fill_art_title">アルバムアートで塗りつぶす</string>
     <string name="island_media_keep_expanded_title">展開したままにする</string>
-    <string name="island_transparency_title">Island transparency</string>
-    <string name="island_transparency_intensity_title">Transparency intensity</string>
-    <string name="island_backdrop_blur_title">Backdrop blur</string>
-    <string name="island_backdrop_blur_incompatible_chip">Device is reporting incompatible</string>
+    <string name="island_transparency_title">Island の透明度</string>
+    <string name="island_transparency_intensity_title">透明度の強度</string>
+    <string name="island_backdrop_blur_title">バックドロップぼかし</string>
+    <string name="island_backdrop_blur_incompatible_chip">デバイスは互換性がないと報告しています</string>
     <string name="island_backdrop_blur_unavailable_os">Backdrop blur needs Android 12 or newer. This device runs an older version, so the system can\'t blur what is behind the island.</string>
-    <string name="island_backdrop_blur_unavailable_disabled">Your system currently has window blur turned off. This usually happens when Battery Saver is on, when \"Disable window blurs\" is enabled in Developer options, or when the device doesn\'t support it. This option unlocks automatically once window blur is back on.</string>
+    <string name="island_backdrop_blur_unavailable_disabled">現在、システムでウィンドウのぼかしがオフになっています。これは通常、バッテリーセーバーがオンの場合、開発者向けオプションで「ウィンドウのぼかしを無効にする」が有効になっている場合、またはデバイスがサポートしていない場合に発生します。ウィンドウのぼかしが再びオンになると、このオプションは自動的にロック解除されます。</string>
     <string name="island_backdrop_blur_unavailable_api">This device\'s system doesn\'t expose the blur feature the island needs for backdrop blur, so it can\'t be enabled here.</string>
     <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
     <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
-    <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_backdrop_blur_radius_title">ぼかす量</string>
     <string name="island_blur_check_os">Android 12 以降</string>
     <string name="island_blur_check_api">システムのぼかし機能が利用可能</string>
     <string name="island_blur_check_window">システムのウィンドウぼかしがオン</string>
     <string name="island_blur_check_power">バッテリーセーバーがオフ</string>
     <string name="island_blur_check_layer">アイランドのぼかしレイヤーが描画されている</string>
-    <string name="what_is_this">What is this?</string>
+    <string name="what_is_this">これは何？</string>
     <string name="label_feature_designed_by">Designed by</string>
-    <string name="label_how_to_use">How to use</string>
-    <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
-    <string name="island_section_interactions">Interactions</string>
-    <string name="island_section_gestures">Gestures</string>
-    <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape</string>
-    <string name="island_section_attachments">Attachments</string>
-    <string name="island_attachments_title">Allow app attachments</string>
-    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
-    <string name="island_provider_attachments_title">Allow attachments</string>
-    <string name="island_section_experimental">Experimental</string>
-    <string name="island_padding_around_title">Padding around</string>
-    <string name="island_notif_lock_hidden_title">Hidden</string>
-    <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
-    <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
+    <string name="label_how_to_use">使い方</string>
+    <string name="shut_up_how_to_use">1. 権限プロンプトから「安全な設定の書き込み」と「使用状況」へのアクセスを許可します。アプリをフリーズするにはShizukuが必要です。
+
+2. 「アプリを選択」をタップし、開発者向けオプション、デバッグ、アクセシビリティがオンになっていると実行できないアプリ（銀行アプリや決済アプリなど）を選択します。
+
+3. アプリをタップして、非表示にする項目を選択します。開発者向けオプション、USBデバッグ、ワイヤレスデバッグ、アクセシビリティサービスです。アプリを終了した後にフリーズさせる「自動フリーズ」と、キーボードに戻す「キーボードを復元」をオンにすることもできます。
+
+4. 各アプリの「ショートカットを作成」をタップし、ホーム画面に追加します。アプリは常にこのショートカットから開き、通常のアイコンからは開かないようにしてください。そうすることで、アプリの起動前に設定がオフになり、設定を確認できます。
+
+5. アプリを終了すると、Shut-Up!は復元遅延時間まで待機し、通知を表示します。通知をタップすると、すべてがオンに戻ります。設定を自動的に復元したい場合は、「復元モード」を「自動」に設定してください
+
+ヒント：ワイヤレスデバッグがオフになっている場合、Shizukuが動作しなくなる可能性があるため、Shizukuの再起動を試みてください。キーボードオプションを使用して復元するキーボードを選択するか、スキップのままにしてください。自動フリーズでは、通知がカウントダウンし、今すぐフリーズするか中止するかを選択できます。</string>
+    <string name="island_section_interactions">インタラクション</string>
+    <string name="island_section_gestures">ジェスチャー</string>
+    <string name="island_section_expanded">展開時の Island</string>
+    <string name="island_section_landscape">横画面</string>
+    <string name="island_section_attachments">アタッチメント</string>
+    <string name="island_attachments_title">アプリのアタッチメントを許可</string>
+    <string name="island_attachments_info">接続されたアプリが、展開されたアイランドの下に添付された図形内に、メディアプレーヤーの下に同期された歌詞などの追加コンテンツを表示できるようにします。すべてのアプリの添付ファイルを非表示にするには、これをオフにします。また、アイランドオプションで個々のアプリの添付ファイルをオフにすることもできます。</string>
+    <string name="island_provider_attachments_title">アタッチメントを許可</string>
+    <string name="island_section_experimental">実験的機能</string>
+    <string name="island_padding_around_title">パディング</string>
+    <string name="island_notif_lock_hidden_title">非表示</string>
+    <string name="text_snippets_how_to_use">1. テキストスニペットをオンにし、アクセシビリティ権限を付与して、ショートカットがどのアプリでも展開できるようにします。
+
+2. トリガープレフィックスを選択します:;: @@ またはスペース。
+
+3. + ボタンをタップしてスニペットを追加します。スペースなしでキーワードと、展開後のテキストを入力します。
+
+4. プレフィックスの後にキーワードを入力します。例: brb と入力すると展開されます。スペースプレフィックスの場合は、キーワードを入力してスペースキーを押します。
+
+ヒント: キーワードは単語の先頭でのみ展開されるため、URL や時刻はそのままです。パスワードフィールドは常に無視されます。一部のアプリではテキスト置換が許可されていないため、スニペットは展開されません。</string>
+    <string name="island_navigation_hide_while_driving_title">運転中は非表示</string>
     <string name="island_action_open_label">Open Island</string>
-    <string name="tile_accessibility">Accessibility</string>
+    <string name="tile_accessibility">ユーザー補助</string>
     <string name="tile_accessibility_on">Services on</string>
     <string name="tile_accessibility_off">Services off</string>
-    <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
+    <string name="about_desc_accessibility_tile">ワンタップで全てのアクセシビリティサービスをオフにし、もう一度タップしてオンに戻します。
+
+アクセシビリティサービスが有効になっている間、動作しないアプリに便利です。</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_gesture_hints_title">ジェスチャーヒントを表示</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
-    <string name="diy_action_location_on">Turn On Location</string>
-    <string name="diy_action_location_off">Turn Off Location</string>
-    <string name="diy_action_location_toggle">Toggle Location</string>
+    <string name="diy_action_location_on">位置情報をオンにする</string>
+    <string name="diy_action_location_off">位置情報をオフにする</string>
+    <string name="diy_action_location_toggle">位置情報を切り替える</string>
     <string name="island_reorder_hide_line">Drag below to hide</string>
     <string name="island_show_starlink_title">Starlink</string>
     <string name="island_starlink_desc">Shows dish status while connected to a Starlink network</string>
-    <string name="island_starlink_compact_title">Show in compact island</string>
-    <string name="island_starlink_speeds_title">Show speeds in compact mode</string>
-    <string name="island_starlink_speed_mode_title">Speed to show</string>
-    <string name="island_starlink_speed_up">Up</string>
-    <string name="island_starlink_speed_combined">Combined</string>
+    <string name="island_starlink_compact_title">コンパクト Island に表示する</string>
+    <string name="island_starlink_speeds_title">コンパクトモードで速度を表示する</string>
+    <string name="island_starlink_speed_mode_title">速度の表示</string>
+    <string name="island_starlink_speed_up">上</string>
+    <string name="island_starlink_speed_combined">複合</string>
     <string name="island_starlink_unit_title">Unit</string>
     <string name="island_starlink_hide_unit_title">Hide unit</string>
-    <string name="island_starlink_hide_arrow_title">Hide arrow</string>
+    <string name="island_starlink_hide_arrow_title">矢印を非表示</string>
     <string name="island_starlink_searching">Searching</string>
     <string name="island_starlink_booting">Booting</string>
     <string name="island_starlink_obstructed">Obstructed</string>
@@ -1933,18 +2033,19 @@
     <string name="island_starlink_alert_mast">Mast not vertical</string>
     <string name="island_starlink_alert_ethernet">Slow ethernet</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
-    <string name="island_persistent_order_title">Persistent ordering</string>
-    <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
-    <string name="island_calendar_icon_only_title">Icon only</string>
-    <string name="config_share_row_title">Share my config</string>
-    <string name="config_share_action_share">Share</string>
+    <string name="island_persistent_order_title">永続的な順序付け</string>
+    <string name="island_persistent_order_info">このモードでは、最適なバランスのためにアイテムを移動するのではなく、島のアイテムの順序を優先します。
+これにより、予期しない間隔が生じる場合があります。</string>
+    <string name="island_timeout_after_marquee_title">テキストのスクロールが終わるまで待つ</string>
+    <string name="island_calendar_icon_only_title">アイコンのみ</string>
+    <string name="config_share_row_title">自分の設定を共有</string>
+    <string name="config_share_action_share">共有</string>
     <string name="config_share_action_import">Import</string>
-    <string name="config_share_save_file">Save to file</string>
+    <string name="config_share_save_file">ファイルに保存</string>
     <string name="config_share_saved">Config saved</string>
     <string name="config_share_failed">Couldn\'t share config</string>
-    <string name="config_share_sheet_title">Share config</string>
-    <string name="config_share_sheet_desc">Pick what to include. App lists, pairings and private data are never shared.</string>
+    <string name="config_share_sheet_title">設定を共有</string>
+    <string name="config_share_sheet_desc">含める項目を選択してください。アプリリスト、ペアリング、プライベートデータは共有されません。</string>
     <string name="config_share_section_placement">Placement</string>
     <string name="config_share_section_visuals">Visuals</string>
     <string name="config_share_section_plugins">Plugins</string>
@@ -2013,14 +2114,14 @@
     <string name="diy_import_needs_setup">Personal details like locations, devices, networks, calendars or tags aren\'t shared. It will be imported disabled, set them up first.</string>
     <string name="diy_import_risky">This automation changes system settings. Only import it if you trust the source.</string>
     <string name="diy_import_error_conflict">You already have this kind of shortcut or all its slots are used</string>
-    <string name="diy_action_dark_theme_on">Turn On Dark Theme</string>
-    <string name="diy_action_dark_theme_off">Turn Off Dark Theme</string>
-    <string name="diy_action_dark_theme_toggle">Toggle Dark Theme</string>
-    <string name="diy_action_show_taps_on">Turn On Show Taps</string>
-    <string name="diy_action_show_taps_off">Turn Off Show Taps</string>
-    <string name="diy_action_show_taps_toggle">Toggle Show Taps</string>
-    <string name="island_camera_gap_toggle_title">Camera gap</string>
-    <string name="island_starlink_status_color_title">Status colors</string>
+    <string name="diy_action_dark_theme_on">ダークモードをオンにする</string>
+    <string name="diy_action_dark_theme_off">ダークモードをオフにする</string>
+    <string name="diy_action_dark_theme_toggle">ダークモードを切り替える</string>
+    <string name="diy_action_show_taps_on">タップを表示をオンにする</string>
+    <string name="diy_action_show_taps_off">タップを表示をオフにする</string>
+    <string name="diy_action_show_taps_toggle">タップを表示を切り替える</string>
+    <string name="island_camera_gap_toggle_title">カメラギャップ</string>
+    <string name="island_starlink_status_color_title">ステータスカラー</string>
     <string name="island_starlink_offline">Offline</string>
     <string name="tour_toolbar">Long press the toolbar to customize it</string>
     <string name="tour_feature_item">Long press any feature or category to favorite it or learn more</string>
@@ -2028,26 +2129,26 @@
     <string name="tour_bug_report_fab">Something not right? Report a bug from here</string>
     <string name="tour_help_fab">Use this anytime for help</string>
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
-    <string name="action_reset_tour">Reset tour</string>
+    <string name="action_reset_tour">ツアーをリセット</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">UI デザイン</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
     <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
+    <string name="feat_app_ops_desc">各アプリの実行可能な操作を制御します</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
-    <string name="app_ops_apps_page">Apps</string>
-    <string name="app_ops_ops_page">Operations</string>
-    <string name="app_ops_system_apps">System apps</string>
+    <string name="app_ops_apps_page">アプリ</string>
+    <string name="app_ops_ops_page">制御</string>
+    <string name="app_ops_system_apps">システムアプリ</string>
     <string name="app_ops_scanning">Reading app ops…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
     <string name="app_ops_changed_count">%1$d changed</string>
     <string name="app_ops_add_app">Add app</string>
     <string name="app_ops_section_used">Used or changed</string>
-    <string name="app_ops_section_other">Other operations</string>
+    <string name="app_ops_section_other">他の制御</string>
     <string name="app_ops_last_used">Used %1$s ago</string>
     <string name="app_ops_uid_mode">UID mode</string>
     <string name="app_ops_change_mode">Change mode</string>
@@ -2056,17 +2157,17 @@
     <string name="app_ops_mode_ignore">Ignore</string>
     <string name="app_ops_mode_deny">Deny</string>
     <string name="app_ops_mode_default">Default</string>
-    <string name="app_ops_reset_app">Reset all</string>
+    <string name="app_ops_reset_app">すべてリセット</string>
     <string name="app_ops_reset_done">App ops reset to defaults</string>
     <string name="app_ops_reset_failed">Couldn\'t reset app ops</string>
     <string name="app_ops_set_failed">Couldn\'t change %1$s</string>
-    <string name="app_ops_shell_required">App Ops needs Shizuku or root to read and change what apps are allowed to do.</string>
+    <string name="app_ops_shell_required">App Opsは、アプリに許可されている操作を読み取り、変更するためにShizukuまたはroot権限が必要です。</string>
     <string name="app_ops_system_app">System app</string>
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
-    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="setting_show_whats_new_title">何が追加されたかを表示する</string>
+    <string name="feat_stay_on_weak_wifi_title">Wi-Fiが弱くても待つ</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">充電中はアニメーションを続ける</string>
@@ -2082,47 +2183,47 @@
     <string name="label_sort">並べ替え</string>
     <string name="app_sort_name">名前</string>
     <string name="app_sort_install_time">インストール日時</string>
-    <string name="island_peek_width_title">Peek width</string>
-    <string name="island_brief_event_count_title">Calendar events</string>
-    <string name="duo_outline_title">Outline</string>
-    <string name="duo_outline_thickness_title">Outline thickness</string>
-    <string name="duo_outline_opacity_title">Outline opacity</string>
-    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
-    <string name="feat_media_chip_title">Media chip</string>
-    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
-    <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
-    <string name="media_chip_new_track">New track</string>
+    <string name="island_peek_width_title">ピークの幅</string>
+    <string name="island_brief_event_count_title">カレンダーイベント</string>
+    <string name="duo_outline_title">アウトライン</string>
+    <string name="duo_outline_thickness_title">アウトラインの太さ</string>
+    <string name="duo_outline_opacity_title">アウトラインの不透明度</string>
+    <string name="feat_live_updates_desc">ステータスバーチップにあなたの情報を表示します</string>
+    <string name="feat_media_chip_title">メディアチップ</string>
+    <string name="feat_media_chip_desc">メディア再生時にシステムチップにアプリとトラックを表示</string>
+    <string name="about_desc_media_chip">メディアの開始、変更、または再開時に、アプリのアイコンとトラックが表示されたシステムチップを表示します。これは非常に厳密なシステムポップアップに基づいて構築された実験的な機能であるため、文言は固定されており、デバイスやAndroidのバージョンによって動作が異なる場合があります。Shizukuが必要です。</string>
+    <string name="media_chip_new_track">新しいトラック</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>
-    <string name="media_chip_undo">Undo</string>
-    <string name="live_updates_enable_title">Enable Live updates</string>
-    <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
-    <string name="live_updates_battery_always_title">Always show</string>
+    <string name="media_chip_undo">元に戻す</string>
+    <string name="live_updates_enable_title">ライブアップデートを有効にする</string>
+    <string name="live_updates_promotion_blocked_title">システム設定でライブアップデートを許可する</string>
+    <string name="live_updates_battery_always_title">常に表示</string>
     <string name="live_updates_battery_until_full">%1$s until full</string>
-    <string name="live_updates_media_chip_title">Chip text</string>
-    <string name="live_updates_media_chip_song">Song</string>
-    <string name="live_updates_media_chip_artist">Artist</string>
-    <string name="live_updates_media_like_title">Replace previous with like</string>
-    <string name="live_updates_temporary_duration_title">Show changes for</string>
-    <string name="live_updates_seconds">%1$ds</string>
-    <string name="live_updates_calendar_lead_title">Show before start</string>
-    <string name="live_updates_any_time">Any time</string>
-    <string name="live_updates_sound_mode_keep_title">Keep showing while active</string>
-    <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
-    <string name="live_updates_media_chip_liked">Liked</string>
-    <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
-    <string name="live_updates_marquee_title">Scroll long chip text</string>
-    <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
+    <string name="live_updates_media_chip_title">チップテキスト</string>
+    <string name="live_updates_media_chip_song">曲名</string>
+    <string name="live_updates_media_chip_artist">アーティスト</string>
+    <string name="live_updates_media_like_title">前のものをいいねに置き換える</string>
+    <string name="live_updates_temporary_duration_title">切り替わる間隔</string>
+    <string name="live_updates_seconds">%1$d秒</string>
+    <string name="live_updates_calendar_lead_title">表示するタイミング</string>
+    <string name="live_updates_any_time">いつでも</string>
+    <string name="live_updates_sound_mode_keep_title">アクティブな間表示し続ける</string>
+    <string name="live_updates_starlink_speed_chip_title">チップに速度を表示する</string>
+    <string name="live_updates_media_chip_liked">いいね</string>
+    <string name="live_updates_starlink_only_offline_title">オフラインのときのみ表示</string>
+    <string name="live_updates_marquee_title">長いチップテキストをスクロール</string>
+    <string name="hide_clock_on_launcher_title">ランチャーでは時計を非表示</string>
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
-    <string name="action_copy_link">Copy link</string>
-    <string name="action_set_value">Set value</string>
+    <string name="action_copy_link">リンクをコピー</string>
+    <string name="action_set_value">値を設定</string>
     <string name="face_unlock_button_position_title">Button position</string>
-    <string name="duo_outline_color_title">Outline color</string>
+    <string name="duo_outline_color_title">アウトラインの色</string>
     <string name="duo_outline_color_auto">Auto</string>
-    <string name="duo_outline_color_dark">Dark</string>
-    <string name="duo_outline_color_light">Light</string>
+    <string name="duo_outline_color_dark">ダーク</string>
+    <string name="duo_outline_color_light">ライト</string>
     <string name="media_output_this_phone">This phone</string>
     <string name="media_output_wired">Wired</string>
     <string name="settings_play_services_missing_title">Google Play services unavailable</string>
@@ -2138,7 +2239,7 @@
     <string name="island_brief_app_search_title">ブリーフを下にスワイプしてアプリを検索</string>
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">アプリを検索</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">テキストのスクロール速度</string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">ウォッチアプリの更新</string>
     <string name="wear_update_action">ウォッチを更新</string>
@@ -2158,10 +2259,10 @@
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
-    <string name="island_notif_expand_apps_title">Always expand for</string>
-    <string name="diy_action_external_app">External app</string>
-    <string name="diy_external_shortcut">Shortcut</string>
-    <string name="diy_external_broadcast">Broadcast</string>
+    <string name="island_notif_expand_apps_title">常に展開するアプリ</string>
+    <string name="diy_action_external_app">アプリ拡張</string>
+    <string name="diy_external_shortcut">ショートカット</string>
+    <string name="diy_external_broadcast">ブロードキャスト</string>
     <string name="diy_external_broadcast_action">Intent action</string>
     <string name="diy_external_broadcast_package">Package name (optional)</string>
     <string name="diy_external_broadcast_class">Class name (optional)</string>
@@ -2179,8 +2280,8 @@
     <string name="diy_external_extra_type_uri">URI</string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
-    <string name="diy_action_clear_recents">Clear recents</string>
-    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="diy_action_clear_recents">履歴をクリア</string>
+    <string name="setting_force_mobile_layout_title">モバイルレイアウトを強制する</string>
     <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
     <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
@@ -2192,9 +2293,9 @@
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
     <string name="island_live_order_priority">Priority</string>
-    <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
-    <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
-    <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
+    <string name="diy_action_bluetooth_on">Bluetoothをオンにする</string>
+    <string name="diy_action_bluetooth_off">Bluetoothをオフにする</string>
+    <string name="diy_action_bluetooth_toggle">Bluetoothを切り替える</string>
     <string name="island_shadow_title">Island shadow</string>
     <string name="island_shadow_blur_title">Blur</string>
     <string name="island_shadow_spread_title">Spread</string>
@@ -2240,8 +2341,8 @@
     <string name="island_notif_filter_mode_include">Only selected</string>
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
-    <string name="island_secondary_bubble_title">Secondary bubbles</string>
-    <string name="island_section_notch">Notch</string>
+    <string name="island_secondary_bubble_title">セカンダリバブル</string>
+    <string name="island_section_notch">ノッチ</string>
     <string name="flavor_title">Flavor</string>
     <string name="flavor_full">Full</string>
     <string name="flavor_default_desc">Island and Duo are no longer included in Essentials. Please install the Island app.</string>

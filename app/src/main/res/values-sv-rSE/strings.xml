@@ -458,8 +458,8 @@
     <string name="search_no_results">Inga resultat för \"%1$s\"</string>
     <string name="search_results_title">Sökresultat</string>
     <string name="requires_following_permissions">%1$s kräver följande behörigheter</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
-    <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
+    <string name="setting_enable_unsupported_features_title">Aktivera icke-stödda funktioner</string>
+    <string name="setting_enable_unsupported_features_desc">Visa OEM-specifika eller förlegade funktioner som normalt är dolda.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
     <string name="unsupported_features_confirm">Enable anyway</string>
@@ -531,8 +531,8 @@
     <string name="feat_freeze_desc">Inaktivera appar som används sällan</string>
     <string name="feat_watermark_title">Vattenstämpel</string>
     <string name="feat_watermark_desc">Lägg till EXIF-data och logotyper till foton</string>
-    <string name="feat_daily_wallpaper_title">Wallpaper</string>
-    <string name="feat_daily_wallpaper_desc">Daily curated handpicked wallpaper</string>
+    <string name="feat_daily_wallpaper_title">Bakgrund</string>
+    <string name="feat_daily_wallpaper_desc">Daglig kuraterad och live bakgrund</string>
     <string name="label_wallpaper_apply">Apply Wallpaper</string>
     <string name="label_wallpaper_by">Photo by</string>
     <string name="label_wallpaper_applied">Wallpaper applied successfully</string>
@@ -1210,7 +1210,7 @@
     <string name="instruction_section_freeze_desc">Pausa och håll dig borta från app-distraktioner samtidigt som du sparar lite ström och förhindrar att appar körs i bakgrunden. Lämplig för appar som används sällan. \n\nRekommenderas inte för några kommunikationstjänster eftersom de inte kommer att meddela dig i en nödsituation om du inte låser upp dem. \n\nRekommenderas starkt att inte frysa systemappar eftersom de kan leda till systeminstabilitet. Fortsätt med försiktighet, du blev varnad. \n\nInspirerad av Hail &lt;3</string>
     <string name="instruction_section_security_title">Är applås och skärmlåst säkerhet verkligen säkert?</string>
     <string name="instruction_section_security_desc">Absolut inte. \n\nAlla applikationer från tredje part kan inte till 100 % störa vanliga enhetsinteraktioner och till och med applåset är bara en överlagring ovanför valda appar för att förhindra interaktion med dem. Det finns lösningar och det är inte idiotsäkert. \n\nDetsamma gäller den skärmlåsta säkerhetsfunktionen som upptäcker någon som försöker interagera med nätverksplattorna som av någon anledning fortfarande är tillgängliga för alla på Pixels. Så om de försöker tillräckligt hårt kanske de fortfarande kan ändra dem och speciellt om du har lagt till en QS-bricka för flygläge, kan den här appen inte förhindra interaktioner med den. \n\nDessa funktioner är gjorda precis som experiment för lätt användning och skulle aldrig rekommendera lika starka säkerhets- och integritetslösningar. \n\nSäkra alternativ:\n - Applås: Privat utrymme och Säker mapp på Pixels och Samsung\n - Förhindra åtkomst till mobila nätverk: Se till att ditt stöldskydd och offline/avstängning för att hitta min enhet är på. Du kan också titta på Graphene OS.</string>
-    <string name="instruction_section_battery_saver_title">How does Power and Battery settings work?</string>
+    <string name="instruction_section_battery_saver_title">Hur fungerar Energi och Batteri inställningar? </string>
     <string name="instruction_section_battery_saver_desc">These settings directly override Android\'s internal Battery Saver policy constants (specifically the global settings table property: battery_saver_constants).\n\nWhen Android activates battery saver mode, it reads these keys to determine which system features should be restricted (such as lowering screen brightness, disabling AOD, restricting GPS location access, or putting applications to sleep).\n\nIf you modify these values, your custom battery saver policy will take effect the next time Battery Saver is turned on. You can reset to defaults at any time using the button at the bottom of the screen. WRITE_SECURE_SETTINGS permission is required to write these system configurations.</string>
     <string name="about_desc_power_battery">Fine-tune Android\'s internal Battery Saver constants policy. Customize behavior such as brightness limit, location throttling, vibration toggle, background sync deferrals, and sensor states when battery saver is turned on.</string>
     <string name="instruction_section_lighting_title">Aviseringsbelysning fungerar inte</string>
@@ -1377,8 +1377,8 @@
     <string name="feat_sync_location_reached_desc">To be shown in device tile</string>
     <string name="perm_watch_write_secure_title">Watch Secure Settings</string>
     <string name="perm_watch_write_secure_desc">Requires secure settings write permission on your Watch. Grant it using the ADB command below.</string>
-    <string name="feat_power_battery_title">Power and battery</string>
-    <string name="feat_power_battery_desc">Configure the power saving policies</string>
+    <string name="feat_power_battery_title">Energi och batteri</string>
+    <string name="feat_power_battery_desc">Optimera energiförbrukningen</string>
     <string name="label_low_power_trigger_level">Custom trigger level</string>
     <string name="desc_low_power_trigger_level">for power saving</string>
     <string name="title_battery_saver_general">General Settings</string>
@@ -1768,8 +1768,8 @@
     <string name="label_wallpaper_hours">%1$d hours</string>
     <string name="label_wallpaper_a_few_minutes">a few minutes</string>
     <!-- In-App Translation Mode -->
-    <string name="settings_translations_section">Translations</string>
-    <string name="settings_translate_mode">Translation Mode</string>
+    <string name="settings_translations_section">Översättningar</string>
+    <string name="settings_translate_mode">Översättningsläge</string>
     <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
     <string name="settings_translated_texts">Translated</string>
     <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>

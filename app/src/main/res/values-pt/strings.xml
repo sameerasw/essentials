@@ -532,7 +532,7 @@
     <string name="watermark_border_width">Largura da borda</string>
     <string name="watermark_border_corners">Arredondamento dos cantos</string>
     <string name="watermark_color_section">Cor</string>
-    <string name="watermark_logo_section">Logo</string>
+    <string name="watermark_logo_section">Logotipo</string>
     <string name="watermark_logo_show">Mostrar logo</string>
     <string name="watermark_logo_size">Tamanho do logo</string>
     <string name="watermark_edit_texts">Editar textos de marca d\'água</string>

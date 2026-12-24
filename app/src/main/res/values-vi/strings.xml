@@ -672,7 +672,7 @@
     <!-- Tabs -->
     <string name="tab_freeze">Đông cứng</string>
     <string name="tab_freeze_title">Đóng băng ứng dụng</string>
-    <string name="tab_diy">DIY</string>
+    <string name="tab_diy">tự làm lấy</string>
     <string name="tab_apps">Ứng dụng</string>
     <string name="tab_freeze_subtitle">Ứng dụng bị vô hiệu hóa</string>
     <string name="tab_diy_subtitle">Tự làm</string>
@@ -1192,7 +1192,7 @@ Cần có quyền ghi cài đặt bảo mật để bật hoặc tắt tính nă
     <string name="location_reached_open_maps">Mở Bản đồ</string>
     <string name="location_reached_fsi_title">Quyền báo động toàn màn hình</string>
     <string name="location_reached_fsi_desc">Cần thiết để đánh thức thiết bị của bạn khi đến nơi. Nhấn để cấp.</string>
-    <string name="location_reached_dist_m">%1$d m</string>
+    <string name="location_reached_dist_m">%1$d tôi</string>
     <string name="location_reached_dist_km">%1$.1f km</string>
     <string name="location_reached_service_title">Đang di chuyển đến %1$s</string>
     <string name="location_reached_service_remaining">%1$s còn lại (%2$d%%)</string>

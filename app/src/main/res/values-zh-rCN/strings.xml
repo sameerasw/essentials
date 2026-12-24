@@ -17,7 +17,7 @@
     <string name="label_app_info">应用信息</string>
 
     <string name="label_customization">自定义</string>
-    <string name="label_beta">BETA</string>
+    <string name="label_beta">测试版</string>
     <string name="shut_up_attempt_shizuku_restart">尝试重启 Shizuku</string>
     <string name="shut_up_shizuku_restart_warning_title">Shizuku 重启警告</string>
     <string name="shut_up_shizuku_restart_warning_message">由于切换过无线调试，Shizuku 服务可能没有自动启动，导致冻结功能无法使用。建议同时开启「尝试重启 Shizuku」</string>
@@ -37,7 +37,7 @@
     <string name="check_pre_releases_label">检查预发布版本</string>
     <string name="check_pre_releases_desc">可能不稳定</string>
     <string name="label_default_tab">默认标签页</string>
-    <string name="label_toolbar">Customize toolbar</string>
+    <string name="label_toolbar">自定义工具栏</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -46,8 +46,8 @@
     <string name="header_greeting_name">Hello %1$s!</string>
     <string name="label_your_name">Your name</string>
     <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
-    <string name="modes_active_count">%1$d active</string>
+    <string name="tab_modes">模式</string>
+    <string name="modes_active_count">%1$d 个已启用</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Modes need Android 15 or newer</string>
     <string name="action_new_mode">New mode</string>
@@ -77,8 +77,10 @@
     <string name="mode_linked_to">Linked to %1$s</string>
     <string name="mode_owned">Essentials mode</string>
     <string name="tab_modes_desc">Turn Essentials and system modes into routines</string>
-    <string name="about_desc_tab_modes">Modes build on Android\'s own Modes, the ones you see in Quick Settings and Settings.\n\nWhile a mode is on, Essentials can switch features and system settings on or off, freeze apps by tag or category, run your own actions and start an Are we there yet? trip. Everything is put back when the mode ends.\n\nModes can turn on by themselves from a schedule, calendar events or your working location, Wi-Fi, Bluetooth, a place, charging or Android Auto. You can also link existing system modes like Bedtime.</string>
-    <string name="how_to_use_tab_modes">Tap + to create a mode or link a system mode. Open a mode to choose what turns it on and what it changes. Use the switch to turn it on or off yourself.</string>
+    <string name="about_desc_tab_modes">「模式」是基於 Android 內建的模式功能所打造，也就是你在「快速設定」與「設定」中看到的功能。
+當模式開啟時，Essentials 可以自動開關特定功能與系統設定、依標籤或類別凍結應用程式、執行自訂動作，並啟動「我們到了嗎？」行程。當模式結束時，所有設定都會恢復原狀。
+模式可以根據排程、日曆活動或你的工作地點、Wi-Fi、藍牙、特定位置、充電狀態或 Android Auto 自動開啟。你也可以連結現有的系統模式（例如「就寢時間」）。</string>
+    <string name="how_to_use_tab_modes">點擊「+」以建立新模式或連結系統模式。點開模式即可設定觸發條件與要變更的項目，也可透過開關手動開啟或關閉。</string>
     <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
     <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
@@ -117,11 +119,11 @@
     <string name="flashlight_options_title">闪光灯选项</string>
     <string name="flashlight_options_desc">调整渐隐及其他设置</string>
     <string name="setting_pitch_black_theme_title">纯黑主题</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
-    <string name="app_color_variant_neutral">Neutral</string>
+    <string name="setting_app_color_title">应用颜色</string>
+    <string name="setting_use_system_font_title">使用系统字体</string>
+    <string name="app_color_variant_soft">柔和</string>
+    <string name="app_color_variant_bright">明亮</string>
+    <string name="app_color_variant_neutral">中性</string>
     <string name="setting_pitch_black_theme_desc">深色模式下使用纯黑背景</string>
     <string name="settings_section_haptic">触觉反馈</string>
     <string name="button_remap_section_long_press">重映射长按</string>
@@ -203,7 +205,7 @@
     <string name="perm_notif_policy_title">勿扰模式访问权限</string>
     <string name="perm_notif_policy_desc">在响铃、振动和静音模式之间循环切换所需</string>
     <string name="caffeinate_timeout_1h">1 小时</string>
-    <string name="caffeinate_timeout_infinity">∞</string>
+    <string name="caffeinate_timeout_infinity">无限时间</string>
     <string name="caffeinate_starting_in">%1$d 秒后开始…</string>
     <string name="caffeinate_remaining">剩余 %1$s</string>
     <string name="caffeinate_live_channel_desc">Caffeinate 的常驻通知</string>
@@ -327,8 +329,8 @@
     <string name="tile_bubbles">气泡</string>
     <string name="tile_sensitive_content">敏感内容</string>
     <string name="tile_tap_to_wake">点按唤醒</string>
-    <string name="tile_aod">AOD</string>
-    <string name="tile_caffeinate">Caffeinate</string>
+    <string name="tile_aod">屏幕常亮AOD</string>
+    <string name="tile_caffeinate">Caffeinate（屏幕保持唤醒）</string>
     <string name="tile_sound_mode">声音模式</string>
     <string name="tile_notification_lighting">通知灯光</string>
     <string name="tile_dynamic_night_light">动态夜灯</string>
@@ -548,7 +550,7 @@
     <string name="require_double_tap_desc">用于熄屏</string>
     <string name="feat_statusbar_icons_title">状态栏图标</string>
     <string name="feat_statusbar_icons_desc">控制状态栏图标的可见性</string>
-    <string name="feat_caffeinate_title">Caffeinate</string>
+    <string name="feat_caffeinate_title">保持唤醒</string>
     <string name="feat_caffeinate_desc">保持屏幕唤醒</string>
     <string name="feat_maps_power_saving_title">地图省电模式</string>
     <string name="feat_maps_power_saving_desc">适用于任何 Android 设备</string>
@@ -579,7 +581,7 @@
     <string name="feat_link_actions_title">链接操作</string>
     <string name="feat_link_actions_desc">使用多个应用处理链接</string>
     <string name="feat_flashlight_title">闪光灯</string>
-    <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
+    <string name="feat_flashlight_desc">改进手电筒行为</string>
     <string name="label_restore_mode">恢复模式</string>
     <string name="feat_snooze_notifications_title">暂停系统通知</string>
     <string name="feat_snooze_notifications_desc">暂停常驻通知</string>
@@ -615,7 +617,7 @@
     <string name="label_wallpaper_auto_update">自动更新</string>
     <string name="label_wallpaper_auto_update_desc">按后台计划每天检查两次新壁纸</string>
     <string name="label_clear_custom_videos">清除自定义视频</string>
-    <string name="feat_always_on_display_title">Always on Display</string>
+    <string name="feat_always_on_display_title">息屏显示</string>
     <string name="feat_always_on_display_desc">熄屏时显示时间和信息</string>
     <string name="feat_calendar_sync_title">日历同步</string>
     <string name="feat_calendar_sync_desc">将手机日历同步到手表</string>
@@ -703,9 +705,9 @@
     <string name="search_qs_sensitive_desc">在锁屏上隐藏通知详情</string>
     <string name="search_qs_wake_title">点按唤醒</string>
     <string name="search_qs_wake_desc">双击唤醒控制</string>
-    <string name="search_qs_aod_title">AOD</string>
+    <string name="search_qs_aod_title">屏幕常亮AOD</string>
     <string name="search_qs_aod_desc">Always On Display 开关</string>
-    <string name="search_qs_caffeinate_title">Caffeinate</string>
+    <string name="search_qs_caffeinate_title">Caffeinate（屏幕保持唤醒）</string>
     <string name="search_qs_caffeinate_desc">保持屏幕唤醒开关</string>
     <string name="search_qs_sound_title">声音模式</string>
     <string name="search_qs_sound_desc">循环切换声音模式（响铃/振动/静音）</string>
@@ -906,7 +908,7 @@
     <string name="unit_minute">1 分钟</string>
     <string name="unit_minutes">%d 分钟</string>
     <string name="action_restart_systemui">重启 SystemUI</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">移除系统管理员权限</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">结束并重启 SystemUI 进程以立即应用某些更改</string>
     <string name="tile_restart_systemui">SystemUI 重启</string>
@@ -924,10 +926,10 @@
     <string name="about_desc_essentials_on_display">Essentials 息屏显示会在播放音乐且播放内容变化时，在锁屏上显示 Now Playing 浮层。\n\n如果你的设备不支持在 AOD 上叠加浮层，你可以选择在 Android 设置中添加的 Ambience 屏保作为充电时的替代方案。</string>
     <string name="about_desc_notification_lighting">通知灯光会在你收到通知时添加美丽的边缘灯光效果。\n\n你可以自定义动画样式、颜色和行为。即使熄屏（取决于 OEM）或显示在当前应用之上也能工作。从给定的控件中选择应用、通知优先级或触发行为。如果你的 OEM 不支持在 AOD 之上叠加浮层，请使用下方找到的 Ambient display 选项。</string>
     <string name="about_desc_screen_off_widget">轻点透明的可调整大小的小部件即可轻松关闭屏幕，不会在主屏幕上添加图标或任何杂乱内容。</string>
-    <string name="about_desc_statusbar_icons">Take full control over your status bar.\n\nHide individual icons like WiFi, Bluetooth, or cellular data, hide all system or notification icons at once, or only hide system icons while the device is locked. Smart visibility can hide mobile data automatically when WiFi is connected or in certain modes.\n\nYou can also show seconds in the clock, change its position or hide it, show the battery percentage, hide the camera and microphone chips, or hide the entire status bar. Some advanced flags need Shizuku or Root.\n\nThese are AOSP controls, so your device OS might not respect all of them.</string>
+    <string name="about_desc_statusbar_icons">完全控制您的状态栏图标。\n\n隐藏特定图标如WiFi、蓝牙或蜂窝数据，保持状态栏整洁。您还可以使用一些智能控制自定义时钟格式和电池指示器。这些是可用的AOSP控件列表，因此您的设备操作系统可能不会尊重所有控件。</string>
     <string name="about_desc_caffeinate">Caffeinate 可防止屏幕自动关闭。\n\n在特定时间内或无限期保持屏幕唤醒。在阅读长文章或参考食谱时非常有用。</string>
     <string name="about_desc_maps_power_saving">在受支持的 Android 设备上，使用极简纯黑背景的 Google 地图省电模式覆盖在锁屏上显示。开始导航会话，关闭屏幕再重新打开。</string>
-    <string name="about_desc_flashlight_pulse">Pulse the flashlight when you receive a notification.\n\nOn devices with hardware support for flashlight dimming, the pulse is smoothly animated.</string>
+    <string name="about_desc_flashlight_pulse">收到通知时脉冲闪光灯。\n\n对于硬件支持闪光灯调光的设备，脉冲将平滑动画。</string>
     <string name="about_desc_snooze_notifications">暂停默认情况下无法修改的烦人常驻系统通知。\n\n请等待通知到达，然后进入此功能，其中会列出其通知渠道。选择它即可从下次开始暂停。\n\n任何已暂停的通知仍然可以在 Android 的通知历史中访问。</string>
     <string name="about_desc_quick_settings_tiles">向快捷设置面板添加自定义磁贴。\n\n长按其中任意一个以了解其功能。</string>
     <string name="about_desc_button_remap">重映射硬件按键以执行不同的操作和快捷方式。\n\n自定义在特定条件下长按音量键时发生的行为。\n\n某些行为（如熄屏触发或闪光灯控制）可能取决于 OEM 的实现，可能无法在所有设备上按预期工作。某些情况可以通过 Shizuku 权限解决，但由于实现方式不同，可能无法提供相同的体验。</string>
@@ -972,7 +974,7 @@
     <string name="about_desc_bubbles">启用或禁用浮动通知气泡。\n\n快速切换对话气泡的系统级设置。</string>
     <string name="about_desc_sensitive_content">在锁屏上隐藏敏感内容。\n\n切换设备锁定时通知内容显示还是隐藏。</string>
     <string name="about_desc_tap_to_wake">切换点按唤醒功能。\n\n启用或禁用轻点屏幕唤醒屏幕的功能。</string>
-    <string name="about_desc_aod">Control the Always On Display from one place. Turn it on or off, and quickly check the time, notifications and other info at a glance while the screen is off.\n\nYou can also force it to turn off when there are no notifications, and show your wallpaper behind the clock using an overlay.\n\nWriting secure settings permission is required to toggle it, and accessibility is needed for the force turn off option.</string>
+    <string name="about_desc_aod">切换始终显示。\n\n快速启用或禁用始终显示以快速查看信息。</string>
     <string name="about_desc_notification_glance">根据通知自动控制你的 Always On Display。当所选应用收到消息或提醒时，AOD 将保持开启，直到你清除通知，确保你不会错过重要信息，同时在无提醒时也不会浪费电池。</string>
     <string name="about_desc_mono_audio">将音频通道合并为单声道。\n\n使用单个耳塞或出于无障碍目的时非常有用。</string>
     <string name="about_desc_flashlight_tile">切换闪光灯。\n\n长按可打开亮度调节控制，这可能需要硬件实现，某些设备可能不支持。</string>
@@ -1041,9 +1043,9 @@
     <string name="diy_action_wifi_off">关闭 WiFi</string>
     <string name="diy_action_cellular_on">打开蜂窝数据</string>
     <string name="diy_action_cellular_off">关闭蜂窝数据</string>
-    <string name="diy_action_location_on">Turn On Location</string>
-    <string name="diy_action_location_off">Turn Off Location</string>
-    <string name="diy_action_location_toggle">Toggle Location</string>
+    <string name="diy_action_location_on">打开定位</string>
+    <string name="diy_action_location_off">关闭定位</string>
+    <string name="diy_action_location_toggle">切换定位</string>
     <string name="diy_action_auto_brightness_on">开启自动亮度</string>
     <string name="diy_action_auto_brightness_off">关闭自动亮度</string>
     <string name="diy_action_freeze_apps">冻结应用</string>
@@ -1699,8 +1701,8 @@
     <string name="cat_privacy">隐私</string>
     <string name="cat_utils">实用工具</string>
     <string name="label_kbd_abc">ABC</string>
-    <string name="label_kbd_symbols">?#/</string>
-    <string name="label_kaomoji">Kaomoji</string>
+    <string name="label_kbd_symbols">\?#/</string>
+    <string name="label_kaomoji">颜文字</string>
     <string name="kaomoji_cat_joy">开心</string>
     <string name="kaomoji_cat_love">爱意</string>
     <string name="kaomoji_cat_embarassment">尴尬</string>
@@ -1764,7 +1766,7 @@
     <string name="label_animator_duration_scale">动画器时长缩放</string>
     <string name="label_transition_animation_scale">过渡动画缩放</string>
     <string name="label_window_animation_scale">窗口动画缩放</string>
-    <string name="about_desc_text_animations">Adjust how your whole system looks and feels.\n\nChange the font scale and weight, the display scale (smallest width), and the animation speeds for windows, transitions and animators. You can also set the screen timeout and auto rotate.\n\nSwitch between Default and Glove mode profiles in one tap. Glove mode adjusts the UI scale and increases touch sensitivity so the screen responds better with gloves or screen protectors. A Quick Settings tile is available to toggle it quickly.\n\nSome settings may require advanced permissions or a device reboot for certain apps to reflect changes. Shizuku or root permission may be necessary for scale adjustments.</string>
+    <string name="about_desc_text_animations">调整系统范围的字体缩放、粗细和动画速度。请注意，某些设置可能需要高级权限或设备重启才能让某些应用反映更改。\n\n缩放调整可能需要额外的shizuku或root权限</string>
     <string name="about_desc_screen_refresh_rate">使用 Shizuku 设置自定义屏幕刷新率。固定模式将最小和峰值刷新率都锁定为一个值，而范围模式允许你定义单独的最小值和峰值。重置会清除自定义覆盖并返回系统管理的刷新行为。</string>
     <string name="refresh_rate_section_mode">模式</string>
     <string name="refresh_rate_section_values">刷新率</string>
@@ -1958,7 +1960,7 @@
     <string name="about_desc_live_wallpaper">将你喜爱的视频设置为主屏幕壁纸。选择在解锁时触发动画，或仅在屏幕开启时触发，以获得动态体验。</string>
 
     <!-- Shut-Up! Feature -->
-    <string name="feat_shut_up_title">Shut-Up!</string>
+    <string name="feat_shut_up_title">闭嘴!</string>
     <string name="feat_shut_up_desc">我知道我在做什么</string>
     <string name="shut_up_description">Shut-Up! 会绕过应用限制，并在你启动敏感应用时动态隐藏开发者选项、无障碍和调试功能。\n\n使用自定义快捷方式确保设置在被应用启动前已隐藏。</string>
     <string name="shut_up_select_apps_title">选择应用</string>
@@ -2185,7 +2187,7 @@
     <string name="watch_call_sync_title">同步通话</string>
     <string name="watch_call_sync_desc">从手表同步和控制通话</string>
     <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>
-    <string name="label_shake_for_help">Shake for help</string>
+    <string name="label_shake_for_help">摇晃设备以获取帮助</string>
     <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
     <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
     <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>
@@ -2216,14 +2218,14 @@
     <string name="feat_circle_to_search_gesture_hide_on_shade">Disable on statusbar expansion</string>
     <string name="island_themed_app_icons_title">Use themed app icons</string>
     <string name="island_time_day_suffix_title">Show date suffix</string>
-    <string name="island_time_tap_opens_clock_title">Tap to open clock</string>
+    <string name="island_time_tap_opens_clock_title">点击时打开系统时钟</string>
     <string name="diy_cts_method_title">Trigger method</string>
     <string name="diy_cts_method_accessibility">Accessibility</string>
     <string name="diy_cts_method_shizuku">Shizuku / Root</string>
     <string name="island_media_use_art_color_title">Advertise album art color</string>
     <string name="island_media_player_style_title">Player style</string>
     <string name="island_hide_media_in_owner_app_title">Hide media player inside the app</string>
-    <string name="island_show_on_update_title">Periodically show on updates</string>
+    <string name="island_show_on_update_title">定期顯示更新</string>
     <string name="island_launcher_mode_title">Launcher</string>
     <string name="island_mode_default">Default</string>
     <string name="island_launcher_mode_hide">Hide in launcher</string>
@@ -2231,23 +2233,23 @@
     <string name="island_rotation_mode_title">Rotation</string>
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
-    <string name="island_provider_chip_title">Show as a chip</string>
+    <string name="island_provider_chip_title">顯示為小卡片</string>
     <string name="island_tap_to_open_expanded_title">Tap to open when expanded</string>
     <string name="island_statusbar_aware_width_title">Statusbar aware width</string>
-    <string name="debug_ui_margin_overlay_title">Debug UI margin overlay</string>
+    <string name="debug_ui_margin_overlay_title">調試 UI 邊距疊加層</string>
     <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
     <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_glow_intensity_title">Glow intensity</string>
     <string name="island_glow_size_title">Glow size</string>
-    <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_match_island_colors_title">同步動態島顏色</string>
     <string name="duo_adaptive_contrast_title">自适应对比度</string>
     <string name="duo_adaptive_contrast_info">Duo 圆环通常跟随系统的浅色或深色主题,因此可能与后方应用融为一体。自适应对比度会根据圆环后方的实际内容选择浅色或深色。\n\nAndroid 只测量该区域的平均亮度,与导航栏的做法相同。不会截屏,屏幕内容也不会传给应用。\n\n需要 Android 12 或更高版本,以及 Shizuku、Porter 或 Root(不支持 Dhizuku)。每秒最多更新一次,息屏时暂停,开启 Duo 轮廓时不生效。</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
-    <string name="settings_reset_all_info_title">Reset Essentials data</string>
-    <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
+    <string name="settings_reset_all_info_title">重置Essentials的数据</string>
+    <string name="settings_reset_all_info_desc">将所有Essentials设置和数据重置为全新状态。系统设置、权限以及Essentials在设备上更改的任何内容（例如安全设置）不会恢复原状。</string>
     <string name="island_prefer_still_title">Prefer still island</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
     <string name="island_pulse_shadow_title">Pulse for alerts</string>
@@ -2274,11 +2276,11 @@
     <string name="island_blur_check_window">系统窗口模糊已开启</string>
     <string name="island_blur_check_power">省电模式已关闭</string>
     <string name="island_blur_check_layer">灵动岛模糊图层正在绘制</string>
-    <string name="what_is_this">What is this?</string>
+    <string name="what_is_this">这是什么？</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
-    <string name="island_section_interactions">Interactions</string>
+    <string name="island_section_interactions">交互手势</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
     <string name="island_section_landscape">Landscape</string>
@@ -2400,12 +2402,12 @@
     <string name="diy_import_needs_setup">Personal details like locations, devices, networks, calendars or tags aren\'t shared. It will be imported disabled, set them up first.</string>
     <string name="diy_import_risky">This automation changes system settings. Only import it if you trust the source.</string>
     <string name="diy_import_error_conflict">You already have this kind of shortcut or all its slots are used</string>
-    <string name="diy_action_dark_theme_on">Turn On Dark Theme</string>
-    <string name="diy_action_dark_theme_off">Turn Off Dark Theme</string>
-    <string name="diy_action_dark_theme_toggle">Toggle Dark Theme</string>
-    <string name="diy_action_show_taps_on">Turn On Show Taps</string>
-    <string name="diy_action_show_taps_off">Turn Off Show Taps</string>
-    <string name="diy_action_show_taps_toggle">Toggle Show Taps</string>
+    <string name="diy_action_dark_theme_on">打开深色模式</string>
+    <string name="diy_action_dark_theme_off">关闭深色模式</string>
+    <string name="diy_action_dark_theme_toggle">切换深色模式</string>
+    <string name="diy_action_show_taps_on">打开点击显示</string>
+    <string name="diy_action_show_taps_off">关闭点击显示</string>
+    <string name="diy_action_show_taps_toggle">切换点击显示</string>
     <string name="island_camera_gap_toggle_title">Camera gap</string>
     <string name="island_starlink_status_color_title">Status colors</string>
     <string name="island_starlink_offline">Offline</string>
@@ -2417,14 +2419,14 @@
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
     <string name="action_reset_tour">Reset tour</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">UI 设计</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
-    <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
+    <string name="feat_app_ops_title">App 权限</string>
+    <string name="feat_app_ops_desc">控制各个应用的允许权限</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
     <string name="app_ops_apps_page">Apps</string>
     <string name="app_ops_ops_page">Operations</string>
@@ -2545,7 +2547,7 @@
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
-    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="island_notif_expand_apps_title">始终展开的应用</string>
     <string name="diy_action_external_app">External app</string>
     <string name="diy_external_shortcut">Shortcut</string>
     <string name="diy_external_broadcast">Broadcast</string>
@@ -2627,8 +2629,8 @@
     <string name="island_notif_filter_mode_include">Only selected</string>
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
-    <string name="island_secondary_bubble_title">Secondary bubbles</string>
-    <string name="island_section_notch">Notch</string>
+    <string name="island_secondary_bubble_title">次级气泡（消息环）</string>
+    <string name="island_section_notch">刘海</string>
     <string name="flavor_title">Flavor</string>
     <string name="flavor_full">Full</string>
     <string name="flavor_default_desc">Island and Duo are no longer included in Essentials. Please install the Island app.</string>

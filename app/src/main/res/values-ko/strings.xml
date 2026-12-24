@@ -317,7 +317,7 @@
     <string name="dns_preset_google_hostname">dns.google</string>
     <string name="dns_preset_cloudflare">클라우드플레어 DNS</string>
     <string name="dns_preset_cloudflare_hostname">1dot1dot1dot1.cloudflare-dns.com</string>
-    <string name="dns_preset_quad9">Quad9 DNS</string>
+    <string name="dns_preset_quad9">쿼드9 DNS</string>
     <string name="dns_preset_quad9_hostname">dns.quad9.net</string>
     <string name="dns_preset_cleanbrowsing">클린브라우징</string>
     <string name="dns_preset_cleanbrowsing_hostname">성인 필터-dns.cleanbrowsing.org</string>
@@ -630,7 +630,7 @@
     <string name="search_freeze_delay_title">앱 정지 지연</string>
     <string name="search_freeze_delay_desc">잠금 후 앱 정지 지연</string>
     <!-- Permissions metadata -->
-    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_shizuku_title">시즈쿠</string>
     <string name="perm_shizuku_desc">고급 명령에 필요합니다. Play 스토어에서 Shizuku를 설치하세요.</string>
     <string name="perm_shizuku_install_action">Shizuku 설치</string>
     <string name="perm_shizuku_grant_title">권한 부여</string>

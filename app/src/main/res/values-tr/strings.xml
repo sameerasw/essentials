@@ -120,7 +120,7 @@
     <string name="like_song_settings_desc">Bu özellik, o anda oynatılan medyayı algılamak ve benzer eylemi tetiklemek için bildirim erişimi gerektirir. Lütfen aşağıdan etkinleştirin.</string>
     <string name="like_song_toast_enabled">Tost mesajını göster</string>
     <string name="like_song_aod_overlay_title">AOD\'de kaplamayı göster</string>
-    <string name="feat_essentials_on_display_title">Essentials On Display</string>
+    <string name="feat_essentials_on_display_title">Essentials Açık Ekran</string>
     <string name="feat_essentials_on_display_desc">AOD ile ilgili medya ve bilgilere göz atın</string>
     <string name="essentials_on_display_docked_mode_title">Yerleşik mod</string>
     <string name="essentials_on_display_docked_mode_desc">Zaman aşımı yok</string>
