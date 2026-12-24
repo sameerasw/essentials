@@ -1,5 +1,7 @@
 package com.sameerasw.essentials.island
 
+import com.sameerasw.island.model.IslandPlugin
+import com.sameerasw.essentials.BuildConfig
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -82,12 +84,15 @@ class EssentialsExtras(private val app: Context) : IslandExtras {
         override fun showInCallScreen() = CallControlUtil.showInCallScreen(app)
     }
 
-    override fun plugins() = listOf(ConsciousGatePlugin(), CaffeinatePlugin(), TravelPlugin())
+    override fun plugins(): List<IslandPlugin> =
+        if (BuildConfig.BUILT_IN_ISLAND) listOf(ConsciousGatePlugin(), CaffeinatePlugin(), TravelPlugin()) else emptyList()
 
     override fun batteryDetails(context: Context) = Intent(context, BatteryDetailsActivity::class.java)
 
     override fun linkUrl(path: List<String>) = IslandSettingLinks.url(path)
 
     @Composable
-    override fun Settings(slot: SettingsSlot) = IslandExtraSettings(slot)
+    override fun Settings(slot: SettingsSlot) {
+        if (BuildConfig.BUILT_IN_ISLAND) IslandExtraSettings(slot)
+    }
 }

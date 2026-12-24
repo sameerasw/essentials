@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials
 
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.ui.features.liveupdates.LiveUpdatesSettingsUI
 import com.sameerasw.essentials.ui.features.mediachip.MediaChipSettingsUI
@@ -1398,7 +1399,7 @@ private fun FeatureSettingsContent(
                             }
 
                             in IslandSettingLinks.featureIds -> {
-                                IslandFeaturePage(featureId, viewModel, highlightSetting)
+                                if (BuildConfig.BUILT_IN_ISLAND) IslandFeaturePage(featureId, viewModel, highlightSetting)
                             }
 
                             "Status glance" -> {

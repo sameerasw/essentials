@@ -18,6 +18,7 @@ import com.sameerasw.island.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_NOTCH_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_SUB_PAGE_IDS
 import com.sameerasw.island.ui.features.display.ISLAND_VISUALS_FEATURE_ID
 import android.content.Context
 import android.content.Intent
@@ -3522,4 +3523,7 @@ object FeatureRegistry {
                 ) = viewModel.toggleLockdownMode()
             },
         ).filter { it.id != "Link shorteners" || BuildConfig.LINK_SHORTENER_ENABLED }
+            .filter { BuildConfig.BUILT_IN_ISLAND || !isIslandPage(it.id) }
+
+    fun isIslandPage(featureId: String): Boolean = featureId == "Island" || featureId == "Duo" || featureId in ISLAND_SUB_PAGE_IDS
 }

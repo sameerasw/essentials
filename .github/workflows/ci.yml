@@ -81,7 +81,7 @@ jobs:
           fi
           chmod +x gradlew
 
-      - name: Run unit tests and assemble debug APK
+      - name: Run unit tests and assemble debug APKs
         run: ./gradlew testDebugUnitTest assembleDebug -PislandDir=Island --stacktrace --no-daemon
 
       - name: Upload debug APK
@@ -89,6 +89,6 @@ jobs:
         if: success()
         with:
           name: essentials-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/*/debug/*.apk
           retention-days: 7
           if-no-files-found: warn

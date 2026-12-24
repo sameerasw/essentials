@@ -1,5 +1,7 @@
 package com.sameerasw.essentials.domain.configshare
 
+import com.sameerasw.essentials.BuildConfig
+import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import android.content.Context
 import android.os.Build
 import com.google.gson.Gson
@@ -100,6 +102,7 @@ object ConfigShareManager {
             } catch (e: Exception) {
                 null
             } ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        if (!BuildConfig.BUILT_IN_ISLAND && FeatureRegistry.isIslandPage(featureId)) return ConfigParseResult.Failure(ConfigParseError.INVALID)
         val descriptor =
             ConfigShareRegistry.descriptorFor(featureId)
                 ?: return ConfigParseResult.Failure(ConfigParseError.NEWER_SCHEMA)

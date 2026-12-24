@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.data.repository
 
+import com.sameerasw.essentials.BuildConfig
 import android.content.Context
 import android.content.SharedPreferences
 import android.provider.Settings
@@ -4404,7 +4405,7 @@ class SettingsRepository(
     fun getLinkShortenerDefaultPackage(): String? = getString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE)
     fun setLinkShortenerDefaultPackage(packageName: String?) = putString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE, packageName)
 
-    fun isDuoEnabled(): Boolean = getBoolean(KEY_DUO_ENABLED, false)
+    fun isDuoEnabled(): Boolean = BuildConfig.BUILT_IN_ISLAND && getBoolean(KEY_DUO_ENABLED, false)
     fun setDuoEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ENABLED, enabled)
 
     fun isDuoIslandCombinedSetting(): Boolean = getBoolean(KEY_DUO_ISLAND_COMBINED, false)
@@ -4516,7 +4517,7 @@ class SettingsRepository(
     fun setDuoSwipeDownAction(action: Action?) = setRemapAction(KEY_DUO_SWIPE_DOWN_ACTION, action)
 
     // Island
-    fun isIslandEnabled(): Boolean = getBoolean(KEY_ISLAND_ENABLED, false)
+    fun isIslandEnabled(): Boolean = BuildConfig.BUILT_IN_ISLAND && getBoolean(KEY_ISLAND_ENABLED, false)
     fun setIslandEnabled(enabled: Boolean) {
         putBoolean(KEY_ISLAND_ENABLED, enabled)
         if (isIslandSuppressSystemHeadsUpEnabled()) applyHeadsUpSuppression(enabled)

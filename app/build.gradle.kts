@@ -140,6 +140,21 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    flavorDimensions += "island"
+    productFlavors {
+        create("full") {
+            isDefault = true
+            buildConfigField("boolean", "BUILT_IN_ISLAND", "true")
+            buildConfigField("String", "UPDATE_ASSET", "\"app-release.apk\"")
+        }
+
+        // For the separate Island app
+        create("lite") {
+            buildConfigField("boolean", "BUILT_IN_ISLAND", "false")
+            buildConfigField("String", "UPDATE_ASSET", "\"app-lite-release.apk\"")
+        }
+    }
+
     buildTypes {
         debug {
             buildConfigField("boolean", "DEV_BUILD", "true")
@@ -193,6 +208,19 @@ android {
             useLegacyPackaging = true
         }
     }
+}
+
+androidComponents {
+    // Installed versions update to the release asset with exactly this name
+    onVariants(selector().withFlavor("island" to "full")) { variant ->
+        variant.outputs.forEach { it.outputFileName.set("app-${variant.buildType}.apk") }
+    }
+}
+
+tasks.register("testDebugUnitTest") {
+    group = "verification"
+    description = "Runs the unit tests of both flavors"
+    dependsOn("testFullDebugUnitTest", "testLiteDebugUnitTest")
 }
 
 dependencies {

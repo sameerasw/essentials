@@ -149,7 +149,7 @@ object WhatsNewRegistry {
                     WhatsNewItem("Freeze"),
                     WhatsNewItem(SETTINGS, "seasonal_effects"),
                 ),
-        )
+        ).mapValues { (_, items) -> items.filter { BuildConfig.BUILT_IN_ISLAND || !FeatureRegistry.isIslandPage(it.featureId) } }
 
     val currentRelease: String
         get() = BuildConfig.VERSION_NAME.substringBefore('-')

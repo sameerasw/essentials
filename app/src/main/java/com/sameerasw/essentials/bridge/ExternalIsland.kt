@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.bridge
 
+import com.sameerasw.essentials.island.LiteHandover
 import android.content.Context
 import android.content.SharedPreferences
 import android.database.ContentObserver
@@ -317,6 +318,7 @@ object ExternalIsland {
         worker.execute { clearStaleStatusBar() }
         pushStatus()
         LocalBridge.refresh()
+        LiteHandover.run(app)
     }
 
     private fun pushStatus() = worker.execute { send { it.onStatusChanged(status()) } }

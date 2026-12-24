@@ -17,12 +17,23 @@ Architecture conventions, state management patterns, UI component reuse and serv
 4. **Target Branch**: Ensure all branches and pull requests are based on and targeted to merge back into **`develop`**.
 5. **Shizuku / Root**: Many privileged features require [Shizuku](https://shizuku.rikka.app/) or Root for testing on your device or emulator.
 
+### Flavors
+
+| Flavor | Island and Duo | Release asset |
+|---|---|---|
+| `full` | Built in | `app-release.apk` |
+| `lite` | Left out, for use with the separate Island app | `app-lite-release.apk` |
+
+Both use the same package ID, so one can be installed over the other. Check `BuildConfig.BUILT_IN_ISLAND` for code that only `full` needs. `./gradlew testDebugUnitTest` runs the tests of both.
+
+A release needs both APKs under exactly these names. The updater of installed versions looks for `app-release.apk`, and `lite` only updates to its own asset. For `lite`, `essentials-update.json` needs a `lite` object like `wear`. Without it, `lite` checks GitHub releases.
+
 ### Side-by-Side Debug Builds (Optional)
 
-If you already have the signed release build installed and want to test a debug build without uninstalling it or losing data, select the **`sideBySide`** build variant in Android Studio or run:
+If you already have the signed release build installed and want to test a debug build without uninstalling it or losing data, select the **`fullSideBySide`** (or **`liteSideBySide`**) build variant in Android Studio or run:
 
 ```bash
-./gradlew :app:installSideBySide
+./gradlew :app:installFullSideBySide
 ```
 
 This builds with package ID `com.sameerasw.essentials.debug` and scopes the custom permission names in `AndroidManifest.xml` via `manifestPlaceholders` so both apps install side-by-side. It falls back to the `debug` variant for library modules (`:stub`, `:island-sdk`, `:island-sdk-compose`).

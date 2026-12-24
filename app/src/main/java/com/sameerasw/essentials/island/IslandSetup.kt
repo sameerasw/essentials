@@ -32,9 +32,11 @@ object IslandSetup {
             duoTile = DuoTileService::class.java,
             preferencesName = SettingsRepository.PREFS_NAME,
             isEssentials = true,
+            hasOverlay = BuildConfig.BUILT_IN_ISLAND,
             extras = EssentialsExtras(app),
         )
         LocalBridge.init(app)
+        LiteHandover.run(app)
         OwnAppForeground.register(app)
         SystemFontState.init(app)
         MarqueeSpeed.init(app)
