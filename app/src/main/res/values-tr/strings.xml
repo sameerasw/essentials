@@ -120,7 +120,7 @@
     <string name="like_song_settings_desc">Bu özellik, o anda oynatılan medyayı algılamak ve benzer eylemi tetiklemek için bildirim erişimi gerektirir. Lütfen aşağıdan etkinleştirin.</string>
     <string name="like_song_toast_enabled">Tost mesajını göster</string>
     <string name="like_song_aod_overlay_title">AOD\'de kaplamayı göster</string>
-    <string name="feat_essentials_on_display_title">Essentials On Display</string>
+    <string name="feat_essentials_on_display_title">Essentials Açık Ekran</string>
     <string name="feat_essentials_on_display_desc">AOD ile ilgili medya ve bilgilere göz atın</string>
     <string name="essentials_on_display_docked_mode_title">Yerleşik mod</string>
     <string name="essentials_on_display_docked_mode_desc">Zaman aşımı yok</string>
@@ -2683,7 +2683,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_hide_in_owner_app_title">Komplikasyonları uygulama içerisinde gizle</string>
     <string name="feat_live_updates_desc">Durum çubuğu çipindeki bilgileriniz</string>
     <string name="feat_media_chip_title">Medya çipi</string>
-    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
+    <string name="feat_media_chip_desc">Medya oynatılırken uygulamayı ve parçayı sistem çipinde gösterin</string>
     <string name="about_desc_media_chip">Medya başlatıldığında, değiştirildiğinde veya devam ettirildiğinde uygulama simgesini ve parçayı gösteren bir sistem çipi görüntüler. Bu, çok katı bir sistem açılır penceresi etrafında oluşturulmuş oldukça deneysel bir özelliktir, bu nedenle metin sabittir ve cihazlar ve Android sürümleri arasında farklı şekilde davranabilir. Shizuku gerektirir.</string>
     <string name="media_chip_new_track">Yeni parça</string>
     <string name="media_chip_resume">Resume</string>
@@ -2762,7 +2762,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
     <string name="diy_action_clear_recents">Clear recents</string>
-    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="setting_force_mobile_layout_title">Mobil düzeni zorla</string>
     <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
     <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
@@ -2844,4 +2844,8 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="feat_link_shorteners_title">Bağlantı kısaltıcıları</string>
+    <string name="feat_link_shorteners_desc">Bağlantıları kısaltma uygulamalarına gönder</string>
+    <string name="about_desc_link_shorteners">Bu cihazda yüklü olan kısaltma uygulamaları bağlantı sayfasında görünür. Birine dokunmak, bağlantıyı o uygulamaya gönderir ve uygulama buradan itibaren işlemi devralır.</string>
+    <string name="back_gesture_automation_note">Geri Hareketini Kapat otomasyon eylemi, Geri Hareketini Aç çalışana kadar bu uygulamaları geçersiz kılar.</string>
 </resources>

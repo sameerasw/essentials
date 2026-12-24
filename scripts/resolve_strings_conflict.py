@@ -6,8 +6,9 @@ import sys
 ENTRY = re.compile(r'(\s*)(<(string|plurals|string-array)\b[^>]*\bname="([^"]+)"[^>]*?(?:/>|>.*?</\3>))', re.S)
 
 
-def show(stage, path):
-    return subprocess.run(["git", "show", f":{stage}:{path}"], capture_output=True, text=True, check=True).stdout
+def show(stage, path, required=True):
+    result = subprocess.run(["git", "show", f":{stage}:{path}"], capture_output=True, text=True, check=required)
+    return result.stdout if result.returncode == 0 else ""
 
 
 def entries(text):
@@ -16,7 +17,9 @@ def entries(text):
 
 def resolve(path):
     base_text = show(2, path)
-    incoming = entries(show(3, path))
+    before = entries(show(1, path, required=False))
+    # Only what this commit changed, since the rest of an old branch can be outdated
+    incoming = {k: v for k, v in entries(show(3, path)).items() if v != before.get(k)}
     seen = set()
 
     def sub(m):

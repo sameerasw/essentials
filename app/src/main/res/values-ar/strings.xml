@@ -135,7 +135,7 @@
     <string name="action_ai_assistant">مساعد الذكاء الاصطناعي</string>
     <string name="action_take_screenshot">التقاط لقطة شاشة</string>
     <string name="action_cycle_sound_modes">التنقل بين أوضاع الصوت</string>
-    <string name="action_circle_to_search">Circle to Search</string>
+    <string name="action_circle_to_search">دائرة البحث</string>
     <string name="action_like_song">الإعجاب بالأغنية الحالية</string>
     <string name="like_song_settings_title">إعدادات الإعجاب بالأغنية</string>
     <string name="like_song_settings_desc">تتطلب هذه الميزة الوصول إلى الإشعارات لاكتشاف الوسائط التي يتم تشغيلها حالياً وتشغيل إجراء الإعجاب. يرجى تمكين ذلك أدناه.</string>
@@ -323,7 +323,7 @@
     <string name="tile_bubbles">الفقاعات</string>
     <string name="tile_sensitive_content">المحتوى الحساس</string>
     <string name="tile_tap_to_wake">انقر للاستيقاظ</string>
-    <string name="tile_aod">AOD</string>
+    <string name="tile_aod"></string>
     <string name="tile_caffeinate">كافيين</string>
     <string name="tile_sound_mode">وضع الصوت</string>
     <string name="tile_notification_lighting">إضاءة الإشعارات</string>
@@ -349,7 +349,7 @@
     <string name="about_desc_developer_options">قم بتبديل خيارات مطور النظام من بلاطة الإعدادات السريعة بسهولة. قد يؤدي هذا إلى إعادة تعيين بعض إعدادات المطور التي قمت بتعديلها.</string>
     <string name="tile_refresh_rate">معدل التحديث</string>
     <string name="about_desc_refresh_rate_tile">نقّل بين معدل تحديث النظام الافتراضي والمعدلات المحددة مسبقاً مباشرة من بلاطة الإعدادات السريعة باستخدام Shizuku.</string>
-    <string name="nfc_tile_label">NFC</string>
+    <string name="nfc_tile_label">نفك</string>
     <string name="tile_private_dns">DNS الخاص</string>
     <string name="tile_private_dns_auto">تلقائي</string>
     <string name="tile_private_dns_off">إيقاف</string>
@@ -377,9 +377,9 @@
     <string name="dns_preset_cloudflare">كلاودفلير DNS</string>
     <string name="dns_preset_cloudflare_hostname">1dot1dot1dot1.cloudflare-dns.com</string>
     <string name="dns_preset_quad9">Quad9 DNS</string>
-    <string name="dns_preset_quad9_hostname">dns.quad9.net</string>
-    <string name="dns_preset_cleanbrowsing">CleanBrowsing</string>
-    <string name="dns_preset_cleanbrowsing_hostname">adult-filter-dns.cleanbrowsing.org</string>
+    <string name="dns_preset_quad9_hostname">dns.quad9.ne</string>
+    <string name="dns_preset_cleanbrowsing">التصفح النظيف</string>
+    <string name="dns_preset_cleanbrowsing_hostname">مرشح الكبار-dns.cleanbrowsing.org</string>
     <string name="tile_charge_optimization">الشحن</string>
     <string name="limit_to_80">الحد إلى 80%</string>
     <string name="adaptive_charging">تكيفي</string>
@@ -432,7 +432,7 @@
     <string name="icon_volume">مستوى الصوت</string>
     <string name="icon_headset">سماعة الرأس</string>
     <string name="icon_speakerphone">مكبر الصوت</string>
-    <string name="icon_dmb">DMB</string>
+    <string name="icon_dmb">دي إم بي</string>
     <string name="icon_clock">الساعة</string>
     <string name="icon_ime">طريقة الإدخال (IME)</string>
     <string name="icon_alarm">المنبه</string>
@@ -632,7 +632,7 @@
     <string name="watermark_exif_settings">إعدادات EXIF</string>
     <string name="watermark_exif_focal_length">البعد البؤري</string>
     <string name="watermark_exif_aperture">فتحة العدسة</string>
-    <string name="watermark_exif_iso">ISO</string>
+    <string name="watermark_exif_iso">ايزو</string>
     <string name="watermark_exif_shutter_speed">سرعة الغالق</string>
     <string name="watermark_exif_date">التاريخ والوقت</string>
     <string name="watermark_move_to_top">نقل إلى الأعلى</string>
@@ -749,7 +749,7 @@
     <string name="search_freeze_delay_desc">التأخير قبل التجميد بعد القفل</string>
 
     <!-- Permissions metadata -->
-    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_shizuku_title">شيزوكو</string>
     <string name="perm_shizuku_desc">مطلوب للأوامر المتقدمة. قم بتثبيت Shizuku من متجر Play.</string>
     <string name="perm_shizuku_install_action">تثبيت Shizuku</string>
     <string name="perm_shizuku_grant_title">منح الإذن</string>
@@ -1496,7 +1496,7 @@
     <string name="auth_copy_code_instruction">1. انسخ الرمز الخاص بك:</string>
     <string name="auth_paste_code_instruction">2. الصق الرمز على GitHub:</string>
     <string name="label_found_apks">ملفات APK التي تم العثور عليها</string>
-    <string name="label_readme">README</string>
+    <string name="label_readme">التمهيدي</string>
     <string name="action_refresh">تحديث</string>
 
     <!-- Added Missing Group Strings -->
@@ -1624,8 +1624,8 @@
     <string name="cat_connectivity">الاتصال</string>
     <string name="cat_privacy">الخصوصية</string>
     <string name="cat_utils">الأدوات</string>
-    <string name="label_kbd_abc">ABC</string>
-    <string name="label_kbd_symbols">?#/</string>
+    <string name="label_kbd_abc">اي بي سي</string>
+    <string name="label_kbd_symbols">\?#/</string>
     <string name="label_kaomoji">كاوموجي</string>
     <string name="kaomoji_cat_joy">مرح</string>
     <string name="kaomoji_cat_love">حب</string>

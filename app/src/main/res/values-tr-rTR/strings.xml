@@ -21,29 +21,29 @@
     <string name="check_pre_releases_label">Ön sürümleri kontrol edin</string>
     <string name="check_pre_releases_desc">Kararsız olabilir</string>
     <string name="label_default_tab">Varsayılan sekme</string>
-    <string name="label_toolbar">Customize toolbar</string>
-    <string name="toolbar_section_hidden">Hidden from toolbar</string>
+    <string name="label_toolbar">Araç çubuğunu özelleştir</string>
+    <string name="toolbar_section_hidden">Araç çubuğundan gizlenmiş</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
-    <string name="toolbar_show_tab_names">Show tab names</string>
-    <string name="toolbar_show_tab_names_unavailable">Tab names can only be shown when the toolbar has up to %1$d items. Hide some tabs to make room for their names.</string>
+    <string name="toolbar_show_tab_names">Sekme isimlerini göster</string>
+    <string name="toolbar_show_tab_names_unavailable">Sekme isimleri yalnızca araç çubuğunda en fazla %1$d öğe olduğunda gösterilebilir. İsimlerin görünmesi için bazı sekmeleri gizleyin.</string>
     <string name="action_customize">Customize</string>
-    <string name="header_greeting_name">Hello %1$s!</string>
-    <string name="label_your_name">Your name</string>
-    <string name="modes_none_active">None active</string>
-    <string name="tab_modes">Modes</string>
-    <string name="modes_active_count">%1$d active</string>
-    <string name="modes_empty">No modes yet</string>
-    <string name="modes_unsupported">Modes need Android 15 or newer</string>
-    <string name="action_new_mode">New mode</string>
+    <string name="header_greeting_name">Merhaba %1$s!</string>
+    <string name="label_your_name">İsmin</string>
+    <string name="modes_none_active">Aktif yok</string>
+    <string name="tab_modes">Modlar</string>
+    <string name="modes_active_count">%1$d aktif</string>
+    <string name="modes_empty">Henüz mod yok</string>
+    <string name="modes_unsupported">Modlar Android 15 veya üstü istemektedir</string>
+    <string name="action_new_mode">Yeni mod</string>
     <string name="mode_editor_edit_title">Edit mode</string>
-    <string name="mode_name_hint">Mode name</string>
+    <string name="mode_name_hint">Mod adı</string>
     <string name="mode_system_settings">Open in system settings</string>
     <string name="mode_section_features">While active</string>
     <string name="mode_section_freeze">Freeze apps</string>
     <string name="mode_feature_mobile_data">Mobile data</string>
     <string name="mode_feature_show_taps">Show taps</string>
-    <string name="mode_link_title">Link a system mode</string>
-    <string name="mode_link_none">No system modes left to link</string>
+    <string name="mode_link_title">Bir sistem modu bağla</string>
+    <string name="mode_link_none">Bağlanacak sistem modu kalmadı</string>
     <string name="mode_unlink">Unlink</string>
     <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
@@ -65,13 +65,13 @@
     <string name="how_to_use_tab_modes">Tap + to create a mode or link a system mode. Open a mode to choose what turns it on and what it changes. Use the switch to turn it on or off yourself.</string>
     <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
-    <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
+    <string name="about_desc_tab_your_android">Cihazınızın özelliklerini bir bakışta görün ve GitHub\'ta takip ettiğiniz uygulamaların güncellemelerini izleyin.</string>
     <string name="diy_calendar_match">Match</string>
     <string name="diy_calendar_title_contains">Event title contains</string>
     <string name="diy_calendar_working_location">Working location only</string>
     <string name="diy_calendar_working_location_name">Location, like Office</string>
     <string name="toolbar_tab_your_android_desc">Specs and track app updates</string>
-    <string name="toolbar_tab_freeze_no_apps">No apps</string>
+    <string name="toolbar_tab_freeze_no_apps">Uygulama yok</string>
     <!-- App Lock -->
     <string name="settings_section_security">Güvenlik</string>
     <string name="app_lock_enable_title">Uygulama kilidini etkinleştir</string>
@@ -97,11 +97,11 @@
     <string name="flashlight_options_title">El feneri seçenekleri</string>
     <string name="flashlight_options_desc">Solmayı ve diğer ayarları düzenleyin</string>
     <string name="setting_pitch_black_theme_title">Zifiri siyah tema</string>
-    <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
-    <string name="app_color_variant_soft">Soft</string>
-    <string name="app_color_variant_bright">Bright</string>
-    <string name="app_color_variant_neutral">Neutral</string>
+    <string name="setting_app_color_title">Uygulama rengi</string>
+    <string name="setting_use_system_font_title">Sistem fontunu kullan</string>
+    <string name="app_color_variant_soft">Yumuşak</string>
+    <string name="app_color_variant_bright">Parlak</string>
+    <string name="app_color_variant_neutral">Doğal</string>
     <string name="setting_pitch_black_theme_desc">Karanlık modda saf siyah arka plan kullanın</string>
     <string name="settings_section_haptic">Dokunsal Geri Bildirim</string>
     <string name="button_remap_section_long_press">Uzun Basmayı Yeniden Eşle</string>
@@ -339,8 +339,8 @@
     <string name="limit_to_80">%80 ile sınırla</string>
     <string name="adaptive_charging">Uyarlanabilir</string>
     <string name="deactivated">Optimize edilmemiş</string>
-    <string name="charge_opt_long_press_title">Toggle Options</string>
-    <string name="charge_opt_long_press_desc">Choose which charging modes to switch between when tapping the Quick Settings tile.</string>
+    <string name="charge_opt_long_press_title">Seçenekleri Değiştir</string>
+    <string name="charge_opt_long_press_desc">Quick Tile a basıldığında modlar arası geçiş yaparken geçeceği modu/modları seçin</string>
     <string name="permission_missing">İzin eksik</string>
     <!-- Screen Locked Security -->
     <string name="screen_locked_security_title">Cihaz kilitliyken QS kutucuklarını devre dışı bırak</string>
@@ -506,7 +506,7 @@
     <string name="feat_link_actions_title">Bağlantı eylemleri</string>
     <string name="feat_link_actions_desc">Birden fazla uygulamayla bağlantıları yönetin</string>
     <string name="feat_flashlight_title">El feneri</string>
-    <string name="feat_flashlight_desc">Brightness, fading and safety controls</string>
+    <string name="feat_flashlight_desc">Parlaklık, solma ve güvenlik kontrolleri</string>
     <string name="label_restore_mode">Geri yükleme modu</string>
     <string name="feat_snooze_notifications_title">Sistem bildirimlerini erteleyin</string>
     <string name="feat_snooze_notifications_desc">Kalıcı bildirimleri ertele</string>
@@ -695,10 +695,10 @@
     <string name="perm_accessibility_desc_lighting">Yeni bildirimlerde bildirim aydınlatmasını tetiklemek için gereklidir</string>
     <string name="perm_default_browser_title">Varsayılan Tarayıcı</string>
     <string name="perm_default_browser_desc">Bağlantıları verimli bir şekilde yönetmek için gereklidir</string>
-    <string name="perm_install_packages_title">Install Unknown Apps</string>
-    <string name="perm_install_packages_desc">Required to automatically download and install application updates.</string>
-    <string name="action_install_update">Install Update</string>
-    <string name="downloading_update_progress">Downloading update (%1$d%%)</string>
+    <string name="perm_install_packages_title">Bilinmeyen Uygulamaları İndir</string>
+    <string name="perm_install_packages_desc">Uygulama ve gereksimleri otomatik yüklemek için gereklidir.</string>
+    <string name="action_install_update">Güncellemeyi Yükle</string>
+    <string name="downloading_update_progress">Güncelleme indiriliyor (%1$d%%)</string>
     <string name="update_download_failed">Download failed</string>
     <string name="perm_accessibility_desc_remap">Donanım düğmesi olaylarını engellemek için gereklidir</string>
     <string name="perm_accessibility_desc_essentials_on_display">Ekran kapalıyken ses seviyesi tuş olaylarını yakalayarak Essentials Açık Ekran katmanını tetiklemek için gereklidir.</string>
@@ -822,12 +822,12 @@
     <string name="unit_minute">1 dakika</string>
     <string name="unit_minutes">%d dakika</string>
     <string name="action_restart_systemui">SystemUI\'ı yeniden başlat</string>
-    <string name="action_remove_device_admin">Remove device admin</string>
+    <string name="action_remove_device_admin">Cihaz yöneticisini kaldır</string>
     <string name="toast_device_admin_removed">Device admin removed</string>
     <string name="desc_restart_systemui">Bazı değişikliklerin hemen uygulanması için SystemUI işlemini sonlandırıp yeniden başlatır</string>
-    <string name="tile_restart_systemui">SystemUI Restart</string>
+    <string name="tile_restart_systemui">SystemUI\'ı Yeniden Başlat</string>
     <string name="tile_restart_systemui_subtitle_restart">Now</string>
-    <string name="about_desc_restart_systemui_tile">Easily restart SystemUI directly from your Quick Settings panel. Helpful to quickly resolve status bar glitches or apply system UI modifications immediately. Requires root or Shizuku shell access.</string>
+    <string name="about_desc_restart_systemui_tile">SystemUI\'ı Hızlı Ayarlar panelinizden kolayca yeniden başlatın. Durum çubuğu sorunlarını hızlıca çözmek veya sistem arayüzü değişikliklerini anında uygulamak için kullanışlıdır. Root veya Shizuku shell erişimi gerektirir.</string>
     <string name="msg_error_load_release_notes">Sürüm notları yüklenemedi</string>
     <string name="action_view_on_web">Web üzerinden görüntüle</string>
     <string name="action_done">Tamamlamak</string>
@@ -839,10 +839,18 @@
     <string name="about_desc_essentials_on_display">Essentials Açık Ekran müzik çalarken ve oynatma değiştiğinde kilit ekranınızda Şimdi Çalıyor katmanını gösterir. \n\nCihazınız AOD katmanında gösterme özelliğini desteklemiyorsa, şarj sırasında alternatif olarak Android ayarlarınızda eklenen Ortam ekran koruyucusunu kullanabilirsiniz.</string>
     <string name="about_desc_notification_lighting">Bildirim Aydınlatması, bildirim aldığınızda güzel bir kenar aydınlatma efekti ekler.\n\nAnimasyon stilini, renklerini ve davranışını özelleştirebilirsiniz. Ekran kapalıyken (OEM\'e bağlı) veya mevcut uygulamanızın üstündeyken bile çalışır. Verilen kontrollerden uygulamaları, bildirim önceliğini veya hangi davranışı tetiklemesi gerektiğini seçin. Eğer OEM\'iniz AOD üzerindeki yer alan kaplamaları desteklemiyorsa, aşağıda bulunan Ortam ekranı seçeneğini kullanın.</string>
     <string name="about_desc_screen_off_widget">Ana ekranınıza simge veya herhangi bir karışıklık eklemeyen, şeffaf, yeniden boyutlandırılabilir bir widget\'a dokunarak ekranı kolayca kapatın.</string>
-    <string name="about_desc_statusbar_icons">Take full control over your status bar.\n\nHide individual icons like WiFi, Bluetooth, or cellular data, hide all system or notification icons at once, or only hide system icons while the device is locked. Smart visibility can hide mobile data automatically when WiFi is connected or in certain modes.\n\nYou can also show seconds in the clock, change its position or hide it, show the battery percentage, hide the camera and microphone chips, or hide the entire status bar. Some advanced flags need Shizuku or Root.\n\nThese are AOSP controls, so your device OS might not respect all of them.</string>
+    <string name="about_desc_statusbar_icons">Durum çubuğunuzun tam kontrolünü elinize alın.
+
+WiFi, Bluetooth veya hücresel veri gibi bireysel simgeleri gizleyin, tüm sistem veya bildirim simgelerini aynı anda gizleyin veya cihaz kilitliyken yalnızca sistem simgelerini gizleyin. Akıllı görünürlük, WiFi bağlıyken veya belirli modlarda mobil veriyi otomatik olarak gizleyebilir.
+
+Ayrıca saatte saniyeleri gösterebilir, konumunu değiştirebilir veya gizleyebilir, pil yüzdesini gösterebilir, kamera ve mikrofon simgelerini gizleyebilir veya tüm durum çubuğunu gizleyebilirsiniz. Bazı gelişmiş özellikler için Shizuku veya Root erişimi gereklidir.
+
+Bunlar AOSP kontrolleridir, bu nedenle cihazınızın işletim sistemi bunların hepsini desteklemeyebilir.</string>
     <string name="about_desc_caffeinate">Kafein, ekranınızın otomatik olarak kapanmasını engeller.\n\nEkranınızı belirli bir süre veya süresiz olarak uyanık tutun. Uzun makaleleri okurken veya bir tarife atıfta bulunurken kullanışlıdır.</string>
     <string name="about_desc_maps_power_saving">Pixel 10 serisine özel Google Haritalar Güç Tasarrufu modunu, herhangi bir Android cihazınızda kilit ekranınızın üzerinde görüntülenecek minimal, simsiyah bir arka planla edinin. Bir navigasyon oturumu başlatın, ekranı kapatın ve tekrar açın. </string>
-    <string name="about_desc_flashlight_pulse">Pulse the flashlight when you receive a notification.\n\nOn devices with hardware support for flashlight dimming, the pulse is smoothly animated.</string>
+    <string name="about_desc_flashlight_pulse">Bildirim aldığınızda el fenerini titreştirin.
+
+El feneri karartma özelliğine sahip donanım desteği olan cihazlarda, titreşme hareketi yumuşak bir animasyonla gerçekleşir.</string>
     <string name="about_desc_snooze_notifications">Varsayılan olarak değiştirilemeyen can sıkıcı kalıcı sistem bildirimlerini erteleyin. \n\nLütfen bildirim gelene kadar bekleyin ve ardından bu özelliğe gidin.\'bildirim kanalı listelenecektir. Bir sonraki sefere ertelemek için bunu seçin.\n\nErtelenen herhangi bir bildirime Android\'deki bildirim geçmişinizden hâlâ erişebilirsiniz.</string>
     <string name="about_desc_quick_settings_tiles">Hızlı Ayarlar panelinize özel döşemeler ekleyin.\n\nNe yaptıklarını öğrenmek için bunlardan herhangi birine uzun basın.</string>
     <string name="about_desc_button_remap">Farklı eylemler ve kısayollar gerçekleştirmek için donanım düğmelerinizi yeniden eşleyin.\n\nSes düğmelerine belirli koşullar altında uzun bastığınızda ne olacağını özelleştirin. \n\nEkran kapatma tetikleyicisi veya el feneri kontrolleri gibi bazı davranışlar, bunların OEM uygulamasına bağlı olabilir ve beklendiği gibi tüm cihazlarda çalışmayabilir. Bazı senaryolar Shizuku izinleri kullanılarak çözülebilir ancak uygulamalar nedeniyle aynı deneyimi vermeyebilir.</string>
@@ -887,7 +895,11 @@
     <string name="about_desc_bubbles">Kayan bildirim balonlarını etkinleştirin veya devre dışı bırakın.\n\nKonuşma balonları için sistem genelindeki ayara hızla geçiş yapın.</string>
     <string name="about_desc_sensitive_content">Kilit ekranında hassas içeriği gizleyin.\n\nCihazınız kilitliyken bildirim içeriğinin gösterilmesini veya gizlenmesini seçin.</string>
     <string name="about_desc_tap_to_wake">Dokunarak uyandırma işlevine geçiş yapın.\n\nEkranınızı bir dokunuşla uyandırma özelliğini etkinleştirin veya devre dışı bırakın.</string>
-    <string name="about_desc_aod">Control the Always On Display from one place. Turn it on or off, and quickly check the time, notifications and other info at a glance while the screen is off.\n\nYou can also force it to turn off when there are no notifications, and show your wallpaper behind the clock using an overlay.\n\nWriting secure settings permission is required to toggle it, and accessibility is needed for the force turn off option.</string>
+    <string name="about_desc_aod">Her Zaman Açık Ekran özelliğini tek bir yerden kontrol edin. Açıp kapatabilir ve ekran kapalıyken bile saati, bildirimleri ve diğer bilgileri hızlıca kontrol edebilirsiniz.
+
+Ayrıca, bildirim olmadığında kapanmasını zorlayabilir ve bir katman kullanarak duvar kağıdınızı saatin arkasında gösterebilirsiniz.
+
+Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma seçeneği için ise erişilebilirlik izni gereklidir.</string>
     <string name="about_desc_notification_glance">Daima Açık Ekranınızı bildirimlerinize göre otomatik olarak kontrol edin. Seçilen bir uygulamadan bir mesaj veya uyarı geldiğinde, siz bildirimi kapatana kadar AOD açık kalacak ve hiçbir uyarı olmadığında pilinizi boşa harcamadan önemli bilgileri asla kaçırmamanızı sağlayacak.</string>
     <string name="about_desc_mono_audio">Ses kanallarını mono olarak birleştirin.\n\nTek bir kulaklık kullanıldığında veya erişilebilirlik amacıyla kullanışlıdır.</string>
     <string name="about_desc_flashlight_tile">El fenerini açın/kapatın.\n\nUzun süre basılı tutmak, bazı cihazlarda bulunmayabilecek donanım uygulaması gerektiren yoğunluk ayarı kontrollerini açar.</string>
@@ -1211,9 +1223,9 @@
     <string name="instruction_section_freeze_desc">Uygulamaların arka planda çalışmasını engelleyerek biraz güç tasarrufu yapın ve uygulama kaynaklı dikkat dağıtıcı unsurlardan uzak durun. Nadiren kullanılan uygulamalar için uygundur. \n\nSiz dondurmayı çözmediğiniz sürece acil bir durumda sizi bilgilendirmeyecekleri için herhangi bir iletişim hizmeti için önerilmez. \n\nSistem kararsızlığına yol açabileceğinden sistem uygulamalarını dondurmamanız önemle tavsiye edilir. Dikkatli ilerleyin, Uyarıldınız. \n\nHail\'dan ilham alındı ​​&lt;3</string>
     <string name="instruction_section_security_title">Uygulama kilidi ve ekran kilitli güvenlik gerçekten güvenli midir?</string>
     <string name="instruction_section_security_desc">Kesinlikle hayır. \n\n3. parti uygulamaların hiçbiri, cihazın normal etkileşimlerine %100 müdahale edemez ve uygulama kilidi bile yalnızca seçili uygulamaların üzerinde yer alan ve onlarla etkileşimi engelleyen bir katmandır. Çözüm yolları mevcuttur ve kusursuz değildir. \n\nAynı durum, her nedense Pixel telefonlardaki herkes için hala erişilebilir olan ağ kutucuklarıyla etkileşime girmeye çalışan birini algılayan ekran kilidi güvenlik özelliği için de geçerlidir. Dolayısıyla, yeterince uğraşırlarsa bunları değiştirebilirler ve özellikle uçak modu QS kutucuğu eklediyseniz, bu uygulama onunla etkileşimi engelleyemez. \n\nBu özellikler sadece hafif kullanım için yapılan deneylerdir ve hiçbir zaman güçlü güvenlik ve gizlilik çözümleri olarak önerilmez. \n\nGüvenli alternatifler:\n - Uygulama kilidi: Pixel ve Samsung\'da Özel Alan ve Güvenli klasör\n - Mobil ağ erişimini engelleme: Hırsızlığa karşı koruma ve çevrimdışı/ kapalıyken cihazımı bul ayarlarınızın açık olduğundan emin olun. Graphene OS\'e de bakabilirsiniz.</string>
-    <string name="instruction_section_battery_saver_title">How does Power and Battery settings work?</string>
+    <string name="instruction_section_battery_saver_title">Güç ve Pil ayarları nasıl çalışır?</string>
     <string name="instruction_section_battery_saver_desc">These settings directly override Android\'s internal Battery Saver policy constants (specifically the global settings table property: battery_saver_constants).\n\nWhen Android activates battery saver mode, it reads these keys to determine which system features should be restricted (such as lowering screen brightness, disabling AOD, restricting GPS location access, or putting applications to sleep).\n\nIf you modify these values, your custom battery saver policy will take effect the next time Battery Saver is turned on. You can reset to defaults at any time using the button at the bottom of the screen. WRITE_SECURE_SETTINGS permission is required to write these system configurations.</string>
-    <string name="about_desc_power_battery">Fine-tune Android\'s internal Battery Saver constants policy. Customize behavior such as brightness limit, location throttling, vibration toggle, background sync deferrals, and sensor states when battery saver is turned on.</string>
+    <string name="about_desc_power_battery">Android\'in dahili Pil Tasarrufu sabitleri politikasına ince ayar yapın. Pil tasarrufu açıkken parlaklık sınırı, konum kısıtlaması, titreşim açma/kapama, arka plan senkronizasyon ertelemeleri ve sensör durumları gibi davranışları özelleştirin.</string>
     <string name="instruction_section_lighting_title">Bildirim aydınlatması çalışmıyor</string>
     <string name="instruction_section_lighting_desc">OEM\'e bağlıdır. OneUI gibi bazıları, AOD\'nin üzerinde aydınlatma efektlerinin gösterilmesini engelleyen kaplamalara izin vermiyor gibi görünüyor. Bu durumda geçici çözüm olarak ortam görüntüsünü deneyin. </string>
     <string name="instruction_section_button_title">Düğme yeniden eşlemesi ekran kapalıyken çalışmıyor</string>
@@ -1374,82 +1386,82 @@
     <string name="watch_controls_reorder_title">Saat kontrollerini yeniden sırala</string>
     <string name="feat_sync_sound_mode_title">Ses modu senkronizasyonu</string>
     <string name="feat_sync_sound_mode_desc">Saatle otomatik olarak senkronize et</string>
-    <string name="feat_sync_location_reached_title">Sync Are we there yet status</string>
-    <string name="feat_sync_location_reached_desc">To be shown in device tile</string>
+    <string name="feat_sync_location_reached_title">Henüz orada mıyız durumunu senkronize et</string>
+    <string name="feat_sync_location_reached_desc">Cihaz kutucuğunda gösterilecek</string>
     <string name="perm_watch_write_secure_title">Saat Güvenli Ayarları</string>
     <string name="perm_watch_write_secure_desc">Saatinizde güvenli ayarlara yazma izni gereklidir. Aşağıdaki ADB komutunu kullanarak bu izni verin.</string>
-    <string name="feat_power_battery_title">Power and battery</string>
-    <string name="feat_power_battery_desc">Configure the power saving policies</string>
-    <string name="label_low_power_trigger_level">Custom trigger level</string>
-    <string name="desc_low_power_trigger_level">for power saving</string>
-    <string name="title_battery_saver_general">General Settings</string>
-    <string name="title_battery_saver_display">Display &amp; Brightness</string>
-    <string name="title_battery_saver_power">Power &amp; Performance</string>
-    <string name="title_battery_saver_network">Network &amp; Sync</string>
-    <string name="title_battery_saver_sound_sensors">Sound &amp; Sensors</string>
-    <string name="title_battery_saver_location">Location &amp; GPS</string>
-    <string name="action_reset_battery_saver">Reset to Defaults</string>
+    <string name="feat_power_battery_title">Güç ve pil</string>
+    <string name="feat_power_battery_desc">Enerji tasarrufu politikalarını yapılandırın</string>
+    <string name="label_low_power_trigger_level">Özel tetikleme seviyesi</string>
+    <string name="desc_low_power_trigger_level">pil tasarrufu için</string>
+    <string name="title_battery_saver_general">Genel Ayarlar</string>
+    <string name="title_battery_saver_display">Ekran &amp; Parlaklık</string>
+    <string name="title_battery_saver_power">Güç &amp; Performans</string>
+    <string name="title_battery_saver_network">Ağ &amp; Senkronizasyon</string>
+    <string name="title_battery_saver_sound_sensors">Ses &amp; Sensörler</string>
+    <string name="title_battery_saver_location">Konum &amp; GPS</string>
+    <string name="action_reset_battery_saver">Varsayılan ayarlara sıfırla</string>
     <string name="msg_battery_saver_reset_success">Battery saver constants reset successfully</string>
-    <string name="label_advertise_is_enabled">Advertise Enabled</string>
-    <string name="desc_advertise_is_enabled">Report to applications that battery saver is enabled.</string>
+    <string name="label_advertise_is_enabled">İlan Etkinleştirildi</string>
+    <string name="desc_advertise_is_enabled">Pil tasarrufu modunun etkinleştirildiğini uygulamalara bildirin.</string>
     <string name="label_enable_datasaver">Data Saver</string>
-    <string name="desc_enable_datasaver">Enable Data Saver to restrict background data usage.</string>
-    <string name="label_enable_night_mode">Force Dark/Night Mode</string>
-    <string name="desc_enable_night_mode">Force dark theme when battery saver is activated.</string>
-    <string name="label_disable_launch_boost">Disable Launch Boost</string>
-    <string name="desc_disable_launch_boost">Reduce CPU boosting during app startup to save power.</string>
-    <string name="label_disable_vibration">Disable Vibration</string>
-    <string name="desc_disable_vibration">Disable haptic feedback and vibrations globally.</string>
-    <string name="label_disable_animation">Disable Animations</string>
-    <string name="desc_disable_animation">Turn off window and system animations.</string>
-    <string name="label_defer_full_backup">Defer Full Backup</string>
-    <string name="desc_defer_full_backup">Postpone full system backups until battery saver is turned off.</string>
-    <string name="label_defer_keyvalue_backup">Defer Key-Value Backup</string>
-    <string name="desc_defer_keyvalue_backup">Postpone key-value backups.</string>
-    <string name="label_enable_firewall">Enable Firewall</string>
-    <string name="desc_enable_firewall">Enable net firewall to restrict background networking.</string>
-    <string name="label_enable_brightness_adjustment">Enable Brightness Reduction</string>
-    <string name="desc_enable_brightness_adjustment">Allow lowering the display brightness limit when saver is active.</string>
-    <string name="label_adjust_brightness_factor">Brightness Adjustment Factor</string>
-    <string name="label_force_all_apps_standby">Force Standby</string>
-    <string name="desc_force_all_apps_standby">Put all apps into App Standby bucket when active.</string>
-    <string name="label_force_background_check">Force Background Check</string>
-    <string name="desc_force_background_check">Enforce strict background service restrictions.</string>
-    <string name="label_disable_optional_sensors">Disable Optional Sensors</string>
-    <string name="desc_disable_optional_sensors">Disable power-hungry optional sensors like proximity, gyro, etc.</string>
-    <string name="label_disable_aod">Disable Always-on Display</string>
-    <string name="desc_disable_aod">Turn off Ambient / Always-on display.</string>
+    <string name="desc_enable_datasaver">Arka planda veri kullanımını kısıtlamak için Veri Tasarrufunu etkinleştirin.</string>
+    <string name="label_enable_night_mode">Karanlık/Gece Modunu Zorla</string>
+    <string name="desc_enable_night_mode">Pil tasarrufu modu etkinleştirildiğinde karanlık temayı zorunlu kıl.</string>
+    <string name="label_disable_launch_boost">Başlatma Hızlandırmayı Devre Dışı Bırak</string>
+    <string name="desc_disable_launch_boost">Uygulama başlatma sırasında işlemci hızlandırmasını azaltarak güç tasarrufu sağlayın.</string>
+    <string name="label_disable_vibration">Titreşimi Devre Dışı Bırak</string>
+    <string name="desc_disable_vibration">Dokunsal geri bildirimi ve titreşimleri genel olarak devre dışı bırakın.</string>
+    <string name="label_disable_animation">Animasyonları Devre Dışı Bırak</string>
+    <string name="desc_disable_animation">Pencere ve sistem animasyonlarını kapatın.</string>
+    <string name="label_defer_full_backup">Tam Yedeklemeyi Ertele</string>
+    <string name="desc_defer_full_backup">Pil tasarrufu modu kapatılana kadar tam sistem yedeklemelerini erteleyin.</string>
+    <string name="label_defer_keyvalue_backup">Anahtar-Değer Yedeklemesini Ertele</string>
+    <string name="desc_defer_keyvalue_backup">Anahtar-değer yedeklemelerini erteleyin.</string>
+    <string name="label_enable_firewall">Güvenlik Duvarını Etkinleştir</string>
+    <string name="desc_enable_firewall">Arka plan ağ işlemlerini kısıtlamak için ağ güvenlik duvarını etkinleştirin.</string>
+    <string name="label_enable_brightness_adjustment">Parlaklık Azaltmayı Etkinleştir</string>
+    <string name="desc_enable_brightness_adjustment">Tasarruf modu aktifken ekran parlaklık sınırının düşürülmesine izin verin.</string>
+    <string name="label_adjust_brightness_factor">Parlaklık Ayarlama Faktörü</string>
+    <string name="label_force_all_apps_standby">Beklemeyi Zorla</string>
+    <string name="desc_force_all_apps_standby">Aktifleştirildiğinde tüm uygulamaları Uygulama Bekleme klasörüne koyun.</string>
+    <string name="label_force_background_check">Arka Plan Kontrolünü Zorla</string>
+    <string name="desc_force_background_check">Arka plan hizmetlerine ilişkin kısıtlamaları sıkı bir şekilde uygulayın.</string>
+    <string name="label_disable_optional_sensors">İsteğe Bağlı Sensörleri Devre Dışı Bırak</string>
+    <string name="desc_disable_optional_sensors">Yakınlık sensörü, jiroskop sensörü vb. gibi enerji tüketimi yüksek isteğe bağlı sensörleri devre dışı bırakın.</string>
+    <string name="label_disable_aod">Sürekli Açık Ekranı Devre Dışı Bırak</string>
+    <string name="desc_disable_aod">Ortam ışığı/Sürekli açık ekranı kapatın.</string>
     <string name="label_enable_quick_doze">Enable Quick Doze</string>
     <string name="desc_enable_quick_doze">Enter Doze sleep mode faster when the screen turns off.</string>
-    <string name="label_location_mode">GPS / Location Mode</string>
-    <string name="desc_location_mode">Restrict location requests while battery saver is on.</string>
+    <string name="label_location_mode">GPS / Konum Modu</string>
+    <string name="desc_location_mode">Pil tasarrufu modu açıkken konum isteklerini kısıtla.</string>
     <string name="location_mode_no_change">No Change</string>
     <string name="location_mode_gps_disabled">GPS Disabled</string>
     <string name="location_mode_all_disabled_when_screen_off">All Disabled (Screen Off)</string>
     <string name="location_mode_foreground_only">Foreground Only</string>
     <string name="location_mode_throttle">Throttled</string>
-    <string name="label_soundtrigger_mode">Sound Trigger Mode</string>
-    <string name="desc_soundtrigger_mode">Restrict assistant hotword detection (e.g. \"Hey Google\").</string>
+    <string name="label_soundtrigger_mode">Ses Tetikleme Modu</string>
+    <string name="desc_soundtrigger_mode">Asistanın kısayol kelime algılama özelliğini kısıtlayın (örneğin, \"Hey Google\").</string>
     <string name="soundtrigger_mode_allow">Allow</string>
     <string name="soundtrigger_mode_restrict">Restrict</string>
     <string name="soundtrigger_mode_critical">Critical Only</string>
-    <string name="feat_safe_volume_title">Disable safe volume warning</string>
-    <string name="feat_safe_volume_desc">Suppress loud volume dialog</string>
-    <string name="about_desc_safe_volume">European regulations require smartphones to warn when going above certain volume levels (85dB). This warning must be shown once after every reboot or after 20 hours of continuous music playback. Use this toggle to disable it permanently.</string>
+    <string name="feat_safe_volume_title">Güvenli ses seviyesi uyarısını devre dışı bırak</string>
+    <string name="feat_safe_volume_desc">Yüksek ses diyaloglarını bastır</string>
+    <string name="about_desc_safe_volume">Avrupa yönetmelikleri, akıllı telefonlarının belirli ses seviyesinin (85 dB) üzerine çıktığında uyarı vermesini zorunlu kılıyor. Bu uyarı, her yeniden başlatmanın ardından veya 20 saatlik kesintisiz müzik çalmanın ardından bir kez gösterilmelidir. Bu düğmeyi kullanarak bu özelliği kalıcı olarak devre dışı bırakabilirsiniz.</string>
     <string name="instruction_section_safe_volume_title">Why disable safe volume warnings?</string>
     <string name="instruction_section_safe_volume_desc">To protect hearing, EU regulations mandate a popup warning when volume exceeds 85dB. Since this popup triggers once after every boot or after 20 cumulative hours of audio output, it can disrupt media playback. Enabling this bypasses the restriction permanently by writing to the audio_safe_volume_state Global setting.</string>
-    <string name="feat_notification_snoozing_title">Notification snoozing</string>
-    <string name="feat_notification_snoozing_desc">Reschedule notifications</string>
-    <string name="about_desc_notification_snoozing">Enable the notification snooze button on the notifications, and configure the custom interval options and default duration to defer notifications for later viewing.</string>
+    <string name="feat_notification_snoozing_title">Bildirim erteleme</string>
+    <string name="feat_notification_snoozing_desc">Bildirimleri yeniden planla</string>
+    <string name="about_desc_notification_snoozing">Bildirimlerde erteleme düğmesini etkinleştirin ve bildirimleri daha sonraya ertelemek için özel aralık seçeneklerini ve varsayılan süreyi yapılandırın.</string>
     <string name="instruction_section_notification_snoozing_title">How to use Notification Snoozing?</string>
     <string name="instruction_section_notification_snoozing_desc">Once enabled, swipe down or slightly pull a notification to expose the snooze (clock) icon/ or long press or tap the snooze button if already visible. Tap it to reschedule. The available durations and the default snooze time can be customized inside the settings menu. Writes to secure settings and global settings properties.</string>
-    <string name="title_snooze_durations">Snooze Durations</string>
-    <string name="label_snooze_default">Default snooze time</string>
-    <string name="label_snooze_option_1">Option 1</string>
-    <string name="label_snooze_option_2">Option 2</string>
-    <string name="label_snooze_option_3">Option 3</string>
-    <string name="label_snooze_option_4">Option 4</string>
-    <string name="action_reset_snooze">Reset Snooze Options</string>
+    <string name="title_snooze_durations">Erteleme Süreleri</string>
+    <string name="label_snooze_default">Varsayılan erteleme süresi</string>
+    <string name="label_snooze_option_1">Seçenek 1</string>
+    <string name="label_snooze_option_2">Seçenek 2</string>
+    <string name="label_snooze_option_3">Seçenek 3</string>
+    <string name="label_snooze_option_4">Seçenek 4</string>
+    <string name="action_reset_snooze">Erteleme Seçeneklerini Sıfırla</string>
     <string name="msg_snooze_reset_success">Notification snooze options reset successfully</string>
     <string name="cat_interaction">Etkileşim</string>
     <string name="cat_interface">Arayüz</string>
@@ -1525,7 +1537,13 @@
     <string name="label_animator_duration_scale">Animatör süre ölçeği</string>
     <string name="label_transition_animation_scale">Geçiş animasyonu ölçeği</string>
     <string name="label_window_animation_scale">Pencere animasyon ölçeği</string>
-    <string name="about_desc_text_animations">Adjust how your whole system looks and feels.\n\nChange the font scale and weight, the display scale (smallest width), and the animation speeds for windows, transitions and animators. You can also set the screen timeout and auto rotate.\n\nSwitch between Default and Glove mode profiles in one tap. Glove mode adjusts the UI scale and increases touch sensitivity so the screen responds better with gloves or screen protectors. A Quick Settings tile is available to toggle it quickly.\n\nSome settings may require advanced permissions or a device reboot for certain apps to reflect changes. Shizuku or root permission may be necessary for scale adjustments.</string>
+    <string name="about_desc_text_animations">Tüm sisteminizin görünümünü ve hissini ayarlayın.
+
+Yazı tipi ölçeğini ve kalınlığını, ekran ölçeğini (en küçük genişlik) ve pencereler, geçişler ve animasyonlar için animasyon hızlarını değiştirin. Ayrıca ekran zaman aşımını ve otomatik döndürmeyi de ayarlayabilirsiniz.
+
+Tek dokunuşla Varsayılan ve Eldiven modu profilleri arasında geçiş yapın. Eldiven modu, kullanıcı arayüzü ölçeğini ayarlar ve dokunma hassasiyetini artırarak ekranın eldiven veya ekran koruyucularla daha iyi yanıt vermesini sağlar. Hızlı Ayarlar kutucuğu, bunu hızlıca değiştirmek için kullanılabilir.
+
+Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya belirli uygulamalar için cihazın yeniden başlatılması gerekebilir. Ölçek ayarlamaları için shizuku veya root izni gerekebilir.</string>
     <string name="about_desc_screen_refresh_rate">Shizuku kullanarak özel bir ekran yenileme hızı ayarlayın. Sabit mod, hem minimum hem de en yüksek yenileme hızını tek bir değere kilitlerken, aralık modu ayrı minimum ve en yüksek değerler tanımlamanıza olanak tanır. Sıfırlama, özel ayarı temizler ve cihazı sistem tarafından yönetilen yenileme davranışına döndürür.</string>
     <string name="refresh_rate_section_mode">Mod</string>
     <string name="refresh_rate_section_values">Yenileme Hızı</string>
@@ -1631,7 +1649,7 @@
     <string name="live_wallpaper_subject_failed">Couldn\'t download the model</string>
     <string name="wallpaper_staging_live_preview">Live preview</string>
     <string name="label_none">None</string>
-    <string name="wallpaper_album_art_link">Album art on wallpaper</string>
+    <string name="wallpaper_album_art_link">Duvar kağıdı üstüne albüm resmi</string>
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="perm_notif_listener_desc_album_art">Requires notification listener access to read the music that is playing and show its album art.</string>
     <string name="live_wallpaper_video_title">Video</string>
@@ -1661,8 +1679,8 @@
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
     <string name="shut_up_tile_config_title">Quick settings tile</string>
     <string name="shut_up_toast_restored">Susturma özellikleri geri döndü</string>
-    <string name="shut_up_custom_settings">Custom settings</string>
-    <string name="shut_up_custom_setting_add">Add setting</string>
+    <string name="shut_up_custom_settings">Özel ayarlar</string>
+    <string name="shut_up_custom_setting_add">Ayar ekle</string>
     <string name="shut_up_custom_setting_launch">On launch</string>
     <string name="shut_up_custom_setting_restore">On restore</string>
     <string name="shut_up_custom_setting_original">Original</string>
@@ -1769,13 +1787,13 @@
     <string name="label_wallpaper_hours">%1$d saat</string>
     <string name="label_wallpaper_a_few_minutes">birkaç dakika</string>
     <!-- In-App Translation Mode -->
-    <string name="settings_translations_section">Translations</string>
-    <string name="settings_translate_mode">Translation Mode</string>
-    <string name="settings_translate_mode_desc">Long press any text to translate and contribute to the community</string>
-    <string name="settings_translated_texts">Translated</string>
-    <string name="settings_translated_texts_desc">%d edit(s) pending — tap to submit or discard</string>
+    <string name="settings_translations_section">Çeviriler</string>
+    <string name="settings_translate_mode">Çeviri Modu</string>
+    <string name="settings_translate_mode_desc">Çeviri yapmak ve topluluğa katkıda bulunmak için herhangi bir metne uzun basın</string>
+    <string name="settings_translated_texts">Çevrildi</string>
+    <string name="settings_translated_texts_desc">%d düzenleme beklemede — göndermek veya iptal etmek için dokunun</string>
     <string name="translation_submit">Submit</string>
-    <string name="translation_discard">Discard</string>
+    <string name="translation_discard">Sil</string>
     <string name="translation_menu_translate">Translate</string>
     <string name="translation_menu_view">View All</string>
     <string name="translation_menu_dismiss">Dismiss</string>
@@ -1795,84 +1813,140 @@
     <string name="translation_warning_point3_title">GitHub Pull Request</string>
     <string name="translation_warning_point3_desc">Submissions automatically create or update a dedicated pull request on GitHub under your account.</string>
     <string name="translation_warning_do_not_show">Do not show again</string>
-    <string name="about_desc_duo">This doesn\'t fold\n\nAn iPhone Duo style status indicator to show your battery, network, media status and more in a compact, minimal UI ideally around your camera with various items to show and gestures to interact with.\n\nFor foldable devices, Ensure to turn off \'Auto-detect camera\' option if it\'s not reliable and manually align Duo with your inside and outside camera positions and then Essentials will remember your layout.</string>
-    <string name="label_shake_for_help">Shake for help</string>
-    <string name="about_desc_island">A dynamic island for your Android, around your camera cutout.\n\nIt brings live info together in one compact, expandable space: notifications with quick replies, media with album art and controls, calls, timers and stopwatches, alarms, calendar events, navigation, progress updates, hotspot and network status, connected devices, flashlight, sound mode, caffeinate, travel info and time and battery.\n\nThird party apps can pair with the island to show their own live content, and you choose which ones are allowed.\n\nInteract with simple gestures like tapping, swiping up and sliding along the island for volume, brightness and more, and assign your own tap actions.\n\nCustomize almost everything, including camera position and size with auto detect, width, placement, visuals like glow, outlines and pulse shadows, expanded size and roundness, display durations, what shows and when, hiding system heads up and status bar icons, and privacy options for locked screens.\n\nIt can also be combined with Duo for a single unified camera area.</string>
-    <string name="about_desc_pocket_mode">Prevents accidental touches while your phone is in your pocket or bag.\n\nWhen the proximity sensor is covered, Pocket mode shows a blocking screen so stray touches do nothing. Press any volume key to dismiss it. You can also use the light sensor along with proximity for better accuracy, add a trigger delay, and choose to only trigger while the device is locked.\n\nExclude apps where it should not trigger. It does not work while streaming or gaming by default.\n\nAccessibility permission is required. On some devices with missing sensors, enabling it may break deep sleep and cause higher battery drain.</string>
-    <string name="about_desc_flashlight">Get more control over your flashlight.\n\nAdjust the brightness, fade it in and out smoothly, and use the volume keys to change the intensity. Show the brightness as a live update in the status bar.\n\nTurn it off automatically when your phone is in a pocket, lower the brightness during long use to prevent overheating, or always turn it off, even while the display is on.\n\nBrightness control needs hardware support that some devices lack.</string>
-    <string name="about_desc_face_illumination">Helps face unlock recognize you in the dark.\n\nWhen the screen wakes up in low light, Essentials lights up the screen with a soft tinted glow so the front camera can see your face. You can set the ambient light threshold that decides when it kicks in, pick the light tint, and choose whether it illuminates automatically on wake-up or only when you trigger it.\n\nIt can also trigger the unlock for you. Accessibility permission is required.</string>
-    <string name="about_desc_link_actions">Choose how links open instead of being stuck with one app.\n\nWhen you open a link, Essentials lets you pick between multiple apps to handle it, with the option to open it in a bubble, copy it, share it or shorten it and create a QR code.</string>
-    <string name="about_desc_daily_wallpaper">Keep your wallpaper fresh with a daily curated wallpaper, or set a live wallpaper.\n\nPick your wallpaper, review and queue the next wallpaper before it is applied, and manage your live wallpaper from one place.</string>
-    <string name="about_desc_watch">Integrations between your phone and your Wear OS watch.\n\nInstall the Essentials companion on your watch to sync notifications and calls, lock your phone from the watch, customize the watchface and complications, sync sound mode and location status, install an eSIM and turn on wireless debugging remotely.</string>
+    <string name="about_desc_duo">Bu katlanmıyor
+
+Pil, ağ, medya durumu ve daha fazlasını kompakt, minimalist bir arayüzde, ideal olarak kameranızın etrafında, gösterilecek çeşitli öğeler ve etkileşim için hareketlerle gösteren iPhone Duo tarzı bir durum göstergesi.
+
+Katlanabilir cihazlar için, güvenilir değilse \'Kamerayı otomatik algıla\' seçeneğini kapatın ve Duo\'yu iç ve dış kamera konumlarınızla manuel olarak hizalayın; ardından Essentials düzeninizi hatırlayacaktır.</string>
+    <string name="label_shake_for_help">Yardım için salla</string>
+    <string name="about_desc_island">Android cihazınız için, kamera yuvasının etrafında dinamik bir ada.
+
+Canlı bilgileri tek bir kompakt, genişletilebilir alanda bir araya getirir: hızlı yanıtlarla bildirimler, albüm kapağı ve kontrollerle medya, aramalar, zamanlayıcılar ve kronometreler, alarmlar, takvim etkinlikleri, navigasyon, ilerleme güncellemeleri, hotspot ve ağ durumu, bağlı cihazlar, el feneri, ses modu, kafein, seyahat bilgileri ve saat ve pil durumu.
+
+Üçüncü taraf uygulamalar, kendi canlı içeriklerini göstermek için ada ile eşleşebilir ve hangilerinin izin verileceğini siz seçersiniz.
+
+Ses seviyesi, parlaklık ve daha fazlası için dokunma, yukarı kaydırma ve ada boyunca kaydırma gibi basit hareketlerle etkileşim kurun ve kendi dokunma eylemlerinizi atayın.
+
+Otomatik algılama ile kamera konumu ve boyutu, genişlik, yerleşim, parlama, konturlar ve darbe gölgeleri gibi görseller, genişletilmiş boyut ve yuvarlaklık, görüntüleme süreleri, neyin ne zaman gösterileceği, sistem başlıklarını ve durum çubuğu simgelerini gizleme ve kilitli ekranlar için gizlilik seçenekleri dahil olmak üzere neredeyse her şeyi özelleştirin.
+
+Tek bir birleşik kamera alanı için Duo ile de birleştirilebilir.</string>
+    <string name="about_desc_pocket_mode">Telefonunuz cebinizdeyken veya çantanızdayken yanlışlıkla dokunmaları önler.
+
+Yakınlık sensörü kapatıldığında, Cep modu, yanlışlıkla yapılan dokunmaları etkisiz hale getiren bir engelleme ekranı gösterir. Kapatmak için herhangi bir ses tuşuna basın. Daha iyi doğruluk için yakınlık sensörüyle birlikte ışık sensörünü de kullanabilir, tetikleme gecikmesi ekleyebilir ve yalnızca cihaz kilitliyken tetiklemeyi seçebilirsiniz.
+
+Tetiklememesi gereken uygulamaları hariç tutun. Varsayılan olarak yayın yaparken veya oyun oynarken çalışmaz.
+
+Erişilebilirlik izni gereklidir. Bazı sensörleri eksik olan cihazlarda, etkinleştirilmesi derin uyku modunu bozabilir ve daha yüksek pil tüketimine neden olabilir.</string>
+    <string name="about_desc_flashlight">El feneriniz üzerinde daha fazla kontrol sahibi olun.
+
+Parlaklığı ayarlayın, kademeli olarak açıp kapatın ve ses tuşlarını kullanarak yoğunluğu değiştirin. Parlaklığı durum çubuğunda canlı güncelleme olarak gösterin.
+
+Telefonunuz cebinizdeyken otomatik olarak kapatın, uzun süreli kullanımda aşırı ısınmayı önlemek için parlaklığı düşürün veya ekran açıkken bile her zaman kapatın.
+
+Parlaklık kontrolü, bazı cihazlarda bulunmayan donanım desteği gerektirir.</string>
+    <string name="about_desc_face_illumination">Karanlıkta yüz tanıma özelliğinin sizi tanımasına yardımcı olur.
+
+Ekran düşük ışıkta uyandığında, Essentials ön kameranın yüzünüzü görebilmesi için ekranı yumuşak, renkli bir ışıkla aydınlatır. Ne zaman devreye gireceğine karar veren ortam ışığı eşiğini ayarlayabilir, ışık tonunu seçebilir ve uyandığında otomatik olarak mı yoksa yalnızca siz tetiklediğinizde mi aydınlanacağını belirleyebilirsiniz.
+
+Ayrıca sizin için kilidi açmayı da tetikleyebilir. Erişilebilirlik izni gereklidir.</string>
+    <string name="about_desc_link_actions">Tek bir uygulamaya bağlı kalmak yerine, bağlantıların nasıl açılacağını seçin.
+
+Bir bağlantıyı açtığınızda, Essentials, onu işlemek için birden fazla uygulama arasından seçim yapmanıza olanak tanır; bu uygulamalar arasında bağlantıyı bir baloncuk içinde açma, kopyalama, paylaşma veya kısaltıp QR kodu oluşturma seçenekleri bulunur.</string>
+    <string name="about_desc_daily_wallpaper">Duvar kağıdınızı günlük olarak seçilen bir duvar kağıdıyla güncel tutun veya canlı bir duvar kağıdı ayarlayın.
+
+Duvar kağıdınızı seçin, yarınki duvar kağıdını uygulanmadan önce inceleyin ve sıraya alın ve canlı duvar kağıdınızı tek bir yerden yönetin.</string>
+    <string name="about_desc_watch">Telefonunuz ve Wear OS saatiniz arasında entegrasyonlar.
+
+Bildirimleri ve aramaları senkronize etmek, telefonunuzu saatten kilitlemek, saat kadranını ve komplikasyonları özelleştirmek, ses modunu ve konum durumunu senkronize etmek, eSIM yüklemek ve kablosuz hata ayıklamayı uzaktan etkinleştirmek için Essentials yardımcı uygulamasını saatinize yükleyin.</string>
     <string name="about_desc_network_download_rate_limit">Limit the system-wide download speed.\n\nUseful to stop large downloads and updates from using all of your bandwidth. Requires advanced permissions such as Shizuku or root.</string>
     <string name="about_desc_mobile_data_always_on">Keeps mobile data active even while connected to Wi-Fi.\n\nThis lets your phone switch to mobile data instantly when the Wi-Fi connection gets weak or drops, at the cost of some extra battery use.</string>
     <string name="about_desc_wireless_display_certification">Shows the hidden wireless display certification options in Android\'s developer settings.\n\nThese options expose extra Wi-Fi display (Miracast) settings for testing and troubleshooting casting.</string>
     <string name="about_desc_sim_names">Rename the carrier display name shown for your active SIM cards.\n\nUseful to tell SIMs apart or to replace a carrier name you do not like. Requires advanced permissions such as Shizuku or root.</string>
-    <string name="about_desc_watch_esim_install">Install an eSIM on your Pixel Watch even in regions where it is not officially supported.\n\nExperimental. It relies on a hidden screen in the Pixel Watch app that may change, and installation success cannot be confirmed here.</string>
-    <string name="about_desc_sync_sound_mode">Automatically keeps your watch sound mode in sync with your phone.\n\nWhen you switch your phone between sound, vibrate and silent, your watch follows.</string>
-    <string name="about_desc_sync_location_reached">Sends your Are we there yet status to your watch.\n\nThe status is shown in the device tile so you can see how close you are to your destination right from your wrist.</string>
-    <string name="about_desc_lock_from_watch">Lock your phone remotely from your watch.\n\nHandy if you left your phone somewhere and want to secure it right away.</string>
-    <string name="about_desc_watch_controls">Customize the controls shown on your watch.\n\nChoose which actions are available so the watch shows only what you need.</string>
-    <string name="about_desc_watchface">Customize the Essentials watchface on your Wear OS watch.\n\nChange its look and settings from your phone.</string>
-    <string name="about_desc_complications">Customize the complication widgets shown on your watchface.\n\nChoose which info appears and where, such as flashlight status or other glance items.</string>
-    <string name="about_desc_notification_sync">Sync notifications between your phone and your watch.\n\nThis is only used for the launcher and is not a full notification mirror.</string>
-    <string name="about_desc_call_sync">Sync call status between your phone and your watch.\n\nThis is only used for the launcher and is not a full call handler.</string>
+    <string name="about_desc_watch_esim_install">Resmi olarak desteklenmediği bölgelerde bile Pixel Saatinize eSIM yükleyin.
+
+Deneyseldir. Pixel Watch uygulamasındaki gizli bir ekrana bağlıdır ve bu ekran değişebilir; bu nedenle yükleme başarısı burada doğrulanamaz.</string>
+    <string name="about_desc_sync_sound_mode">Saatinizin ses modunu telefonunuzla otomatik olarak senkronize eder.
+
+Telefonunuzu ses, titreşim ve sessiz modları arasında değiştirdiğinizde, saatiniz de buna uyum sağlar.</string>
+    <string name="about_desc_sync_location_reached">Henüz orada mıyız durumunu saatinize gönderir.
+
+Durum, cihaz kutucuğunda gösterilir, böylece hedefinize ne kadar yakın olduğunuzu doğrudan bileğinizden görebilirsiniz.</string>
+    <string name="about_desc_lock_from_watch">Telefonunuzu saatinizden uzaktan kilitleyin.
+
+Telefonunuzu bir yerde unuttuysanız ve hemen güvence altına almak istiyorsanız kullanışlıdır.</string>
+    <string name="about_desc_watch_controls">Saatinizde gösterilen kontrolleri özelleştirin.
+
+Hangi işlemlerin kullanılabilir olacağını seçerek, saatin yalnızca ihtiyacınız olanları göstermesini sağlayın.</string>
+    <string name="about_desc_watchface">Wear OS saatinizdeki Essentials saat kadranını özelleştirin.
+
+Görünümünü ve ayarlarını telefonunuzdan değiştirin.</string>
+    <string name="about_desc_complications">Saat kadranınızda gösterilen komplikasyon widget\'larını özelleştirin.
+
+Hangi bilgilerin nerede görüneceğini seçin; örneğin el feneri durumu veya diğer genel bakış öğeleri.</string>
+    <string name="about_desc_notification_sync">Telefonunuz ve saatiniz arasında bildirimleri senkronize edin.
+
+Bu yalnızca launcher için kullanılır ve tam bir bildirim aynası değildir.</string>
+    <string name="about_desc_call_sync">Telefonunuz ve saatiniz arasında arama durumunu senkronize edin.
+
+Bu yalnızca başlatıcı için kullanılır ve tam bir arama yöneticisi değildir.</string>
     <string name="about_desc_mono_audio_tile">Quick Settings tile to toggle mono audio.\n\nMono audio plays the same sound in both ears, which helps when using a single earbud or if you have hearing difficulty in one ear.</string>
-    <string name="about_desc_back_gesture">Fine tune the system back gesture.\n\nAdjust the edge widths for the left and right gesture areas and set up per-app back gesture behavior. Requires secure settings permission.</string>
-    <string name="island_calendar_compact_time_title">Compact time</string>
-    <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
-    <string name="feat_aod_wallpaper_compat_title">Compatibility mode</string>
+    <string name="about_desc_back_gesture">Sistem geri hareketine ince ayar yapın.
+
+Sol ve sağ hareket alanları için kenar genişliklerini ayarlayın ve uygulama bazında geri hareket davranışını belirleyin. Güvenli ayarlar izni gerektirir.</string>
+    <string name="island_calendar_compact_time_title">Kompakt zamanı</string>
+    <string name="island_calendar_hide_now_title">\"Şimdi\" gizle</string>
+    <string name="feat_aod_wallpaper_compat_title">Uyumluluk modu</string>
     <string name="feat_aod_wallpaper_compat_info_why">Some devices, especially on One UI, pause app animations while the always-on display is showing and skip drawing app windows. This can leave the AOD wallpaper half transparent or invisible, or stuck on screen after waking the device.</string>
     <string name="feat_aod_wallpaper_compat_info_what">Compatibility mode turns off the fade animations of the wallpaper. The wallpaper appears at full strength right away, disappears instantly when the screen wakes, and image changes are applied without a crossfade. Turn it on only if the wallpaper looks faded, never shows, or stays after waking.</string>
     <string name="feat_circle_to_search_gesture_hide_on_shade">Disable on statusbar expansion</string>
-    <string name="island_themed_app_icons_title">Use themed app icons</string>
+    <string name="island_themed_app_icons_title">Temalı uygulama ikonu kullan</string>
     <string name="island_time_day_suffix_title">Show date suffix</string>
     <string name="island_time_tap_opens_clock_title">Tap to open clock</string>
     <string name="diy_cts_method_title">Trigger method</string>
     <string name="diy_cts_method_accessibility">Accessibility</string>
     <string name="diy_cts_method_shizuku">Shizuku / Root</string>
-    <string name="island_media_use_art_color_title">Advertise album art color</string>
-    <string name="island_media_player_style_title">Player style</string>
-    <string name="island_hide_media_in_owner_app_title">Hide media player inside the app</string>
+    <string name="island_media_use_art_color_title">Albüm resmi rengine göre kişiselleştir</string>
+    <string name="island_media_player_style_title">Oynatıcı stili</string>
+    <string name="island_hide_media_in_owner_app_title">Bir uygulamadayken medya oynatıcısını sakla</string>
     <string name="island_show_on_update_title">Periodically show on updates</string>
-    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_launcher_mode_title">Başlatıcı</string>
     <string name="island_mode_default">Default</string>
     <string name="island_launcher_mode_hide">Hide in launcher</string>
     <string name="island_launcher_mode_only">Only in launcher</string>
-    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_title">Döndürme</string>
     <string name="island_rotation_mode_portrait">Only when portrait</string>
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_provider_chip_title">Show as a chip</string>
-    <string name="island_tap_to_open_expanded_title">Tap to open when expanded</string>
-    <string name="island_statusbar_aware_width_title">Statusbar aware width</string>
+    <string name="island_tap_to_open_expanded_title">Genişletilmiş haldeyken üstüne basarak aç</string>
+    <string name="island_statusbar_aware_width_title">Durum çubuğuna duyarlı genişlik</string>
     <string name="debug_ui_margin_overlay_title">Debug UI margin overlay</string>
-    <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
-    <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
+    <string name="island_statusbar_ignore_notifications_title">Bildirimleri yoksay</string>
+    <string name="island_neural_expressive_title">Neural Expressive genişletilmiş animasyonlar</string>
     <string name="island_neural_expressive_always_title">Always show on expansion</string>
     <string name="island_glow_intensity_title">Glow intensity</string>
     <string name="island_glow_size_title">Glow size</string>
-    <string name="duo_match_island_colors_title">Match island colors</string>
+    <string name="duo_match_island_colors_title">Ada rengiyle eşleş</string>
     <string name="duo_adaptive_contrast_title">Uyarlanabilir kontrast</string>
     <string name="duo_adaptive_contrast_info">Duo halkası normalde sistemin açık veya koyu temasını izler, bu yüzden arkasındaki uygulamaya karışabilir. Uyarlanabilir kontrast, halkanın arkasında gerçekte ne olduğuna göre açık veya koyu seçer.\n\nAndroid, gezinme çubuğunda olduğu gibi yalnızca o alanın ortalama parlaklığını ölçer. Ekran görüntüsü alınmaz ve ekran içeriği uygulamaya ulaşmaz.\n\nAndroid 12 veya üstü ile Shizuku, Porter ya da root gerekir (Dhizuku olmaz). En fazla saniyede bir güncellenir, ekran kapalıyken durur ve Duo çerçevesi açıkken etkisi olmaz.</string>
     <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Essentials out of it in Display settings.</string>
     <string name="island_expanded_dark_theme_action">Open display settings</string>
     <string name="settings_reset_all_hold">Hold to reset all data</string>
-    <string name="settings_reset_all_info_title">Reset Essentials data</string>
-    <string name="settings_reset_all_info_desc">Resets all Essentials settings and data to a fresh start. System settings, permissions and anything Essentials changed on your device, such as secure settings, are not reverted.</string>
-    <string name="island_prefer_still_title">Prefer still island</string>
+    <string name="settings_reset_all_info_title">Essentials verilerini sıfırla</string>
+    <string name="settings_reset_all_info_desc">Essentials ayarlarının ve verilerinin tamamını sıfırlar. Sistem ayarları, izinler ve Essentials\'ın cihazınızda değiştirdiği güvenlik ayarları gibi şeyler geri alınmaz.</string>
+    <string name="island_prefer_still_title">Sabit ada kullan</string>
     <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
-    <string name="island_pulse_shadow_title">Pulse for alerts</string>
+    <string name="island_pulse_shadow_title">Uyarılar için aydınlat</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
-    <string name="island_dismiss_direction_title">Dismiss swipe</string>
-    <string name="island_dismiss_direction_horizontal">Horizontal</string>
-    <string name="island_dismiss_direction_down">Down</string>
-    <string name="island_media_bubble_title">Show as a bubble</string>
+    <string name="island_dismiss_direction_title">Geçme davranışı</string>
+    <string name="island_dismiss_direction_horizontal">Yatay</string>
+    <string name="island_dismiss_direction_down">Aşşağa</string>
+    <string name="island_media_bubble_title">Balon olarak göster</string>
     <string name="island_media_bubble_fill_art_title">Fill album art</string>
     <string name="island_media_keep_expanded_title">Genişletilmiş tut</string>
-    <string name="island_transparency_title">Island transparency</string>
+    <string name="island_transparency_title">Ada arkaplan opaklığı</string>
     <string name="island_transparency_intensity_title">Transparency intensity</string>
-    <string name="island_backdrop_blur_title">Backdrop blur</string>
+    <string name="island_backdrop_blur_title">Arka plan bulanıklığı</string>
     <string name="island_backdrop_blur_incompatible_chip">Device is reporting incompatible</string>
     <string name="island_backdrop_blur_unavailable_os">Backdrop blur needs Android 12 or newer. This device runs an older version, so the system can\'t blur what is behind the island.</string>
     <string name="island_backdrop_blur_unavailable_disabled">Your system currently has window blur turned off. This usually happens when Battery Saver is on, when \"Disable window blurs\" is enabled in Developer options, or when the device doesn\'t support it. This option unlocks automatically once window blur is back on.</string>
@@ -1885,30 +1959,30 @@
     <string name="island_blur_check_window">Sistem pencere bulanıklığı açık</string>
     <string name="island_blur_check_power">Pil Tasarrufu kapalı</string>
     <string name="island_blur_check_layer">Ada bulanıklık katmanı çiziliyor</string>
-    <string name="what_is_this">What is this?</string>
+    <string name="what_is_this">Bu nedir?</string>
     <string name="label_feature_designed_by">Designed by</string>
-    <string name="label_how_to_use">How to use</string>
+    <string name="label_how_to_use">Nasıl kullanılır</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
-    <string name="island_section_interactions">Interactions</string>
-    <string name="island_section_gestures">Gestures</string>
-    <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape</string>
+    <string name="island_section_interactions">Etkileşimler</string>
+    <string name="island_section_gestures">Etkileşimler</string>
+    <string name="island_section_expanded">Genişletilmiş ada</string>
+    <string name="island_section_landscape">Yatay mod</string>
     <string name="island_section_attachments">Attachments</string>
-    <string name="island_attachments_title">Allow app attachments</string>
-    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_attachments_title">Uygulama eklentilerine izin ver</string>
+    <string name="island_attachments_info">Bağlı olan uygulamaların ekstra bilgisini bir şekil olarak genişletilmiş ada içerisinde gösterir. Bunu kapalı tutarak her uygulamadan gelen eklentiyi gizlersiniz. Ayrıca bunu sadece tek bir uygulamada ayarlamak için ada ayarlarından yapabilirsiniz.</string>
     <string name="island_provider_attachments_title">Allow attachments</string>
-    <string name="island_section_experimental">Experimental</string>
-    <string name="island_padding_around_title">Padding around</string>
-    <string name="island_notif_lock_hidden_title">Hidden</string>
+    <string name="island_section_experimental">Deneysel</string>
+    <string name="island_padding_around_title">Boşluk aralığı</string>
+    <string name="island_notif_lock_hidden_title">Saklı</string>
     <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
-    <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
+    <string name="island_navigation_hide_while_driving_title">Sürüşte gizle</string>
     <string name="island_action_open_label">Open Island</string>
     <string name="tile_accessibility">Accessibility</string>
     <string name="tile_accessibility_on">Services on</string>
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
     <string name="island_action_show">Show</string>
-    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_gesture_hints_title">Dokunma ipuçlarını göster</string>
     <string name="wallpaper_staging_not_set">Not set yet</string>
     <string name="diy_action_location_on">Turn On Location</string>
     <string name="diy_action_location_off">Turn Off Location</string>
@@ -1934,10 +2008,10 @@
     <string name="island_starlink_alert_mast">Mast not vertical</string>
     <string name="island_starlink_alert_ethernet">Slow ethernet</string>
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
-    <string name="island_persistent_order_title">Persistent ordering</string>
-    <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
-    <string name="island_calendar_icon_only_title">Icon only</string>
+    <string name="island_persistent_order_title">Devamlı sıralama</string>
+    <string name="island_persistent_order_info">Bu mod, en iyi sıralamayı sağlamak için ada öğelerini hareket ettirmek yerine, sıralamalarına öncelik verir. Bu durum beklenmedik boşluklara yol açabilir.</string>
+    <string name="island_timeout_after_marquee_title">Yazı kaydırma bitene kadar bekle</string>
+    <string name="island_calendar_icon_only_title">Sadece ikon</string>
     <string name="config_share_row_title">Share my config</string>
     <string name="config_share_action_share">Share</string>
     <string name="config_share_action_import">Import</string>
@@ -2020,7 +2094,7 @@
     <string name="diy_action_show_taps_on">Turn On Show Taps</string>
     <string name="diy_action_show_taps_off">Turn Off Show Taps</string>
     <string name="diy_action_show_taps_toggle">Toggle Show Taps</string>
-    <string name="island_camera_gap_toggle_title">Camera gap</string>
+    <string name="island_camera_gap_toggle_title">Kamera genişliği</string>
     <string name="island_starlink_status_color_title">Status colors</string>
     <string name="island_starlink_offline">Offline</string>
     <string name="tour_toolbar">Long press the toolbar to customize it</string>
@@ -2029,26 +2103,26 @@
     <string name="tour_bug_report_fab">Something not right? Report a bug from here</string>
     <string name="tour_help_fab">Use this anytime for help</string>
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
-    <string name="action_reset_tour">Reset tour</string>
+    <string name="action_reset_tour">Turu sıfırla</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">Arayüz tasarımı</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
     <string name="feat_app_ops_title">App Ops</string>
-    <string name="feat_app_ops_desc">Control what each app is allowed to do</string>
+    <string name="feat_app_ops_desc">Her uygulamanın ne yapabileceğini kontrol edin</string>
     <string name="about_desc_app_ops">Browse and change Android\'s per-app operation modes, such as running in the background, reading the clipboard, vibrating or taking audio focus. Pick an app to see all of its operations, or pick an operation to see which apps use it. Needs Shizuku or root.</string>
-    <string name="app_ops_apps_page">Apps</string>
-    <string name="app_ops_ops_page">Operations</string>
-    <string name="app_ops_system_apps">System apps</string>
-    <string name="app_ops_scanning">Reading app ops…</string>
+    <string name="app_ops_apps_page">Uygulamalar</string>
+    <string name="app_ops_ops_page">İşlemler</string>
+    <string name="app_ops_system_apps">Sistem uygulamaları</string>
+    <string name="app_ops_scanning">Uygulama işlemleri okunuyor…</string>
     <string name="app_ops_restricted_count">%1$d restricted</string>
     <string name="app_ops_changed_count">%1$d changed</string>
     <string name="app_ops_add_app">Add app</string>
-    <string name="app_ops_section_used">Used or changed</string>
-    <string name="app_ops_section_other">Other operations</string>
+    <string name="app_ops_section_used">Kullanılan veya değiştirilen</string>
+    <string name="app_ops_section_other">Diğer işlemler</string>
     <string name="app_ops_last_used">Used %1$s ago</string>
     <string name="app_ops_uid_mode">UID mode</string>
     <string name="app_ops_change_mode">Change mode</string>
@@ -2057,7 +2131,7 @@
     <string name="app_ops_mode_ignore">Ignore</string>
     <string name="app_ops_mode_deny">Deny</string>
     <string name="app_ops_mode_default">Default</string>
-    <string name="app_ops_reset_app">Reset all</string>
+    <string name="app_ops_reset_app">Tümünü sıfırla</string>
     <string name="app_ops_reset_done">App ops reset to defaults</string>
     <string name="app_ops_reset_failed">Couldn\'t reset app ops</string>
     <string name="app_ops_set_failed">Couldn\'t change %1$s</string>
@@ -2066,8 +2140,8 @@
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
-    <string name="feat_stay_on_weak_wifi_title">Stay on weak Wi-Fi</string>
+    <string name="setting_show_whats_new_title">Günün yeniliklerini belirt</string>
+    <string name="feat_stay_on_weak_wifi_title">Zayıf Wi-Fi bağlantısında açık kal</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
     <string name="duo_battery_charging_animation_loop_title">Şarj olurken canlandırmaya devam et</string>
@@ -2083,20 +2157,20 @@
     <string name="label_sort">Sırala</string>
     <string name="app_sort_name">Ad</string>
     <string name="app_sort_install_time">Yüklenme zamanı</string>
-    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_peek_width_title">Göz atma genişliği</string>
     <string name="island_brief_event_count_title">Calendar events</string>
-    <string name="duo_outline_title">Outline</string>
+    <string name="duo_outline_title">Dış çizgi</string>
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
-    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
-    <string name="feat_media_chip_title">Media chip</string>
-    <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
-    <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
-    <string name="media_chip_new_track">New track</string>
+    <string name="feat_live_updates_desc">Durum çubuğu çipindeki bilgileriniz</string>
+    <string name="feat_media_chip_title">Medya çipi</string>
+    <string name="feat_media_chip_desc">Medya oynatılırken uygulamayı ve parçayı sistem çipinde gösterin</string>
+    <string name="about_desc_media_chip">Medya başlatıldığında, değiştirildiğinde veya devam ettirildiğinde uygulama simgesini ve parçayı gösteren bir sistem çipi görüntüler. Bu, çok katı bir sistem açılır penceresi etrafında oluşturulmuş oldukça deneysel bir özelliktir, bu nedenle metin sabittir ve cihazlar ve Android sürümleri arasında farklı şekilde davranabilir. Shizuku gerektirir.</string>
+    <string name="media_chip_new_track">Yeni parça</string>
     <string name="media_chip_resume">Resume</string>
     <string name="media_chip_duration">Duration</string>
-    <string name="media_chip_undo">Undo</string>
-    <string name="live_updates_enable_title">Enable Live updates</string>
+    <string name="media_chip_undo">Geri al</string>
+    <string name="live_updates_enable_title">Canlı güncellemeleri etkinleştir</string>
     <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
     <string name="live_updates_battery_always_title">Always show</string>
     <string name="live_updates_battery_until_full">%1$s until full</string>
@@ -2104,7 +2178,7 @@
     <string name="live_updates_media_chip_song">Song</string>
     <string name="live_updates_media_chip_artist">Artist</string>
     <string name="live_updates_media_like_title">Replace previous with like</string>
-    <string name="live_updates_temporary_duration_title">Show changes for</string>
+    <string name="live_updates_temporary_duration_title">Değişiklikleri göster</string>
     <string name="live_updates_seconds">%1$ds</string>
     <string name="live_updates_calendar_lead_title">Show before start</string>
     <string name="live_updates_any_time">Any time</string>
@@ -2112,8 +2186,8 @@
     <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
     <string name="live_updates_media_chip_liked">Liked</string>
     <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
-    <string name="live_updates_marquee_title">Scroll long chip text</string>
-    <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
+    <string name="live_updates_marquee_title">Uzun çip metnini kaydır</string>
+    <string name="hide_clock_on_launcher_title">Launcher\'da zamanı gizle</string>
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
@@ -2139,7 +2213,7 @@
     <string name="island_brief_app_search_title">Uygulama aramak için özette aşağı kaydır</string>
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Uygulama ara</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">Metin kaydırma hızı</string>
     <string name="island_available_when_title">Available when</string>
     <string name="wear_update_title">Saat uygulaması güncellemesi</string>
     <string name="wear_update_action">Saati güncelle</string>
@@ -2159,7 +2233,7 @@
     <string name="island_media_button_playlist_title">Add to playlist</string>
     <string name="island_media_button_radio_title">Start radio</string>
     <string name="island_carousel_scale_title">Carousel scale</string>
-    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="island_notif_expand_apps_title">Her zaman genişletilecekler</string>
     <string name="diy_action_external_app">External app</string>
     <string name="diy_external_shortcut">Shortcut</string>
     <string name="diy_external_broadcast">Broadcast</string>
@@ -2181,15 +2255,15 @@
     <string name="diy_external_unsupported">This app didn\'t return a usable shortcut</string>
     <string name="island_section_compact_layout">Compact layout</string>
     <string name="diy_action_clear_recents">Clear recents</string>
-    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="setting_force_mobile_layout_title">Mobil düzeni zorla</string>
     <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
     <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
-    <string name="freeze_save_last_selection_title">Save last selection</string>
-    <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
+    <string name="freeze_save_last_selection_title">Son seçimi kaydet</string>
+    <string name="freeze_save_last_selection_desc">Dondurulmuş uygulamalarda en son kullanılan sıralama ve filtreleri saklayın</string>
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
     <string name="island_live_order_priority">Priority</string>
@@ -2229,9 +2303,9 @@
     <string name="duo_shadow_title">Gölge</string>
     <string name="island_inline_peek_title">Satır içi göz atmayı kullan</string>
     <string name="island_inline_peek_info">Bazı uyarıları, ikincil baloncukların yerini almadan ve fazla yer kaplamadan adanın içinde gösterir.</string>
-    <string name="feat_link_shorteners_title">Link shorteners</string>
-    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
-    <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
+    <string name="feat_link_shorteners_title">Bağlantı kısaltıcıları</string>
+    <string name="feat_link_shorteners_desc">Bağlantıları kısaltma uygulamalarına gönder</string>
+    <string name="about_desc_link_shorteners">Bu cihazda yüklü olan kısaltma uygulamaları bağlantı sayfasında görünür. Birine dokunmak, bağlantıyı o uygulamaya gönderir ve uygulama buradan itibaren işlemi devralır.</string>
     <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
     <string name="link_shorteners_get">Get the app</string>
     <string name="island_bridge_app_title">Connected Island app</string>
@@ -2241,8 +2315,8 @@
     <string name="island_notif_filter_mode_include">Only selected</string>
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
-    <string name="island_secondary_bubble_title">Secondary bubbles</string>
-    <string name="island_section_notch">Notch</string>
+    <string name="island_secondary_bubble_title">İkincil baloncuklar</string>
+    <string name="island_section_notch">Çentik</string>
     <string name="flavor_title">Flavor</string>
     <string name="flavor_full">Full</string>
     <string name="flavor_default_desc">Island and Duo are no longer included in Essentials. Please install the Island app.</string>

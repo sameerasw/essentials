@@ -125,7 +125,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 81
-        versionName = "23.3-beta.1"
+        versionName = "23.3-beta.2"
 
         val whatsNewCounter = 12
         buildConfigField("int", "WHATS_NEW_COUNTER", whatsNewCounter.toString())
