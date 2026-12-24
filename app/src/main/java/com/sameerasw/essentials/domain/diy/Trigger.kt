@@ -157,18 +157,37 @@ sealed interface Trigger {
         override val icon: Int = R.drawable.rounded_battery_android_frame_shield_24
     }
 
-    // A blank app matches every app and blank text/filters match any content; the editor requires at least one of them
+    // Empty apps matches every app and blank text/filters match any content; the editor requires at least one of them
     @Keep
     data class NotificationReceived(
         @SerializedName("packageName") val packageName: String = "",
         @SerializedName("appName") val appName: String = "",
         @SerializedName("textContains") val textContains: String = "",
         @SerializedName("contentFilters") val contentFilters: Set<NotificationContentFilter> = emptySet(),
+        @SerializedName("packageNames") val packageNames: List<String> = emptyList(),
+        @SerializedName("appNames") val appNames: List<String> = emptyList(),
     ) : Trigger {
         override val title: Int get() = R.string.diy_trigger_notification_received
         override val icon: Int get() = R.drawable.rounded_notifications_unread_24
         override val isConfigurable: Boolean get() = true
         override val permissions: List<String> get() = listOf("NOTIFICATION_LISTENER")
+
+        // Backwards compatible with older single-app saves (packageName/appName) and null Gson lists
+        val activePackageNames: List<String>
+            get() {
+                @Suppress("USELESS_ELVIS")
+                val list = (packageNames ?: emptyList()).filter { !it.isNullOrBlank() }
+                if (list.isNotEmpty()) return list.distinct()
+                return listOfNotNull(packageName.takeIf { it.isNotBlank() })
+            }
+
+        val activeAppNames: List<String>
+            get() {
+                @Suppress("USELESS_ELVIS")
+                val list = (appNames ?: emptyList()).filter { !it.isNullOrBlank() }
+                if (list.isNotEmpty()) return list
+                return listOfNotNull(appName.takeIf { it.isNotBlank() })
+            }
 
         // Gson can leave missing or unknown enum values null when deserializing saved JSON
         val activeContentFilters: Set<NotificationContentFilter>
@@ -179,7 +198,7 @@ sealed interface Trigger {
             }
 
         val isConfigured: Boolean
-            get() = packageName.isNotBlank() || textContains.isNotBlank() || activeContentFilters.isNotEmpty()
+            get() = activePackageNames.isNotEmpty() || textContains.isNotBlank() || activeContentFilters.isNotEmpty()
 
         fun matches(
             alertPackage: String,
@@ -187,7 +206,8 @@ sealed interface Trigger {
             alertText: String,
             alertExpandedText: String = "",
         ): Boolean {
-            if (packageName.isNotBlank() && packageName != alertPackage) return false
+            val packages = activePackageNames
+            if (packages.isNotEmpty() && alertPackage !in packages) return false
             if (textContains.isNotBlank()) {
                 val textMatches =
                     alertTitle.contains(textContains, ignoreCase = true) ||
