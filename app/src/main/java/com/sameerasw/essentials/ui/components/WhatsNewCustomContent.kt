@@ -94,7 +94,7 @@ fun WhatsNewCustomContent(
             icon = { SectionIcon(R.drawable.overcast_logo, tinted = false) },
         ) {
             Text(
-                text = "Overcast is now free for everyone, with a whole new UI and a lot of new features. It also brings live weather to your island.",
+                text = "Overcast is going free for everyone, with a whole new UI and a lot of new features. It also brings live weather to your island.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -113,6 +113,11 @@ fun WhatsNewCustomContent(
                 onAction = {
                     if (overcastInstalled) OvercastLink.openApp(context) else OvercastLink.openInstallPage(context)
                 },
+            )
+            Text(
+                text = "Free on Google Play from December 25.",
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.primary,
             )
         }
 
