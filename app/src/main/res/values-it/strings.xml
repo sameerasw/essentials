@@ -1660,7 +1660,7 @@
     <string name="diy_category_notifications">Notifiche</string>
     <string name="island_show_timers_title">Timer e cronometri</string>
     <string name="status_glance_show_calendar_title">Eventi calendario</string>
-    <string name="duo_action_horizontal_slide_sound_mode">Modalità suono</string>
+    <string name="duo_action_horizontal_slide_sound_mode">Modalità suoneria </string>
     <string name="island_show_network_title">Rete</string>
     <string name="island_devices_battery_section">Dispositivi</string>
     <string name="diy_volume_channel_alarm">Sveglia</string>
