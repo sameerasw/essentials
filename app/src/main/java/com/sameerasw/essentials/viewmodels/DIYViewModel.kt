@@ -24,12 +24,14 @@ import com.sameerasw.essentials.domain.genai.AutomationSuggestion
 import com.sameerasw.essentials.domain.genai.GenAIAutomationService
 import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 sealed class GenAIState {
     object Idle : GenAIState()
@@ -112,15 +114,17 @@ class DIYViewModel(
             } else {
                 automation.actionList
             }
-        val matchingNotificationKeys =
-            (automation.trigger as? Trigger.NotificationReceived)
-                ?.let { NotificationListener.findMatchingNotificationKeys(it) }
-                .orEmpty()
         viewModelScope.launch {
+            val matchingNotificationKey =
+                (automation.trigger as? Trigger.NotificationReceived)?.let { trigger ->
+                    withContext(Dispatchers.IO) {
+                        NotificationListener.findNewestMatchingNotificationKey(trigger)
+                    }
+                }
             CombinedActionExecutor.executeAll(
                 context,
                 actionsToTest,
-                triggerNotificationKeys = matchingNotificationKeys,
+                triggerNotificationKey = matchingNotificationKey,
             )
         }
     }

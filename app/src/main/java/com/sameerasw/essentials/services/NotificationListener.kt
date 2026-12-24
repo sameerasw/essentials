@@ -63,48 +63,44 @@ class NotificationListener : IslandNotificationListener() {
         const val ACTION_REQUEST_AMBIENT_GLANCE =
             "com.sameerasw.essentials.ACTION_REQUEST_AMBIENT_GLANCE"
 
-        fun findMatchingNotificationKeys(
+        fun findNewestMatchingNotificationKey(
             trigger: com.sameerasw.essentials.domain.diy.Trigger.NotificationReceived,
-        ): List<String> {
-            val listener = instance ?: return emptyList()
+        ): String? {
+            val listener = instance ?: return null
             return runCatching {
-                listener.activeNotifications
-                    .orEmpty()
-                    .filter { sbn ->
+                val active = listener.safeActiveNotifications().orEmpty()
+                active
+                    .sortedByDescending { it.postTime }
+                    .firstNotNullOfOrNull { sbn ->
                         if (!sbn.isClearable || sbn.isOngoing || sbn.packageName == listener.packageName) {
-                            return@filter false
+                            return@firstNotNullOfOrNull null
                         }
                         val isGroupSummary = (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0
-                        if (isGroupSummary && !listener.isStandaloneSummary(sbn)) return@filter false
+                        if (isGroupSummary) {
+                            val group = sbn.notification.group
+                            val isAggregate = group != null && (group.startsWith("Aggregate_") || sbn.key.contains("Aggregate_"))
+                            val hasChildren =
+                                group != null &&
+                                    active.any {
+                                        it.key != sbn.key &&
+                                            it.packageName == sbn.packageName &&
+                                            it.notification.group == group &&
+                                            (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0
+                                    }
+                            if (isAggregate || hasChildren) return@firstNotNullOfOrNull null
+                        }
 
-                        val extras = sbn.notification.extras ?: return@filter false
-                        val title =
-                            listOf(Notification.EXTRA_TITLE, Notification.EXTRA_TITLE_BIG)
-                                .mapNotNull { extras.getCharSequence(it)?.toString()?.trim() }
-                                .filter { it.isNotBlank() }
-                                .distinct()
-                                .joinToString("\n")
-                        val text =
-                            extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.trim().orEmpty()
-                        val expandedParts =
-                            buildList {
-                                extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()?.trim()?.takeIf { it.isNotBlank() }?.let(::add)
-                                extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
-                                    ?.mapNotNull { it?.toString()?.trim()?.takeIf(String::isNotBlank) }
-                                    ?.takeIf { it.isNotEmpty() }
-                                    ?.joinToString("\n")
-                                    ?.let(::add)
-                                @Suppress("DEPRECATION")
-                                extras.getParcelableArray(Notification.EXTRA_MESSAGES)
-                                    ?.mapNotNull { (it as? Bundle)?.getCharSequence("text")?.toString()?.trim()?.takeIf(String::isNotBlank) }
-                                    ?.takeIf { it.isNotEmpty() }
-                                    ?.joinToString("\n")
-                                    ?.let(::add)
-                            }.distinct().joinToString("\n")
-
-                        trigger.matches(sbn.packageName, title, text, expandedParts)
-                    }.map { it.key }
-            }.getOrDefault(emptyList())
+                        val alert = listener.extractNotificationAlert(sbn) ?: return@firstNotNullOfOrNull null
+                        alert.key.takeIf {
+                            trigger.matches(
+                                alert.packageName,
+                                alert.title,
+                                alert.text,
+                                alert.expandedText.orEmpty(),
+                            )
+                        }
+                    }
+            }.getOrNull()
         }
         fun getUnreadPackages(): List<String> =
             instance
