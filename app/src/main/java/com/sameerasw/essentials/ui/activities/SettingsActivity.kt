@@ -415,7 +415,7 @@ fun SettingsContent(
                 val canAuthenticate =
                     androidx.biometric.BiometricManager
                         .from(context)
-                        .canAuthenticate(com.sameerasw.essentials.utils.BiometricHelper.allowedAuthenticators) ==
+                        .canAuthenticate(com.sameerasw.essentials.utils.BiometricHelper.allowedAuthenticators(context)) ==
                         androidx.biometric.BiometricManager.BIOMETRIC_SUCCESS
                 if (activity == null || !canAuthenticate) {
                     showUnsupportedFeaturesSheet = false
