@@ -2584,7 +2584,6 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
-    <string name="island_enable_title">Aktifkan Island</string>
     <string name="island_brief_show_alarm_title">Tampilkan alarm yang akan datang</string>
     <string name="app_tasker_island">Integrasi Tasker Island</string>
     <string name="island_brief_desc">Lihat ringkasan info tentang apa yang terjadi</string>
@@ -2618,7 +2617,6 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_notif_hub_desc">Ganti notifikasi bar status dengan island </string>
     <string name="island_notif_section_sources">Pilih notifikasi </string>
     <string name="island_notif_filter_apps_title">Filter aplikasi</string>
-    <string name="island_notif_filter_apps_desc">Hanya tampilkan dari aplikasi yang kamu pilih </string>
     <string name="island_caffeinate_show_time_title">Tampilkan waktu</string>
     <string name="island_notif_follow_dnd_title">Ikuti pengaturan mode jangan ganggu</string>
     <string name="island_notif_follow_dnd_desc">Sembunyikan notifikasi yang disenyapkan mode jangan ganggu</string>
