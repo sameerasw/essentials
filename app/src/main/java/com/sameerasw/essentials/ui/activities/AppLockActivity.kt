@@ -104,14 +104,18 @@ class AppLockActivity : AppCompatActivity() {
                 },
             )
 
-        promptInfo =
+        val authenticators = com.sameerasw.essentials.utils.BiometricHelper.allowedAuthenticators(this)
+        val promptInfoBuilder =
             BiometricPrompt.PromptInfo
                 .Builder()
                 .setTitle(getString(R.string.feat_app_lock_title))
                 .setSubtitle(getString(R.string.app_lock_unlock_to_access, appLabel))
-                .setAllowedAuthenticators(com.sameerasw.essentials.utils.BiometricHelper.allowedAuthenticators)
+                .setAllowedAuthenticators(authenticators)
                 .setConfirmationRequired(false)
-                .build()
+        if (authenticators and androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL == 0) {
+            promptInfoBuilder.setNegativeButtonText(getString(R.string.action_cancel))
+        }
+        promptInfo = promptInfoBuilder.build()
 
         biometricPrompt.authenticate(promptInfo)
     }

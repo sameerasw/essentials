@@ -829,6 +829,7 @@ private fun FeatureSettingsContent(
                                                 listOf(
                                                     "Screen locked security",
                                                     "App lock",
+                                                    "Biometrics only",
                                                     "Shut-Up!",
                                                 ),
                                                 listOf(

@@ -10,20 +10,25 @@
 package com.sameerasw.essentials.utils
 
 import com.sameerasw.essentials.R
+import android.content.Context
 import android.os.Build
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import com.sameerasw.essentials.data.repository.SettingsRepository
 
 object BiometricHelper {
-    val allowedAuthenticators: Int
-        get() =
+    fun allowedAuthenticators(context: Context): Int {
+        val biometrics =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                BiometricManager.Authenticators.BIOMETRIC_STRONG
             } else {
-                BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                BiometricManager.Authenticators.BIOMETRIC_WEAK
             }
+        val biometricsOnly = SettingsRepository(context).getBoolean(SettingsRepository.KEY_BIOMETRICS_ONLY, false)
+        return if (biometricsOnly) { biometrics } else { biometrics or BiometricManager.Authenticators.DEVICE_CREDENTIAL } //@neoapps-dev: disables DEVICE_CREDENTIAL when the option is enabled
+    }
 
     fun showBiometricPrompt(
         activity: FragmentActivity,
@@ -58,15 +63,18 @@ object BiometricHelper {
                 },
             )
 
-        val promptInfo =
+        val authenticators = allowedAuthenticators(activity)
+        val promptInfoBuilder =
             BiometricPrompt.PromptInfo
                 .Builder()
                 .setTitle(title)
                 .setSubtitle(subtitle)
-                .setAllowedAuthenticators(allowedAuthenticators)
+                .setAllowedAuthenticators(authenticators)
                 .setConfirmationRequired(false)
-                .build()
+        if (authenticators and BiometricManager.Authenticators.DEVICE_CREDENTIAL == 0) { //@neoapps-dev: biometric-only prompt needs a cancel button or itll crash lol
+            promptInfoBuilder.setNegativeButtonText(activity.getString(R.string.action_cancel))
+        }
 
-        biometricPrompt.authenticate(promptInfo)
+        biometricPrompt.authenticate(promptInfoBuilder.build())
     }
 }
