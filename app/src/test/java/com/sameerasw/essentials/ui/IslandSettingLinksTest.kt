@@ -1,11 +1,13 @@
 package com.sameerasw.essentials.ui
 
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.domain.deeplink.DeepLinks
 import com.sameerasw.essentials.ui.features.display.IslandSettingLinks
 import com.sameerasw.island.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
 import org.junit.Assert.assertEquals
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 class IslandSettingLinksTest {
@@ -22,6 +24,7 @@ class IslandSettingLinksTest {
 
     @Test
     fun copiedLinksLeadBack() {
+        assumeTrue(BuildConfig.BUILT_IN_ISLAND)
         listOf(
             "Island" to listOf("plugins", "time", "time_leading_zero"),
             ISLAND_PLACEMENT_FEATURE_ID to listOf("placement", "max_width"),

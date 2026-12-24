@@ -26,7 +26,7 @@ Architecture conventions, state management patterns, UI component reuse and serv
 
 Both use the same package ID, so one can be installed over the other. Check `BuildConfig.BUILT_IN_ISLAND` for code that only `full` needs. `./gradlew testDebugUnitTest` runs the tests of both.
 
-A release needs both APKs under exactly these names. The updater of installed versions looks for `app-release.apk`, and `lite` only updates to its own asset. For `lite`, `essentials-update.json` needs a `lite` object like `wear`. Without it, `lite` checks GitHub releases.
+A release needs both signed APKs under exactly these names, so rename `app-full-release.apk` to `app-release.apk`. The updater of installed versions looks for `app-release.apk`, and `lite` only updates to its own asset. For `lite`, `essentials-update.json` needs a `lite` object like `wear`. Without it, `lite` checks GitHub releases.
 
 ### Side-by-Side Debug Builds (Optional)
 

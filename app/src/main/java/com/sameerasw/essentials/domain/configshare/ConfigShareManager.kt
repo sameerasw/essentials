@@ -8,7 +8,6 @@ import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import java.io.InputStream
 import java.text.SimpleDateFormat

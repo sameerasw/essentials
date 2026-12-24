@@ -210,13 +210,6 @@ android {
     }
 }
 
-androidComponents {
-    // Installed versions update to the release asset with exactly this name
-    onVariants(selector().withFlavor("island" to "full")) { variant ->
-        variant.outputs.forEach { it.outputFileName.set("app-${variant.buildType}.apk") }
-    }
-}
-
 tasks.register("testDebugUnitTest") {
     group = "verification"
     description = "Runs the unit tests of both flavors"

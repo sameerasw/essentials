@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.domain.deeplink
 
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.diy.Automation
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
@@ -7,6 +8,7 @@ import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.io.File
 
@@ -67,6 +69,7 @@ class DeepLinksTest {
 
     @Test
     fun oldPlacementLinksOpenTheNewPages() {
+        assumeTrue(BuildConfig.BUILT_IN_ISLAND)
         fun open(key: String) = DeepLinks.parseSegments(listOf(DeepLinks.HOST, "island-placement", key))
         assertEquals(DeepLinkTarget.Feature("Island secondary bubbles", "island_move_live_activities"), open("island_move_live_activities"))
         assertEquals(DeepLinkTarget.Feature("Island notch", "island_always_bond"), open("island_always_bond"))
