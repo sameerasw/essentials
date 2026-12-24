@@ -2908,8 +2908,6 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
-    <string name="island_enable_title">Включить остров</string>
-    <string name="island_notif_filter_apps_desc">Показ уведомлений только из приложений, которые вы выбираете </string>
     <string name="island_notif_condensed_info_title">стиль выглядывания </string>
     <string name="island_notif_peek_style_full">обычный</string>
 </resources>
