@@ -1959,7 +1959,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_section_interactions">Interaksi</string>
     <string name="island_section_gestures">Gestur</string>
     <string name="island_section_expanded">Island yang diperbesar </string>
-    <string name="island_section_landscape">Landscape and Notch</string>
+    <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Lampiran</string>
     <string name="island_attachments_title">Izinkan lampiran aplikasi</string>
     <string name="island_attachments_info">Izinkan aplikasi yang terhubung konten ekstra dibawah island yang diperbesar, seperti lirik synced dibawah pemutar media.
@@ -2268,7 +2268,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_show_when_unlocked">Terbuka</string>
     <string name="island_show_when_screen_on">Layar menyala</string>
     <string name="island_show_when_always">Selalu</string>
-    <string name="island_secondary_bubble_title">Bubble kedua</string>
+    <string name="island_secondary_bubble_title">Bubble sekunder</string>
     <string name="island_secondary_bubble_side_title">Penempatan bubble kedua</string>
     <string name="island_move_live_activities_title">Lebih banyak aktivitas langsung ke arah %1$s</string>
     <string name="island_move_live_activities_search_title">Move live activities to side</string>

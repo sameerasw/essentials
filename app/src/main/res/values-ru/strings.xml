@@ -2020,7 +2020,7 @@
     <string name="island_neural_expressive_title">Анимация при расширении</string>
     <string name="island_neural_expressive_always_title">Всегда показывать при расширении</string>
     <string name="island_statusbar_aware_width_title">Ширина панели состояния </string>
-    <string name="island_secondary_bubble_title">Второй пузырёк</string>
+    <string name="island_secondary_bubble_title">Дополнительные пузырьки</string>
     <string name="island_max_items_title">Максимальное количество отображаемых предметов</string>
     <string name="duo_action_horizontal_slide_brightness">Яркость</string>
     <string name="island_keep_on_landscape_title">Показывать в горизонтальном режиме</string>
