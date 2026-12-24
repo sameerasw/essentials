@@ -41,10 +41,6 @@ jobs:
     permissions:
       contents: read
 
-    # Tune memory for GitHub Actions runner (7GB limit) to prevent OOM errors
-    env:
-      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=512m -Dkotlin.daemon.jvm.options=-Xmx2048m"
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -81,14 +77,18 @@ jobs:
           fi
           chmod +x gradlew
 
-      - name: Run unit tests and assemble debug APKs
-        run: ./gradlew testDebugUnitTest assembleDebug -PislandDir=Island --stacktrace --no-daemon
+      - name: Run unit tests and assemble debug APK
+        run: |
+          # Only lite. Island tests island-core in its own CI
+          ./gradlew :island-sdk:testDebugUnitTest :app:testLiteDebugUnitTest :app:assembleLiteDebug -PislandDir=Island --stacktrace --no-daemon \
+            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
+            -Pkotlin.daemon.jvmargs=-Xmx6g
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         if: success()
         with:
           name: essentials-debug-apk
-          path: app/build/outputs/apk/*/debug/*.apk
+          path: app/build/outputs/apk/lite/debug/*.apk
           retention-days: 7
           if-no-files-found: warn

@@ -63,6 +63,7 @@ class EssentialsExtras(private val app: Context) : IslandExtras {
 
     override val summaryWriter = OnDeviceSummaryWriter
     override val liveUpdateHider = LiveUpdateOpSuppressor
+    override val translator = IslandTranslator
     override val modeChanges get() = ModesController.activeModes.map {}
     override val duoCanShowWithScreenOff get() = SettingsRepository(app).isEnableUnsupportedFeatures()
 
