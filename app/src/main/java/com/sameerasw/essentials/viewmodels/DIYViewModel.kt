@@ -22,6 +22,7 @@ import com.sameerasw.essentials.domain.diy.State
 import com.sameerasw.essentials.domain.diy.Trigger
 import com.sameerasw.essentials.domain.genai.AutomationSuggestion
 import com.sameerasw.essentials.domain.genai.GenAIAutomationService
+import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -111,8 +112,16 @@ class DIYViewModel(
             } else {
                 automation.actionList
             }
+        val matchingNotificationKeys =
+            (automation.trigger as? Trigger.NotificationReceived)
+                ?.let { NotificationListener.findMatchingNotificationKeys(it) }
+                .orEmpty()
         viewModelScope.launch {
-            CombinedActionExecutor.executeAll(context, actionsToTest)
+            CombinedActionExecutor.executeAll(
+                context,
+                actionsToTest,
+                triggerNotificationKeys = matchingNotificationKeys,
+            )
         }
     }
 

@@ -34,10 +34,13 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.diy.NotificationContentFilter
 import com.sameerasw.essentials.domain.diy.Trigger
+import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.utils.HapticUtil
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -47,12 +50,23 @@ fun NotificationTriggerSheet(
     onSave: (Trigger.NotificationReceived) -> Unit,
 ) {
     val view = LocalView.current
-    var packageName by remember { mutableStateOf(initialTrigger?.packageName.orEmpty()) }
-    var appName by remember { mutableStateOf(initialTrigger?.appName.orEmpty()) }
+    var selectedPackages by remember { mutableStateOf(initialTrigger?.activePackageNames.orEmpty()) }
+    var selectedAppNames by remember { mutableStateOf(initialTrigger?.activeAppNames.orEmpty()) }
     var textContains by remember { mutableStateOf(initialTrigger?.textContains.orEmpty()) }
     var selectedFilters by remember { mutableStateOf(initialTrigger?.activeContentFilters.orEmpty()) }
     var showAppPicker by remember { mutableStateOf(false) }
-    val canSave = packageName.isNotBlank() || textContains.isNotBlank() || selectedFilters.isNotEmpty()
+    val canSave = selectedPackages.isNotEmpty() || textContains.isNotBlank() || selectedFilters.isNotEmpty()
+    val appDescription =
+        when (val count = selectedAppNames.size.coerceAtLeast(selectedPackages.size)) {
+            0 -> stringResource(R.string.diy_notification_trigger_any_app)
+            1 -> selectedAppNames.firstOrNull() ?: selectedPackages.first()
+            2 -> selectedAppNames.takeIf { it.size == 2 }?.joinToString(", ") ?: selectedPackages.joinToString(", ")
+            else ->
+                selectedAppNames.take(2)
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { "${it.joinToString(", ")} +${count - it.size}" }
+                    ?: "$count"
+        }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -83,17 +97,17 @@ fun NotificationTriggerSheet(
                 IconToggleItem(
                     iconRes = R.drawable.rounded_apps_24,
                     title = stringResource(R.string.diy_notification_trigger_app),
-                    description = appName.ifBlank { stringResource(R.string.diy_notification_trigger_any_app) },
+                    description = appDescription,
                     showToggle = false,
                     onClick = { showAppPicker = true },
                     trailingContent =
-                        if (packageName.isNotBlank()) {
+                        if (selectedPackages.isNotEmpty()) {
                             {
                                 IconButton(
                                     onClick = {
                                         HapticUtil.performUIHaptic(view)
-                                        packageName = ""
-                                        appName = ""
+                                        selectedPackages = emptyList()
+                                        selectedAppNames = emptyList()
                                     },
                                 ) {
                                     Icon(
@@ -190,10 +204,12 @@ fun NotificationTriggerSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         onSave(
                             Trigger.NotificationReceived(
-                                packageName = packageName,
-                                appName = appName,
+                                packageName = selectedPackages.singleOrNull().orEmpty(),
+                                appName = selectedAppNames.singleOrNull().orEmpty(),
                                 textContains = textContains.trim(),
                                 contentFilters = selectedFilters,
+                                packageNames = selectedPackages,
+                                appNames = selectedAppNames,
                             ),
                         )
                     },
@@ -213,12 +229,26 @@ fun NotificationTriggerSheet(
     }
 
     if (showAppPicker) {
-        SingleAppSelectionSheet(
+        AppSelectionSheet(
             onDismissRequest = { showAppPicker = false },
-            onAppSelected = { app ->
-                packageName = app.packageName
-                appName = app.appName
-                showAppPicker = false
+            onLoadApps = {
+                selectedPackages.map { AppSelection(it, true) }
+            },
+            onSaveApps = { ctx, selections ->
+                val enabledPackages = selections.filter { it.isEnabled }.map { it.packageName }
+                val pm = ctx.packageManager
+                val resolvedNames =
+                    enabledPackages.map { pkg ->
+                        try {
+                            pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+                        } catch (_: Exception) {
+                            pkg
+                        }
+                    }
+                withContext(Dispatchers.Main) {
+                    selectedPackages = enabledPackages
+                    selectedAppNames = resolvedNames
+                }
             },
         )
     }
