@@ -106,6 +106,7 @@ fun FeatureCard(
     oneUiAppIcon: Boolean = false,
     whatsNewId: String? = null,
     colorKey: Any? = null,
+    isInIslandApp: Boolean = false,
 ) {
     val useAppIcon = oneUiAppIcon && LocalUiDesign.current == UiDesign.ONE_UI
     val selectedContainer by androidx.compose.animation.animateColorAsState(
@@ -401,6 +402,14 @@ fun FeatureCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                if (isInIslandApp) {
+                    Icon(
+                        painter = painterResource(id = com.sameerasw.island.R.drawable.ic_island_24),
+                        contentDescription = stringResource(R.string.island_title),
+                        modifier = Modifier.size(16.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 if (isBeta) {
                     FeatureTagIcon(
                         iconRes = R.drawable.rounded_science_24,

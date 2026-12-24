@@ -11,7 +11,13 @@ import org.junit.Test
 class FlavorTest {
     @Test
     fun islandPagesFollowTheFlavor() {
-        assertEquals(BuildConfig.BUILT_IN_ISLAND, FeatureRegistry.ALL_FEATURES.any { FeatureRegistry.isIslandPage(it.id) })
+        val pages = FeatureRegistry.ALL_FEATURES.filter { FeatureRegistry.isIslandPage(it.id) }
+        if (BuildConfig.BUILT_IN_ISLAND) {
+            assertTrue(pages.size > 2 && pages.none { it.isInIslandApp })
+        } else {
+            assertEquals(setOf("Island", "Duo"), pages.map { it.id }.toSet())
+            assertTrue(pages.all { it.isInIslandApp && it.parentFeatureId == "Display" })
+        }
         assertEquals(BuildConfig.BUILT_IN_ISLAND, WhatsNewRegistry.releases.values.flatten().any { FeatureRegistry.isIslandPage(it.featureId) })
     }
 

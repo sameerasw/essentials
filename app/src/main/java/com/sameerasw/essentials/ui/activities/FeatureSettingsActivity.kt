@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials
 
+import com.sameerasw.essentials.bridge.IslandApp
 import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.ui.features.liveupdates.LiveUpdatesSettingsUI
@@ -188,6 +189,15 @@ private fun FeatureSettingsContent(
     val featureObj = remember(featureId) { FeatureRegistry.ALL_FEATURES.find { it.id == featureId } }
     val highlightSetting = route.highlightSetting
     val activity = LocalContext.current.findFragmentActivity()
+
+    if (!BuildConfig.BUILT_IN_ISLAND && FeatureRegistry.isIslandPage(featureId)) {
+        val context = LocalContext.current
+        LaunchedEffect(Unit) {
+            IslandApp.open(context, featureId, highlightSetting)
+            onBack()
+        }
+        return
+    }
 
     if (featureId == "Link actions") {
         val viewModel: MainViewModel = viewModel()
@@ -397,8 +407,8 @@ private fun FeatureSettingsContent(
                             (if (viewModel.isUseUsageAccess.value) !viewModel.isUsageStatsPermissionGranted.value else !isAccessibilityEnabled) ||
                                 !isWriteSecureSettingsEnabled
                         "Smart pixels" -> !isAccessibilityEnabled
-                        "Duo", "Status glance" -> !isAccessibilityEnabled
-                        "Island" -> !isAccessibilityEnabled
+                        "Status glance" -> !isAccessibilityEnabled
+                        "Island", "Duo" -> BuildConfig.BUILT_IN_ISLAND && !isAccessibilityEnabled
                         "AOD wallpaper" -> !isAccessibilityEnabled || !viewModel.isStoragePermissionGranted.value
                         "Snooze system notifications" -> !isNotificationListenerEnabled
                         "Screen locked security" ->
@@ -884,8 +894,8 @@ private fun FeatureSettingsContent(
                                                         (if (viewModel.isUseUsageAccess.value) !viewModel.isUsageStatsPermissionGranted.value else !isAccessibilityEnabled) ||
                                                             !isWriteSecureSettingsEnabled
                                                     "Smart pixels" -> !isAccessibilityEnabled
-                                                    "Duo", "Status glance" -> !isAccessibilityEnabled
-                                                    "Island" -> !isAccessibilityEnabled
+                                                    "Status glance" -> !isAccessibilityEnabled
+                                                    "Island", "Duo" -> BuildConfig.BUILT_IN_ISLAND && !isAccessibilityEnabled
                                                     "AOD wallpaper" -> !isAccessibilityEnabled || !viewModel.isStoragePermissionGranted.value
                                                     "Snooze system notifications" -> !isNotificationListenerEnabled
                                                     "Screen locked security" ->
@@ -1014,6 +1024,7 @@ private fun FeatureSettingsContent(
                                         isBeta = child.isBeta,
                                         isLegacy = child.isLegacy,
                                         isUnsupported = !child.isDeviceSupported(context),
+                                        isInIslandApp = child.isInIslandApp,
                                         onToggle = permissionAwareToggle,
                                         onClick = {
                                             if (child.id == "Watch eSIM Installer") {

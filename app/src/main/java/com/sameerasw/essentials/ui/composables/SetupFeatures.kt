@@ -1157,7 +1157,9 @@ fun SetupFeatures(
                                             showToggle = feature.showToggle,
                                             hasMoreSettings = feature.hasMoreSettings,
                                             onDisabledToggleClick = {
-                                                if (feature.id == "Screen locked security") {
+                                                if (feature.isInIslandApp) {
+                                                    feature.onToggle(viewModel, context, true)
+                                                } else if (feature.id == "Screen locked security") {
                                                     feature.onClick(context, viewModel)
                                                 } else {
                                                     currentFeature = feature.title
@@ -1167,6 +1169,7 @@ fun SetupFeatures(
                                             description = feature.description,
                                             isBeta = feature.isBeta,
                                             isLegacy = feature.isLegacy,
+                                            isInIslandApp = feature.isInIslandApp,
                                             isUnsupported = !feature.isDeviceSupported(context),
                                             isPinned = pinnedFeatureKeys.contains(feature.id),
                                             onPinToggle = {

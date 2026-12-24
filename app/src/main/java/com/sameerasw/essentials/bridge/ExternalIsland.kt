@@ -1,5 +1,8 @@
 package com.sameerasw.essentials.bridge
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import com.sameerasw.essentials.island.LiteHandover
 import android.content.Context
 import android.content.SharedPreferences
@@ -90,6 +93,14 @@ object ExternalIsland {
     // The overlays that can be switched there. Null until a version that supports it says so
     @Volatile
     private var switches: Set<OverlaySwitch>? = null
+
+    // The switchable overlays and whether each is on, for the UI
+    var shown by mutableStateOf<Map<OverlaySwitch, Boolean>>(emptyMap())
+        private set
+
+    private fun publishShown() {
+        shown = OverlaySwitch.entries.filter(::canSwitch).associateWith(::isOn)
+    }
 
     // What was asked for, until Island reports back
     private val requested = ConcurrentHashMap<OverlaySwitch, Boolean>()
@@ -182,6 +193,7 @@ object ExternalIsland {
     private fun clearSwitches() {
         switches = null
         requested.clear()
+        publishShown()
     }
 
     // Island restarts by itself, so the built-in one only returns once its accessibility service is off
@@ -201,6 +213,7 @@ object ExternalIsland {
         this.dismissed = dismissed
         refresh()
         requested.remove(OverlaySwitch.ISLAND)
+        publishShown()
         notifyChanged()
     }
 
@@ -208,10 +221,12 @@ object ExternalIsland {
         prefs.edit { putBoolean(KEY_DUO_RUNNING, running) }
         refresh()
         requested.remove(OverlaySwitch.DUO)
+        publishShown()
     }
 
     fun reportSwitches(duo: Boolean) {
         switches = if (duo) setOf(OverlaySwitch.ISLAND, OverlaySwitch.DUO) else setOf(OverlaySwitch.ISLAND)
+        publishShown()
     }
 
     fun canSwitch(overlay: OverlaySwitch): Boolean = switches?.contains(overlay) == true && hasAccessibility()
@@ -224,6 +239,7 @@ object ExternalIsland {
     fun switch(overlay: OverlaySwitch, enabled: Boolean) {
         if (isOn(overlay) == enabled) return
         requested[overlay] = enabled
+        publishShown()
         send {
             when (overlay) {
                 OverlaySwitch.ISLAND -> it.setIslandEnabled(enabled)
@@ -258,8 +274,10 @@ object ExternalIsland {
             mainHandler.postDelayed({ onChanged?.invoke() }, if (duo) 0L else RETURN_DELAY_MS)
         }
         val running = isRunning(KEY_RUNNING)
-        if (running == active) return
+        val changed = running != active
         active = running
+        publishShown()
+        if (!changed) return
         if (!running) {
             prefs.edit { putBoolean(KEY_RUNNING, false) }
             dismissed = false

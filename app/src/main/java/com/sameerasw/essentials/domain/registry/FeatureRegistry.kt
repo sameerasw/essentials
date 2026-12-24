@@ -9,6 +9,8 @@
 
 package com.sameerasw.essentials.domain.registry
 
+import com.sameerasw.essentials.bridge.OverlaySwitch
+import com.sameerasw.essentials.bridge.IslandAppFeature
 import com.sameerasw.island.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_DURATION_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_BRIEF_FEATURE_ID
@@ -3523,7 +3525,14 @@ object FeatureRegistry {
                 ) = viewModel.toggleLockdownMode()
             },
         ).filter { it.id != "Link shorteners" || BuildConfig.LINK_SHORTENER_ENABLED }
-            .filter { BuildConfig.BUILT_IN_ISLAND || !isIslandPage(it.id) }
+            .mapNotNull {
+                when {
+                    BuildConfig.BUILT_IN_ISLAND || !isIslandPage(it.id) -> it
+                    it.id == "Island" -> IslandAppFeature(it, OverlaySwitch.ISLAND)
+                    it.id == "Duo" -> IslandAppFeature(it, OverlaySwitch.DUO)
+                    else -> null
+                }
+            }
 
     fun isIslandPage(featureId: String): Boolean = featureId == "Island" || featureId == "Duo" || featureId in ISLAND_SUB_PAGE_IDS
 }
