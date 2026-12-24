@@ -587,6 +587,8 @@
     <string name="feat_screen_locked_security_title">حماية الشاشة المقفلة</string>
     <string name="feat_app_lock_title">قفل التطبيق</string>
     <string name="feat_app_lock_desc">تأمين التطبيقات بالقياسات الحيوية</string>
+    <string name="feat_biometrics_only_title">القياسات الحيوية فقط</string>
+    <string name="feat_biometrics_only_desc">إزالة بديل رمز PIN أو النمط أو كلمة المرور لقفل الشاشة</string>
     <string name="app_lock_auto_lock_delay_title">تأخير القفل التلقائي</string>
     <string name="app_lock_auto_lock_delay_desc">بعد مغادرة التطبيق</string>
     <string name="app_lock_auto_lock_delay_none">بدون</string>

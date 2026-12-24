@@ -2617,6 +2617,23 @@ object FeatureRegistry {
                 ) = viewModel.setAppLockEnabled(enabled, context)
             },
             object : Feature(
+                id = "Biometrics only",
+                title = R.string.feat_biometrics_only_title,
+                iconRes = R.drawable.rounded_shield_lock_24,
+                category = R.string.cat_protection, //@neoapps-dev: gate the toggle with auth
+                description = R.string.feat_biometrics_only_desc,
+                hasMoreSettings = false,
+                parentFeatureId = "Security",
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = viewModel.isBiometricsOnlyEnabled.value
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) = viewModel.setBiometricsOnlyEnabled(enabled)
+            },
+            object : Feature(
                 id = CONSCIOUS_GATE_FEATURE_ID,
                 contributors = listOf("thomasborgogno"),
                 title = R.string.feat_conscious_gate_title,

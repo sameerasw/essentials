@@ -398,6 +398,7 @@ class SettingsRepository(
         const val KEY_APP_LOCK_ENABLED = "app_lock_enabled"
         const val KEY_APP_LOCK_SELECTED_APPS = "app_lock_selected_apps"
         const val KEY_APP_LOCK_AUTO_LOCK_DELAY_INDEX = "app_lock_auto_lock_delay_index"
+        const val KEY_BIOMETRICS_ONLY = "biometrics_only"
 
         const val KEY_CONSCIOUS_GATE_ENABLED = "conscious_gate_enabled"
         const val KEY_CONSCIOUS_GATE_SELECTED_APPS = "conscious_gate_selected_apps"

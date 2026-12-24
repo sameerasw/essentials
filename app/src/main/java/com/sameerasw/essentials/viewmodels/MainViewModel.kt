@@ -631,6 +631,7 @@ class MainViewModel : ViewModel() {
     val dash = DashSettings { settingsRepository }
     val skipPersistentNotifications = mutableStateOf(false)
     val isAppLockEnabled = mutableStateOf(false)
+    val isBiometricsOnlyEnabled = mutableStateOf(false)
     val appLockAutoLockDelayIndex = mutableIntStateOf(0)
     val consciousGate = ConsciousGateSettings { settingsRepository }
     val isUseUsageAccess = mutableStateOf(false)
@@ -1309,6 +1310,9 @@ class MainViewModel : ViewModel() {
                         isAppLockEnabled.value = settingsRepository.getBoolean(key)
                         appContext?.let { updateAppDetectionService(it) }
                     }
+
+                    SettingsRepository.KEY_BIOMETRICS_ONLY ->
+                        isBiometricsOnlyEnabled.value = settingsRepository.getBoolean(key)
 
                     SettingsRepository.KEY_USE_USAGE_ACCESS -> {
                         isUseUsageAccess.value = settingsRepository.getBoolean(key)
@@ -2979,6 +2983,8 @@ class MainViewModel : ViewModel() {
             settingsRepository.getLong(SettingsRepository.KEY_LAST_UPDATE_CHECK_TIME)
         isAppLockEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_APP_LOCK_ENABLED)
+        isBiometricsOnlyEnabled.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_BIOMETRICS_ONLY, false)
         appLockAutoLockDelayIndex.intValue =
             settingsRepository.getInt(SettingsRepository.KEY_APP_LOCK_AUTO_LOCK_DELAY_INDEX, 0)
         consciousGate.load(context)
@@ -7366,6 +7372,11 @@ class MainViewModel : ViewModel() {
         isAppLockEnabled.value = enabled
         settingsRepository.putBoolean(SettingsRepository.KEY_APP_LOCK_ENABLED, enabled)
         updateAppDetectionService(context)
+    }
+
+    fun setBiometricsOnlyEnabled(enabled: Boolean) {
+        isBiometricsOnlyEnabled.value = enabled
+        settingsRepository.putBoolean(SettingsRepository.KEY_BIOMETRICS_ONLY, enabled)
     }
 
     /**
