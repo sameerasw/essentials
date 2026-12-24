@@ -63,6 +63,49 @@ class NotificationListener : IslandNotificationListener() {
         const val ACTION_REQUEST_AMBIENT_GLANCE =
             "com.sameerasw.essentials.ACTION_REQUEST_AMBIENT_GLANCE"
 
+        fun findMatchingNotificationKeys(
+            trigger: com.sameerasw.essentials.domain.diy.Trigger.NotificationReceived,
+        ): List<String> {
+            val listener = instance ?: return emptyList()
+            return runCatching {
+                listener.activeNotifications
+                    .orEmpty()
+                    .filter { sbn ->
+                        if (!sbn.isClearable || sbn.isOngoing || sbn.packageName == listener.packageName) {
+                            return@filter false
+                        }
+                        val isGroupSummary = (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0
+                        if (isGroupSummary && !listener.isStandaloneSummary(sbn)) return@filter false
+
+                        val extras = sbn.notification.extras ?: return@filter false
+                        val title =
+                            listOf(Notification.EXTRA_TITLE, Notification.EXTRA_TITLE_BIG)
+                                .mapNotNull { extras.getCharSequence(it)?.toString()?.trim() }
+                                .filter { it.isNotBlank() }
+                                .distinct()
+                                .joinToString("\n")
+                        val text =
+                            extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.trim().orEmpty()
+                        val expandedParts =
+                            buildList {
+                                extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()?.trim()?.takeIf { it.isNotBlank() }?.let(::add)
+                                extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
+                                    ?.mapNotNull { it?.toString()?.trim()?.takeIf(String::isNotBlank) }
+                                    ?.takeIf { it.isNotEmpty() }
+                                    ?.joinToString("\n")
+                                    ?.let(::add)
+                                @Suppress("DEPRECATION")
+                                extras.getParcelableArray(Notification.EXTRA_MESSAGES)
+                                    ?.mapNotNull { (it as? Bundle)?.getCharSequence("text")?.toString()?.trim()?.takeIf(String::isNotBlank) }
+                                    ?.takeIf { it.isNotEmpty() }
+                                    ?.joinToString("\n")
+                                    ?.let(::add)
+                            }.distinct().joinToString("\n")
+
+                        trigger.matches(sbn.packageName, title, text, expandedParts)
+                    }.map { it.key }
+            }.getOrDefault(emptyList())
+        }
         fun getUnreadPackages(): List<String> =
             instance
                 ?.unreadNotifications

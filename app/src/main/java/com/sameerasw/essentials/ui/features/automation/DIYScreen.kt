@@ -61,10 +61,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import android.content.Context
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.diy.Automation
+import com.sameerasw.essentials.domain.diy.State as DIYState
+import com.sameerasw.essentials.domain.diy.Trigger
 import com.sameerasw.essentials.ui.activities.AutomationEditorActivity
 import com.sameerasw.essentials.ui.components.diy.AutomationItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
@@ -149,6 +160,13 @@ fun DIYScreen(
                 val (enabledAutomations, disabledAutomations) =
                     remember(automations) {
                         automations.partition { it.isEnabled }
+                    }
+                val (groupedEntries, singletons) =
+                    remember(enabledAutomations) {
+                        val byKey = enabledAutomations.groupBy { it.groupKey() }
+                        val multi = byKey.entries.filter { it.value.size >= 2 }
+                        val singles = byKey.entries.filter { it.value.size == 1 }.flatMap { it.value }
+                        multi to singles
                     }
                 val isMotionBlurEnabled =
                     remember(context) {
@@ -284,10 +302,123 @@ fun DIYScreen(
                         }
                     }
                     if (enabledAutomations.isNotEmpty()) {
-                        item {
+                        items(
+                            items = groupedEntries,
+                            key = { "group_${it.key.id}" },
+                        ) { (groupKey, groupItems) ->
+                            val openId = LocalOpenAutomationId.current
+                            var isGroupExpanded by androidx.compose.runtime.saveable.rememberSaveable(groupKey.id) {
+                                mutableStateOf(false)
+                            }
+                            LaunchedEffect(openId) {
+                                if (openId != null && groupItems.any { it.id == openId }) {
+                                    isGroupExpanded = true
+                                }
+                            }
+                            val chevronRotation by androidx.compose.animation.core.animateFloatAsState(
+                                targetValue = if (isGroupExpanded) 180f else 0f,
+                                label = "group_chevron_${groupKey.id}",
+                            )
+                            val selectedInGroup = groupItems.count { it.id in selectedIds }
+
                             RoundedCardContainer {
-                                enabledAutomations.forEach { automation ->
-                                    AutomationRow(automation)
+                                Card(
+                                    colors =
+                                        CardDefaults.cardColors(
+                                            containerColor = MaterialTheme.colorScheme.surfaceBright,
+                                        ),
+                                    shape = MaterialTheme.shapes.extraSmall,
+                                    modifier =
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .clickable {
+                                                HapticUtil.performUIHaptic(view)
+                                                isGroupExpanded = !isGroupExpanded
+                                            },
+                                ) {
+                                    Row(
+                                        modifier =
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 12.dp, vertical = 12.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    ) {
+                                        Surface(
+                                            color = MaterialTheme.colorScheme.secondaryContainer,
+                                            shape = RoundedCornerShape(14.dp),
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(id = groupKey.iconRes),
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                modifier =
+                                                    Modifier
+                                                        .padding(10.dp)
+                                                        .size(20.dp),
+                                            )
+                                        }
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = stringResource(groupKey.titleRes),
+                                                style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                            if (selectedInGroup > 0) {
+                                                TranslatableText(
+                                                    stringResId = R.string.diy_selected_count,
+                                                    formatArgs = listOf(selectedInGroup),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                )
+                                            }
+                                        }
+                                        Surface(
+                                            color = MaterialTheme.colorScheme.secondaryContainer,
+                                            shape = RoundedCornerShape(12.dp),
+                                        ) {
+                                            Text(
+                                                text = groupItems.size.toString(),
+                                                style = MaterialTheme.typography.labelLarge,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                            )
+                                        }
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.rounded_keyboard_arrow_down_24),
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.graphicsLayer { rotationZ = chevronRotation },
+                                        )
+                                    }
+                                }
+
+                                AnimatedVisibility(
+                                    visible = isGroupExpanded,
+                                    enter = expandVertically() + fadeIn(),
+                                    exit = shrinkVertically() + fadeOut(),
+                                ) {
+                                    Column(
+                                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                                    ) {
+                                        groupItems.forEach { automation ->
+                                            AutomationRow(automation)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if (singletons.isNotEmpty()) {
+                            item(key = "enabled_singletons") {
+                                RoundedCardContainer {
+                                    singletons.forEach { automation ->
+                                        AutomationRow(automation)
+                                    }
                                 }
                             }
                         }
@@ -445,3 +576,62 @@ private fun SelectionActionButton(
         ) { content() }
     }
 }
+
+private data class AutomationGroupKey(
+    val id: String,
+    @StringRes val titleRes: Int,
+    @DrawableRes val iconRes: Int,
+)
+
+private fun Automation.groupKey(): AutomationGroupKey =
+    when (type) {
+        Automation.Type.TRIGGER -> {
+            val t = trigger
+            AutomationGroupKey(
+                id = "trigger:${t?.let { it::class.simpleName } ?: "unknown"}:${(t as? Trigger.SystemMetric)?.metric?.name.orEmpty()}",
+                titleRes = t?.title ?: R.string.diy_create_trigger_title,
+                iconRes = t?.icon ?: R.drawable.rounded_do_not_disturb_on_24,
+            )
+        }
+
+        Automation.Type.STATE -> {
+            val s = state
+            AutomationGroupKey(
+                id = "state:${s?.let { it::class.simpleName } ?: "unknown"}:${(s as? DIYState.SystemMetric)?.metric?.name.orEmpty()}",
+                titleRes = s?.title ?: R.string.diy_create_state_title,
+                iconRes = s?.icon ?: R.drawable.rounded_do_not_disturb_on_24,
+            )
+        }
+
+        Automation.Type.APP ->
+            AutomationGroupKey(
+                id = "app",
+                titleRes = R.string.diy_create_app_title,
+                iconRes = R.drawable.rounded_apps_24,
+            )
+
+        Automation.Type.ACTION_SHORTCUT ->
+            AutomationGroupKey(
+                id = "action_shortcut",
+                titleRes = R.string.diy_create_action_shortcut_title,
+                iconRes = R.drawable.rounded_rocket_launch_24,
+            )
+
+        Automation.Type.ACCESSIBILITY_SHORTCUT,
+        Automation.Type.ACCESSIBILITY_SHORTCUT_1,
+        Automation.Type.ACCESSIBILITY_SHORTCUT_2,
+        Automation.Type.ACCESSIBILITY_SHORTCUT_3,
+        ->
+            AutomationGroupKey(
+                id = "accessibility_shortcut",
+                titleRes = R.string.diy_trigger_accessibility_button,
+                iconRes = R.drawable.rounded_circle_24,
+            )
+
+        Automation.Type.PIXEL_SEARCHBAR ->
+            AutomationGroupKey(
+                id = "pixel_searchbar",
+                titleRes = R.string.diy_create_pixel_searchbar_title,
+                iconRes = R.drawable.rounded_search_24,
+            )
+    }
