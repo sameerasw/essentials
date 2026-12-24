@@ -2335,7 +2335,6 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
-    <string name="island_enable_title">Abilita Island</string>
     <string name="island_travel_resume">Riprendi</string>
     <string name="diy_wait_duration">Durata</string>
     <string name="feature_reset_info_desc">Ripristina tutte le impostazioni di Essentials relative a questa funzionalità ai valori predefiniti. Le impostazioni di sistema e le autorizzazioni non vengono modificate.</string>
