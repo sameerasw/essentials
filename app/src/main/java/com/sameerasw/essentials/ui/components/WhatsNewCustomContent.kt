@@ -18,14 +18,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -33,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,71 +45,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.domain.configshare.ConfigGallery
 import com.sameerasw.island.remote.OvercastLink
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.theme.AppFontFamily
+import com.sameerasw.essentials.ui.features.input.RECOMMENDED_SHORTENER_URL
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.LinkShortenerApps
 import com.sameerasw.essentials.viewmodels.MainViewModel
-
-private data class ReleaseHighlight(
-    val iconRes: Int,
-    val title: String,
-    val summary: String,
-    val body: String,
-    val showGalleryLink: Boolean = false,
-)
-
-private val releaseHighlights =
-    listOf(
-        ReleaseHighlight(
-            iconRes = R.drawable.rounded_share_24,
-            title = "Community config sharing",
-            summary = "For island, duo and status bar icons",
-            body = "Share your setup with the community, or browse the gallery and try one someone else made.",
-            showGalleryLink = true,
-        ),
-        ReleaseHighlight(
-            iconRes = R.drawable.rounded_bubble_chart_24,
-            title = "Split live activities",
-            summary = "Separate bubbles on your island",
-            body = "Live activities can now split into their own bubbles, so you can see each one at a glance.",
-        ),
-        ReleaseHighlight(
-            iconRes = R.drawable.rounded_search_24,
-            title = "All new island brief",
-            summary = "Redesigned, with app search",
-            body = "The island brief has been rebuilt from the ground up, and you can now search your apps right from it.",
-        ),
-        ReleaseHighlight(
-            iconRes = R.drawable.rounded_invert_colors_24,
-            title = "Duo adaptive contrast",
-            summary = "Adapts to what is behind it",
-            body = "Duo now adjusts its contrast to whatever is behind it, so it stays readable on any background.",
-        ),
-        ReleaseHighlight(
-            iconRes = R.drawable.rounded_watch_24,
-            title = "Easier Wear OS updates",
-            summary = "In-app updates for your watch",
-            body = "Updating Essentials on your Wear OS watch is now easier, right from within the app.",
-        ),
-        ReleaseHighlight(
-            iconRes = R.drawable.rounded_music_note_24,
-            title = "New media player styles",
-            summary = "More styles and more players",
-            body = "Pick from new media player styles, with support for more players.",
-        ),
-        ReleaseHighlight(
-            iconRes = R.drawable.rounded_extension_24,
-            title = "New island apps",
-            summary = "Tasker integration and new layouts",
-            body = "More apps can show up on your island, including your own through Tasker, with new layouts to display information.",
-        ),
-    )
-
-private val previousUpdatesStart = releaseHighlights.size
 
 /**
  * Slot for custom content to be displayed in the "What's New" screen.
@@ -124,11 +65,15 @@ fun WhatsNewCustomContent(
     val context = LocalContext.current
     val view = LocalView.current
     val uriHandler = LocalUriHandler.current
-    val overcastInstalled = OvercastLink.isInstalled(context)
+    var overcastInstalled by remember { mutableStateOf(OvercastLink.isInstalled(context)) }
+    var shortenerApp by remember { mutableStateOf(LinkShortenerApps.installed(context).firstOrNull()) }
+    val shortener = shortenerApp
     var expandedSection by rememberSaveable { mutableStateOf<Int?>(0) }
 
     LifecycleResumeEffect(Unit) {
         mainViewModel.check(context)
+        overcastInstalled = OvercastLink.isInstalled(context)
+        shortenerApp = LinkShortenerApps.installed(context).firstOrNull()
         onPauseOrDispose { }
     }
 
@@ -141,54 +86,20 @@ fun WhatsNewCustomContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        releaseHighlights.forEachIndexed { index, item ->
-            WhatsNewSectionCard(
-                title = item.title,
-                summary = item.summary,
-                expanded = expandedSection == index,
-                onToggle = { toggle(index) },
-                icon = { SectionIcon(item.iconRes) },
-            ) {
-                Text(
-                    text = item.body,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (item.showGalleryLink) {
-                    FilledTonalButton(
-                        onClick = {
-                            HapticUtil.performUIHaptic(view)
-                            uriHandler.openUri(ConfigGallery.WEB_URL)
-                        },
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.rounded_photo_library_24),
-                            contentDescription = null,
-                            modifier = Modifier.size(ButtonDefaults.IconSize),
-                        )
-                        Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
-                        TranslatableText(R.string.config_gallery_browse)
-                    }
-                }
-            }
-        }
-
-        TranslatableText(
-            stringResId = R.string.whats_new_previous_updates,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 8.dp, top = 8.dp),
-        )
-
         WhatsNewSectionCard(
-            title = "A brand new look to Overcast",
-            summary = "A whole new UI, available on Google Play",
-            expanded = expandedSection == previousUpdatesStart,
-            onToggle = { toggle(previousUpdatesStart) },
+            title = "Overcast is free on Play Store",
+            summary = "A whole new UI and a lot of new features",
+            expanded = expandedSection == 0,
+            onToggle = { toggle(0) },
             icon = { SectionIcon(R.drawable.overcast_logo, tinted = false) },
         ) {
             Text(
-                text = "Overcast has a whole new UI. It still brings live weather to your island as an external provider, and you can get it or update it on Google Play.",
+                text = "Overcast is now free for everyone, with a whole new UI and a lot of new features. It also brings live weather to your island.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "Still want to support it? There is an in-app support option, which unlocks custom icons.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -206,10 +117,62 @@ fun WhatsNewCustomContent(
         }
 
         WhatsNewSectionCard(
+            title = "New integration apps",
+            summary = "Tasker integration and new layouts",
+            expanded = expandedSection == 1,
+            onToggle = { toggle(1) },
+            icon = { SectionIcon(R.drawable.rounded_extension_24) },
+        ) {
+            Text(
+                text = "More apps can show up on your island, including your own through Tasker, with new layouts to display information.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        if (LinkShortenerApps.enabled) {
+            WhatsNewSectionCard(
+                title = "External link shortener",
+                summary = "Short links from the link sheet",
+                expanded = expandedSection == 2,
+                onToggle = { toggle(2) },
+                icon = { SectionIcon(R.drawable.rounded_link_24) },
+            ) {
+                Text(
+                    text = "Install a link shortener app and it shows up in the link sheet. Create temporary short links with timers, passcodes and one-time views.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                StackedActionCard(
+                    iconRes = R.drawable.rounded_link_24,
+                    title = shortener?.label ?: stringResource(R.string.app_btl_link),
+                    description = if (shortener != null) "Installed and ready to use" else "Not installed yet",
+                    actionLabel = if (shortener != null) "Open" else "Get it on GitHub",
+                    actionIconRes = if (shortener != null) R.drawable.rounded_open_in_new_24 else R.drawable.rounded_download_24,
+                    isPrimaryAction = shortener == null,
+                    onAction = {
+                        if (shortener != null) {
+                            LinkShortenerApps.open(context, shortener.packageName)
+                        } else {
+                            uriHandler.openUri(RECOMMENDED_SHORTENER_URL)
+                        }
+                    },
+                )
+            }
+        }
+
+        TranslatableText(
+            stringResId = R.string.whats_new_previous_updates,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 8.dp, top = 8.dp),
+        )
+
+        WhatsNewSectionCard(
             title = stringResource(R.string.whats_new_watchface_title),
             summary = stringResource(R.string.whats_new_watchface_summary),
-            expanded = expandedSection == previousUpdatesStart + 1,
-            onToggle = { toggle(previousUpdatesStart + 1) },
+            expanded = expandedSection == 3,
+            onToggle = { toggle(3) },
             icon = { SectionIcon(R.drawable.rounded_watch_24) },
         ) {
             TranslatableText(
