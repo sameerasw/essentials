@@ -127,7 +127,7 @@ android {
         versionCode = 81
         versionName = "23.3-beta.1"
 
-        val whatsNewCounter = 11
+        val whatsNewCounter = 12
         buildConfigField("int", "WHATS_NEW_COUNTER", whatsNewCounter.toString())
         buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "10")
         buildConfigField("boolean", "DEV_BUILD", "false")
@@ -138,6 +138,19 @@ android {
         manifestPlaceholders["externalControlPermission"] = "com.sameerasw.essentials.permission.EXTERNAL_CONTROL"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    flavorDimensions += "island"
+    productFlavors {
+        create("full") {
+            buildConfigField("boolean", "BUILT_IN_ISLAND", "true")
+        }
+
+        // "Default" in the app, for the separate Island app
+        create("lite") {
+            isDefault = true
+            buildConfigField("boolean", "BUILT_IN_ISLAND", "false")
+        }
     }
 
     buildTypes {
@@ -193,6 +206,12 @@ android {
             useLegacyPackaging = true
         }
     }
+}
+
+tasks.register("testDebugUnitTest") {
+    group = "verification"
+    description = "Runs the unit tests of both flavors"
+    dependsOn("testFullDebugUnitTest", "testLiteDebugUnitTest")
 }
 
 dependencies {
@@ -263,6 +282,7 @@ dependencies {
     implementation(libs.androidx.wear.remote.interactions)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.gson)
+    implementation(project(":island-core"))
     implementation(project(":island-sdk"))
     implementation(project(":island-sdk-compose"))
     implementation(project(":island-bridge"))

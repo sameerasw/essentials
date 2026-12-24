@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.bridge
 
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.data.repository.SettingsRepository
 
 // Switches the island or Duo wherever it runs, here or in the Island app
@@ -14,7 +15,7 @@ enum class OverlaySwitch {
         if (isOn(settings) == enabled) return
         val external = ExternalIsland.canSwitch(this)
         if (enabled) {
-            if (external && !ExternalIsland.wasBuiltIn(this)) ExternalIsland.switch(this, true) else setBuiltIn(settings, true)
+            if (external && !(BuildConfig.BUILT_IN_ISLAND && ExternalIsland.wasBuiltIn(this))) ExternalIsland.switch(this, true) else setBuiltIn(settings, true)
             return
         }
         if (external) ExternalIsland.rememberBuiltIn(this, !ExternalIsland.isOn(this))
@@ -32,8 +33,11 @@ enum class OverlaySwitch {
         DUO -> settings.isDuoEnabled()
     }
 
-    private fun setBuiltIn(settings: SettingsRepository, enabled: Boolean) = when (this) {
-        ISLAND -> settings.setIslandEnabled(enabled)
-        DUO -> settings.setDuoEnabled(enabled)
+    private fun setBuiltIn(settings: SettingsRepository, enabled: Boolean) {
+        if (!BuildConfig.BUILT_IN_ISLAND) return
+        when (this) {
+            ISLAND -> settings.setIslandEnabled(enabled)
+            DUO -> settings.setDuoEnabled(enabled)
+        }
     }
 }

@@ -25,8 +25,9 @@ import androidx.core.graphics.drawable.toBitmap
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.island.data.IslandSettings
 import com.sameerasw.essentials.domain.controller.CaffeinateController
-import com.sameerasw.essentials.island.model.IslandPriority
+import com.sameerasw.island.model.IslandPriority
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinateExpanded
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinatePlugin
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinateState
@@ -35,13 +36,13 @@ import com.sameerasw.essentials.island.plugins.consciousgate.ConsciousGateExpand
 import com.sameerasw.essentials.island.plugins.consciousgate.ConsciousGatePlugin
 import com.sameerasw.essentials.island.plugins.consciousgate.GateState
 import com.sameerasw.essentials.island.plugins.consciousgate.feelGateSecond
-import com.sameerasw.essentials.island.plugins.launchPackage
+import com.sameerasw.island.plugins.launchPackage
 import com.sameerasw.essentials.island.plugins.travel.TravelExpanded
 import com.sameerasw.essentials.island.plugins.travel.TravelPlugin
 import com.sameerasw.essentials.island.plugins.travel.Trip
 import com.sameerasw.essentials.island.plugins.travel.openTravel
 import com.sameerasw.essentials.island.plugins.travel.sendTravelAction
-import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
+import com.sameerasw.island.ui.components.LocalIslandIconColor
 import com.sameerasw.essentials.services.LocationReachedService
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.utils.AppIconUtil
@@ -172,8 +173,8 @@ class EssentialsIslandService : ComposeIslandProviderService() {
 
     private fun refresh() {
         if (!attached) return
-        gate = GateState.read(settings)
-        caffeinate = CaffeinateState.read(this, settings)
+        gate = GateState.read(IslandSettings(this))
+        caffeinate = CaffeinateState.read(this, IslandSettings(this))
         trip = if (settings.isIslandShowTravelEnabled()) Trip.read(this) else null
         scheduleGateTick()
         publish()

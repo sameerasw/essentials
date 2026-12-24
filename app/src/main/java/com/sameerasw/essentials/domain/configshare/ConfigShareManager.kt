@@ -1,12 +1,13 @@
 package com.sameerasw.essentials.domain.configshare
 
+import com.sameerasw.essentials.BuildConfig
+import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import android.content.Context
 import android.os.Build
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import java.io.InputStream
 import java.text.SimpleDateFormat
@@ -100,6 +101,7 @@ object ConfigShareManager {
             } catch (e: Exception) {
                 null
             } ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        if (!BuildConfig.BUILT_IN_ISLAND && FeatureRegistry.isIslandPage(featureId)) return ConfigParseResult.Failure(ConfigParseError.INVALID)
         val descriptor =
             ConfigShareRegistry.descriptorFor(featureId)
                 ?: return ConfigParseResult.Failure(ConfigParseError.NEWER_SCHEMA)

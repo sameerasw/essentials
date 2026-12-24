@@ -48,3 +48,6 @@ sentry.properties
 
 .DS_Store
 CLAUDE.md
+
+# Checked out here by CI
+/Island/

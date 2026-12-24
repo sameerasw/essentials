@@ -62,6 +62,9 @@ abstract class Feature(
         context: Context,
     ): Boolean = true
 
+    // Lives in the separate Island app
+    open val isInIslandApp: Boolean = false
+
     open fun isDeviceSupported(context: Context): Boolean = true
 
     abstract fun onToggle(

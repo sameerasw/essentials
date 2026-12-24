@@ -72,7 +72,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.FaceUnlockPillPosition
-import com.sameerasw.essentials.island.service.OverlayLifecycleOwner
+import com.sameerasw.island.service.OverlayLifecycleOwner
 import com.sameerasw.essentials.ui.theme.AppFontFamily
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.LockscreenShortcutDetector

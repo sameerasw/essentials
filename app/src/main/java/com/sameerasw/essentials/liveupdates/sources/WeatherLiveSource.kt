@@ -3,9 +3,10 @@ package com.sameerasw.essentials.liveupdates.sources
 import android.content.Intent
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.remote.OvercastLink
-import com.sameerasw.essentials.island.remote.ProviderFeed
-import com.sameerasw.essentials.island.remote.ProviderTrustStore
+import com.sameerasw.island.data.IslandSettings
+import com.sameerasw.island.remote.OvercastLink
+import com.sameerasw.island.remote.ProviderFeed
+import com.sameerasw.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.liveupdates.LiveUpdate
 import com.sameerasw.essentials.liveupdates.LiveUpdateSource
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
@@ -48,7 +49,7 @@ class WeatherLiveSource : LiveUpdateSource(LiveUpdatesPlugins.WEATHER) {
 
     override fun onVisibilityChanged(visible: Boolean) = render()
 
-    private fun trusted(): Boolean = ProviderTrustStore(settings).isVerified(context, OvercastLink.PACKAGE)
+    private fun trusted(): Boolean = ProviderTrustStore(IslandSettings(context)).isVerified(context, OvercastLink.PACKAGE)
 
     private fun render() {
         if (host == null) return

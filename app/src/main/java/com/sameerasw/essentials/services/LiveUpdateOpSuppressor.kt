@@ -17,9 +17,12 @@ import android.os.Looper
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.island.LiveUpdateHider
+import com.sameerasw.island.service.IslandNotificationListener
+import com.sameerasw.island.service.LiveUpdateSnoozer
 import java.util.concurrent.Executors
 
-object LiveUpdateOpSuppressor {
+object LiveUpdateOpSuppressor : LiveUpdateHider {
     private const val TAG = "LiveUpdateOpSuppressor"
     private const val OP = "POST_PROMOTED_NOTIFICATIONS"
     private const val PREFS = "live_update_op_state"
@@ -30,20 +33,20 @@ object LiveUpdateOpSuppressor {
     private val handler = Handler(Looper.getMainLooper())
     private val reposting = HashMap<String, StatusBarNotification>()
 
-    fun isAvailable(context: Context): Boolean =
+    override fun isAvailable(context: Context): Boolean =
         Build.VERSION.SDK_INT >= 36 && ShellUtils.isAvailable(context) && ShellUtils.hasPermission(context)
 
     @Synchronized
-    fun isReposting(key: String): Boolean = key in reposting
+    override fun isReposting(key: String): Boolean = key in reposting
 
     @Synchronized
-    fun repostingNotifications(): List<StatusBarNotification> = reposting.values.toList()
+    override fun repostingNotifications(): List<StatusBarNotification> = reposting.values.toList()
 
     fun isPromoted(sbn: StatusBarNotification): Boolean =
         LiveUpdateSnoozer.isLiveUpdate(sbn) &&
             (sbn.notification.flags and Notification.FLAG_PROMOTED_ONGOING) != 0
 
-    fun suppress(listener: NotificationListener) {
+    override fun hide(listener: IslandNotificationListener) {
         val liveUpdates =
             try {
                 listener.activeNotifications.orEmpty().filter { LiveUpdateSnoozer.isLiveUpdate(it) }
@@ -68,9 +71,11 @@ object LiveUpdateOpSuppressor {
         }
     }
 
-    fun restore(
-        listener: NotificationListener,
-        only: (String) -> Boolean = { true },
+    override fun restore(listener: IslandNotificationListener) = restore(listener) { true }
+
+    private fun restore(
+        listener: IslandNotificationListener,
+        only: (String) -> Boolean,
     ) {
         val context = listener.applicationContext
         val saved = savedState(context).filterKeys(only)
@@ -94,7 +99,7 @@ object LiveUpdateOpSuppressor {
 
     // The re-post is what makes the system re-evaluate promotion after the op changed.
     private fun repost(
-        listener: NotificationListener,
+        listener: IslandNotificationListener,
         sbn: StatusBarNotification,
     ) {
         synchronized(this) { reposting[sbn.key] = sbn }

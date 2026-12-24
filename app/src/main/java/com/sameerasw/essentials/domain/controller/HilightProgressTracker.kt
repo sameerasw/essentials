@@ -14,7 +14,7 @@ import android.os.PowerManager
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.HilightProgressColorMode
 import com.sameerasw.essentials.domain.model.HilightProgressFrames
-import com.sameerasw.essentials.domain.model.ProgressNotificationData
+import com.sameerasw.island.domain.model.ProgressNotificationData
 import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.essentials.utils.PriorityModeUtil
 import com.sameerasw.essentials.utils.hardware.HilightLights

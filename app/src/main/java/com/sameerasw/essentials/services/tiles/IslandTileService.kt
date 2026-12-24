@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services.tiles
 
+import com.sameerasw.essentials.BuildConfig
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.service.quicksettings.Tile
@@ -28,7 +29,7 @@ class IslandTileService : BaseTileService() {
     override fun getTileSubtitle(): String = getString(if (OverlaySwitch.ISLAND.isOn(settings)) R.string.on else R.string.off)
 
     override fun hasFeaturePermission(): Boolean =
-        ExternalIsland.canSwitch(OverlaySwitch.ISLAND) || PermissionUtils.isAccessibilityServiceEnabled(this) &&
+        ExternalIsland.canSwitch(OverlaySwitch.ISLAND) || BuildConfig.BUILT_IN_ISLAND && PermissionUtils.isAccessibilityServiceEnabled(this) &&
             PermissionUtils.hasNotificationListenerPermission(this)
 
     override fun getTileIcon(): Icon = Icon.createWithResource(this, R.drawable.rounded_upcoming_24)

@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.data.repository
 
+import com.sameerasw.essentials.BuildConfig
 import android.content.Context
 import android.content.SharedPreferences
 import android.provider.Settings
@@ -25,7 +26,6 @@ import com.sameerasw.essentials.domain.diy.ActionGsonAdapter
 import com.sameerasw.essentials.domain.model.AppIcon
 import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.domain.model.AppTag
-import com.sameerasw.essentials.domain.model.NotificationFilter
 import com.sameerasw.essentials.domain.model.BackGestureAppConfig
 import com.sameerasw.essentials.domain.model.DnsPreset
 import com.sameerasw.essentials.domain.model.HilightEffect
@@ -42,10 +42,7 @@ import com.sameerasw.essentials.domain.model.SystemShortcutsState
 import com.sameerasw.essentials.domain.model.TrackedRepo
 import com.sameerasw.essentials.domain.model.github.GitHubUser
 import com.sameerasw.essentials.domain.modes.ModesRepository
-import com.sameerasw.essentials.island.model.IslandPriorityEntries
-import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.ui.core.pickers.NetworkType
-import com.sameerasw.essentials.utils.DuoBatteryLevels
 import com.sameerasw.essentials.utils.QsTileBackup
 import com.sameerasw.essentials.utils.RootUtils
 import com.sameerasw.essentials.utils.ShellUtils
@@ -394,6 +391,7 @@ class SettingsRepository(
         const val KEY_UPDATE_NOTIFICATION_ENABLED = "update_notification_enabled"
         const val KEY_LAST_UPDATE_CHECK_TIME = "last_update_check_time"
         const val KEY_CHECK_PRE_RELEASES_ENABLED = "check_pre_releases_enabled"
+        const val KEY_FULL_FLAVOR = "full_flavor"
 
         const val KEY_APP_LOCK_ENABLED = "app_lock_enabled"
         const val KEY_APP_LOCK_SELECTED_APPS = "app_lock_selected_apps"
@@ -2311,6 +2309,7 @@ class SettingsRepository(
                         key == "airsync_mac_connected" ||
                         key == KEY_SNOOZE_DISCOVERED_CHANNELS ||
                         key == KEY_MAPS_DISCOVERED_CHANNELS ||
+                        key == KEY_FULL_FLAVOR ||
                         key == KEY_SHUT_UP_ORIGINAL_SETTINGS ||
                         key == "battery_history_points" ||
                         key == KEY_PENDING_QS_TILES ||
@@ -2411,6 +2410,7 @@ class SettingsRepository(
                         KEY_SNOOZE_DISCOVERED_CHANNELS,
                         KEY_MAPS_DISCOVERED_CHANNELS,
                         KEY_SHUT_UP_ORIGINAL_SETTINGS,
+                        KEY_FULL_FLAVOR,
                     )
                 val deviceStateKeys =
                     p.all.keys.filter { it.startsWith("mac_battery_") || it.endsWith(QsTileBackup.ADDED_SUFFIX) }
@@ -2445,6 +2445,7 @@ class SettingsRepository(
                         prefWrapper.forEach { (key, item) ->
                             // Do not import sensitive keys from the file even if they exist there
                             if (key == KEY_GITHUB_ACCESS_TOKEN ||
+                                key == KEY_FULL_FLAVOR ||
                                 key == KEY_GITHUB_WORKFLOW_TOKEN ||
                                 key == KEY_SHIZUKU_AUTH_TOKEN ||
                                 key == KEY_EXTERNAL_CONTROL_TOKEN ||
@@ -4408,47 +4409,20 @@ class SettingsRepository(
     fun getLinkShortenerDefaultPackage(): String? = getString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE)
     fun setLinkShortenerDefaultPackage(packageName: String?) = putString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE, packageName)
 
-    fun isDuoEnabled(): Boolean = getBoolean(KEY_DUO_ENABLED, false)
+    // Only stored until the picked flavor is installed
+    fun isFullFlavorChosen(): Boolean = getBoolean(KEY_FULL_FLAVOR, BuildConfig.BUILT_IN_ISLAND)
+
+    fun setFullFlavorChosen(full: Boolean) {
+        if (full == BuildConfig.BUILT_IN_ISLAND) remove(KEY_FULL_FLAVOR) else putBoolean(KEY_FULL_FLAVOR, full)
+    }
+
+    fun isDuoEnabled(): Boolean = BuildConfig.BUILT_IN_ISLAND && getBoolean(KEY_DUO_ENABLED, false)
     fun setDuoEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ENABLED, enabled)
 
     fun isDuoIslandCombinedSetting(): Boolean = getBoolean(KEY_DUO_ISLAND_COMBINED, false)
 
-    fun isDuoHideOnShadeEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_ON_SHADE, false)
-
-    fun setDuoHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_ON_SHADE, enabled)
-
-    fun isDuoShowWhenIslandDismissedEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, false)
-
-    fun setDuoShowWhenIslandDismissedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_WHEN_ISLAND_DISMISSED, enabled)
-
-    fun isDuoOnlyWhenIslandDismissed(): Boolean =
-        isDuoEnabled() && isDuoShowWhenIslandDismissedEnabled() &&
-            (if (ExternalIsland.active) ExternalIsland.dismissible else isIslandEnabled() && isIslandDismissibleEnabled()) &&
-            !isDuoIslandCombinedSetting()
-
-    fun isDuoKeepInFullscreenEnabled(): Boolean = getBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, false)
-
-    fun setDuoKeepInFullscreenEnabled(enabled: Boolean) = putBoolean(KEY_DUO_KEEP_IN_FULLSCREEN, enabled)
-
-    fun isDuoDisableInteractionsInFullscreenEnabled(): Boolean = getBoolean(KEY_DUO_DISABLE_INTERACTIONS_IN_FULLSCREEN, false)
-
-    fun setDuoDisableInteractionsInFullscreenEnabled(enabled: Boolean) = putBoolean(KEY_DUO_DISABLE_INTERACTIONS_IN_FULLSCREEN, enabled)
-    fun setDuoIslandCombined(enabled: Boolean) = putBoolean(KEY_DUO_ISLAND_COMBINED, enabled)
-
-    fun getDuoIslandCombinedMode(): String =
-        if (getString(KEY_DUO_ISLAND_COMBINED_MODE, null) == DUO_ISLAND_COMBINED_MODE_DYNAMIC) DUO_ISLAND_COMBINED_MODE_DYNAMIC else DUO_ISLAND_COMBINED_MODE_SINGLE
-
-    fun setDuoIslandCombinedMode(mode: String) = putString(KEY_DUO_ISLAND_COMBINED_MODE, mode)
-
     // Only effective while both features are on
     fun isDuoIslandCombined(): Boolean = isDuoIslandCombinedSetting() && isDuoEnabled() && isIslandEnabled() && !ExternalIsland.active
-
-    fun isDuoTapForBriefEnabled(): Boolean = getBoolean(KEY_DUO_TAP_FOR_BRIEF, false)
-    fun setDuoTapForBriefEnabled(enabled: Boolean) = putBoolean(KEY_DUO_TAP_FOR_BRIEF, enabled)
-    fun isDuoTapForBriefActive(): Boolean = isDuoTapForBriefEnabled() && isDuoIslandCombined() && isIslandBriefEnabled()
-
-    fun isDuoAutoDetectEnabled(): Boolean = getDisplayBoolean(KEY_DUO_USE_AUTO_DETECT, true)
-    fun setDuoAutoDetectEnabled(enabled: Boolean) = putDisplayBoolean(KEY_DUO_USE_AUTO_DETECT, enabled)
 
     fun getDisplayProfileId(): String {
         val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as? android.hardware.display.DisplayManager
@@ -4459,16 +4433,6 @@ class SettingsRepository(
         if (size.x <= 0 || size.y <= 0) return "default"
         return "${minOf(size.x, size.y)}x${maxOf(size.x, size.y)}"
     }
-
-    fun markDisplayProfileSeen() {
-        val seen = prefs.getStringSet(KEY_DUO_KNOWN_DISPLAY_PROFILES, emptySet()) ?: emptySet()
-        val id = getDisplayProfileId()
-        if (!seen.contains(id)) {
-            prefs.edit().putStringSet(KEY_DUO_KNOWN_DISPLAY_PROFILES, seen + id).apply()
-        }
-    }
-
-    fun getKnownDisplayProfileCount(): Int = prefs.getStringSet(KEY_DUO_KNOWN_DISPLAY_PROFILES, emptySet())?.size ?: 0
 
     fun isFoldableDevice(): Boolean =
         context.packageManager.hasSystemFeature("android.hardware.sensor.hinge_angle") ||
@@ -4532,26 +4496,6 @@ class SettingsRepository(
     private fun setCameraHidden(baseKey: String, hidden: Boolean) =
         putBoolean("$baseKey@${getDisplayProfileId()}", hidden)
 
-    fun isDuoOrientationProfilesEnabled(): Boolean = getBoolean(KEY_DUO_ORIENTATION_PROFILES, false)
-    fun setDuoOrientationProfilesEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ORIENTATION_PROFILES, enabled)
-    fun isDuoHiddenInCurrentOrientation(): Boolean =
-        if (context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
-            getCameraHidden(KEY_DUO_HIDE_LANDSCAPE, false)
-        else getCameraHidden(KEY_DUO_HIDE_PORTRAIT, false)
-    fun setDuoHiddenInCurrentOrientation(hidden: Boolean) =
-        setCameraHidden(if (context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
-            KEY_DUO_HIDE_LANDSCAPE else KEY_DUO_HIDE_PORTRAIT, hidden)
-
-    fun isIslandOrientationProfilesEnabled(): Boolean = getBoolean(KEY_ISLAND_ORIENTATION_PROFILES, false)
-    fun setIslandOrientationProfilesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ORIENTATION_PROFILES, enabled)
-    fun isIslandHiddenInCurrentOrientation(): Boolean =
-        if (context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
-            getCameraHidden(KEY_ISLAND_HIDE_LANDSCAPE, !isIslandKeepOnLandscapeEnabled())
-        else getCameraHidden(KEY_ISLAND_HIDE_PORTRAIT, false)
-    fun setIslandHiddenInCurrentOrientation(hidden: Boolean) =
-        setCameraHidden(if (context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
-            KEY_ISLAND_HIDE_LANDSCAPE else KEY_ISLAND_HIDE_PORTRAIT, hidden)
-
     fun isStatusGlanceOrientationProfilesEnabled(): Boolean = getBoolean(KEY_STATUS_GLANCE_ORIENTATION_PROFILES, false)
     fun setStatusGlanceOrientationProfilesEnabled(enabled: Boolean) = putBoolean(KEY_STATUS_GLANCE_ORIENTATION_PROFILES, enabled)
     fun isStatusGlanceHiddenInCurrentOrientation(): Boolean =
@@ -4562,141 +4506,7 @@ class SettingsRepository(
         setCameraHidden(if (context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
             KEY_STATUS_GLANCE_HIDE_LANDSCAPE else KEY_STATUS_GLANCE_HIDE_PORTRAIT, hidden)
 
-    private fun getDuoPlacementFloat(baseKey: String, default: Float): Float =
-        getCameraPlacementFloat(baseKey, default, isDuoOrientationProfilesEnabled())
-
-    private fun setDuoPlacementFloat(baseKey: String, value: Float) {
-        setCameraPlacementFloat(baseKey, value, isDuoOrientationProfilesEnabled())
-    }
-
-    fun getDuoCameraOffsetX(): Float = getDuoPlacementFloat(KEY_DUO_CAMERA_OFFSET_X, 50f)
-    fun setDuoCameraOffsetX(value: Float) = setDuoPlacementFloat(KEY_DUO_CAMERA_OFFSET_X, value)
-
-    fun getDuoCameraOffsetY(): Float = getDuoPlacementFloat(KEY_DUO_CAMERA_OFFSET_Y, 3f)
-    fun setDuoCameraOffsetY(value: Float) = setDuoPlacementFloat(KEY_DUO_CAMERA_OFFSET_Y, value)
-
-    fun getDuoCameraSize(): Float = getDuoPlacementFloat(KEY_DUO_CAMERA_SIZE, 1.0f)
-    fun setDuoCameraSize(value: Float) = setDuoPlacementFloat(KEY_DUO_CAMERA_SIZE, value)
-
-    fun getDuoArcThickness(): Float = getFloat(KEY_DUO_ARC_THICKNESS, 4f)
-    fun setDuoArcThickness(value: Float) = putFloat(KEY_DUO_ARC_THICKNESS, value)
-
-    fun getDuoDotSize(): Float = getFloat(KEY_DUO_DOT_SIZE, 4f)
-    fun setDuoDotSize(value: Float) = putFloat(KEY_DUO_DOT_SIZE, value)
-
-    fun getDuoRingRadius(): Float = getFloat(KEY_DUO_RING_RADIUS, 1.0f)
-    fun setDuoRingRadius(value: Float) = putFloat(KEY_DUO_RING_RADIUS, value)
-
-    fun getDuoTimeTextScale(): Float = getFloat(KEY_DUO_TIME_TEXT_SCALE, 1.0f)
-
-    fun setDuoTimeTextScale(value: Float) = putFloat(KEY_DUO_TIME_TEXT_SCALE, value)
-
-    fun isDuoShowBatteryEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_BATTERY, true)
-    fun setDuoShowBatteryEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_BATTERY, enabled)
-
-    fun isDuoShowBatteryPercentageEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_BATTERY_PERCENTAGE, false)
-    fun setDuoShowBatteryPercentageEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_BATTERY_PERCENTAGE, enabled)
-
-    fun isDuoBatteryPercentageOnlyColoredEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_PERCENTAGE_ONLY_COLORED, false)
-    fun setDuoBatteryPercentageOnlyColoredEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_PERCENTAGE_ONLY_COLORED, enabled)
-
-    fun isDuoBatteryChargingColorEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED, true)
-    fun setDuoBatteryChargingColorEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_CHARGING_COLOR_ENABLED, enabled)
-
-    fun isDuoBatteryChargingAnimationLoopEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP, false)
-    fun setDuoBatteryChargingAnimationLoopEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_CHARGING_ANIMATION_LOOP, enabled)
-
-    fun getDuoBatteryChargingColor(): String = getString(KEY_DUO_BATTERY_CHARGING_COLOR, "auto") ?: "auto"
-    fun setDuoBatteryChargingColor(colorHex: String) = putString(KEY_DUO_BATTERY_CHARGING_COLOR, colorHex)
-
-    fun isDuoBatteryPowerSaveColorEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_POWER_SAVE_COLOR_ENABLED, true)
-    fun setDuoBatteryPowerSaveColorEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_POWER_SAVE_COLOR_ENABLED, enabled)
-
-    fun getDuoBatteryPowerSaveColor(): String = getString(KEY_DUO_BATTERY_POWER_SAVE_COLOR, "#FF9800") ?: "#FF9800"
-    fun setDuoBatteryPowerSaveColor(colorHex: String) = putString(KEY_DUO_BATTERY_POWER_SAVE_COLOR, colorHex)
-
-    fun isDuoBatteryLowColorEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_LOW_COLOR_ENABLED, true)
-    fun setDuoBatteryLowColorEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_LOW_COLOR_ENABLED, enabled)
-
-    fun getDuoBatteryLowColor(): String = getString(KEY_DUO_BATTERY_LOW_COLOR, "#FFEB3B") ?: "#FFEB3B"
-    fun setDuoBatteryLowColor(colorHex: String) = putString(KEY_DUO_BATTERY_LOW_COLOR, colorHex)
-
-    fun isIslandBatteryIdleColorEnabled(): Boolean = getBoolean(KEY_ISLAND_BATTERY_IDLE_COLOR_ENABLED, false)
-    fun setIslandBatteryIdleColorEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_IDLE_COLOR_ENABLED, enabled)
-
-    fun getIslandBatteryIdleColor(): String = getString(KEY_ISLAND_BATTERY_IDLE_COLOR, "#FFFFFF") ?: "#FFFFFF"
-    fun setIslandBatteryIdleColor(colorHex: String) = putString(KEY_ISLAND_BATTERY_IDLE_COLOR, colorHex)
-
-    fun isDuoBatteryCriticalColorEnabled(): Boolean = getBoolean(KEY_DUO_BATTERY_CRITICAL_COLOR_ENABLED, true)
-    fun setDuoBatteryCriticalColorEnabled(enabled: Boolean) = putBoolean(KEY_DUO_BATTERY_CRITICAL_COLOR_ENABLED, enabled)
-
-    fun getDuoBatteryCriticalColor(): String = getString(KEY_DUO_BATTERY_CRITICAL_COLOR, "#F44336") ?: "#F44336"
-    fun setDuoBatteryCriticalColor(colorHex: String) = putString(KEY_DUO_BATTERY_CRITICAL_COLOR, colorHex)
-
-    fun getDuoBatteryLowLevel(): Int = getInt(KEY_DUO_BATTERY_LOW_LEVEL, DuoBatteryLevels.DEFAULT_LOW)
-    fun getDuoBatteryCriticalLevel(): Int = getInt(KEY_DUO_BATTERY_CRITICAL_LEVEL, DuoBatteryLevels.DEFAULT_CRITICAL)
-
-    fun setDuoBatteryLevels(low: Int, critical: Int) {
-        putInt(KEY_DUO_BATTERY_LOW_LEVEL, low)
-        putInt(KEY_DUO_BATTERY_CRITICAL_LEVEL, critical)
-    }
-
-    fun isDuoShowNetworksEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_NETWORKS, true)
-    fun setDuoShowNetworksEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_NETWORKS, enabled)
-
-    fun isDuoDifferentiateWifiEnabled(): Boolean = getBoolean(KEY_DUO_DIFFERENTIATE_WIFI, true)
-    fun setDuoDifferentiateWifiEnabled(enabled: Boolean) = putBoolean(KEY_DUO_DIFFERENTIATE_WIFI, enabled)
-
-    fun isDuoShowTimeEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_TIME, false)
-    fun setDuoShowTimeEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_TIME, enabled)
-    fun isDuoHideTimeOnLauncherEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_TIME_ON_LAUNCHER, false)
-    fun setDuoHideTimeOnLauncherEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_TIME_ON_LAUNCHER, enabled)
-
-    fun isDuoShowMediaEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_MEDIA, true)
-    fun setDuoShowMediaEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_MEDIA, enabled)
-
-    fun isDuoRotateAlbumArtEnabled(): Boolean = getBoolean(KEY_DUO_ROTATE_ALBUM_ART, false)
-    fun setDuoRotateAlbumArtEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ROTATE_ALBUM_ART, enabled)
-
-    fun isDuoShowProgressEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_PROGRESS, true)
-    fun setDuoShowProgressEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_PROGRESS, enabled)
-
-    fun isDuoShowFlashlightEnabled(): Boolean = getBoolean(KEY_DUO_SHOW_FLASHLIGHT, true)
-    fun setDuoShowFlashlightEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHOW_FLASHLIGHT, enabled)
-
     fun isDuoHideWhenScreenOffEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_WHEN_SCREEN_OFF, true)
-    fun setDuoHideWhenScreenOffEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_WHEN_SCREEN_OFF, enabled)
-
-    fun isDuoHideWhenScreenOffOnlyIdleEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_WHEN_SCREEN_OFF_ONLY_IDLE, false)
-    fun setDuoHideWhenScreenOffOnlyIdleEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_WHEN_SCREEN_OFF_ONLY_IDLE, enabled)
-
-    fun isDuoHideWhenLockedEnabled(): Boolean = getBoolean(KEY_DUO_HIDE_WHEN_LOCKED, false)
-    fun setDuoHideWhenLockedEnabled(enabled: Boolean) = putBoolean(KEY_DUO_HIDE_WHEN_LOCKED, enabled)
-
-    fun isDuoShadowEnabled(): Boolean = getBoolean(KEY_DUO_SHADOW, false)
-    fun setDuoShadowEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SHADOW, enabled)
-
-    fun isDuoOutlineEnabled(): Boolean = getBoolean(KEY_DUO_OUTLINE_ENABLED, false)
-    fun setDuoOutlineEnabled(enabled: Boolean) = putBoolean(KEY_DUO_OUTLINE_ENABLED, enabled)
-    fun getDuoOutlineThickness(): Float = getFloat(KEY_DUO_OUTLINE_THICKNESS, 1.5f)
-    fun setDuoOutlineThickness(value: Float) = putFloat(KEY_DUO_OUTLINE_THICKNESS, value)
-    fun getDuoOutlineColorMode(): Int = getInt(KEY_DUO_OUTLINE_COLOR_MODE, DUO_OUTLINE_AUTO)
-    fun setDuoOutlineColorMode(value: Int) = putInt(KEY_DUO_OUTLINE_COLOR_MODE, value)
-
-    fun getDuoOutlineOpacity(): Float = getFloat(KEY_DUO_OUTLINE_OPACITY, 0.8f)
-    fun setDuoOutlineOpacity(value: Float) = putFloat(KEY_DUO_OUTLINE_OPACITY, value)
-
-    fun isDuoUseMaterialYouEnabled(): Boolean = getBoolean(KEY_DUO_USE_MATERIAL_YOU, true)
-    fun setDuoUseMaterialYouEnabled(enabled: Boolean) = putBoolean(KEY_DUO_USE_MATERIAL_YOU, enabled)
-    fun isDuoMatchIslandColorsEnabled(): Boolean = getBoolean(KEY_DUO_MATCH_ISLAND_COLORS, false)
-    fun setDuoMatchIslandColorsEnabled(enabled: Boolean) = putBoolean(KEY_DUO_MATCH_ISLAND_COLORS, enabled)
-
-    fun isDuoAdaptiveContrastEnabled(): Boolean = getBoolean(KEY_DUO_ADAPTIVE_CONTRAST, false)
-    fun setDuoAdaptiveContrastEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ADAPTIVE_CONTRAST, enabled)
-
-    fun getDuoCustomColor(): String = getString(KEY_DUO_CUSTOM_COLOR, "#FFFFFF") ?: "#FFFFFF"
-    fun setDuoCustomColor(colorHex: String) = putString(KEY_DUO_CUSTOM_COLOR, colorHex)
-
     fun getDuoAction(gesture: String?): Action? = when (gesture) {
         IslandBridgeContract.DUO_TAP -> getDuoTapAction()
         IslandBridgeContract.DUO_DOUBLE_TAP -> getDuoDoubleTapAction()
@@ -4717,422 +4527,30 @@ class SettingsRepository(
     fun getDuoSwipeDownAction(): Action? = getRemapAction(KEY_DUO_SWIPE_DOWN_ACTION)
     fun setDuoSwipeDownAction(action: Action?) = setRemapAction(KEY_DUO_SWIPE_DOWN_ACTION, action)
 
-    fun getDuoSlideMode(): String = getString(KEY_DUO_SLIDE_MODE, "none") ?: "none"
-    fun setDuoSlideMode(mode: String) = putString(KEY_DUO_SLIDE_MODE, mode)
-
-    fun isDuoSlideTrackEnabled(): Boolean = getBoolean(KEY_DUO_SLIDE_TRACK, false)
-    fun setDuoSlideTrackEnabled(enabled: Boolean) = putBoolean(KEY_DUO_SLIDE_TRACK, enabled)
-
-    fun isDuoSlideInvertDirectionEnabled(): Boolean = getBoolean(KEY_DUO_SLIDE_INVERT_DIRECTION, false)
-    fun setDuoSlideInvertDirection(enabled: Boolean) = putBoolean(KEY_DUO_SLIDE_INVERT_DIRECTION, enabled)
-
     // Island
-    fun isIslandEnabled(): Boolean = getBoolean(KEY_ISLAND_ENABLED, false)
+    fun isIslandEnabled(): Boolean = BuildConfig.BUILT_IN_ISLAND && getBoolean(KEY_ISLAND_ENABLED, false)
     fun setIslandEnabled(enabled: Boolean) {
         putBoolean(KEY_ISLAND_ENABLED, enabled)
         if (isIslandSuppressSystemHeadsUpEnabled()) applyHeadsUpSuppression(enabled)
     }
 
-    fun isIslandAutoDetectEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_USE_AUTO_DETECT, true)
-    fun setIslandAutoDetectEnabled(enabled: Boolean) = putDisplayBoolean(KEY_ISLAND_USE_AUTO_DETECT, enabled)
-
-    fun getIslandCameraOffsetX(): Float = getCameraPlacementFloat(KEY_ISLAND_CAMERA_OFFSET_X, 50f, isIslandOrientationProfilesEnabled())
-    fun setIslandCameraOffsetX(value: Float) = setCameraPlacementFloat(KEY_ISLAND_CAMERA_OFFSET_X, value, isIslandOrientationProfilesEnabled())
-
-    fun getIslandCameraOffsetY(): Float = getCameraPlacementFloat(KEY_ISLAND_CAMERA_OFFSET_Y, 3f, isIslandOrientationProfilesEnabled())
-    fun setIslandCameraOffsetY(value: Float) = setCameraPlacementFloat(KEY_ISLAND_CAMERA_OFFSET_Y, value, isIslandOrientationProfilesEnabled())
-
-    fun getIslandCameraSize(): Float = getCameraPlacementFloat(KEY_ISLAND_CAMERA_SIZE, 1.0f, isIslandOrientationProfilesEnabled())
-    fun setIslandCameraSize(value: Float) = setCameraPlacementFloat(KEY_ISLAND_CAMERA_SIZE, value, isIslandOrientationProfilesEnabled())
-
-    fun getIslandMaxWidth(): Float = getDisplayFloat(KEY_ISLAND_MAX_WIDTH, 360f)
-    fun setIslandMaxWidth(value: Float) = putDisplayFloat(KEY_ISLAND_MAX_WIDTH, value)
-
-    // 0 means auto, following the max width
-    fun getIslandPeekWidth(): Float = getDisplayFloat(KEY_ISLAND_PEEK_WIDTH, 0f)
-    fun setIslandPeekWidth(value: Float) = putDisplayFloat(KEY_ISLAND_PEEK_WIDTH, value)
-
-    fun getIslandCutoutGap(): Float = getDisplayFloat(KEY_ISLAND_CUTOUT_GAP, 6f)
-    fun setIslandCutoutGap(value: Float) = putDisplayFloat(KEY_ISLAND_CUTOUT_GAP, value)
-    fun isIslandCameraGapEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_CAMERA_GAP_ENABLED, true)
-    fun setIslandCameraGapEnabled(enabled: Boolean) = putDisplayBoolean(KEY_ISLAND_CAMERA_GAP_ENABLED, enabled)
-    fun getIslandPaddingAround(): Float = getDisplayFloat(KEY_ISLAND_PADDING_AROUND, 6f)
-    fun setIslandPaddingAround(value: Float) = putDisplayFloat(KEY_ISLAND_PADDING_AROUND, value)
-
     fun isIslandSuppressSystemHeadsUpEnabled(): Boolean = getBoolean(KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP, false)
-    fun setIslandSuppressSystemHeadsUpEnabled(enabled: Boolean) {
-        putBoolean(KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP, enabled)
-        applyHeadsUpSuppression(enabled && isIslandEnabled())
-    }
-
-    fun isIslandHideWhenScreenOffEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, true)
-    fun setIslandHideWhenScreenOffEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, enabled)
-
-    fun getIslandLauncherMode(entryId: String): String {
-        getString(KEY_ISLAND_LAUNCHER_MODE_PREFIX + entryId)?.let { return it }
-        val legacyKey =
-            when (entryId) {
-                "time", "battery" -> KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY
-                "calendar" -> KEY_ISLAND_CALENDAR_LAUNCHER_ONLY
-                "alarm" -> KEY_ISLAND_ALARM_LAUNCHER_ONLY
-                else -> null
-            }
-        val legacyOnly =
-            if (legacyKey != null) {
-                getBoolean(legacyKey, false)
-            } else {
-                IslandPriorityEntries.isProvider(entryId) &&
-                    IslandPriorityEntries.providerPackage(entryId) in ProviderTrustStore(this).launcherOnly()
-            }
-        return if (legacyOnly) ISLAND_LAUNCHER_ONLY else ISLAND_LAUNCHER_DEFAULT
-    }
-
-    fun setIslandLauncherMode(
-        entryId: String,
-        mode: String,
-    ) = putString(KEY_ISLAND_LAUNCHER_MODE_PREFIX + entryId, mode)
-
-    fun getIslandLockMode(entryId: String): String {
-        getString(KEY_ISLAND_LOCK_MODE_PREFIX + entryId)?.let { return it }
-        val hiddenWhileLocked =
-            when (entryId) {
-                "time" -> getBoolean(KEY_ISLAND_TIME_HIDE_LOCKED, false)
-                "battery" -> getBoolean(KEY_ISLAND_BATTERY_HIDE_LOCKED, false)
-                "calendar" -> getBoolean(KEY_ISLAND_CALENDAR_HIDE_LOCKED, false)
-                "notifications" -> getBoolean(KEY_ISLAND_NOTIF_DISABLE_LOCKED, true)
-                else ->
-                    IslandPriorityEntries.isProvider(entryId) &&
-                        IslandPriorityEntries.providerPackage(entryId) in ProviderTrustStore(this).hideWhenLocked()
-            }
-        return if (hiddenWhileLocked) ISLAND_LOCK_UNLOCKED else ISLAND_LOCK_ALWAYS
-    }
-
-    fun setIslandLockMode(
-        entryId: String,
-        mode: String,
-    ) = putString(KEY_ISLAND_LOCK_MODE_PREFIX + entryId, mode)
-
-    fun getIslandRotationMode(entryId: String): String =
-        getString(KEY_ISLAND_ROTATION_MODE_PREFIX + entryId) ?: ISLAND_ROTATION_DEFAULT
-
-    fun setIslandRotationMode(
-        entryId: String,
-        mode: String,
-    ) = putString(KEY_ISLAND_ROTATION_MODE_PREFIX + entryId, mode)
-
-    fun getIslandChipOverride(entryId: String): Boolean? =
-        if (contains(KEY_ISLAND_CHIP_PREFIX + entryId)) getBoolean(KEY_ISLAND_CHIP_PREFIX + entryId, false) else null
-
-    fun isIslandShowInBubble(source: String): Boolean = getBoolean(KEY_ISLAND_BUBBLE_PREFIX + source, false)
-    fun setIslandShowInBubble(source: String, enabled: Boolean) = putBoolean(KEY_ISLAND_BUBBLE_PREFIX + source, enabled)
-
-    fun isIslandSwipeSwitchBubblesEnabled(): Boolean = getBoolean(KEY_ISLAND_SWIPE_SWITCH_BUBBLES, true)
-    fun setIslandSwipeSwitchBubblesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SWIPE_SWITCH_BUBBLES, enabled)
-
-    fun isIslandBriefOnly(entryId: String): Boolean = getBoolean(KEY_ISLAND_BRIEF_ONLY_PREFIX + entryId, false)
-    fun setIslandBriefOnly(entryId: String, enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_ONLY_PREFIX + entryId, enabled)
-
-    fun setIslandChip(
-        entryId: String,
-        chip: Boolean,
-    ) = putBoolean(KEY_ISLAND_CHIP_PREFIX + entryId, chip)
-
-    fun getIslandShowWhen(): String =
-        getString(KEY_ISLAND_SHOW_WHEN, null)
-            ?: if (isIslandHideWhenScreenOffEnabled()) ISLAND_SHOW_WHEN_UNLOCKED else ISLAND_SHOW_WHEN_ALWAYS
-    fun setIslandShowWhen(value: String) = putString(KEY_ISLAND_SHOW_WHEN, value)
-
-    fun getIslandDismissDirection(): String =
-        getString(KEY_ISLAND_DISMISS_DIRECTION, ISLAND_DISMISS_HORIZONTAL) ?: ISLAND_DISMISS_HORIZONTAL
-
-    fun setIslandDismissDirection(value: String) = putString(KEY_ISLAND_DISMISS_DIRECTION, value)
-
-    fun getIslandTimeoutMs(): Long = getLong(KEY_ISLAND_TIMEOUT_MS, 4500L)
-    fun setIslandTimeoutMs(value: Long) = putLong(KEY_ISLAND_TIMEOUT_MS, value)
-
-    fun isIslandTimeoutAfterMarqueeEnabled(): Boolean = getBoolean(KEY_ISLAND_TIMEOUT_AFTER_MARQUEE, false)
-
-    fun setIslandTimeoutAfterMarqueeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_TIMEOUT_AFTER_MARQUEE, enabled)
-
-    fun isIslandBorderOutlineEnabled(): Boolean = getBoolean(KEY_ISLAND_BORDER_OUTLINE_ENABLED, false)
-    fun setIslandBorderOutlineEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BORDER_OUTLINE_ENABLED, enabled)
-
-    fun getIslandBorderOutlineColor(): String =
-        getString(KEY_ISLAND_BORDER_OUTLINE_COLOR, ISLAND_BORDER_OUTLINE_DEFAULT_COLOR) ?: ISLAND_BORDER_OUTLINE_DEFAULT_COLOR
-    fun setIslandBorderOutlineColor(colorHex: String) = putString(KEY_ISLAND_BORDER_OUTLINE_COLOR, colorHex)
-
-    fun isIslandBorderOutlineDynamicEnabled(): Boolean = getBoolean(KEY_ISLAND_BORDER_OUTLINE_DYNAMIC, false)
-    fun setIslandBorderOutlineDynamicEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BORDER_OUTLINE_DYNAMIC, enabled)
-
-    fun isIslandBorderOutlineHiddenWhenExpanded(): Boolean = getBoolean(KEY_ISLAND_BORDER_OUTLINE_HIDE_EXPANDED, false)
-    fun setIslandBorderOutlineHiddenWhenExpanded(hidden: Boolean) = putBoolean(KEY_ISLAND_BORDER_OUTLINE_HIDE_EXPANDED, hidden)
-
-    fun getIslandBorderOutlineThickness(): Float = getDisplayFloat(KEY_ISLAND_BORDER_OUTLINE_THICKNESS, 1f)
-    fun setIslandBorderOutlineThickness(value: Float) = putDisplayFloat(KEY_ISLAND_BORDER_OUTLINE_THICKNESS, value)
-
-    fun isIslandShadowEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW, false)
-    fun setIslandShadowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW, enabled)
-
-    fun getIslandShadowBlur(): Float = getFloat(KEY_ISLAND_SHADOW_BLUR, 16f)
-    fun setIslandShadowBlur(value: Float) = putFloat(KEY_ISLAND_SHADOW_BLUR, value)
-
-    fun getIslandShadowSpread(): Float = getFloat(KEY_ISLAND_SHADOW_SPREAD, 0f)
-    fun setIslandShadowSpread(value: Float) = putFloat(KEY_ISLAND_SHADOW_SPREAD, value)
-
-    fun getIslandShadowOffsetY(): Float = getFloat(KEY_ISLAND_SHADOW_OFFSET_Y, 4f)
-    fun setIslandShadowOffsetY(value: Float) = putFloat(KEY_ISLAND_SHADOW_OFFSET_Y, value)
-
-    fun getIslandShadowOpacity(): Float = getFloat(KEY_ISLAND_SHADOW_OPACITY, 0.5f)
-    fun setIslandShadowOpacity(value: Float) = putFloat(KEY_ISLAND_SHADOW_OPACITY, value)
-
-    fun getIslandShadowWhen(): String =
-        when (val stored = getString(KEY_ISLAND_SHADOW_WHEN, null)) {
-            ISLAND_SHADOW_WHEN_COMPACT, ISLAND_SHADOW_WHEN_EXPANDED -> stored
-            else -> ISLAND_SHADOW_WHEN_ALWAYS
-        }
-    fun setIslandShadowWhen(value: String) = putString(KEY_ISLAND_SHADOW_WHEN, value)
-
-    fun isIslandShadowInvertDarkEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW_INVERT_DARK, false)
-    fun setIslandShadowInvertDarkEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW_INVERT_DARK, enabled)
-
-    fun isIslandShadowDynamicEnabled(): Boolean = getBoolean(KEY_ISLAND_SHADOW_DYNAMIC, false)
-    fun setIslandShadowDynamicEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHADOW_DYNAMIC, enabled)
-
-    fun isIslandPulseShadowEnabled(): Boolean = getBoolean(KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION, false)
-    fun setIslandPulseShadowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PULSE_SHADOW_ON_NOTIFICATION, enabled)
-
-    fun getIslandPulseShadowBlur(): Float = getFloat(KEY_ISLAND_PULSE_SHADOW_BLUR, 20f)
-    fun setIslandPulseShadowBlur(value: Float) = putFloat(KEY_ISLAND_PULSE_SHADOW_BLUR, value)
-
-    fun getIslandPulseShadowSpread(): Float = getFloat(KEY_ISLAND_PULSE_SHADOW_SPREAD_DP, 6f)
-    fun setIslandPulseShadowSpread(value: Float) = putFloat(KEY_ISLAND_PULSE_SHADOW_SPREAD_DP, value)
-
-    fun getIslandPulseShadowOffsetY(): Float = getFloat(KEY_ISLAND_PULSE_SHADOW_OFFSET_Y, 1f)
-    fun setIslandPulseShadowOffsetY(value: Float) = putFloat(KEY_ISLAND_PULSE_SHADOW_OFFSET_Y, value)
-
-    fun getIslandPulseShadowOpacity(): Float = getFloat(KEY_ISLAND_PULSE_SHADOW_OPACITY, 0.35f)
-    fun setIslandPulseShadowOpacity(value: Float) = putFloat(KEY_ISLAND_PULSE_SHADOW_OPACITY, value)
-
-    fun getIslandPulseShadowDurationMs(): Float = getFloat(KEY_ISLAND_PULSE_SHADOW_DURATION_MS, 1450f)
-    fun setIslandPulseShadowDurationMs(value: Float) = putFloat(KEY_ISLAND_PULSE_SHADOW_DURATION_MS, value)
-
-    fun isIslandShowGlowEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_GLOW, true)
-    fun setIslandShowGlowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_GLOW, enabled)
-    fun getIslandGlowIntensity(): Float = getFloat(KEY_ISLAND_GLOW_INTENSITY, 1f)
-    fun setIslandGlowIntensity(value: Float) = putFloat(KEY_ISLAND_GLOW_INTENSITY, value)
-    fun getIslandGlowSize(): Float = getFloat(KEY_ISLAND_GLOW_SIZE, 1f)
-    fun setIslandGlowSize(value: Float) = putFloat(KEY_ISLAND_GLOW_SIZE, value)
-    fun isIslandGlowDynamicEnabled(): Boolean = getBoolean(KEY_ISLAND_GLOW_DYNAMIC, true)
-    fun setIslandGlowDynamicEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_GLOW_DYNAMIC, enabled)
-    fun getIslandGlowColor(): String =
-        getString(KEY_ISLAND_GLOW_COLOR, ISLAND_GLOW_DEFAULT_COLOR) ?: ISLAND_GLOW_DEFAULT_COLOR
-    fun setIslandGlowColor(colorHex: String) = putString(KEY_ISLAND_GLOW_COLOR, colorHex)
     fun isIslandExpandedDarkNoticeDismissed(): Boolean = getBoolean(KEY_ISLAND_EXPANDED_DARK_NOTICE_DISMISSED, false)
     fun setIslandExpandedDarkNoticeDismissed(dismissed: Boolean) = putBoolean(KEY_ISLAND_EXPANDED_DARK_NOTICE_DISMISSED, dismissed)
-    fun isIslandPreferStillEnabled(): Boolean = getBoolean(KEY_ISLAND_PREFER_STILL, false)
-    fun setIslandPreferStillEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PREFER_STILL, enabled)
-    fun isIslandStillHideMediaIconEnabled(): Boolean = getBoolean(KEY_ISLAND_STILL_HIDE_MEDIA_ICON, false)
-    fun setIslandStillHideMediaIconEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_STILL_HIDE_MEDIA_ICON, enabled)
-
-    fun isIslandNotifThemedBubbleEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_THEMED_BUBBLE, false)
-    fun setIslandNotifThemedBubbleEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_THEMED_BUBBLE, enabled)
-
-    fun isIslandNotifThemedBubbleActive(): Boolean =
-        isIslandNotifThemedBubbleEnabled() && getBoolean(KEY_ISLAND_THEMED_APP_ICONS, false)
-
-    fun getIslandExpandedWidth(): Float = getDisplayFloat(KEY_ISLAND_EXPANDED_WIDTH, 360f)
-    fun setIslandExpandedWidth(value: Float) = putDisplayFloat(KEY_ISLAND_EXPANDED_WIDTH, value)
-
-    fun getIslandExpandedRoundness(): Float = getDisplayFloat(KEY_ISLAND_EXPANDED_ROUNDNESS, 24f)
-    fun setIslandExpandedRoundness(value: Float) = putDisplayFloat(KEY_ISLAND_EXPANDED_ROUNDNESS, value)
-
-    fun getIslandExpandedPadding(): Float = getDisplayFloat(KEY_ISLAND_EXPANDED_PADDING, 16f)
-    fun setIslandExpandedPadding(value: Float) = putDisplayFloat(KEY_ISLAND_EXPANDED_PADDING, value)
-
-    fun getIslandExpandedTopPadding(): Float = getDisplayFloat(KEY_ISLAND_EXPANDED_TOP_PADDING, 0f)
-    fun setIslandExpandedTopPadding(value: Float) = putDisplayFloat(KEY_ISLAND_EXPANDED_TOP_PADDING, value)
-
-    fun getIslandExpandedOffsetY(): Float = getDisplayFloat(KEY_ISLAND_EXPANDED_OFFSET_Y, 0f)
-    fun setIslandExpandedOffsetY(value: Float) = putDisplayFloat(KEY_ISLAND_EXPANDED_OFFSET_Y, value)
-    fun getIslandExpandedBottomPadding(): Float = getDisplayFloat(KEY_ISLAND_EXPANDED_BOTTOM_PADDING, 12f)
-    fun setIslandExpandedBottomPadding(value: Float) = putDisplayFloat(KEY_ISLAND_EXPANDED_BOTTOM_PADDING, value)
-
-    fun getIslandExpandedTimeoutMs(): Long = getLong(KEY_ISLAND_EXPANDED_TIMEOUT_MS, 0L)
-    fun setIslandExpandedTimeoutMs(value: Long) = putLong(KEY_ISLAND_EXPANDED_TIMEOUT_MS, value)
-
-    fun isIslandCatchUpEnabled(): Boolean = isIslandNotifHubEnabled() || getBoolean(KEY_ISLAND_CATCH_UP_ENABLED, true)
-    fun setIslandCatchUpEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_CATCH_UP_ENABLED, enabled)
-
-    // The stored value is kept as the hub's pin duration while the bubble itself never expires
-    fun getIslandCatchUpStoredMs(): Long = getLong(KEY_ISLAND_CATCH_UP_TIMEOUT_MS, 10000L)
-
-    fun getIslandCatchUpTimeoutMs(): Long = if (isIslandNotifHubEnabled()) 0L else getIslandCatchUpStoredMs()
-    fun setIslandCatchUpTimeoutMs(value: Long) = putLong(KEY_ISLAND_CATCH_UP_TIMEOUT_MS, value)
-
-    fun isIslandCatchUpInfinite(): Boolean = getIslandCatchUpTimeoutMs() <= 0L
-
-    // Ignores the hub's override, for features that borrow the catch-up duration
-    fun isIslandCatchUpStoredInfinite(): Boolean = getIslandCatchUpStoredMs() <= 0L
-
-    fun isIslandShowMediaEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_MEDIA, true)
-    fun setIslandShowMediaEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_MEDIA, enabled)
-
     fun loadIslandMediaExcludedApps() = loadAppSelection(KEY_ISLAND_MEDIA_EXCLUDED_APPS)
     fun saveIslandMediaExcludedApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_MEDIA_EXCLUDED_APPS, apps)
     fun updateIslandMediaExcludedAppSelection(packageName: String, enabled: Boolean) =
         updateAppSelection(KEY_ISLAND_MEDIA_EXCLUDED_APPS, packageName, enabled)
 
-    fun isIslandShowCalendarEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_CALENDAR, false)
-    fun setIslandShowCalendarEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_CALENDAR, enabled)
-
     fun isIslandShowConsciousGateEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_CONSCIOUS_GATE, true)
-    fun setIslandShowConsciousGateEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_CONSCIOUS_GATE, enabled)
-
-    fun isIslandShowFlashlightEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, true)
-    fun setIslandShowFlashlightEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, enabled)
-
-    fun isIslandShowTimeBatteryEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_TIME_BATTERY, false)
-    fun setIslandShowTimeBatteryEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_TIME_BATTERY, enabled)
-
-    fun isIslandShowBatteryEnabled(): Boolean =
-        if (contains(KEY_ISLAND_SHOW_BATTERY)) getBoolean(KEY_ISLAND_SHOW_BATTERY, false) else isIslandShowTimeBatteryEnabled()
-    fun setIslandShowBatteryEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_BATTERY, enabled)
-
-    fun isIslandBatteryPeekAlertsEnabled(): Boolean = getBoolean(KEY_ISLAND_BATTERY_PEEK_ALERTS, true)
-    fun setIslandBatteryPeekAlertsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_PEEK_ALERTS, enabled)
-
-    fun getIslandBatteryStyle(): String =
-        getString(KEY_ISLAND_BATTERY_STYLE, ISLAND_BATTERY_STYLE_RING) ?: ISLAND_BATTERY_STYLE_RING
-    fun setIslandBatteryStyle(value: String) = putString(KEY_ISLAND_BATTERY_STYLE, value)
-
-    fun getIslandDevicesBatteryStyle(): String =
-        getString(KEY_ISLAND_DEVICES_BATTERY_STYLE, ISLAND_BATTERY_STYLE_RING) ?: ISLAND_BATTERY_STYLE_RING
-    fun setIslandDevicesBatteryStyle(value: String) = putString(KEY_ISLAND_DEVICES_BATTERY_STYLE, value)
-
-    fun isIslandBatteryPercentageEnabled(): Boolean = getBoolean(KEY_ISLAND_BATTERY_PERCENTAGE, false)
-    fun setIslandBatteryPercentageEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_PERCENTAGE, enabled)
-
     fun getIslandLongPressAction(): Action? = getRemapAction(KEY_ISLAND_LONG_PRESS_ACTION)
     fun setIslandLongPressAction(action: Action?) = setRemapAction(KEY_ISLAND_LONG_PRESS_ACTION, action)
 
     fun getIslandSlideMode(): String = getString(KEY_ISLAND_SLIDE_MODE, "none") ?: "none"
-    fun setIslandSlideMode(mode: String) = putString(KEY_ISLAND_SLIDE_MODE, mode)
-
-    fun isIslandLikeWhilePlayingEnabled(): Boolean = getBoolean(KEY_ISLAND_LIKE_WHILE_PLAYING, false)
-    fun setIslandLikeWhilePlayingEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_LIKE_WHILE_PLAYING, enabled)
-
-    fun isIslandSlideTrackEnabled(): Boolean = getBoolean(KEY_ISLAND_SLIDE_TRACK, false)
-    fun setIslandSlideTrackEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SLIDE_TRACK, enabled)
-
-    fun isIslandSlideInvertDirectionEnabled(): Boolean = getBoolean(KEY_ISLAND_SLIDE_INVERT_DIRECTION, true)
-    fun setIslandSlideInvertDirection(enabled: Boolean) = putBoolean(KEY_ISLAND_SLIDE_INVERT_DIRECTION, enabled)
-
-    fun isIslandBatteryIconConditional(): Boolean = getBoolean(KEY_ISLAND_BATTERY_ICON_CONDITIONAL, false)
-    fun setIslandBatteryIconConditional(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_ICON_CONDITIONAL, enabled)
-    fun isIslandBatteryStatusIconEnabled(): Boolean = getBoolean(KEY_ISLAND_BATTERY_STATUS_ICON, false)
-    fun setIslandBatteryStatusIconEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_STATUS_ICON, enabled)
-    fun isIslandBatteryPercentageConditional(): Boolean = getBoolean(KEY_ISLAND_BATTERY_PERCENTAGE_CONDITIONAL, false)
-
-    fun isIslandBatteryOnlyLowEnabled(): Boolean = getBoolean(KEY_ISLAND_BATTERY_ONLY_LOW, false)
-    fun setIslandBatteryOnlyLowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_ONLY_LOW, enabled)
-
-    fun isIslandDevicesBatteryOnlyLowEnabled(): Boolean = getBoolean(KEY_ISLAND_DEVICES_BATTERY_ONLY_LOW, false)
-    fun setIslandDevicesBatteryOnlyLowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DEVICES_BATTERY_ONLY_LOW, enabled)
-    fun setIslandBatteryPercentageConditional(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_PERCENTAGE_CONDITIONAL, enabled)
-
-    fun getIslandCalendarHiddenEvents(): Set<String> =
-        prefs.getStringSet(KEY_ISLAND_CALENDAR_HIDDEN_EVENTS, emptySet())?.toSet() ?: emptySet()
-
-    fun setIslandCalendarHiddenEvents(keys: Set<String>) {
-        prefs.edit().putStringSet(KEY_ISLAND_CALENDAR_HIDDEN_EVENTS, keys).apply()
-    }
-
-    fun getIslandCalendarIcons(): Map<Long, String> =
-        try {
-            val json = org.json.JSONObject(getString(KEY_ISLAND_CALENDAR_ICONS, "{}") ?: "{}")
-            json.keys().asSequence().mapNotNull { key -> key.toLongOrNull()?.let { it to json.getString(key) } }.toMap()
-        } catch (_: Exception) {
-            emptyMap()
-        }
-
-    fun setIslandCalendarIcon(calendarId: Long, icon: String?) {
-        val updated = getIslandCalendarIcons().toMutableMap()
-        if (icon.isNullOrBlank()) updated.remove(calendarId) else updated[calendarId] = icon
-        val json = org.json.JSONObject()
-        updated.forEach { (id, value) -> json.put(id.toString(), value) }
-        putString(KEY_ISLAND_CALENDAR_ICONS, json.toString())
-    }
-
-    fun isIslandShowTimersEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_TIMERS, true)
-    fun setIslandShowTimersEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_TIMERS, enabled)
-
-    fun isIslandTimersShowScreenRecorderEnabled(): Boolean = getBoolean(KEY_ISLAND_TIMERS_SHOW_SCREEN_RECORDER, true)
-    fun setIslandTimersShowScreenRecorderEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_TIMERS_SHOW_SCREEN_RECORDER, enabled)
-    fun isIslandTimersFilterAppsEnabled(): Boolean = getBoolean(KEY_ISLAND_TIMERS_FILTER_APPS, false)
-    fun setIslandTimersFilterAppsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_TIMERS_FILTER_APPS, enabled)
-    fun loadIslandTimersSelectedApps() = loadAppSelection(KEY_ISLAND_TIMERS_SELECTED_APPS)
-    fun saveIslandTimersSelectedApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_TIMERS_SELECTED_APPS, apps)
-    fun updateIslandTimersAppSelection(packageName: String, enabled: Boolean) = updateAppSelection(KEY_ISLAND_TIMERS_SELECTED_APPS, packageName, enabled)
-
-    fun isIslandShowNetworkEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_NETWORK, true)
-    fun setIslandShowNetworkEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_NETWORK, enabled)
-    fun isIslandNetworkActivityEnabled(): Boolean = getBoolean(KEY_ISLAND_NETWORK_ACTIVITY, true)
-    fun setIslandNetworkActivityEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NETWORK_ACTIVITY, enabled)
-    fun isIslandNetworkVpnEnabled(): Boolean = getBoolean(KEY_ISLAND_NETWORK_VPN, true)
-    fun setIslandNetworkVpnEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NETWORK_VPN, enabled)
-    fun isIslandSignalLowOnlyEnabled(): Boolean = getBoolean(KEY_ISLAND_SIGNAL_LOW_ONLY, false)
-    fun setIslandSignalLowOnlyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SIGNAL_LOW_ONLY, enabled)
-    fun getIslandBriefCardShapes(): Map<String, String> =
-        getString(KEY_ISLAND_BRIEF_CARD_SHAPES, null)?.split(",")?.filter { "=" in it }
-            ?.associate { it.substringBefore("=") to it.substringAfter("=") }.orEmpty()
-    fun setIslandBriefCardShape(packageName: String, shape: String) = putString(
-        KEY_ISLAND_BRIEF_CARD_SHAPES,
-        (getIslandBriefCardShapes() + (packageName to shape)).entries.joinToString(",") { "${it.key}=${it.value}" },
-    )
-
     private fun getAddresses(key: String): Set<String> =
         getString(key, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
 
-    // Devices listed when the choice was last made count as known, anything else is new
-    fun isIslandDeviceAlertEnabled(address: String): Boolean {
-        if (address in getAddresses(KEY_ISLAND_DEVICES_ALERTS_MUTED)) return false
-        val known = getAddresses(KEY_ISLAND_DEVICES_ALERTS_KNOWN)
-        return known.isEmpty() || address in known || isIslandDeviceAlertNewEnabled()
-    }
-
-    fun isIslandDeviceAlertNewEnabled(): Boolean = getBoolean(KEY_ISLAND_DEVICES_ALERTS_NEW, true)
-
-    fun setIslandDeviceAlert(address: String, enabled: Boolean, listed: List<String>) {
-        val muted = getAddresses(KEY_ISLAND_DEVICES_ALERTS_MUTED)
-        putString(KEY_ISLAND_DEVICES_ALERTS_MUTED, (if (enabled) muted - address else muted + address).joinToString(","))
-        rememberIslandAlertDevices(listed)
-    }
-
-    fun setIslandDeviceAlertNew(enabled: Boolean, listed: List<String>) {
-        putBoolean(KEY_ISLAND_DEVICES_ALERTS_NEW, enabled)
-        rememberIslandAlertDevices(listed)
-    }
-
-    private fun rememberIslandAlertDevices(listed: List<String>) =
-        putString(KEY_ISLAND_DEVICES_ALERTS_KNOWN, (getAddresses(KEY_ISLAND_DEVICES_ALERTS_KNOWN) + listed).joinToString(","))
-
-    fun getIslandProviderCardShapes(packageName: String): Set<String> =
-        getString(KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX + packageName, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
-    fun setIslandProviderCardShapes(packageName: String, shapes: Set<String>) =
-        putString(KEY_ISLAND_PROVIDER_CARD_SHAPES_PREFIX + packageName, shapes.sorted().joinToString(","))
-
-    fun getIslandPriorityOrder(): List<String>? =
-        getString(KEY_ISLAND_PRIORITY_ORDER, null)?.split(",")?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }
-    fun setIslandPriorityOrder(order: List<String>?) = putString(KEY_ISLAND_PRIORITY_ORDER, order?.joinToString(","))
-    fun getIslandHiddenEntries(): Set<String> =
-        getString(KEY_ISLAND_HIDDEN_ENTRIES, null)?.split(",")?.filter { it.isNotBlank() }?.toSet() ?: DEFAULT_ISLAND_HIDDEN_ENTRIES
-    fun setIslandHiddenEntries(ids: Set<String>) = putString(KEY_ISLAND_HIDDEN_ENTRIES, ids.joinToString(","))
-    fun isIslandSignalWifiEnabled(): Boolean = getBoolean(KEY_ISLAND_SIGNAL_WIFI, false)
-    fun setIslandSignalWifiEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SIGNAL_WIFI, enabled)
-    fun isIslandShowSignalEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_SIGNAL, false)
-    fun setIslandShowSignalEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_SIGNAL, enabled)
     fun isIslandSignalShowModeEnabled(): Boolean = getBoolean(KEY_ISLAND_SIGNAL_SHOW_MODE, false)
-    fun setIslandSignalShowModeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SIGNAL_SHOW_MODE, enabled)
     fun getIslandSignalNetworkTypes(): Set<NetworkType> =
         (getString(KEY_ISLAND_SIGNAL_NETWORK_TYPES, "NETWORK_5G,NETWORK_4G,NETWORK_3G,NETWORK_OTHER") ?: "")
             .split(",")
@@ -5140,73 +4558,12 @@ class SettingsRepository(
             .toSet()
     fun setIslandSignalNetworkTypes(types: Set<NetworkType>) = putString(KEY_ISLAND_SIGNAL_NETWORK_TYPES, types.joinToString(",") { it.name })
 
-    fun isIslandShowSoundModeEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_SOUND_MODE, true)
-    fun setIslandShowSoundModeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_SOUND_MODE, enabled)
-
-    fun isIslandSoundModeKeepIconEnabled(): Boolean = getBoolean(KEY_ISLAND_SOUND_MODE_KEEP_ICON, true)
-    fun setIslandSoundModeKeepIconEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SOUND_MODE_KEEP_ICON, enabled)
-
-    fun isIslandShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_ALARM, false)
-    fun setIslandShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_ALARM, enabled)
-
-    fun getIslandAlarmWindowHours(): Int = getInt(KEY_ISLAND_ALARM_WINDOW_HOURS, 12)
-    fun setIslandAlarmWindowHours(hours: Int) = putInt(KEY_ISLAND_ALARM_WINDOW_HOURS, hours)
-
-    fun isIslandAlarmShowRemainingEnabled(): Boolean = getBoolean(KEY_ISLAND_ALARM_SHOW_REMAINING, false)
-    fun setIslandAlarmShowRemainingEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALARM_SHOW_REMAINING, enabled)
-
     fun isIslandShowTravelEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_TRAVEL, true)
-    fun setIslandShowTravelEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_TRAVEL, enabled)
-
     fun isIslandShowCaffeinateEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_CAFFEINATE, true)
-    fun setIslandShowCaffeinateEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_CAFFEINATE, enabled)
     fun isIslandCaffeinateShowTimeEnabled(): Boolean = getBoolean(KEY_ISLAND_CAFFEINATE_SHOW_TIME, false)
-    fun setIslandCaffeinateShowTimeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_CAFFEINATE_SHOW_TIME, enabled)
-
-    fun isIslandShowDevicesEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_DEVICES, true)
-    fun setIslandShowDevicesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_DEVICES, enabled)
-
-    fun isIslandShowNavigationEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_NAVIGATION, true)
-    fun setIslandShowNavigationEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_NAVIGATION, enabled)
-
-    fun getIslandNavigationOnNew(): String =
-        getString(KEY_ISLAND_NAVIGATION_ON_NEW, ISLAND_NAVIGATION_ON_NEW_PEEK) ?: ISLAND_NAVIGATION_ON_NEW_PEEK
-    fun setIslandNavigationOnNew(mode: String) = putString(KEY_ISLAND_NAVIGATION_ON_NEW, mode)
-
-    fun isIslandNavigationPeekAfterExpandEnabled(): Boolean = getBoolean(KEY_ISLAND_NAVIGATION_PEEK_AFTER_EXPAND, false)
-    fun setIslandNavigationPeekAfterExpandEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NAVIGATION_PEEK_AFTER_EXPAND, enabled)
-
-    fun isIslandNavigationHideWhileDrivingEnabled(): Boolean = getBoolean(KEY_ISLAND_NAVIGATION_HIDE_WHILE_DRIVING, false)
-    fun setIslandNavigationHideWhileDrivingEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NAVIGATION_HIDE_WHILE_DRIVING, enabled)
-    fun isIslandNavigationHideInAppEnabled(): Boolean = getBoolean(KEY_ISLAND_NAVIGATION_HIDE_IN_APP, false)
-    fun setIslandNavigationHideInAppEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NAVIGATION_HIDE_IN_APP, enabled)
-
-    fun getIslandNavigationExpandDistance(): Int = getInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, 200)
-    fun setIslandNavigationExpandDistance(meters: Int) = putInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, meters)
-
-    fun isIslandShowHotspotEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_HOTSPOT, false)
-    fun setIslandShowHotspotEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_HOTSPOT, enabled)
-
     fun isSeasonalEffectsEnabled(): Boolean = getBoolean(KEY_SEASONAL_EFFECTS, !com.sameerasw.essentials.utils.DeviceUtils.isLowEndDevice(context))
 
     fun setSeasonalEffectsEnabled(enabled: Boolean) = putBoolean(KEY_SEASONAL_EFFECTS, enabled)
-
-    fun isIslandShowDeviceStateEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_DEVICE_STATE, false)
-    fun setIslandShowDeviceStateEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_DEVICE_STATE, enabled)
-    fun isIslandShowStarlinkEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_STARLINK, false)
-    fun setIslandShowStarlinkEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_STARLINK, enabled)
-
-    fun isIslandBriefEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_ENABLED, false)
-    fun setIslandBriefEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_ENABLED, enabled)
-
-    fun getIslandShadeTheme(): String =
-        when (getString(KEY_ISLAND_SHADE_THEME, ISLAND_SHADE_THEME_DARK)) {
-            ISLAND_SHADE_THEME_AUTO -> ISLAND_SHADE_THEME_AUTO
-            ISLAND_SHADE_THEME_LIGHT -> ISLAND_SHADE_THEME_LIGHT
-            else -> ISLAND_SHADE_THEME_DARK
-        }
-
-    fun setIslandShadeTheme(theme: String) = putString(KEY_ISLAND_SHADE_THEME, theme)
 
     fun isLiveUpdatesEnabled(): Boolean = getBoolean(KEY_LIVE_UPDATES_ENABLED, false)
     fun setLiveUpdatesEnabled(enabled: Boolean) = putBoolean(KEY_LIVE_UPDATES_ENABLED, enabled)
@@ -5237,314 +4594,12 @@ class SettingsRepository(
     fun getLiveUpdatesCalendarLeadMinutes(): Int = getInt(KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES, 60)
     fun setLiveUpdatesCalendarLeadMinutes(minutes: Int) = putInt(KEY_LIVE_UPDATES_CALENDAR_LEAD_MINUTES, minutes)
 
-    fun isIslandBriefShowAlarmEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, true)
-    fun setIslandBriefShowAlarmEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_SHOW_ALARM, enabled)
-
-    fun getIslandBriefRecentApps(): List<String> =
-        getString(KEY_ISLAND_BRIEF_RECENT_APPS, null)?.split(",")?.filter { it.isNotBlank() }.orEmpty()
-    fun addIslandBriefRecentApp(id: String) = putString(
-        KEY_ISLAND_BRIEF_RECENT_APPS,
-        (listOf(id) + getIslandBriefRecentApps().filterNot { it == id }).take(5).joinToString(","),
-    )
-
-    fun getIslandBriefSectionOrder(): List<String> =
-        getString(KEY_ISLAND_BRIEF_SECTION_ORDER, null)?.split(",")?.filter { it.isNotBlank() }.orEmpty()
-    fun setIslandBriefSectionOrder(order: List<String>) = putString(KEY_ISLAND_BRIEF_SECTION_ORDER, order.joinToString(","))
-    fun getIslandBriefHiddenSections(): Set<String> =
-        getString(KEY_ISLAND_BRIEF_HIDDEN_SECTIONS, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
-    fun setIslandBriefHiddenSections(ids: Set<String>) = putString(KEY_ISLAND_BRIEF_HIDDEN_SECTIONS, ids.joinToString(","))
-
-    fun getIslandBriefCarouselPrefers(): String =
-        getString(KEY_ISLAND_BRIEF_CAROUSEL_PREFERS, null) ?: ISLAND_BRIEF_CAROUSEL_LAST
-    fun setIslandBriefCarouselPrefers(value: String) = putString(KEY_ISLAND_BRIEF_CAROUSEL_PREFERS, value)
-    fun isIslandBriefCarouselOpensHidden(): Boolean = when (getIslandBriefCarouselPrefers()) {
-        ISLAND_BRIEF_CAROUSEL_HIDDEN -> true
-        ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS -> false
-        else -> getBoolean(KEY_ISLAND_BRIEF_CAROUSEL_LAST_HIDDEN, false)
-    }
-
-    fun getIslandBriefEventCount(): Int = getInt(KEY_ISLAND_BRIEF_EVENT_COUNT, 1).coerceIn(1, 5)
-    fun setIslandBriefEventCount(count: Int) = putInt(KEY_ISLAND_BRIEF_EVENT_COUNT, count)
-
-    // Ordered addresses; the first connected one with a battery reading is shown
-    fun getIslandDevicesBatteryOrder(): List<String> =
-        getString(KEY_ISLAND_DEVICES_BATTERY_ORDER, "").orEmpty().split(',').filter { it.isNotBlank() }
-    fun setIslandDevicesBatteryOrder(addresses: List<String>) = putString(KEY_ISLAND_DEVICES_BATTERY_ORDER, addresses.joinToString(","))
-
-    fun isIslandShowCallsEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_CALLS, true)
-    fun setIslandShowCallsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_CALLS, enabled)
-
-    fun getIslandCameraPosition(): String =
-        getCameraPlacementString(KEY_ISLAND_CAMERA_POSITION, ISLAND_CAMERA_POSITION_CENTER, isIslandOrientationProfilesEnabled())
-    fun setIslandCameraPosition(value: String) =
-        setCameraPlacementString(KEY_ISLAND_CAMERA_POSITION, value, isIslandOrientationProfilesEnabled())
-
-    fun isIslandPreviewRingEnabled(): Boolean = getBoolean(KEY_ISLAND_PREVIEW_RING, false)
-    fun setIslandPreviewRingEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PREVIEW_RING, enabled)
-
-    fun getIslandPreviewStage(): String =
-        getString(KEY_ISLAND_PREVIEW_STAGE, ISLAND_PREVIEW_STAGE_AUTO) ?: ISLAND_PREVIEW_STAGE_AUTO
-    fun setIslandPreviewStage(value: String) = putString(KEY_ISLAND_PREVIEW_STAGE, value)
-
-    fun getIslandNotifMaxHeight(): Float = getFloat(KEY_ISLAND_NOTIF_MAX_HEIGHT, 0f)
-    fun setIslandNotifMaxHeight(value: Float) = putFloat(KEY_ISLAND_NOTIF_MAX_HEIGHT, value)
-
-    fun getIslandCarouselScale(): Float = getDisplayFloat(KEY_ISLAND_CAROUSEL_SCALE, 1f)
-    fun setIslandCarouselScale(value: Float) = putDisplayFloat(KEY_ISLAND_CAROUSEL_SCALE, value)
-
-    fun getIslandExpandedScale(): Float = getDisplayFloat(KEY_ISLAND_EXPANDED_SCALE, 1f)
-    fun setIslandExpandedScale(value: Float) = putDisplayFloat(KEY_ISLAND_EXPANDED_SCALE, value)
-
-    fun isIslandHideLiveUpdatesEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_LIVE_UPDATES, false)
     fun setIslandHideLiveUpdatesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_LIVE_UPDATES, enabled)
     fun isIslandHideStatusBarInsetsEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_STATUS_BAR_INSETS, false)
     fun setIslandHideStatusBarInsetsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_STATUS_BAR_INSETS, enabled)
-    fun isIslandDismissOnOutsideEnabled(): Boolean = getBoolean(KEY_ISLAND_DISMISS_ON_OUTSIDE, false)
-    fun setIslandDismissOnOutsideEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DISMISS_ON_OUTSIDE, enabled)
-    fun isIslandBriefAppSearchEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_APP_SEARCH, false)
-    fun setIslandBriefAppSearchEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BRIEF_APP_SEARCH, enabled)
-    fun isIslandBriefAppSearchBubblesEnabled(): Boolean = getBoolean(KEY_ISLAND_BRIEF_APP_SEARCH_BUBBLES, false)
-
-    fun isIslandGestureHintsEnabled(): Boolean = getBoolean(KEY_ISLAND_GESTURE_HINTS, true)
-    fun setIslandGestureHintsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_GESTURE_HINTS, enabled)
-
-    fun isIslandHideInOwnerAppEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_IN_OWNER_APP, false)
-    fun setIslandHideInOwnerAppEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_IN_OWNER_APP, enabled)
-
-    fun isIslandHideMediaInOwnerAppEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP, false)
-
-    fun setIslandHideMediaInOwnerAppEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP, enabled)
-
-    fun isIslandKeepOnLandscapeEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_KEEP_ON_LANDSCAPE, false)
-
-    fun setIslandKeepOnLandscapeEnabled(enabled: Boolean) = putDisplayBoolean(KEY_ISLAND_KEEP_ON_LANDSCAPE, enabled)
-
-    fun isIslandKeepInFullscreenEnabled(): Boolean = getBoolean(KEY_ISLAND_KEEP_IN_FULLSCREEN, false)
-
-    fun setIslandKeepInFullscreenEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_KEEP_IN_FULLSCREEN, enabled)
-
-    fun isIslandDisableInteractionsInFullscreenEnabled(): Boolean = getBoolean(KEY_ISLAND_DISABLE_INTERACTIONS_IN_FULLSCREEN, false)
-
-    fun setIslandDisableInteractionsInFullscreenEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DISABLE_INTERACTIONS_IN_FULLSCREEN, enabled)
-
-    fun isIslandAlwaysGesturesEnabled(): Boolean = getBoolean(KEY_ISLAND_ALWAYS_GESTURES, false)
-
-    fun setIslandAlwaysGesturesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALWAYS_GESTURES, enabled)
-
-    fun isIslandAlwaysGesturesPortraitOnlyEnabled(): Boolean = getBoolean(KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY, false)
-
-    fun setIslandAlwaysGesturesPortraitOnlyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ALWAYS_GESTURES_PORTRAIT_ONLY, enabled)
-
-    fun isIslandDismissibleEnabled(): Boolean = getBoolean(KEY_ISLAND_DISMISSIBLE, true)
-
-    fun setIslandDismissibleEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DISMISSIBLE, enabled)
-
-    fun getIslandMaxItems(): Int = getDisplayInt(KEY_ISLAND_MAX_ITEMS, 2).coerceIn(1, 6)
-
-    fun setIslandMaxItems(value: Int) = putDisplayInt(KEY_ISLAND_MAX_ITEMS, value)
-
-    fun isIslandBondEdgeEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_BOND_EDGE, false)
-
-    fun setIslandBondEdgeEnabled(enabled: Boolean) = putDisplayBoolean(KEY_ISLAND_BOND_EDGE, enabled)
-
-    fun isIslandAlwaysBondEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_ALWAYS_BOND, false)
-
-    fun setIslandAlwaysBondEnabled(enabled: Boolean) = putDisplayBoolean(KEY_ISLAND_ALWAYS_BOND, enabled)
-
-    fun isIslandBondKeepGapEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_BOND_KEEP_GAP, false)
-
-    fun setIslandBondKeepGapEnabled(enabled: Boolean) = putDisplayBoolean(KEY_ISLAND_BOND_KEEP_GAP, enabled)
-
-    fun getIslandBondScale(): Float = getDisplayFloat(KEY_ISLAND_BOND_SCALE, 0.7f).coerceIn(0.1f, 3f)
-
-    fun setIslandBondScale(value: Float) = putDisplayFloat(KEY_ISLAND_BOND_SCALE, value)
-
-    fun isIslandBalanceCompactEnabled(): Boolean = getBoolean(KEY_ISLAND_BALANCE_COMPACT, true)
-
-    fun setIslandBalanceCompactEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BALANCE_COMPACT, enabled)
-
-    fun isIslandPersistentOrderEnabled(): Boolean = getBoolean(KEY_ISLAND_PERSISTENT_ORDER, false)
-
-    fun setIslandPersistentOrderEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PERSISTENT_ORDER, enabled)
-
-    fun isIslandNeuralExpressiveEnabled(): Boolean = getBoolean(KEY_ISLAND_NEURAL_EXPRESSIVE, false)
-
-    fun setIslandNeuralExpressiveEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NEURAL_EXPRESSIVE, enabled)
-
-    fun isIslandNeuralExpressiveAlwaysEnabled(): Boolean = getBoolean(KEY_ISLAND_NEURAL_EXPRESSIVE_ALWAYS, false)
-
-    fun setIslandNeuralExpressiveAlwaysEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NEURAL_EXPRESSIVE_ALWAYS, enabled)
-
-    fun isIslandTransparencyEnabled(): Boolean = getBoolean(KEY_ISLAND_TRANSPARENCY, true)
-
-    fun isIslandProgressiveBlurEnabled(): Boolean = getBoolean(KEY_ISLAND_PROGRESSIVE_BLUR, !com.sameerasw.essentials.utils.DeviceUtils.isLowEndDevice(context))
-
-    fun setIslandProgressiveBlurEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_PROGRESSIVE_BLUR, enabled)
-
-    fun isIslandMotionBlurEnabled(): Boolean = getBoolean(KEY_ISLAND_MOTION_BLUR, false)
-    fun setIslandMotionBlurEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MOTION_BLUR, enabled)
-
-    fun setIslandTransparencyEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_TRANSPARENCY, enabled)
-
-    fun isIslandBackdropBlurEnabled(): Boolean = getBoolean(KEY_ISLAND_BACKDROP_BLUR, false)
-
-    fun setIslandBackdropBlurEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BACKDROP_BLUR, enabled)
-
-    fun getIslandBackdropBlurRadius(): Float = getFloat(KEY_ISLAND_BACKDROP_BLUR_RADIUS, 40f)
-
-    fun setIslandBackdropBlurRadius(value: Float) = putFloat(KEY_ISLAND_BACKDROP_BLUR_RADIUS, value)
-
-    fun getIslandTransparencyIntensity(): Float = getFloat(KEY_ISLAND_TRANSPARENCY_INTENSITY, 1f)
-
-    fun setIslandTransparencyIntensity(value: Float) = putFloat(KEY_ISLAND_TRANSPARENCY_INTENSITY, value)
-
-    fun isIslandStatusBarAwareWidthEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_STATUSBAR_AWARE_WIDTH, false)
-
-    fun setIslandStatusBarAwareWidthEnabled(enabled: Boolean) = putDisplayBoolean(KEY_ISLAND_STATUSBAR_AWARE_WIDTH, enabled)
-
-    fun isIslandStatusBarIgnoreNotificationsEnabled(): Boolean = getBoolean(KEY_ISLAND_STATUSBAR_IGNORE_NOTIFICATIONS, true)
-
-    fun setIslandStatusBarIgnoreNotificationsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_STATUSBAR_IGNORE_NOTIFICATIONS, enabled)
-
     fun isDebugUiMarginOverlayEnabled(): Boolean = getBoolean(KEY_DEBUG_UI_MARGIN_OVERLAY, false)
 
     fun setDebugUiMarginOverlayEnabled(enabled: Boolean) = putBoolean(KEY_DEBUG_UI_MARGIN_OVERLAY, enabled)
-
-    fun isIslandSecondaryBubbleEnabled(): Boolean = getBoolean(KEY_ISLAND_SECONDARY_BUBBLE, true)
-
-    fun setIslandSecondaryBubbleEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SECONDARY_BUBBLE, enabled)
-
-    fun getIslandLandscapeTopSpacing(): Float = getDisplayFloat(KEY_ISLAND_LANDSCAPE_TOP_SPACING, 0f)
-
-    fun setIslandLandscapeTopSpacing(value: Float) = putDisplayFloat(KEY_ISLAND_LANDSCAPE_TOP_SPACING, value)
-
-    fun isIslandHideOnShadeEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_ON_SHADE, false)
-
-    fun setIslandHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_ON_SHADE, enabled)
-
-    fun getIslandAnimationSpeed(): Float = getFloat(KEY_ISLAND_ANIMATION_SPEED, 1f)
-    fun setIslandAnimationSpeed(value: Float) = putFloat(KEY_ISLAND_ANIMATION_SPEED, value)
-
-    fun getIslandFontScale(): Float = getDisplayFloat(KEY_ISLAND_FONT_SCALE, 1f)
-    fun setIslandFontScale(value: Float) = putDisplayFloat(KEY_ISLAND_FONT_SCALE, value)
-
-    fun isIslandLineStageEnabled(): Boolean = true
-
-    fun isIslandInlinePeekEnabled(): Boolean = getBoolean(KEY_ISLAND_INLINE_PEEK, true)
-    fun setIslandInlinePeekEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_INLINE_PEEK, enabled)
-    fun getIslandPeekDurationMs(): Long = getLong(KEY_ISLAND_PEEK_DURATION_MS, 3500L)
-    fun setIslandPeekDurationMs(value: Long) = putLong(KEY_ISLAND_PEEK_DURATION_MS, value)
-
-    fun getIslandProvidersShowOnUpdate(): Set<String> =
-        getString(KEY_ISLAND_PROVIDERS_ON_UPDATE)
-            ?.let { runCatching { gson.fromJson<List<String>>(it, object : TypeToken<List<String>>() {}.type) }.getOrNull() }
-            .orEmpty()
-            .toSet()
-
-    fun setIslandProviderShowOnUpdate(packageName: String, on: Boolean) {
-        val current = getIslandProvidersShowOnUpdate()
-        val next = if (on) current + packageName else current - packageName
-        putString(KEY_ISLAND_PROVIDERS_ON_UPDATE, next.takeIf { it.isNotEmpty() }?.let(gson::toJson))
-    }
-
-    fun isIslandMediaPeekSongChangeEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_PEEK_SONG_CHANGE, true)
-    fun setIslandMediaPeekSongChangeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_PEEK_SONG_CHANGE, enabled)
-
-    fun isIslandMediaKeepWhenPausedEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_KEEP_WHEN_PAUSED, true)
-    fun setIslandMediaKeepWhenPausedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_KEEP_WHEN_PAUSED, enabled)
-
-    fun isIslandMediaShowPreviousEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_SHOW_PREVIOUS, false)
-    fun setIslandMediaShowPreviousEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_SHOW_PREVIOUS, enabled)
-
-    fun isIslandMediaUseArtColorEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_USE_ART_COLOR, true)
-
-    fun setIslandMediaUseArtColorEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_USE_ART_COLOR, enabled)
-
-    fun isIslandAttachmentsEnabled(): Boolean = getBoolean(KEY_ISLAND_ATTACHMENTS, true)
-
-    fun setIslandAttachmentsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_ATTACHMENTS, enabled)
-
-    fun isIslandMediaBubbleEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_BUBBLE, false)
-
-    fun setIslandMediaBubbleEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_BUBBLE, enabled)
-
-    fun isIslandMediaBubbleFillArtEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_BUBBLE_FILL_ART, false)
-
-    fun setIslandMediaBubbleFillArtEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_BUBBLE_FILL_ART, enabled)
-
-    fun isIslandMediaKeepExpandedEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_KEEP_EXPANDED, false)
-
-    fun setIslandMediaKeepExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_KEEP_EXPANDED, enabled)
-
-    fun getIslandMediaPlayerStyle(): String = getString(KEY_ISLAND_MEDIA_PLAYER_STYLE, null) ?: "default"
-
-    fun setIslandMediaPlayerStyle(style: String) = putString(KEY_ISLAND_MEDIA_PLAYER_STYLE, style)
-
-    fun isIslandMediaShowLikeEnabled(): Boolean = getBoolean(KEY_ISLAND_MEDIA_SHOW_LIKE, true)
-    fun setIslandMediaShowLikeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_MEDIA_SHOW_LIKE, enabled)
-
-    fun isIslandShowNotificationsEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_NOTIFICATIONS, true)
-    fun setIslandShowNotificationsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_NOTIFICATIONS, enabled)
-
-    fun isIslandNotifHubIncludeSilent(): Boolean = getBoolean(KEY_ISLAND_NOTIF_HUB_SILENT, false)
-    fun setIslandNotifHubIncludeSilent(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_HUB_SILENT, enabled)
-
-    fun isIslandNotifHubPreferChatPictures(): Boolean = getBoolean(KEY_ISLAND_NOTIF_HUB_CHAT_PICTURES, true)
-    fun setIslandNotifHubPreferChatPictures(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_HUB_CHAT_PICTURES, enabled)
-
-    fun isIslandNotifHubGroupByApps(): Boolean = getBoolean(KEY_ISLAND_NOTIF_HUB_GROUP, false)
-    fun setIslandNotifHubGroupByApps(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_HUB_GROUP, enabled)
-
-    fun isIslandNotifForceDismissOnOpen(): Boolean = getBoolean(KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN, false)
-    fun setIslandNotifForceDismissOnOpen(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_FORCE_DISMISS_ON_OPEN, enabled)
-
-    fun getIslandNotifHubOrder(): String =
-        getString(KEY_ISLAND_NOTIF_HUB_ORDER, null)
-            ?.takeIf { it == ISLAND_NOTIF_HUB_ORDER_PRIORITY || it == ISLAND_NOTIF_HUB_ORDER_RECENT }
-            ?: ISLAND_NOTIF_HUB_ORDER_DYNAMIC
-
-    fun setIslandNotifHubOrder(value: String) = putString(KEY_ISLAND_NOTIF_HUB_ORDER, value)
-
-    fun getIslandNotifHubOverflow(): com.sameerasw.essentials.island.model.QueueOverflow =
-        com.sameerasw.essentials.island.model.QueueOverflow.entries.firstOrNull { it.name == getString(KEY_ISLAND_NOTIF_HUB_OVERFLOW, null) }
-            ?: com.sameerasw.essentials.island.model.QueueOverflow.Number
-    fun setIslandNotifHubOverflow(value: com.sameerasw.essentials.island.model.QueueOverflow) = putString(KEY_ISLAND_NOTIF_HUB_OVERFLOW, value.name)
-
-    // 0 = fit to the available width
-    fun getIslandNotifHubIcons(): Int = getInt(KEY_ISLAND_NOTIF_HUB_ICONS, 0).coerceIn(0, 8)
-    fun setIslandNotifHubIcons(value: Int) = putInt(KEY_ISLAND_NOTIF_HUB_ICONS, value.coerceIn(0, 8))
-
-    fun isIslandNotifSummariesEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_SUMMARIES, false)
-    fun setIslandNotifSummariesEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_SUMMARIES, enabled)
-
-    fun isIslandNotifTapToExpandEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_TAP_TO_EXPAND, false)
-    fun setIslandNotifTapToExpandEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_TAP_TO_EXPAND, enabled)
-
-    fun isIslandNotifDismissalUndoEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_DISMISSAL_UNDO, true)
-    fun setIslandNotifDismissalUndoEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_DISMISSAL_UNDO, enabled)
-
-    fun getIslandNotifDismissElasticity(): Float = getFloat(KEY_ISLAND_NOTIF_DISMISS_ELASTICITY, 1f).coerceIn(0f, 2f)
-    fun setIslandNotifDismissElasticity(value: Float) = putFloat(KEY_ISLAND_NOTIF_DISMISS_ELASTICITY, value.coerceIn(0f, 2f))
-
-    fun isIslandNotifHubEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_HUB, false)
-    fun setIslandNotifHubEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_HUB, enabled)
-
-    fun isIslandNotifQueueEnabled(): Boolean = isIslandNotifHubEnabled() || getBoolean(KEY_ISLAND_NOTIF_QUEUE, true)
-    fun setIslandNotifQueueEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_QUEUE, enabled)
-
-
-    fun getIslandSecondaryBubbleSide(): String =
-        if (getString(KEY_ISLAND_SECONDARY_BUBBLE_SIDE, null) == ISLAND_CAMERA_POSITION_RIGHT) ISLAND_CAMERA_POSITION_RIGHT
-        else ISLAND_CAMERA_POSITION_LEFT
-    fun setIslandSecondaryBubbleSide(side: String) = putString(KEY_ISLAND_SECONDARY_BUBBLE_SIDE, side)
-
-    fun getIslandLiveOrder(): String =
-        if (getString(KEY_ISLAND_LIVE_ORDER, null) == ISLAND_LIVE_ORDER_PRIORITY) ISLAND_LIVE_ORDER_PRIORITY else ISLAND_LIVE_ORDER_RECENT
-    fun setIslandLiveOrder(order: String) = putString(KEY_ISLAND_LIVE_ORDER, order)
-
-    fun isIslandSecondaryBubbleSplitEnabled(): Boolean = getBoolean(KEY_ISLAND_SECONDARY_BUBBLE_SPLIT, false)
-    fun setIslandSecondaryBubbleSplitEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SECONDARY_BUBBLE_SPLIT, enabled)
-
 
     fun isFaceUnlockBrightnessEnabled(): Boolean = getBoolean(KEY_FACE_UNLOCK_BRIGHTNESS_ENABLED, false)
     fun setFaceUnlockBrightnessEnabled(enabled: Boolean) = putBoolean(KEY_FACE_UNLOCK_BRIGHTNESS_ENABLED, enabled)
@@ -5589,100 +4644,6 @@ class SettingsRepository(
 
     fun isFaceUnlockLightTintEnabled(): Boolean = getBoolean(KEY_FACE_UNLOCK_LIGHT_TINT, false)
     fun setFaceUnlockLightTintEnabled(enabled: Boolean) = putBoolean(KEY_FACE_UNLOCK_LIGHT_TINT, enabled)
-
-    fun isIslandNotifSkipSilentEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_SKIP_SILENT, true)
-    fun setIslandNotifSkipSilentEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_SKIP_SILENT, enabled)
-    fun isIslandNotifShowTimeEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_SHOW_TIME, true)
-    fun setIslandNotifShowTimeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_SHOW_TIME, enabled)
-
-    fun isIslandNotifFollowDndEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_FOLLOW_DND, true)
-    fun setIslandNotifFollowDndEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_FOLLOW_DND, enabled)
-
-    fun isIslandNotifFilterAppsEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_FILTER_APPS, false)
-    fun setIslandNotifFilterAppsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_FILTER_APPS, enabled)
-
-    fun loadIslandNotifExpandApps() = loadAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST)
-    fun saveIslandNotifExpandApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST, apps)
-    fun updateIslandNotifExpandAppSelection(packageName: String, enabled: Boolean) =
-        updateAppSelection(KEY_ISLAND_NOTIF_EXPAND_APPS_LIST, packageName, enabled)
-
-    fun loadIslandNotifSkipChatPictureApps() = loadAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST)
-    fun saveIslandNotifSkipChatPictureApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST, apps)
-    fun updateIslandNotifSkipChatPictureAppSelection(packageName: String, enabled: Boolean) =
-        updateAppSelection(KEY_ISLAND_NOTIF_SKIP_CHAT_PICTURE_APPS_LIST, packageName, enabled)
-
-    fun loadIslandNotifFilterApps() = loadAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST)
-    fun saveIslandNotifFilterApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST, apps)
-    fun updateIslandNotifFilterAppSelection(packageName: String, enabled: Boolean) =
-        updateAppSelection(KEY_ISLAND_NOTIF_FILTER_APPS_LIST, packageName, enabled)
-
-    fun getIslandNotifFilterMode(): String =
-        if (getString(KEY_ISLAND_NOTIF_FILTER_MODE) == ISLAND_NOTIF_FILTER_MODE_SKIP) ISLAND_NOTIF_FILTER_MODE_SKIP else ISLAND_NOTIF_FILTER_MODE_INCLUDE
-    fun setIslandNotifFilterMode(mode: String) = putString(KEY_ISLAND_NOTIF_FILTER_MODE, mode)
-
-    fun getIslandNotifFilterCategories(): Map<String, Map<String, Boolean>> =
-        getString(KEY_ISLAND_NOTIF_FILTER_CATEGORIES)
-            ?.let { runCatching { gson.fromJson<Map<String, Map<String, Boolean>>>(it, object : TypeToken<Map<String, Map<String, Boolean>>>() {}.type) }.getOrNull() }
-            .orEmpty()
-    fun setIslandNotifFilterCategories(categories: Map<String, Map<String, Boolean>>) =
-        putString(KEY_ISLAND_NOTIF_FILTER_CATEGORIES, categories.takeIf { it.isNotEmpty() }?.let(gson::toJson))
-
-    // Null when notifications aren't filtered
-    fun getIslandNotifFilter(): NotificationFilter? {
-        if (!isIslandNotifFilterAppsEnabled()) return null
-        return NotificationFilter(
-            skipSelected = getIslandNotifFilterMode() == ISLAND_NOTIF_FILTER_MODE_SKIP,
-            apps = loadIslandNotifFilterApps().filter { it.isEnabled }.mapTo(HashSet()) { it.packageName },
-            categories = getIslandNotifFilterCategories(),
-        )
-    }
-
-    fun isIslandTapToOpenExpandedEnabled(): Boolean =
-        getBoolean(KEY_ISLAND_TAP_TO_OPEN_EXPANDED, getBoolean(KEY_ISLAND_NOTIF_TAP_TO_OPEN, false))
-
-    fun getIslandNotifPreviewLines(): Int = getInt(KEY_ISLAND_NOTIF_PREVIEW_LINES, 2).coerceIn(1, 5)
-    fun setIslandNotifPreviewLines(lines: Int) = putInt(KEY_ISLAND_NOTIF_PREVIEW_LINES, lines.coerceIn(1, 5))
-    fun setIslandTapToOpenExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_TAP_TO_OPEN_EXPANDED, enabled)
-
-    fun isIslandOtpEnabled(): Boolean = getBoolean(KEY_ISLAND_OTP_ENABLED, false)
-    fun setIslandOtpEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_OTP_ENABLED, enabled)
-    fun isIslandOtpTapToCopyEnabled(): Boolean = getBoolean(KEY_ISLAND_OTP_TAP_TO_COPY, true)
-    fun isIslandOtpDismissAfterCopyEnabled(): Boolean = getBoolean(KEY_ISLAND_OTP_DISMISS_AFTER_COPY, false)
-    fun isIslandOtpBypassFilterEnabled(): Boolean = getBoolean(KEY_ISLAND_OTP_BYPASS_FILTER, true)
-    fun getIslandOtpTimeoutMs(): Long = getLong(KEY_ISLAND_OTP_TIMEOUT_MS, 60_000L)
-    fun setIslandOtpTimeoutMs(ms: Long) = putLong(KEY_ISLAND_OTP_TIMEOUT_MS, ms)
-
-
-    fun getIslandNotifPeekStyle(): String =
-        when (getString(KEY_ISLAND_NOTIF_PEEK_STYLE, null)) {
-            ISLAND_NOTIF_PEEK_STYLE_COMPACT -> ISLAND_NOTIF_PEEK_STYLE_COMPACT
-            ISLAND_NOTIF_PEEK_STYLE_EXPANDED -> ISLAND_NOTIF_PEEK_STYLE_EXPANDED
-            null -> if (getBoolean(KEY_ISLAND_NOTIF_CONDENSED_INFO, false)) ISLAND_NOTIF_PEEK_STYLE_COMPACT else ISLAND_NOTIF_PEEK_STYLE_FULL
-            else -> ISLAND_NOTIF_PEEK_STYLE_FULL
-        }
-    fun setIslandNotifPeekStyle(style: String) = putString(KEY_ISLAND_NOTIF_PEEK_STYLE, style)
-
-
-    fun isIslandNotifKeepProgressEnabled(): Boolean = getBoolean(KEY_ISLAND_NOTIF_KEEP_PROGRESS, true)
-    fun setIslandNotifKeepProgressEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_NOTIF_KEEP_PROGRESS, enabled)
-
-    fun isIslandLiveUpdatesExpandedEnabled(): Boolean = getBoolean(KEY_ISLAND_LIVE_UPDATES_EXPANDED, false)
-    fun setIslandLiveUpdatesExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_LIVE_UPDATES_EXPANDED, enabled)
-
-    fun isIslandLiveUpdatesFilterAppsEnabled(): Boolean = getBoolean(KEY_ISLAND_LIVE_UPDATES_FILTER_APPS, false)
-    fun setIslandLiveUpdatesFilterAppsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_LIVE_UPDATES_FILTER_APPS, enabled)
-    fun loadIslandLiveUpdatesSelectedApps() = loadAppSelection(KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS)
-    fun saveIslandLiveUpdatesSelectedApps(apps: List<AppSelection>) = saveAppSelection(KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS, apps)
-    fun updateIslandLiveUpdatesAppSelection(packageName: String, enabled: Boolean) =
-        updateAppSelection(KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS, packageName, enabled)
-
-    // Null when every app is allowed
-    fun getIslandLiveUpdatesAllowedApps(): Set<String>? =
-        if (isIslandLiveUpdatesFilterAppsEnabled()) {
-            loadIslandLiveUpdatesSelectedApps().filter { it.isEnabled }.mapTo(HashSet()) { it.packageName }
-        } else {
-            null
-        }
 
     fun applyHeadsUpSuppression(suppress: Boolean = isIslandEnabled() && isIslandSuppressSystemHeadsUpEnabled()) {
         val targetValue = if ((suppress && !ExternalIsland.active) || ExternalIsland.headsUpSuppressed) 0 else 1
@@ -5730,8 +4691,6 @@ class SettingsRepository(
     fun setStatusGlanceCalendarTimeframe(timeframe: String) = putString(KEY_STATUS_GLANCE_CALENDAR_TIMEFRAME, timeframe)
 
     fun getIslandCalendarPriorityMinutes(): Int = prefs.getInt(KEY_ISLAND_CALENDAR_PRIORITY_MINUTES, 10)
-    fun setIslandCalendarPriorityMinutes(minutes: Int) = prefs.edit().putInt(KEY_ISLAND_CALENDAR_PRIORITY_MINUTES, minutes).apply()
-
     fun isStatusGlanceCalendarShowAllDayEnabled(): Boolean = getBoolean(KEY_STATUS_GLANCE_CALENDAR_SHOW_ALL_DAY, false)
     fun setStatusGlanceCalendarShowAllDayEnabled(enabled: Boolean) = putBoolean(KEY_STATUS_GLANCE_CALENDAR_SHOW_ALL_DAY, enabled)
 

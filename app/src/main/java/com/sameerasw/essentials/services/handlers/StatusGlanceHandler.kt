@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services.handlers
 
+import com.sameerasw.island.service.IslandNotificationListener
 import android.accessibilityservice.AccessibilityService
 import android.app.KeyguardManager
 import android.content.BroadcastReceiver
@@ -20,7 +21,6 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.PixelFormat
-import android.graphics.Rect
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.MediaMetadata
@@ -49,7 +49,6 @@ import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.utils.StatusGlanceView
 import java.io.File
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
@@ -826,7 +825,7 @@ class StatusGlanceHandler(
             val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
             if (!title.isNullOrBlank()) {
                 val hashToUse = kotlin.math.abs("${title}_$artist".hashCode().toLong())
-                bitmap = NotificationListener.getCachedBitmap(hashToUse)
+                bitmap = IslandNotificationListener.getCachedBitmap(hashToUse)
                 if (bitmap == null) {
                     val artFile = File(service.cacheDir, "art_$hashToUse.png")
                     if (artFile.exists()) {
@@ -839,7 +838,7 @@ class StatusGlanceHandler(
         }
 
         if (bitmap == null) {
-            bitmap = NotificationListener.getLatestArtBitmap()
+            bitmap = IslandNotificationListener.getLatestArtwork()
         }
 
         return bitmap

@@ -37,7 +37,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.sameerasw.essentials.data.repository.WidgetStackRepository
 import com.sameerasw.essentials.domain.model.WidgetStackConfig
-import com.sameerasw.essentials.island.plugins.media.MediaSessionSource
+import com.sameerasw.island.plugins.media.MediaSessionSource
 import com.sameerasw.essentials.utils.CalendarEventUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.battery.BatteryInfoUtil

@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services.dreams
 
+import com.sameerasw.island.service.IslandNotificationListener
 import androidx.core.content.ContextCompat
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -1193,7 +1194,7 @@ class AmbientDreamService : DreamService() {
 
             // 1. Try Memory Cache first (Instant)
             val cachedBitmap =
-                NotificationListener.getCachedBitmap(hashToUse)
+                IslandNotificationListener.getCachedBitmap(hashToUse)
             if (cachedBitmap != null) {
                 applyBitmaps(cachedBitmap)
                 return
@@ -1279,7 +1280,7 @@ class AmbientDreamService : DreamService() {
 
     private fun checkIsLiked(session: android.media.session.MediaController): Boolean {
         try {
-            if (com.sameerasw.essentials.island.plugins.media.MediaSessionSource.hasFilledLikeIcon(this, session)) return true
+            if (com.sameerasw.island.plugins.media.MediaSessionSource.hasFilledLikeIcon(this, session)) return true
             val pbState = session.playbackState ?: return false
             for (action in pbState.customActions) {
                 val name = action.name.toString()

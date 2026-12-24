@@ -26,6 +26,7 @@ object AppSettingsRegistry {
     const val AUTO_CHECK_UPDATES = "auto_check_updates"
     const val PRE_RELEASES = "pre_releases"
     const val UPDATE_NOTIFICATIONS = "update_notifications"
+    const val FLAVOR = "flavor"
     const val APP_ICON = "app_icon"
     const val APP_COLOR = "app_color"
     const val UI_DESIGN = "ui_design"
@@ -65,6 +66,7 @@ object AppSettingsRegistry {
             AppSetting(AUTO_CHECK_UPDATES, R.string.label_auto_check_updates, R.drawable.rounded_mobile_check_24, R.string.desc_auto_check_updates),
             AppSetting(PRE_RELEASES, R.string.check_pre_releases_label, R.drawable.rounded_experiment_24, R.string.check_pre_releases_desc),
             AppSetting(UPDATE_NOTIFICATIONS, R.string.label_notify_new_updates, R.drawable.rounded_notifications_unread_24),
+            AppSetting(FLAVOR, R.string.flavor_title, R.drawable.rounded_apps_24),
             AppSetting(APP_ICON, R.string.setting_app_icon_title, R.drawable.rounded_apps_24, R.string.setting_app_icon_desc),
             AppSetting(APP_COLOR, R.string.setting_app_color_title, R.drawable.rounded_palette_24),
             AppSetting(UI_DESIGN, R.string.label_ui_design, R.drawable.rounded_styler_24),

@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services.handlers
 
+import com.sameerasw.island.service.IslandNotificationListener
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -661,7 +662,7 @@ class AmbientGlanceHandler(
 
             // 1. Try Memory Cache first (Instant)
             val cachedBitmap =
-                NotificationListener.getCachedBitmap(hashToUse)
+                IslandNotificationListener.getCachedBitmap(hashToUse)
             if (cachedBitmap != null) {
                 applyBitmaps(cachedBitmap)
                 return

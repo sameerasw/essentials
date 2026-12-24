@@ -2,19 +2,19 @@ package com.sameerasw.essentials.island.plugins.consciousgate
 
 import com.sameerasw.essentials.utils.AppIconUtil
 import android.graphics.Bitmap
-import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.island.ui.components.RollingText
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.model.CompactCell
-import com.sameerasw.essentials.island.model.CompactPlacement
-import com.sameerasw.essentials.island.model.ExpandedContent
-import com.sameerasw.essentials.island.model.IslandItem
-import com.sameerasw.essentials.island.model.IslandPriority
-import com.sameerasw.essentials.island.model.LineContent
-import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
-import com.sameerasw.essentials.island.plugins.launchPackage
-import com.sameerasw.essentials.island.ui.components.IslandBitmap
+import com.sameerasw.island.model.CompactCell
+import com.sameerasw.island.model.CompactPlacement
+import com.sameerasw.island.model.ExpandedContent
+import com.sameerasw.island.model.IslandItem
+import com.sameerasw.island.model.IslandPriority
+import com.sameerasw.island.model.LineContent
+import com.sameerasw.island.plugins.BaseIslandPlugin
+import com.sameerasw.island.plugins.launchPackage
+import com.sameerasw.island.ui.components.IslandBitmap
 
 class ConsciousGatePlugin : BaseIslandPlugin() {
     override val id = "conscious_gate"

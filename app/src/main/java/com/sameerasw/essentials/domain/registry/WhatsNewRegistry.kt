@@ -9,18 +9,18 @@
 
 package com.sameerasw.essentials.domain.registry
 
-import com.sameerasw.essentials.island.remote.OvercastLink
-import com.sameerasw.essentials.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID
+import com.sameerasw.island.remote.OvercastLink
+import com.sameerasw.island.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_BRIEF_FEATURE_ID
 import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
-import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
-import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_MEDIA_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_VISUALS_FEATURE_ID
 
 data class WhatsNewItem(
     val featureId: String,
@@ -149,7 +149,7 @@ object WhatsNewRegistry {
                     WhatsNewItem("Freeze"),
                     WhatsNewItem(SETTINGS, "seasonal_effects"),
                 ),
-        )
+        ).mapValues { (_, items) -> items.filter { BuildConfig.BUILT_IN_ISLAND || !FeatureRegistry.isIslandPage(it.featureId) } }
 
     val currentRelease: String
         get() = BuildConfig.VERSION_NAME.substringBefore('-')

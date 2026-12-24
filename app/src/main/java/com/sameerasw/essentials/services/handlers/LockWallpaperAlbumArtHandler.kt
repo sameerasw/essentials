@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.services.handlers
 
+import com.sameerasw.island.service.IslandNotificationListener
 import android.app.WallpaperManager
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -270,7 +271,7 @@ class LockWallpaperAlbumArtHandler(
         val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
         if (!title.isNullOrBlank()) {
             val hash = kotlin.math.abs("${title}_$artist".hashCode().toLong())
-            NotificationListener.getCachedBitmap(hash)?.let { return it }
+            IslandNotificationListener.getCachedBitmap(hash)?.let { return it }
             val artFile = File(context.cacheDir, "art_$hash.png")
             if (artFile.exists()) {
                 try {
@@ -279,7 +280,7 @@ class LockWallpaperAlbumArtHandler(
                 }
             }
         }
-        return NotificationListener.getLatestArtBitmap()
+        return IslandNotificationListener.getLatestArtwork()
     }
 
     private fun shareArtWithLockScreen(

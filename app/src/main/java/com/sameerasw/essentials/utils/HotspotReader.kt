@@ -6,7 +6,6 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.util.Log
-import com.sameerasw.essentials.island.plugins.hotspot.TetheringDump
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 object HotspotReader {
@@ -46,5 +45,15 @@ object HotspotReader {
             Log.d(TAG, "Tethered bytes query failed", e)
             null
         }
+    }
+}
+
+object TetheringDump {
+    fun clientCount(dump: String): Int? {
+        val lines = dump.lineSequence().toList()
+        val header = lines.indexOfFirst { it.trim() == "Client Information:" }
+        if (header < 0) return null
+        val body = lines.drop(header + 1).takeWhile { it.trim().startsWith("{") || it.trim() == "<empty>" }
+        return body.sumOf { Regex("client: /").findAll(it).count() }
     }
 }

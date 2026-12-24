@@ -65,7 +65,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.model.LockscreenShortcutSide
 import com.sameerasw.essentials.domain.model.SystemShortcutsState
-import com.sameerasw.essentials.island.service.OverlayLifecycleOwner
+import com.sameerasw.island.service.OverlayLifecycleOwner
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
 import com.sameerasw.essentials.ui.activities.LockscreenActionActivity
 import com.sameerasw.essentials.utils.ActivityLauncherUtil

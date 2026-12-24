@@ -28,7 +28,6 @@ import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.diy.Automation
 import com.sameerasw.essentials.domain.diy.DIYRepository
 import com.sameerasw.essentials.domain.model.AppSelection
@@ -36,7 +35,6 @@ import com.sameerasw.essentials.domain.model.BackGestureAppConfig
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.utils.FreezeManager
-import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.OwnAppForeground
 import com.sameerasw.essentials.utils.LauncherUtils
 import com.sameerasw.essentials.utils.StatusBarManager
@@ -190,14 +188,14 @@ class AppFlowHandler(
                         currentConsciousGateSession = null
                     }
                     ScreenOffAccessibilityService.instance?.let { s ->
-                        s.islandOverlayHandler.updateConsciousGateState()
+                        s.updateConsciousGate()
                     }
                 }
                 pendingGateLeaveRunnables[oldPackage] = leaveRunnable
                 handler.postDelayed(leaveRunnable, 5_000L)
             }
             ScreenOffAccessibilityService.instance?.let { s ->
-                s.islandOverlayHandler.updateConsciousGateState()
+                s.updateConsciousGate()
             }
             checkShutUpRestore(oldPackage, packageName)
         }
@@ -357,7 +355,7 @@ class AppFlowHandler(
         if (isSessionActive && leftDuration < 5_000L) {
             lastLeaveTimes.remove(packageName)
             ScreenOffAccessibilityService.instance?.let { s ->
-                s.islandOverlayHandler.updateConsciousGateState()
+                s.updateConsciousGate()
             }
             return
         }
@@ -368,7 +366,7 @@ class AppFlowHandler(
             currentConsciousGateSession = null
         }
         ScreenOffAccessibilityService.instance?.let { s ->
-            s.islandOverlayHandler.updateConsciousGateState()
+            s.updateConsciousGate()
         }
 
         if (packageName == gatingPackage && now - lastGateRequestTime < 2500) {
@@ -433,7 +431,7 @@ class AppFlowHandler(
             )
 
         ScreenOffAccessibilityService.instance?.let { s ->
-            s.islandOverlayHandler.updateConsciousGateState()
+            s.updateConsciousGate()
         }
 
         if (reappearMinutes > 0) {

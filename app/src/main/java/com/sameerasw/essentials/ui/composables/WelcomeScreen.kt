@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.composables
 
+import com.sameerasw.essentials.BuildConfig
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
@@ -114,6 +115,7 @@ enum class OnboardingStep {
     ACKNOWLEDGEMENT,
     PREFERENCES,
     FEATURE_INTRODUCTION,
+    ISLAND_MOVED,
     WHATS_NEW,
 }
 
@@ -172,7 +174,7 @@ fun WelcomeScreen(
                             onNext = {
                                 HapticUtil.performVirtualKeyHaptic(view)
                                 if (isWhatsNewFlow) {
-                                    currentStep = OnboardingStep.WHATS_NEW
+                                    currentStep = if (BuildConfig.BUILT_IN_ISLAND) OnboardingStep.WHATS_NEW else OnboardingStep.ISLAND_MOVED
                                 } else {
                                     currentStep = OnboardingStep.ACKNOWLEDGEMENT
                                 }
@@ -223,12 +225,26 @@ fun WelcomeScreen(
                         )
                     }
 
+                    OnboardingStep.ISLAND_MOVED -> {
+                        IslandMovedStepContent(
+                            viewModel = viewModel,
+                            onBack = {
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                currentStep = OnboardingStep.WELCOME
+                            },
+                            onNext = {
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                currentStep = OnboardingStep.WHATS_NEW
+                            },
+                        )
+                    }
+
                     OnboardingStep.WHATS_NEW -> {
                         WhatsNewStepContent(
                             viewModel = viewModel,
                             onBack = {
                                 HapticUtil.performVirtualKeyHaptic(view)
-                                currentStep = OnboardingStep.WELCOME
+                                currentStep = if (BuildConfig.BUILT_IN_ISLAND) OnboardingStep.WELCOME else OnboardingStep.ISLAND_MOVED
                             },
                             onFinish = {
                                 HapticUtil.performVirtualKeyHaptic(view)

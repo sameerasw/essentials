@@ -397,8 +397,8 @@ fun FeatureHelpBottomSheet(
                 }
             }
 
-            val resetPrefixes = FeatureResetRegistry.prefixesFor(feature.id)
-            ConfigShareRegistry.descriptorFor(feature.id)?.let { descriptor ->
+            val resetPrefixes = FeatureResetRegistry.prefixesFor(feature.id).takeUnless { feature.isInIslandApp }
+            ConfigShareRegistry.descriptorFor(feature.id)?.takeUnless { feature.isInIslandApp }?.let { descriptor ->
                 ConfigShareRow(
                     descriptor = descriptor,
                     onApplied = { onConfigApplied(context, feature.id, viewModel, statusBarIconViewModel) },

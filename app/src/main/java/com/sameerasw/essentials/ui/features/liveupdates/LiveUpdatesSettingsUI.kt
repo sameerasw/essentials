@@ -34,19 +34,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.island.remote.OvercastLink
-import com.sameerasw.essentials.island.remote.ProviderDiscovery
-import com.sameerasw.essentials.island.remote.ProviderInfo
-import com.sameerasw.essentials.island.remote.ProviderTrustStore
-import com.sameerasw.essentials.ui.features.display.ProviderPairingFlow
+import com.sameerasw.island.remote.OvercastLink
+import com.sameerasw.island.remote.ProviderDiscovery
+import com.sameerasw.island.remote.ProviderInfo
+import com.sameerasw.island.remote.ProviderTrustStore
+import com.sameerasw.island.ui.features.display.ProviderPairingFlow
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.island.data.IslandSettings
 import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.liveupdates.LiveUpdatesPlugins
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
-import com.sameerasw.essentials.ui.features.display.IslandPriorityActions
+import com.sameerasw.island.ui.features.display.IslandPriorityActions
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUIHelper
@@ -79,7 +80,7 @@ fun LiveUpdatesSettingsUI(
     }
     var pairing by remember { mutableStateOf<ProviderInfo?>(null) }
     var providerVersion by remember { mutableIntStateOf(0) }
-    val weatherPaired = remember(providerVersion) { ProviderTrustStore(settings).isVerified(context, OvercastLink.PACKAGE) }
+    val weatherPaired = remember(providerVersion) { ProviderTrustStore(IslandSettings(context)).isVerified(context, OvercastLink.PACKAGE) }
     var marquee by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_MARQUEE, false)) }
     var temporarySeconds by remember { mutableIntStateOf(settings.getLiveUpdatesTemporarySeconds()) }
 

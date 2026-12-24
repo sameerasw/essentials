@@ -18,16 +18,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.island.model.IslandExpandedScope
-import com.sameerasw.essentials.island.ui.IslandTextStyles
-import com.sameerasw.essentials.island.ui.components.CameraRow
-import com.sameerasw.essentials.island.ui.components.ConnectedButtonRow
-import com.sameerasw.essentials.island.ui.components.ConnectedItem
-import com.sameerasw.essentials.island.ui.components.ConnectedTextLabel
-import com.sameerasw.essentials.island.ui.components.IslandIcon
-import com.sameerasw.essentials.island.ui.components.RollingText
-import com.sameerasw.essentials.island.ui.components.islandAccent
-import com.sameerasw.essentials.island.ui.islandTextColor
+import com.sameerasw.island.model.IslandExpandedScope
+import com.sameerasw.island.ui.IslandTextStyles
+import com.sameerasw.island.ui.components.CameraRow
+import com.sameerasw.island.ui.components.ConnectedButtonRow
+import com.sameerasw.island.ui.components.ConnectedItem
+import com.sameerasw.island.ui.components.ConnectedTextLabel
+import com.sameerasw.island.ui.components.IslandIcon
+import com.sameerasw.island.ui.components.RollingText
+import com.sameerasw.island.ui.components.islandAccent
+import com.sameerasw.island.ui.islandTextColor
 import com.sameerasw.essentials.services.LocationReachedService
 import com.sameerasw.essentials.ui.activities.TravelCompassActivity
 

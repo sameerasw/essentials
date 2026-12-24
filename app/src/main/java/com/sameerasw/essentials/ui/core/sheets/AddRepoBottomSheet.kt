@@ -130,6 +130,7 @@ fun AddRepoBottomSheet(
             updateInfo = updateInfo,
             isChecking = false,
             onDismissRequest = { showReleaseNotes = false },
+            isEssentials = false,
         )
     }
 

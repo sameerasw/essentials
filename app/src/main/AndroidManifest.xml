@@ -104,6 +104,8 @@
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
 
     <queries>
+        <package android:name="com.sameerasw.island" />
+        <package android:name="com.sameerasw.island.debug" />
         <package android:name="com.sameerasw.overcast" />
         <package android:name="com.sameerasw.airsync" />
         <package android:name="com.serranoie.app.minus" />
@@ -1880,6 +1882,18 @@
                 android:name="com.sameerasw.island.provider.priority"
                 android:value="40" />
         </service>
+
+        <activity
+            android:name=".ui.activities.IslandTestingActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/Theme.Essentials.Translucent" />
+
+        <activity
+            android:name=".ui.activities.IslandGestureActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/Theme.Essentials.Translucent" />
 
         <activity
             android:name=".ui.activities.IslandBridgeActivity"

@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services
 
+import com.sameerasw.island.service.IslandNotificationListener
 import android.content.ComponentName
 import android.content.Context
 import android.graphics.Bitmap
@@ -119,7 +120,7 @@ class LiveWallpaperMediaTracker(
         val art =
             metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
                 ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
-                ?: NotificationListener.getLatestArtBitmap()
+                ?: IslandNotificationListener.getLatestArtwork()
         val key =
             "${playing.packageName}|${metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)}|" +
                 "${metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)}|${metadata?.getString(MediaMetadata.METADATA_KEY_ALBUM)}"

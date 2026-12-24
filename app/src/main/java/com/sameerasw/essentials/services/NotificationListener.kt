@@ -12,53 +12,32 @@ package com.sameerasw.essentials.services
 import com.sameerasw.essentials.liveupdates.LiveUpdatesEngine
 import com.sameerasw.essentials.mediachip.MediaChipController
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.utils.AppIconUtil
-import android.graphics.drawable.Icon
-import android.content.pm.LauncherApps
 import com.sameerasw.essentials.domain.controller.HilightController
 import com.sameerasw.essentials.domain.controller.HilightProgressTracker
 import com.sameerasw.essentials.utils.PriorityModeUtil
 import com.sameerasw.essentials.utils.DeviceUtils
-import com.sameerasw.essentials.utils.notification.NotificationRepostFilter
-import com.sameerasw.essentials.utils.chronometer.ChronometerRepository
-import com.sameerasw.essentials.utils.call.CallNotificationParser
-import com.sameerasw.essentials.utils.call.CallStateRepository
 import android.app.Notification
 import android.app.NotificationManager
-import android.app.Person
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.drawable.BitmapDrawable
-import android.graphics.drawable.Drawable
 import android.os.Build
-import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.PowerManager
-import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
-import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import androidx.annotation.RequiresApi
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.MapsState
-import com.sameerasw.essentials.data.repository.NotificationCategoryStore
-import com.sameerasw.essentials.domain.model.ActiveNotificationAlert
 import com.sameerasw.essentials.domain.model.DashConfig
-import com.sameerasw.essentials.domain.model.NotificationActionItem
-import com.sameerasw.essentials.domain.model.NotificationCategory
 import com.sameerasw.essentials.domain.model.NotificationLightingColorMode
 import com.sameerasw.essentials.domain.model.NotificationLightingSide
-import com.sameerasw.essentials.domain.model.NavigationNotificationData
-import com.sameerasw.essentials.domain.model.NavigationParser
-import com.sameerasw.essentials.domain.model.ProgressNotificationData
+import com.sameerasw.island.domain.model.ProgressNotificationData
 import com.sameerasw.essentials.domain.model.RippleConfig
-import com.sameerasw.essentials.island.plugins.notifications.OtpExtractor
+import com.sameerasw.island.service.IslandNotificationListener
+import com.sameerasw.island.service.LiveUpdateSnoozer
 import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.services.widgets.PixelSearchbarWidget
@@ -73,155 +52,16 @@ import java.util.concurrent.ConcurrentHashMap
 import java.io.File
 import java.io.FileOutputStream
 
-class NotificationListener : NotificationListenerService() {
-    interface ProgressNotificationListener {
-        fun onProgressNotificationUpdated(data: ProgressNotificationData?)
-
-        fun onProgressNotificationsUpdated(all: List<ProgressNotificationData>) {}
-    }
-
-    interface NavigationNotificationListener {
-        fun onNavigationNotificationUpdated(data: NavigationNotificationData?)
-    }
-
-    interface NotificationAlertListener {
-        fun onNotificationAlertPosted(alert: ActiveNotificationAlert)
-        fun onNotificationAlertRemoved(key: String)
-        fun onNotificationAlertsInvalidated() {}
-    }
+class NotificationListener : IslandNotificationListener() {
 
     companion object {
-        private const val MAX_CONTENT_IMAGE_PX = 1080
-        private const val PROGRESS_REFRESH_DEBOUNCE_MS = 250L
-        private const val DND_RERANK_DELAY_MS = 1000L
+        val instance: NotificationListener? get() = IslandNotificationListener.instance as? NotificationListener
         const val FAKE_LIVE_UPDATE_TAG = "fake_live_update"
-        private const val EXTRA_SHORT_CRITICAL_TEXT = "android.shortCriticalText"
-        private val OTP_SKIPPED_CATEGORIES = setOf(
-            Notification.CATEGORY_CALL,
-            Notification.CATEGORY_TRANSPORT,
-            Notification.CATEGORY_PROGRESS,
-            Notification.CATEGORY_NAVIGATION,
-            Notification.CATEGORY_ALARM,
-            Notification.CATEGORY_STOPWATCH,
-            Notification.CATEGORY_SERVICE,
-            Notification.CATEGORY_SYSTEM,
-            Notification.CATEGORY_STATUS,
-            Notification.CATEGORY_WORKOUT,
-        )
 
         const val ACTION_LIKE_CURRENT_SONG = "com.sameerasw.essentials.ACTION_LIKE_CURRENT_SONG"
         const val EXTRA_LIKE_TARGET_PACKAGE = "like_target_package"
         const val ACTION_REQUEST_AMBIENT_GLANCE =
             "com.sameerasw.essentials.ACTION_REQUEST_AMBIENT_GLANCE"
-
-        @Volatile
-        private var latestProgress: List<ProgressNotificationData> = emptyList()
-
-        @Volatile
-        private var latestNavigation: NavigationNotificationData? = null
-
-        private var latestArtBitmap: Bitmap? = null
-        private var latestArtHash: Long = -1L
-
-        var instance: NotificationListener? = null
-
-        private val progressListeners = mutableListOf<ProgressNotificationListener>()
-        private val alertListeners = mutableListOf<NotificationAlertListener>()
-        private val navigationListeners = mutableListOf<NavigationNotificationListener>()
-
-        fun addNavigationNotificationListener(listener: NavigationNotificationListener) {
-            synchronized(navigationListeners) {
-                if (!navigationListeners.contains(listener)) navigationListeners.add(listener)
-            }
-        }
-
-        fun removeNavigationNotificationListener(listener: NavigationNotificationListener) {
-            synchronized(navigationListeners) { navigationListeners.remove(listener) }
-        }
-
-        fun notifyNavigationListeners(data: NavigationNotificationData?) {
-            latestNavigation = data
-            val listenersCopy = synchronized(navigationListeners) { navigationListeners.toList() }
-            listenersCopy.forEach { it.onNavigationNotificationUpdated(data) }
-        }
-
-        fun getLatestNavigationNotification(): NavigationNotificationData? = latestNavigation
-
-        fun addNotificationAlertListener(listener: NotificationAlertListener) {
-            synchronized(alertListeners) {
-                if (!alertListeners.contains(listener)) {
-                    alertListeners.add(listener)
-                }
-            }
-        }
-
-        fun removeNotificationAlertListener(listener: NotificationAlertListener) {
-            synchronized(alertListeners) {
-                alertListeners.remove(listener)
-            }
-        }
-
-        fun notifyAlertPosted(alert: ActiveNotificationAlert) {
-            val listenersCopy = synchronized(alertListeners) { alertListeners.toList() }
-            listenersCopy.forEach { it.onNotificationAlertPosted(alert) }
-        }
-
-        fun notifyAlertRemoved(key: String) {
-            val listenersCopy = synchronized(alertListeners) { alertListeners.toList() }
-            listenersCopy.forEach { it.onNotificationAlertRemoved(key) }
-        }
-
-        fun notifyAlertsInvalidated() {
-            val listenersCopy = synchronized(alertListeners) { alertListeners.toList() }
-            listenersCopy.forEach { it.onNotificationAlertsInvalidated() }
-        }
-
-        fun dismissSilentNotifications() {
-            val listener = instance ?: return
-            runCatching {
-                listener.activeNotifications?.forEach { sbn ->
-                    if (sbn.isClearable && !sbn.isOngoing && listener.isSilentNotification(sbn)) listener.cancelNotification(sbn.key)
-                }
-            }
-        }
-
-        fun dismissNotification(key: String) {
-            try {
-                instance?.cancelNotification(key)
-            } catch (_: Exception) {}
-        }
-
-        fun addProgressNotificationListener(listener: ProgressNotificationListener) {
-            synchronized(progressListeners) {
-                if (!progressListeners.contains(listener)) {
-                    progressListeners.add(listener)
-                }
-            }
-        }
-
-        fun removeProgressNotificationListener(listener: ProgressNotificationListener) {
-            synchronized(progressListeners) {
-                progressListeners.remove(listener)
-            }
-        }
-
-        fun notifyProgressListeners(all: List<ProgressNotificationData>) {
-            latestProgress = all
-            val listenersCopy = synchronized(progressListeners) { progressListeners.toList() }
-            val latest = all.firstOrNull()
-            listenersCopy.forEach {
-                it.onProgressNotificationUpdated(latest)
-                it.onProgressNotificationsUpdated(all)
-            }
-        }
-
-        fun getLatestProgressNotification(): ProgressNotificationData? = latestProgress.firstOrNull()
-
-        fun getProgressNotifications(): List<ProgressNotificationData> = latestProgress
-
-        fun getCachedBitmap(hash: Long): Bitmap? = if (latestArtHash == hash) latestArtBitmap else null
-
-        fun getLatestArtBitmap(): Bitmap? = latestArtBitmap
 
         fun getUnreadPackages(): List<String> =
             instance
@@ -317,71 +157,6 @@ class NotificationListener : NotificationListenerService() {
             }
         }
 
-    private fun isMediaNotification(sbn: StatusBarNotification): Boolean {
-        val category = sbn.notification.category
-        if (category == Notification.CATEGORY_TRANSPORT) return true
-
-        val template = sbn.notification.extras.getString(Notification.EXTRA_TEMPLATE)
-        return template != null && (template.contains("MediaStyle") || template.contains("DecoratedMediaCustomViewStyle"))
-    }
-
-    fun isSilentNotification(
-        sbn: StatusBarNotification,
-        rankingMap: RankingMap? = null,
-    ): Boolean {
-        try {
-            val map = rankingMap ?: currentRanking
-            if (map != null) {
-                val ranking = Ranking()
-                if (map.getRanking(sbn.key, ranking)) {
-                    return ranking.importance < android.app.NotificationManager.IMPORTANCE_DEFAULT
-                }
-            }
-            // Fallback: check notification priority if ranking map is unavailable
-            @Suppress("DEPRECATION")
-            return sbn.notification.priority < Notification.PRIORITY_DEFAULT
-        } catch (_: Exception) {
-        }
-        return false
-    }
-
-    // Do Not Disturb holds this notification back or suppresses its peek; apps and conversations allowed through still pass.
-    fun isBlockedByDnd(
-        sbn: StatusBarNotification,
-        rankingMap: RankingMap? = null,
-    ): Boolean {
-        val map = rankingMap ?: currentRanking ?: return false
-        val ranking = Ranking()
-        if (!map.getRanking(sbn.key, ranking)) return false
-        val suppressedEffects =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                NotificationManager.Policy.SUPPRESSED_EFFECT_PEEK or
-                    NotificationManager.Policy.SUPPRESSED_EFFECT_NOTIFICATION_LIST
-            } else {
-                0
-            }
-        val visualSuppressed = suppressedEffects != 0 && ranking.suppressedVisualEffects and suppressedEffects != 0
-        return !ranking.matchesInterruptionFilter() || visualSuppressed
-    }
-
-    private fun otpCodeOf(sbn: StatusBarNotification): String? {
-        if (sbn.notification.category in OTP_SKIPPED_CATEGORIES) return null
-        return OtpExtractor.extract(otpSourceText(sbn))
-    }
-
-    private fun otpSourceText(sbn: StatusBarNotification): String {
-        val extras = sbn.notification.extras ?: return ""
-        return listOf(
-            Notification.EXTRA_TITLE,
-            Notification.EXTRA_TITLE_BIG,
-            Notification.EXTRA_TEXT,
-            Notification.EXTRA_BIG_TEXT,
-        ).mapNotNull { extras.getCharSequence(it)?.toString() }
-            .filter { it.isNotBlank() }
-            .distinct()
-            .joinToString("\n")
-    }
-
     private fun populateActiveUnreadNotifications(active: Array<StatusBarNotification>? = safeActiveNotifications()) {
         unreadNotifications.clear()
         try {
@@ -403,8 +178,7 @@ class NotificationListener : NotificationListenerService() {
 
     override fun onListenerConnected() {
         super.onListenerConnected()
-        instance = this
-        scheduleProgressRefresh()
+        addProgressNotificationListener(hilightProgress)
         LiveUpdatesEngine.attach(this)
         MediaChipController.attach(this)
         val initialNotifications = safeActiveNotifications()
@@ -425,16 +199,6 @@ class NotificationListener : NotificationListenerService() {
             } else {
                 registerReceiver(likeActionReceiver, filter)
             }
-
-            // Calls already in progress when the listener (re)connects.
-            CallStateRepository.clearNotificationCalls()
-            initialNotifications?.filter { CallNotificationParser.isCall(it) && it.packageName != packageName }
-                ?.forEach { CallStateRepository.onCallNotificationPosted(applicationContext, it) }
-            ChronometerRepository.clear()
-            initialNotifications?.filter { it.packageName != packageName && ChronometerRepository.isCandidate(it) }
-                ?.forEach { ChronometerRepository.onPosted(applicationContext, it) }
-            initialNotifications?.filter { it.packageName != packageName && !isMediaNotification(it) }
-                ?.forEach { categoryOf(it, null) }
 
             // Initial discovery from active notifications
             initialNotifications?.forEach { sbn ->
@@ -580,67 +344,11 @@ class NotificationListener : NotificationListenerService() {
         }
     }
 
-    private fun extractBitmap(
-        metadata: android.media.MediaMetadata?,
-        sbn: StatusBarNotification?,
-    ): Bitmap? {
-        // 1. Try Metadata bitmaps
-        var bitmap = metadata?.getBitmap(android.media.MediaMetadata.METADATA_KEY_ALBUM_ART)
-        if (bitmap == null) {
-            bitmap = metadata?.getBitmap(android.media.MediaMetadata.METADATA_KEY_ART)
-        }
-
-        // 2. Try Notification Large Icon
-        if (bitmap == null && sbn != null) {
-            val largeIcon = sbn.notification.getLargeIcon()
-            if (largeIcon != null) {
-                try {
-                    val drawable = largeIcon.loadDrawable(this)
-                    if (drawable is BitmapDrawable) {
-                        bitmap = drawable.bitmap
-                    } else if (drawable != null) {
-                        bitmap =
-                            Bitmap.createBitmap(
-                                drawable.intrinsicWidth.coerceAtLeast(1),
-                                drawable.intrinsicHeight.coerceAtLeast(1),
-                                Bitmap.Config.ARGB_8888,
-                            )
-                        val canvas = Canvas(bitmap)
-                        drawable.setBounds(0, 0, canvas.width, canvas.height)
-                        drawable.draw(canvas)
-                    }
-                } catch (_: Exception) {
-                }
-            }
-        }
-
-        // 3. Try Notification Extra Picture (BigPictureStyle)
-        if (bitmap == null && sbn != null) {
-            @Suppress("DEPRECATION")
-            bitmap = sbn.notification.extras.getParcelable(Notification.EXTRA_PICTURE) as? Bitmap
-        }
-
-        // 4. Try Notification Extra Large Icon (Old style)
-        if (bitmap == null && sbn != null) {
-            @Suppress("DEPRECATION")
-            bitmap = sbn.notification.extras.getParcelable(Notification.EXTRA_LARGE_ICON) as? Bitmap
-        }
-
-        return bitmap
-    }
-
     override fun onDestroy() {
         super.onDestroy()
-        instance = null
-        latestProgress = emptyList()
-        latestNavigation = null
+        removeProgressNotificationListener(hilightProgress)
         LiveUpdatesEngine.detach()
         MediaChipController.detach()
-        progressDestroyed = true
-        progressHandler.removeCallbacks(progressRefreshRunnable)
-        progressExecutor.shutdownNow()
-        alertExecutor.shutdownNow()
-        alertHandler.removeCallbacksAndMessages(null)
         try {
             unregisterReceiver(likeActionReceiver)
         } catch (_: Exception) {
@@ -710,7 +418,7 @@ class NotificationListener : NotificationListenerService() {
                     val name = action.name.toString()
                     if (name.contains("Dislike", ignoreCase = true) || name.contains("Playlist", ignoreCase = true)) continue
                     val isLike =
-                        com.sameerasw.essentials.island.plugins.media.MediaSessionSource.isLikeAction(action) ||
+                        com.sameerasw.island.plugins.media.MediaSessionSource.isLikeAction(action) ||
                             name.contains("Like", ignoreCase = true) ||
                             name.contains("Heart", ignoreCase = true) ||
                             name.contains("Favorite", ignoreCase = true) ||
@@ -776,90 +484,6 @@ class NotificationListener : NotificationListenerService() {
         }
     }
 
-    private fun isLikedState(activeSession: android.media.session.MediaController): Boolean {
-        try {
-            if (com.sameerasw.essentials.island.plugins.media.MediaSessionSource.hasFilledLikeIcon(this, activeSession)) return true
-
-            // 1. Check Metadata
-            val metadata = activeSession.metadata
-            if (metadata != null) {
-                val rating =
-                    metadata.getRating(android.media.MediaMetadata.METADATA_KEY_USER_RATING)
-                if (rating != null && rating.isRated) {
-                    val isLiked =
-                        rating.hasHeart() ||
-                            rating.isThumbUp ||
-                            (rating.ratingStyle == android.media.Rating.RATING_3_STARS && rating.starRating > 0) ||
-                            (rating.ratingStyle == android.media.Rating.RATING_4_STARS && rating.starRating > 0) ||
-                            (rating.ratingStyle == android.media.Rating.RATING_5_STARS && rating.starRating > 0) ||
-                            (rating.ratingStyle == android.media.Rating.RATING_PERCENTAGE && rating.percentRating >= 50)
-                    if (isLiked) return true
-                }
-            }
-
-            // 2. Check Custom Actions
-            val playbackState = activeSession.playbackState
-            if (playbackState != null) {
-                for (action in playbackState.customActions) {
-                    val name = action.name.toString()
-                    if (name.contains("Playlist", ignoreCase = true) ||
-                        name.contains("Queue", ignoreCase = true) ||
-                        name.contains("Dislike", ignoreCase = true) ||
-                        name.contains("ThumbsDown", ignoreCase = true)
-                    ) {
-                        continue
-                    }
-
-                    val isAlreadyLikedState =
-                        name.contains("Unlike", ignoreCase = true) ||
-                            name.contains("Undo like", ignoreCase = true) ||
-                            name.contains("Remove like", ignoreCase = true) ||
-                            name.contains("Unfavorite", ignoreCase = true) ||
-                            name.contains("Unheart", ignoreCase = true) ||
-                            name.contains("Remove from collection", ignoreCase = true) ||
-                            name.contains("Remove from library", ignoreCase = true) ||
-                            name.contains("Remove from favorites", ignoreCase = true) ||
-                            name.contains("Saved", ignoreCase = true) ||
-                            name.contains("In your library", ignoreCase = true) ||
-                            name.contains("In your favorites", ignoreCase = true) ||
-                            name.equals("Added", ignoreCase = true)
-                    if (isAlreadyLikedState) return true
-                }
-            }
-
-            // 3. Check Notification Actions
-            val notifications = safeActiveNotifications()
-            val sbn = notifications?.find { it.packageName == activeSession.packageName }
-            if (sbn != null) {
-                val actions = sbn.notification.actions
-                if (actions != null) {
-                    for (action in actions) {
-                        val title = action.title?.toString() ?: ""
-                        if (title.contains("Playlist", ignoreCase = true) ||
-                            title.contains("Queue", ignoreCase = true) ||
-                            title.contains("Dislike", ignoreCase = true) ||
-                            title.contains("ThumbsDown", ignoreCase = true) ||
-                            title.contains("Thumbs Down", ignoreCase = true)
-                        ) {
-                            continue
-                        }
-
-                        val isAlreadyLiked =
-                            title.contains("Unlike", ignoreCase = true) ||
-                                title.contains("Unheart", ignoreCase = true) ||
-                                title.contains("Remove from", ignoreCase = true) ||
-                                title.contains("Saved", ignoreCase = true) ||
-                                title.contains("In your", ignoreCase = true)
-                        if (isAlreadyLiked) return true
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-        return false
-    }
-
     private data class MediaState(
         val title: String?,
         val artist: String?,
@@ -921,8 +545,7 @@ class NotificationListener : NotificationListenerService() {
                     )
 
                 if (bitmap != null) {
-                    latestArtBitmap = bitmap
-                    latestArtHash = artHash.toLong()
+                    keepArtwork(artHash.toLong(), bitmap)
                     // Save asynchronously to avoid blocking main thread
                     Thread {
                         try {
@@ -959,10 +582,7 @@ class NotificationListener : NotificationListenerService() {
                 } else {
                     // If art extraction failed for THIS specific song, clear memory cache
                     // to prevent showing old song's art from memory
-                    if (latestArtHash != artHash.toLong()) {
-                        latestArtBitmap = null
-                        latestArtHash = -1L
-                    }
+                    if (IslandNotificationListener.getCachedBitmap(artHash.toLong()) == null) keepArtwork(artHash.toLong(), null)
                 }
 
                 // 2. Trigger Glance only if screen is OFF or Screensaver is Active
@@ -1130,52 +750,18 @@ class NotificationListener : NotificationListenerService() {
         // Skip our own app's notifications early to avoid flooding logs and redundant processing
         if (sbn.packageName == packageName) {
             if (hasReadableExtras(sbn)) LiveUpdateSnoozer.onPosted(this, sbn)
-            if (isFakeLiveUpdate(sbn)) scheduleProgressRefresh()
+            if (isFakeLiveUpdate(sbn)) refreshProgressNow()
             return
         }
-        if (!hasReadableExtras(sbn)) return
-
-        LiveUpdateSnoozer.onPosted(this, sbn)
-        val isRepost = NotificationRepostFilter.isUnchangedRepost(sbn)
-        if (!isRepost && !isMediaNotification(sbn)) categoryOf(sbn, rankingMap)
-        if (CallNotificationParser.isCall(sbn)) CallStateRepository.onCallNotificationPosted(applicationContext, sbn)
-        if (ChronometerRepository.isCandidate(sbn)) ChronometerRepository.onPosted(applicationContext, sbn)
+        val isRepost = handlePosted(sbn, rankingMap) ?: return
         if (isOngoingScreenCaptureNotification(sbn)) {
             ScreenOffAccessibilityService.updateSmartPixelsState()
         }
         handleRespectNotifications(sbn)
         if (!isRepost) WatchNotificationSyncManager.onNotificationPosted(applicationContext, sbn, isSilentNotification(sbn, rankingMap))
 
-        val extras = sbn.notification.extras
-        if (extras != null && (extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0) > 0 || extras.containsKey(Notification.EXTRA_PROGRESS_INDETERMINATE))) {
-            scheduleProgressRefresh()
-        } else if (sbn.isOngoing && isNavigationNotification(sbn)) {
-            scheduleProgressRefresh()
-        } else if (HilightProgressTracker.isTracking(sbn.key)) {
-            // Its progress bar was replaced, e.g. by "Download complete"
-            scheduleProgressRefresh()
-        }
-
-        if (isHandledAsProgress(sbn) || isSuppressedByBubble(sbn)) {
-            // Checked before the repost filter: opening a bubble only flips a flag, so the update looks like an unchanged repost
-            notifyAlertRemoved(sbn.key)
-        } else if (!isRepost && !isBubbleAlert(sbn) && isHeadsUpNotification(sbn, rankingMap, allowSilent = true)) {
-            runOffMain {
-                val alert = extractNotificationAlert(sbn)?.copy(
-                    isSilent = isSilentNotification(sbn, rankingMap),
-                    blockedByDnd = isBlockedByDnd(sbn, rankingMap),
-                    otpCode = otpCodeOf(sbn),
-                    isConversation = isConversationNotification(sbn, rankingMap),
-                    categoryId = categoryOf(sbn, rankingMap)?.id,
-                )
-                val callHidden = CallNotificationParser.isCall(sbn) && !SettingsRepository(applicationContext).isIslandShowCallsEnabled()
-                if (alert != null && !callHidden && isStillActive(sbn.key)) {
-                    alertHandler.post { notifyAlertPosted(alert) }
-                }
-            }
-        } else if (!isRepost && isHubEnabled()) {
-            runOffMain { hubAlertOf(sbn, rankingMap)?.takeIf { isStillActive(sbn.key) }?.let { alert -> alertHandler.post { notifyAlertPosted(alert) } } }
-        }
+        // Its progress bar was replaced, e.g. by "Download complete"
+        if (HilightProgressTracker.isTracking(sbn.key)) refreshProgressNow()
 
         val pm = getSystemService(POWER_SERVICE) as PowerManager
         val isReallyLocked =
@@ -1548,44 +1134,14 @@ class NotificationListener : NotificationListenerService() {
         }
     }
 
-    override fun onNotificationRemoved(
-        sbn: StatusBarNotification,
-        rankingMap: RankingMap,
-        reason: Int,
-    ) {
-        LiveUpdateSnoozer.onRemoved(sbn.key, reason)
-        super.onNotificationRemoved(sbn, rankingMap, reason)
-    }
-
-    fun feedSnoozedPosted(sbn: StatusBarNotification) {
-        if (sbn.packageName == packageName) return
-        if (CallNotificationParser.isCall(sbn)) CallStateRepository.onCallNotificationPosted(applicationContext, sbn)
-        if (ChronometerRepository.isCandidate(sbn)) ChronometerRepository.onPosted(applicationContext, sbn)
-        scheduleProgressRefresh()
-    }
-
-    fun feedSnoozedRemoved(sbn: StatusBarNotification) {
-        if (sbn.packageName == packageName) return
-        CallStateRepository.onCallNotificationRemoved(sbn.key)
-        ChronometerRepository.onRemoved(sbn.key)
-        scheduleProgressRefresh()
-    }
-
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         if (LiveUpdateSnoozer.isSnoozedByUs(sbn.key)) return
-        if (isFakeLiveUpdate(sbn)) scheduleProgressRefresh()
-        NotificationRepostFilter.forget(sbn.key)
+        super.onNotificationRemoved(sbn)
         HilightProgressTracker.onRemoved(sbn.key)
-        CallStateRepository.onCallNotificationRemoved(sbn.key)
-        ChronometerRepository.onRemoved(sbn.key)
         unreadNotifications.remove(sbn.key)
         WatchNotificationSyncManager.onNotificationRemoved(applicationContext, sbn.key)
         lastCallVibrateTime.remove(sbn.key)
-        notifyAlertRemoved(sbn.key)
-        if (!hasReadableExtras(sbn)) {
-            scheduleProgressRefresh()
-            return
-        }
+        if (!hasReadableExtras(sbn)) return
 
         if (isOngoingScreenCaptureNotification(sbn) ||
             sbn.packageName.contains("screenrecord") ||
@@ -1593,8 +1149,6 @@ class NotificationListener : NotificationListenerService() {
         ) {
             ScreenOffAccessibilityService.updateSmartPixelsState()
         }
-
-        scheduleProgressRefresh()
 
         // Trigger refresh if something is playing
         try {
@@ -1738,7 +1292,7 @@ class NotificationListener : NotificationListenerService() {
             false
         }
 
-    private fun isNavigationNotification(sbn: StatusBarNotification): Boolean {
+    override fun isNavigationNotification(sbn: StatusBarNotification): Boolean {
         val notification = sbn.notification
         val channelId = notification.channelId
 
@@ -1939,798 +1493,17 @@ class NotificationListener : NotificationListenerService() {
         }
     }
 
-    fun extractProgressNotification(sbn: StatusBarNotification): ProgressNotificationData? {
-        val notif = sbn.notification ?: return null
-        val extras = notif.extras ?: return null
-        val max = extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0)
-        val current = extras.getInt(Notification.EXTRA_PROGRESS, 0)
-        val indeterminate = extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false)
+    override fun isOwn(sbn: StatusBarNotification): Boolean = super.isOwn(sbn) && !isFakeLiveUpdate(sbn)
 
-        val hasProgress = max > 0 || (indeterminate && extras.containsKey(Notification.EXTRA_PROGRESS_INDETERMINATE))
-        if (!hasProgress) return null
+    override fun isLiveUpdate(sbn: StatusBarNotification): Boolean = super.isLiveUpdate(sbn) || isFakeLiveUpdate(sbn)
 
-        val progressPct = if (max > 0) {
-            (current.toFloat() / max.toFloat() * 100f).coerceIn(0f, 100f)
-        } else {
-            50f
-        }
+    override fun likeSong(controller: android.media.session.MediaController) = handleLikeSongAction(controller.packageName)
 
-        var bitmap: Bitmap? = null
-        var iconIsGlyph = false
-        // Live updates carry their own status bar glyph; prefer it over the large or app icon, like the system chip does.
-        if (LiveUpdateSnoozer.isLiveUpdate(sbn) || isFakeLiveUpdate(sbn)) {
-            try {
-                notif.smallIcon?.loadDrawable(this)?.let {
-                    bitmap = AppUtil.drawableToBitmap(it)
-                    iconIsGlyph = true
-                }
-            } catch (_: Exception) {}
-        }
-
-        if (bitmap == null) {
-            try {
-                val largeIcon = notif.getLargeIcon()
-                if (largeIcon != null) {
-                    val drawable = largeIcon.loadDrawable(this)
-                    if (drawable != null) {
-                        bitmap = AppUtil.drawableToBitmap(drawable)
-                    }
-                }
-            } catch (_: Exception) {}
-        }
-
-        if (bitmap == null) {
-            try {
-                bitmap = AppIconUtil.islandAppIconBitmap(this, sbn.packageName)
-            } catch (_: Exception) {}
-        }
-
-        val postTime = if (sbn.postTime > 0) sbn.postTime else notif.`when`
-
-        return ProgressNotificationData(
-            key = sbn.key,
-            packageName = sbn.packageName,
-            progress = progressPct,
-            isIndeterminate = indeterminate,
-            icon = bitmap,
-            postTime = postTime,
-            title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
-            text = extras.getCharSequence(Notification.EXTRA_TEXT)?.toString(),
-            iconIsGlyph = iconIsGlyph,
-            isSilent = !LiveUpdateSnoozer.isLiveUpdate(sbn) && !isFakeLiveUpdate(sbn) && isSilentNotification(sbn),
-            shortText = extras.getCharSequence("android.shortCriticalText")?.toString()?.trim()?.takeIf { it.isNotEmpty() },
-            appName = try {
-                packageManager.getApplicationLabel(packageManager.getApplicationInfo(sbn.packageName, 0)).toString()
-            } catch (_: Exception) {
-                null
-            },
-            contentIntent = notif.contentIntent,
-            actions = notif.actions.orEmpty().mapNotNull { action ->
-                val title = action.title?.toString()
-                val intent = action.actionIntent
-                if (title.isNullOrBlank() || intent == null || !action.remoteInputs.isNullOrEmpty()) {
-                    null
-                } else {
-                    NotificationActionItem(title = title, pendingIntent = intent, actionKey = "${sbn.key}_$title")
-                }
-            },
-        )
+    private val hilightProgress = object : ProgressNotificationListener {
+        override fun onProgressNotificationUpdated(data: ProgressNotificationData?) = HilightProgressTracker.onProgress(applicationContext, data)
     }
-
-    @Volatile
-    private var progressDestroyed = false
-    private val alertHandler = Handler(Looper.getMainLooper())
-    private val dndRerankRunnable = Runnable { notifyAlertsInvalidated() }
-
-    // Rankings are recomputed shortly after the filter changes
-    override fun onInterruptionFilterChanged(interruptionFilter: Int) {
-        super.onInterruptionFilterChanged(interruptionFilter)
-        alertHandler.removeCallbacks(dndRerankRunnable)
-        alertHandler.postDelayed(dndRerankRunnable, DND_RERANK_DELAY_MS)
-    }
-    private val alertExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
-    private val progressHandler = Handler(Looper.getMainLooper())
-    private val progressExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
-    private val progressRefreshRunnable =
-        Runnable {
-            if (progressDestroyed || progressExecutor.isShutdown) return@Runnable
-            try {
-                progressExecutor.execute {
-                    val navigation =
-                        try {
-                            extractLatestNavigationNotification()
-                        } catch (e: Exception) {
-                            Log.e("NotificationListener", "Failed to extract navigation notification", e)
-                            null
-                        }
-                    progressHandler.post { notifyNavigationListeners(navigation) }
-                    val all =
-                        try {
-                            extractProgressNotifications()
-                        } catch (e: Exception) {
-                            Log.e("NotificationListener", "Failed to extract progress notification", e)
-                            return@execute
-                        }
-                    HilightProgressTracker.onProgress(applicationContext, all.firstOrNull())
-                    progressHandler.post { notifyProgressListeners(all) }
-                }
-            } catch (_: java.util.concurrent.RejectedExecutionException) {
-            }
-        }
-
-    private fun scheduleProgressRefresh() {
-        if (progressDestroyed) return
-        progressHandler.removeCallbacks(progressRefreshRunnable)
-        progressHandler.postDelayed(progressRefreshRunnable, PROGRESS_REFRESH_DEBOUNCE_MS)
-    }
-
-    private fun hasReadableExtras(sbn: StatusBarNotification): Boolean =
-        try {
-            sbn.notification.extras?.size()
-            true
-        } catch (e: RuntimeException) {
-            Log.w("NotificationListener", "Unreadable extras for ${sbn.key}", e)
-            false
-        }
-
-    private fun safeActiveNotifications(): Array<StatusBarNotification>? =
-        try {
-            activeNotifications
-        } catch (_: SecurityException) {
-            null
-        }
-
-    fun refreshProgressNow() = scheduleProgressRefresh()
 
     private fun isFakeLiveUpdate(sbn: StatusBarNotification): Boolean =
         com.sameerasw.essentials.BuildConfig.DEV_BUILD && sbn.packageName == packageName && sbn.tag == FAKE_LIVE_UPDATE_TAG
 
-    fun extractProgressNotifications(): List<ProgressNotificationData> {
-        val active = (safeActiveNotifications() ?: return emptyList()).toList() + LiveUpdateSnoozer.snoozedNotifications()
-        return active.mapNotNull { sbn ->
-            if ((sbn.packageName == packageName && !isFakeLiveUpdate(sbn)) || isMediaNotification(sbn)) return@mapNotNull null
-            if (islandShowsNavigation && sbn.isOngoing && isNavigationNotification(sbn)) return@mapNotNull null
-            extractProgressNotification(sbn)
-        }.distinctBy { it.key }.sortedByDescending { it.postTime }
-    }
-
-    private val islandShowsNavigation: Boolean
-        get() = getSharedPreferences(SettingsRepository.PREFS_NAME, MODE_PRIVATE).let {
-            it.getBoolean(SettingsRepository.KEY_ISLAND_ENABLED, false) &&
-                it.getBoolean(SettingsRepository.KEY_ISLAND_SHOW_NAVIGATION, true)
-        }
-
-    @Volatile
-    private var navigationManeuverCache: Triple<String, Long, Bitmap?>? = null
-
-    fun extractLatestNavigationNotification(): NavigationNotificationData? {
-        val active = (safeActiveNotifications() ?: return null).toList() + LiveUpdateSnoozer.snoozedNotifications()
-        return active
-            .filter { it.packageName != packageName && it.isOngoing && isNavigationNotification(it) }
-            .mapNotNull { extractNavigationNotification(it) }
-            .maxByOrNull { it.postTime }
-    }
-
-    private fun extractNavigationNotification(sbn: StatusBarNotification): NavigationNotificationData? {
-        val notif = sbn.notification ?: return null
-        val extras = notif.extras ?: return null
-        val parsed = NavigationParser.parse(
-            title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
-            text = extras.getCharSequence(Notification.EXTRA_TEXT)?.toString(),
-            subText = extras.getCharSequence(Notification.EXTRA_SUB_TEXT)?.toString(),
-            chip = extras.getCharSequence(EXTRA_SHORT_CRITICAL_TEXT)?.toString(),
-        )
-        val postTime = if (sbn.postTime > 0) sbn.postTime else notif.`when`
-        val cached = navigationManeuverCache
-        val maneuver = if (cached != null && cached.first == sbn.key && cached.second == postTime) {
-            cached.third
-        } else {
-            try {
-                notif.getLargeIcon()?.loadDrawable(this)?.let { AppUtil.drawableToBitmap(it) }
-            } catch (_: Exception) {
-                null
-            }.also { navigationManeuverCache = Triple(sbn.key, postTime, it) }
-        }
-        val actions = notif.actions.orEmpty()
-        val exit = NavigationParser.exitActionIndex(actions.map { it.title?.toString() })
-        return NavigationNotificationData(
-            key = sbn.key,
-            packageName = sbn.packageName,
-            instruction = parsed.instruction,
-            distance = parsed.distance,
-            eta = parsed.eta,
-            maneuver = maneuver,
-            contentIntent = notif.contentIntent,
-            exitIntent = actions.getOrNull(exit)?.actionIntent,
-            postTime = postTime,
-        )
-    }
-
-    fun isHeadsUpNotification(
-        sbn: StatusBarNotification,
-        rankingMap: RankingMap? = null,
-        allowSilent: Boolean = false,
-    ): Boolean {
-        if (sbn.isOngoing) return false
-        if (sbn.packageName == packageName) return false
-        if (isMediaNotification(sbn)) return false
-
-        val notif = sbn.notification
-        val isGroupSummary = (notif.flags and Notification.FLAG_GROUP_SUMMARY) != 0
-        if (isGroupSummary && !isStandaloneSummary(sbn)) return false
-        if (allowSilent) return true
-
-        try {
-            val map = rankingMap ?: currentRanking
-            if (map != null) {
-                val ranking = Ranking()
-                if (map.getRanking(sbn.key, ranking)) {
-                    return ranking.importance >= android.app.NotificationManager.IMPORTANCE_DEFAULT
-                }
-            }
-            @Suppress("DEPRECATION")
-            return sbn.notification.priority >= Notification.PRIORITY_DEFAULT
-        } catch (e: Exception) {
-            android.util.Log.e("NotificationListener", "Error in isHeadsUpNotification", e)
-            return false
-        }
-    }
-
-    private fun isHubEnabled(): Boolean = SettingsRepository(applicationContext).let {
-        it.isIslandNotifHubEnabled() && it.isIslandShowNotificationsEnabled()
-    }
-
-    private fun isConversationNotification(sbn: StatusBarNotification, rankingMap: RankingMap?): Boolean {
-        val notif = sbn.notification
-        if (notif.category == Notification.CATEGORY_MESSAGE) return true
-        if (notif.extras?.getString(Notification.EXTRA_TEMPLATE)?.endsWith("MessagingStyle") == true) return true
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
-        return try {
-            val ranking = Ranking()
-            (rankingMap ?: currentRanking)?.getRanking(sbn.key, ranking) == true && ranking.isConversation
-        } catch (_: Throwable) {
-            false
-        }
-    }
-
-    private fun categoryOf(sbn: StatusBarNotification, rankingMap: RankingMap?): NotificationCategory? {
-        val channel = try {
-            val ranking = Ranking()
-            if ((rankingMap ?: currentRanking)?.getRanking(sbn.key, ranking) == true) ranking.channel else null
-        } catch (_: Exception) {
-            null
-        }
-        val parentId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) channel?.parentChannelId else null
-        val id = parentId ?: channel?.id ?: sbn.notification.channelId ?: return null
-        val name = channel?.name?.toString()?.takeIf { it.isNotBlank() }
-        val category = NotificationCategory(id, name ?: id)
-        // A conversation can be named after the chat, so it never renames its category
-        NotificationCategoryStore.remember(this, sbn.packageName, category, rename = name != null && parentId == null)
-        return category
-    }
-
-    // Only listeners tied to a companion device get the full list, others see what has been posted so far
-    fun categoriesOf(packageNames: List<String>): Map<String, List<NotificationCategory>> {
-        val result = HashMap<String, List<NotificationCategory>>()
-        for (name in packageNames) {
-            val channels = try {
-                getNotificationChannels(name, Process.myUserHandle())
-            } catch (_: SecurityException) {
-                return emptyMap()
-            } catch (_: Exception) {
-                continue
-            }
-            result[name] = channels.orEmpty()
-                .filter { Build.VERSION.SDK_INT < Build.VERSION_CODES.R || it.parentChannelId == null }
-                .map { NotificationCategory(it.id, it.name?.toString()?.takeIf(String::isNotBlank) ?: it.id) }
-        }
-        return result
-    }
-
-    private fun isStandaloneSummary(sbn: StatusBarNotification): Boolean {
-        val group = sbn.notification.group ?: return true
-        if (group.startsWith("Aggregate_") || sbn.key.contains("Aggregate_")) return false
-        val hasChildren = safeActiveNotifications().orEmpty().any {
-            it.key != sbn.key &&
-                it.packageName == sbn.packageName &&
-                it.notification.group == group &&
-                (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0
-        }
-        return !hasChildren
-    }
-
-    private fun hubAlertOf(sbn: StatusBarNotification, rankingMap: RankingMap?): ActiveNotificationAlert? {
-        if (sbn.packageName == packageName || !hasReadableExtras(sbn) || isMediaNotification(sbn)) return null
-        if (isHandledAsProgress(sbn) || isShownByDedicatedFeature(sbn) || isSuppressedByBubble(sbn)) return null
-        if ((sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0 && !isStandaloneSummary(sbn)) return null
-        val silent = isSilentNotification(sbn, rankingMap)
-        return extractNotificationAlert(sbn)?.copy(
-            isSilent = silent,
-            blockedByDnd = isBlockedByDnd(sbn, rankingMap),
-            ongoing = sbn.isOngoing && (!silent || LiveUpdateSnoozer.isLiveUpdate(sbn)),
-            isConversation = isConversationNotification(sbn, rankingMap),
-            categoryId = categoryOf(sbn, rankingMap)?.id,
-            hubOnly = true,
-            timestamp = if (sbn.postTime > 0) sbn.postTime else System.currentTimeMillis(),
-        )
-    }
-
-    // While unlocked, SystemUI announces a bubbled notification through the bubble itself (flyout and badge) instead of a heads-up, so the island would duplicate it.
-    // Reads the live keyguard state: isScreenLocked is cleared by ACTION_USER_PRESENT, which SystemUI sends and a RECEIVER_NOT_EXPORTED receiver never gets
-    private fun isBubbleAlert(sbn: StatusBarNotification): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            (sbn.notification.flags and Notification.FLAG_BUBBLE) != 0 &&
-            isUnlockedAndInteractive()
-
-    private fun isUnlockedAndInteractive(): Boolean {
-        val pm = getSystemService(POWER_SERVICE) as? PowerManager ?: return false
-        val keyguard = getSystemService(KEYGUARD_SERVICE) as? android.app.KeyguardManager ?: return false
-        return pm.isInteractive && !keyguard.isKeyguardLocked
-    }
-
-    // Set by SystemUI once the user opens the bubble: the conversation is on screen and the notification is hidden from the shade
-    private fun isSuppressedByBubble(sbn: StatusBarNotification): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            (sbn.notification.flags and Notification.FLAG_BUBBLE) != 0 &&
-            sbn.notification.bubbleMetadata?.isNotificationSuppressed == true
-
-    private fun isShownByDedicatedFeature(sbn: StatusBarNotification): Boolean {
-        val settings = SettingsRepository(applicationContext)
-        if (CallNotificationParser.isCall(sbn) && settings.isIslandShowCallsEnabled()) return true
-        return sbn.isOngoing && settings.isIslandShowNavigationEnabled() && isNavigationNotification(sbn)
-    }
-
-    private fun isHandledAsProgress(sbn: StatusBarNotification): Boolean {
-        if (!SettingsRepository(applicationContext).isIslandNotifKeepProgressEnabled() || !hasProgress(sbn)) return false
-        return isLiveUpdateAllowed(sbn)
-    }
-
-    private fun hasProgress(sbn: StatusBarNotification): Boolean {
-        val extras = sbn.notification?.extras ?: return false
-        return extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0) > 0 ||
-            extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false)
-    }
-
-    private fun isLiveUpdateAllowed(sbn: StatusBarNotification): Boolean =
-        SettingsRepository(applicationContext).getIslandLiveUpdatesAllowedApps()?.contains(sbn.packageName) != false
-
-    // Left out of the island by the app filter, and not shown by the timer, call or navigation items either
-    fun isFilteredLiveUpdate(sbn: StatusBarNotification): Boolean =
-        sbn.packageName != packageName && hasProgress(sbn) && !isLiveUpdateAllowed(sbn) &&
-            !isShownByDedicatedFeature(sbn) && !ChronometerRepository.isCandidate(sbn)
-
-    fun hubAlertsAsync(onResult: (List<ActiveNotificationAlert>) -> Unit) {
-        runOffMain {
-            val alerts = safeActiveNotifications().orEmpty().mapNotNull { hubAlertOf(it, null) }.sortedByDescending { it.timestamp }
-            alertHandler.post { onResult(alerts) }
-        }
-    }
-
-    private fun isStillActive(key: String): Boolean = safeActiveNotifications()?.any { it.key == key } != false
-
-    private fun runOffMain(task: () -> Unit) {
-        if (progressDestroyed || alertExecutor.isShutdown) return
-        try {
-            alertExecutor.execute {
-                try {
-                    task()
-                } catch (e: Exception) {
-                    Log.e("NotificationListener", "Alert extraction failed", e)
-                }
-            }
-        } catch (_: java.util.concurrent.RejectedExecutionException) {
-        }
-    }
-
-    fun extractNotificationAlert(sbn: StatusBarNotification): ActiveNotificationAlert? {
-        val notif = sbn.notification ?: return null
-        val extras = notif.extras ?: return null
-
-        val rawTitle = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.trim()
-        val rawTitleBig = extras.getCharSequence(Notification.EXTRA_TITLE_BIG)?.toString()?.trim()
-        val title = when {
-            !rawTitle.isNullOrBlank() -> rawTitle
-            !rawTitleBig.isNullOrBlank() -> rawTitleBig
-            else -> return null
-        }
-
-        val subText = extras.getCharSequence(Notification.EXTRA_SUB_TEXT)?.toString()?.trim()
-        val summaryText = extras.getCharSequence(Notification.EXTRA_SUMMARY_TEXT)?.toString()?.trim()
-
-        var body: String? = null
-
-        val standardText = extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.trim()
-        if (!standardText.isNullOrBlank()) {
-            body = standardText
-        }
-
-
-        if (body.isNullOrBlank()) {
-            @Suppress("DEPRECATION")
-            val rawMessages = extras.getParcelableArray(Notification.EXTRA_MESSAGES)
-            if (!rawMessages.isNullOrEmpty()) {
-                val lastMsg = rawMessages.lastOrNull() as? Bundle
-                if (lastMsg != null) {
-                    val msgText = lastMsg.getCharSequence("text")?.toString()?.trim()
-                    val msgSender = lastMsg.getCharSequence("sender")?.toString()?.trim()
-                    if (!msgText.isNullOrBlank()) {
-                        body = if (!msgSender.isNullOrBlank() && !msgSender.equals("You", ignoreCase = true) && !msgSender.equals(title, ignoreCase = true)) {
-                            "$msgSender: $msgText"
-                        } else {
-                            msgText
-                        }
-                    }
-                }
-            }
-        }
-
-        if (body.isNullOrBlank()) {
-            body = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()?.trim()
-        }
-
-        if (body.isNullOrBlank()) {
-            val textLines = extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
-            if (!textLines.isNullOrEmpty()) {
-                body = textLines.filterNotNull().map { it.toString().trim() }.lastOrNull { it.isNotBlank() }
-            }
-        }
-
-        val textParts = mutableListOf<String>()
-
-        if (!rawTitleBig.isNullOrBlank() && !rawTitleBig.equals(title, ignoreCase = true)) {
-            textParts.add(rawTitleBig)
-        }
-
-        // if (!subText.isNullOrBlank() && !subText.equals(title, ignoreCase = true) && !subText.equals(rawTitleBig, ignoreCase = true)) {
-        //     textParts.add(subText)
-        // }
-
-        if (!body.isNullOrBlank()) {
-            if (!body.equals(title, ignoreCase = true) && !body.equals(rawTitleBig, ignoreCase = true)) {
-                textParts.add(body)
-            }
-        }
-
-        if (textParts.isEmpty() && !summaryText.isNullOrBlank() && !summaryText.equals(title, ignoreCase = true)) {
-            textParts.add(summaryText)
-        }
-
-        var text = textParts.joinToString("\n")
-
-        val bigText = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()?.trim()
-        val inboxText = extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
-            ?.mapNotNull { it?.toString()?.trim()?.takeIf(String::isNotBlank) }
-            ?.joinToString("\n")
-        val fullBody = listOfNotNull(bigText, inboxText).filter { it.isNotBlank() }.maxByOrNull { it.length }
-        val expandedText = fullBody
-            ?.takeIf { full -> full.length > (body?.length ?: 0) && !full.equals(title, ignoreCase = true) }
-            ?.let { full ->
-                val head = rawTitleBig?.takeIf { it.isNotBlank() && !it.equals(title, ignoreCase = true) && !full.startsWith(it) }
-                listOfNotNull(head, full).joinToString("\n")
-            }
-
-        val appName = try {
-            val appInfo = packageManager.getApplicationInfo(sbn.packageName, 0)
-            packageManager.getApplicationLabel(appInfo).toString()
-        } catch (_: Exception) {
-            null
-        }
-
-        var senderName: String? = null
-        var personAvatar: Bitmap? = null
-
-        // In MessagingStyle notifications, EXTRA_MESSAGING_PERSON is the local user ("You").
-        // The actual incoming sender is in EXTRA_MESSAGES or EXTRA_CONVERSATION_TITLE / title.
-        @Suppress("DEPRECATION")
-        val messages = extras.getParcelableArray(Notification.EXTRA_MESSAGES)
-        if (!messages.isNullOrEmpty()) {
-            val lastMsg = messages.lastOrNull() as? Bundle
-            if (lastMsg != null) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    val senderPerson = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        lastMsg.getParcelable("sender_person", Person::class.java)
-                    } else {
-                        @Suppress("DEPRECATION")
-                        lastMsg.getParcelable<Person>("sender_person")
-                    }
-                    if (senderPerson != null) {
-                        if (!senderPerson.name.isNullOrBlank()) {
-                            val name = senderPerson.name.toString()
-                            if (!name.equals("You", ignoreCase = true)) {
-                                senderName = name
-                            }
-                        }
-                        val pIcon = senderPerson.icon
-                        if (pIcon != null) {
-                            try {
-                                val d = pIcon.loadDrawable(this)
-                                if (d != null) {
-                                    personAvatar = AppUtil.drawableToBitmap(d)
-                                }
-                            } catch (_: Exception) {}
-                        }
-                    }
-                }
-                if (senderName.isNullOrBlank()) {
-                    val senderCharSeq = lastMsg.getCharSequence("sender")?.toString()
-                    if (!senderCharSeq.isNullOrBlank() && !senderCharSeq.equals("You", ignoreCase = true)) {
-                        senderName = senderCharSeq
-                    }
-                }
-            }
-        }
-
-        val messageSender = senderName
-
-        if (senderName.isNullOrBlank()) {
-            val convTitle = extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE)?.toString()
-            if (!convTitle.isNullOrBlank() && !convTitle.equals("You", ignoreCase = true)) {
-                senderName = convTitle
-            }
-        }
-
-        if (senderName.isNullOrBlank() && title.isNotBlank() && !title.equals("You", ignoreCase = true)) {
-            senderName = title
-        }
-
-        var appIcon: Bitmap? = null
-        try {
-            appIcon = AppIconUtil.islandAppIconBitmap(this, sbn.packageName)
-        } catch (_: Exception) {}
-
-        val EXTRA_CONVERSATION_ICON_KEY = "android.conversationIcon"
-        var conversationIcon: Bitmap? = null
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            try {
-                val icon = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    notif.extras.getParcelable(EXTRA_CONVERSATION_ICON_KEY, Icon::class.java)
-                } else {
-                    @Suppress("DEPRECATION")
-                    notif.extras.getParcelable<Icon>(EXTRA_CONVERSATION_ICON_KEY)
-                }
-                icon?.loadDrawable(this)?.let { conversationIcon = AppUtil.drawableToBitmap(it) }
-            } catch (_: Exception) {}
-        }
-        var largeIconBitmap: Bitmap? = null
-        try {
-            notif.getLargeIcon()?.loadDrawable(this)?.let { largeIconBitmap = AppUtil.drawableToBitmap(it) }
-        } catch (_: Exception) {}
-        val conversationTitle = extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE)?.toString()?.trim()
-        val isGroupConversation =
-            notif.extras.getBoolean(Notification.EXTRA_IS_GROUP_CONVERSATION) ||
-                (!conversationTitle.isNullOrBlank() && !messageSender.isNullOrBlank() && !conversationTitle.equals(messageSender, ignoreCase = true))
-        val groupName =
-            if (isGroupConversation) groupNameFrom(conversationTitle, title, messageSender) else null
-
-        val skipChatPicture =
-            SettingsRepository(this).loadIslandNotifSkipChatPictureApps().any { it.isEnabled && it.packageName == sbn.packageName }
-        val chatIcon =
-            if (skipChatPicture) {
-                null
-            } else if (groupName != null) {
-                conversationIcon ?: conversationShortcutIcon(sbn) ?: largeIconBitmap?.takeIf { large -> personAvatar?.let { !large.sameAs(it) } ?: true }
-            } else {
-                val shortcutIcon = if (conversationIcon == null && personAvatar == null && largeIconBitmap == null) conversationShortcutIcon(sbn) else null
-                personAvatar ?: largeIconBitmap ?: conversationIcon ?: shortcutIcon
-            }
-
-        if (groupName != null) {
-            senderName = groupName
-            if (!messageSender.isNullOrBlank() && text.isNotBlank() && '\n' !in text && !text.startsWith("$messageSender:", ignoreCase = true)) {
-                text = "$messageSender: $text"
-            }
-        }
-
-        var bitmap: Bitmap? = if (skipChatPicture) null else if (groupName != null) chatIcon else personAvatar
-        if (bitmap == null && !skipChatPicture) {
-            bitmap = largeIconBitmap
-        }
-
-        var smallIconBitmap: Bitmap? = null
-        try {
-            notif.smallIcon?.loadDrawable(this)?.let { smallIconBitmap = AppUtil.drawableToBitmap(it) }
-        } catch (_: Exception) {}
-
-        if (bitmap == null) {
-            bitmap = smallIconBitmap ?: appIcon
-        }
-
-        val themedBubble = SettingsRepository(this).isIslandNotifThemedBubbleActive()
-        val paletteSource = if (themedBubble) {
-            runCatching { AppUtil.drawableToBitmap(packageManager.getApplicationIcon(sbn.packageName)) }.getOrNull() ?: bitmap
-        } else {
-            bitmap
-        }
-        var appColor: Int? = null
-        if (notif.color != 0 && notif.color != android.graphics.Color.TRANSPARENT) {
-            appColor = notif.color
-        } else if (paletteSource != null) {
-            try {
-                val palette = androidx.palette.graphics.Palette.from(paletteSource).generate()
-                val vibrant = palette.getVibrantColor(0)
-                val dominant = palette.getDominantColor(0)
-                if (vibrant != 0) {
-                    appColor = vibrant
-                } else if (dominant != 0) {
-                    appColor = dominant
-                }
-            } catch (_: Exception) {}
-        }
-
-        val actionList = mutableListOf<NotificationActionItem>()
-        val actions = notif.actions
-        if (actions != null) {
-            for (action in actions) {
-                val actionTitle = action.title?.toString()
-                if (!actionTitle.isNullOrBlank() && action.actionIntent != null) {
-                    val remoteInputs = action.remoteInputs
-                    val hasReply = !remoteInputs.isNullOrEmpty()
-                    actionList.add(
-                        NotificationActionItem(
-                            title = actionTitle,
-                            isQuickReply = hasReply,
-                            pendingIntent = action.actionIntent,
-                            remoteInputs = remoteInputs,
-                            actionKey = "${sbn.key}_${actionTitle}"
-                        )
-                    )
-                }
-            }
-        }
-
-        return ActiveNotificationAlert(
-            key = sbn.key,
-            packageName = sbn.packageName,
-            title = title,
-            text = text,
-            icon = bitmap,
-            contentIntent = notif.contentIntent,
-            autoCancel = (notif.flags and Notification.FLAG_AUTO_CANCEL) != 0,
-            appColor = appColor,
-            senderName = senderName,
-            appName = appName,
-            appIcon = appIcon,
-            actions = actionList,
-            chatIcon = chatIcon,
-            themedIcon = if (themedBubble) AppIconUtil.monochromeAppIcon(this, sbn.packageName) else null,
-            smallIcon = smallIconBitmap,
-            image = contentImage(notif),
-            expandedText = expandedText,
-        )
-    }
-
-    private fun contentImage(notif: Notification): Bitmap? {
-        val extras = notif.extras ?: return null
-        val picture = runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                extras.getParcelable(Notification.EXTRA_PICTURE, Bitmap::class.java)
-            } else {
-                @Suppress("DEPRECATION")
-                extras.getParcelable<Bitmap>(Notification.EXTRA_PICTURE)
-            }
-        }.getOrNull()
-        if (picture != null) return scaledImage(picture)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val icon = runCatching {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    extras.getParcelable(Notification.EXTRA_PICTURE_ICON, Icon::class.java)
-                } else {
-                    @Suppress("DEPRECATION")
-                    extras.getParcelable<Icon>(Notification.EXTRA_PICTURE_ICON)
-                }
-            }.getOrNull()
-            icon?.let { runCatching { it.loadDrawable(this) }.getOrNull() }?.let { return scaledImage(AppUtil.drawableToBitmap(it)) }
-        }
-        @Suppress("DEPRECATION")
-        val messages = extras.getParcelableArray(Notification.EXTRA_MESSAGES) ?: return null
-        for (message in messages.reversed()) {
-            val bundle = message as? Bundle ?: continue
-            val type = bundle.getString("type") ?: continue
-            if (!type.startsWith("image/")) continue
-            val uri = runCatching {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    bundle.getParcelable("uri", android.net.Uri::class.java)
-                } else {
-                    @Suppress("DEPRECATION")
-                    bundle.getParcelable<android.net.Uri>("uri")
-                }
-            }.getOrNull() ?: continue
-            decodeUriImage(uri)?.let { return it }
-        }
-        return null
-    }
-
-    private fun decodeUriImage(uri: android.net.Uri): Bitmap? = runCatching {
-        val source = android.graphics.ImageDecoder.createSource(contentResolver, uri)
-        android.graphics.ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
-            decoder.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
-            val longest = maxOf(info.size.width, info.size.height)
-            if (longest > MAX_CONTENT_IMAGE_PX) {
-                val ratio = MAX_CONTENT_IMAGE_PX.toFloat() / longest
-                decoder.setTargetSize((info.size.width * ratio).toInt().coerceAtLeast(1), (info.size.height * ratio).toInt().coerceAtLeast(1))
-            }
-        }
-    }.getOrNull()
-
-    private fun scaledImage(source: Bitmap): Bitmap {
-        val longest = maxOf(source.width, source.height)
-        if (longest <= MAX_CONTENT_IMAGE_PX) return source
-        val ratio = MAX_CONTENT_IMAGE_PX.toFloat() / longest
-        return Bitmap.createScaledBitmap(source, (source.width * ratio).toInt().coerceAtLeast(1), (source.height * ratio).toInt().coerceAtLeast(1), true)
-    }
-
-    private fun groupNameFrom(
-        conversationTitle: String?,
-        title: String,
-        messageSender: String?,
-    ): String? {
-        val countSuffix = Regex("\\s*\\(\\d+[^)]*\\)\\s*$")
-        val fromConversation = conversationTitle?.replace(countSuffix, "")?.trim()
-        if (!fromConversation.isNullOrBlank()) return fromConversation
-        var fromTitle = title.replace(countSuffix, "").trim()
-        if (!messageSender.isNullOrBlank()) {
-            listOf(": ", " @ ", " • ").forEach { sep ->
-                if (fromTitle.endsWith("$sep$messageSender", ignoreCase = true)) {
-                    fromTitle = fromTitle.dropLast(sep.length + messageSender.length).trim()
-                }
-            }
-            if (fromTitle.equals(messageSender, ignoreCase = true)) return null
-        }
-        return fromTitle.ifBlank { null }
-    }
-
-    // Ranking.getConversationShortcutInfo is missing from Android 11 framework builds
-    private fun conversationShortcutIcon(sbn: StatusBarNotification): Bitmap? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
-        return try {
-            val ranking = Ranking()
-            if (!currentRanking.getRanking(sbn.key, ranking)) return null
-            val shortcut = ranking.conversationShortcutInfo ?: return null
-            val launcherApps = getSystemService(LauncherApps::class.java) ?: return null
-            launcherApps.getShortcutIconDrawable(shortcut, resources.displayMetrics.densityDpi)
-                ?.let { AppUtil.drawableToBitmap(it) }
-        } catch (_: Throwable) {
-            null
-        }
-    }
-
-    private fun backgroundStartOptions(): Bundle? =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            android.app.ActivityOptions.makeBasic().apply {
-                pendingIntentBackgroundActivityStartMode = android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
-            }.toBundle()
-        } else {
-            null
-        }
-
-    fun performNotificationAction(
-        actionItem: NotificationActionItem,
-        replyText: String? = null
-    ): Boolean {
-        return try {
-            val pendingIntent = actionItem.pendingIntent ?: return false
-            if (actionItem.isQuickReply && !replyText.isNullOrBlank()) {
-                val remoteInputs = actionItem.remoteInputs
-                if (!remoteInputs.isNullOrEmpty()) {
-                    val intent = Intent()
-                    val results = Bundle()
-                    remoteInputs.forEach { ri ->
-                        results.putCharSequence(ri.resultKey, replyText)
-                    }
-                    android.app.RemoteInput.addResultsToIntent(remoteInputs, intent, results)
-                    pendingIntent.send(this, 0, intent, null, null, null, backgroundStartOptions())
-                    return true
-                }
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                pendingIntent.send(this, 0, null, null, null, null, backgroundStartOptions())
-            } else {
-                pendingIntent.send()
-            }
-            true
-        } catch (e: Exception) {
-            Log.e("NotificationListener", "Error performing notification action: ${e.message}")
-            false
-        }
-    }
 }

@@ -12,7 +12,7 @@ package com.sameerasw.essentials.domain.diy
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.island.plugins.notifications.OtpExtractor
+import com.sameerasw.island.plugins.notifications.OtpExtractor
 
 @Keep
 enum class NotificationContentFilter(

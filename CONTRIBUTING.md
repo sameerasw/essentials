@@ -41,7 +41,7 @@ Using AI tools is fine, but you are responsible for every line you submit. You m
 ## Environment setup
 
 1. Latest stable [Android Studio](https://developer.android.com/studio) and JDK 17 or higher.
-2. `git clone https://github.com/sameerasw/essentials.git`
+2. `git clone https://github.com/sameerasw/essentials.git` and `git clone https://github.com/sameerasw/Island.git` side by side. The island comes from `island-core` in the Island repository. If it is somewhere else, set `island.dir=/path/to/Island` in `local.properties`.
 3. Many privileged features need [Shizuku](https://shizuku.rikka.app/) or Root for testing.
 
 ## Questions and ideas
