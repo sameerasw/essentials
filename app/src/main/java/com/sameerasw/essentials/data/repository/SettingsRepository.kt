@@ -391,6 +391,7 @@ class SettingsRepository(
         const val KEY_UPDATE_NOTIFICATION_ENABLED = "update_notification_enabled"
         const val KEY_LAST_UPDATE_CHECK_TIME = "last_update_check_time"
         const val KEY_CHECK_PRE_RELEASES_ENABLED = "check_pre_releases_enabled"
+        const val KEY_FULL_FLAVOR = "full_flavor"
 
         const val KEY_APP_LOCK_ENABLED = "app_lock_enabled"
         const val KEY_APP_LOCK_SELECTED_APPS = "app_lock_selected_apps"
@@ -2308,6 +2309,7 @@ class SettingsRepository(
                         key == "airsync_mac_connected" ||
                         key == KEY_SNOOZE_DISCOVERED_CHANNELS ||
                         key == KEY_MAPS_DISCOVERED_CHANNELS ||
+                        key == KEY_FULL_FLAVOR ||
                         key == KEY_SHUT_UP_ORIGINAL_SETTINGS ||
                         key == "battery_history_points" ||
                         key == KEY_PENDING_QS_TILES ||
@@ -2408,6 +2410,7 @@ class SettingsRepository(
                         KEY_SNOOZE_DISCOVERED_CHANNELS,
                         KEY_MAPS_DISCOVERED_CHANNELS,
                         KEY_SHUT_UP_ORIGINAL_SETTINGS,
+                        KEY_FULL_FLAVOR,
                     )
                 val deviceStateKeys =
                     p.all.keys.filter { it.startsWith("mac_battery_") || it.endsWith(QsTileBackup.ADDED_SUFFIX) }
@@ -2442,6 +2445,7 @@ class SettingsRepository(
                         prefWrapper.forEach { (key, item) ->
                             // Do not import sensitive keys from the file even if they exist there
                             if (key == KEY_GITHUB_ACCESS_TOKEN ||
+                                key == KEY_FULL_FLAVOR ||
                                 key == KEY_GITHUB_WORKFLOW_TOKEN ||
                                 key == KEY_SHIZUKU_AUTH_TOKEN ||
                                 key == KEY_EXTERNAL_CONTROL_TOKEN ||
@@ -4404,6 +4408,13 @@ class SettingsRepository(
 
     fun getLinkShortenerDefaultPackage(): String? = getString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE)
     fun setLinkShortenerDefaultPackage(packageName: String?) = putString(KEY_LINK_SHORTENER_DEFAULT_PACKAGE, packageName)
+
+    // Only stored until the picked flavor is installed
+    fun isFullFlavorChosen(): Boolean = getBoolean(KEY_FULL_FLAVOR, BuildConfig.BUILT_IN_ISLAND)
+
+    fun setFullFlavorChosen(full: Boolean) {
+        if (full == BuildConfig.BUILT_IN_ISLAND) remove(KEY_FULL_FLAVOR) else putBoolean(KEY_FULL_FLAVOR, full)
+    }
 
     fun isDuoEnabled(): Boolean = BuildConfig.BUILT_IN_ISLAND && getBoolean(KEY_DUO_ENABLED, false)
     fun setDuoEnabled(enabled: Boolean) = putBoolean(KEY_DUO_ENABLED, enabled)

@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.bridge
 
+import com.sameerasw.essentials.ui.activities.IslandTestingActivity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -8,11 +9,10 @@ import com.sameerasw.essentials.domain.model.Feature
 import com.sameerasw.essentials.ui.features.display.IslandSettingLinks
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import com.sameerasw.island.bridge.api.IslandBridgeContract
-import com.sameerasw.island.remote.InlineInstall
 
 // The separate Island app
 object IslandApp {
-    private const val STORE_URL = "https://play.google.com/store/apps/details?id="
+    fun isInstalled(context: Context): Boolean = installedPackage(context) != null
 
     private fun installedPackage(context: Context): String? =
         (listOfNotNull(ExternalIsland.approvedPackage.value) + IslandBridgeContract.CLIENT_PACKAGES)
@@ -21,8 +21,7 @@ object IslandApp {
     fun open(context: Context, featureId: String, settingKey: String? = null) {
         val packageName = installedPackage(context)
         if (packageName == null) {
-            val store = IslandBridgeContract.CLIENT_PACKAGES.first()
-            InlineInstall.install(context, store, STORE_URL + store)
+            context.startActivity(Intent(context, IslandTestingActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             return
         }
         val link = Uri.Builder().scheme("island").authority("open").apply {

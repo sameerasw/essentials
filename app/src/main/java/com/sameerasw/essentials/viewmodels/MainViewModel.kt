@@ -9,6 +9,8 @@
 
 package com.sameerasw.essentials.viewmodels
 
+import com.sameerasw.essentials.utils.ApkDownload
+import com.sameerasw.essentials.BuildConfig
 import com.sameerasw.island.service.IslandNotificationListener
 import com.sameerasw.essentials.domain.DIYTabs
 import android.Manifest
@@ -415,6 +417,7 @@ class MainViewModel : ViewModel() {
 
     // Update state
     val updateInfo = mutableStateOf<UpdateInfo?>(null)
+    val isFullFlavor = mutableStateOf(BuildConfig.BUILT_IN_ISLAND)
     val isUpdateAvailable = mutableStateOf(false)
     val isCheckingUpdate = mutableStateOf(false)
     val isAutoUpdateEnabled = mutableStateOf(true)
@@ -2169,6 +2172,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_SCREEN_LOCKED_DISABLE_ON_EXTENDED_UNLOCK, false)
         isDeviceAdminEnabled.value = isDeviceAdminActive(context)
 
+        isFullFlavor.value = settingsRepository.isFullFlavorChosen()
         isAutoUpdateEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_AUTO_UPDATE_ENABLED, true)
         isGenAIAutomationEnabled.value =
@@ -3023,6 +3027,7 @@ class MainViewModel : ViewModel() {
 
         isCheckingUpdate.value = true
         updateInfo.value = null // Clear stale data before checking
+        val flavor = isFullFlavor.value
         viewModelScope.launch {
             try {
                 val currentVersion =
@@ -3039,7 +3044,7 @@ class MainViewModel : ViewModel() {
                         currentVersion,
                     )
 
-                if (updateInfoResult != null) {
+                if (updateInfoResult != null && flavor == isFullFlavor.value) {
                     updateInfo.value = updateInfoResult
                     isUpdateAvailable.value = updateInfoResult.isUpdateAvailable
                     if (updateInfoResult.isUpdateAvailable) {
@@ -3067,8 +3072,25 @@ class MainViewModel : ViewModel() {
                 e.printStackTrace()
             } finally {
                 isCheckingUpdate.value = false
+                if (flavor != isFullFlavor.value) checkForUpdates(context, manual = true)
             }
         }
+    }
+
+    val isFlavorSwitchMissing: Boolean
+        get() = isFullFlavor.value != BuildConfig.BUILT_IN_ISLAND && !isCheckingUpdate.value && !isUpdateAvailable.value
+
+    fun setFullFlavor(full: Boolean, context: Context) {
+        if (isFullFlavor.value == full) return
+        isFullFlavor.value = full
+        settingsRepository.setFullFlavorChosen(full)
+        ApkDownload.cancel()
+        UpdateNotificationHelper.cancelNotification(context)
+        cachedIsUpdateAvailable = false
+        cachedUpdateInfo = null
+        isUpdateAvailable.value = false
+        updateInfo.value = null
+        checkForUpdates(context, manual = true)
     }
 
     /**

@@ -18,6 +18,7 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 - `https://sameerasw.com/essentials/open/settings/auto_check_updates`
 - `https://sameerasw.com/essentials/open/settings/pre_releases`
 - `https://sameerasw.com/essentials/open/settings/update_notifications`
+- `https://sameerasw.com/essentials/open/settings/flavor`
 - `https://sameerasw.com/essentials/open/settings/app_icon`
 - `https://sameerasw.com/essentials/open/settings/app_color`
 - `https://sameerasw.com/essentials/open/settings/ui_design`

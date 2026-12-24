@@ -29,9 +29,25 @@ class UpdateRepository {
         currentVersion: String,
     ): UpdateInfo? =
         withContext(Dispatchers.IO) {
-            if (!BuildConfig.BUILT_IN_ISLAND) {
-                val fromWebsite = if (isPreReleaseCheckEnabled) null else fetchFromWebsite("lite", currentVersion)
-                return@withContext fromWebsite ?: checkForUpdatesFromGitHub(APP_REPO, isPreReleaseCheckEnabled, currentVersion, BuildConfig.UPDATE_ASSET)
+            val full = SettingsRepository(context).isFullFlavorChosen()
+            val latest = latestOf(context, full, isPreReleaseCheckEnabled, currentVersion)
+            if (full == BuildConfig.BUILT_IN_ISLAND) return@withContext latest
+            // Android can't install an older version, so switching needs the same or a newer one
+            val installable = latest?.takeIf { it.downloadUrl.isNotEmpty() && !AppVersion.isNewer(it.versionName, currentVersion) }
+                ?: releaseOf(currentVersion, ReleaseAssets.forFlavor(full))?.takeIf { it.downloadUrl.isNotEmpty() }
+            installable?.copy(isUpdateAvailable = true) ?: latest?.copy(isUpdateAvailable = false)
+        }
+
+    private suspend fun latestOf(
+        context: Context,
+        full: Boolean,
+        isPreReleaseCheckEnabled: Boolean,
+        currentVersion: String,
+    ): UpdateInfo? =
+        withContext(Dispatchers.IO) {
+            if (full) {
+                val fromWebsite = if (isPreReleaseCheckEnabled) null else fetchFromWebsite("full", currentVersion, inherit = true)
+                return@withContext fromWebsite ?: checkForUpdatesFromGitHub(APP_REPO, isPreReleaseCheckEnabled, currentVersion, ReleaseAssets.FULL)
             }
             if (!isPreReleaseCheckEnabled) {
                 try {
@@ -75,20 +91,22 @@ class UpdateRepository {
             fromWebsite ?: checkForUpdatesFromGitHub(WEAR_REPO, isPreReleaseCheckEnabled, currentVersion)
         }
 
-    private fun fetchFromWebsite(section: String, currentVersion: String): UpdateInfo? =
+    private fun fetchFromWebsite(section: String, currentVersion: String, inherit: Boolean = false): UpdateInfo? =
         try {
             fetchText(UPDATE_JSON_URL)?.let { text ->
-                JSONObject(text).optJSONObject(section)?.let { entry ->
-                    val latestVersion = entry.optString("latest_version")
+                val root = JSONObject(text)
+                root.optJSONObject(section)?.let { entry ->
+                    fun value(key: String) = entry.optString(key).ifEmpty { if (inherit) root.optString(key) else "" }
+                    val latestVersion = value("latest_version")
                     val downloadUrl = entry.optString("apk_url")
                     if (latestVersion.isEmpty() || downloadUrl.isEmpty()) {
                         null
                     } else {
                         UpdateInfo(
                             versionName = latestVersion,
-                            releaseNotes = entry.optString("changelog"),
+                            releaseNotes = value("changelog"),
                             downloadUrl = downloadUrl,
-                            releaseUrl = entry.optString("changelog"),
+                            releaseUrl = value("changelog"),
                             isUpdateAvailable = AppVersion.isNewer(currentVersion, latestVersion),
                             sha256 = entry.optString("sha256").ifEmpty { null },
                         )
@@ -139,6 +157,17 @@ class UpdateRepository {
         } catch (e: Exception) {
             e.printStackTrace()
             null
+        }
+
+    private fun releaseOf(version: String, assetName: String): UpdateInfo? =
+        listOf("v$version", version).firstNotNullOfOrNull { tag ->
+            try {
+                fetchText("https://api.github.com/repos/$APP_REPO/releases/tags/$tag")
+                    ?.let { toUpdateInfo(JSONObject(it), APP_REPO, version, assetName) }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                null
+            }
         }
 
     private fun toUpdateInfo(

@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials
 
+import com.sameerasw.essentials.ui.core.cards.FlavorPicker
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
@@ -392,6 +393,11 @@ fun SettingsContent(
             }
         }
 
+    val isSwitchMissing = viewModel.isFlavorSwitchMissing
+    LaunchedEffect(isSwitchMissing) {
+        if (isSwitchMissing) showUpdateSheet = false
+    }
+
     if (showUpdateSheet) {
         UpdateBottomSheet(
             updateInfo = updateInfo,
@@ -615,6 +621,12 @@ fun SettingsContent(
                 modifier = Modifier.settingRow(AppSettingsRegistry.UPDATE_NOTIFICATIONS, highlightSetting),
                 isChecked = isUpdateNotificationEnabled,
                 onCheckedChange = { viewModel.setUpdateNotificationEnabled(it, context) },
+            )
+
+            FlavorPicker(
+                viewModel = viewModel,
+                onSwitch = { showUpdateSheet = true },
+                modifier = Modifier.settingRow(AppSettingsRegistry.FLAVOR, highlightSetting),
             )
 
             CopyLinkHost(modifier = Modifier.settingRow(AppSettingsRegistry.CHECK_FOR_UPDATES, highlightSetting)) {

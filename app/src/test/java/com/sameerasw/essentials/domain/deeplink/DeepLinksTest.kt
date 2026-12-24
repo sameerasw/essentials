@@ -163,6 +163,7 @@ class DeepLinksTest {
 
     @Test
     fun writesDeepLinkReference() {
+        assumeTrue(BuildConfig.BUILT_IN_ISLAND)
         val docs = File("../docs")
         if (!docs.isDirectory) return
         val text =

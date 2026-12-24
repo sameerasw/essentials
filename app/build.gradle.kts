@@ -143,15 +143,13 @@ android {
     flavorDimensions += "island"
     productFlavors {
         create("full") {
-            isDefault = true
             buildConfigField("boolean", "BUILT_IN_ISLAND", "true")
-            buildConfigField("String", "UPDATE_ASSET", "\"app-release.apk\"")
         }
 
-        // For the separate Island app
+        // "Default" in the app, for the separate Island app
         create("lite") {
+            isDefault = true
             buildConfigField("boolean", "BUILT_IN_ISLAND", "false")
-            buildConfigField("String", "UPDATE_ASSET", "\"app-lite-release.apk\"")
         }
     }
 

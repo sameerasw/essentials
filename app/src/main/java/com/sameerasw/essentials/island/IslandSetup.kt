@@ -23,6 +23,7 @@ object IslandSetup {
     private lateinit var hapticsListener: SharedPreferences.OnSharedPreferenceChangeListener
 
     fun init(app: Application) {
+        SettingsRepository(app).run { setFullFlavorChosen(isFullFlavorChosen()) }
         IslandHost.current = IslandHost(
             versionName = BuildConfig.VERSION_NAME,
             versionCode = BuildConfig.VERSION_CODE,

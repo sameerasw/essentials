@@ -19,14 +19,20 @@ Architecture conventions, state management patterns, UI component reuse and serv
 
 ### Flavors
 
-| Flavor | Island and Duo | Release asset |
-|---|---|---|
-| `full` | Built in | `app-release.apk` |
-| `lite` | Left out, for use with the separate Island app | `app-lite-release.apk` |
+| Flavor | In the app | Island and Duo | Release asset |
+|---|---|---|---|
+| `lite` | Default | Left out, for use with the separate Island app | `app-release.apk` |
+| `full` | Full | Built in | `app-release-full.apk` |
 
-Both use the same package ID, so one can be installed over the other. Check `BuildConfig.BUILT_IN_ISLAND` for code that only `full` needs. `./gradlew testDebugUnitTest` runs the tests of both.
+Both use the same package ID, version code and signing key, so one installs over the other without losing data. Users switch in Settings, under Updates. Check `BuildConfig.BUILT_IN_ISLAND` for code that only `full` needs. `./gradlew testDebugUnitTest` runs the tests of both.
 
-A release needs both signed APKs under exactly these names, so rename `app-full-release.apk` to `app-release.apk`. The updater of installed versions looks for `app-release.apk`, and `lite` only updates to its own asset. For `lite`, `essentials-update.json` needs a `lite` object like `wear`. Without it, `lite` checks GitHub releases.
+Every release and pre-release needs both signed APKs under exactly these names. The updater never installs the other flavor's APK by itself. In the website's `essentials-update.json`, the top-level `apk_url` is Default, and Full is a `full` object. It only needs `apk_url`, because the version and changelog come from the top level:
+
+```json
+"full": { "apk_url": "https://github.com/sameerasw/essentials/releases/download/v23.3/app-release-full.apk" }
+```
+
+Without it, Full checks GitHub releases. Switching flavors on the same version uses the GitHub release tagged `v<version>`.
 
 ### Side-by-Side Debug Builds (Optional)
 

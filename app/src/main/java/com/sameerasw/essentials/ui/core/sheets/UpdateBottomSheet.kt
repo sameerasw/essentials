@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.core.sheets
 
+import com.sameerasw.essentials.domain.model.ReleaseAssets
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -328,8 +329,7 @@ private fun AppDownloadAction(updateInfo: UpdateInfo) {
         Button(
             onClick = {
                 HapticUtil.performUIHaptic(view)
-                val cleanVersion = updateInfo.versionName.replace(Regex("[^a-zA-Z0-9]"), "_")
-                ApkDownload.start(context, updateInfo.downloadUrl, "Essentials_$cleanVersion")
+                ApkDownload.start(context, updateInfo.downloadUrl, ReleaseAssets.downloadName(updateInfo.versionName, updateInfo.downloadUrl))
             },
             modifier = Modifier.fillMaxWidth(),
         ) {

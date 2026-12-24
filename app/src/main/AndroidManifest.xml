@@ -1884,6 +1884,12 @@
         </service>
 
         <activity
+            android:name=".ui.activities.IslandTestingActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/Theme.Essentials.Translucent" />
+
+        <activity
             android:name=".ui.activities.IslandGestureActivity"
             android:excludeFromRecents="true"
             android:exported="false"

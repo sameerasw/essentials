@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services.receivers
 
+import com.sameerasw.essentials.domain.model.ReleaseAssets
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -29,13 +30,12 @@ class DownloadUpdateReceiver : BroadcastReceiver() {
 
             val pendingResult = goAsync()
             val helper = AutoUpdateManagerHelper(context)
-            val cleanVersion = version.replace(Regex("[^a-zA-Z0-9]"), "_")
 
             CoroutineScope(Dispatchers.IO).launch {
                 try {
                     helper.downloadAndInstallApk(
                         apkUrl = downloadUrl,
-                        apkName = "Essentials_$cleanVersion",
+                        apkName = ReleaseAssets.downloadName(version, downloadUrl),
                         onProgressUpdate = { progress ->
                             UpdateNotificationHelper.showDownloadProgressNotification(
                                 context,
