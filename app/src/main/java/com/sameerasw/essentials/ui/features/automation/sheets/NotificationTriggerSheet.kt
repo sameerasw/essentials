@@ -204,8 +204,8 @@ fun NotificationTriggerSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         onSave(
                             Trigger.NotificationReceived(
-                                packageName = selectedPackages.singleOrNull().orEmpty(),
-                                appName = selectedAppNames.singleOrNull().orEmpty(),
+                                packageName = selectedPackages.firstOrNull().orEmpty(),
+                                appName = selectedAppNames.firstOrNull().orEmpty(),
                                 textContains = textContains.trim(),
                                 contentFilters = selectedFilters,
                                 packageNames = selectedPackages,
@@ -231,11 +231,15 @@ fun NotificationTriggerSheet(
     if (showAppPicker) {
         AppSelectionSheet(
             onDismissRequest = { showAppPicker = false },
+            showInvertSelection = false,
             onLoadApps = {
                 selectedPackages.map { AppSelection(it, true) }
             },
             onSaveApps = { ctx, selections ->
                 val enabledPackages = selections.filter { it.isEnabled }.map { it.packageName }
+                withContext(Dispatchers.Main) {
+                    selectedPackages = enabledPackages
+                }
                 val pm = ctx.packageManager
                 val resolvedNames =
                     enabledPackages.map { pkg ->
@@ -246,8 +250,9 @@ fun NotificationTriggerSheet(
                         }
                     }
                 withContext(Dispatchers.Main) {
-                    selectedPackages = enabledPackages
-                    selectedAppNames = resolvedNames
+                    if (selectedPackages == enabledPackages) {
+                        selectedAppNames = resolvedNames
+                    }
                 }
             },
         )
