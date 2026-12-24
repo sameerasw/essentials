@@ -93,6 +93,7 @@ import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
 import com.sameerasw.essentials.services.receivers.SecurityDeviceAdminReceiver
 import com.sameerasw.essentials.services.receivers.SecurityReceiver
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
+import com.sameerasw.essentials.ui.activities.PixelSearchbarTapActivity
 import com.sameerasw.essentials.utils.AppIconUtil
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.DeviceUtils
@@ -4698,9 +4699,29 @@ class MainViewModel : ViewModel() {
         context: Context,
         enabled: Boolean,
     ) {
-        val value = if (enabled) "com.sameerasw.essentials" else null
-        val key = "selected_search_engine"
+        writeSecureString(
+            context,
+            "selected_search_engine",
+            if (enabled) "com.sameerasw.essentials" else null,
+        )
 
+        val globalSearchKey = "search_global_search_activity"
+        val tapActivity = ComponentName(context, PixelSearchbarTapActivity::class.java)
+        if (enabled) {
+            writeSecureString(context, globalSearchKey, tapActivity.flattenToString())
+        } else {
+            val current = Settings.Secure.getString(context.contentResolver, globalSearchKey)
+            if (current != null && ComponentName.unflattenFromString(current) == tapActivity) {
+                writeSecureString(context, globalSearchKey, null)
+            }
+        }
+    }
+
+    private fun writeSecureString(
+        context: Context,
+        key: String,
+        value: String?,
+    ) {
         var success = false
         if (PermissionUtils.canWriteSecureSettings(context)) {
             try {
@@ -4712,8 +4733,8 @@ class MainViewModel : ViewModel() {
 
         if (!success) {
             val command =
-                if (enabled) {
-                    "settings put secure $key com.sameerasw.essentials"
+                if (value != null) {
+                    "settings put secure $key $value"
                 } else {
                     "settings delete secure $key"
                 }
