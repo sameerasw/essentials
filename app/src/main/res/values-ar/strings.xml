@@ -2368,7 +2368,7 @@
     <string name="island_section_interactions">التفاعلات</string>
     <string name="island_section_gestures">الإيماءات</string>
     <string name="island_section_expanded">الجزيرة الموسّعة</string>
-    <string name="island_section_landscape">الوضع الأفقي والنوتش</string>
+    <string name="island_section_landscape">الوضع الأفقي</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -3445,7 +3445,6 @@
     <string name="island_title">الجزيرة</string>
     <string name="island_desc">الجزيرة الديناميكية</string>
     <string name="about_desc_island_tile">تشغيل أو إيقاف تراكب إشعارات الجزيرة من الإعدادات السريعة.</string>
-    <string name="island_enable_title">تفعيل الجزيرة</string>
     <string name="island_enable_desc">عرض الجزيرة الديناميكية</string>
     <string name="island_section_position">الموضع والأبعاد</string>
     <string name="island_section_placement">التثبيت</string>
@@ -3457,7 +3456,7 @@
     <string name="island_section_hiding">الإخفاء</string>
     <string name="island_section_statusbar">شريط الحالة</string>
     <string name="island_hide_in_fullscreen_title">الإخفاء في وضع ملء الشاشة</string>
-    <string name="island_secondary_bubble_title">الفقاعة الثانوية</string>
+    <string name="island_secondary_bubble_title">الفقاعات الثانوية</string>
     <string name="island_balance_compact_title">موازنة الجزيرة المدمجة بصريًا</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_max_items_title">الحد الأقصى للعناصر المعروضة</string>
@@ -3814,7 +3813,6 @@
     <string name="island_otp_show_message">إظهار الرسالة</string>
     <string name="island_otp_clip_label">رمز لمرة واحدة</string>
     <string name="island_otp_grant_title">السماح بقراءة الرموز</string>
-    <string name="island_notif_filter_apps_desc">إظهار الإشعارات من التطبيقات التي تختارها فقط</string>
     <string name="island_notif_skip_silent_desc">تجاهل الإشعارات التي تصل دون صوت</string>
     <string name="island_notif_follow_dnd_title">اتباع عدم الإزعاج</string>
     <string name="island_notif_follow_dnd_desc">إخفاء الإشعارات التي يكتمها وضع عدم الإزعاج</string>
@@ -4268,4 +4266,8 @@
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">النوتش</string>
 </resources>

@@ -214,6 +214,7 @@ object SharedOverlayWindow {
         }
     }
 
+    @Suppress("DEPRECATION")
     private fun applyWindowParams(lp: WindowManager.LayoutParams) {
         val inert = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
         var flags = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or

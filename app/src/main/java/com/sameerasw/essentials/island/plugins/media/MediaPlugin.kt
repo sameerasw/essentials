@@ -390,7 +390,7 @@ class MediaPlugin : BaseIslandPlugin() {
         val controller = lastController
         val t = lastTrack
         val alive = controller != null && source?.all.orEmpty().any { it.sessionToken == controller.sessionToken }
-        if (!settings.isIslandShowMediaEnabled() || !alive || t == null || controller == null) {
+        if (!settings.isIslandShowMediaEnabled() || !alive || t == null) {
             if (!alive) {
                 lastController = null
                 lastTrack = null

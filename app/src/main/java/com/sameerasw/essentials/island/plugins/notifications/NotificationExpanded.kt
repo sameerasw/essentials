@@ -355,6 +355,7 @@ private fun ReplyInput(
             if (text.isEmpty()) {
                 TranslatableText(R.string.island_reply_hint, style = IslandTextStyles.body, maxLines = 1)
             }
+            @Suppress("DEPRECATION")
             BasicTextField(
                 value = text,
                 onValueChange = {

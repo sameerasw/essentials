@@ -95,6 +95,7 @@ class NetworkPlugin : BaseIslandPlugin() {
         }
     }
 
+    @Suppress("DEPRECATION")
     override fun onStart() {
         val c = ctx ?: return
         airplane = readAirplane()

@@ -69,11 +69,9 @@ object LanguageUtils {
                 val parts = code.split("-", "_")
                 val loc =
                     if (parts.size > 1) {
-                        Locale(parts[0], parts[1].removePrefix("r"))
+                        Locale.forLanguageTag("${parts[0]}-${parts[1].removePrefix("r")}")
                     } else {
-                        Locale(
-                            parts[0],
-                        )
+                        Locale.forLanguageTag(parts[0])
                     }
                 val name = loc.displayLanguage.ifBlank { code }
                 val nativeName = loc.getDisplayLanguage(loc).ifBlank { name }

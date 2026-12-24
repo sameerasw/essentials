@@ -1817,7 +1817,6 @@ Cuando están ocultas, las notificaciones siguen llegando silenciosamente en la 
 El modo de bloqueo desactiva los métodos de desbloqueo débiles como el reconocimiento facial/de huella digital y requiere un patrón o PIN para desbloquear el teléfono de forma segura.
 
 Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</string>
-    <string name="island_enable_title">Habilitar Isla</string>
     <string name="island_show_timers_title">Temporizadores y cronometros</string>
     <string name="duo_action_horizontal_slide_sound_mode">Modo de sonido</string>
     <string name="island_show_network_title">Actividad de conexiones</string>
@@ -1853,7 +1852,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Isla expandida</string>
-    <string name="island_section_landscape">Horizontal y notch</string>
+    <string name="island_section_landscape">Horizontal</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Permitir uniones</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1961,7 +1960,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_navigation_expand_title">Expandir antes de una curva</string>
     <string name="island_navigation_peek_after_expand_title">Mantener de manera compacta</string>
     <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
-    <string name="island_secondary_bubble_title">Burbuja secundaria</string>
+    <string name="island_secondary_bubble_title">Burbujas secundarias</string>
     <string name="island_balance_compact_title">Isla compacta visualmente equilibrada</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Animación expresiva</string>
@@ -2507,7 +2506,6 @@ Esto le permite a Essentials automatizarse y reiniciar Shizuku en demanda cuando
     <string name="island_call_ring_shake_title">Agitar si esta sonando</string>
     <string name="island_time_leading_zero_title">Mostrar con 0</string>
     <string name="island_otp_bypass_filter_title">Mostrar codigo de cualquier app</string>
-    <string name="island_notif_filter_apps_desc">Solo mostrar notificaciones de las apps que selecciones</string>
     <string name="island_notif_hub_chat_pictures">Preferir imagenes del chat</string>
     <string name="island_sound_mode_vibrate_shake_title">Agitar si se cambia a Vibrar</string>
     <string name="island_alarm_options_title">Opciones de alarma</string>
@@ -2706,4 +2704,8 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Notch</string>
 </resources>

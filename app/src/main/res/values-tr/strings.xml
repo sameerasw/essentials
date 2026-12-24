@@ -1780,7 +1780,6 @@ Devam et düğmesi birkaç saniyeliğine devre dışı kalır; böylece karar ve
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="island_title">Ada</string>
     <string name="island_desc">Dinamik ada</string>
-    <string name="island_enable_title">Ada\'yı etkinleştir</string>
     <string name="island_enable_desc">Dinamik adayı göster</string>
     <string name="about_desc_aod_wallpaper">Ayarlanabilir opaklık, bulanıklık, vinyet ve siyah eşiği seçenekleriyle, Her Zaman Açık Ekran\'da saatin arkasında duvar kağıdınızı bir katman olarak gösterir. Ayrıca özel bir görsel seçebilir veya o sırada çalan müziğin albüm kapağını görüntüleyebilirsiniz.
 
@@ -1968,7 +1967,7 @@ Düğme yeniden eşleme bir ses seviyesi tuşu için uzun basma eylemi varsa, o 
     <string name="island_section_interactions">Etkileşimler</string>
     <string name="island_section_gestures">Etkileşimler</string>
     <string name="island_section_expanded">Genişletilmiş ada</string>
-    <string name="island_section_landscape">Yatay mod ve çentik</string>
+    <string name="island_section_landscape">Yatay mod</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Uygulama eklentilerine izin ver</string>
     <string name="island_attachments_info">Bağlı olan uygulamaların ekstra bilgisini bir şekil olarak genişletilmiş ada içerisinde gösterir. Bunu kapalı tutarak her uygulamadan gelen eklentiyi gizlersiniz. Ayrıca bunu sadece tek bir uygulamada ayarlamak için ada ayarlarından yapabilirsiniz.</string>
@@ -2142,7 +2141,6 @@ Bazı seçenekler Shizuku veya erişilebilirlik izni gerektirir ve sonuçlar cih
     <string name="island_notif_hub_desc">Durum çubuğu bildirim ikonlarını ada içine taşı</string>
     <string name="island_notif_filter_apps_title">Uygulamaları filtrele</string>
     <string name="island_notif_expand_apps_title">Her zaman genişletilecekler</string>
-    <string name="island_notif_filter_apps_desc">Sadece seçtiğin uygulamalardan gelen bildirimleri göster</string>
     <string name="island_notif_skip_silent_title">Sessiz bildirimleri atla</string>
     <string name="island_notif_show_time_title">Show time</string>
     <string name="island_time_ago_now">now</string>
@@ -2325,7 +2323,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_providers_title">Ada uygulamaları</string>
     <string name="duo_section_actions">Eylemler</string>
     <string name="island_gesture_visuals_hint">Ada üzerindeki ses seviyesi, parlaklık ve ses modu değişikliklerini görmek için Zaman ve pil özelliğini açın.</string>
-    <string name="island_secondary_bubble_title">İkincil baloncuk</string>
+    <string name="island_secondary_bubble_title">İkincil baloncuklar</string>
     <string name="island_navigation_hide_while_driving_title">Sürüşte gizle</string>
     <string name="island_action_open_label">Open Island</string>
     <string name="tile_accessibility">Accessibility</string>
@@ -2825,4 +2823,8 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Çentik</string>
 </resources>

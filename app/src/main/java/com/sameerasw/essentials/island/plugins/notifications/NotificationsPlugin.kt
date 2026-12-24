@@ -68,6 +68,10 @@ class NotificationsPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_NOTIF_FOLLOW_DND,
         SettingsRepository.KEY_ISLAND_NOTIF_FILTER_APPS,
         SettingsRepository.KEY_ISLAND_NOTIF_FILTER_APPS_LIST,
+        SettingsRepository.KEY_ISLAND_NOTIF_FILTER_MODE,
+        SettingsRepository.KEY_ISLAND_NOTIF_FILTER_CATEGORIES,
+        SettingsRepository.KEY_ISLAND_LIVE_UPDATES_FILTER_APPS,
+        SettingsRepository.KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS,
         SettingsRepository.KEY_ISLAND_SHOW_NOTIFICATIONS,
         SettingsRepository.KEY_ISLAND_NOTIF_HUB,
         SettingsRepository.KEY_ISLAND_NOTIF_HUB_ICONS,
@@ -545,8 +549,7 @@ class NotificationsPlugin : BaseIslandPlugin() {
         if (!includeSilent && alert.isSilent && settings.isIslandNotifSkipSilentEnabled() && (!forHub || (!alert.ongoing && !settings.isIslandNotifHubIncludeSilent()))) return false
         if (alert.blockedByDnd && settings.isIslandNotifFollowDndEnabled()) return false
         if (isOtp(alert) && settings.isIslandOtpBypassFilterEnabled()) return true
-        if (!settings.isIslandNotifFilterAppsEnabled()) return true
-        return settings.loadIslandNotifFilterApps().any { it.isEnabled && it.packageName == alert.packageName }
+        return settings.getIslandNotifFilter()?.allows(alert.packageName, alert.categoryId) != false
     }
 
     private fun otpCodeOf(alert: ActiveNotificationAlert) = alert.otpCode?.takeIf { settings.isIslandOtpEnabled() }

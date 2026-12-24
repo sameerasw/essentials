@@ -155,7 +155,7 @@ private fun softFlakeSprite(): ImageBitmap {
 @Suppress("DEPRECATION")
 private fun displayRotation(context: Context): Int =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-        context.display?.rotation
+        context.display.rotation
     } else {
         (context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager)?.defaultDisplay?.rotation
     } ?: Surface.ROTATION_0

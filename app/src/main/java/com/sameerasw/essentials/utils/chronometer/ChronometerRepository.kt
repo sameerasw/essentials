@@ -166,10 +166,12 @@ object ChronometerRepository {
     private fun isRecorderSession(sbn: StatusBarNotification): Boolean =
         sbn.packageName == RECORDER_PACKAGE && sbn.notification.channelId == RECORDER_CHANNEL && sbn.isOngoing
 
+    @Suppress("DEPRECATION")
     private fun isMotoScreenRecorder(sbn: StatusBarNotification): Boolean =
         sbn.packageName == SYSTEMUI_PACKAGE && sbn.notification.channelId == MOTO_RECORDER_CHANNEL && sbn.isOngoing &&
             (sbn.notification.bigContentView ?: sbn.notification.contentView) != null
 
+    @Suppress("DEPRECATION")
     private fun isDeskClockCustom(sbn: StatusBarNotification): Boolean =
         sbn.packageName == DESKCLOCK_PACKAGE &&
             (sbn.notification.bigContentView != null || sbn.notification.contentView != null)
@@ -313,6 +315,7 @@ object ChronometerRepository {
     }
 
     // Apps like Recorder put their buttons only in a custom RemoteViews layout; inflate it and reuse its click handlers.
+    @Suppress("DEPRECATION")
     private fun inflateCustom(context: Context, n: Notification): View? {
         val remote = n.bigContentView ?: n.contentView ?: return null
         if (Looper.myLooper() != Looper.getMainLooper()) return null

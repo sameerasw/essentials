@@ -1865,7 +1865,6 @@
     <string name="perm_bubbles_desc">Разрешить веб-просмотрам открываться в виде плавающих диалоговых окон над другими приложениями</string>
     <string name="perm_bubbles_instructions">Установить значение \"Все разговоры\" можно в настройках уведомлений приложения или через Shizuku / Root.</string>
     <string name="island_hide_on_shade_title">Скрыть когда статус бар раскрыт</string>
-    <string name="island_enable_title">Включить остров</string>
     <string name="island_show_calls_title">Звонки</string>
     <string name="island_devices_battery_section">Устройства</string>
     <string name="duo_action_horizontal_slide_sound_mode">Режим звука</string>
@@ -2021,7 +2020,7 @@
     <string name="island_neural_expressive_title">Анимация при расширении</string>
     <string name="island_neural_expressive_always_title">Всегда показывать при расширении</string>
     <string name="island_statusbar_aware_width_title">Ширина панели состояния </string>
-    <string name="island_secondary_bubble_title">Второй пузырёк</string>
+    <string name="island_secondary_bubble_title">Дополнительные пузырьки</string>
     <string name="island_max_items_title">Максимальное количество отображаемых предметов</string>
     <string name="duo_action_horizontal_slide_brightness">Яркость</string>
     <string name="island_keep_on_landscape_title">Показывать в горизонтальном режиме</string>
@@ -2170,7 +2169,6 @@
     <string name="island_notif_hub_desc">Замените значки уведомлений на панели статуса островом </string>
     <string name="island_notif_filter_apps_title">Фильтрация приложений </string>
     <string name="island_notif_expand_apps_title">Всегда разворачивать для</string>
-    <string name="island_notif_filter_apps_desc">Показ уведомлений только из приложений, которые вы выбираете </string>
     <string name="island_notif_skip_silent_title">Пропускать уведомления без звука</string>
     <string name="island_notif_show_time_title">Show time</string>
     <string name="island_time_ago_now">now</string>
@@ -2889,4 +2887,8 @@
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Чёлка</string>
 </resources>

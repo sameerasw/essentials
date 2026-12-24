@@ -1595,7 +1595,6 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="duo_desc">Isso não dobra </string>
     <string name="island_title">Ilha</string>
     <string name="island_desc">ilha dinâmica </string>
-    <string name="island_enable_title">ativar a ilha dinâmica</string>
     <string name="island_camera_position_title">Posição da câmera </string>
     <string name="island_camera_position_center">Centro</string>
     <string name="island_camera_position_left">esquerda</string>
@@ -1738,7 +1737,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Ilha expandida</string>
-    <string name="island_section_landscape">Paisagem e notch</string>
+    <string name="island_section_landscape">Paisagem</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -1941,7 +1940,7 @@ Ela também pode acionar o desbloqueio para você. É necessário fornecer a per
     <string name="island_hide_icons_title">Ocultar dinamicamente os ícones da barra de status</string>
     <string name="island_dynamic_hide_status_bar_title">Ocultar tudo quando expandido</string>
     <string name="island_keep_on_landscape_title">manter no modo paisagem</string>
-    <string name="island_secondary_bubble_title">bolha segundaria</string>
+    <string name="island_secondary_bubble_title">Bolhas secundárias</string>
     <string name="island_balance_compact_title">visual balanceado para um ilha compacto</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
@@ -2646,4 +2645,8 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Notch</string>
 </resources>

@@ -60,6 +60,7 @@ class RemoteSurfaceSession(
         hasSurface = false
     }
 
+    @Suppress("DEPRECATION")
     private fun attempt() {
         val view = target ?: return
         if (released) return

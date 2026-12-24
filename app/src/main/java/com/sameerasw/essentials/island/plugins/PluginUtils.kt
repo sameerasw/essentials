@@ -28,6 +28,7 @@ fun accentFrom(bitmap: Bitmap?): Int? {
     }
 }
 
+@Suppress("DEPRECATION")
 fun sendPendingIntent(context: Context, intent: PendingIntent?): Boolean {
     intent ?: return false
     return try {

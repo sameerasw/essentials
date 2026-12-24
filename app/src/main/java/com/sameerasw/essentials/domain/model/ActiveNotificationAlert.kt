@@ -37,5 +37,6 @@ data class ActiveNotificationAlert(
     val smallIcon: Bitmap? = null,
     val image: Bitmap? = null,
     val expandedText: String? = null,
+    val categoryId: String? = null,
 )
 

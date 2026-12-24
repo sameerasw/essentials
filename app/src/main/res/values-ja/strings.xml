@@ -1879,7 +1879,6 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="conscious_gate_feel_every_second_title">無駄にした時間を感じる</string>
     <string name="conscious_gate_preview_button">ゲート画面のプレビューを確認する</string>
     <string name="feat_aod_wallpaper_desc">オーバーレイを使用する</string>
-    <string name="island_enable_title">アイランドを有効にする</string>
     <string name="island_enable_desc">Dynamic Islandを表示する</string>
     <string name="island_max_width_title">最大幅</string>
     <string name="island_peek_width_title">ピークの幅</string>
@@ -1959,7 +1958,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="island_section_interactions">インタラクション</string>
     <string name="island_section_gestures">ジェスチャー</string>
     <string name="island_section_expanded">展開時の Island</string>
-    <string name="island_section_landscape">横画面とノッチ</string>
+    <string name="island_section_landscape">横画面</string>
     <string name="island_section_attachments">アタッチメント</string>
     <string name="island_attachments_title">アプリのアタッチメントを許可</string>
     <string name="island_attachments_info">接続されたアプリが、展開されたアイランドの下に添付された図形内に、メディアプレーヤーの下に同期された歌詞などの追加コンテンツを表示できるようにします。すべてのアプリの添付ファイルを非表示にするには、これをオフにします。また、アイランドオプションで個々のアプリの添付ファイルをオフにすることもできます。</string>
@@ -2365,7 +2364,7 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_progressive_blur_title">プログレッシブぼかしアニメーション</string>
     <string name="island_section_icon_color">アイコンの色</string>
     <string name="app_colors_custom">カスタム</string>
-    <string name="island_secondary_bubble_title">2つ目のバブル</string>
+    <string name="island_secondary_bubble_title">セカンダリバブル</string>
     <string name="island_section_hiding">非表示</string>
     <string name="island_hide_in_fullscreen_title">全画面で非表示にする</string>
     <string name="island_section_statusbar">ステータスバー</string>
@@ -2395,7 +2394,6 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="island_notif_peek_style_full">ワイド</string>
     <string name="island_notif_filter_apps_title">アプリを絞り込む</string>
     <string name="island_notif_expand_apps_title">常に展開するアプリ</string>
-    <string name="island_notif_filter_apps_desc">選択したアプリからの通知のみを表示</string>
     <string name="island_notif_section_sources">通知の絞り込み</string>
     <string name="island_notif_skip_silent_title">サイレント通知を無視</string>
     <string name="island_notif_show_time_title">Show time</string>
@@ -3154,4 +3152,8 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">ノッチ</string>
 </resources>

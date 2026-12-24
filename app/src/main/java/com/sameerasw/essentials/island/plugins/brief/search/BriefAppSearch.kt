@@ -244,6 +244,7 @@ internal fun BriefAppSearch(scope: IslandExpandedScope, morphModifier: Modifier,
             if (query.isEmpty()) {
                 TranslatableText(R.string.island_brief_app_search_hint, style = IslandTextStyles.body, maxLines = 1)
             }
+            @Suppress("DEPRECATION")
             BasicTextField(
                 value = query,
                 onValueChange = { query = it },

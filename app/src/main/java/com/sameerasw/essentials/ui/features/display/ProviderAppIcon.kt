@@ -22,7 +22,7 @@ fun ProviderAppIcon(packageName: String): (@Composable () -> Unit)? {
         Image(
             bitmap = icon,
             contentDescription = null,
-            modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)),
+            modifier = Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)),
         )
     }
 }

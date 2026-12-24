@@ -223,7 +223,7 @@ fun IslandSettingsUI(
         ) {
             IconToggleItem(
                 iconRes = R.drawable.rounded_notifications_unread_24,
-                title = stringResource(R.string.island_enable_title),
+                title = stringResource(R.string.island_title),
                 isChecked = viewModel.isIslandEnabled.value,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)
@@ -283,7 +283,7 @@ fun IslandSettingsUI(
             cornerRadius = 24.dp,
         ) {
             IconToggleItem(
-                iconRes = R.drawable.rounded_calendar_today_24,
+                iconRes = R.drawable.rounded_grid_view_24,
                 title = stringResource(R.string.island_brief_title),
                 description = stringResource(R.string.island_brief_desc),
                 isChecked = viewModel.isIslandBriefEnabled.value,
@@ -756,7 +756,10 @@ fun IslandSettingsUI(
     }
 
     if (showLiveUpdatesOptionsSheet) {
-        IslandLiveUpdatesOptionsBottomSheet(onDismissRequest = { showLiveUpdatesOptionsSheet = false })
+        IslandLiveUpdatesOptionsBottomSheet(
+            viewModel = viewModel,
+            onDismissRequest = { showLiveUpdatesOptionsSheet = false },
+        )
     }
 
     if (showSoundModeOptionsSheet) {

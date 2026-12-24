@@ -2392,7 +2392,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_section_interactions">Өзара әрекет</string>
     <string name="island_section_gestures">Қимылдар</string>
     <string name="island_section_expanded">Кеңейтілген арал</string>
-    <string name="island_section_landscape">Көлденең бағдар және ойық</string>
+    <string name="island_section_landscape">Көлденең бағдар</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -3645,7 +3645,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_title">Арал</string>
     <string name="island_desc">Динамикалық арал</string>
     <string name="about_desc_island_tile">Жылдам параметрлерден арал хабарландыру қабатын қосыңыз немесе өшіріңіз.</string>
-    <string name="island_enable_title">Аралды қосыңыз</string>
     <string name="island_enable_desc">Динамикалық аралды көрсету</string>
     <string name="island_section_position">Позиция және өлшемдер</string>
     <string name="island_section_placement">Орналасқан жері</string>
@@ -3657,7 +3656,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_section_hiding">Жасыру</string>
     <string name="island_section_statusbar">Күй тақтасы</string>
     <string name="island_hide_in_fullscreen_title">Толық экран режимінде жасыру</string>
-    <string name="island_secondary_bubble_title">Екінші көпіршік</string>
+    <string name="island_secondary_bubble_title">Екінші көпіршіктер</string>
     <string name="island_balance_compact_title">Ықшам аралдың визуалды теңгерімі</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_max_items_title">Көрсетілетін элементтердің ең көп саны</string>
@@ -4026,7 +4025,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_otp_show_message">Хабарды көрсету</string>
     <string name="island_otp_clip_label">Бір реттік код</string>
     <string name="island_otp_grant_title">Кодтарды оқуға рұқсат етіңіз</string>
-    <string name="island_notif_filter_apps_desc">Сіз таңдаған қолданбалардан ғана хабарландыруларды көрсетіңіз</string>
     <string name="island_notif_skip_silent_desc">Дыбыссыз келетін хабарландыруларды елемеңіз</string>
     <string name="island_notif_follow_dnd_title">Ұстаңыз: Мазаламаңыз</string>
     <string name="island_notif_follow_dnd_desc">Тыныштықты бұзбайтын хабарландыруларды жасырыңыз</string>
@@ -4483,4 +4481,8 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Ойық</string>
 </resources>

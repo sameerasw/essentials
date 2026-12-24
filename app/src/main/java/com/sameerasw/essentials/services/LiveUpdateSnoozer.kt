@@ -101,8 +101,13 @@ object LiveUpdateSnoozer {
             LiveUpdateOpSuppressor.suppress(listener)
             return
         }
+        mine.filterValues(listener::isFilteredLiveUpdate).keys.forEach { key ->
+            mine.remove(key)
+            misses.remove(key)
+            unsnooze(listener, key)
+        }
         val active = try {
-            listener.activeNotifications.orEmpty().filter { isLiveUpdate(it) }
+            listener.activeNotifications.orEmpty().filter { isLiveUpdate(it) && !listener.isFilteredLiveUpdate(it) }
         } catch (_: Exception) {
             emptyList()
         }
@@ -164,13 +169,15 @@ object LiveUpdateSnoozer {
         val keys = mine.keys.toList()
         mine.clear()
         misses.clear()
-        keys.forEach { key ->
-            try {
-                listener.snoozeNotification(key, UNSNOOZE_MS)
-                Log.d(TAG, "unsnoozed $key")
-            } catch (e: Exception) {
-                Log.e(TAG, "unsnooze failed for $key", e)
-            }
+        keys.forEach { unsnooze(listener, it) }
+    }
+
+    private fun unsnooze(listener: NotificationListener, key: String) {
+        try {
+            listener.snoozeNotification(key, UNSNOOZE_MS)
+            Log.d(TAG, "unsnoozed $key")
+        } catch (e: Exception) {
+            Log.e(TAG, "unsnooze failed for $key", e)
         }
     }
 

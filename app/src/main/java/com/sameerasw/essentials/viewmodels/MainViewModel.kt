@@ -61,6 +61,9 @@ import com.sameerasw.essentials.domain.modes.ModesController
 import com.sameerasw.essentials.domain.modes.ModesRepository
 import com.sameerasw.essentials.domain.model.AppIcon
 import com.sameerasw.essentials.domain.model.AppSelection
+import com.sameerasw.essentials.services.NotificationListener
+import com.sameerasw.essentials.domain.model.NotificationCategory
+import com.sameerasw.essentials.data.repository.NotificationCategoryStore
 import com.sameerasw.essentials.domain.model.BackGestureAppConfig
 import com.sameerasw.essentials.domain.model.AppStandbyInfo
 import com.sameerasw.essentials.domain.model.DnsPreset
@@ -90,6 +93,7 @@ import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
 import com.sameerasw.essentials.services.receivers.SecurityDeviceAdminReceiver
 import com.sameerasw.essentials.services.receivers.SecurityReceiver
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
+import com.sameerasw.essentials.ui.activities.PixelSearchbarTapActivity
 import com.sameerasw.essentials.utils.AppIconUtil
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.DeviceUtils
@@ -286,6 +290,7 @@ class MainViewModel : ViewModel() {
     val isIslandBackdropBlur = mutableStateOf(false)
     val islandBackdropBlurRadius = mutableFloatStateOf(40f)
     val isIslandProgressiveBlur = mutableStateOf(true)
+    val isIslandMotionBlur = mutableStateOf(false)
     val isIslandStatusBarAwareWidth = mutableStateOf(false)
     val isIslandStatusBarIgnoreNotifications = mutableStateOf(true)
     val isDebugUiMarginOverlay = mutableStateOf(false)
@@ -310,6 +315,7 @@ class MainViewModel : ViewModel() {
     val isIslandShowTimers = mutableStateOf(true)
     val isIslandTimersShowScreenRecorder = mutableStateOf(true)
     val isIslandTimersFilterApps = mutableStateOf(false)
+    val isIslandLiveUpdatesFilterApps = mutableStateOf(false)
     val isIslandShowNetwork = mutableStateOf(true)
     val isIslandShowSignal = mutableStateOf(false)
     val isIslandShowSoundMode = mutableStateOf(true)
@@ -366,6 +372,7 @@ class MainViewModel : ViewModel() {
     val isIslandNotifShowTime = mutableStateOf(true)
     val isIslandNotifFollowDnd = mutableStateOf(true)
     val isIslandNotifFilterApps = mutableStateOf(false)
+    val islandNotifFilterMode = mutableStateOf(SettingsRepository.ISLAND_NOTIF_FILTER_MODE_INCLUDE)
     val isIslandShowNotifications = mutableStateOf(true)
     val isIslandNotifHub = mutableStateOf(false)
     val islandNotifHubIcons = mutableIntStateOf(0)
@@ -1106,6 +1113,9 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_ISLAND_NOTIF_FILTER_APPS ->
                         isIslandNotifFilterApps.value = settingsRepository.isIslandNotifFilterAppsEnabled()
+
+                    SettingsRepository.KEY_ISLAND_NOTIF_FILTER_MODE ->
+                        islandNotifFilterMode.value = settingsRepository.getIslandNotifFilterMode()
 
                     SettingsRepository.KEY_ISLAND_SHOW_NOTIFICATIONS ->
                         isIslandShowNotifications.value = settingsRepository.isIslandShowNotificationsEnabled()
@@ -2655,6 +2665,7 @@ class MainViewModel : ViewModel() {
         isIslandBackdropBlur.value = settingsRepository.isIslandBackdropBlurEnabled()
         islandBackdropBlurRadius.floatValue = settingsRepository.getIslandBackdropBlurRadius()
         isIslandProgressiveBlur.value = settingsRepository.isIslandProgressiveBlurEnabled()
+        isIslandMotionBlur.value = settingsRepository.isIslandMotionBlurEnabled()
         isIslandStatusBarAwareWidth.value = settingsRepository.isIslandStatusBarAwareWidthEnabled()
         isIslandStatusBarIgnoreNotifications.value = settingsRepository.isIslandStatusBarIgnoreNotificationsEnabled()
         isDebugUiMarginOverlay.value = settingsRepository.isDebugUiMarginOverlayEnabled()
@@ -2679,6 +2690,7 @@ class MainViewModel : ViewModel() {
         isIslandShowTimers.value = settingsRepository.isIslandShowTimersEnabled()
         isIslandTimersShowScreenRecorder.value = settingsRepository.isIslandTimersShowScreenRecorderEnabled()
         isIslandTimersFilterApps.value = settingsRepository.isIslandTimersFilterAppsEnabled()
+        isIslandLiveUpdatesFilterApps.value = settingsRepository.isIslandLiveUpdatesFilterAppsEnabled()
         isIslandShowNetwork.value = settingsRepository.isIslandShowNetworkEnabled()
         isIslandShowSignal.value = settingsRepository.isIslandShowSignalEnabled()
         isIslandShowSoundMode.value = settingsRepository.isIslandShowSoundModeEnabled()
@@ -2750,6 +2762,7 @@ class MainViewModel : ViewModel() {
         isIslandNotifShowTime.value = settingsRepository.isIslandNotifShowTimeEnabled()
         isIslandNotifFollowDnd.value = settingsRepository.isIslandNotifFollowDndEnabled()
         isIslandNotifFilterApps.value = settingsRepository.isIslandNotifFilterAppsEnabled()
+        islandNotifFilterMode.value = settingsRepository.getIslandNotifFilterMode()
         isIslandShowNotifications.value = settingsRepository.isIslandShowNotificationsEnabled()
         isIslandNotifHub.value = settingsRepository.isIslandNotifHubEnabled()
         islandNotifHubIcons.intValue = settingsRepository.getIslandNotifHubIcons()
@@ -4680,9 +4693,29 @@ class MainViewModel : ViewModel() {
         context: Context,
         enabled: Boolean,
     ) {
-        val value = if (enabled) "com.sameerasw.essentials" else null
-        val key = "selected_search_engine"
+        writeSecureString(
+            context,
+            "selected_search_engine",
+            if (enabled) "com.sameerasw.essentials" else null,
+        )
 
+        val globalSearchKey = "search_global_search_activity"
+        val tapActivity = ComponentName(context, PixelSearchbarTapActivity::class.java)
+        if (enabled) {
+            writeSecureString(context, globalSearchKey, tapActivity.flattenToString())
+        } else {
+            val current = Settings.Secure.getString(context.contentResolver, globalSearchKey)
+            if (current != null && ComponentName.unflattenFromString(current) == tapActivity) {
+                writeSecureString(context, globalSearchKey, null)
+            }
+        }
+    }
+
+    private fun writeSecureString(
+        context: Context,
+        key: String,
+        value: String?,
+    ) {
         var success = false
         if (PermissionUtils.canWriteSecureSettings(context)) {
             try {
@@ -4694,8 +4727,8 @@ class MainViewModel : ViewModel() {
 
         if (!success) {
             val command =
-                if (enabled) {
-                    "settings put secure $key com.sameerasw.essentials"
+                if (value != null) {
+                    "settings put secure $key $value"
                 } else {
                     "settings delete secure $key"
                 }
@@ -6186,6 +6219,21 @@ class MainViewModel : ViewModel() {
         settingsRepository.updateIslandTimersAppSelection(packageName, enabled)
     }
 
+    fun setIslandLiveUpdatesFilterApps(enabled: Boolean) {
+        isIslandLiveUpdatesFilterApps.value = enabled
+        settingsRepository.setIslandLiveUpdatesFilterAppsEnabled(enabled)
+    }
+
+    fun loadIslandLiveUpdatesSelectedApps(): List<AppSelection> = settingsRepository.loadIslandLiveUpdatesSelectedApps()
+
+    fun saveIslandLiveUpdatesSelectedApps(apps: List<AppSelection>) {
+        settingsRepository.saveIslandLiveUpdatesSelectedApps(apps)
+    }
+
+    fun updateIslandLiveUpdatesApp(packageName: String, enabled: Boolean) {
+        settingsRepository.updateIslandLiveUpdatesAppSelection(packageName, enabled)
+    }
+
     fun setIslandShowCalls(enabled: Boolean) {
         isIslandShowCalls.value = enabled
         settingsRepository.setIslandShowCallsEnabled(enabled)
@@ -6316,6 +6364,11 @@ class MainViewModel : ViewModel() {
     fun setIslandNeuralExpressiveAlways(enabled: Boolean) {
         isIslandNeuralExpressiveAlways.value = enabled
         settingsRepository.setIslandNeuralExpressiveAlwaysEnabled(enabled)
+    }
+
+    fun setIslandMotionBlur(enabled: Boolean) {
+        isIslandMotionBlur.value = enabled
+        settingsRepository.setIslandMotionBlurEnabled(enabled)
     }
 
     fun setIslandProgressiveBlur(enabled: Boolean) {
@@ -6678,6 +6731,22 @@ class MainViewModel : ViewModel() {
 
     fun updateIslandNotifFilterApp(packageName: String, enabled: Boolean) {
         settingsRepository.updateIslandNotifFilterAppSelection(packageName, enabled)
+    }
+
+    fun setIslandNotifFilterMode(mode: String) {
+        islandNotifFilterMode.value = mode
+        settingsRepository.setIslandNotifFilterMode(mode)
+    }
+
+    fun loadIslandNotifFilterCategories(): Map<String, Map<String, Boolean>> = settingsRepository.getIslandNotifFilterCategories()
+
+    fun saveIslandNotifFilterCategories(categories: Map<String, Map<String, Boolean>>) = settingsRepository.setIslandNotifFilterCategories(categories)
+
+    fun loadNotificationCategories(context: Context, packageNames: List<String>): Map<String, List<NotificationCategory>> {
+        val listed = NotificationListener.instance?.categoriesOf(packageNames).orEmpty()
+        return packageNames.associateWith { name ->
+            (listed[name].orEmpty() + NotificationCategoryStore.of(context, name)).distinctBy { it.id }.sortedBy { it.name.lowercase() }
+        }.filterValues { it.isNotEmpty() }
     }
 
     fun setIslandTapToOpenExpanded(enabled: Boolean) {

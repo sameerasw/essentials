@@ -90,6 +90,7 @@ import com.sameerasw.essentials.island.state.CameraGeometry
 import com.sameerasw.essentials.island.state.Cancellable
 import com.sameerasw.essentials.island.state.CompactCellWidths
 import com.sameerasw.essentials.island.state.CompactSideLimits
+import com.sameerasw.essentials.island.state.CompactWidthFit
 import com.sameerasw.essentials.island.state.DelayScheduler
 import com.sameerasw.essentials.island.state.IslandController
 import com.sameerasw.essentials.island.state.IslandStillness
@@ -1046,6 +1047,7 @@ class IslandCoordinator(
             backdropBlur = transparent && settings.isIslandBackdropBlurEnabled(),
             backdropBlurRadius = settings.getIslandBackdropBlurRadius().coerceIn(5f, 120f).dp,
             transparencyIntensity = settings.getIslandTransparencyIntensity().coerceIn(0.25f, 5f),
+            motionBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !powerSaving && settings.isIslandMotionBlurEnabled(),
             progressiveBlur = transparent && !powerSaving && settings.isIslandProgressiveBlurEnabled(),
             maxExpandedHeight = if (isLandscape) ((geo.screenHeight - geo.surfaceTop) / density - 12f).dp else Dp.Unspecified,
             outlineColor = if (settings.isIslandBorderOutlineEnabled()) {
@@ -1215,30 +1217,17 @@ class IslandCoordinator(
     private fun fitsCompactWidth(before: List<String>, after: List<String>, leftHub: Float, rightHub: Float, growing: Boolean): Int? {
         val geo = geometry ?: return 0
         val density = service.resources.displayMetrics.density
-        val cell = geo.contentSize.toInt()
-        val spacing = geo.contentGap.toInt()
-        val inset = geo.edgeInset.toInt()
-        fun need(keys: List<String>, hub: Float): Int =
-            if (keys.isEmpty() && hub <= 0f) 0 else keys.sumOf { CompactCellWidths.get(it) ?: cell } + spacing * keys.size + inset +
-                if (hub > 0f) (geo.compactHeight * hub).roundToInt() + spacing else 0
         val slack = if (growing) (GROW_SLACK_DP * density).toInt() else 0
         val (leftRoom, rightRoom) = sideRooms()
-        val left = if (leftRoom == Int.MAX_VALUE) leftRoom else leftRoom - slack
-        val right = if (rightRoom == Int.MAX_VALUE) rightRoom else rightRoom - slack
-        val needLeft = need(before, leftHub)
-        val needRight = need(after, rightHub)
-        if (needLeft > left || needRight > right) return null
-        val symmetric = geo.anchor == CameraAnchor.Center && leftHub > 0f && rightHub > 0f &&
-            settings.isIslandSecondaryBubbleEnabled() && settings.isIslandSecondaryBubbleSplitEnabled()
-        if (symmetric) {
-            val bodyLeft = need(before, 0f)
-            val bodyRight = need(after, 0f)
-            val body = maxOf(bodyLeft, bodyRight)
-            if (body + (needLeft - bodyLeft) > left || body + (needRight - bodyRight) > right) return null
-        }
-        val mirrored = geo.anchor == CameraAnchor.Center && leftHub <= 0f && rightHub <= 0f && settings.isIslandBalanceCompactEnabled()
-        if (mirrored && maxOf(needLeft, needRight) > minOf(left, right)) return null
-        return maxOf(needLeft, needRight)
+        return CompactWidthFit(
+            leftRoom = if (leftRoom == Int.MAX_VALUE) leftRoom else leftRoom - slack,
+            rightRoom = if (rightRoom == Int.MAX_VALUE) rightRoom else rightRoom - slack,
+            cell = geo.contentSize.toInt(),
+            spacing = geo.contentGap.toInt(),
+            inset = geo.edgeInset.toInt(),
+            bubbleHeight = geo.compactHeight,
+            mirrored = geo.anchor == CameraAnchor.Center && settings.isIslandBalanceCompactEnabled(),
+        ).measure(before, after, leftHub, rightHub, CompactCellWidths::get)
     }
 
     private var lastContentSuppressed = false
@@ -1429,6 +1418,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_BACKDROP_BLUR,
             SettingsRepository.KEY_ISLAND_BACKDROP_BLUR_RADIUS,
             SettingsRepository.KEY_ISLAND_PROGRESSIVE_BLUR,
+            SettingsRepository.KEY_ISLAND_MOTION_BLUR,
             SettingsRepository.KEY_ISLAND_SHOW_GLOW,
             SettingsRepository.KEY_ISLAND_GLOW_INTENSITY,
             SettingsRepository.KEY_ISLAND_GLOW_SIZE,

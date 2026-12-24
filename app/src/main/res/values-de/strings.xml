@@ -1929,7 +1929,6 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="duo_battery_percentage_only_colored_desc">Prozent nur beim Laden, im Energiesparmodus oder bei niedrigem Akkustand anzeigen</string>
     <string name="island_title">Insel</string>
     <string name="island_desc">Dynamische Insel</string>
-    <string name="island_enable_title">Aktiviere Insel</string>
     <string name="island_enable_desc">Dynamische Insel anzeigen</string>
     <string name="island_max_width_title">Maximale Breite</string>
     <string name="island_peek_width_title">Peek width</string>
@@ -2051,7 +2050,7 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
-    <string name="island_secondary_bubble_title">Sekundäre Blase</string>
+    <string name="island_secondary_bubble_title">Sekundäre Blasen</string>
     <string name="island_balance_compact_title">Visuell ausgewogene, kompakte Insel</string>
     <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
     <string name="island_neural_expressive_title">Neuronale ausdrucksstarke erweiterte Animationen</string>
@@ -2078,7 +2077,6 @@ Eingeschränkt – Niedrigste Priorität (Android 12+); etwa einmal täglich geb
     <string name="island_notif_show_title">Benachrichtigungen anzeigen</string>
     <string name="island_notif_filter_apps_title">Apps filtern</string>
     <string name="island_notif_expand_apps_title">Immer ausklappen für</string>
-    <string name="island_notif_filter_apps_desc">Nur Benachrichtigungen von ausgewählten Apps anzeigen</string>
     <string name="island_notif_skip_silent_title">Stumme Benachrichtigungen überspringen</string>
     <string name="island_notif_show_time_title">Show time</string>
     <string name="island_time_ago_now">now</string>
@@ -2210,7 +2208,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_section_interactions">Interaktionen</string>
     <string name="island_section_gestures">Gesten</string>
     <string name="island_section_expanded">Erweiterte Insel</string>
-    <string name="island_section_landscape">Querformat </string>
+    <string name="island_section_landscape">Querformat</string>
     <string name="island_section_attachments">Anhänge</string>
     <string name="island_attachments_title">App-Anhänge zulassen</string>
     <string name="island_attachments_info">Verknüpfte Apps können so zusätzliche Inhalte in einem separaten Bereich unterhalb der erweiterten Insel anzeigen, beispielsweise synchronisierte Liedtexte unter dem Mediaplayer. Deaktiviere diese Option, um die angezeigten Inhalte für alle Apps auszublenden. Du kannst die Anzeige auch für einzelne Apps in den Insel-Einstellungen deaktivieren.</string>
@@ -2859,4 +2857,8 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Notch</string>
 </resources>

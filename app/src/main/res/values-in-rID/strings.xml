@@ -1959,7 +1959,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_section_interactions">Interaksi</string>
     <string name="island_section_gestures">Gestur</string>
     <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape and Notch</string>
+    <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -2156,7 +2156,6 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="feat_power_saving_title">Hemat daya</string>
     <string name="feat_power_saving_desc">Konfigurasi kebijakan hemat daya</string>
     <string name="label_apply_after_reboot">Atur setelah reboot</string>
-    <string name="island_enable_title">Aktifkan Island</string>
     <string name="island_section_placement">Penempatan</string>
     <string name="island_section_visuals">Tampilan</string>
     <string name="island_section_behavior">Perilaku</string>
@@ -2268,7 +2267,7 @@ polodarb/Flashlight-Tiramisu</string>
     <string name="island_show_when_unlocked">Terbuka</string>
     <string name="island_show_when_screen_on">Layar menyala</string>
     <string name="island_show_when_always">Selalu</string>
-    <string name="island_secondary_bubble_title">Bubble kedua</string>
+    <string name="island_secondary_bubble_title">Bubble sekunder</string>
     <string name="island_secondary_bubble_side_title">Penempatan bubble kedua</string>
     <string name="island_move_live_activities_title">Move live activities to %1$s</string>
     <string name="island_move_live_activities_search_title">Move live activities to side</string>
@@ -2566,4 +2565,8 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Notch</string>
 </resources>

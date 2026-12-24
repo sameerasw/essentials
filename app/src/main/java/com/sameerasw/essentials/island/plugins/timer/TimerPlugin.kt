@@ -230,7 +230,7 @@ class TimerPlugin : BaseIslandPlugin() {
             placement = CompactPlacement.Dynamic,
             compact = listOf(
                 CompactCell("$key.icon") {
-                    TimerGlyph(entry, icon, 18.dp, if (entry.running) islandAccent() else Color.White.copy(alpha = 0.6f))
+                    TimerGlyph(entry, icon, 18.dp, if (entry.running) islandAccent() else islandAccent().copy(alpha = 0.6f))
                 },
                 CompactCell("$key.time", edgePadded = true) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

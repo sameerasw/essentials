@@ -1978,7 +1978,6 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="island_like_while_playing_title">Yêu thích nhạc khi đang phát</string>
     <string name="duo_action_horizontal_slide_track">Đổi bài hát</string>
     <string name="duo_action_horizontal_slide_track_desc">Chỉ hoạt động khi đang phát nhạc</string>
-    <string name="island_enable_title">Bật Island</string>
     <string name="feat_aod_wallpaper_desc">Sử dụng lớp phủ</string>
     <string name="feat_aod_wallpaper_disable_on_dnd">Vô hiệu hóa khi ở chế độ Không làm phiền (DND)</string>
     <string name="setting_show_legacy_features_title">Hiển thị các tính năng cũ</string>
@@ -2093,7 +2092,7 @@ Cần có quyền truy cập trợ năng để hiển thị lớp phủ và cầ
     <string name="island_section_interactions">Interactions</string>
     <string name="island_section_gestures">Gestures</string>
     <string name="island_section_expanded">Expanded island</string>
-    <string name="island_section_landscape">Landscape and Notch</string>
+    <string name="island_section_landscape">Landscape</string>
     <string name="island_section_attachments">Attachments</string>
     <string name="island_attachments_title">Allow app attachments</string>
     <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
@@ -2285,7 +2284,6 @@ Tính năng này chỉ được dùng cho trình khởi chạy và không phải
     <string name="island_notif_skip_silent_desc">Bỏ qua các thông báo không phát ra âm thanh</string>
     <string name="island_notif_filter_apps_title">Lọc ứng dụng</string>
     <string name="island_notif_expand_apps_title">Luôn mở rộng cho</string>
-    <string name="island_notif_filter_apps_desc">Chỉ hiển thị thông báo từ các ứng dụng bạn chọn</string>
     <string name="island_notif_queue_desc">Hiển thị các bản xem trước thông báo so le</string>
     <string name="island_otp_enabled_title">Phát hiện mã OTP</string>
     <string name="island_otp_tap_to_copy_title">Nhấn để sao chép</string>
@@ -2855,4 +2853,8 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_section_notch">Tai thỏ</string>
 </resources>

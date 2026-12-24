@@ -1643,7 +1643,6 @@
     <string name="duo_action_swipe_down_title">Trascina in basso</string>
     <string name="duo_action_horizontal_slide_title">Trascina in orizzontale</string>
     <string name="island_desc">Isola dinamica</string>
-    <string name="island_enable_title">Abilita Island</string>
     <string name="island_section_placement">Posizionamento</string>
     <string name="island_section_visuals">Aspetto</string>
     <string name="island_section_duration">Durata</string>
@@ -2314,4 +2313,9 @@
     <string name="island_bridge_approve_title">Let Island use Essentials?</string>
     <string name="island_bridge_approve_message">Island will be able to:\n\n• Hide status bar icons and notification banners\n• Change brightness and sound mode\n• Unfreeze apps and open them as bubbles\n• Run your island long press action\n• Read your Bluetooth devices, active mode, hotspot, VPN app and island settings\n\nThe island in Essentials stays off while the Island app is running.</string>
     <string name="island_provider_essentials_description">Shows Conscious gate, Caffeinate and your trips on your island.</string>
+    <string name="island_notif_filter_mode_include">Only selected</string>
+    <string name="island_notif_filter_mode_skip">Skip selected</string>
+    <string name="action_show_categories">Show categories</string>
+    <string name="island_secondary_bubble_title">Secondary bubbles</string>
+    <string name="island_section_notch">Notch</string>
 </resources>

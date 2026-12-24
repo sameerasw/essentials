@@ -78,6 +78,8 @@ object IslandMotion {
     fun <T> contentIn(): FiniteAnimationSpec<T> = motionTween(durationMillis = 220, delayMillis = 40)
     fun <T> contentOut(): FiniteAnimationSpec<T> = motionTween(durationMillis = 120)
 
+    fun contentBlur(): FiniteAnimationSpec<Float> = motionTween(durationMillis = 230)
+
     const val CONTENT_SCALE = 0.06f
     fun contentSpring(): FiniteAnimationSpec<Float> = motionSpring(0.9f, 300f)
 

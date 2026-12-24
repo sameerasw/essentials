@@ -19,6 +19,7 @@ import com.sameerasw.essentials.liveupdates.LiveUpdatesNotifier
 import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
 
 data class WhatsNewItem(
@@ -77,8 +78,8 @@ object WhatsNewRegistry {
                     WhatsNewItem("Island", "island_show_in_bubble"),
                     WhatsNewItem("Island", "island_brief_only"),
                     WhatsNewItem(ISLAND_PLACEMENT_FEATURE_ID, "island_carousel_scale"),
-                    WhatsNewItem(ISLAND_PLACEMENT_FEATURE_ID, "island_move_live_activities"),
-                    WhatsNewItem(ISLAND_PLACEMENT_FEATURE_ID, "island_live_order_picker"),
+                    WhatsNewItem(ISLAND_SECONDARY_BUBBLES_FEATURE_ID, "island_move_live_activities"),
+                    WhatsNewItem(ISLAND_SECONDARY_BUBBLES_FEATURE_ID, "island_live_order_picker"),
                     WhatsNewItem(ISLAND_VISUALS_FEATURE_ID, "island_shadow"),
                     WhatsNewItem(ISLAND_INTERACTIONS_FEATURE_ID, "island_swipe_switch_bubbles"),
                     WhatsNewItem(ISLAND_INTERACTIONS_FEATURE_ID, "island_always_gestures_portrait_only"),
