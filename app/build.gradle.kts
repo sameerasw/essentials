@@ -127,7 +127,7 @@ android {
         versionCode = 81
         versionName = "23.3-beta.1"
 
-        val whatsNewCounter = 11
+        val whatsNewCounter = 12
         buildConfigField("int", "WHATS_NEW_COUNTER", whatsNewCounter.toString())
         buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "10")
         buildConfigField("boolean", "DEV_BUILD", "false")
