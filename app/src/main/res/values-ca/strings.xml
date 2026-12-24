@@ -2164,4 +2164,7 @@
     <string name="island_testing_play_store">Play Store</string>
     <string name="island_testing_step_web">Or join on the web</string>
     <string name="island_testing_web">Open</string>
+    <string name="action_reinstall">Re-install</string>
+    <string name="action_change_flavor_now">Change flavor now</string>
+    <string name="flavor_change_title">Change flavor</string>
 </resources>

@@ -222,6 +222,7 @@ class AppUpdatesActivity : AppCompatActivity() {
                                 ),
                             isChecking = isNotesLoading,
                             onDismissRequest = { repoToShowReleaseNotesFullName = null },
+                            isEssentials = false,
                         )
                     } else {
                         repoToShowReleaseNotesFullName = null

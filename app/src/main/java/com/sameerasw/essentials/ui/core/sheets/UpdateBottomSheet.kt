@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.ui.core.sheets
 
+import com.sameerasw.essentials.domain.model.UpdateAction
 import com.sameerasw.essentials.domain.model.ReleaseAssets
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -79,6 +80,7 @@ fun UpdateBottomSheet(
     updateInfo: UpdateInfo?,
     isChecking: Boolean,
     onDismissRequest: () -> Unit,
+    isEssentials: Boolean = true,
     footer: (@Composable () -> Unit)? = null,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -128,6 +130,8 @@ fun UpdateBottomSheet(
                 var actionHeight by remember { mutableIntStateOf(0) }
                 val actionPadding = with(LocalDensity.current) { actionHeight.toDp() }
 
+                val isNew = updateInfo.isUpdateAvailable || updateInfo.isFlavorSwitch
+
                 Column(
                     modifier =
                         Modifier
@@ -141,17 +145,19 @@ fun UpdateBottomSheet(
                     Icon(
                         painter =
                             painterResource(
-                                id = if (updateInfo.isUpdateAvailable) R.drawable.rounded_mobile_arrow_down_24 else R.drawable.rounded_mobile_check_24,
+                                id = if (isNew) R.drawable.rounded_mobile_arrow_down_24 else R.drawable.rounded_mobile_check_24,
                             ),
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
-                        tint = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                        tint = if (isNew) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
                     )
 
                     Text(
                         text =
                             if (updateInfo.isUpdateAvailable) {
                                 stringResource(R.string.update_available_title)
+                            } else if (updateInfo.isFlavorSwitch) {
+                                stringResource(R.string.flavor_change_title)
                             } else {
                                 stringResource(
                                     R.string.status_up_to_date,
@@ -287,7 +293,7 @@ fun UpdateBottomSheet(
                     if (footer != null) {
                         footer()
                     } else {
-                        AppDownloadAction(updateInfo)
+                        AppDownloadAction(updateInfo, isEssentials)
                     }
                 }
             }
@@ -297,12 +303,14 @@ fun UpdateBottomSheet(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun AppDownloadAction(updateInfo: UpdateInfo) {
+private fun AppDownloadAction(updateInfo: UpdateInfo, isEssentials: Boolean) {
     val context = LocalContext.current
     val view = LocalView.current
     val downloadProgress by ApkDownload.progress.collectAsState()
 
-    if (!(updateInfo.isUpdateAvailable || AppVersion.alwaysOfferDownload) || updateInfo.downloadUrl.isEmpty()) return
+    val action = updateInfo.action ?: return
+    // Tracked apps may not be installed, so only Essentials itself offers a re-install
+    if (!isEssentials && !updateInfo.isUpdateAvailable && !AppVersion.alwaysOfferDownload) return
 
     val progress = downloadProgress
     if (progress != null) {
@@ -339,7 +347,13 @@ private fun AppDownloadAction(updateInfo: UpdateInfo) {
                 modifier = Modifier.size(20.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
-            TranslatableText(R.string.action_install_update)
+            TranslatableText(
+                when {
+                    !isEssentials || action == UpdateAction.INSTALL -> R.string.action_install_update
+                    action == UpdateAction.CHANGE_FLAVOR -> R.string.action_change_flavor_now
+                    else -> R.string.action_reinstall
+                },
+            )
         }
     }
 }

@@ -3078,7 +3078,7 @@ class MainViewModel : ViewModel() {
     }
 
     val isFlavorSwitchMissing: Boolean
-        get() = isFullFlavor.value != BuildConfig.BUILT_IN_ISLAND && !isCheckingUpdate.value && !isUpdateAvailable.value
+        get() = isFullFlavor.value != BuildConfig.BUILT_IN_ISLAND && !isCheckingUpdate.value && updateInfo.value?.isFlavorSwitch != true
 
     fun setFullFlavor(full: Boolean, context: Context) {
         if (isFullFlavor.value == full) return

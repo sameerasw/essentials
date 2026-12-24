@@ -31,11 +31,9 @@ class UpdateRepository {
         withContext(Dispatchers.IO) {
             val full = SettingsRepository(context).isFullFlavorChosen()
             val latest = latestOf(context, full, isPreReleaseCheckEnabled, currentVersion)
-            if (full == BuildConfig.BUILT_IN_ISLAND) return@withContext latest
-            // Android can't install an older version, so switching needs the same or a newer one
-            val installable = latest?.takeIf { it.downloadUrl.isNotEmpty() && !AppVersion.isNewer(it.versionName, currentVersion) }
-                ?: releaseOf(currentVersion, ReleaseAssets.forFlavor(full))?.takeIf { it.downloadUrl.isNotEmpty() }
-            installable?.copy(isUpdateAvailable = true) ?: latest?.copy(isUpdateAvailable = false)
+            UpdateInfo.offer(latest, currentVersion, isFlavorSwitch = full != BuildConfig.BUILT_IN_ISLAND) {
+                releaseOf(currentVersion, ReleaseAssets.forFlavor(full))
+            }
         }
 
     private suspend fun latestOf(
