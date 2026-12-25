@@ -76,7 +76,7 @@ object SharedSettingSchema {
 
     private val duoToggles =
         listOf(
-            "island_combined", "tap_for_brief", "hide_on_shade", "show_when_island_dismissed", "keep_in_fullscreen",
+            "island_combined", "match_outline_colors", "tap_for_brief", "hide_on_shade", "show_when_island_dismissed", "keep_in_fullscreen",
             "disable_interactions_in_fullscreen", "use_auto_detect", "orientation_profiles", "hide_portrait",
             "hide_landscape", "outline_enabled", "shadow", "show_battery", "show_battery_percentage",
             "battery_percentage_only_colored", "battery_charging_color_enabled", "battery_charging_animation_loop",
