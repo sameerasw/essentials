@@ -540,7 +540,6 @@ class ScreenOffAccessibilityService :
                             statusGlanceHandler.onScreenOn()
                             faceUnlockBrightnessHandler.onScreenOn()
                             lockscreenShortcutsHandler.onScreenOn()
-                            islandOverlayHandler?.updateState()
                             freezeHandler.removeCallbacks(freezeRunnable)
                             updateInputEventListener()
                             updateOmniOverlay()
@@ -580,7 +579,6 @@ class ScreenOffAccessibilityService :
                             statusGlanceHandler.onUserPresent()
                             lockscreenShortcutsHandler.onUserPresent()
                             duoOverlayHandler?.onUserPresent()
-                            islandOverlayHandler?.updateState()
                             val prefs = getSharedPreferences("essentials_prefs", MODE_PRIVATE)
                             if (prefs.getBoolean("pocket_mode_lock_screen_only", false)) {
                                 pocketModeHandler.onScreenOff() // cancel pending timer + remove overlay
