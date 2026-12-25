@@ -105,7 +105,7 @@ object DeepLinks {
         } else if (DIYTabs.entries.any { "tab_" + it.name.lowercase() == featureId }) {
             build(DIYTabs.entries.first { "tab_" + it.name.lowercase() == featureId })
         } else {
-            webUrl(listOfNotNull(slug(featureId), settingKey))
+            webUrl(listOf(slug(featureId)) + settingKey?.split('/')?.filter { it.isNotEmpty() }.orEmpty())
         }
 
     fun build(tab: DIYTabs): String = webUrl(listOf(TAB_SEGMENT, tabSlug(tab)))
@@ -175,7 +175,7 @@ object DeepLinks {
 
         val featureId = findFeatureId(first) ?: return null
         val moved = second?.takeIf { featureId == ISLAND_PLACEMENT_FEATURE_ID }?.let(movedFromPlacement::get)
-        return DeepLinkTarget.Feature(moved ?: featureId, second)
+        return DeepLinkTarget.Feature(moved ?: featureId, path.drop(1).joinToString("/").ifEmpty { null })
     }
 
     fun findFeatureId(segment: String): String? {
