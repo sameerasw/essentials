@@ -107,6 +107,14 @@ class AppFlowHandler(
         settingsRepository.registerOnSharedPreferenceChangeListener(backGestureConfigsListener)
     }
 
+    fun destroy() {
+        try {
+            context.unregisterReceiver(shutUpReceiver)
+        } catch (_: Exception) {
+        }
+        settingsRepository.unregisterOnSharedPreferenceChangeListener(backGestureConfigsListener)
+    }
+
     // App Lock State
     private var lockingPackage: String? = null
     private var lastLockRequestTime: Long = 0

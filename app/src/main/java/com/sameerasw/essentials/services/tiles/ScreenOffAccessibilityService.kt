@@ -769,6 +769,7 @@ class ScreenOffAccessibilityService :
         volumeStepsHandler.stop()
         AppVolumeController.stop()
         flashlightHandler.unregister()
+        appFlowHandler.destroy()
         notificationLightingHandler.removeOverlay()
         ambientGlanceHandler.removeOverlay()
         aodForceTurnOffHandler.removeOverlay()

@@ -124,15 +124,19 @@ class ProviderTap(
         } catch (_: SecurityException) {
             false
         }
-        if (bound) connection = callback
+        if (bound) connection = callback else release(callback)
     }
 
     private fun unbind() {
         attached = null
         val current = connection ?: return
         connection = null
+        release(current)
+    }
+
+    private fun release(target: ServiceConnection) {
         try {
-            context.unbindService(current)
+            context.unbindService(target)
         } catch (_: IllegalArgumentException) {
         }
     }
