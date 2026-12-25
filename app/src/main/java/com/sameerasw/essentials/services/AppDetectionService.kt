@@ -182,6 +182,7 @@ class AppDetectionService : Service() {
             unregisterReceiver(authReceiver)
         } catch (_: Exception) {
         }
+        appFlowHandler.destroy()
         super.onDestroy()
     }
 
