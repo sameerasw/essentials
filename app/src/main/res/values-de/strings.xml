@@ -1446,8 +1446,8 @@ Für einige Einstellungen benötigen bestimmte Apps möglicherweise erweiterte B
     <string name="search_refresh_rate_reset_desc">Clear the custom refresh rate override</string>
     <string name="feat_aod_force_turn_off_title">AOD zwingen, auszubleiben </string>
     <string name="feat_aod_force_turn_off_desc">Erzwingt das Ausschalten des Always-on-Displays, wenn keine Benachrichtigungen vorliegen. Erfordert die Berechtigung für Eingabehilfen.</string>
-    <string name="feat_auto_accessibility_title">Auto accessibility</string>
-    <string name="feat_auto_accessibility_desc">Automatically grants the accessibility permission on app launch if missing using WRITE_SECURE_SETTINGS.</string>
+    <string name="feat_auto_accessibility_title">Automatischer Barrierefreiheitsdienst</string>
+    <string name="feat_auto_accessibility_desc">Gewährt die Berechtigung für den Barrierefreiheitsdienst automatisch beim Start der App, falls diese über WRITE_SECURE_SETTINGS fehlt.</string>
     <string name="label_help_guide">Hilfe und Anleitungen</string>
     <string name="tab_your_android">Dein Android</string>
     <string name="label_device_storage">Speicher</string>
@@ -1986,7 +1986,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="duo_action_horizontal_slide_track_desc">Nur aktiv, während Medien wiedergegeben werden</string>
     <string name="duo_action_horizontal_slide_track">Titel wechseln</string>
     <string name="label_motion_blur_amount">Menge</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">Textscrollgeschwindigkeit</string>
     <string name="setting_show_legacy_features_title">Legacy-Funktionen anzeigen</string>
     <string name="setting_show_legacy_features_desc">Diese Funktionen erhalten möglicherweise keine zukünftigen Updates aufgrund technischer Einschränkungen oder weil sie nicht essentiell sind.</string>
     <string name="duo_action_horizontal_slide_sound_mode">Tonmodus</string>
@@ -2264,7 +2264,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_brief_event_count_title">Calendar events</string>
     <string name="duo_slide_mirror_direction_title">Richtungen spiegeln</string>
     <string name="island_combine_with_duo">Kombinieren mit Duo</string>
-    <string name="debug_ui_margin_overlay_title">Debug UI margin overlay</string>
+    <string name="debug_ui_margin_overlay_title">Debug-UI-Randüberlagerung</string>
     <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
@@ -2421,7 +2421,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="tour_bug_report_fab">Something not right? Report a bug from here</string>
     <string name="tour_help_fab">Use this anytime for help</string>
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
-    <string name="action_reset_tour">Reset tour</string>
+    <string name="action_reset_tour">Tour zurücksetzen</string>
     <string name="tour_reset_toast">Tour reset</string>
     <string name="app_volume_ignore_focus_title">Audiofokus ignorieren</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
@@ -2454,7 +2454,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="app_ops_user_app">User app</string>
     <string name="app_ops_search_apps">Search apps</string>
     <string name="app_ops_search_ops">Search operations</string>
-    <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
+    <string name="setting_show_whats_new_title">Gib an, was es Neues an diesem Tag gibt</string>
     <string name="feat_stay_on_weak_wifi_title">Bei schwachen WLAN verbunden bleiben</string>
     <string name="feat_stay_on_weak_wifi_desc">Keep Wi-Fi preferred over mobile data when the signal is weak</string>
     <string name="about_desc_stay_on_weak_wifi">Stops Android from marking a weak Wi-Fi connection as unusable and switching to mobile data.\n\nThe connected Wi-Fi score is overridden through Shizuku or root and re-applied each time Wi-Fi connects. Speeds can still be slow on a very weak signal.</string>
@@ -2805,7 +2805,7 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="title_snooze_durations">Schlummerzeiten</string>
     <string name="setting_hidden_debugging_title">Versteckte Debug Unterstützung</string>
     <string name="diy_action_clear_recents">Clear recents</string>
-    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+    <string name="setting_force_mobile_layout_title">Mobile Layout erzwingen</string>
     <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
     <string name="island_always_gestures_portrait_only_title">Only when portrait</string>
     <string name="duo_island_combine_mode_title">Combined mode</string>
@@ -2861,21 +2861,35 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
     <string name="island_section_notch">Notch</string>
-    <string name="flavor_title">Flavor</string>
+    <string name="flavor_title">App-Typ</string>
     <string name="flavor_full">Full</string>
-    <string name="flavor_default_desc">Island and Duo are no longer included in Essentials. Please install the Island app.</string>
-    <string name="flavor_full_desc">Island and Duo will be built-in.</string>
+    <string name="flavor_default_desc">Insel und Duo sind nicht mehr in Essentials enthalten. Bitte installieren die Insel-App.</string>
+    <string name="flavor_full_desc">Insel und Duo sind integriert.</string>
     <string name="flavor_unavailable">This version is not ready to install yet. Check for updates to try again.</string>
-    <string name="flavor_install_island">Get Island on Google Play</string>
-    <string name="island_testing_title">Island Play Store closed testing</string>
-    <string name="island_testing_desc">Island is in closed testing. Join the Google group first with the same Google account you use on the Play Store, then install the app.</string>
-    <string name="island_testing_step_group">1. Join the Google group</string>
-    <string name="island_testing_join">Join</string>
-    <string name="island_testing_step_store">2. Install Island</string>
+    <string name="flavor_install_island">Hol dir Insel bei Google Play</string>
+    <string name="island_testing_title">Geschlossene Test von Insel im Play Store</string>
+    <string name="island_testing_desc">Insel befindet sich in der geschlossenen Testphase. Trete zuerst der Google-Gruppe mit demselben Google-Konto bei, das du im Play Store verwendest, und installiere anschließend die App.</string>
+    <string name="island_testing_step_group">1. Der Google-Gruppe beitreten </string>
+    <string name="island_testing_join">Beitreten</string>
+    <string name="island_testing_step_store">2. Insel installieren</string>
     <string name="island_testing_play_store">Play Store</string>
-    <string name="island_testing_step_web">Or join on the web</string>
-    <string name="island_testing_web">Open</string>
+    <string name="island_testing_step_web">Oder trete im Web bei</string>
+    <string name="island_testing_web">Öffnen</string>
     <string name="action_reinstall">Re-install</string>
-    <string name="action_change_flavor_now">Change flavor now</string>
+    <string name="action_change_flavor_now">App-Typ jetzt wechseln</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="label_developer_options">Entwickleroptionen</string>
+    <string name="auto_backup_title">Konfiguration automatisch sichern</string>
+    <string name="btn_grant_all_permissions">Alle Berechtigungen erteilen</string>
+    <string name="btn_reset_onboarding">Einführung zurücksetzen</string>
+    <string name="btn_reset_update_note">Aktualisierungsnotiz zurücksetzen</string>
+    <string name="btn_clear_search_history">Suchverlauf löschen</string>
+    <string name="action_extract_notification_data">Benachrichtigungsdaten extrahieren</string>
+    <string name="external_control_token_title">Externes Kontrolltoken</string>
+    <string name="shizuku_auth_token_title">Shizuku Authentifizierungstoken</string>
+    <string name="shizuku_auth_token_help">Öffne in Shizuku im Bereich „Shizuku mit Automatisierungs-Apps steuern“ die Option „Intents anzeigen“ und kopiere das Authentifizierungstoken aus dem Bereich „Extras“.
+
+Dadurch kann Essentials Shizuku bei Bedarf in Funktionen wie „Shut-Up“ automatisieren und neu starten.</string>
+    <string name="shizuku_auth_token_label">Shizuku Authentifizierungstoken</string>
+    <string name="battery_status_full">Voll</string>
 </resources>
