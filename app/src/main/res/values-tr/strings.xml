@@ -2346,7 +2346,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_gesture_visuals_hint">Ada üzerindeki ses seviyesi, parlaklık ve ses modu değişikliklerini görmek için Zaman ve pil özelliğini açın.</string>
     <string name="island_secondary_bubble_title">İkincil baloncuklar</string>
     <string name="island_navigation_hide_while_driving_title">Sürüşte gizle</string>
-    <string name="island_action_open_label">Open Island</string>
+    <string name="island_action_open_label">Island\'ı aç</string>
     <string name="tile_accessibility">Accessibility</string>
     <string name="tile_accessibility_on">Services on</string>
     <string name="tile_accessibility_off">Services off</string>
@@ -2824,7 +2824,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_providers_new">Yeni</string>
     <string name="island_timers_peek_on_start_title">Başlarken kısaca göster</string>
     <string name="duo_shadow_title">Gölge</string>
-    <string name="downloading_update_progress">Güncelleme indiriliyor (%1$d%%)</string>
+    <string name="downloading_update_progress">Güncelleme indiriliyor (%%%1$d)</string>
     <string name="island_inline_peek_title">Satır içi göz atmayı kullan</string>
     <string name="island_inline_peek_info">Bazı uyarıları, ikincil baloncukların yerini almadan ve fazla yer kaplamadan adanın içinde gösterir.</string>
     <string name="duo_media_skip_apps_title">Atlanacak uygulamaları seç</string>
@@ -2850,7 +2850,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_section_notch">Çentik</string>
     <string name="flavor_title">Flavor</string>
     <string name="flavor_full">Full</string>
-    <string name="flavor_default_desc">Island and Duo are no longer included in Essentials. Please install the Island app.</string>
+    <string name="flavor_default_desc">Island ve Duo artık Essentials paketinde yer almıyor. Lütfen Island uygulamasını yükleyin.</string>
     <string name="flavor_full_desc">Island and Duo will be built-in.</string>
     <string name="flavor_unavailable">This version is not ready to install yet. Check for updates to try again.</string>
     <string name="flavor_install_island">Get Island on Google Play</string>
@@ -2862,11 +2862,12 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_testing_play_store">Play Store</string>
     <string name="island_testing_step_web">Or join on the web</string>
     <string name="island_testing_web">Open</string>
-    <string name="action_reinstall">Re-install</string>
+    <string name="action_reinstall">Yeniden yükle</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
     <string name="feat_link_shorteners_title">Bağlantı kısaltıcıları</string>
     <string name="feat_link_shorteners_desc">Bağlantıları kısaltma uygulamalarına gönder</string>
     <string name="about_desc_link_shorteners">Bu cihazda yüklü olan kısaltma uygulamaları bağlantı sayfasında görünür. Birine dokunmak, bağlantıyı o uygulamaya gönderir ve uygulama buradan itibaren işlemi devralır.</string>
     <string name="back_gesture_automation_note">Geri Hareketini Kapat otomasyon eylemi, Geri Hareketini Aç çalışana kadar bu uygulamaları geçersiz kılar.</string>
+    <string name="battery_status_full">Tam</string>
 </resources>
