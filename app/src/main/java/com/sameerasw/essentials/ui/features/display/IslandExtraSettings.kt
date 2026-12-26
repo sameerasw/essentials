@@ -207,12 +207,6 @@ private fun NetworkTypes() {
                 settings.setIslandSignalNetworkTypes(it)
             },
         )
-        IslandPrefToggle(
-            settingKey = SettingsRepository.KEY_ISLAND_SIGNAL_SHOW_MODE,
-            iconRes = R.drawable.rounded_signal_cellular_alt_24,
-            title = stringResource(R.string.island_signal_show_mode_title),
-            defaultValue = remember { settings.isIslandSignalShowModeEnabled() },
-        )
     }
 }
 
