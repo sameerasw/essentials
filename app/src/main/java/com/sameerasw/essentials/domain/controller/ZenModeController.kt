@@ -130,6 +130,9 @@ internal object ZenModeController {
             try {
                 return invoke(binder, MODES_MANAGER, name, types, *args)
             } catch (_: IllegalStateException) {
+            } catch (_: ReflectiveOperationException) {
+                // Android 17 exposes the contextual_mode service with the new Contextual Modes API
+                // only, while the AutomaticZenRule methods still live in INotificationManager.
             }
         }
         val binder = requireNotNull(SystemServiceHelper.getSystemService("notification")) { "notification unavailable" }
