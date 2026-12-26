@@ -47,11 +47,11 @@ import com.sameerasw.essentials.ui.navigation.BottomBarSpec
 import com.sameerasw.essentials.ui.navigation.ProvideBottomBar
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.sameerasw.essentials.ui.navigation.AppNavigationViewModel
+import com.sameerasw.essentials.ui.navigation.AppNavDisplay
 import com.sameerasw.essentials.ui.navigation.AppNavTransitions
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.ui.NavDisplay
 import android.animation.ObjectAnimator
 import android.content.Intent
 import android.net.Uri
@@ -1255,7 +1255,7 @@ class MainActivity : AppCompatActivity() {
                                         if (paneLayout != null) (topRoute as? AppRoute.AutomationEditor)?.automationId else null,
                                 ) {
                                     AppNavTransitions.TrackPredictiveBackRelease()
-                                    NavDisplay(
+                                    AppNavDisplay(
                                         backStack = backStack,
                                         modifier =
                                             Modifier
