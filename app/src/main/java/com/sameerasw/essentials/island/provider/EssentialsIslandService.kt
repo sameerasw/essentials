@@ -27,6 +27,7 @@ import com.sameerasw.essentials.bridge.ExternalIsland
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.island.data.IslandSettings
 import com.sameerasw.essentials.domain.controller.CaffeinateController
+import com.sameerasw.essentials.island.OwnAlert
 import com.sameerasw.island.model.IslandPriority
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinateExpanded
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinatePlugin
@@ -219,7 +220,8 @@ class EssentialsIslandService : ComposeIslandProviderService() {
             checked = when (key) {
                 SettingsRepository.KEY_ISLAND_SHOW_CONSCIOUS_GATE -> settings.isIslandShowConsciousGateEnabled()
                 SettingsRepository.KEY_ISLAND_SHOW_CAFFEINATE -> settings.isIslandShowCaffeinateEnabled()
-                else -> settings.isIslandShowTravelEnabled()
+                SettingsRepository.KEY_ISLAND_SHOW_TRAVEL -> settings.isIslandShowTravelEnabled()
+                else -> settings.getBoolean(key, true)
             },
         )
     }
@@ -379,7 +381,10 @@ class EssentialsIslandService : ComposeIslandProviderService() {
             SettingsRepository.KEY_ISLAND_SHOW_CONSCIOUS_GATE to R.string.feat_conscious_gate_title,
             SettingsRepository.KEY_ISLAND_SHOW_CAFFEINATE to R.string.feat_caffeinate_title,
             SettingsRepository.KEY_ISLAND_SHOW_TRAVEL to R.string.feat_location_reached_title,
-        )
+        ) + OwnAlert.entries.associate {
+            // Travel's alert would otherwise repeat the title of the travel toggle above
+            it.settingKey to if (it == OwnAlert.TRAVEL) R.string.location_reached_channel_name else it.title
+        }
 
         @Volatile
         private var instance: EssentialsIslandService? = null
