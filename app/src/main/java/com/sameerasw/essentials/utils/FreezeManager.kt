@@ -33,8 +33,9 @@ object FreezeManager {
         context: Context,
         packageName: String,
         success: Boolean,
+        record: Boolean,
     ): Boolean {
-        if (success) {
+        if (success && record) {
             context.getSharedPreferences(RECENT_PREFS, Context.MODE_PRIVATE).edit().putLong(packageName, System.currentTimeMillis()).apply()
             recentRevision.update { it + 1 }
         }
@@ -57,6 +58,7 @@ object FreezeManager {
     fun freezeApp(
         context: Context,
         packageName: String,
+        recordRecent: Boolean = true,
     ): Boolean {
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         val mode = prefs.getInt("freeze_mode", 0) // 0: FREEZE, 1: SUSPEND
@@ -71,7 +73,7 @@ object FreezeManager {
                     COMPONENT_ENABLED_STATE_DISABLED_USER,
                 )
             }
-        return markRecent(context, packageName, success)
+        return markRecent(context, packageName, success, recordRecent)
     }
 
     /**
@@ -81,6 +83,7 @@ object FreezeManager {
     fun unfreezeApp(
         context: Context,
         packageName: String,
+        recordRecent: Boolean = true,
     ): Boolean {
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         val mode = prefs.getInt("freeze_mode", 0)
@@ -91,7 +94,7 @@ object FreezeManager {
             } else {
                 setApplicationEnabledSetting(context, packageName, COMPONENT_ENABLED_STATE_ENABLED)
             }
-        return markRecent(context, packageName, success)
+        return markRecent(context, packageName, success, recordRecent)
     }
 
     /**
@@ -126,7 +129,7 @@ object FreezeManager {
                     // Freezing happens if it's in the list AND not excluded
                     if (!excludedSet.contains(app.packageName)) {
                         if (!dontFreezeActive || !isAppActive(context, app.packageName)) {
-                            freezeApp(context, app.packageName)
+                            freezeApp(context, app.packageName, recordRecent = false)
                         }
                     }
                 }
@@ -250,7 +253,7 @@ object FreezeManager {
                             Array<com.sameerasw.essentials.domain.model.AppSelection>::class.java,
                         ).toList()
                 apps.filter { packageFilter == null || it.packageName in packageFilter }.forEach { app ->
-                    freezeApp(context, app.packageName)
+                    freezeApp(context, app.packageName, recordRecent = false)
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -287,7 +290,7 @@ object FreezeManager {
 
                 apps.filter { packageFilter == null || it.packageName in packageFilter }.forEach { app ->
                     if (!excludedSet.contains(app.packageName)) {
-                        unfreezeApp(context, app.packageName)
+                        unfreezeApp(context, app.packageName, recordRecent = false)
                     }
                 }
             } catch (e: Exception) {
@@ -315,7 +318,7 @@ object FreezeManager {
                             Array<com.sameerasw.essentials.domain.model.AppSelection>::class.java,
                         ).toList()
                 apps.filter { packageFilter == null || it.packageName in packageFilter }.forEach { app ->
-                    unfreezeApp(context, app.packageName)
+                    unfreezeApp(context, app.packageName, recordRecent = false)
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
