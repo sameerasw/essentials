@@ -22,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.OwnAlert
 import com.sameerasw.essentials.ui.core.pickers.NetworkTypePicker
 import com.sameerasw.essentials.ui.core.sheets.HideStatusBarInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
@@ -65,6 +66,7 @@ fun IslandExtraSettings(slot: SettingsSlot) {
         SettingsSlot.SIGNAL -> NetworkTypes()
         SettingsSlot.OTP -> OtpAccess(viewModel)
         SettingsSlot.DUO_BEHAVIOR -> DuoScreenOff(viewModel)
+        SettingsSlot.NOTIFICATIONS -> OwnAlerts()
     }
 }
 
@@ -143,6 +145,20 @@ private fun HideStatusBar(viewModel: MainViewModel) {
             if (checked && !allowed) asking = true else viewModel.setIslandHideStatusBarInsets(checked, context)
         },
     )
+}
+
+@Composable
+private fun OwnAlerts() {
+    RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
+        OwnAlert.entries.forEach { alert ->
+            IslandPrefToggle(
+                settingKey = alert.settingKey,
+                iconRes = alert.icon,
+                title = stringResource(alert.title),
+                defaultValue = true,
+            )
+        }
+    }
 }
 
 @Composable

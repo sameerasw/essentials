@@ -41,6 +41,8 @@ import com.sameerasw.island.service.LiveUpdateSnoozer
 import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.services.widgets.PixelSearchbarWidget
+import com.sameerasw.essentials.BuildConfig
+import com.sameerasw.essentials.island.OwnAlert
 import com.sameerasw.essentials.utils.AppColorUtil
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.HapticUtil
@@ -749,6 +751,10 @@ class NotificationListener : IslandNotificationListener() {
     ) {
         // Skip our own app's notifications early to avoid flooding logs and redundant processing
         if (sbn.packageName == packageName) {
+            if (isOwnAlert(sbn)) {
+                handlePosted(sbn, rankingMap)
+                return
+            }
             if (hasReadableExtras(sbn)) LiveUpdateSnoozer.onPosted(this, sbn)
             if (isFakeLiveUpdate(sbn)) refreshProgressNow()
             return
@@ -1493,7 +1499,13 @@ class NotificationListener : IslandNotificationListener() {
         }
     }
 
-    override fun isOwn(sbn: StatusBarNotification): Boolean = super.isOwn(sbn) && !isFakeLiveUpdate(sbn)
+    override fun isOwn(sbn: StatusBarNotification): Boolean = super.isOwn(sbn) && !isFakeLiveUpdate(sbn) && !isOwnAlert(sbn)
+
+    override fun isOwnAlert(sbn: StatusBarNotification): Boolean {
+        if (!BuildConfig.BUILT_IN_ISLAND || sbn.packageName != packageName) return false
+        val alert = OwnAlert.of(sbn.notification.channelId) ?: return false
+        return SettingsRepository(this).getBoolean(alert.settingKey, true)
+    }
 
     override fun isLiveUpdate(sbn: StatusBarNotification): Boolean = super.isLiveUpdate(sbn) || isFakeLiveUpdate(sbn)
 

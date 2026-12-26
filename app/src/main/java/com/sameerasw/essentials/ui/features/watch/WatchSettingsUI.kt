@@ -74,7 +74,7 @@ fun WatchSettingsUI(
                 .padding(horizontal = 16.dp),
     ) {
         if (isWatchDetected) {
-            WatchUpdateCard(modifier = Modifier.padding(bottom = 18.dp))
+            if (!viewModel.isUnlinked.value) WatchUpdateCard(modifier = Modifier.padding(bottom = 18.dp))
 
             RoundedCardContainer(
                 modifier =
@@ -88,7 +88,7 @@ fun WatchSettingsUI(
                         Modifier
                             .fillMaxWidth()
                             .background(MaterialTheme.colorScheme.surfaceBright)
-                            .clickable {
+                            .clickable(enabled = !viewModel.isUnlinked.value) {
                                 HapticUtil.performUIHaptic(view)
                                 android.widget.Toast
                                     .makeText(
@@ -132,12 +132,12 @@ fun WatchSettingsUI(
                     )
 
                     TranslatableText(
-                        stringResId = R.string.watch_connected_status,
+                        stringResId = if (viewModel.isUnlinked.value) R.string.watch_unlinked_status else R.string.watch_connected_status,
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
 
-                    if (isWearUpdateRequired && wearUpdate?.isUpdateAvailable != true) {
+                    if (!viewModel.isUnlinked.value && isWearUpdateRequired && wearUpdate?.isUpdateAvailable != true) {
                         Spacer(modifier = Modifier.height(16.dp))
                         RoundedCardContainer(
                             modifier =

@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">घडी अनलिङ्क गर्नुहोस्</string>
+    <string name="watch_link">घडी लिङ्क गर्नुहोस्</string>
+    <string name="watch_unlinked_status">अनलिङ्क गरिएको</string>
+    <string name="watch_unlink_sheet_title">घडी अनलिङ्क गर्ने?</string>
+    <string name="watch_unlink_sheet_desc">फेरि लिङ्क नगरेसम्म सिङ्क रोकिन्छ, घडीका आदेशहरू बेवास्ता गरिन्छ र सिङ्क गरिएको डाटा घडीबाट हटाइन्छ।</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Frame</string>

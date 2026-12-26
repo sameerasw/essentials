@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">Óra leválasztása</string>
+    <string name="watch_link">Óra összekapcsolása</string>
+    <string name="watch_unlinked_status">Leválasztva</string>
+    <string name="watch_unlink_sheet_title">Leválasztja az órát?</string>
+    <string name="watch_unlink_sheet_desc">A szinkronizálás leáll, az óra parancsait figyelmen kívül hagyjuk, és a szinkronizált adatok törlődnek róla, amíg újra össze nem kapcsolja.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Fedvény</string>
     <string name="watermark_style_frame">Keret</string>

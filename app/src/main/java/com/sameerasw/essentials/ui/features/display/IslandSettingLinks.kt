@@ -7,7 +7,7 @@ import com.sameerasw.island.ui.navigation.LinkPlace
 
 // Connects setting keys, which search, What's new and shared links use, to rows on the island's pages
 object IslandSettingLinks {
-    private const val SEPARATOR = "~"
+    private val separators = charArrayOf('/', '~')
 
     val featureIds = ISLAND_SUB_PAGE_IDS + setOf("Island", "Duo")
 
@@ -72,7 +72,7 @@ object IslandSettingLinks {
 
     fun path(featureId: String, settingKey: String?): List<String> {
         val key = settingKey?.takeIf { it.isNotBlank() } ?: return emptyList()
-        if (SEPARATOR in key) return key.split(SEPARATOR).filter { it.isNotEmpty() }
+        if (key.any { it in separators }) return key.split(*separators).filter { it.isNotEmpty() }
         val name = key.removePrefix("island_").removePrefix("duo_").removeSuffix("_title")
         if (featureId == "Island") {
             mainRows[name]?.let { return listOf(it) }
@@ -98,7 +98,7 @@ object IslandSettingLinks {
     fun url(path: List<String>): String {
         val place = LinkPlace.from(path.firstOrNull())
         val featureId = (place?.route as? IslandRoute.Page)?.id ?: if (place == LinkPlace.DUO) "Duo" else "Island"
-        val key = path.drop(1).takeIf { it.isNotEmpty() }?.let { if (it.size == 1) it.first() + SEPARATOR else it.joinToString(SEPARATOR) }
+        val key = path.drop(1).joinToString("/").ifEmpty { null }
         return DeepLinks.build(featureId, key)
     }
 }

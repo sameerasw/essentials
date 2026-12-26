@@ -506,6 +506,11 @@
     <string name="remote_lock_mode_lock">Sperren</string>
     <string name="remote_lock_mode_admin_note">Die Verwendung der Geräteadministratorsperre deaktiviert die Biometrie</string>
     <string name="watch_connected_status">Verbunden</string>
+    <string name="watch_unlink">Uhr trennen</string>
+    <string name="watch_link">Uhr verknüpfen</string>
+    <string name="watch_unlinked_status">Getrennt</string>
+    <string name="watch_unlink_sheet_title">Uhr trennen?</string>
+    <string name="watch_unlink_sheet_desc">Die Synchronisierung wird beendet, Befehle der Uhr werden ignoriert und synchronisierte Daten von ihr entfernt, bis du sie wieder verknüpfst.</string>
     <string name="watch_unknown_name">Unbekannte Uhr</string>
     <string name="watermark_style_overlay">Überlagerung</string>
     <string name="watermark_style_frame">Rahmen</string>

@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">鎖定</string>
     <string name="remote_lock_mode_admin_note">使用裝置管理員鎖定將停用生物辨識資訊</string>
     <string name="watch_connected_status">已連線</string>
+    <string name="watch_unlink">解除手錶連結</string>
+    <string name="watch_link">連結手錶</string>
+    <string name="watch_unlinked_status">已解除連結</string>
+    <string name="watch_unlink_sheet_title">要解除手錶連結嗎？</string>
+    <string name="watch_unlink_sheet_desc">在重新連結之前，同步會停止，來自手錶的指令會被忽略，已同步的資料會從手錶中移除。</string>
     <string name="watch_unknown_name">未知手錶</string>
     <string name="watermark_style_overlay">疊加</string>
     <string name="watermark_style_frame">邊框</string>

@@ -221,7 +221,7 @@ object CalendarSyncManager {
         secondaryColor: Int?,
         tertiaryColor: Int?,
     ) {
-        if (!PlayServices.isAvailable(context)) return
+        if (!PlayServices.isAvailable(context) || com.sameerasw.essentials.utils.WatchLink.isUnlinked(context)) return
         val putDataMapReq = PutDataMapRequest.create(SYNC_PATH)
         val dataMap = putDataMapReq.dataMap
 

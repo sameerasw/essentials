@@ -506,6 +506,11 @@
     <string name="remote_lock_mode_lock">Kilit</string>
     <string name="remote_lock_mode_admin_note">Cihaz yönetici kilidini kullanmak biyometrik kimlik doğrulamayı devre dışı bırakacaktır</string>
     <string name="watch_connected_status">Bağlı</string>
+    <string name="watch_unlink">Saatin bağlantısını kaldır</string>
+    <string name="watch_link">Saati bağla</string>
+    <string name="watch_unlinked_status">Bağlantı kaldırıldı</string>
+    <string name="watch_unlink_sheet_title">Saatin bağlantısı kaldırılsın mı?</string>
+    <string name="watch_unlink_sheet_desc">Yeniden bağlayana kadar eşitleme durur, saatten gelen komutlar yok sayılır ve eşitlenen veriler saatten silinir.</string>
     <string name="watch_unknown_name">Bilinmeyen Saat</string>
     <string name="watermark_style_overlay">Kaplama</string>
     <string name="watermark_style_frame">Çerçeve</string>

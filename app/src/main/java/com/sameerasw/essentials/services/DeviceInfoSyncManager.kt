@@ -201,7 +201,7 @@ object DeviceInfoSyncManager {
     }
 
     private fun performSync(context: Context) {
-        if (!PlayServices.isAvailable(context)) return
+        if (!PlayServices.isAvailable(context) || com.sameerasw.essentials.utils.WatchLink.isUnlinked(context)) return
         val batteryStatus: Intent? =
             IntentFilter(Intent.ACTION_BATTERY_CHANGED).let { ifilter ->
                 context.registerReceiver(null, ifilter)

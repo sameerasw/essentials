@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">I-unlink ang relo</string>
+    <string name="watch_link">I-link ang relo</string>
+    <string name="watch_unlinked_status">Naka-unlink</string>
+    <string name="watch_unlink_sheet_title">I-unlink ang relo?</string>
+    <string name="watch_unlink_sheet_desc">Hihinto ang pag-sync, babalewalain ang mga utos mula sa relo at aalisin dito ang na-sync na data hanggang i-link mo ulit.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Frame</string>

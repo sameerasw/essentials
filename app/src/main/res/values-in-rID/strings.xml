@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">Putuskan tautan jam</string>
+    <string name="watch_link">Tautkan jam</string>
+    <string name="watch_unlinked_status">Tidak tertaut</string>
+    <string name="watch_unlink_sheet_title">Putuskan tautan jam?</string>
+    <string name="watch_unlink_sheet_desc">Sinkronisasi dihentikan, perintah dari jam diabaikan, dan data tersinkron dihapus dari jam sampai Anda menautkannya lagi.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Hamparan</string>
     <string name="watermark_style_frame">Frame</string>

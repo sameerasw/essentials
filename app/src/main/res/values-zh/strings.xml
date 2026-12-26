@@ -505,6 +505,11 @@
     <string name="remote_lock_mode_lock">锁定</string>
     <string name="remote_lock_mode_admin_note">使用设备管理员锁定将禁用生物识别</string>
     <string name="watch_connected_status">已连接</string>
+    <string name="watch_unlink">解除手表关联</string>
+    <string name="watch_link">关联手表</string>
+    <string name="watch_unlinked_status">已解除关联</string>
+    <string name="watch_unlink_sheet_title">要解除手表关联吗？</string>
+    <string name="watch_unlink_sheet_desc">在重新关联之前，同步会停止，来自手表的指令会被忽略，已同步的数据会从手表中移除。</string>
     <string name="watch_unknown_name">未知手表</string>
     <string name="watermark_style_overlay">叠加</string>
     <string name="watermark_style_frame">边框</string>

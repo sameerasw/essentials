@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">വാച്ച് അൺലിങ്ക് ചെയ്യുക</string>
+    <string name="watch_link">വാച്ച് ലിങ്ക് ചെയ്യുക</string>
+    <string name="watch_unlinked_status">അൺലിങ്ക് ചെയ്തു</string>
+    <string name="watch_unlink_sheet_title">വാച്ച് അൺലിങ്ക് ചെയ്യണോ?</string>
+    <string name="watch_unlink_sheet_desc">വീണ്ടും ലിങ്ക് ചെയ്യുന്നതുവരെ സമന്വയം നിൽക്കും, വാച്ചിൽ നിന്നുള്ള നിർദ്ദേശങ്ങൾ അവഗണിക്കും, സമന്വയിപ്പിച്ച ഡാറ്റ വാച്ചിൽ നിന്ന് നീക്കം ചെയ്യും.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Frame</string>

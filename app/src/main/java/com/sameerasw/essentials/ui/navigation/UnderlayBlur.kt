@@ -59,19 +59,19 @@ fun UnderlayBlur(
         }
     }
     val blurDp by transition.animateFloat(
-        transitionSpec = { tween(400, easing = underlayGestureEasing) },
+        transitionSpec = { tween(AppNavTransitions.effectMillis(), easing = underlayGestureEasing) },
         label = "underlay_blur",
     ) { state ->
         12f * underlayFactor(state)
     }
     val cornerDp by transition.animateFloat(
-        transitionSpec = { tween(400, easing = cornerEasing) },
+        transitionSpec = { tween(AppNavTransitions.effectMillis(), easing = cornerEasing) },
         label = "dismiss_corner",
     ) { state ->
         if (isDismissing && state == EnterExitState.PostExit) 32f else 0f
     }
     val dismissProgress by transition.animateFloat(
-        transitionSpec = { tween(400, easing = LinearEasing) },
+        transitionSpec = { tween(AppNavTransitions.effectMillis(), easing = LinearEasing) },
         label = "dismiss_progress",
     ) { state ->
         if (isDismissing && state == EnterExitState.PostExit) 1f else 0f
@@ -88,7 +88,7 @@ fun UnderlayBlur(
         }
     }
     val dim by transition.animateFloat(
-        transitionSpec = { tween(400, easing = underlayGestureEasing) },
+        transitionSpec = { tween(AppNavTransitions.effectMillis(), easing = underlayGestureEasing) },
         label = "underlay_dim",
     ) { state ->
         0.25f * underlayFactor(state)

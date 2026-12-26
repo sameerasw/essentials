@@ -17,6 +17,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.PlayServices
+import com.sameerasw.essentials.utils.WatchLink
 import com.sameerasw.essentials.utils.WearUpdateManager
 import kotlinx.coroutines.launch
 
@@ -27,6 +28,15 @@ class WatchViewModel : ViewModel() {
 
     val watchVersionCode = mutableStateOf(0)
     val isWearUpdateRequired = mutableStateOf(false)
+    val isUnlinked = mutableStateOf(false)
+
+    fun setUnlinked(
+        context: Context,
+        unlinked: Boolean,
+    ) {
+        if (unlinked) WatchLink.unlink(context) else WatchLink.link(context)
+        isUnlinked.value = unlinked
+    }
 
     fun load(repository: SettingsRepository) {
         remoteLockMode.value = repository.getInt(SettingsRepository.KEY_REMOTE_LOCK_MODE, 0)
@@ -44,6 +54,7 @@ class WatchViewModel : ViewModel() {
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         val storedVersion = prefs.getInt("watch_version_code", 0)
         watchVersionCode.value = storedVersion
+        isUnlinked.value = WatchLink.isUnlinked(context)
         val appContext = context.applicationContext
         viewModelScope.launch { WearUpdateManager.refresh(appContext) }
         if (!PlayServices.isAvailable(context)) return
@@ -61,7 +72,7 @@ class WatchViewModel : ViewModel() {
                     detected &&
                     storedVersion < com.sameerasw.essentials.BuildConfig.REQUIRED_WEAR_VERSION_CODE
 
-                if (detected) {
+                if (detected && !isUnlinked.value) {
                     val messageClient = Wearable.getMessageClient(context)
                     for (node in nodes) {
                         messageClient.sendMessage(node.id, "/request_watch_status", byteArrayOf())

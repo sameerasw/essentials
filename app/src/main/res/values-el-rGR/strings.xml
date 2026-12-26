@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">Αποσύνδεση ρολογιού</string>
+    <string name="watch_link">Σύνδεση ρολογιού</string>
+    <string name="watch_unlinked_status">Αποσυνδεδεμένο</string>
+    <string name="watch_unlink_sheet_title">Αποσύνδεση ρολογιού;</string>
+    <string name="watch_unlink_sheet_desc">Ο συγχρονισμός σταματά, οι εντολές του ρολογιού αγνοούνται και τα συγχρονισμένα δεδομένα αφαιρούνται από αυτό μέχρι να το συνδέσετε ξανά.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Επικάλυμμα</string>
     <string name="watermark_style_frame">Πλαίσιο</string>

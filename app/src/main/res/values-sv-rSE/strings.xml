@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">Koppla bort klockan</string>
+    <string name="watch_link">Koppla klockan</string>
+    <string name="watch_unlinked_status">Bortkopplad</string>
+    <string name="watch_unlink_sheet_title">Koppla bort klockan?</string>
+    <string name="watch_unlink_sheet_desc">Synkroniseringen stoppas, kommandon från klockan ignoreras och synkroniserade data tas bort från den tills du kopplar den igen.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Täcka över</string>
     <string name="watermark_style_frame">Ram</string>

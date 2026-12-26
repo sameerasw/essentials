@@ -27,6 +27,7 @@ class EssentialsWearableListenerService : WearableListenerService() {
 
     override fun onMessageReceived(messageEvent: MessageEvent) {
         super.onMessageReceived(messageEvent)
+        if (com.sameerasw.essentials.utils.WatchLink.isUnlinked(this)) return
 
         when (messageEvent.path) {
             PATH_REQUEST_SYNC -> {

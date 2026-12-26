@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">Desvincular relógio</string>
+    <string name="watch_link">Vincular relógio</string>
+    <string name="watch_unlinked_status">Desvinculado</string>
+    <string name="watch_unlink_sheet_title">Desvincular o relógio?</string>
+    <string name="watch_unlink_sheet_desc">A sincronização para, os comandos do relógio são ignorados e os dados sincronizados são removidos dele até você vinculá-lo novamente.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Sobreposição</string>
     <string name="watermark_style_frame">Quadro</string>

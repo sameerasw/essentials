@@ -506,6 +506,11 @@
     <string name="remote_lock_mode_lock">Verrouiller</string>
     <string name="remote_lock_mode_admin_note">L\'utilisation de l\'administration de l\'appareil va désactiver le déverrouillage biométrique</string>
     <string name="watch_connected_status">Connectée</string>
+    <string name="watch_unlink">Dissocier la montre</string>
+    <string name="watch_link">Associer la montre</string>
+    <string name="watch_unlinked_status">Dissociée</string>
+    <string name="watch_unlink_sheet_title">Dissocier la montre ?</string>
+    <string name="watch_unlink_sheet_desc">La synchronisation s\'arrête, les commandes de la montre sont ignorées et les données synchronisées en sont supprimées jusqu\'à ce que vous l\'associiez à nouveau.</string>
     <string name="watch_unknown_name">Montre inconnue</string>
     <string name="watermark_style_overlay">Superposition</string>
     <string name="watermark_style_frame">Cadre</string>

@@ -629,6 +629,11 @@
     <string name="remote_lock_mode_lock">Құлыптау</string>
     <string name="remote_lock_mode_admin_note">Құрылғының әкімші құлпын пайдалану биометрияны өшіреді</string>
     <string name="watch_connected_status">Қосылды</string>
+    <string name="watch_unlink">Сағатты ажырату</string>
+    <string name="watch_link">Сағатты байланыстыру</string>
+    <string name="watch_unlinked_status">Ажыратылған</string>
+    <string name="watch_unlink_sheet_title">Сағатты ажырату керек пе?</string>
+    <string name="watch_unlink_sheet_desc">Қайта байланыстырғанша синхрондау тоқтайды, сағат пәрмендері еленбейді және синхрондалған деректер сағаттан жойылады.</string>
     <string name="watch_unknown_name">Белгісіз сағат</string>
     <string name="watermark_style_overlay">Қабаттасу</string>
     <string name="watermark_style_frame">Жақтау</string>

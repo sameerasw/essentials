@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">Deconectează ceasul</string>
+    <string name="watch_link">Conectează ceasul</string>
+    <string name="watch_unlinked_status">Deconectat</string>
+    <string name="watch_unlink_sheet_title">Deconectezi ceasul?</string>
+    <string name="watch_unlink_sheet_desc">Sincronizarea se oprește, comenzile de pe ceas sunt ignorate, iar datele sincronizate sunt șterse de pe el până îl conectezi din nou.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Suprapunere</string>
     <string name="watermark_style_frame">Cadru</string>

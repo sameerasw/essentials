@@ -411,6 +411,7 @@ class SettingsRepository(
 
         const val KEY_FREEZE_WHEN_LOCKED_ENABLED = "freeze_when_locked_enabled"
         const val KEY_FREEZE_LOCK_DELAY_INDEX = "freeze_lock_delay_index"
+        const val KEY_WATCH_UNLINKED = "watch_unlinked"
         const val KEY_FREEZE_AUTO_EXCLUDED_APPS = "freeze_auto_excluded_apps"
         const val KEY_FREEZE_SELECTED_APPS = "freeze_selected_apps"
         const val KEY_FREEZE_DONT_FREEZE_ACTIVE_APPS = "freeze_dont_freeze_active_apps"
@@ -642,6 +643,7 @@ class SettingsRepository(
         const val KEY_DUO_HIDE_WHEN_LOCKED = "duo_hide_when_locked"
         const val KEY_DUO_USE_MATERIAL_YOU = "duo_use_material_you"
         const val KEY_DUO_MATCH_ISLAND_COLORS = "duo_match_island_colors"
+        const val KEY_DUO_MATCH_OUTLINE_COLORS = "duo_match_outline_colors"
         const val KEY_DUO_ADAPTIVE_CONTRAST = "duo_adaptive_contrast"
         const val KEY_DUO_CUSTOM_COLOR = "duo_custom_color"
         const val KEY_DUO_TAP_ACTION = "duo_tap_action"
@@ -808,6 +810,15 @@ class SettingsRepository(
         const val ISLAND_PREVIEW_STAGE_PEEK = "peek"
         const val ISLAND_PREVIEW_STAGE_EXPANDED = "expanded"
         const val KEY_ISLAND_SHOW_CALLS = "island_show_calls"
+        const val KEY_ISLAND_ALERT_SEND_NOTIFICATION = "island_alert_send_notification"
+        const val KEY_ISLAND_ALERT_AUTOMATIONS = "island_alert_automations"
+        const val KEY_ISLAND_ALERT_MODES = "island_alert_modes"
+        const val KEY_ISLAND_ALERT_SHUT_UP = "island_alert_shut_up"
+        const val KEY_ISLAND_ALERT_AUTO_FREEZE = "island_alert_auto_freeze"
+        const val KEY_ISLAND_ALERT_APP_UPDATES = "island_alert_app_updates"
+        const val KEY_ISLAND_ALERT_SCREENSHOTS = "island_alert_screenshots"
+        const val KEY_ISLAND_ALERT_TRAVEL = "island_alert_travel"
+        const val KEY_ISLAND_ALERT_SHIZUKU = "island_alert_shizuku"
         const val KEY_ISLAND_CALL_SHOW_MODE = "island_call_show_mode"
         const val KEY_ISLAND_CALL_STICKY = "island_call_sticky"
         const val KEY_ISLAND_CALL_RING_SHAKE = "island_call_ring_shake"
@@ -2310,6 +2321,7 @@ class SettingsRepository(
                         key == KEY_SNOOZE_DISCOVERED_CHANNELS ||
                         key == KEY_MAPS_DISCOVERED_CHANNELS ||
                         key == KEY_FULL_FLAVOR ||
+                        key == KEY_WATCH_UNLINKED ||
                         key == KEY_SHUT_UP_ORIGINAL_SETTINGS ||
                         key == "battery_history_points" ||
                         key == KEY_PENDING_QS_TILES ||
@@ -2411,6 +2423,7 @@ class SettingsRepository(
                         KEY_MAPS_DISCOVERED_CHANNELS,
                         KEY_SHUT_UP_ORIGINAL_SETTINGS,
                         KEY_FULL_FLAVOR,
+                        KEY_WATCH_UNLINKED,
                     )
                 val deviceStateKeys =
                     p.all.keys.filter { it.startsWith("mac_battery_") || it.endsWith(QsTileBackup.ADDED_SUFFIX) }
@@ -2446,6 +2459,7 @@ class SettingsRepository(
                             // Do not import sensitive keys from the file even if they exist there
                             if (key == KEY_GITHUB_ACCESS_TOKEN ||
                                 key == KEY_FULL_FLAVOR ||
+                                key == KEY_WATCH_UNLINKED ||
                                 key == KEY_GITHUB_WORKFLOW_TOKEN ||
                                 key == KEY_SHIZUKU_AUTH_TOKEN ||
                                 key == KEY_EXTERNAL_CONTROL_TOKEN ||

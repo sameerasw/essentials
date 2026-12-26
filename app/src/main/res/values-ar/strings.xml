@@ -621,6 +621,11 @@
     <string name="remote_lock_mode_lock">قفل</string>
     <string name="remote_lock_mode_admin_note">استخدام قفل مسؤول الجهاز سيعطل القياسات الحيوية</string>
     <string name="watch_connected_status">متصل</string>
+    <string name="watch_unlink">إلغاء ربط الساعة</string>
+    <string name="watch_link">ربط الساعة</string>
+    <string name="watch_unlinked_status">غير مرتبطة</string>
+    <string name="watch_unlink_sheet_title">إلغاء ربط الساعة؟</string>
+    <string name="watch_unlink_sheet_desc">تتوقف المزامنة ويتم تجاهل أوامر الساعة وإزالة البيانات المتزامنة منها إلى أن تربطها مجددًا.</string>
     <string name="watch_unknown_name">ساعة غير معروفة</string>
     <string name="watermark_style_overlay">تراكب</string>
     <string name="watermark_style_frame">إطار</string>

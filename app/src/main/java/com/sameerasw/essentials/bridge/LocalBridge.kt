@@ -3,6 +3,7 @@ package com.sameerasw.essentials.bridge
 import android.content.Context
 import android.content.Intent
 import android.graphics.Rect
+import android.os.Looper
 import android.view.SurfaceControl
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.diy.Action
@@ -36,6 +37,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.atomic.AtomicBoolean
 
 // What the built-in island asks of the system, without going through another app
 object LocalBridge : SystemBridge {
@@ -47,6 +49,10 @@ object LocalBridge : SystemBridge {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val brightness by lazy { LinearBrightness(app) }
     private val hotspotSince = System.currentTimeMillis() - HOTSPOT_WINDOW_MS
+
+    @Volatile
+    private var batteries = emptyList<BluetoothDeviceBattery>()
+    private val loadingBatteries = AtomicBoolean(false)
 
     private val _status = MutableStateFlow(BridgeStatus(BridgeState.CONNECTED))
     override val status = _status.asStateFlow()
@@ -62,6 +68,7 @@ object LocalBridge : SystemBridge {
         app = context.applicationContext
         SystemBridge.current = this
         refresh()
+        loadBatteriesAsync()
     }
 
     fun refresh() {
@@ -137,10 +144,27 @@ object LocalBridge : SystemBridge {
 
     override fun isChargeLimited() = ChargeLimitUtil.isLimitActive(app)
 
-    override fun bluetoothBatteries(): List<BluetoothDeviceBattery> =
-        BluetoothBatteryUtils.getPairedDevicesBattery(app).map {
-            BluetoothDeviceBattery(name = it.name, level = it.level, address = it.address, left = it.left, right = it.right, case = it.case)
+    override fun bluetoothBatteries(): List<BluetoothDeviceBattery> {
+        if (Looper.myLooper() != Looper.getMainLooper()) return loadBatteries()
+        loadBatteriesAsync()
+        return batteries
+    }
+
+    private fun loadBatteriesAsync() {
+        if (!loadingBatteries.compareAndSet(false, true)) return
+        scope.launch(Dispatchers.IO) {
+            try {
+                runCatching { loadBatteries() }
+            } finally {
+                loadingBatteries.set(false)
+            }
         }
+    }
+
+    private fun loadBatteries(): List<BluetoothDeviceBattery> =
+        BluetoothBatteryUtils.getPairedDevicesBattery(app)
+            .map { BluetoothDeviceBattery(name = it.name, level = it.level, address = it.address, left = it.left, right = it.right, case = it.case) }
+            .also { batteries = it }
 
     override fun isAppFrozen(packageName: String) = FreezeManager.isAppFrozen(app, packageName)
 

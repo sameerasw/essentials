@@ -403,7 +403,7 @@ object WatchNotificationSyncManager {
         path: String,
         data: ByteArray,
     ) {
-        if (!PlayServices.isAvailable(context)) return
+        if (!PlayServices.isAvailable(context) || com.sameerasw.essentials.utils.WatchLink.isUnlinked(context)) return
         val nodeClient = Wearable.getNodeClient(context)
         nodeClient.connectedNodes
             .addOnSuccessListener { nodes ->

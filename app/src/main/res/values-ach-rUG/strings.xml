@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">Unlink watch</string>
+    <string name="watch_link">Link watch</string>
+    <string name="watch_unlinked_status">Unlinked</string>
+    <string name="watch_unlink_sheet_title">Unlink watch?</string>
+    <string name="watch_unlink_sheet_desc">Syncing stops, commands from the watch are ignored and synced data is removed from it until you link it again.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Medo</string>
     <string name="watermark_style_frame">Kit ma tye kwede</string>
