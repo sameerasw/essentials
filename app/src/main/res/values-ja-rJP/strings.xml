@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">ロック</string>
     <string name="remote_lock_mode_admin_note">デバイス管理者ロックを使用すると、生体認証が無効になります</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">ウォッチのリンクを解除</string>
+    <string name="watch_link">ウォッチをリンク</string>
+    <string name="watch_unlinked_status">リンク解除済み</string>
+    <string name="watch_unlink_sheet_title">ウォッチのリンクを解除しますか？</string>
+    <string name="watch_unlink_sheet_desc">再度リンクするまで同期は停止し、ウォッチからの操作は無視され、同期されたデータはウォッチから削除されます。</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">オーバーレイ</string>
     <string name="watermark_style_frame">フレーム</string>

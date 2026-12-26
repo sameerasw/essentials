@@ -775,4 +775,9 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_unlink">Putuskan tautan jam</string>
+    <string name="watch_link">Tautkan jam</string>
+    <string name="watch_unlinked_status">Tidak tertaut</string>
+    <string name="watch_unlink_sheet_title">Putuskan tautan jam?</string>
+    <string name="watch_unlink_sheet_desc">Sinkronisasi dihentikan, perintah dari jam diabaikan, dan data tersinkron dihapus dari jam sampai Anda menautkannya lagi.</string>
 </resources>

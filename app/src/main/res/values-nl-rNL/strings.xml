@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Vergrendel</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Verbonden</string>
+    <string name="watch_unlink">Horloge ontkoppelen</string>
+    <string name="watch_link">Horloge koppelen</string>
+    <string name="watch_unlinked_status">Ontkoppeld</string>
+    <string name="watch_unlink_sheet_title">Horloge ontkoppelen?</string>
+    <string name="watch_unlink_sheet_desc">Het synchroniseren stopt, opdrachten van het horloge worden genegeerd en gesynchroniseerde gegevens worden ervan verwijderd totdat je het weer koppelt.</string>
     <string name="watch_unknown_name">Onbekend horloge</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Kader</string>

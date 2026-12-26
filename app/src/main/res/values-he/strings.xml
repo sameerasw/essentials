@@ -506,6 +506,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">ביטול קישור השעון</string>
+    <string name="watch_link">קישור השעון</string>
+    <string name="watch_unlinked_status">לא מקושר</string>
+    <string name="watch_unlink_sheet_title">לבטל את קישור השעון?</string>
+    <string name="watch_unlink_sheet_desc">הסנכרון ייפסק, פקודות מהשעון יידחו והנתונים המסונכרנים יוסרו ממנו עד שתקשרו אותו שוב.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Frame</string>

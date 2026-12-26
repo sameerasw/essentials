@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">ঘড়ি আনলিঙ্ক করুন</string>
+    <string name="watch_link">ঘড়ি লিঙ্ক করুন</string>
+    <string name="watch_unlinked_status">আনলিঙ্ক করা</string>
+    <string name="watch_unlink_sheet_title">ঘড়ি আনলিঙ্ক করবেন?</string>
+    <string name="watch_unlink_sheet_desc">আবার লিঙ্ক না করা পর্যন্ত সিঙ্ক বন্ধ থাকবে, ঘড়ির কমান্ড উপেক্ষা করা হবে এবং সিঙ্ক করা ডেটা ঘড়ি থেকে মুছে ফেলা হবে।</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Frame</string>

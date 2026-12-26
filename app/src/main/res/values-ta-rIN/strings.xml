@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">கடிகார இணைப்பை நீக்கு</string>
+    <string name="watch_link">கடிகாரத்தை இணை</string>
+    <string name="watch_unlinked_status">இணைப்பு நீக்கப்பட்டது</string>
+    <string name="watch_unlink_sheet_title">கடிகார இணைப்பை நீக்கவா?</string>
+    <string name="watch_unlink_sheet_desc">மீண்டும் இணைக்கும் வரை ஒத்திசைவு நிறுத்தப்படும், கடிகாரக் கட்டளைகள் புறக்கணிக்கப்படும், ஒத்திசைந்த தரவு அதிலிருந்து அகற்றப்படும்.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Frame</string>

@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Заблокировать</string>
     <string name="remote_lock_mode_admin_note">Блокировка через администратора устройства отключает биометрию</string>
     <string name="watch_connected_status">Подключено</string>
+    <string name="watch_unlink">Отвязать часы</string>
+    <string name="watch_link">Привязать часы</string>
+    <string name="watch_unlinked_status">Отвязаны</string>
+    <string name="watch_unlink_sheet_title">Отвязать часы?</string>
+    <string name="watch_unlink_sheet_desc">Синхронизация прекратится, команды с часов будут игнорироваться, а синхронизированные данные будут удалены с них, пока вы не привяжете часы снова.</string>
     <string name="watch_unknown_name">Неизвестные часы</string>
     <string name="watermark_style_overlay">Наложение</string>
     <string name="watermark_style_frame">Рамка</string>

@@ -411,6 +411,7 @@ class SettingsRepository(
 
         const val KEY_FREEZE_WHEN_LOCKED_ENABLED = "freeze_when_locked_enabled"
         const val KEY_FREEZE_LOCK_DELAY_INDEX = "freeze_lock_delay_index"
+        const val KEY_WATCH_UNLINKED = "watch_unlinked"
         const val KEY_FREEZE_AUTO_EXCLUDED_APPS = "freeze_auto_excluded_apps"
         const val KEY_FREEZE_SELECTED_APPS = "freeze_selected_apps"
         const val KEY_FREEZE_DONT_FREEZE_ACTIVE_APPS = "freeze_dont_freeze_active_apps"
@@ -2320,6 +2321,7 @@ class SettingsRepository(
                         key == KEY_SNOOZE_DISCOVERED_CHANNELS ||
                         key == KEY_MAPS_DISCOVERED_CHANNELS ||
                         key == KEY_FULL_FLAVOR ||
+                        key == KEY_WATCH_UNLINKED ||
                         key == KEY_SHUT_UP_ORIGINAL_SETTINGS ||
                         key == "battery_history_points" ||
                         key == KEY_PENDING_QS_TILES ||
@@ -2421,6 +2423,7 @@ class SettingsRepository(
                         KEY_MAPS_DISCOVERED_CHANNELS,
                         KEY_SHUT_UP_ORIGINAL_SETTINGS,
                         KEY_FULL_FLAVOR,
+                        KEY_WATCH_UNLINKED,
                     )
                 val deviceStateKeys =
                     p.all.keys.filter { it.startsWith("mac_battery_") || it.endsWith(QsTileBackup.ADDED_SUFFIX) }
@@ -2456,6 +2459,7 @@ class SettingsRepository(
                             // Do not import sensitive keys from the file even if they exist there
                             if (key == KEY_GITHUB_ACCESS_TOKEN ||
                                 key == KEY_FULL_FLAVOR ||
+                                key == KEY_WATCH_UNLINKED ||
                                 key == KEY_GITHUB_WORKFLOW_TOKEN ||
                                 key == KEY_SHIZUKU_AUTH_TOKEN ||
                                 key == KEY_EXTERNAL_CONTROL_TOKEN ||

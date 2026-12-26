@@ -343,7 +343,7 @@ private fun FeatureSettingsContent(
                     delay(3000)
                     fabExpanded = false
                 }
-                if (featureId == "Watch" && PlayServices.isAvailable(context)) {
+                if (featureId == "Watch" && PlayServices.isAvailable(context) && !com.sameerasw.essentials.utils.WatchLink.isUnlinked(context)) {
                     val messageClient =
                         com.google.android.gms.wearable.Wearable
                             .getMessageClient(context)
@@ -1064,8 +1064,14 @@ private fun FeatureSettingsContent(
                         }
 
                         if (featureId == "Watch") {
-                            WatchUpdatesRow(
-                                modifier = Modifier.padding(horizontal = 16.dp).padding(top = 16.dp),
+                            if (!watchViewModel.isUnlinked.value) {
+                                WatchUpdatesRow(
+                                    modifier = Modifier.padding(horizontal = 16.dp).padding(top = 16.dp),
+                                )
+                            }
+                            com.sameerasw.essentials.ui.features.watch.WatchLinkButton(
+                                viewModel = watchViewModel,
+                                modifier = Modifier.padding(horizontal = 16.dp).padding(top = 24.dp),
                             )
                         }
                     } else {

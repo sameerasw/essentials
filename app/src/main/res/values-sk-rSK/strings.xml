@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Lock</string>
     <string name="remote_lock_mode_admin_note">Using device admin lock will disable biometrics</string>
     <string name="watch_connected_status">Connected</string>
+    <string name="watch_unlink">Odpojiť hodinky</string>
+    <string name="watch_link">Prepojiť hodinky</string>
+    <string name="watch_unlinked_status">Odpojené</string>
+    <string name="watch_unlink_sheet_title">Odpojiť hodinky?</string>
+    <string name="watch_unlink_sheet_desc">Synchronizácia sa zastaví, príkazy z hodiniek sa budú ignorovať a synchronizované údaje sa z nich odstránia, kým ich znova neprepojíte.</string>
     <string name="watch_unknown_name">Unknown Watch</string>
     <string name="watermark_style_overlay">Overlay</string>
     <string name="watermark_style_frame">Frame</string>

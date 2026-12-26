@@ -552,6 +552,11 @@
     <string name="remote_lock_mode_lock">Blocca</string>
     <string name="remote_lock_mode_admin_note">L\'uso del blocco come amministratore del dispositivo disattiverà la biometria</string>
     <string name="watch_connected_status">Connesso</string>
+    <string name="watch_unlink">Scollega orologio</string>
+    <string name="watch_link">Collega orologio</string>
+    <string name="watch_unlinked_status">Scollegato</string>
+    <string name="watch_unlink_sheet_title">Scollegare l\'orologio?</string>
+    <string name="watch_unlink_sheet_desc">La sincronizzazione si interrompe, i comandi dell\'orologio vengono ignorati e i dati sincronizzati vengono rimossi finché non lo colleghi di nuovo.</string>
     <string name="watch_unknown_name">Orologio sconosciuto</string>
     <string name="watermark_style_overlay">Sovrapposizione</string>
     <string name="watermark_style_frame">Cornice</string>

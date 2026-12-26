@@ -303,6 +303,7 @@ object WearUpdateManager {
     private fun <T> await(task: Task<T>): T = Tasks.await(task, TASK_TIMEOUT_SECONDS, TimeUnit.SECONDS)
 
     private fun findNode(context: Context): String {
+        check(!WatchLink.isUnlinked(context)) { "Watch unlinked" }
         val nodes = await(Wearable.getNodeClient(context).connectedNodes)
         return checkNotNull(nodes.firstOrNull { it.isNearby } ?: nodes.firstOrNull()) { "No watch connected" }.id
     }
