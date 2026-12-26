@@ -65,6 +65,45 @@ class NotificationListener : IslandNotificationListener() {
         const val ACTION_REQUEST_AMBIENT_GLANCE =
             "com.sameerasw.essentials.ACTION_REQUEST_AMBIENT_GLANCE"
 
+        fun findNewestMatchingNotificationKey(
+            trigger: com.sameerasw.essentials.domain.diy.Trigger.NotificationReceived,
+        ): String? {
+            val listener = instance ?: return null
+            return runCatching {
+                val active = listener.safeActiveNotifications().orEmpty()
+                active
+                    .sortedByDescending { it.postTime }
+                    .firstNotNullOfOrNull { sbn ->
+                        if (!sbn.isClearable || sbn.isOngoing || sbn.packageName == listener.packageName) {
+                            return@firstNotNullOfOrNull null
+                        }
+                        val isGroupSummary = (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0
+                        if (isGroupSummary) {
+                            val group = sbn.notification.group
+                            val isAggregate = group != null && (group.startsWith("Aggregate_") || sbn.key.contains("Aggregate_"))
+                            val hasChildren =
+                                group != null &&
+                                    active.any {
+                                        it.key != sbn.key &&
+                                            it.packageName == sbn.packageName &&
+                                            it.notification.group == group &&
+                                            (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0
+                                    }
+                            if (isAggregate || hasChildren) return@firstNotNullOfOrNull null
+                        }
+
+                        val alert = listener.extractNotificationAlert(sbn) ?: return@firstNotNullOfOrNull null
+                        alert.key.takeIf {
+                            trigger.matches(
+                                alert.packageName,
+                                alert.title,
+                                alert.text,
+                                alert.expandedText.orEmpty(),
+                            )
+                        }
+                    }
+            }.getOrNull()
+        }
         fun getUnreadPackages(): List<String> =
             instance
                 ?.unreadNotifications

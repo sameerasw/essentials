@@ -92,6 +92,8 @@ enum class NotificationContentFilter(
             cp in 0x1F600..0x1F64F || // Emoticons
                 cp in 0x1F300..0x1F5FF || // Misc Symbols & Pictographs
                 cp in 0x1F680..0x1F6FF || // Transport & Map Symbols
+                cp in 0x1F7E0..0x1F7EB || // Colored Geometric Shapes (e.g. 🟢, 🟧)
+                cp == 0x1F7F0 || // Heavy Equals Sign
                 cp in 0x1F900..0x1F9FF || // Supplemental Symbols & Pictographs
                 cp in 0x1FA70..0x1FAFF || // Symbols & Pictographs Extended-A
                 cp in 0x1F1E6..0x1F1FF || // Regional Indicator Symbols (Flags)
