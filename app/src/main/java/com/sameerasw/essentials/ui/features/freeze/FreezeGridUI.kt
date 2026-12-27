@@ -285,6 +285,13 @@ fun FreezeGridUI(
             if (packageName in selectedPackages) selectedPackages - packageName else selectedPackages + packageName
     }
 
+    fun runOnSelection(action: (Set<String>) -> Unit) {
+        if (!ensureShellPermission()) return
+        val targets = selectedPackages
+        runBulk { action(targets) }
+        exitSelection()
+    }
+
     LaunchedEffect(pickedApps) {
         selectedPackages = selectedPackages intersect pickedApps.mapTo(HashSet()) { it.packageName }
         if (pickedApps.isEmpty()) exitSelection()
@@ -396,6 +403,29 @@ fun FreezeGridUI(
                                 modifier = Modifier.padding(start = 16.dp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                SelectionActionButton(
+                                    icon = R.drawable.rounded_mode_cool_24,
+                                    text = stringResource(R.string.action_freeze),
+                                    enabled = selectedPackages.any { frozenStates[it] != true },
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    runOnSelection { FreezeManager.freezeAllManual(context, it) }
+                                }
+                                SelectionActionButton(
+                                    icon = R.drawable.rounded_mode_cool_off_24,
+                                    text = stringResource(R.string.action_unfreeze),
+                                    enabled = selectedPackages.any { frozenStates[it] == true },
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    runOnSelection { FreezeManager.unfreezeAllManual(context, it) }
+                                }
+                            }
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
