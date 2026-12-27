@@ -32,7 +32,7 @@ import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
-import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
+import com.sameerasw.essentials.ui.core.pickers.ColorSpectrumPicker
 import com.sameerasw.essentials.ui.modifiers.highlight
 
 @Composable
@@ -200,7 +200,7 @@ fun ComplicationsSettingsUI(
                 },
             )
             if (!materialYou) {
-                ColorSwatchPicker(
+                ColorSpectrumPicker(
                     selectedColorHex = customColor ?: "auto",
                     onColorSelected = { hex ->
                         customColor = hex.takeUnless { it.equals("auto", ignoreCase = true) }
