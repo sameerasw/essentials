@@ -9,53 +9,49 @@
 
 package com.sameerasw.essentials.ui.features.watch
 
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.services.DeviceInfoSyncManager
 import com.sameerasw.essentials.translation.TranslatableText
-import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
+import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.features.watch.sheets.WatchControlEditorSheet
 import com.sameerasw.essentials.ui.features.watch.sheets.WatchControlIconView
+import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.WatchControl
 import com.sameerasw.essentials.utils.WatchControls
 import com.sameerasw.essentials.viewmodels.MainViewModel
-import sh.calvin.reorderable.ReorderableItem
-import sh.calvin.reorderable.rememberReorderableLazyListState
-import kotlin.math.min
+import sh.calvin.reorderable.ReorderableColumn
 
 @Composable
 fun WatchControlsSettingsUI(
@@ -64,6 +60,7 @@ fun WatchControlsSettingsUI(
     highlightSetting: String? = null,
 ) {
     val context = LocalContext.current
+    val view = LocalView.current
     val prefs =
         remember {
             context.getSharedPreferences("essentials_prefs", android.content.Context.MODE_PRIVATE)
@@ -181,220 +178,146 @@ fun WatchControlsSettingsUI(
         )
     }
 
-    val hapticFeedback = LocalHapticFeedback.current
-    val lazyListState = rememberLazyListState()
-    val reorderableLazyListState =
-        rememberReorderableLazyListState(lazyListState) { from, to ->
-            val originalActiveSize = activeControls.size
-            val fromKey: String =
-                when {
-                    from.index < originalActiveSize ->
-                        activeControls.getOrNull(from.index)
-                            ?: return@rememberReorderableLazyListState
-
-                    from.index == originalActiveSize -> "separator"
-                    else ->
-                        disabledControls.getOrNull(from.index - originalActiveSize - 1)
-                            ?: return@rememberReorderableLazyListState
-                }
-            if (fromKey == "separator") return@rememberReorderableLazyListState
-
-            if (from.index < originalActiveSize) {
-                activeControls = activeControls.toMutableList().apply { removeAt(from.index) }
-            } else {
-                disabledControls =
-                    disabledControls
-                        .toMutableList()
-                        .apply { removeAt(from.index - originalActiveSize - 1) }
-            }
-
-            val newActiveSize = activeControls.size
-            val newDisabledSize = disabledControls.size
-            if (to.index < newActiveSize) {
-                activeControls = activeControls.toMutableList().apply { add(to.index, fromKey) }
-            } else if (to.index == newActiveSize) {
-                activeControls = activeControls.toMutableList().apply { add(newActiveSize, fromKey) }
-            } else {
-                val pos = min(to.index - newActiveSize - 1, newDisabledSize)
-                disabledControls = disabledControls.toMutableList().apply { add(pos, fromKey) }
-            }
-
-            // Enforce at least 1 active
-            if (from.index < originalActiveSize && activeControls.isEmpty() && disabledControls.isNotEmpty()) {
-                val restore = disabledControls[0]
-                activeControls = listOf(restore)
-                disabledControls = disabledControls.drop(1)
-            }
-
-            save()
-            hapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+    fun edit(key: String) {
+        customControls.find { it.key == key }?.let {
+            HapticUtil.performUIHaptic(view)
+            editedControl = it
         }
+    }
 
-    TranslatableText(
-        stringResId = R.string.watch_controls_reorder_title,
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.padding(start = 24.dp, top = 16.dp, end = 24.dp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    fun hide(key: String) {
+        if (activeControls.size <= 1) return
+        HapticUtil.performVirtualKeyHaptic(view)
+        activeControls = activeControls - key
+        disabledControls = disabledControls + key
+        save()
+    }
 
-    val isMotionBlurEnabled = prefs.getBoolean("motion_blur", false)
+    fun show(key: String) {
+        HapticUtil.performVirtualKeyHaptic(view)
+        disabledControls = disabledControls - key
+        activeControls = activeControls + key
+        save()
+    }
 
-    LazyColumn(
+    Column(
         modifier =
             modifier
-                .fillMaxSize()
-                .scrollMotionBlur(lazyListState, enabled = isMotionBlurEnabled)
+                .fillMaxWidth()
                 .padding(horizontal = 16.dp),
-        state = lazyListState,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        items(activeControls.size, key = { activeControls[it] }) { index ->
-            val key = activeControls[index]
-            ReorderableItem(reorderableLazyListState, key = key) { _ ->
-                Card(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .pointerInput(Unit) {
-                                detectTapGestures(onTap = {
-                                    customControls.find { it.key == key }?.let {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.ContextClick)
-                                        editedControl = it
-                                    }
-                                }, onLongPress = {
-                                    if (activeControls.size > 1 && key in activeControls) {
-                                        activeControls = activeControls - key
-                                        disabledControls = disabledControls + key
-                                    }
-                                    save()
-                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                                })
-                            },
-                ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        ControlLabel(key, isActive = true, modifier = Modifier.weight(1f))
-                        IconButton(
-                            modifier =
-                                Modifier.draggableHandle(
-                                    onDragStarted = {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                                    },
-                                    onDragStopped = {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                    },
-                                ),
-                            onClick = {},
+        TranslatableText(
+            stringResId = R.string.watch_controls_reorder_title,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(start = 16.dp),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        RoundedCardContainer {
+            ReorderableColumn(
+                list = activeControls,
+                onSettle = { fromIndex, toIndex ->
+                    activeControls = activeControls.toMutableList().apply { add(toIndex, removeAt(fromIndex)) }
+                    save()
+                },
+                onMove = { HapticUtil.performUIHaptic(view) },
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) { _, control, isDragging ->
+                key(control) {
+                    ReorderableItem {
+                        ControlRow(
+                            containerColor =
+                                if (isDragging) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceBright,
+                            onClick = { edit(control) },
+                            onLongClick = { hide(control) },
                         ) {
+                            ControlLabel(control, isActive = true, modifier = Modifier.weight(1f))
                             Icon(
                                 painter = painterResource(id = R.drawable.rounded_drag_handle_24),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp),
+                                contentDescription = stringResource(R.string.content_desc_drag_reorder),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier =
+                                    Modifier
+                                        .draggableHandle()
+                                        .padding(8.dp)
+                                        .size(24.dp),
                             )
                         }
                     }
                 }
             }
-        }
 
-        item {
-            ReorderableItem(reorderableLazyListState, key = "separator") { _ ->
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    TranslatableText(
-                        stringResId = R.string.watch_controls_long_press_hint,
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier =
-                            Modifier
-                                .padding(16.dp)
-                                .fillMaxWidth(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-
-        items(disabledControls.size, key = { disabledControls[it] }) { index ->
-            val key = disabledControls[index]
-            ReorderableItem(reorderableLazyListState, key = key) { _ ->
-                OutlinedCard(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .pointerInput(Unit) {
-                                detectTapGestures(onTap = {
-                                    customControls.find { it.key == key }?.let {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.ContextClick)
-                                        editedControl = it
-                                    }
-                                }, onLongPress = {
-                                    if (key in disabledControls) {
-                                        disabledControls = disabledControls - key
-                                        activeControls = activeControls + key
-                                        save()
-                                    }
-                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                                })
-                            },
-                ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        ControlLabel(key, isActive = false, modifier = Modifier.weight(1f))
-                        IconButton(
-                            modifier =
-                                Modifier.draggableHandle(
-                                    onDragStarted = {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                                    },
-                                    onDragStopped = {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                    },
-                                ),
-                            onClick = {},
-                        ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.rounded_drag_handle_24),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        item(key = "add_control") {
-            Card(
+            ControlRow(
+                containerColor = MaterialTheme.colorScheme.surfaceBright,
                 onClick = {
-                    hapticFeedback.performHapticFeedback(HapticFeedbackType.ContextClick)
+                    HapticUtil.performUIHaptic(view)
                     editedControl = WatchControl()
                 },
-                modifier = Modifier.fillMaxWidth(),
             ) {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.rounded_add_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    TranslatableText(
-                        stringResId = R.string.button_remap_add_action,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                Icon(
+                    painter = painterResource(id = R.drawable.rounded_add_24),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                TranslatableText(
+                    stringResId = R.string.button_remap_add_action,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+
+        TranslatableText(
+            stringResId = R.string.watch_controls_long_press_hint,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(horizontal = 16.dp),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        if (disabledControls.isNotEmpty()) {
+            RoundedCardContainer {
+                disabledControls.forEach { control ->
+                    key(control) {
+                        ControlRow(
+                            containerColor = MaterialTheme.colorScheme.surfaceBright,
+                            onClick = { edit(control) },
+                            onLongClick = { show(control) },
+                        ) {
+                            ControlLabel(control, isActive = false, modifier = Modifier.weight(1f))
+                            IconButton(onClick = { show(control) }) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.rounded_add_24),
+                                    contentDescription = stringResource(R.string.action_enable),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun ControlRow(
+    containerColor: Color,
+    onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .background(containerColor, MaterialTheme.shapes.extraSmall)
+                .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+                .padding(start = 16.dp, top = 4.dp, end = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
+    )
 }

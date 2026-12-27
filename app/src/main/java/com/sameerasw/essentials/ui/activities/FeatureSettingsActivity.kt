@@ -632,7 +632,6 @@ private fun FeatureSettingsContent(
                         featureId != "Activity launcher" &&
                         featureId != "Quick settings tiles" &&
                         featureId != "Location reached" &&
-                        featureId != "Watch Controls" &&
                         featureId != "App Ops"
                 Column(
                     modifier =
