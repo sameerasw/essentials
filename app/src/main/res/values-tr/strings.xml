@@ -1520,7 +1520,7 @@ Bazı ayarların değişikliklerin yansıması için gelişmiş izinler veya bel
     <string name="feat_disable_rotation_suggestion_desc">Otomatik döndürme kapalıyken döndürme düğmesini göstermeyin</string>
     <string name="shut_up_toast_active">Uygulama susturuldu</string>
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
-    <string name="shut_up_tile_config_title">Quick settings tile</string>
+    <string name="shut_up_tile_config_title">Hızlı ayar kutucuğu</string>
     <string name="shut_up_toast_restored">Susturma özellikleri geri döndü</string>
     <string name="shut_up_custom_settings">Özel ayarlar</string>
     <string name="shut_up_custom_setting_add">Ayar ekle</string>
@@ -2870,4 +2870,5 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="about_desc_link_shorteners">Bu cihazda yüklü olan kısaltma uygulamaları bağlantı sayfasında görünür. Birine dokunmak, bağlantıyı o uygulamaya gönderir ve uygulama buradan itibaren işlemi devralır.</string>
     <string name="back_gesture_automation_note">Geri Hareketini Kapat otomasyon eylemi, Geri Hareketini Aç çalışana kadar bu uygulamaları geçersiz kılar.</string>
     <string name="battery_status_full">Tam</string>
+    <string name="lockscreen_shortcuts_hint">Her iki taraf da bir işlem gerçekleştirir. Çalıştırmak için kilit ekranındaki kısayola dokunup basılı tutun. Uygulama açan işlemler önce kilidi açmanızı ister.</string>
 </resources>
