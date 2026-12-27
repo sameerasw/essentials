@@ -518,6 +518,7 @@
     <string name="freeze_auto_freeze_section">Auto freeze apps</string>
     <string name="freeze_automation_hint">Freeze selected apps when the device locks. Choose a delay to avoid freezing apps if you unlock the screen shortly after turning it off.</string>
     <string name="freeze_warning">Freezing system apps might be dangerous and may cause unexpected behavior.</string>
+    <string name="freeze_system_apps_excluded_hint">System apps are excluded. Enable \"Unsupported/Restricted features\" in settings.</string>
     <string name="action_enable_in_settings">Enable in Settings</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t freeze active apps</string>
     <string name="perm_usage_stats_title">Usage Stats</string>
@@ -875,9 +876,9 @@
     <string name="search_no_results">No results for \"%1$s\"</string>
     <string name="search_results_title">Search Results</string>
     <string name="requires_following_permissions">%1$s requires following permissions</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Unsupported/Restricted features</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
-    <string name="unsupported_sheet_title">Enable unsupported features?</string>
+    <string name="unsupported_sheet_title">Enable unsupported/restricted features?</string>
     <string name="unsupported_sheet_body">These features are untested on your device. They may not work, could require extra permissions or root access, and can break things. Only continue if you understand the risk. This enables:</string>
     <string name="unsupported_cap_hidden_title">Hidden features</string>
     <string name="unsupported_cap_hidden_desc">OEM-specific or redundant features that are hidden by default.</string>
@@ -3249,7 +3250,7 @@
     <string name="duo_material_you_title">Use Material You colors</string>
     <string name="duo_hide_when_screen_off_title">Hide when screen off</string>
     <string name="duo_hide_when_screen_off_only_idle_title">Only hide on AOD while idle</string>
-    <string name="duo_aod_burn_in_protection_desc">Ambient/AOD options are locked to prevent screen burn-in. Turn on \"Enable unsupported features\" in settings to customize.</string>
+    <string name="duo_aod_burn_in_protection_desc">Ambient/AOD options are locked to prevent screen burn-in. Turn on \"Unsupported/Restricted features\" in settings to customize.</string>
     <string name="duo_section_actions">Actions</string>
     <string name="duo_action_tap_title">Tap</string>
     <string name="duo_action_double_tap_title">Double tap</string>

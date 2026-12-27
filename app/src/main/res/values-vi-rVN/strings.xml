@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Tự động đóng băng ứng dụng</string>
     <string name="freeze_automation_hint">Đóng băng các ứng dụng đã chọn khi thiết bị khóa. Chọn độ trễ để tránh ứng dụng bị treo nếu bạn mở khóa màn hình ngay sau khi tắt.</string>
     <string name="freeze_warning">Việc đóng băng các ứng dụng hệ thống có thể nguy hiểm và có thể gây ra hành vi không mong muốn.</string>
+    <string name="freeze_system_apps_excluded_hint">Ứng dụng hệ thống bị loại trừ. Bật \"Tính năng không hỗ trợ/bị hạn chế\" trong cài đặt.</string>
     <string name="action_enable_in_settings">Bật trong Cài đặt</string>
     <string name="freeze_dont_freeze_active_apps_title">Không\'không đóng băng các ứng dụng đang hoạt động</string>
     <string name="perm_usage_stats_title">Thống kê sử dụng</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Không có kết quả cho \"%1$s\"</string>
     <string name="search_results_title">Kết quả tìm kiếm</string>
     <string name="requires_following_permissions">%1$s yêu cầu các quyền sau</string>
-    <string name="setting_enable_unsupported_features_title">Bật những tính năng không hỗ trợ</string>
+    <string name="setting_enable_unsupported_features_title">Tính năng không hỗ trợ/bị hạn chế</string>
+    <string name="unsupported_sheet_title">Bật tính năng không hỗ trợ/bị hạn chế?</string>
     <string name="setting_enable_unsupported_features_desc">Hiển thị các tính năng dành riêng cho nhà sản xuất thiết bị gốc (OEM) hoặc các tính năng dư thừa bị ẩn theo mặc định</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>

@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Αυτόματο πάγωμα εφαρμογών</string>
     <string name="freeze_automation_hint">Παγώστε επιλεγμένες εφαρμογές όταν η συσκευή κλειδώσει. Επιλέξτε μια καθυστέρηση για να αποφύγετε το πάγωμα των εφαρμογών εάν ξεκλειδώσετε την οθόνη λίγο μετά την απενεργοποίησή της.</string>
     <string name="freeze_warning">Το πάγωμα των εφαρμογών συστήματος μπορεί να είναι επικίνδυνο και μπορεί να προκαλέσει απροσδόκητη συμπεριφορά.</string>
+    <string name="freeze_system_apps_excluded_hint">Οι εφαρμογές συστήματος εξαιρούνται. Ενεργοποιήστε το \"Μη υποστηριζόμενες/περιορισμένες λειτουργίες\" στις ρυθμίσεις.</string>
     <string name="action_enable_in_settings">Ενεργοποίηση στις Ρυθμίσεις</string>
     <string name="freeze_dont_freeze_active_apps_title">Κύριος\'t παγώσει τις ενεργές εφαρμογές</string>
     <string name="perm_usage_stats_title">Στατιστικά χρήσης</string>
@@ -1551,7 +1552,8 @@
     <string name="feat_daily_wallpaper_title">Ταπετσαρία </string>
     <string name="feat_daily_wallpaper_desc">Καθημερινή ανανέωση ταπετσαρίας και ζωντανή ταπετσαρία</string>
     <string name="feat_power_battery_desc">Βελτιστοποίηση της κατανάλωσης μπαταρίας</string>
-    <string name="setting_enable_unsupported_features_title">Ενεργοποίηση μη υποστηριζόμενων λειτουργιών </string>
+    <string name="setting_enable_unsupported_features_title">Μη υποστηριζόμενες/περιορισμένες λειτουργίες</string>
+    <string name="unsupported_sheet_title">Ενεργοποίηση μη υποστηριζόμενων/περιορισμένων λειτουργιών;</string>
     <string name="settings_translate_mode">Λειτουργία μεταγλώττισης </string>
     <string name="feat_notification_snoozing_title">Αναβολή ειδοποίησεων</string>
     <string name="feat_notification_snoozing_desc">Επαναπρογραμματισμός ειδοποιήσεων</string>

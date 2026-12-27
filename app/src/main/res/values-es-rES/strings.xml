@@ -228,6 +228,7 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="freeze_auto_freeze_section">Congelar aplicaciones automáticamente</string>
     <string name="freeze_automation_hint">Congela las aplicaciones seleccionadas cuando el dispositivo se bloquee. Elige un retraso para evitar congelarlas si desbloqueas la pantalla poco después de apagarla.</string>
     <string name="freeze_warning">Congelar aplicaciones del sistema puede ser peligroso y provocar un comportamiento inesperado.</string>
+    <string name="freeze_system_apps_excluded_hint">Las aplicaciones del sistema están excluidas. Activa \"Funciones no compatibles/restringidas\" en los ajustes.</string>
     <string name="action_enable_in_settings">Activar en Ajustes</string>
     <string name="freeze_dont_freeze_active_apps_title">No congelar aplicaciones activas</string>
     <string name="perm_usage_stats_title">Estadísticas de uso</string>
@@ -463,7 +464,8 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="search_no_results">No hay resultados para \"%1$s\"</string>
     <string name="search_results_title">Resultados de la búsqueda</string>
     <string name="requires_following_permissions">%1$s requiere los siguientes permisos</string>
-    <string name="setting_enable_unsupported_features_title">Activar funciones no compatibles</string>
+    <string name="setting_enable_unsupported_features_title">Funciones no compatibles/restringidas</string>
+    <string name="unsupported_sheet_title">¿Activar funciones no compatibles/restringidas?</string>
     <string name="setting_enable_unsupported_features_desc">Mostrar funciones específicas del fabricante o redundantes que están ocultas de forma predeterminada.</string>
     <string name="unsupported_features_warning_title">¿Activar funciones no compatibles?</string>
     <string name="unsupported_features_warning_desc">Estas funciones pueden no funcionar en todos los dispositivos y podrían requerir permisos adicionales o acceso root.</string>

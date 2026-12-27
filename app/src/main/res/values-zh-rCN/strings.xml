@@ -266,6 +266,7 @@
     <string name="freeze_auto_freeze_section">自动冻结应用</string>
     <string name="freeze_automation_hint">设备锁定时冻结所选应用。选择一个延迟，以避免在关闭屏幕后很快解锁时冻结应用。</string>
     <string name="freeze_warning">冻结系统应用可能很危险，并可能导致意外行为。</string>
+    <string name="freeze_system_apps_excluded_hint">系统应用已排除。请在设置中启用“不支持/受限的功能”。</string>
     <string name="action_enable_in_settings">在设置中启用</string>
     <string name="freeze_dont_freeze_active_apps_title">不冻结正在使用的应用</string>
     <string name="perm_usage_stats_title">使用情况统计</string>
@@ -531,7 +532,8 @@
     <string name="search_no_results">没有「%1$s」的相关结果</string>
     <string name="search_results_title">搜索结果</string>
     <string name="requires_following_permissions">%1$s 需要以下权限</string>
-    <string name="setting_enable_unsupported_features_title">启用不支持的功能</string>
+    <string name="setting_enable_unsupported_features_title">不支持/受限的功能</string>
+    <string name="unsupported_sheet_title">启用不支持/受限的功能？</string>
     <string name="setting_enable_unsupported_features_desc">显示默认隐藏的 OEM 专属或冗余功能。</string>
     <string name="unsupported_features_warning_title">启用不支持的功能？</string>
     <string name="unsupported_features_warning_desc">这些功能可能无法在所有设备上使用，并且可能需要额外权限或 root 访问权限。</string>

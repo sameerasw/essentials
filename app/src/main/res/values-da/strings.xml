@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Autofrys apps</string>
     <string name="freeze_automation_hint">Frys valgte apps, når enheden låser. Vælg en forsinkelse for at undgå at fryse apps, hvis du låser skærmen op kort efter at have slukket den.</string>
     <string name="freeze_warning">Frysning af systemapps kan være farligt og kan forårsage uventet adfærd.</string>
+    <string name="setting_enable_unsupported_features_title">Ikke-understøttede/begrænsede funktioner</string>
+    <string name="unsupported_sheet_title">Aktivér ikke-understøttede/begrænsede funktioner?</string>
+    <string name="freeze_system_apps_excluded_hint">Systemapps er udeladt. Aktivér \"Ikke-understøttede/begrænsede funktioner\" i indstillingerne.</string>
     <string name="action_enable_in_settings">Aktiver i Indstillinger</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t fryse aktive apps</string>
     <string name="perm_usage_stats_title">Brugsstatistik</string>

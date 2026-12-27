@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Congela automàticament les aplicacions</string>
     <string name="freeze_automation_hint">Congela les aplicacions seleccionades quan el dispositiu es bloqueja. Trieu un retard per evitar congelar les aplicacions si desbloquegeu la pantalla poc després d\'apagar-la.</string>
     <string name="freeze_warning">Congelar les aplicacions del sistema pot ser perillós i provocar un comportament inesperat.</string>
+    <string name="freeze_system_apps_excluded_hint">Les aplicacions del sistema estan excloses. Activa \"Funcions no compatibles/restringides\" a la configuració.</string>
     <string name="action_enable_in_settings">Activa a Configuració</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t congela les aplicacions actives</string>
     <string name="perm_usage_stats_title">Estadístiques d\'ús</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">No hi ha resultats per a \"%1$s\"</string>
     <string name="search_results_title">Resultats de la cerca</string>
     <string name="requires_following_permissions">%1$s requereix els següents permisos</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Funcions no compatibles/restringides</string>
+    <string name="unsupported_sheet_title">Vols activar les funcions no compatibles/restringides?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>

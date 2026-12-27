@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Automatyczne zamrażanie aplikacji</string>
     <string name="freeze_automation_hint">Zablokuj wybrane aplikacje, gdy urządzenie się zablokuje. Wybierz opóźnienie, aby uniknąć zawieszania aplikacji, jeśli odblokujesz ekran wkrótce po jego wyłączeniu.</string>
     <string name="freeze_warning">Zamrażanie aplikacji systemowych może być niebezpieczne i powodować nieoczekiwane zachowanie.</string>
+    <string name="freeze_system_apps_excluded_hint">Aplikacje systemowe są wykluczone. Włącz „Niewspierane/ograniczone funkcje” w ustawieniach.</string>
     <string name="action_enable_in_settings">Włącz w Ustawieniach</string>
     <string name="freeze_dont_freeze_active_apps_title">Nie zamrażaj aktywnych aplikacji</string>
     <string name="perm_usage_stats_title">Statystyki użytkowania</string>
@@ -1593,7 +1594,8 @@ Pamiętaj, że włączenie tej opcji może spowodować awarię widżetów Pixel 
 Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</string>
     <string name="setting_swipe_tabs_title">Przesuwaj między kartami </string>
     <string name="setting_swipe_tabs_desc">Na głównym ekranie </string>
-    <string name="setting_enable_unsupported_features_title">Włącz niewspierane opcje </string>
+    <string name="setting_enable_unsupported_features_title">Niewspierane/ograniczone funkcje</string>
+    <string name="unsupported_sheet_title">Włączyć niewspierane/ograniczone funkcje?</string>
     <string name="settings_translated_texts">Przetłumaczone </string>
     <string name="settings_translated_texts_desc">%d edycji oczekujących — naciśnij by wysłać lub je odrzucić </string>
     <string name="settings_translate_mode">Tryb tłumaczenia</string>

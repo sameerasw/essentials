@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">自動フリーズアプリ</string>
     <string name="freeze_automation_hint">デバイスのロック時に選択したアプリをフリーズします。電源を切った直後に画面ロックを解除した場合にアプリがフリーズするのを防ぐため、遅延時間を選択してください。</string>
     <string name="freeze_warning">システム アプリをフリーズすると危険な場合があり、予期しない動作が発生する可能性があります。</string>
+    <string name="freeze_system_apps_excluded_hint">システムアプリは除外されています。設定で「非対応/制限付きの機能」を有効にしてください。</string>
     <string name="action_enable_in_settings">設定で有効にする</string>
     <string name="freeze_dont_freeze_active_apps_title">アクティブなアプリをフリーズしない</string>
     <string name="perm_usage_stats_title">使用状況へのアクセス</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">「%1$s」の検索結果がありませんでした</string>
     <string name="search_results_title">検索結果</string>
     <string name="requires_following_permissions">%1$sを使用するには以下の権限が必要です</string>
-    <string name="setting_enable_unsupported_features_title">非対応の機能を有効化</string>
+    <string name="setting_enable_unsupported_features_title">非対応/制限付きの機能</string>
+    <string name="unsupported_sheet_title">非対応/制限付きの機能を有効にしますか？</string>
     <string name="setting_enable_unsupported_features_desc">デフォルトでは非表示になっている、OEM固有の機能や冗長な機能を表示します。</string>
     <string name="unsupported_features_warning_title">非対応の機能を有効化しますか？</string>
     <string name="unsupported_features_warning_desc">これらの機能は、すべてのデバイスで動作するとは限らず、追加の権限やルート権限が必要になる場合があります。</string>

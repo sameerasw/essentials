@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Uygulamaları otomatik dondurma</string>
     <string name="freeze_automation_hint">Cihaz kilitlendiğinde seçilen uygulamaları dondurun. Ekranı kapattıktan kısa bir süre sonra kilidini açarsanız uygulamaların donmasını önlemek için bir gecikme seçin.</string>
     <string name="freeze_warning">Sistem uygulamalarının dondurulması tehlikeli olabilir ve beklenmeyen davranışlara neden olabilir.</string>
+    <string name="freeze_system_apps_excluded_hint">Sistem uygulamaları hariç tutulur. Ayarlardan \"Desteklenmeyen/kısıtlı özellikler\" seçeneğini etkinleştirin.</string>
     <string name="action_enable_in_settings">Ayarlar\'da etkinleştirin</string>
     <string name="freeze_dont_freeze_active_apps_title">Aktif uygulamaları dondurmayın</string>
     <string name="perm_usage_stats_title">Kullanım İstatistikleri</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">\"%1$s\" için sonuç yok</string>
     <string name="search_results_title">Arama Sonuçları</string>
     <string name="requires_following_permissions">%1$s aşağıdaki izinleri gerektirir</string>
-    <string name="setting_enable_unsupported_features_title">Desteklenmeyen özellikleri etkinleştir</string>
+    <string name="setting_enable_unsupported_features_title">Desteklenmeyen/kısıtlı özellikler</string>
+    <string name="unsupported_sheet_title">Desteklenmeyen/kısıtlı özellikler etkinleştirilsin mi?</string>
     <string name="setting_enable_unsupported_features_desc">Varsayılan olarak gizlenmiş olan, üreticiye özgü veya gereksiz özellikleri göster.</string>
     <string name="unsupported_features_warning_title">Desteklenmeyen özellikler etkinleştirilsin mi?</string>
     <string name="unsupported_features_warning_desc">Bu özellikler her cihazda çalışmayabilir ve ek izinler veya root erişimi gerektirebilir.</string>

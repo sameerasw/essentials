@@ -46,7 +46,8 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="label_haptic_feedback">Umpan balik haptik</string>
     <string name="desc_use_blur">Aktifkan efek blur progresif pada elemen di seluruh antarmuka pengguna.</string>
     <string name="setting_use_usage_access_desc">Alih-alih fitur aksesibilitas (Bekukan, Kunci Aplikasi, Lampu Malam Dinamis)</string>
-    <string name="setting_enable_unsupported_features_title">Aktifkan fitur yang tidak didukung</string>
+    <string name="setting_enable_unsupported_features_title">Fitur tidak didukung/dibatasi</string>
+    <string name="unsupported_sheet_title">Aktifkan fitur tidak didukung/dibatasi?</string>
     <string name="setting_enable_unsupported_features_desc">Tampilkan fitur khusus OEM atau fitur redundan yang disembunyikan secara default.</string>
     <string name="settings_translate_mode">Mode translasi </string>
     <string name="settings_translate_mode_desc">Tekan lama teks mana pun untuk menerjemahkan dan berkontribusi pada komunitas.</string>
@@ -780,4 +781,5 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="watch_unlinked_status">Tidak tertaut</string>
     <string name="watch_unlink_sheet_title">Putuskan tautan jam?</string>
     <string name="watch_unlink_sheet_desc">Sinkronisasi dihentikan, perintah dari jam diabaikan, dan data tersinkron dihapus dari jam sampai Anda menautkannya lagi.</string>
+    <string name="freeze_system_apps_excluded_hint">Aplikasi sistem dikecualikan. Aktifkan \"Fitur tidak didukung/dibatasi\" di pengaturan.</string>
 </resources>

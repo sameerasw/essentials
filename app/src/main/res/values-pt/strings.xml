@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Congelar aplicativos automaticamente</string>
     <string name="freeze_automation_hint">Congele aplicativos selecionados quando o dispositivo for bloqueado. Escolha um atraso para evitar o congelamento de aplicativos se você desbloquear a tela logo após desligá-la.</string>
     <string name="freeze_warning">O congelamento de aplicativos do sistema pode ser perigoso e causar comportamento inesperado.</string>
+    <string name="freeze_system_apps_excluded_hint">Os aplicativos do sistema estão excluídos. Ative \"Recursos não compatíveis/restritos\" nas configurações.</string>
     <string name="action_enable_in_settings">Ativar nas configurações</string>
     <string name="freeze_dont_freeze_active_apps_title">Não congele aplicativos ativos</string>
     <string name="perm_usage_stats_title">Estatísticas de uso</string>
@@ -1575,7 +1576,8 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="settings_translate_mode_desc">Pressione e segure qualquer texto para traduzir e contribuir com a comunidade. </string>
     <string name="settings_translated_texts">Traduzido</string>
     <string name="settings_translated_texts_desc">%d edições pendentes - toque para enviar ou descartar</string>
-    <string name="setting_enable_unsupported_features_title">Ativar recursos não compatíveis</string>
+    <string name="setting_enable_unsupported_features_title">Recursos não compatíveis/restritos</string>
+    <string name="unsupported_sheet_title">Ativar recursos não compatíveis/restritos?</string>
     <string name="setting_enable_unsupported_features_desc">Mostrar recursos específicos do fabricante ou redundantes que estão ocultos por padrão.</string>
     <string name="setting_swipe_tabs_title">Deslizar entre guias</string>
     <string name="setting_swipe_tabs_desc">Na tela inicial</string>
@@ -2201,7 +2203,7 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="duo_section_style">Estilo</string>
     <string name="duo_section_what_to_show">O que mostrar</string>
     <string name="duo_section_behavior">Comportamento</string>
-    <string name="duo_aod_burn_in_protection_desc">As opções de Ambiente/AOD estão bloqueadas para evitar o efeito burn-in na tela. Ative \"Habilitar recursos não compatíveis\" nas configurações para personalizar.</string>
+    <string name="duo_aod_burn_in_protection_desc">As opções de Ambiente/AOD estão bloqueadas para evitar o efeito burn-in na tela. Ative \"Recursos não compatíveis/restritos\" nas configurações para personalizar.</string>
     <string name="duo_action_tap_title">Tocar</string>
     <string name="duo_section_actions">Ações</string>
     <string name="duo_enable_title">Ativar Duo</string>

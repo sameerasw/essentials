@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Автоматическое замораживание приложений</string>
     <string name="freeze_automation_hint">Заморозить выбранные приложения при блокировке устройства. Выберите задержку, чтобы избежать зависания приложений, если вы разблокируете экран вскоре после его выключения.</string>
     <string name="freeze_warning">Замораживание системных приложений опасно и может привести к неожиданным ошибкам.</string>
+    <string name="freeze_system_apps_excluded_hint">Системные приложения исключены. Включите «Неподдерживаемые/ограниченные функции» в настройках.</string>
     <string name="action_enable_in_settings">Включить в настройках</string>
     <string name="freeze_dont_freeze_active_apps_title">Не замораживать активные приложения</string>
     <string name="perm_usage_stats_title">Статистика использования</string>
@@ -458,7 +459,7 @@
     <string name="search_no_results">Нет результатов для \"%1$s\"</string>
     <string name="search_results_title">Результаты поиска</string>
     <string name="requires_following_permissions">%1$s требует следующие разрешения</string>
-    <string name="setting_enable_unsupported_features_title">Включить неподдерживаемые функции</string>
+    <string name="setting_enable_unsupported_features_title">Неподдерживаемые/ограниченные функции</string>
     <string name="setting_enable_unsupported_features_desc">Показывать функции для отдельных производителей и дублирующие функции, скрытые по умолчанию.</string>
     <string name="unsupported_features_warning_title">Включить неподдерживаемые функции?</string>
     <string name="unsupported_features_warning_desc">Эти функции могут работать не на всех устройствах и требовать дополнительных разрешений или root.</string>
@@ -2859,7 +2860,7 @@
     <string name="feat_aod_wallpaper_extended_section_title">Расширенная информация</string>
     <string name="about_desc_aod_wallpaper">Показывает ваши обои за часами на Always On Display с помощью наложения. Можно настроить непрозрачность, размытие, виньетку и порог чёрного. Также можно выбрать своё изображение или показывать обложку альбома играющей музыки.\n\nРаботает только со статичными обоями. Живые и видеообои не поддерживаются.\n\nДля показа наложения требуется доступ к специальным возможностям, а для чтения текущих обоев — доступ к хранилищу. Доступ к уведомлениям нужен, только если включена обложка альбома.</string>
     <string name="stb_hide_entire_status_bar_title">Скрыть всю строку состояния</string>
-    <string name="duo_aod_burn_in_protection_desc">Параметры Ambient/AOD заблокированы, чтобы предотвратить выгорание экрана. Включите параметр «Включить неподдерживаемые функции» в настройках, чтобы настроить параметры под себя.</string>
+    <string name="duo_aod_burn_in_protection_desc">Параметры Ambient/AOD заблокированы, чтобы предотвратить выгорание экрана. Включите параметр «Неподдерживаемые/ограниченные функции» в настройках, чтобы настроить параметры под себя.</string>
     <string name="island_auto_align_camera">Автоматически построить островок под камеру</string>
     <string name="island_expanded_offset_y_title">Расширенное вертикальное смещение</string>
     <string name="island_section_hiding">Скрыть</string>
@@ -3223,7 +3224,7 @@
     <string name="stb_info_broken_android_16_qpr1">Может не работать после Android 16 QPR1</string>
     <string name="stb_info_not_effective">Известно, что не действует</string>
     <string name="action_reorder">Изменить порядок</string>
-    <string name="unsupported_sheet_title">Включить неподдерживаемые функции?</string>
+    <string name="unsupported_sheet_title">Включить неподдерживаемые/ограниченные функции?</string>
     <string name="unsupported_sheet_body">Эти функции не проверялись на вашем устройстве. Они могут не работать, требовать дополнительных разрешений или root и что-нибудь сломать. Продолжайте, только если понимаете риск. Будет включено:</string>
     <string name="unsupported_cap_hidden_title">Скрытые функции</string>
     <string name="unsupported_cap_hidden_desc">Функции для отдельных производителей и дублирующие функции, скрытые по умолчанию.</string>

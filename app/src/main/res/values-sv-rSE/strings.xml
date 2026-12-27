@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Autofrysa appar</string>
     <string name="freeze_automation_hint">Frys valda appar när enheten låser sig. Välj en fördröjning för att undvika att appar fryser om du låser upp skärmen kort efter att du stängt av den.</string>
     <string name="freeze_warning">Att frysa systemappar kan vara farligt och kan orsaka oväntat beteende.</string>
+    <string name="freeze_system_apps_excluded_hint">Systemappar är undantagna. Aktivera \"Funktioner som inte stöds/är begränsade\" i inställningarna.</string>
     <string name="action_enable_in_settings">Aktivera i Inställningar</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t frysa aktiva appar</string>
     <string name="perm_usage_stats_title">Användningsstatistik</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Inga resultat för \"%1$s\"</string>
     <string name="search_results_title">Sökresultat</string>
     <string name="requires_following_permissions">%1$s kräver följande behörigheter</string>
-    <string name="setting_enable_unsupported_features_title">Aktivera icke-stödda funktioner</string>
+    <string name="setting_enable_unsupported_features_title">Funktioner som inte stöds/är begränsade</string>
+    <string name="unsupported_sheet_title">Aktivera funktioner som inte stöds/är begränsade?</string>
     <string name="setting_enable_unsupported_features_desc">Visa OEM-specifika eller förlegade funktioner som normalt är dolda.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>

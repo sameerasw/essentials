@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Autofrys apper</string>
     <string name="freeze_automation_hint">Frys valgte apper når enheten låses. Velg en forsinkelse for å unngå å fryse apper hvis du låser opp skjermen kort tid etter at du har slått den av.</string>
     <string name="freeze_warning">Frysing av systemapper kan være farlig og kan forårsake uventet oppførsel.</string>
+    <string name="freeze_system_apps_excluded_hint">Systemapper er utelatt. Aktiver \"Ikke-støttede/begrensede funksjoner\" i innstillingene.</string>
     <string name="action_enable_in_settings">Aktiver i Innstillinger</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t fryse aktive apper</string>
     <string name="perm_usage_stats_title">Bruksstatistikk</string>
@@ -1546,7 +1547,8 @@
     <string name="whats_new_apps_desc">The Apps tab is now fully integrated into the Your Android feature, making it easier to manage all your app updates in one cohesive hub.</string>
     <string name="setting_swipe_tabs_title">Sveip mellom faner</string>
     <string name="setting_swipe_tabs_desc">På startskjermen</string>
-    <string name="setting_enable_unsupported_features_title">Aktiver ikke-støttede funksjoner</string>
+    <string name="setting_enable_unsupported_features_title">Ikke-støttede/begrensede funksjoner</string>
+    <string name="unsupported_sheet_title">Aktivere ikke-støttede/begrensede funksjoner?</string>
     <string name="setting_enable_unsupported_features_desc">Vis OEM-spesifikke eller overflødige funksjoner som er skjult som standard</string>
     <string name="settings_translate_mode">Oversettelsesmodus</string>
     <string name="settings_translate_mode_desc">Trykk langt på hvilket som helst tekst for å oversette og bidra til felleskapet</string>

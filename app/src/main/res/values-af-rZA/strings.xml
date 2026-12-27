@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Autovries programme</string>
     <string name="freeze_automation_hint">Vries geselekteerde programme wanneer die toestel sluit. Kies \'n vertraging om te verhoed dat programme vries as jy die skerm ontsluit kort nadat jy dit afgeskakel het.</string>
     <string name="freeze_warning">Vries stelselprogramme kan gevaarlik wees en kan onverwagte gedrag veroorsaak.</string>
+    <string name="freeze_system_apps_excluded_hint">Stelselprogramme is uitgesluit. Aktiveer \"Nie-ondersteunde/beperkte kenmerke\" in instellings.</string>
     <string name="action_enable_in_settings">Aktiveer in Instellings</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t aktiewe toepassings vries</string>
     <string name="perm_usage_stats_title">Gebruik Statistiek</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Geen resultate vir \"%1$s\"</string>
     <string name="search_results_title">Soekresultate</string>
     <string name="requires_following_permissions">%1$s vereis volgende toestemmings</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Nie-ondersteunde/beperkte kenmerke</string>
+    <string name="unsupported_sheet_title">Aktiveer nie-ondersteunde/beperkte kenmerke?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>

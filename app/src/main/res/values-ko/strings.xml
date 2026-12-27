@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">앱 자동 정지</string>
     <string name="freeze_automation_hint">기기가 잠길 때 선택한 앱을 정지합니다. 화면을 끈 직후 잠금을 해제하는 경우 앱이 정지되지 않도록 지연을 선택하세요.</string>
     <string name="freeze_warning">시스템 앱을 정지시키는 것은 위험할 수 있으며 예기치 않은 동작이 발생할 수 있습니다.</string>
+    <string name="freeze_system_apps_excluded_hint">시스템 앱은 제외됩니다. 설정에서 \"지원되지 않는/제한된 기능\"을 활성화하세요.</string>
     <string name="action_enable_in_settings">설정에서 활성화</string>
     <string name="freeze_dont_freeze_active_apps_title">활성 앱 정지 금지</string>
     <string name="perm_usage_stats_title">사용 통계</string>
@@ -1608,7 +1609,8 @@
     <string name="settings_translated_texts">번역됨</string>
     <string name="settings_translated_texts_desc">%d 개 번역 대기 중 — 탭하여 제출 또는 취소</string>
     <string name="settings_translate_mode_desc">아무 텍스트나 길게 눌러 번역</string>
-    <string name="setting_enable_unsupported_features_title">지원되지 않는 기능 활성화</string>
+    <string name="setting_enable_unsupported_features_title">지원되지 않는/제한된 기능</string>
+    <string name="unsupported_sheet_title">지원되지 않는/제한된 기능을 활성화할까요?</string>
     <string name="setting_swipe_tabs_title">탭 간 스와이프</string>
     <string name="setting_swipe_tabs_desc">홈 화면에서</string>
     <string name="feat_transparent_navigation_bar_title">투명 내비게이션 바</string>

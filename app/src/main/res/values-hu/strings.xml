@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Alkalmazások automatikus lefagyasztása</string>
     <string name="freeze_automation_hint">Lefagyasztja a kiválasztott alkalmazásokat, amikor az eszköz zárol. Válasszon késleltetést, hogy elkerülje az alkalmazások lefagyását, ha röviddel a kikapcsolása után oldja fel a képernyő zárolását.</string>
     <string name="freeze_warning">A rendszeralkalmazások lefagyása veszélyes lehet, és váratlan viselkedést okozhat.</string>
+    <string name="freeze_system_apps_excluded_hint">A rendszeralkalmazások ki vannak zárva. Engedélyezd a(z) „Nem támogatott/korlátozott funkciók” lehetőséget a beállításokban.</string>
     <string name="action_enable_in_settings">Engedélyezze a Beállításokban</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t lefagyasztja az aktív alkalmazásokat</string>
     <string name="perm_usage_stats_title">Használati statisztika</string>
@@ -1557,7 +1558,8 @@
     <string name="feat_sync_location_reached_title">ott vagyunk már Státusz szinkronizálása</string>
     <string name="feat_watch_controls_title">Testreszabás</string>
     <string name="settings_translate_mode">Fordító mód</string>
-    <string name="setting_enable_unsupported_features_title">Nem támogatott funkciók engedélyezése</string>
+    <string name="setting_enable_unsupported_features_title">Nem támogatott/korlátozott funkciók</string>
+    <string name="unsupported_sheet_title">Engedélyezed a nem támogatott/korlátozott funkciókat?</string>
     <string name="cat_navigation">Navigáció</string>
     <string name="feat_smart_pixels_title">Okos pixelek</string>
     <string name="watch_call_sync_title">Hívások szinkronizálása</string>

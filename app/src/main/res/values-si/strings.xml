@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">යෙදුම් ස්වයංක්‍රීයව කැටි කිරීම</string>
     <string name="freeze_automation_hint">උපාංගය අගුලු දැමූ විට තෝරාගත් යෙදුම් නිශ්චල කරන්න. ඔබ තිරය ක්‍රියාවිරහිත කිරීමෙන් ටික වේලාවකට පසු එය අගුලු හරින්නේ නම් යෙදුම් කැටි කිරීම වැළැක්වීමට ප්‍රමාදයක් තෝරන්න.</string>
     <string name="freeze_warning">පද්ධති යෙදුම් කැටි කිරීම අනතුරුදායක විය හැකි අතර අනපේක්ෂිත හැසිරීම් ඇති කළ හැක.</string>
+    <string name="freeze_system_apps_excluded_hint">පද්ධති යෙදුම් ඇතුළත් නොවේ. සැකසීම් තුළ \"සහාය නොදක්වන/සීමා කළ විශේෂාංග\" සබල කරන්න.</string>
     <string name="action_enable_in_settings">සැකසීම් තුළ සබල කරන්න</string>
     <string name="freeze_dont_freeze_active_apps_title">සක්‍රිය යෙදුම් කැටි නොකරන්න\'t</string>
     <string name="perm_usage_stats_title">භාවිත සංඛ්යාලේඛන</string>
@@ -1648,7 +1649,8 @@
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">How to use</string>
     <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
-    <string name="setting_enable_unsupported_features_title">සහාය නොදක්වන විශේෂාංග</string>
+    <string name="setting_enable_unsupported_features_title">සහාය නොදක්වන/සීමා කළ විශේෂාංග</string>
+    <string name="unsupported_sheet_title">සහාය නොදක්වන/සීමා කළ විශේෂාංග සබල කරන්නද?</string>
     <string name="setting_show_legacy_features_title">පැරණි විශේෂාංග පෙන්වන්න</string>
     <string name="feat_volume_steps_title">ශබ්ද මට්ටම් පියවර</string>
     <string name="feat_app_volume_title">App ශබ්ද මට්ටම</string>

@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Automatické zmrazení aplikací</string>
     <string name="freeze_automation_hint">Zmrazit vybrané aplikace, když se zařízení uzamkne. Zvolte zpoždění, abyste zabránili zamrznutí aplikací, pokud obrazovku odemknete krátce po jejím vypnutí.</string>
     <string name="freeze_warning">Zamrznutí systémových aplikací může být nebezpečné a může způsobit neočekávané chování.</string>
+    <string name="setting_enable_unsupported_features_title">Nepodporované/omezené funkce</string>
+    <string name="unsupported_sheet_title">Povolit nepodporované/omezené funkce?</string>
+    <string name="freeze_system_apps_excluded_hint">Systémové aplikace jsou vyloučeny. Povolte \"Nepodporované/omezené funkce\" v nastavení.</string>
     <string name="action_enable_in_settings">Povolit v Nastavení</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'• zmrazit aktivní aplikace</string>
     <string name="perm_usage_stats_title">Statistiky použití</string>

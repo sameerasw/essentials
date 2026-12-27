@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Автоматичне заморожування програм</string>
     <string name="freeze_automation_hint">Заморозити вибрані програми, коли пристрій заблоковано. Виберіть затримку, щоб уникнути зависання програм, якщо ви розблокуєте екран незабаром після його вимкнення.</string>
     <string name="freeze_warning">Заморожування системних програм може бути небезпечним і спричинити неочікувану поведінку.</string>
+    <string name="setting_enable_unsupported_features_title">Непідтримувані/обмежені функції</string>
+    <string name="unsupported_sheet_title">Увімкнути непідтримувані/обмежені функції?</string>
+    <string name="freeze_system_apps_excluded_hint">Системні програми виключено. Увімкніть «Непідтримувані/обмежені функції» у налаштуваннях.</string>
     <string name="action_enable_in_settings">Увімкнути в налаштуваннях</string>
     <string name="freeze_dont_freeze_active_apps_title">Не\'не заморожувати активні програми</string>
     <string name="perm_usage_stats_title">Статистика використання</string>

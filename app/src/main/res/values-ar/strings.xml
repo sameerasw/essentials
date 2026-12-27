@@ -260,6 +260,7 @@
     <string name="freeze_auto_freeze_section">التجميد التلقائي للتطبيقات</string>
     <string name="freeze_automation_hint">قم بتجميد التطبيقات المحددة عند قفل الجهاز. اختر تأخيراً لتجنب تجميد التطبيقات إذا ألغيت قفل الشاشة بعد وقت قصير من إيقاف تشغيلها.</string>
     <string name="freeze_warning">قد يكون تجميد تطبيقات النظام خطيراً وقد يسبب سلوكاً غير متوقع.</string>
+    <string name="freeze_system_apps_excluded_hint">تطبيقات النظام مستثناة. فعّل \"الميزات غير المدعومة/المقيّدة\" في الإعدادات.</string>
     <string name="action_enable_in_settings">التمكين في الإعدادات</string>
     <string name="freeze_dont_freeze_active_apps_title">لا تجمد التطبيقات النشطة</string>
     <string name="perm_usage_stats_title">إحصائيات الاستخدام</string>
@@ -524,7 +525,7 @@
     <string name="search_no_results">لا توجد نتائج لـ \"%1$s\"</string>
     <string name="search_results_title">نتائج البحث</string>
     <string name="requires_following_permissions">%1$s يتطلب الأذونات التالية</string>
-    <string name="setting_enable_unsupported_features_title">تفعيل الميزات غير المدعومة</string>
+    <string name="setting_enable_unsupported_features_title">الميزات غير المدعومة/المقيّدة</string>
     <string name="setting_enable_unsupported_features_desc">إظهار الميزات الخاصة بالشركة المصنعة أو الميزات الزائدة المخفية افتراضياً.</string>
     <string name="unsupported_features_warning_title">تفعيل الميزات غير المدعومة؟</string>
     <string name="unsupported_features_warning_desc">قد لا تعمل هذه الميزات على جميع الأجهزة وقد تتطلب أذونات إضافية أو صلاحيات الجذر.</string>
@@ -2871,7 +2872,7 @@
     <string name="feat_split_screen_gesture_title">إيماءة تقسيم الشاشة</string>
     <string name="feat_split_screen_gesture_desc">اسحب لأعلى بإصبعين من الأسفل لتقسيم التطبيق الحالي أو إلغاء تقسيمه</string>
     <string name="action_reorder">إعادة الترتيب</string>
-    <string name="unsupported_sheet_title">تفعيل الميزات غير المدعومة؟</string>
+    <string name="unsupported_sheet_title">تفعيل الميزات غير المدعومة/المقيّدة؟</string>
     <string name="unsupported_sheet_body">هذه الميزات غير مختبرة على جهازك. قد لا تعمل، وقد تتطلب صلاحيات إضافية أو وصول روت، وقد تتسبب في تعطّل الأشياء. تابع فقط إذا كنت تفهم المخاطر. يؤدي هذا إلى تفعيل:</string>
     <string name="unsupported_cap_hidden_title">ميزات مخفية</string>
     <string name="unsupported_cap_hidden_desc">ميزات خاصة بالشركة المصنّعة أو ميزات مكررة تكون مخفية افتراضيًا.</string>
@@ -3388,7 +3389,7 @@
     <string name="duo_network_options_title">خيارات الشبكة</string>
     <string name="duo_rotate_album_art_title">تدوير غلاف الألبوم</string>
     <string name="duo_section_behavior">السلوك</string>
-    <string name="duo_aod_burn_in_protection_desc">خيارات Ambient/AOD مقفلة لمنع احتراق الشاشة. فعّل \"تفعيل الميزات غير المدعومة\" في الإعدادات للتخصيص.</string>
+    <string name="duo_aod_burn_in_protection_desc">خيارات Ambient/AOD مقفلة لمنع احتراق الشاشة. فعّل \"الميزات غير المدعومة/المقيّدة\" في الإعدادات للتخصيص.</string>
     <string name="duo_section_actions">الإجراءات</string>
     <string name="duo_action_horizontal_slide_none">لا شيء</string>
     <string name="duo_action_horizontal_slide_volume">الصوت</string>

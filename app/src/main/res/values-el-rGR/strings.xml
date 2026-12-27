@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Αυτόματο πάγωμα εφαρμογών</string>
     <string name="freeze_automation_hint">Παγώστε επιλεγμένες εφαρμογές όταν η συσκευή κλειδώσει. Επιλέξτε μια καθυστέρηση για να αποφύγετε το πάγωμα των εφαρμογών εάν ξεκλειδώσετε την οθόνη λίγο μετά την απενεργοποίησή της.</string>
     <string name="freeze_warning">Το πάγωμα των εφαρμογών συστήματος μπορεί να είναι επικίνδυνο και μπορεί να προκαλέσει απροσδόκητη συμπεριφορά.</string>
+    <string name="freeze_system_apps_excluded_hint">Οι εφαρμογές συστήματος εξαιρούνται. Ενεργοποιήστε το \"Μη υποστηριζόμενες/περιορισμένες λειτουργίες\" στις ρυθμίσεις.</string>
     <string name="action_enable_in_settings">Ενεργοποίηση στις Ρυθμίσεις</string>
     <string name="freeze_dont_freeze_active_apps_title">Κύριος\'t παγώσει τις ενεργές εφαρμογές</string>
     <string name="perm_usage_stats_title">Στατιστικά χρήσης</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Δεν υπάρχουν αποτελέσματα για \"%1$s\"</string>
     <string name="search_results_title">Αποτελέσματα αναζήτησης</string>
     <string name="requires_following_permissions">%1$s απαιτεί τα ακόλουθα δικαιώματα</string>
-    <string name="setting_enable_unsupported_features_title">Ενεργοποίηση μη υποστηριζόμενων λειτουργιών </string>
+    <string name="setting_enable_unsupported_features_title">Μη υποστηριζόμενες/περιορισμένες λειτουργίες</string>
+    <string name="unsupported_sheet_title">Ενεργοποίηση μη υποστηριζόμενων/περιορισμένων λειτουργιών;</string>
     <string name="setting_enable_unsupported_features_desc">Εμφάνιση λειτουργιών που αφορούν συγκεκριμένα τον OEM ή περιττών λειτουργιών που είναι κρυφές από προεπιλογή.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>

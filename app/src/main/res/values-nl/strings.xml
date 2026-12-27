@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Automatisch apps bevriezen</string>
     <string name="freeze_automation_hint">Bevries geselecteerde apps wanneer het apparaat vergrendeld. Kies een vertraging om te voorkomen dat apps bevroren worden als je het scherm kort na uitschakelen weer aanzet.</string>
     <string name="freeze_warning">Het bevriezen van systeemapps kan gevaarlijk zijn en kan voor onverwachts gedrag zorgen.</string>
+    <string name="freeze_system_apps_excluded_hint">Systeemapps zijn uitgesloten. Schakel \"Niet-ondersteunde/beperkte functies\" in bij de instellingen.</string>
     <string name="action_enable_in_settings">In de instellingen inschakelen</string>
     <string name="freeze_dont_freeze_active_apps_title">Niet actieve apps bevriezen</string>
     <string name="perm_usage_stats_title">Gebruiksstatistieken</string>
@@ -1610,7 +1611,8 @@
     <string name="settings_translated_texts_desc">%d wijzigingen — klik om te versturen of the verwijderen</string>
     <string name="settings_translate_mode">Vertaal Modus</string>
     <string name="settings_translate_mode_desc">Houd enige tekst lang ingedrukt om deze te vertalen en bij te dragen aan de community</string>
-    <string name="setting_enable_unsupported_features_title">Zet niet-ondersteunde functies aan</string>
+    <string name="setting_enable_unsupported_features_title">Niet-ondersteunde/beperkte functies</string>
+    <string name="unsupported_sheet_title">Niet-ondersteunde/beperkte functies inschakelen?</string>
     <string name="setting_enable_unsupported_features_desc">Toon OEM-specifieke of niet-relavante functies die standaard verborgen zijn.</string>
     <string name="feat_power_saving_title">Batterijbesparing</string>
     <string name="feat_power_saving_desc">Configureer de batterijbesparingsinstellingen</string>

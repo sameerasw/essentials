@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Tự động đóng băng ứng dụng</string>
     <string name="freeze_automation_hint">Đóng băng các ứng dụng đã chọn khi thiết bị khóa. Chọn độ trễ để tránh ứng dụng bị treo nếu bạn mở khóa màn hình ngay sau khi tắt.</string>
     <string name="freeze_warning">Việc đóng băng các ứng dụng hệ thống có thể nguy hiểm và có thể gây ra hành vi không mong muốn.</string>
+    <string name="freeze_system_apps_excluded_hint">Ứng dụng hệ thống bị loại trừ. Bật \"Tính năng không hỗ trợ/bị hạn chế\" trong cài đặt.</string>
     <string name="action_enable_in_settings">Bật trong Cài đặt</string>
     <string name="freeze_dont_freeze_active_apps_title">Không đóng băng các ứng dụng đang hoạt động</string>
     <string name="perm_usage_stats_title">Thống kê sử dụng</string>
@@ -1589,7 +1590,8 @@ Sử dụng các phím tắt tùy chỉnh để đảm bảo các cài đặt đ
     <string name="feat_watch_controls_desc">Tùy chỉnh các điều khiển ứng dụng WearOS</string>
     <string name="feat_sync_location_reached_title">Đồng bộ hóa trạng thái Chúng ta đã đến nơi chưa</string>
     <string name="feat_sync_location_reached_desc">Sẽ được hiển thị trong ô trên thiết bị</string>
-    <string name="setting_enable_unsupported_features_title">Bật những tính năng không hỗ trợ</string>
+    <string name="setting_enable_unsupported_features_title">Tính năng không hỗ trợ/bị hạn chế</string>
+    <string name="unsupported_sheet_title">Bật tính năng không hỗ trợ/bị hạn chế?</string>
     <string name="setting_enable_unsupported_features_desc">Hiển thị các tính năng dành riêng cho nhà sản xuất thiết bị gốc (OEM) hoặc các tính năng dư thừa bị ẩn theo mặc định</string>
     <string name="settings_translated_texts">Đã dịch</string>
     <string name="feat_pocket_mode_title">Chế độ bỏ túi</string>
@@ -2617,7 +2619,7 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="tour_reset_toast">Tour reset</string>
     <string name="duo_section_position">Vị trí và kích thước</string>
     <string name="duo_section_behavior">Hành vi</string>
-    <string name="duo_aod_burn_in_protection_desc">Các tùy chọn Ambient/AOD bị khóa để ngăn ngừa hiện tượng cháy màn hình. Bật \"Cho phép các tính năng không được hỗ trợ\" trong cài đặt để tùy chỉnh.</string>
+    <string name="duo_aod_burn_in_protection_desc">Các tùy chọn Ambient/AOD bị khóa để ngăn ngừa hiện tượng cháy màn hình. Bật \"Tính năng không hỗ trợ/bị hạn chế\" trong cài đặt để tùy chỉnh.</string>
     <string name="auto_backup_title">Tự động sao lưu cấu hình</string>
     <string name="btn_grant_all_permissions">Cấp tất cả quyền</string>
     <string name="btn_reset_onboarding">Đặt lại quy trình hướng dẫn ban đầu</string>

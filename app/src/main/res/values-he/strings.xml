@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Auto freeze apps</string>
     <string name="freeze_automation_hint">Freeze selected apps when the device locks. Choose a delay to avoid freezing apps if you unlock the screen shortly after turning it off.</string>
     <string name="freeze_warning">Freezing system apps might be dangerous and may cause unexpected behavior.</string>
+    <string name="setting_enable_unsupported_features_title">תכונות לא נתמכות/מוגבלות</string>
+    <string name="unsupported_sheet_title">להפעיל תכונות לא נתמכות/מוגבלות?</string>
+    <string name="freeze_system_apps_excluded_hint">אפליקציות מערכת אינן נכללות. יש להפעיל את \"תכונות לא נתמכות/מוגבלות\" בהגדרות.</string>
     <string name="action_enable_in_settings">Enable in Settings</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t freeze active apps</string>
     <string name="perm_usage_stats_title">Usage Stats</string>

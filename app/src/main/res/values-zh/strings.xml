@@ -216,6 +216,7 @@
     <string name="freeze_auto_freeze_section">自动冻结应用</string>
     <string name="freeze_automation_hint">设备锁定时冻结所选应用。选择延迟时间，避免在关闭屏幕后不久解锁时冻结应用。</string>
     <string name="freeze_warning">冻结系统应用可能很危险，并可能导致意外行为。</string>
+    <string name="freeze_system_apps_excluded_hint">系統應用程式已排除。請在設定中啟用「不支援/受限制的功能」。</string>
     <string name="action_enable_in_settings">在设置中启用</string>
     <string name="freeze_dont_freeze_active_apps_title">不冻结正在使用的应用</string>
     <string name="perm_usage_stats_title">使用情况统计</string>
@@ -1562,7 +1563,7 @@
     <string name="whats_new_apps_desc">应用标签页现已完全集成到你的 Android 功能中，使你可以更容易地在统一中心管理所有应用更新。</string>
     <string name="settings_translate_mode_desc">长按任何文本即可翻译并为社区贡献内容</string>
     <string name="settings_translate_mode">翻译模块</string>
-    <string name="setting_enable_unsupported_features_title">啟用此裝置不支援的功能</string>
+    <string name="setting_enable_unsupported_features_title">不支援/受限制的功能</string>
     <string name="setting_enable_unsupported_features_desc">顯示預設情況下隱藏的OEM特定功能以及多餘功能</string>
     <string name="setting_swipe_tabs_title">在分頁之間滑動</string>
     <string name="setting_swipe_tabs_desc">在主屏幕上</string>
@@ -2042,7 +2043,7 @@
     <string name="setting_hidden_debugging_auto_help">請確保已啟用開發者選項和 USB 偵錯模式</string>
     <string name="action_got_it">了解</string>
     <string name="settings_section_more">更多</string>
-    <string name="unsupported_sheet_title">啟用不支援的功能？</string>
+    <string name="unsupported_sheet_title">啟用不支援/受限制的功能？</string>
     <string name="unsupported_sheet_body">這些功能未經您的裝置測試。它們可能無法正常運作，可能需要額外的權限或root權限，並可能導致系統崩潰。請僅在您了解風險的情況下繼續操作。這將啟用：</string>
     <string name="unsupported_cap_hidden_title">隱藏功能</string>
     <string name="unsupported_cap_hidden_desc">預設隱藏的 OEM 特有功能或多餘功能。</string>
@@ -2274,7 +2275,7 @@
     <string name="duo_section_position">位置與尺寸</string>
     <string name="duo_section_style">樣式</string>
     <string name="duo_section_behavior">顯示行為</string>
-    <string name="duo_aod_burn_in_protection_desc">為防止螢幕烙印，息屏顯示 相關選項目前已被鎖定。請前往設定中開啟「啟用未支援的功能」以進行自訂。</string>
+    <string name="duo_aod_burn_in_protection_desc">為防止螢幕烙印，息屏顯示 相關選項目前已被鎖定。請前往設定中開啟「不支援/受限制的功能」以進行自訂。</string>
     <string name="duo_section_actions">手勢操作</string>
     <string name="diy_action_wifi_on">打開 WiFi</string>
     <string name="diy_action_wifi_off">關閉 WiFi</string>

@@ -220,6 +220,7 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="freeze_auto_freeze_section">Congelar aplicaciones automáticamente</string>
     <string name="freeze_automation_hint">Congela las aplicaciones seleccionadas cuando el dispositivo se bloquee. Elige un retraso para evitar congelarlas si desbloqueas la pantalla poco después de apagarla.</string>
     <string name="freeze_warning">Congelar aplicaciones del sistema puede ser peligroso y provocar un comportamiento inesperado.</string>
+    <string name="freeze_system_apps_excluded_hint">Las aplicaciones del sistema están excluidas. Activa \"Funciones no compatibles/restringidas\" en los ajustes.</string>
     <string name="action_enable_in_settings">Activar en Ajustes</string>
     <string name="freeze_dont_freeze_active_apps_title">No congelar aplicaciones activas</string>
     <string name="perm_usage_stats_title">Estadísticas de uso</string>
@@ -1570,7 +1571,8 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="whats_new_apps_desc">La pestaña Aplicaciones ahora está completamente integrada en la función Tu Android, lo que facilita gestionar todas tus actualizaciones de aplicaciones desde un único y coherente centro unificado.</string>
     <string name="feat_safe_volume_title">Deshabilitar advertencia de volumen</string>
     <string name="feat_flashlight_title">Linterna</string>
-    <string name="setting_enable_unsupported_features_title">Habilitar funciones insoportadas</string>
+    <string name="setting_enable_unsupported_features_title">Funciones no compatibles/restringidas</string>
+    <string name="unsupported_sheet_title">¿Activar funciones no compatibles/restringidas?</string>
     <string name="setting_enable_unsupported_features_desc">Muestra las funciones específicas del fabricante o las redundantes que están ocultas de forma predeterminada.</string>
     <string name="settings_translate_mode">Modo de traducción</string>
     <string name="settings_translate_mode_desc">Mantén presionando cualquier texto para traducir y contribuye a la comunidad</string>
@@ -2564,7 +2566,7 @@ Esto le permite a Essentials automatizarse y reiniciar Shizuku en demanda cuando
 Si el remapeo del botón tiene una acción de pulsación larga para una tecla de volumen, la tecla mantiene esa tecla que ejecuta la acción en lugar de cambiar el volumen, y una pulsación corta aún mueve el volumen por el tamaño de su escalón. Mientras se muestra el panel de volumen, el remapeo de botones se detiene de forma predeterminada, por lo que mantener presionada la tecla cambia el volumen. Desactivar \"Desactivado mientras se abre el cuadro de diálogo de volumen\" en el remapeo del botón si desea que la acción siempre gane.</string>
     <string name="volume_steps_hint">Cada pulsación de una tecla de volumen mueve el volumen de medios en muchos escalones. La tecla de retención la repite, a menos que el remapeo de botones tenga una acción de pulsaciones larga para esa tecla, lo cual tiene prioridad.</string>
     <string name="app_volume_hint">Las aplicaciones que reproducen sonido aparecen aquí automáticamente. Toque una aplicación para cambiar su volumen o elimínela para volver al volumen normal.</string>
-    <string name="duo_aod_burn_in_protection_desc">Las opciones de Ambient/AOD están bloqueadas para evitar el quemado de la pantalla. Active \"Habilitar funciones no compatibles\" en la configuración para personalizarla.</string>
+    <string name="duo_aod_burn_in_protection_desc">Las opciones de Ambient/AOD están bloqueadas para evitar el quemado de la pantalla. Active \"Funciones no compatibles/restringidas\" en la configuración para personalizarla.</string>
     <string name="about_desc_smart_pixels">Superpone un patrón a cuadros personalizable de píxeles oscurecidos en la pantalla utilizando el servicio de accesibilidad para ahorrar energía de visualización en las pantallas OLED. </string>
     <string name="about_desc_other_customizations">Funciones extra de la pantalla e interfaz del sistema se ajusta en un solo lugar.
 

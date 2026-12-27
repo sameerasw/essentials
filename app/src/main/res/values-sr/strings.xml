@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Аутоматско замрзавање апликација</string>
     <string name="freeze_automation_hint">Замрзните изабране апликације када се уређај закључа. Одаберите одлагање да бисте избегли замрзавање апликација ако откључате екран убрзо након што га искључите.</string>
     <string name="freeze_warning">Замрзавање системских апликација може бити опасно и може изазвати неочекивано понашање.</string>
+    <string name="setting_enable_unsupported_features_title">Неподржане/ограничене функције</string>
+    <string name="unsupported_sheet_title">Омогућити неподржане/ограничене функције?</string>
+    <string name="freeze_system_apps_excluded_hint">Системске апликације су изузете. Омогућите „Неподржане/ограничене функције“ у подешавањима.</string>
     <string name="action_enable_in_settings">Омогућите у подешавањима</string>
     <string name="freeze_dont_freeze_active_apps_title">Дон\'т замрзавање активних апликација</string>
     <string name="perm_usage_stats_title">Усаге Статс</string>

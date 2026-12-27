@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Auto freeze apps</string>
     <string name="freeze_automation_hint">Bekukan aplikasi saat layar dikunci. Atur delay untuk mencegah pembekuan ketika layar dibuka secara tiba-tiba.</string>
     <string name="freeze_warning">Membekukan aplikasi sistem sangat berbahaya dan menimbulkan masalah tak terduga.</string>
+    <string name="freeze_system_apps_excluded_hint">Aplikasi sistem dikecualikan. Aktifkan \"Fitur tidak didukung/dibatasi\" di pengaturan.</string>
     <string name="action_enable_in_settings">Hidupkan di pengaturan</string>
     <string name="freeze_dont_freeze_active_apps_title">Jangan bekukan aplikasi yang aktif</string>
     <string name="perm_usage_stats_title">Akses penggunaan</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Tidak ditemukan untuk \"%1$s\"</string>
     <string name="search_results_title">Hasil pencarian</string>
     <string name="requires_following_permissions">%1$s requires following permissions</string>
-    <string name="setting_enable_unsupported_features_title">Aktifkan fitur tidak didukung</string>
+    <string name="setting_enable_unsupported_features_title">Fitur tidak didukung/dibatasi</string>
+    <string name="unsupported_sheet_title">Aktifkan fitur tidak didukung/dibatasi?</string>
     <string name="setting_enable_unsupported_features_desc">Tampilkan spesifik-OEM atau fitur ditinggalkan yang disembunyikan secara bawaan.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -2341,7 +2343,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="duo_section_behavior">Perilaku</string>
     <string name="keep_in_full_screen_title">Tetap tampilkan di layar penuh</string>
     <string name="duo_hide_when_locked_title">Sembunyikan saat layar dikunci</string>
-    <string name="duo_aod_burn_in_protection_desc">Opsi Ambient/AOD dikunci untuk mencegah burn-in pada layar. Buka \"Aktifkan fitur tidak didukung\" di pengaturan untuk mengubah.</string>
+    <string name="duo_aod_burn_in_protection_desc">Opsi Ambient/AOD dikunci untuk mencegah burn-in pada layar. Buka \"Fitur tidak didukung/dibatasi\" di pengaturan untuk mengubah.</string>
     <string name="duo_action_tap_title">Tekan</string>
     <string name="duo_action_double_tap_title">Tekan dua kali</string>
     <string name="duo_action_swipe_down_title">Geser ke bawah</string>

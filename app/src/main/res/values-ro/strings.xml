@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Înghețați automat aplicațiile</string>
     <string name="freeze_automation_hint">Înghețați aplicațiile selectate când dispozitivul se blochează. Alegeți o întârziere pentru a evita înghețarea aplicațiilor dacă deblocați ecranul la scurt timp după ce îl opriți.</string>
     <string name="freeze_warning">Înghețarea aplicațiilor de sistem poate fi periculoasă și poate provoca un comportament neașteptat.</string>
+    <string name="setting_enable_unsupported_features_title">Funcții neacceptate/restricționate</string>
+    <string name="unsupported_sheet_title">Activezi funcțiile neacceptate/restricționate?</string>
+    <string name="freeze_system_apps_excluded_hint">Aplicațiile de sistem sunt excluse. Activează „Funcții neacceptate/restricționate” în setări.</string>
     <string name="action_enable_in_settings">Activați în Setări</string>
     <string name="freeze_dont_freeze_active_apps_title">Nu\'Nu înghețați aplicațiile active</string>
     <string name="perm_usage_stats_title">Statistici de utilizare</string>

@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Juku jami ma ki tiyo kwede</string>
     <string name="freeze_automation_hint">Juk jami ma ki yero ka jami ni ki juku. Yer kare me juku tic me gengo jami ma ki tiyo kwede ka i yabo gin ma ki neno ni cut cut inge juku ne.</string>
     <string name="freeze_warning">Gengo jami ma ki tiyo kwede i cim twero bedo gin marac ki twero kelo jami ma pi ki tamo.</string>
+    <string name="freeze_system_apps_excluded_hint">Purugram me system pe tye iye. Cak \"Jami ma pe kicwako/ma kigengo\" i ter.</string>
     <string name="action_enable_in_settings">Yab i yub</string>
     <string name="freeze_dont_freeze_active_apps_title">Pe\'Pe juku app ma tye ka tic</string>
     <string name="perm_usage_stats_title">Wel ma ki tiyo kwede</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Pe tye adwogi mo pi \"%1$s\"</string>
     <string name="search_results_title">Adwogi me yenyo</string>
     <string name="requires_following_permissions">%1$s mito twero ma lubo ni</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Jami ma pe kicwako/ma kigengo</string>
+    <string name="unsupported_sheet_title">Cak jami ma pe kicwako/ma kigengo?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>

@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Jäädyttää sovellukset automaattisesti</string>
     <string name="freeze_automation_hint">Pysäytä valitut sovellukset, kun laite lukittuu. Valitse viive, jotta sovellukset eivät jäädy, jos avaat näytön lukituksen pian sen sammuttamisen jälkeen.</string>
     <string name="freeze_warning">Järjestelmäsovellusten jäädyttäminen voi olla vaarallista ja voi aiheuttaa odottamatonta toimintaa.</string>
+    <string name="freeze_system_apps_excluded_hint">Järjestelmäsovellukset on jätetty pois. Ota \"Ei-tuetut/rajoitetut ominaisuudet\" käyttöön asetuksissa.</string>
     <string name="action_enable_in_settings">Ota käyttöön asetuksissa</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t jäädyttää aktiiviset sovellukset</string>
     <string name="perm_usage_stats_title">Käyttötilastot</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Ei tuloksia haulle \"%1$s\"</string>
     <string name="search_results_title">Hakutulokset</string>
     <string name="requires_following_permissions">%1$s vaatii seuraavat luvat</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Ei-tuetut/rajoitetut ominaisuudet</string>
+    <string name="unsupported_sheet_title">Otetaanko ei-tuetut/rajoitetut ominaisuudet käyttöön?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>

@@ -263,6 +263,7 @@
     <string name="freeze_auto_freeze_section">Қолданбаны автоматты түрде мұздату</string>
     <string name="freeze_automation_hint">Құрылғы құлыпталған кезде таңдалған қолданбаларды тоқтатыңыз. Экран өшірілгеннен кейін көп ұзамай оның құлпын ашсаңыз, қолданбалардың қатып қалмауы үшін кідірісті таңдаңыз.</string>
     <string name="freeze_warning">Жүйе қолданбаларын мұздату қауіпті және күтпеген қателерге әкелуі мүмкін.</string>
+    <string name="freeze_system_apps_excluded_hint">Жүйе қолданбалары қосылмаған. Параметрлерде \"Қолдау көрсетілмейтін/шектелген мүмкіндіктер\" қосыңыз.</string>
     <string name="action_enable_in_settings">Параметрлерде қосыңыз</string>
     <string name="freeze_dont_freeze_active_apps_title">Белсенді қолданбаларды қатырмаңыз</string>
     <string name="perm_usage_stats_title">Қолдану статистикасы</string>
@@ -532,7 +533,7 @@
     <string name="search_no_results">\"%1$s\" бойынша нәтижелер жоқ</string>
     <string name="search_results_title">Іздеу нәтижелері</string>
     <string name="requires_following_permissions">%1$s келесі рұқсаттарды қажет етеді</string>
-    <string name="setting_enable_unsupported_features_title">Қолдау көрсетілмейтін мүмкіндіктерді көрсету</string>
+    <string name="setting_enable_unsupported_features_title">Қолдау көрсетілмейтін/шектелген мүмкіндіктер</string>
     <string name="setting_enable_unsupported_features_desc">Әдепкі бойынша жасырылған OEM-арнайы және артық мүмкіндіктерді көрсетіңіз.</string>
     <string name="unsupported_features_warning_title">Қолдау көрсетілмейтін мүмкіндіктерді қосу керек пе?</string>
     <string name="unsupported_features_warning_desc">Бұл мүмкіндіктер әрбір құрылғыда жұмыс істемеуі мүмкін және қосымша рұқсаттарды немесе түбірлік қатынасты қажет етуі мүмкін.</string>
@@ -2908,7 +2909,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="feat_split_screen_gesture_title">Экранды бөлу қимылы</string>
     <string name="feat_split_screen_gesture_desc">Ағымдағы қолданбаны бөлу немесе жалғастыру үшін екі саусақпен экранның төменгі жиегінен жоғары сырғытыңыз.</string>
     <string name="action_reorder">Қайта тапсырыс беру</string>
-    <string name="unsupported_sheet_title">Қолдау көрсетілмейтін мүмкіндіктерді қосу керек пе?</string>
+    <string name="unsupported_sheet_title">Қолдау көрсетілмейтін/шектелген мүмкіндіктерді қосу керек пе?</string>
     <string name="unsupported_sheet_body">Бұл мүмкіндіктер құрылғыңызда тексерілмеген. Олар жұмыс істемеуі мүмкін, қосымша рұқсаттарды немесе түбірлік қатынасты талап етуі мүмкін және заттарды бұзуы мүмкін. Тәуекелді түсінсеңіз ғана жалғастырыңыз. Бұл мүмкіндік береді:</string>
     <string name="unsupported_cap_hidden_title">Жасырын мүмкіндіктер</string>
     <string name="unsupported_cap_hidden_desc">Әдепкі бойынша жасырылған OEM-арнайы немесе артық мүмкіндіктер.</string>
@@ -3555,7 +3556,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="duo_material_you_title">Материалды өз түстеріңізді пайдаланыңыз</string>
     <string name="duo_hide_when_screen_off_title">Экран өшірулі кезде жасыру</string>
     <string name="duo_hide_when_screen_off_only_idle_title">AOD жүйесінде тек бос уақыт кезінде жасырыңыз</string>
-    <string name="duo_aod_burn_in_protection_desc">Экранның күйіп кетуін болдырмау үшін қоршаған орта/AOD опциялары құлыпталған. Реттеу үшін параметрлерде \"Қолдау көрсетілмейтін мүмкіндіктерді қосу\" қосыңыз.</string>
+    <string name="duo_aod_burn_in_protection_desc">Экранның күйіп кетуін болдырмау үшін қоршаған орта/AOD опциялары құлыпталған. Реттеу үшін параметрлерде \"Қолдау көрсетілмейтін/шектелген мүмкіндіктер\" қосыңыз.</string>
     <string name="duo_section_actions">Әрекеттер</string>
     <string name="duo_action_tap_title">түртіңіз</string>
     <string name="duo_action_double_tap_title">Екі рет түртіңіз</string>

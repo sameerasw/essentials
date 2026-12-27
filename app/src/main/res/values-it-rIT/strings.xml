@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Congelamento automatico delle app</string>
     <string name="freeze_automation_hint">Congela le app selezionate quando il dispositivo si blocca. Scegli un ritardo per evitare di congelare le app se sblocchi lo schermo subito dopo averlo spento.</string>
     <string name="freeze_warning">Il congelamento delle app di sistema potrebbe essere pericoloso e causare comportamenti imprevisti.</string>
+    <string name="freeze_system_apps_excluded_hint">Le app di sistema sono escluse. Attiva \"Funzionalità non supportate/limitate\" nelle impostazioni.</string>
     <string name="action_enable_in_settings">Abilita nelle impostazioni</string>
     <string name="freeze_dont_freeze_active_apps_title">Non congelare le app attive</string>
     <string name="perm_usage_stats_title">Statistiche di utilizzo</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Nessun risultato per \"%1$s\"</string>
     <string name="search_results_title">Risultati della ricerca</string>
     <string name="requires_following_permissions">%1$s richiede le seguenti autorizzazioni</string>
-    <string name="setting_enable_unsupported_features_title">Abilita funzionalità non supportate</string>
+    <string name="setting_enable_unsupported_features_title">Funzionalità non supportate/limitate</string>
+    <string name="unsupported_sheet_title">Attivare le funzionalità non supportate/limitate?</string>
     <string name="setting_enable_unsupported_features_desc">Mostra funzionalità specifiche per produttore o ridondanti nascoste per impostazione predefinita.</string>
     <string name="unsupported_features_warning_title">Abilitare funzionalità non supportate?</string>
     <string name="unsupported_features_warning_desc">Queste funzionalità possono non funzionare in tutti i dispositivi e potrebbero richiedere autorizzazioni aggiuntive o accesso root.</string>

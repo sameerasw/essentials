@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Congelamento automatico delle app</string>
     <string name="freeze_automation_hint">Congela le app selezionate quando il dispositivo si blocca. Scegli un ritardo per evitare di congelare le app se sblocchi lo schermo subito dopo averlo spento.</string>
     <string name="freeze_warning">Il congelamento delle app di sistema potrebbe essere pericoloso e causare comportamenti imprevisti.</string>
+    <string name="freeze_system_apps_excluded_hint">Le app di sistema sono escluse. Attiva \"Funzionalità non supportate/limitate\" nelle impostazioni.</string>
     <string name="action_enable_in_settings">Abilita nelle Impostazioni</string>
     <string name="freeze_dont_freeze_active_apps_title">Non congelare le app attive</string>
     <string name="perm_usage_stats_title">Statistiche di utilizzo</string>
@@ -1549,7 +1550,8 @@
     <string name="feat_sync_location_reached_desc">Da mostrare nel pulsante del dispositivo</string>
     <string name="feat_daily_wallpaper_desc">Sfondo curato scelto a mano ogni giorno</string>
     <string name="settings_translated_texts">Tradotto</string>
-    <string name="setting_enable_unsupported_features_title">Attiva funzioni non supportate</string>
+    <string name="setting_enable_unsupported_features_title">Funzionalità non supportate/limitate</string>
+    <string name="unsupported_sheet_title">Attivare le funzionalità non supportate/limitate?</string>
     <string name="feat_daily_wallpaper_title">Sfondo</string>
     <string name="feat_pocket_mode_title">Modalità tasca</string>
     <string name="feat_pocket_mode_desc">Previene tocchi accidentali quando il telefono è in tasca</string>
@@ -2140,7 +2142,7 @@
     <string name="icon_glove_mode">Modalità Guanti</string>
     <string name="icon_frame_rate">Freq. di Aggiornamento / Frame Rate</string>
     <string name="stb_clock_position">Posizione Orologio</string>
-    <string name="duo_aod_burn_in_protection_desc">Le opzioni per Mod. Ambient/AOD sono bloccate per prevenire il burn-in dello schermo. Attiva l\'opzione \"Abilita funzioni non supportate\" nelle impostazioni per personalizzare.</string>
+    <string name="duo_aod_burn_in_protection_desc">Le opzioni per Mod. Ambient/AOD sono bloccate per prevenire il burn-in dello schermo. Attiva l\'opzione \"Funzionalità non supportate/limitate\" nelle impostazioni per personalizzare.</string>
     <string name="feat_prefer_gpu_composing_title">Preferisci GPU per composizione schermo</string>
     <string name="feat_prefer_gpu_composing_desc">Disabilità overlay hardware per forzare la composizione schermo con la GPU. Si reimposta al riavvio.</string>
     <string name="pocket_mode_exclude_apps_desc">Scegli le app nelle quali Modalità Tasca non si attiverà. Per impostazione predefinita, Modalità Tasca non funzionerà durante lo streaming o in sessioni di gioco</string>
