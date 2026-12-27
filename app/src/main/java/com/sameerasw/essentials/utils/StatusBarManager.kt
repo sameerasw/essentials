@@ -69,8 +69,12 @@ object StatusBarManager {
     private var lastReassertAtMs: Long = 0L
     private var reassertJob: Job? = null
 
+    /** System UI transition that may cause cached disable flags to be visually reset. */
     enum class ReassertTrigger {
+        /** Keyguard dismissal; waits for unlock animation and pulses active clock/system icons. */
         UNLOCK,
+
+        /** Notification shade collapse; pulses only [FLAG_CLOCK] with a cooldown guard. */
         SHADE_COLLAPSE,
     }
 
@@ -296,13 +300,30 @@ object StatusBarManager {
         }
     }
 
+    /**
+     * Execution plan returned by [planReassert].
+     *
+     * @property shouldReassert Whether any IPC call should run at all.
+     * @property settleDelayMs Delay before pulsing so SystemUI finishes its transition animation.
+     * @property deltaFlags Intermediate flags sent to force a `system_server` state delta, or
+     * `null` when re-applying the current flag set directly is sufficient.
+     */
     internal data class ReassertPlan(
         val shouldReassert: Boolean,
         val settleDelayMs: Long,
-        /** Intermediate flags sent to force a `system_server` delta, or null when no pulse is needed. */
         val deltaFlags: Set<String>?,
     )
 
+    /**
+     * Computes the minimal reassert plan for [trigger].
+     *
+     * `system_server` suppresses duplicate `send-disable-flag` requests, so ROMs that locally
+     * reset view visibility (e.g. clock on shade collapse or system icons on unlock) need a brief
+     * state delta removing only the affected flag(s) before restoring the full active set.
+     *
+     * When idle with no prior non-empty dispatch and no pending reconciliation, returns a no-op
+     * plan so external disable flags are preserved.
+     */
     internal fun planReassert(
         activeFlags: Set<String>,
         hasDispatchedNonEmpty: Boolean,
@@ -350,6 +371,12 @@ object StatusBarManager {
         reassertFlags(context, ReassertTrigger.SHADE_COLLAPSE)
     }
 
+    /**
+     * Re-assert active disable flags after a [trigger] transition.
+     *
+     * Jobs are coalesced per transition and guarded by [stateEpoch] so any concurrent
+     * [requestDisable] / [requestRestore] call supersedes an in-flight pulse cleanly.
+     */
     fun reassertFlags(
         context: Context,
         trigger: ReassertTrigger = ReassertTrigger.UNLOCK,
@@ -360,10 +387,9 @@ object StatusBarManager {
         synchronized(stateLock) {
             val nowMs = SystemClock.elapsedRealtime()
             val elapsed = if (lastReassertAtMs == 0L) Long.MAX_VALUE else nowMs - lastReassertAtMs
-            val activeFlags = currentFlagsLocked(appContext)
             val plan =
                 planReassert(
-                    activeFlags = activeFlags,
+                    activeFlags = currentFlagsLocked(appContext),
                     hasDispatchedNonEmpty = hasDispatchedNonEmpty,
                     reconcilePending = reconcilePending,
                     trigger = trigger,
@@ -378,36 +404,8 @@ object StatusBarManager {
                     if (plan.settleDelayMs > 0L) delay(plan.settleDelayMs)
 
                     val deltaFlags = plan.deltaFlags
-                    if (deltaFlags != null) {
-                        var pulsed = false
-                        synchronized(ipcLock) {
-                            val prevTransport: Transport?
-                            val dispatchEpoch: Int
-                            val superseded: Boolean
-                            synchronized(stateLock) {
-                                superseded = stateEpoch != expectedEpoch
-                                prevTransport = activeTransport
-                                dispatchEpoch = stateEpoch
-                            }
-                            if (!superseded) {
-                                val usedTransport =
-                                    dispatchFlags(
-                                        appContext,
-                                        deltaFlags,
-                                        prevTransport,
-                                        canUseShizukuBinder(appContext),
-                                        force = false,
-                                    )
-                                synchronized(stateLock) {
-                                    if (dispatchEpoch == stateEpoch) {
-                                        activeTransport = usedTransport
-                                        lastAppliedFlags = deltaFlags
-                                    }
-                                }
-                                pulsed = true
-                            }
-                        }
-                        if (pulsed) delay(DELTA_PULSE_MS)
+                    if (deltaFlags != null && dispatchDeltaIfCurrent(appContext, deltaFlags, expectedEpoch)) {
+                        delay(DELTA_PULSE_MS)
                     }
 
                     val stillCurrent = synchronized(stateLock) { stateEpoch == expectedEpoch }
@@ -420,6 +418,39 @@ object StatusBarManager {
                         }
                     }
                 }
+        }
+    }
+
+    /**
+     * Dispatches [deltaFlags] only if [expectedEpoch] is still current, preventing a stale
+     * reassert job from overwriting newer disable/restore requests.
+     */
+    private fun dispatchDeltaIfCurrent(
+        context: Context,
+        deltaFlags: Set<String>,
+        expectedEpoch: Int,
+    ): Boolean {
+        synchronized(ipcLock) {
+            val prevTransport =
+                synchronized(stateLock) {
+                    if (stateEpoch != expectedEpoch) return false
+                    activeTransport
+                }
+            val usedTransport =
+                dispatchFlags(
+                    context,
+                    deltaFlags,
+                    prevTransport,
+                    canUseShizukuBinder(context),
+                    force = false,
+                )
+            synchronized(stateLock) {
+                if (stateEpoch == expectedEpoch) {
+                    activeTransport = usedTransport
+                    lastAppliedFlags = deltaFlags
+                }
+            }
+            return true
         }
     }
 
