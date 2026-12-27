@@ -2378,6 +2378,7 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="watchface_builtin_notice">Essentials ウォッチアプリに内蔵されたウォッチフェイス専用です（Wear OS 5 以前）。Play ストア版 Essentials を含む他のウォッチフェイスは、ウォッチ側でカスタマイズしてください。</string>
     <string name="watchface_inactive_notice">このウォッチフェイスは使用されていないため、設定は無効です。変更するには、ウォッチで選択してください。</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">色合い</string>
     <string name="watchface_glow_shape_title">グローの形</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

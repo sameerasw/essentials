@@ -2277,6 +2277,7 @@
     <string name="watchface_builtin_notice">لواجهة الساعة المدمجة في تطبيق Essentials للساعة فقط، على Wear OS 5 والأقدم. خصّص أي واجهة أخرى من ساعتك، بما فيها Essentials من متجر Play.</string>
     <string name="watchface_inactive_notice">هذه الواجهة غير مستخدمة، لذا تم إيقاف إعداداتها. اخترها على ساعتك لتغييرها.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">صبغة</string>
     <string name="watchface_glow_shape_title">شكل التوهج</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

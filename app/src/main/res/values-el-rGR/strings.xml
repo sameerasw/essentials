@@ -2277,6 +2277,7 @@
     <string name="watchface_builtin_notice">Μόνο για την πρόσοψη που είναι ενσωματωμένη στην εφαρμογή ρολογιού Essentials, για Wear OS 5 και παλαιότερα. Προσαρμόστε κάθε άλλη πρόσοψη στο ρολόι σας, συμπεριλαμβανομένου του Essentials από το Play Store.</string>
     <string name="watchface_inactive_notice">Αυτή η πρόσοψη δεν χρησιμοποιείται, οπότε οι ρυθμίσεις της είναι απενεργοποιημένες. Επιλέξτε την στο ρολόι σας για να τις αλλάξετε.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Απόχρωση</string>
     <string name="watchface_glow_shape_title">Σχήμα λάμψης</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

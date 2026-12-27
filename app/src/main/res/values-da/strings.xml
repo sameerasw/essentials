@@ -2026,6 +2026,7 @@
     <string name="watchface_builtin_notice">Kun til urskiven, der er indbygget i Essentials-appen på uret, til Wear OS 5 og ældre. Tilpas alle andre urskiver på dit ur, også Essentials fra Play Butik.</string>
     <string name="watchface_inactive_notice">Denne urskive er ikke i brug, så dens indstillinger er slået fra. Vælg den på dit ur for at ændre dem.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Farvetone</string>
     <string name="watchface_glow_shape_title">Glødens form</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

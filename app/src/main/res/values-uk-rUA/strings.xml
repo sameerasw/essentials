@@ -2277,6 +2277,7 @@
     <string name="watchface_builtin_notice">Лише для циферблата, вбудованого в додаток Essentials на годиннику, для Wear OS 5 і старіших версій. Інші циферблати, зокрема Essentials із Play Маркету, налаштовуються на годиннику.</string>
     <string name="watchface_inactive_notice">Цей циферблат не використовується, тому його налаштування вимкнено. Щоб змінити їх, виберіть його на годиннику.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Відтінок</string>
     <string name="watchface_glow_shape_title">Форма світіння</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

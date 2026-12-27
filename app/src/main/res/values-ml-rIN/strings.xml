@@ -2277,6 +2277,7 @@
     <string name="watchface_builtin_notice">Essentials വാച്ച് ആപ്പിലെ ബിൽറ്റ്-ഇൻ വാച്ച്ഫേസിന് മാത്രം, Wear OS 5-നും പഴയതിനും. Play Store-ലെ Essentials ഉൾപ്പെടെ മറ്റ് വാച്ച്ഫേസുകൾ നിങ്ങളുടെ വാച്ചിൽ ഇഷ്ടാനുസൃതമാക്കുക.</string>
     <string name="watchface_inactive_notice">ഈ വാച്ച്ഫേസ് ഉപയോഗത്തിലില്ല, അതിനാൽ അതിന്റെ ക്രമീകരണങ്ങൾ ഓഫാണ്. മാറ്റാൻ നിങ്ങളുടെ വാച്ചിൽ ഇത് തിരഞ്ഞെടുക്കുക.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">ടിന്റ്</string>
     <string name="watchface_glow_shape_title">ഗ്ലോ ആകൃതി</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

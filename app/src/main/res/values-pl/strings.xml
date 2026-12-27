@@ -1742,6 +1742,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="watchface_show_glow_title">Pokaż światło</string>
     <string name="watchface_show_glow_desc">Dynamiczny gradient na górze akcentu nadchodzące wydarzenia i podróże</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Odcień</string>
     <string name="watchface_glow_shape_title">Kształt poświaty</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="tile_lockdown_mode">Zamykanie</string>

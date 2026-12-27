@@ -2301,6 +2301,7 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="watchface_builtin_notice">Somente para o mostrador integrado ao app Essentials do relógio, para Wear OS 5 e versões anteriores. Personalize outros mostradores no relógio, incluindo o Essentials da Play Store.</string>
     <string name="watchface_inactive_notice">Este mostrador não está em uso, por isso suas configurações estão desativadas. Selecione-o no relógio para alterá-las.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tonalidade</string>
     <string name="watchface_glow_shape_title">Forma do brilho</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

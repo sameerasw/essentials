@@ -2277,6 +2277,7 @@
     <string name="watchface_builtin_notice">केवल Essentials वॉच ऐप में मौजूद बिल्ट-इन वॉचफ़ेस के लिए, Wear OS 5 और पुराने वर्शन पर। Play Store वाले Essentials सहित किसी भी अन्य वॉचफ़ेस को अपनी वॉच पर कस्टमाइज़ करें।</string>
     <string name="watchface_inactive_notice">यह वॉचफ़ेस इस्तेमाल में नहीं है, इसलिए इसकी सेटिंग बंद हैं। इन्हें बदलने के लिए अपनी वॉच पर इसे चुनें।</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">टिंट</string>
     <string name="watchface_glow_shape_title">ग्लो का आकार</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

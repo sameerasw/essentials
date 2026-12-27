@@ -1889,6 +1889,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="watchface_show_glow_title">Mostrar brilho</string>
     <string name="watchface_show_glow_desc">Gradiente dinâmico de destaque superior para eventos e viagens.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tonalidade</string>
     <string name="watchface_glow_shape_title">Forma do brilho</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watchface_glance_complications_desc">escolha o que mostrar</string>

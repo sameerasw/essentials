@@ -2277,6 +2277,7 @@
     <string name="watchface_builtin_notice">Doar pentru cadranul integrat în aplicația Essentials de pe ceas, pentru Wear OS 5 și versiuni mai vechi. Personalizează celelalte cadrane pe ceas, inclusiv Essentials din Magazin Play.</string>
     <string name="watchface_inactive_notice">Acest cadran nu este folosit, așa că setările lui sunt dezactivate. Selectează-l pe ceas pentru a le modifica.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Nuanță</string>
     <string name="watchface_glow_shape_title">Forma strălucirii</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

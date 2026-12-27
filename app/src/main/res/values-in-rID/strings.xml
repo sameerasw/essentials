@@ -2650,6 +2650,7 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="watchface_builtin_notice">Hanya untuk watchface bawaan aplikasi jam Essentials, untuk Wear OS 5 dan yang lebih lama. Sesuaikan watchface lain di jam Anda, termasuk Essentials dari Play Store.</string>
     <string name="watchface_inactive_notice">Watchface ini tidak digunakan, jadi pengaturannya dinonaktifkan. Pilih di jam Anda untuk mengubahnya.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Rona</string>
     <string name="watchface_glow_shape_title">Bentuk cahaya</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

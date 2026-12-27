@@ -407,6 +407,7 @@ object DeviceInfoSyncManager {
         dataMap.putBoolean("watchface_glance_alarm", prefs.getBoolean("watchface_glance_alarm", true))
         dataMap.putBoolean("watchface_show_glow", prefs.getBoolean("watchface_show_glow", true))
         dataMap.putBoolean("watchface_glow_dynamic_color", prefs.getBoolean("watchface_glow_dynamic_color", true))
+        dataMap.putString("watchface_glow_style", prefs.getString("watchface_glow_style", "IMAGE") ?: "IMAGE")
         dataMap.putString("watchface_glow_shape", prefs.getString("watchface_glow_shape", "CIRCLE") ?: "CIRCLE")
 
         dataMap.putString("watchface_clock_font", prefs.getString("watchface_clock_font", "FLEX") ?: "FLEX")

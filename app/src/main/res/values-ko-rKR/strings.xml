@@ -2277,6 +2277,7 @@
     <string name="watchface_builtin_notice">Wear OS 5 이하에서 Essentials 시계 앱에 내장된 시계 화면에만 적용됩니다. Play 스토어의 Essentials를 포함한 다른 시계 화면은 시계에서 맞춤설정하세요.</string>
     <string name="watchface_inactive_notice">이 시계 화면은 사용 중이 아니므로 설정이 꺼져 있습니다. 변경하려면 시계에서 선택하세요.</string>
     <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">색조</string>
     <string name="watchface_glow_shape_title">글로우 모양</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>
