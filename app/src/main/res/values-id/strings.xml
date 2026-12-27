@@ -360,7 +360,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_camera_gap_toggle_title">Jarak antar kamera</string>
     <string name="island_starlink_status_color_title">Status colors</string>
     <string name="island_starlink_offline">Offline</string>
-    <string name="label_toolbar">Kostumisasi toolbar</string>
+    <string name="label_toolbar">Sesuaikan bilah alat</string>
     <string name="toolbar_section_hidden">Sembunyikan dari toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Tampilkan nama tab</string>
@@ -510,7 +510,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_max_width_title">Lebar maksimal</string>
     <string name="island_peek_width_title">Peek width</string>
     <string name="duo_camera_size_title">Ukuran kamera</string>
-    <string name="feat_location_reached_title">Apakah kita sudah sampai?</string>
+    <string name="feat_location_reached_title">Apakah kita sudah sampai? </string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
     <string name="feat_app_ops_title">App Ops</string>
@@ -652,7 +652,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_brief_app_search_title">Geser ke bawah pada ringkasan untuk mencari aplikasi</string>
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Cari aplikasi</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">Kecepatan gulir teks</string>
     <string name="island_available_when_title">Tersedia saat</string>
     <string name="wear_update_title">Pembaruan aplikasi jam</string>
     <string name="wear_update_action">Perbarui jam</string>
