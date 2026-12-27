@@ -32,6 +32,7 @@ import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
 import com.sameerasw.essentials.ui.modifiers.highlight
 
 @Composable
@@ -63,6 +64,9 @@ fun ComplicationsSettingsUI(
     }
     var materialYou by remember {
         mutableStateOf(prefs.getBoolean("watchface_material_you", false))
+    }
+    var customColor by remember {
+        mutableStateOf(prefs.getString("watchface_custom_color", null))
     }
     var glowStyle by remember {
         mutableStateOf(prefs.getString("watchface_glow_style", "IMAGE") ?: "IMAGE")
@@ -195,6 +199,18 @@ fun ComplicationsSettingsUI(
                     DeviceInfoSyncManager.forceSync(context)
                 },
             )
+            if (!materialYou) {
+                ColorSwatchPicker(
+                    selectedColorHex = customColor ?: "auto",
+                    onColorSelected = { hex ->
+                        customColor = hex.takeUnless { it.equals("auto", ignoreCase = true) }
+                        prefs.edit().putString("watchface_custom_color", customColor).apply()
+                        DeviceInfoSyncManager.forceSync(context)
+                    },
+                    allowAuto = true,
+                    autoColor = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
         Text(
             text = stringResource(R.string.watchface_glow_section),

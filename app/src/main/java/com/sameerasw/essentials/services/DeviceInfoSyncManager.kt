@@ -25,6 +25,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.telephony.SubscriptionManager
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.toColorInt
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -413,9 +414,12 @@ object DeviceInfoSyncManager {
         dataMap.putBoolean("watchface_events_now_only", prefs.getBoolean("watchface_events_now_only", false))
         dataMap.putBoolean("watchface_glance_alarm", prefs.getBoolean("watchface_glance_alarm", true))
         dataMap.putBoolean("watchface_show_glow", prefs.getBoolean("watchface_show_glow", true))
-        dataMap.putBoolean("watchface_material_you", prefs.getBoolean("watchface_material_you", false))
+        val usesMaterialYou = prefs.getBoolean("watchface_material_you", false)
+        val customColor =
+            prefs.getString("watchface_custom_color", null)?.let { runCatching { it.toColorInt() }.getOrNull() }
         sentMaterialYouColor = materialYouColor(context)
-        sentMaterialYouColor?.let { dataMap.putInt("watchface_material_you_color", it) }
+        dataMap.putBoolean("watchface_material_you", usesMaterialYou || customColor != null)
+        (if (usesMaterialYou) sentMaterialYouColor else customColor)?.let { dataMap.putInt("watchface_material_you_color", it) }
         dataMap.putBoolean("watchface_glow_dynamic_color", prefs.getBoolean("watchface_glow_dynamic_color", true))
         dataMap.putString("watchface_glow_style", prefs.getString("watchface_glow_style", "IMAGE") ?: "IMAGE")
         dataMap.putString("watchface_glow_shape", prefs.getString("watchface_glow_shape", "CIRCLE") ?: "CIRCLE")
