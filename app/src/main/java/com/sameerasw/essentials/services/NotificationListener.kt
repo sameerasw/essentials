@@ -156,6 +156,7 @@ class NotificationListener : IslandNotificationListener() {
                     tag.contains("cast")
 
             if (isCapturePkg && isCaptureChannelOrTag) return true
+            if (pkg == "com.vivo.smartshot" && channelId == "smartshotfunc") return true
 
             val title =
                 notif.extras
