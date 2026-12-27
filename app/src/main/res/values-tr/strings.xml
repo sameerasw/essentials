@@ -1174,7 +1174,7 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="bug_report_option_share_logs_desc">Günlükleri ve ayrıntıları ekleyin</string>
     <string name="bug_report_device_info">Cihaz Bilgisi</string>
     <string name="bug_report_raw_json">Ham Rapor</string>
-    <string name="action_report_github">GitHub\'da Sorun oluştur</string>
+    <string name="action_report_github">GitHub\'ta Sorun oluştur</string>
     <string name="action_report_email">E-posta Raporu</string>
     <string name="action_copy_clipboard">Panoya kopyala</string>
     <string name="bug_report_email_subject">Temel Hata Raporu</string>
