@@ -2276,4 +2276,6 @@
     <string name="watch_watchface_inactive">Non in uso sul tuo orologio</string>
     <string name="watchface_builtin_notice">Solo per il quadrante integrato nell\'app Essentials dell\'orologio, per Wear OS 5 e versioni precedenti. Personalizza gli altri quadranti sull\'orologio, incluso Essentials del Play Store.</string>
     <string name="watchface_inactive_notice">Questo quadrante non è in uso, quindi le sue impostazioni sono disattivate. Selezionalo sull\'orologio per modificarle.</string>
+    <string name="watchface_glow_shape_title">Forma del bagliore</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

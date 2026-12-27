@@ -1888,6 +1888,8 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="watchface_right_complication_title">compilação direita</string>
     <string name="watchface_show_glow_title">Mostrar brilho</string>
     <string name="watchface_show_glow_desc">Gradiente dinâmico de destaque superior para eventos e viagens.</string>
+    <string name="watchface_glow_shape_title">Forma do brilho</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watchface_glance_complications_desc">escolha o que mostrar</string>
     <string name="watchface_glance_comp_battery_alerts_title">alerta de bateria baixa</string>
     <string name="watchface_glance_comp_battery_alerts_desc">Exibir alerta quando a bateria do relógio ou do telefone estiver abaixo de 20%.</string>

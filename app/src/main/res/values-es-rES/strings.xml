@@ -2318,4 +2318,6 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="watch_watchface_inactive">No se usa en tu reloj</string>
     <string name="watchface_builtin_notice">Solo para la esfera integrada en la app Essentials del reloj, para Wear OS 5 y versiones anteriores. Personaliza cualquier otra esfera en tu reloj, incluida Essentials de Play Store.</string>
     <string name="watchface_inactive_notice">Esta esfera no está en uso, por lo que sus ajustes están desactivados. Selecciónala en tu reloj para cambiarlos.</string>
+    <string name="watchface_glow_shape_title">Forma del resplandor</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

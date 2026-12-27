@@ -1644,6 +1644,8 @@
     <string name="watch_complications_desc">Voor elke wijzerplaat</string>
     <string name="watchface_glance_complications_desc">Kies wat weer te geven</string>
     <string name="watchface_show_glow_desc">Dynamisch accent kleurverloop bij nadering van evenementen en reizen</string>
+    <string name="watchface_glow_shape_title">Gloedvorm</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="feat_sync_location_reached_title">Zijn we er al status</string>
     <string name="watch_notif_sync_title">Meldingen</string>
     <string name="watch_notif_sync_desc">Alleen voor de launcher</string>

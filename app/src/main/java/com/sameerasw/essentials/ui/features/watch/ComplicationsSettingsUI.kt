@@ -61,6 +61,9 @@ fun ComplicationsSettingsUI(
     var showGlow by remember {
         mutableStateOf(prefs.getBoolean("watchface_show_glow", true))
     }
+    var glowShape by remember {
+        mutableStateOf(prefs.getString("watchface_glow_shape", "CIRCLE") ?: "CIRCLE")
+    }
 
     Column(
         modifier = modifier
@@ -162,6 +165,27 @@ fun ComplicationsSettingsUI(
                 },
                 modifier = Modifier.highlight("watchface_show_glow_title"),
             )
+            if (showGlow) {
+                val roundLabel = stringResource(R.string.shape_round)
+                val squircleLabel = stringResource(R.string.watchface_glow_shape_squircle)
+                ConfigPickerItem(
+                    title = stringResource(R.string.watchface_glow_shape_title),
+                    selectedValue = if (glowShape == "SQUIRCLE") squircleLabel else roundLabel,
+                    iconRes = R.drawable.rounded_rounded_corner_24,
+                    modifier = Modifier.fillMaxWidth().highlight("watchface_glow_shape_title"),
+                ) {
+                    listOf("CIRCLE" to roundLabel, "SQUIRCLE" to squircleLabel).forEach { (shape, label) ->
+                        SegmentedDropdownMenuItem(
+                            text = { Text(label) },
+                            onClick = {
+                                glowShape = shape
+                                prefs.edit().putString("watchface_glow_shape", shape).apply()
+                                DeviceInfoSyncManager.forceSync(context)
+                            },
+                        )
+                    }
+                }
+            }
         }
     }
 }

@@ -2186,4 +2186,6 @@
     <string name="watch_watchface_inactive">No s\'utilitza al rellotge</string>
     <string name="watchface_builtin_notice">Només per a l\'esfera integrada a l\'aplicació Essentials del rellotge, per a Wear OS 5 i anteriors. Personalitza qualsevol altra esfera al rellotge, inclosa Essentials de Play Store.</string>
     <string name="watchface_inactive_notice">Aquesta esfera no s\'està utilitzant, així que la configuració està desactivada. Selecciona-la al rellotge per canviar-la.</string>
+    <string name="watchface_glow_shape_title">Forma de la resplendor</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

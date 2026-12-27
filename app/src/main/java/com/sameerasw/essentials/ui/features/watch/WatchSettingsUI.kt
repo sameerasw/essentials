@@ -45,6 +45,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.WatchLink
 import com.sameerasw.essentials.utils.WearUpdateManager
 import com.sameerasw.essentials.viewmodels.WatchViewModel
 
@@ -96,11 +97,7 @@ fun WatchSettingsUI(
                                         context.getString(R.string.watch_syncing),
                                         android.widget.Toast.LENGTH_SHORT,
                                     ).show()
-                                com.sameerasw.essentials.services.DeviceInfoSyncManager.forceSync(
-                                    context,
-                                )
-                                com.sameerasw.essentials.services.CalendarSyncManager
-                                    .forceSync(context)
+                                WatchLink.syncAll(context)
                             }.padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,

@@ -53,6 +53,7 @@ class EssentialsWearableListenerService : WearableListenerService() {
         when (messageEvent.path) {
             PATH_REQUEST_SYNC -> {
                 DeviceInfoSyncManager.forceSync(this)
+                CalendarSyncManager.syncStyles(this)
             }
 
             WatchControls.RUN_PATH -> {

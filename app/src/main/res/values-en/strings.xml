@@ -2035,4 +2035,6 @@
     <string name="watch_watchface_inactive">Not in use on your watch</string>
     <string name="watchface_builtin_notice">Only for the watchface built into the Essentials watch app, for Wear OS 5 and older. Customize any other watchface on your watch, including Essentials from the Play Store.</string>
     <string name="watchface_inactive_notice">This watchface isn\'t in use, so its settings are turned off. Select it on your watch to change them.</string>
+    <string name="watchface_glow_shape_title">Glow shape</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

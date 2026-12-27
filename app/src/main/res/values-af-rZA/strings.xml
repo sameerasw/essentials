@@ -2276,4 +2276,6 @@
     <string name="watch_watchface_inactive">Nie op jou horlosie in gebruik nie</string>
     <string name="watchface_builtin_notice">Slegs vir die horlosievlak wat in die Essentials-horlosieprogram ingebou is, vir Wear OS 5 en ouer. Pas enige ander horlosievlak op jou horlosie aan, insluitend Essentials van die Play Store.</string>
     <string name="watchface_inactive_notice">Hierdie horlosievlak is nie in gebruik nie, so die instellings is afgeskakel. Kies dit op jou horlosie om dit te verander.</string>
+    <string name="watchface_glow_shape_title">Gloedvorm</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

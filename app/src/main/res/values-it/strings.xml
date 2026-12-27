@@ -2353,4 +2353,6 @@
     <string name="diy_wait_duration">Durata</string>
     <string name="feature_reset_info_desc">Ripristina tutte le impostazioni di Essentials relative a questa funzionalità ai valori predefiniti. Le impostazioni di sistema e le autorizzazioni non vengono modificate.</string>
     <string name="duo_media_skip_apps_title">Seleziona le app da saltare</string>
+    <string name="watchface_glow_shape_title">Forma del bagliore</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

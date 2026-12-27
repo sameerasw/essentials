@@ -2025,4 +2025,6 @@
     <string name="watch_watchface_inactive">לא בשימוש בשעון שלך</string>
     <string name="watchface_builtin_notice">רק ללוח השעון המובנה באפליקציית השעון Essentials, ל-Wear OS 5 ומטה. לוחות שעון אחרים, כולל Essentials מחנות Play, מותאמים אישית בשעון.</string>
     <string name="watchface_inactive_notice">לוח השעון הזה לא בשימוש, ולכן ההגדרות שלו כבויות. יש לבחור אותו בשעון כדי לשנות אותן.</string>
+    <string name="watchface_glow_shape_title">צורת הזוהר</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

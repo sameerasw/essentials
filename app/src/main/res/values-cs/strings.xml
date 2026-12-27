@@ -2030,4 +2030,6 @@
     <string name="watch_watchface_inactive">V hodinkách se nepoužívá</string>
     <string name="watchface_builtin_notice">Pouze pro ciferník vestavěný v aplikaci Essentials pro hodinky, pro Wear OS 5 a starší. Ostatní ciferníky, včetně Essentials z Obchodu Play, upravíte v hodinkách.</string>
     <string name="watchface_inactive_notice">Tento ciferník se nepoužívá, proto je jeho nastavení vypnuté. Chcete-li ho změnit, vyberte ciferník v hodinkách.</string>
+    <string name="watchface_glow_shape_title">Tvar záře</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

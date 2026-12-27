@@ -2276,4 +2276,6 @@
     <string name="watch_watchface_inactive">Ei käytössä kellossasi</string>
     <string name="watchface_builtin_notice">Vain Essentials-kellosovelluksen sisäänrakennetulle kellotaululle, Wear OS 5:lle ja vanhemmille. Muokkaa muita kellotauluja kellossasi, myös Play Kaupan Essentialsia.</string>
     <string name="watchface_inactive_notice">Tämä kellotaulu ei ole käytössä, joten sen asetukset on poistettu käytöstä. Valitse se kellossasi muuttaaksesi niitä.</string>
+    <string name="watchface_glow_shape_title">Hehkun muoto</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

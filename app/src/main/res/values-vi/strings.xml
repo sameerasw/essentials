@@ -1757,6 +1757,8 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="watch_complications_desc">Cho mọi mặt đồng hồ</string>
     <string name="watchface_show_glow_title">Hiển thị ánh sáng</string>
     <string name="watchface_show_glow_desc">Hiệu ứng chuyển màu gradient nổi bật ở phần trên, phù hợp với các sự kiện và chuyến đi</string>
+    <string name="watchface_glow_shape_title">Hình dạng ánh sáng</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watchface_glance_complications_desc">Chọn nội dung muốn hiển thị</string>
     <string name="watch_watchface_title">Mặt đồng hồ</string>
     <string name="watch_builtin_watchface_title">Mặt đồng hồ tích hợp</string>

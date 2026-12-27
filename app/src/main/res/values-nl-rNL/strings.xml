@@ -2276,4 +2276,6 @@
     <string name="watch_watchface_inactive">Niet in gebruik op je horloge</string>
     <string name="watchface_builtin_notice">Alleen voor de wijzerplaat die in de Essentials-horloge-app is ingebouwd, voor Wear OS 5 en ouder. Pas andere wijzerplaten aan op je horloge, ook Essentials uit de Play Store.</string>
     <string name="watchface_inactive_notice">Deze wijzerplaat is niet in gebruik, dus de instellingen zijn uitgeschakeld. Selecteer hem op je horloge om ze te wijzigen.</string>
+    <string name="watchface_glow_shape_title">Gloedvorm</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

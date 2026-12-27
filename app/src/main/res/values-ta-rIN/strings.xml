@@ -2276,4 +2276,6 @@
     <string name="watch_watchface_inactive">உங்கள் வாட்ச்சில் பயன்பாட்டில் இல்லை</string>
     <string name="watchface_builtin_notice">Essentials வாட்ச் ஆப்ஸில் உள்ளமைந்த வாட்ச்ஃபேஸுக்கு மட்டும், Wear OS 5 மற்றும் பழையவற்றுக்கு. Play Store-இன் Essentials உட்பட மற்ற வாட்ச்ஃபேஸ்களை உங்கள் வாட்ச்சில் தனிப்பயனாக்கவும்.</string>
     <string name="watchface_inactive_notice">இந்த வாட்ச்ஃபேஸ் பயன்பாட்டில் இல்லை, எனவே அதன் அமைப்புகள் முடக்கப்பட்டுள்ளன. மாற்ற, உங்கள் வாட்ச்சில் இதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="watchface_glow_shape_title">ஒளிர்வு வடிவம்</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

@@ -2665,4 +2665,6 @@
     <string name="watch_watchface_inactive">手表上未使用</string>
     <string name="watchface_builtin_notice">仅适用于 Essentials 手表应用的内置表盘（Wear OS 5 及更早版本）。其他表盘（包括 Play 商店中的 Essentials）请在手表上自定义。</string>
     <string name="watchface_inactive_notice">此表盘未在使用，因此其设置已停用。请在手表上选择此表盘以进行更改。</string>
+    <string name="watchface_glow_shape_title">光晕形状</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

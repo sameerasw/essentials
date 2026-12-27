@@ -2274,6 +2274,8 @@
     <string name="watchface_glance_comp_alarm_desc">عرض وقت المنبه القادم عندما لا توجد أحداث</string>
     <string name="watchface_show_glow_title">إظهار التوهج</string>
     <string name="watchface_show_glow_desc">تدرج التشكيل الديناميكي مع الأحداث والسفر</string>
+    <string name="watchface_glow_shape_title">شكل التوهج</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="setting_app_icon_title">أيقونة التطبيق</string>
     <string name="setting_app_icon_desc">تخصيص أيقونة مشغل الشاشة الرئيسية</string>
     <string name="app_icon_default">الافتراضية</string>

@@ -2276,4 +2276,6 @@
     <string name="watch_watchface_inactive">Nincs használatban az órádon</string>
     <string name="watchface_builtin_notice">Csak az Essentials óraalkalmazás beépített óralapjához, Wear OS 5 és régebbi rendszeren. Minden más óralapot az órádon szabhatsz testre, a Play Áruházból származó Essentialst is.</string>
     <string name="watchface_inactive_notice">Ez az óralap nincs használatban, ezért a beállításai ki vannak kapcsolva. A módosításukhoz válaszd ki az órádon.</string>
+    <string name="watchface_glow_shape_title">Ragyogás alakja</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

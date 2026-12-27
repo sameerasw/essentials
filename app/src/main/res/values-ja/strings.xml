@@ -1788,6 +1788,8 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="watchface_glance_comp_alarm_desc">予定がない場合、次のアラームを表示</string>
     <string name="watchface_show_glow_title">グローを表示</string>
     <string name="watchface_show_glow_desc">予定や旅行に近づくと、上部にダイナミックなアクセントグラデーションが表示されます</string>
+    <string name="watchface_glow_shape_title">グローの形</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watch_notif_sync_title">通知を同期</string>
     <string name="watch_notif_sync_desc">Essentialsランチャーに</string>
     <string name="watch_notif_sync_choose_apps">アプリを選択</string>
