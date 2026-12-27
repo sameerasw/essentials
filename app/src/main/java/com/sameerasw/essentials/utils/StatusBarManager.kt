@@ -280,52 +280,123 @@ object StatusBarManager {
         }
     }
 
-    fun reassertFlags(context: Context) {
+    internal data class ReassertPlan(
+        val shouldReassert: Boolean,
+        val settleDelayMs: Long,
+        val pulseDelta: Boolean,
+    )
+
+    internal fun planReassert(
+        activeFlags: Set<String>,
+        hasDispatchedNonEmpty: Boolean,
+        reconcilePending: Boolean,
+        settleDelayMs: Long = 250L,
+    ): ReassertPlan {
+        val shouldReassert = activeFlags.isNotEmpty() || hasDispatchedNonEmpty || reconcilePending
+        if (!shouldReassert) {
+            return ReassertPlan(
+                shouldReassert = false,
+                settleDelayMs = 0L,
+                pulseDelta = false,
+            )
+        }
+        return ReassertPlan(
+            shouldReassert = true,
+            settleDelayMs = settleDelayMs,
+            pulseDelta = FLAG_SYSTEM_ICONS in activeFlags || FLAG_CLOCK in activeFlags,
+        )
+    }
+
+    /**
+     * Re-assert active disable flags after the notification shade collapses, since some ROMs
+     * (e.g. OriginOS) locally reset clock/icon visibility while `system_server` still holds the flags.
+     */
+    fun reassertOnShadeCollapse(context: Context) {
+        val appContext = context.applicationContext ?: context
+        val hasClockOrSystemIcons =
+            synchronized(stateLock) {
+                val activeFlags = mutableSetOf<String>()
+                disableRequests.values.forEach { activeFlags.addAll(it) }
+                addPersistentFlags(appContext, includeSystemIcons = true, flags = activeFlags)
+                FLAG_SYSTEM_ICONS in activeFlags || FLAG_CLOCK in activeFlags
+            }
+        if (hasClockOrSystemIcons) {
+            reassertFlags(appContext, settleDelayMs = 150L)
+        }
+    }
+
+    fun reassertFlags(
+        context: Context,
+        settleDelayMs: Long = 250L,
+    ) {
         val appContext = context.applicationContext ?: context
         if (!ShellUtils.hasPermission(appContext)) return
 
         synchronized(stateLock) {
             reassertJob?.cancel()
+            val expectedEpoch = stateEpoch
             reassertJob =
                 reassertScope.launch {
-                    val persistentFlags = mutableSetOf<String>()
-                    val hidesSystemIcons =
+                    val plan =
                         synchronized(stateLock) {
-                            persistentFlags.clear()
-                            addPersistentFlags(appContext, includeSystemIcons = true, flags = persistentFlags)
-                            FLAG_SYSTEM_ICONS in persistentFlags
+                            val activeFlags = mutableSetOf<String>()
+                            disableRequests.values.forEach { activeFlags.addAll(it) }
+                            addPersistentFlags(appContext, includeSystemIcons = true, flags = activeFlags)
+                            planReassert(
+                                activeFlags = activeFlags,
+                                hasDispatchedNonEmpty = hasDispatchedNonEmpty,
+                                reconcilePending = reconcilePending,
+                                settleDelayMs = settleDelayMs,
+                            )
                         }
+                    if (!plan.shouldReassert) return@launch
 
-                    if (hidesSystemIcons) {
-                        delay(250)
+                    // Allow SystemUI keyguard dismissal / shade collapse animation to complete.
+                    if (plan.settleDelayMs > 0L) delay(plan.settleDelayMs)
+
+                    if (plan.pulseDelta) {
+                        var pulsed = false
                         synchronized(ipcLock) {
                             val tempFlags = mutableSetOf<String>()
                             val prevTransport: Transport?
                             val dispatchEpoch: Int
+                            val superseded: Boolean
                             synchronized(stateLock) {
-                                disableRequests.values.forEach { tempFlags.addAll(it) }
-                                addPersistentFlags(appContext, includeSystemIcons = false, flags = tempFlags)
+                                superseded = stateEpoch != expectedEpoch
+                                if (!superseded) {
+                                    disableRequests.values.forEach { tempFlags.addAll(it) }
+                                    addPersistentFlags(appContext, includeSystemIcons = false, flags = tempFlags)
+                                    tempFlags.remove(FLAG_SYSTEM_ICONS)
+                                    tempFlags.remove(FLAG_CLOCK)
+                                }
                                 prevTransport = activeTransport
                                 dispatchEpoch = stateEpoch
                             }
-                            val usedTransport =
-                                dispatchFlags(
-                                    appContext,
-                                    tempFlags,
-                                    prevTransport,
-                                    canUseShizukuBinder(appContext),
-                                    force = false,
-                                )
-                            synchronized(stateLock) {
-                                if (dispatchEpoch == stateEpoch) {
-                                    activeTransport = usedTransport
-                                    lastAppliedFlags = tempFlags.toSet()
+                            if (!superseded) {
+                                val usedTransport =
+                                    dispatchFlags(
+                                        appContext,
+                                        tempFlags,
+                                        prevTransport,
+                                        canUseShizukuBinder(appContext),
+                                        force = false,
+                                    )
+                                synchronized(stateLock) {
+                                    if (dispatchEpoch == stateEpoch) {
+                                        activeTransport = usedTransport
+                                        lastAppliedFlags = tempFlags.toSet()
+                                    }
                                 }
+                                pulsed = true
                             }
                         }
-                        delay(50)
+                        if (pulsed) delay(50)
                     }
-                    applySynchronized(appContext, force = true)
+
+                    val stillCurrent = synchronized(stateLock) { stateEpoch == expectedEpoch }
+                    if (stillCurrent) {
+                        applySynchronized(appContext, force = true)
+                    }
                 }
         }
     }

@@ -939,8 +939,12 @@ class ScreenOffAccessibilityService :
             islandOverlayHandler?.setShadeExpanded(shadeExpanded)
             duoOverlayHandler?.setShadeExpanded(shadeExpanded)
             if (shadeExpandedNow != shadeExpanded) {
+                val wasExpanded = shadeExpandedNow
                 shadeExpandedNow = shadeExpanded
                 updateOmniOverlay()
+                if (wasExpanded && !shadeExpanded) {
+                    com.sameerasw.essentials.utils.StatusBarManager.reassertOnShadeCollapse(this@ScreenOffAccessibilityService)
+                }
             }
             buttonRemapHandler.isVolumeDialogVisible = volumeDialogVisible
             appVolumeOverlayHandler.onWindowsChanged()
