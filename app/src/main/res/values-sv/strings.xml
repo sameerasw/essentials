@@ -2054,6 +2054,7 @@
     <string name="watch_watchface_inactive">Används inte på din klocka</string>
     <string name="watchface_builtin_notice">Endast för urtavlan som är inbyggd i Essentials-appen på klockan, för Wear OS 5 och äldre. Anpassa andra urtavlor på klockan, även Essentials från Play Butik.</string>
     <string name="watchface_inactive_notice">Den här urtavlan används inte, så dess inställningar är avstängda. Välj den på klockan för att ändra dem.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Glödens form</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

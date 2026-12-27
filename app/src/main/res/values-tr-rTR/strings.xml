@@ -2351,6 +2351,7 @@ Sol ve sağ hareket alanları için kenar genişliklerini ayarlayın ve uygulama
     <string name="watch_watchface_inactive">Saatinizde kullanılmıyor</string>
     <string name="watchface_builtin_notice">Yalnızca Essentials saat uygulamasındaki yerleşik saat yüzü içindir (Wear OS 5 ve öncesi). Play Store\'daki Essentials dahil diğer saat yüzlerini saatinizden özelleştirin.</string>
     <string name="watchface_inactive_notice">Bu saat yüzü kullanılmadığı için ayarları kapalı. Değiştirmek için saatinizde seçin.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Parıltı şekli</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

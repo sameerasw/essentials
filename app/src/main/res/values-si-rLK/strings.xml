@@ -2276,6 +2276,7 @@
     <string name="watch_watchface_inactive">ඔබේ ඔරලෝසුවේ භාවිතයේ නැත</string>
     <string name="watchface_builtin_notice">Essentials ඔරලෝසු යෙදුමට ගොඩනැඟූ ඔරලෝසු මුහුණත සඳහා පමණි, Wear OS 5 සහ පැරණි සඳහා. Play Store හි Essentials ඇතුළු අනෙක් මුහුණත් ඔබේ ඔරලෝසුවේ අභිරුචිකරණය කරන්න.</string>
     <string name="watchface_inactive_notice">මෙම ඔරලෝසු මුහුණත භාවිතයේ නැත, එබැවින් එහි සැකසීම් අක්‍රියයි. වෙනස් කිරීමට ඔබේ ඔරලෝසුවේ එය තෝරන්න.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">දීප්තියේ හැඩය</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

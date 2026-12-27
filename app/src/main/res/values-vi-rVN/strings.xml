@@ -2374,6 +2374,7 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="watch_watchface_inactive">Không được dùng trên đồng hồ</string>
     <string name="watchface_builtin_notice">Chỉ dành cho mặt đồng hồ tích hợp trong ứng dụng Essentials trên đồng hồ, cho Wear OS 5 trở xuống. Hãy tùy chỉnh các mặt đồng hồ khác ngay trên đồng hồ, kể cả Essentials từ Play Store.</string>
     <string name="watchface_inactive_notice">Mặt đồng hồ này không được dùng nên các cài đặt của nó đã bị tắt. Hãy chọn nó trên đồng hồ để thay đổi.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Hình dạng ánh sáng</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

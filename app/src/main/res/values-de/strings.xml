@@ -1886,6 +1886,7 @@ Zudem muss die Einstellung unter Umständen mehrfach angewendet werden, damit si
     <string name="watchface_glance_complications_desc">Wählen Sie aus, was angezeigt werden soll</string>
     <string name="watchface_show_glow_title">Leuchten anzeigen</string>
     <string name="watchface_show_glow_desc">Dynamischer Farbverlauf am oberen Rand für bevorstehende Ereignisse und Reisen</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Form des Leuchtens</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watch_complications_desc">Für jedes Zifferblatt</string>

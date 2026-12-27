@@ -168,35 +168,44 @@ fun ComplicationsSettingsUI(
                 },
                 modifier = Modifier.highlight("watchface_show_glow_title"),
             )
-            if (showGlow) {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_palette_24,
-                    title = stringResource(R.string.island_border_outline_dynamic_title),
-                    isChecked = glowDynamicColor,
-                    onCheckedChange = {
-                        glowDynamicColor = it
-                        prefs.edit().putBoolean("watchface_glow_dynamic_color", it).apply()
-                        DeviceInfoSyncManager.forceSync(context)
-                    },
-                )
-                val roundLabel = stringResource(R.string.shape_round)
-                val squircleLabel = stringResource(R.string.watchface_glow_shape_squircle)
-                ConfigPickerItem(
-                    title = stringResource(R.string.watchface_glow_shape_title),
-                    selectedValue = if (glowShape == "SQUIRCLE") squircleLabel else roundLabel,
-                    iconRes = R.drawable.rounded_rounded_corner_24,
-                    modifier = Modifier.fillMaxWidth().highlight("watchface_glow_shape_title"),
-                ) {
-                    listOf("CIRCLE" to roundLabel, "SQUIRCLE" to squircleLabel).forEach { (shape, label) ->
-                        SegmentedDropdownMenuItem(
-                            text = { Text(label) },
-                            onClick = {
-                                glowShape = shape
-                                prefs.edit().putString("watchface_glow_shape", shape).apply()
-                                DeviceInfoSyncManager.forceSync(context)
-                            },
-                        )
-                    }
+        }
+        Text(
+            text = stringResource(R.string.watchface_glow_section),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+        RoundedCardContainer(
+            modifier = Modifier.fillMaxWidth(),
+            cornerRadius = 24.dp,
+        ) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_palette_24,
+                title = stringResource(R.string.island_border_outline_dynamic_title),
+                isChecked = glowDynamicColor,
+                onCheckedChange = {
+                    glowDynamicColor = it
+                    prefs.edit().putBoolean("watchface_glow_dynamic_color", it).apply()
+                    DeviceInfoSyncManager.forceSync(context)
+                },
+            )
+            val roundLabel = stringResource(R.string.shape_round)
+            val squircleLabel = stringResource(R.string.watchface_glow_shape_squircle)
+            ConfigPickerItem(
+                title = stringResource(R.string.watchface_glow_shape_title),
+                selectedValue = if (glowShape == "SQUIRCLE") squircleLabel else roundLabel,
+                iconRes = R.drawable.rounded_rounded_corner_24,
+                modifier = Modifier.fillMaxWidth().highlight("watchface_glow_shape_title"),
+            ) {
+                listOf("CIRCLE" to roundLabel, "SQUIRCLE" to squircleLabel).forEach { (shape, label) ->
+                    SegmentedDropdownMenuItem(
+                        text = { Text(label) },
+                        onClick = {
+                            glowShape = shape
+                            prefs.edit().putString("watchface_glow_shape", shape).apply()
+                            DeviceInfoSyncManager.forceSync(context)
+                        },
+                    )
                 }
             }
         }

@@ -2279,6 +2279,7 @@ Note que en activant ça peut casser les widgets At a Glance du launcher (Comme 
     <string name="watch_watchface_inactive">Non utilisé sur votre montre</string>
     <string name="watchface_builtin_notice">Uniquement pour le cadran intégré à l\'application Essentials de la montre, pour Wear OS 5 et versions antérieures. Personnalisez les autres cadrans sur votre montre, y compris Essentials du Play Store.</string>
     <string name="watchface_inactive_notice">Ce cadran n\'est pas utilisé, ses paramètres sont donc désactivés. Sélectionnez-le sur votre montre pour les modifier.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Forme de la lueur</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

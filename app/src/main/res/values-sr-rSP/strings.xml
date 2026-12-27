@@ -2276,6 +2276,7 @@
     <string name="watch_watchface_inactive">Не користи се на вашем сату</string>
     <string name="watchface_builtin_notice">Само за бројчаник уграђен у апликацију Essentials на сату, за Wear OS 5 и старије. Остале бројчанике, укључујући Essentials из Play продавнице, прилагодите на сату.</string>
     <string name="watchface_inactive_notice">Овај бројчаник се не користи, па су његова подешавања искључена. Изаберите га на сату да бисте их променили.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Облик сјаја</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

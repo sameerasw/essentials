@@ -3380,6 +3380,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_glance_comp_alarm_desc">Оқиғалар болмаған кезде алдағы дабыл уақытын көрсетіңіз</string>
     <string name="watchface_show_glow_title">Жарқырауды көрсетіңіз</string>
     <string name="watchface_show_glow_desc">Оқиғалар мен сапарлар жақындаған сайын үстіңгі жағындағы динамикалық екпін түс градиенті</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Жарқыл пішіні</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watchface_category_clock">Сағат</string>

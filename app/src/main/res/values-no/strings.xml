@@ -2149,6 +2149,7 @@
     <string name="watch_watchface_inactive">Ikke i bruk på klokken din</string>
     <string name="watchface_builtin_notice">Bare for urskiven som er innebygd i Essentials-appen på klokken, for Wear OS 5 og eldre. Tilpass andre urskiver på klokken, også Essentials fra Play Butikk.</string>
     <string name="watchface_inactive_notice">Denne urskiven er ikke i bruk, så innstillingene er slått av. Velg den på klokken for å endre dem.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Glødens form</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

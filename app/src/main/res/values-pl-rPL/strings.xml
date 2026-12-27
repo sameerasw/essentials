@@ -2284,6 +2284,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="watch_watchface_inactive">Nieużywana na Twoim zegarku</string>
     <string name="watchface_builtin_notice">Tylko dla tarczy wbudowanej w aplikację Essentials na zegarku, dla Wear OS 5 i starszych. Pozostałe tarcze, w tym Essentials ze Sklepu Play, dostosujesz na zegarku.</string>
     <string name="watchface_inactive_notice">Ta tarcza nie jest używana, więc jej ustawienia są wyłączone. Wybierz ją na zegarku, aby je zmienić.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Kształt poświaty</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

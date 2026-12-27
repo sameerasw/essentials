@@ -2276,6 +2276,7 @@
     <string name="watch_watchface_inactive">আপনার ঘড়িতে ব্যবহৃত হচ্ছে না</string>
     <string name="watchface_builtin_notice">শুধু Essentials ঘড়ির অ্যাপের বিল্ট-ইন ওয়াচফেসের জন্য, Wear OS 5 ও পুরোনো সংস্করণে। Play Store-এর Essentials সহ অন্য যেকোনো ওয়াচফেস আপনার ঘড়িতে কাস্টমাইজ করুন।</string>
     <string name="watchface_inactive_notice">এই ওয়াচফেস ব্যবহৃত হচ্ছে না, তাই এর সেটিংস বন্ধ আছে। পরিবর্তন করতে ঘড়িতে এটি নির্বাচন করুন।</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">গ্লো আকৃতি</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

@@ -2380,6 +2380,7 @@ Mag-enjoy, Ipagpatuloy ang pagbuo! (っ◕‿◕)っ </string>
     <string name="watch_watchface_inactive">Hindi ginagamit sa iyong relo</string>
     <string name="watchface_builtin_notice">Para lang sa watchface na built-in sa Essentials app ng relo, para sa Wear OS 5 at mas luma. I-customize ang ibang watchface sa iyong relo, kasama ang Essentials mula sa Play Store.</string>
     <string name="watchface_inactive_notice">Hindi ginagamit ang watchface na ito, kaya naka-off ang mga setting nito. Piliin ito sa iyong relo para baguhin ang mga ito.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Hugis ng glow</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

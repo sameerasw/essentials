@@ -2025,6 +2025,7 @@
     <string name="watch_watchface_inactive">Pe tye ka tic i cawa ni</string>
     <string name="watchface_builtin_notice">Pi watchface ma tye i app me cawa me Essentials keken, pi Wear OS 5 ki ma con. Yub watchface mukene i cawa ni, medo ki Essentials me Play Store.</string>
     <string name="watchface_inactive_notice">Watchface man pe tye ka tic, pi meno ter ne kicego. Yer i cawa ni me loko gi.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Kit pa mac</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

@@ -2362,6 +2362,7 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="watch_watchface_inactive">Wird auf deiner Uhr nicht verwendet</string>
     <string name="watchface_builtin_notice">Nur für das in der Essentials-Uhr-App integrierte Zifferblatt, für Wear OS 5 und älter. Alle anderen Zifferblätter, auch Essentials aus dem Play Store, passt du auf deiner Uhr an.</string>
     <string name="watchface_inactive_notice">Dieses Zifferblatt wird nicht verwendet, daher sind seine Einstellungen deaktiviert. Wähle es auf deiner Uhr aus, um sie zu ändern.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
     <string name="watchface_glow_shape_title">Form des Leuchtens</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>
