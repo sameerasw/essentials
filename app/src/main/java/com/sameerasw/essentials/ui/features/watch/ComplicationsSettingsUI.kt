@@ -61,6 +61,9 @@ fun ComplicationsSettingsUI(
     var showGlow by remember {
         mutableStateOf(prefs.getBoolean("watchface_show_glow", true))
     }
+    var glowDynamicColor by remember {
+        mutableStateOf(prefs.getBoolean("watchface_glow_dynamic_color", true))
+    }
     var glowShape by remember {
         mutableStateOf(prefs.getString("watchface_glow_shape", "CIRCLE") ?: "CIRCLE")
     }
@@ -166,6 +169,16 @@ fun ComplicationsSettingsUI(
                 modifier = Modifier.highlight("watchface_show_glow_title"),
             )
             if (showGlow) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_palette_24,
+                    title = stringResource(R.string.island_border_outline_dynamic_title),
+                    isChecked = glowDynamicColor,
+                    onCheckedChange = {
+                        glowDynamicColor = it
+                        prefs.edit().putBoolean("watchface_glow_dynamic_color", it).apply()
+                        DeviceInfoSyncManager.forceSync(context)
+                    },
+                )
                 val roundLabel = stringResource(R.string.shape_round)
                 val squircleLabel = stringResource(R.string.watchface_glow_shape_squircle)
                 ConfigPickerItem(
