@@ -18,6 +18,7 @@ import android.hardware.camera2.CameraManager
 import android.location.LocationManager
 import android.net.wifi.WifiManager
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -44,6 +45,7 @@ object DeviceInfoSyncManager {
     var isTorchOn = false
         private set
     private var sentControlStates = ""
+    private var sentMaterialYouColor: Int? = null
     private var torchLevel = 1
     private var maxTorchLevel = 1
     private var isIntensitySupported = false
@@ -248,8 +250,13 @@ object DeviceInfoSyncManager {
 
     private val controlStatesCheck =
         Runnable {
-            currentContext?.let { if (WatchControls.states(it) != sentControlStates) performSync(it) }
+            currentContext?.let {
+                if (WatchControls.states(it) != sentControlStates || materialYouColor(it) != sentMaterialYouColor) performSync(it)
+            }
         }
+
+    private fun materialYouColor(context: Context): Int? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) context.getColor(android.R.color.system_accent1_200) else null
 
     fun refreshControlStates(context: Context) {
         if (currentContext == null) currentContext = context.applicationContext
@@ -406,6 +413,9 @@ object DeviceInfoSyncManager {
         dataMap.putBoolean("watchface_events_now_only", prefs.getBoolean("watchface_events_now_only", false))
         dataMap.putBoolean("watchface_glance_alarm", prefs.getBoolean("watchface_glance_alarm", true))
         dataMap.putBoolean("watchface_show_glow", prefs.getBoolean("watchface_show_glow", true))
+        dataMap.putBoolean("watchface_material_you", prefs.getBoolean("watchface_material_you", false))
+        sentMaterialYouColor = materialYouColor(context)
+        sentMaterialYouColor?.let { dataMap.putInt("watchface_material_you_color", it) }
         dataMap.putBoolean("watchface_glow_dynamic_color", prefs.getBoolean("watchface_glow_dynamic_color", true))
         dataMap.putString("watchface_glow_style", prefs.getString("watchface_glow_style", "IMAGE") ?: "IMAGE")
         dataMap.putString("watchface_glow_shape", prefs.getString("watchface_glow_shape", "CIRCLE") ?: "CIRCLE")

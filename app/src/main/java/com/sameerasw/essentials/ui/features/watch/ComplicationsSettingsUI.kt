@@ -61,6 +61,9 @@ fun ComplicationsSettingsUI(
     var showGlow by remember {
         mutableStateOf(prefs.getBoolean("watchface_show_glow", true))
     }
+    var materialYou by remember {
+        mutableStateOf(prefs.getBoolean("watchface_material_you", false))
+    }
     var glowStyle by remember {
         mutableStateOf(prefs.getString("watchface_glow_style", "IMAGE") ?: "IMAGE")
     }
@@ -170,6 +173,27 @@ fun ComplicationsSettingsUI(
                     DeviceInfoSyncManager.forceSync(context)
                 },
                 modifier = Modifier.highlight("watchface_show_glow_title"),
+            )
+        }
+        Text(
+            text = stringResource(R.string.label_color),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+        RoundedCardContainer(
+            modifier = Modifier.fillMaxWidth(),
+            cornerRadius = 24.dp,
+        ) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_colorize_24,
+                title = stringResource(R.string.duo_material_you_title),
+                isChecked = materialYou,
+                onCheckedChange = {
+                    materialYou = it
+                    prefs.edit().putBoolean("watchface_material_you", it).apply()
+                    DeviceInfoSyncManager.forceSync(context)
+                },
             )
         }
         Text(
