@@ -1658,7 +1658,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="pocket_mode_trigger_delay_title">トリガー遅延</string>
     <string name="pocket_mode_lock_screen_only_title">ロック画面のみ</string>
     <string name="pocket_mode_lock_screen_only_desc">デバイスがロックされているときのみポケットモードをトリガーする</string>
-    <string name="feat_watch_controls_title">カスタマイズ</string>
+    <string name="feat_watch_controls_title">ウォッチのコントロール</string>
     <string name="feat_watch_controls_desc">WearOSアプリのコントロールをカスタマイズ</string>
     <string name="feat_sync_sound_mode_title">サウンドモードを同期</string>
     <string name="feat_sync_sound_mode_desc">自動でウォッチと同期</string>
@@ -1747,7 +1747,14 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="pixel_searchbar_style_date">日付</string>
     <string name="diy_volume_channel_music">音楽</string>
     <string name="watch_watchface_title">時計盤</string>
-    <string name="watch_watchface_desc">時計盤をカスタマイズ</string>
+    <string name="watch_builtin_watchface_title">内蔵ウォッチフェイス</string>
+    <string name="watch_section_app">ウォッチアプリ</string>
+    <string name="watch_section_launcher">ウォッチのランチャー</string>
+    <string name="watchface_category_builtin_complications">内蔵コンプリケーション</string>
+    <string name="watch_watchface_inactive">ウォッチで使用されていません</string>
+    <string name="watchface_builtin_notice">Essentials ウォッチアプリに内蔵されたウォッチフェイス専用です（Wear OS 5 以前）。Play ストア版 Essentials を含む他のウォッチフェイスは、ウォッチ側でカスタマイズしてください。</string>
+    <string name="watchface_inactive_notice">このウォッチフェイスは使用されていないため、設定は無効です。変更するには、ウォッチで選択してください。</string>
+    <string name="watch_watchface_desc">Wear OS 5 以前用</string>
     <string name="watchface_clock_font_size">フォントサイズ</string>
     <string name="watchface_clock_24h_title">24時間表示</string>
     <string name="watchface_clock_dual_tone_title">デュアルトーン</string>
@@ -1806,8 +1813,8 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="desc_ripple_animation">UI全体でリキッド・リップル・アニメーションを有効にする</string>
     <string name="label_motion_blur">モーションブラー</string>
     <string name="label_seasonal_effects">季節のエフェクト</string>
-    <string name="watch_complications_title">コンプリケーション</string>
-    <string name="watch_complications_desc">コンプリケーションウィジェットをカスタマイズする</string>
+    <string name="watch_complications_title">At a Glance コンプリケーション</string>
+    <string name="watch_complications_desc">すべてのウォッチフェイス用</string>
     <string name="label_online_help_media">オンラインヘルプメディア</string>
     <string name="sound_mode_use_shizuku_desc">Shizukuを使用して、DND（サイレントモード）を有効にせずに着信モードを設定する</string>
     <string name="qs_secure_sensitive_tiles_title">機密性の高いタイルを保護する</string>
@@ -2595,7 +2602,6 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="about_desc_island_tile">クイック設定から Island 通知オーバーレイのオン/オフを切り替えます。</string>
     <string name="about_desc_data_sim">モバイルデータを次のアクティブなSIMに切り替えます。電話の状態を読み取る権限とShizukuまたはrootが必要です。選択したSIMはモバイルデータも有効になっています。</string>
     <string name="watchface_category_battery">バッテリー＆アイコン</string>
-    <string name="watchface_glance_complications_title">コンプリケーション</string>
     <string name="watch_controls_reorder_title">ウォッチコントロールを並べ替え</string>
     <string name="watch_controls_long_press_hint">長押しでボタンの有効/無効にします</string>
     <string name="cat_sync">同期</string>

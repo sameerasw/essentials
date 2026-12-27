@@ -1374,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Testreszabás</string>
+    <string name="feat_watch_controls_title">Óra vezérlői</string>
     <string name="feat_watch_controls_desc">Vezérlők testreszabása</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2266,4 +2266,14 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Beépített óralap</string>
+    <string name="watch_watchface_desc">Wear OS 5 és régebbi rendszerhez</string>
+    <string name="watch_complications_title">At a Glance komplikáció</string>
+    <string name="watch_complications_desc">Bármely óralaphoz</string>
+    <string name="watch_section_app">Óraalkalmazás</string>
+    <string name="watch_section_launcher">Óra indítója</string>
+    <string name="watchface_category_builtin_complications">Beépített komplikációk</string>
+    <string name="watch_watchface_inactive">Nincs használatban az órádon</string>
+    <string name="watchface_builtin_notice">Csak az Essentials óraalkalmazás beépített óralapjához, Wear OS 5 és régebbi rendszeren. Minden más óralapot az órádon szabhatsz testre, a Play Áruházból származó Essentialst is.</string>
+    <string name="watchface_inactive_notice">Ez az óralap nincs használatban, ezért a beállításai ki vannak kapcsolva. A módosításukhoz válaszd ki az órádon.</string>
 </resources>

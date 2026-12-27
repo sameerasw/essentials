@@ -1374,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">വാച്ച് നിയന്ത്രണങ്ങൾ</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2266,4 +2266,14 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">ബിൽറ്റ്-ഇൻ വാച്ച്ഫേസ്</string>
+    <string name="watch_watchface_desc">Wear OS 5-നും പഴയതിനും</string>
+    <string name="watch_complications_title">At a Glance കോംപ്ലിക്കേഷൻ</string>
+    <string name="watch_complications_desc">ഏത് വാച്ച്ഫേസിനും</string>
+    <string name="watch_section_app">വാച്ച് ആപ്പ്</string>
+    <string name="watch_section_launcher">വാച്ച് ലോഞ്ചർ</string>
+    <string name="watchface_category_builtin_complications">ബിൽറ്റ്-ഇൻ കോംപ്ലിക്കേഷനുകൾ</string>
+    <string name="watch_watchface_inactive">നിങ്ങളുടെ വാച്ചിൽ ഉപയോഗത്തിലില്ല</string>
+    <string name="watchface_builtin_notice">Essentials വാച്ച് ആപ്പിലെ ബിൽറ്റ്-ഇൻ വാച്ച്ഫേസിന് മാത്രം, Wear OS 5-നും പഴയതിനും. Play Store-ലെ Essentials ഉൾപ്പെടെ മറ്റ് വാച്ച്ഫേസുകൾ നിങ്ങളുടെ വാച്ചിൽ ഇഷ്ടാനുസൃതമാക്കുക.</string>
+    <string name="watchface_inactive_notice">ഈ വാച്ച്ഫേസ് ഉപയോഗത്തിലില്ല, അതിനാൽ അതിന്റെ ക്രമീകരണങ്ങൾ ഓഫാണ്. മാറ്റാൻ നിങ്ങളുടെ വാച്ചിൽ ഇത് തിരഞ്ഞെടുക്കുക.</string>
 </resources>

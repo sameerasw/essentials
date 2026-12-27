@@ -782,4 +782,15 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="watch_unlink_sheet_title">Putuskan tautan jam?</string>
     <string name="watch_unlink_sheet_desc">Sinkronisasi dihentikan, perintah dari jam diabaikan, dan data tersinkron dihapus dari jam sampai Anda menautkannya lagi.</string>
     <string name="freeze_system_apps_excluded_hint">Aplikasi sistem dikecualikan. Aktifkan \"Fitur tidak didukung/dibatasi\" di pengaturan.</string>
+    <string name="watch_builtin_watchface_title">Watchface bawaan</string>
+    <string name="watch_watchface_desc">Untuk Wear OS 5 dan yang lebih lama</string>
+    <string name="watch_complications_title">Komplikasi At a Glance</string>
+    <string name="watch_complications_desc">Untuk semua watchface</string>
+    <string name="feat_watch_controls_title">Kontrol jam</string>
+    <string name="watch_section_app">Aplikasi jam</string>
+    <string name="watch_section_launcher">Launcher jam</string>
+    <string name="watchface_category_builtin_complications">Komplikasi bawaan</string>
+    <string name="watch_watchface_inactive">Tidak digunakan di jam Anda</string>
+    <string name="watchface_builtin_notice">Hanya untuk watchface bawaan aplikasi jam Essentials, untuk Wear OS 5 dan yang lebih lama. Sesuaikan watchface lain di jam Anda, termasuk Essentials dari Play Store.</string>
+    <string name="watchface_inactive_notice">Watchface ini tidak digunakan, jadi pengaturannya dinonaktifkan. Pilih di jam Anda untuk mengubahnya.</string>
 </resources>

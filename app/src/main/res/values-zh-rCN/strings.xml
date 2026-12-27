@@ -1591,7 +1591,7 @@
     <string name="watch_update_required_title">更新 Essentials Wear</string>
     <string name="watch_update_required_desc">你的手表有新版 Essentials Wear 可用。请更新以确保完全兼容。</string>
     <string name="watch_update_action">更新应用</string>
-    <string name="feat_watch_controls_title">自定义</string>
+    <string name="feat_watch_controls_title">手表控件</string>
     <string name="feat_watch_controls_desc">自定义 WearOS 应用控制</string>
     <string name="watch_controls_long_press_hint">长按以启用或禁用按钮</string>
     <string name="watch_controls_reorder_title">重新排序手表控制</string>
@@ -2655,4 +2655,14 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">内置表盘</string>
+    <string name="watch_watchface_desc">适用于 Wear OS 5 及更早版本</string>
+    <string name="watch_complications_title">At a Glance 复杂功能</string>
+    <string name="watch_complications_desc">适用于任何表盘</string>
+    <string name="watch_section_app">手表应用</string>
+    <string name="watch_section_launcher">手表启动器</string>
+    <string name="watchface_category_builtin_complications">内置复杂功能</string>
+    <string name="watch_watchface_inactive">手表上未使用</string>
+    <string name="watchface_builtin_notice">仅适用于 Essentials 手表应用的内置表盘（Wear OS 5 及更早版本）。其他表盘（包括 Play 商店中的 Essentials）请在手表上自定义。</string>
+    <string name="watchface_inactive_notice">此表盘未在使用，因此其设置已停用。请在手表上选择此表盘以进行更改。</string>
 </resources>

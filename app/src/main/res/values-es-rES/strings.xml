@@ -1392,7 +1392,7 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="watch_help_title">Instalar en el reloj</string>
     <string name="watch_help_description">Para usar las funciones del reloj, necesitas instalar la aplicación complementaria Essentials en tu reloj Wear OS. Pulsa el botón de abajo para abrir la Play Store directamente en tu reloj.</string>
     <string name="watch_help_open_play_store">Abrir en el reloj</string>
-    <string name="feat_watch_controls_title">Personalizar</string>
+    <string name="feat_watch_controls_title">Controles del reloj</string>
     <string name="feat_watch_controls_desc">Personalizar controles de la aplicación para Wear OS</string>
     <string name="watch_controls_long_press_hint">Mantén pulsado para activar o desactivar los botones</string>
     <string name="watch_controls_reorder_title">Reordenar los controles del reloj</string>
@@ -2308,4 +2308,14 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Esfera integrada</string>
+    <string name="watch_watchface_desc">Para Wear OS 5 y versiones anteriores</string>
+    <string name="watch_complications_title">Complicación At a Glance</string>
+    <string name="watch_complications_desc">Para cualquier esfera</string>
+    <string name="watch_section_app">App del reloj</string>
+    <string name="watch_section_launcher">Launcher del reloj</string>
+    <string name="watchface_category_builtin_complications">Complicaciones integradas</string>
+    <string name="watch_watchface_inactive">No se usa en tu reloj</string>
+    <string name="watchface_builtin_notice">Solo para la esfera integrada en la app Essentials del reloj, para Wear OS 5 y versiones anteriores. Personaliza cualquier otra esfera en tu reloj, incluida Essentials de Play Store.</string>
+    <string name="watchface_inactive_notice">Esta esfera no está en uso, por lo que sus ajustes están desactivados. Selecciónala en tu reloj para cambiarlos.</string>
 </resources>

@@ -147,6 +147,7 @@ import com.sameerasw.essentials.ui.features.watch.WatchNotificationSettingsUI
 import com.sameerasw.essentials.ui.features.watch.WatchSettingsUI
 import com.sameerasw.essentials.ui.features.watch.WatchUpdatesRow
 import com.sameerasw.essentials.ui.features.watch.WatchfaceSettingsUI
+import com.sameerasw.essentials.ui.features.watch.rememberBuiltInFaceActive
 import com.sameerasw.essentials.ui.features.widgets.WidgetStackSettingsUI
 import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import com.sameerasw.essentials.ui.modifiers.LocalWhatsNewScope
@@ -309,6 +310,7 @@ private fun FeatureSettingsContent(
             val isReadPhoneStateEnabled by viewModel.isReadPhoneStateEnabled
             val isShizukuPermissionGranted by viewModel.isShizukuPermissionGranted
 
+            val builtInFaceActive = rememberBuiltInFaceActive()
             var watchSyncSoundModeEnabled by remember {
                 mutableStateOf(prefs.getBoolean("watch_sync_sound_mode_enabled", false))
             }
@@ -802,17 +804,21 @@ private fun FeatureSettingsContent(
                                         "Watch" ->
                                             listOf(
                                                 listOf(
-                                                    "Watchface",
-                                                    "Complications",
                                                     "Watch Controls",
                                                     "Lock from Watch",
                                                 ),
                                                 listOf(
                                                     "Calendar Sync",
                                                     "Sync sound mode",
+                                                    "Sync location reached status",
+                                                ),
+                                                listOf(
+                                                    "Complications",
+                                                    "Watchface",
+                                                ),
+                                                listOf(
                                                     "Notification Sync",
                                                     "Call Sync",
-                                                    "Sync location reached status",
                                                 ),
                                                 listOf(
                                                     "Watch eSIM Installer",
@@ -856,9 +862,10 @@ private fun FeatureSettingsContent(
                             }
 
                         sectionChildLists.forEach { sectionChildren ->
-                            if (featureId == "Watch" && sectionChildren.any { it.id == "Calendar Sync" }) {
+                            val sectionTitle = if (featureId == "Watch") watchSectionTitle(sectionChildren.first().id) else null
+                            if (sectionTitle != null) {
                                 TranslatableText(
-                                    stringResId = R.string.cat_sync,
+                                    stringResId = sectionTitle,
                                     style = MaterialTheme.typography.titleMedium,
                                     modifier = Modifier.padding(start = 32.dp, top = 24.dp, bottom = 4.dp),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -868,7 +875,7 @@ private fun FeatureSettingsContent(
                                 modifier =
                                     Modifier
                                         .padding(horizontal = 16.dp)
-                                        .padding(top = if (featureId == "Watch" && sectionChildren.any { it.id == "Calendar Sync" }) 0.dp else 16.dp),
+                                        .padding(top = if (sectionTitle != null) 0.dp else 16.dp),
                             ) {
                                 sectionChildren.forEach { child ->
                                     val permissionAwareToggle: (Boolean) -> Unit =
@@ -999,7 +1006,8 @@ private fun FeatureSettingsContent(
                                         whatsNewId = child.id,
                                         title = child.title,
                                         isSelected = child.id in LocalSelectedFeatureIds.current,
-                                        description = child.description,
+                                        description =
+                                            if (child.id == "Watchface" && builtInFaceActive == false) R.string.watch_watchface_inactive else child.description,
                                         iconRes = child.iconRes,
                                         isEnabled =
                                             when (child.id) {
@@ -1375,6 +1383,7 @@ private fun FeatureSettingsContent(
 
                             "Watchface" -> {
                                 WatchfaceSettingsUI(
+                                    viewModel = watchViewModel,
                                     modifier = Modifier.padding(top = 16.dp),
                                 )
                             }
@@ -1668,3 +1677,12 @@ class FeatureSettingsActivity : Activity() {
         AppRoutes.redirectToMain(this)
     }
 }
+
+private fun watchSectionTitle(firstFeatureId: String): Int? =
+    when (firstFeatureId) {
+        "Watch Controls", "Lock from Watch" -> R.string.watch_section_app
+        "Calendar Sync", "Sync sound mode", "Sync location reached status" -> R.string.cat_sync
+        "Complications", "Watchface" -> R.string.watch_watchface_title
+        "Notification Sync", "Call Sync" -> R.string.watch_section_launcher
+        else -> null
+    }

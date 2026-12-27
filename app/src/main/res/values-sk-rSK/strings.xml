@@ -1374,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Ovládanie hodiniek</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2266,4 +2266,14 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Vstavaný ciferník</string>
+    <string name="watch_watchface_desc">Pre Wear OS 5 a staršie</string>
+    <string name="watch_complications_title">Komplikácia At a Glance</string>
+    <string name="watch_complications_desc">Pre každý ciferník</string>
+    <string name="watch_section_app">Aplikácia v hodinkách</string>
+    <string name="watch_section_launcher">Launcher hodiniek</string>
+    <string name="watchface_category_builtin_complications">Vstavané komplikácie</string>
+    <string name="watch_watchface_inactive">V hodinkách sa nepoužíva</string>
+    <string name="watchface_builtin_notice">Len pre ciferník vstavaný v aplikácii Essentials pre hodinky, pre Wear OS 5 a staršie. Ostatné ciferníky vrátane Essentials z Obchodu Play upravíte v hodinkách.</string>
+    <string name="watchface_inactive_notice">Tento ciferník sa nepoužíva, preto sú jeho nastavenia vypnuté. Ak ich chcete zmeniť, vyberte ho v hodinkách.</string>
 </resources>

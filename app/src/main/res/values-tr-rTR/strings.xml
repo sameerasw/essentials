@@ -1387,7 +1387,7 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="watch_help_title">Saate yükle</string>
     <string name="watch_help_description">Saat özelliklerini kullanmak için Wear OS saatinize Essentials yardımcı uygulamasını yüklemeniz gerekir. Play Store\'u doğrudan saatinizde açmak için aşağıdaki düğmeye tıklayın.</string>
     <string name="watch_help_open_play_store">Saatte Aç</string>
-    <string name="feat_watch_controls_title">Özelleştirme</string>
+    <string name="feat_watch_controls_title">Saat kontrolleri</string>
     <string name="feat_watch_controls_desc">WearOS uygulama kontrollerini özelleştirin</string>
     <string name="watch_controls_long_press_hint">Düğmeleri etkinleştirmek veya devre dışı bırakmak için uzun basın</string>
     <string name="watch_controls_reorder_title">Saat kontrollerini yeniden sırala</string>
@@ -2341,4 +2341,14 @@ Sol ve sağ hareket alanları için kenar genişliklerini ayarlayın ve uygulama
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Yerleşik saat yüzü</string>
+    <string name="watch_watchface_desc">Wear OS 5 ve öncesi için</string>
+    <string name="watch_complications_title">At a Glance komplikasyonu</string>
+    <string name="watch_complications_desc">Tüm saat yüzleri için</string>
+    <string name="watch_section_app">Saat uygulaması</string>
+    <string name="watch_section_launcher">Saat başlatıcısı</string>
+    <string name="watchface_category_builtin_complications">Yerleşik komplikasyonlar</string>
+    <string name="watch_watchface_inactive">Saatinizde kullanılmıyor</string>
+    <string name="watchface_builtin_notice">Yalnızca Essentials saat uygulamasındaki yerleşik saat yüzü içindir (Wear OS 5 ve öncesi). Play Store\'daki Essentials dahil diğer saat yüzlerini saatinizden özelleştirin.</string>
+    <string name="watchface_inactive_notice">Bu saat yüzü kullanılmadığı için ayarları kapalı. Değiştirmek için saatinizde seçin.</string>
 </resources>

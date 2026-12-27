@@ -1632,7 +1632,7 @@
     <string name="watch_update_required_title">Essentials Wear жаңартыңыз</string>
     <string name="watch_update_required_desc">Essentials Wear қолданбасының жаңа нұсқасы сағатыңыз үшін қолжетімді. Толық үйлесімділікті қамтамасыз ету үшін жаңартыңыз.</string>
     <string name="watch_update_action">Қолданбаны жаңарту</string>
-    <string name="feat_watch_controls_title">Баптау</string>
+    <string name="feat_watch_controls_title">Сағатты басқару</string>
     <string name="feat_watch_controls_desc">Сағатыңыздың мүмкіндіктерін таңдаңыз</string>
     <string name="watch_controls_long_press_hint">Түймелерді қосу немесе өшіру үшін ұзақ басыңыз</string>
     <string name="watch_controls_reorder_title">Сағатты басқару элементтерін қайта реттеңіз</string>
@@ -3330,7 +3330,14 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="action_clear">Таза</string>
     <string name="action_send_to_mac">AirSync</string>
     <string name="watch_watchface_title">Теру</string>
-    <string name="watch_watchface_desc">Сағат бетін теңшеу</string>
+    <string name="watch_builtin_watchface_title">Кірістірілген циферблат</string>
+    <string name="watch_section_app">Сағат қолданбасы</string>
+    <string name="watch_section_launcher">Сағат лаунчері</string>
+    <string name="watchface_category_builtin_complications">Кірістірілген кеңейтімдер</string>
+    <string name="watch_watchface_inactive">Сағатыңызда қолданылмайды</string>
+    <string name="watchface_builtin_notice">Тек Essentials сағат қолданбасына кірістірілген циферблат үшін, Wear OS 5 және ескі нұсқаларда. Play Store-дағы Essentials-ты қоса, басқа циферблаттарды сағатта реттеңіз.</string>
+    <string name="watchface_inactive_notice">Бұл циферблат қолданылмайды, сондықтан оның параметрлері өшірілген. Өзгерту үшін оны сағатта таңдаңыз.</string>
+    <string name="watch_watchface_desc">Wear OS 5 және ескі нұсқалар үшін</string>
     <string name="watchface_category_battery">Батарея және белгішелер</string>
     <string name="watchface_hide_battery_title">Батарея индикаторын жасыру</string>
     <string name="watchface_hide_battery_desc">Доғаларды, жолдарды және батарея көрсеткіштерін жасырыңыз</string>
@@ -3360,7 +3367,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_category_glance">Бір қарағанда және жарқырау</string>
     <string name="watchface_show_glance_title">Бір қарағанда көрсету</string>
     <string name="watchface_show_glance_desc">Жоғарғы жағында мәтінмәндік ақпаратты немесе келесі дабылды көрсетіңіз</string>
-    <string name="watchface_glance_complications_title">Асқынулар</string>
     <string name="watchface_glance_complications_desc">Нені көрсету керектігін таңдаңыз</string>
     <string name="watchface_glance_comp_battery_alerts_title">Төмен батарея туралы ескерту</string>
     <string name="watchface_glance_comp_battery_alerts_desc">Сағат немесе телефон батареясы 20%-дан төмен болғанда ескерту көрсету</string>
@@ -3382,8 +3388,8 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_clock_outline_title">Тек контур</string>
     <string name="watchface_clock_outline_desc">Мәтінді толтырудың орнына тек қаріп контурларын көрсетіңіз</string>
     <string name="watchface_clock_outline_thickness">Контурдың қалыңдығы</string>
-    <string name="watch_complications_title">Виджеттер</string>
-    <string name="watch_complications_desc">Сағат беті виджеттерін орнату</string>
+    <string name="watch_complications_title">At a Glance кеңейтімі</string>
+    <string name="watch_complications_desc">Кез келген циферблат үшін</string>
     <string name="glance_complication_label">Бір қарағанда</string>
     <string name="feat_aod_wallpaper_section_title">Түсқағаз</string>
     <string name="feat_aod_wallpaper_title">AOD жүйесінде тұсқағазды көрсету</string>

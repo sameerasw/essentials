@@ -1583,7 +1583,7 @@
     <string name="feat_standby_apps_title">App in standby</string>
     <string name="feat_mobile_data_always_on_title">Dati mobili sempre attivi</string>
     <string name="setting_location_reached_full_screen_alarm_title">Allarme a schermo intero</string>
-    <string name="feat_watch_controls_title">Personalizza</string>
+    <string name="feat_watch_controls_title">Controlli dell\'orologio</string>
     <string name="feat_watch_controls_desc">Personalizza i controlli</string>
     <string name="watch_call_sync_title">Chiamate</string>
     <string name="watch_notif_sync_title">Notifiche</string>
@@ -1680,7 +1680,7 @@
     <string name="feat_lockscreen_shortcuts_title">Scorciatoie della schermata di blocco</string>
     <string name="feat_widget_stack_title">Sovrapponi/Impila Widget</string>
     <string name="feat_widget_stack_desc">Sovrapponi widget e scorri da uno all\'altro</string>
-    <string name="watch_watchface_desc">Personalizza il quadrante orologio</string>
+    <string name="watch_watchface_desc">Per Wear OS 5 e versioni precedenti</string>
     <string name="feat_sync_sound_mode_title">Modalità audio</string>
     <string name="feat_sync_sound_mode_desc">Sincronizza automaticamente con l\'orologio</string>
     <string name="watch_notif_sync_desc">Solo per il launcher</string>
@@ -1779,8 +1779,8 @@
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="label_device_battery">Batteria</string>
-    <string name="watch_complications_title">Complicazioni</string>
-    <string name="watch_complications_desc">Personalizza widget delle Complicazioni</string>
+    <string name="watch_complications_title">Complicazione At a Glance</string>
+    <string name="watch_complications_desc">Per qualsiasi quadrante</string>
     <string name="label_advertise_is_enabled">Mostra come abilitato</string>
     <string name="desc_advertise_is_enabled">Mostra alle app che il risparmio energetico è abilitato</string>
     <string name="label_enable_firewall">Abilita firewall</string>
@@ -1816,6 +1816,13 @@
     <string name="desc_low_power_trigger_level">per il risparmio energetico</string>
     <string name="feat_mobile_data_always_on_desc">Mantieni i dati mobili attivi anche quando il WiFi è connesso</string>
     <string name="watch_watchface_title">Quadrante Orologio</string>
+    <string name="watch_builtin_watchface_title">Quadrante integrato</string>
+    <string name="watch_section_app">App dell\'orologio</string>
+    <string name="watch_section_launcher">Launcher dell\'orologio</string>
+    <string name="watchface_category_builtin_complications">Complicazioni integrate</string>
+    <string name="watch_watchface_inactive">Non in uso sul tuo orologio</string>
+    <string name="watchface_builtin_notice">Solo per il quadrante integrato nell\'app Essentials dell\'orologio, per Wear OS 5 e versioni precedenti. Personalizza gli altri quadranti sull\'orologio, incluso Essentials del Play Store.</string>
+    <string name="watchface_inactive_notice">Questo quadrante non è in uso, quindi le sue impostazioni sono disattivate. Selezionalo sull\'orologio per modificarle.</string>
     <string name="feat_screenshots_title">Pulizia screenshot</string>
     <string name="island_media_use_art_color_title">Advertise album art color</string>
     <string name="island_media_player_style_title">Player style</string>

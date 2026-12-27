@@ -2031,4 +2031,15 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">ගොඩනැඟූ ඔරලෝසු මුහුණත</string>
+    <string name="watch_watchface_desc">Wear OS 5 සහ පැරණි සඳහා</string>
+    <string name="watch_complications_title">At a Glance සංකූලතාව</string>
+    <string name="watch_complications_desc">ඕනෑම ඔරලෝසු මුහුණතකට</string>
+    <string name="feat_watch_controls_title">ඔරලෝසු පාලන</string>
+    <string name="watch_section_app">ඔරලෝසු යෙදුම</string>
+    <string name="watch_section_launcher">ඔරලෝසු දියත්කරණය</string>
+    <string name="watchface_category_builtin_complications">ගොඩනැඟූ සංකූලතා</string>
+    <string name="watch_watchface_inactive">ඔබේ ඔරලෝසුවේ භාවිතයේ නැත</string>
+    <string name="watchface_builtin_notice">Essentials ඔරලෝසු යෙදුමට ගොඩනැඟූ ඔරලෝසු මුහුණත සඳහා පමණි, Wear OS 5 සහ පැරණි සඳහා. Play Store හි Essentials ඇතුළු අනෙක් මුහුණත් ඔබේ ඔරලෝසුවේ අභිරුචිකරණය කරන්න.</string>
+    <string name="watchface_inactive_notice">මෙම ඔරලෝසු මුහුණත භාවිතයේ නැත, එබැවින් එහි සැකසීම් අක්‍රියයි. වෙනස් කිරීමට ඔබේ ඔරලෝසුවේ එය තෝරන්න.</string>
 </resources>

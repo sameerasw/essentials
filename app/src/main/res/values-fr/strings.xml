@@ -1575,7 +1575,7 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="feat_sim_names_desc">Modifiez le nom de l\'opérateur associé aux cartes SIM actives</string>
     <string name="feat_safe_volume_title">Désactiver l\'alerte de niveau sonore</string>
     <string name="feat_safe_volume_desc">Désactive l\'alerte de volume sonore</string>
-    <string name="feat_watch_controls_title">Personnaliser</string>
+    <string name="feat_watch_controls_title">Commandes de la montre</string>
     <string name="feat_watch_controls_desc">Modifier les contrôles de l\'application WearOS</string>
     <string name="feat_sync_sound_mode_title">Synchroniser mode son</string>
     <string name="feat_sync_sound_mode_desc">Synchroniser automatiquement avec la montre</string>
@@ -1637,7 +1637,15 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="label_enable_brightness_adjustment">Activer la réduction de luminosité </string>
     <string name="desc_enable_brightness_adjustment">Accepter de baisser la limite de luminosité quand l\'economiseur est actif</string>
     <string name="watch_watchface_title">Cadran</string>
-    <string name="watch_watchface_desc">Customiser le cadran</string>
+    <string name="watch_builtin_watchface_title">Cadran intégré</string>
+    <string name="watch_complications_title">Complication At a Glance</string>
+    <string name="watch_section_app">Application de la montre</string>
+    <string name="watch_section_launcher">Lanceur de la montre</string>
+    <string name="watchface_category_builtin_complications">Complications intégrées</string>
+    <string name="watch_watchface_inactive">Non utilisé sur votre montre</string>
+    <string name="watchface_builtin_notice">Uniquement pour le cadran intégré à l\'application Essentials de la montre, pour Wear OS 5 et versions antérieures. Personnalisez les autres cadrans sur votre montre, y compris Essentials du Play Store.</string>
+    <string name="watchface_inactive_notice">Ce cadran n\'est pas utilisé, ses paramètres sont donc désactivés. Sélectionnez-le sur votre montre pour les modifier.</string>
+    <string name="watch_watchface_desc">Pour Wear OS 5 et versions antérieures</string>
     <string name="watchface_clock_font_size">Taille de la police</string>
     <string name="watchface_clock_dual_tone_desc">Heures en blanc, minutes colorées</string>
     <string name="watchface_clock_24h_title">24-hour clock</string>
@@ -1660,7 +1668,7 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="watchface_glance_comp_alarm_title">Prochaine alarme</string>
     <string name="watchface_glance_comp_alarm_desc">Quand il n\'y a pas d\'événements, afficher l\'alarme suivante </string>
     <string name="watchface_glance_comp_travel_title">On est arrivé ? (ETA de trajet)</string>
-    <string name="watch_complications_desc">Customiser les widgets des complications </string>
+    <string name="watch_complications_desc">Pour tous les cadrans</string>
     <string name="watch_notif_sync_choose_apps_desc">Seulement les applications sélectionnées seront synchronisées avec la montre</string>
     <string name="watch_notif_sync_choose_apps">Choisir les applications </string>
     <string name="watch_call_sync_desc">Seulement pour le launcher</string>

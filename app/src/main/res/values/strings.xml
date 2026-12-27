@@ -2282,7 +2282,7 @@
     <string name="watch_update_required_title">Update Essentials Wear</string>
     <string name="watch_update_required_desc">A new version of Essentials Wear is available for your watch. Update to ensure full compatibility.</string>
     <string name="watch_update_action">Update App</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Watch controls</string>
     <string name="feat_watch_controls_desc">Customize controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -3003,7 +3003,14 @@
     <string name="action_clear">Clear</string>
     <string name="action_send_to_mac">AirSync</string>
     <string name="watch_watchface_title">Watchface</string>
-    <string name="watch_watchface_desc">Customize the watchface</string>
+    <string name="watch_builtin_watchface_title">Built-in watchface</string>
+    <string name="watch_section_app">Watch app</string>
+    <string name="watch_section_launcher">Watch launcher</string>
+    <string name="watchface_category_builtin_complications">Built-in complications</string>
+    <string name="watch_watchface_inactive">Not in use on your watch</string>
+    <string name="watchface_builtin_notice">Only for the watchface built into the Essentials watch app, for Wear OS 5 and older. Customize any other watchface on your watch, including Essentials from the Play Store.</string>
+    <string name="watchface_inactive_notice">This watchface isn\'t in use, so its settings are turned off. Select it on your watch to change them.</string>
+    <string name="watch_watchface_desc">For Wear OS 5 and older</string>
     <string name="watchface_category_battery">Battery &amp; Icons</string>
     <string name="watchface_hide_battery_title">Hide battery</string>
     <string name="watchface_hide_battery_desc">Hide battery arc tracks and indicators</string>
@@ -3033,7 +3040,6 @@
     <string name="watchface_category_glance">At a Glance &amp; Glow</string>
     <string name="watchface_show_glance_title">Show at a glance</string>
     <string name="watchface_show_glance_desc">Show contextual info or next alarm at top</string>
-    <string name="watchface_glance_complications_title">Complications</string>
     <string name="watchface_glance_complications_desc">Choose what to show</string>
     <string name="watchface_glance_comp_battery_alerts_title">Low battery alert</string>
     <string name="watchface_glance_comp_battery_alerts_desc">Show alert when watch or phone battery is below 20%</string>
@@ -3061,8 +3067,8 @@
     <string name="licenses_credits_subtitle" translatable="false">Open source projects powering Essentials</string>
     <string name="action_license" translatable="false">License</string>
     <string name="action_source_code" translatable="false">Source Code</string>
-    <string name="watch_complications_title">Complications</string>
-    <string name="watch_complications_desc">Customize complication widgets</string>
+    <string name="watch_complications_title">At a Glance complication</string>
+    <string name="watch_complications_desc">For any watchface</string>
     <string name="glance_complication_label">At a Glance</string>
 
     <!-- AOD Wallpaper -->

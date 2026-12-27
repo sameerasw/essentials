@@ -203,6 +203,11 @@ class EssentialsWearableListenerService : WearableListenerService() {
                             if (version > 0) {
                                 putInt("watch_version_code", version)
                             }
+                            if (jsonObj.has("builtin_watchface_active")) {
+                                putBoolean(SettingsRepository.KEY_WATCH_BUILTIN_FACE_ACTIVE, jsonObj.getBoolean("builtin_watchface_active"))
+                            } else {
+                                remove(SettingsRepository.KEY_WATCH_BUILTIN_FACE_ACTIVE)
+                            }
                         }
                         WearUpdateManager.onWatchStatus(
                             this,

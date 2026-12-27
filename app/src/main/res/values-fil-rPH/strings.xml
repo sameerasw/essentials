@@ -1425,7 +1425,7 @@ Mag-enjoy, Ipagpatuloy ang pagbuo! (っ◕‿◕)っ </string>
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Mga kontrol ng relo</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2370,4 +2370,14 @@ Mag-enjoy, Ipagpatuloy ang pagbuo! (っ◕‿◕)っ </string>
 
 • I-export ang Config: Bumuo ng JSON backup ng iyong mga DIY Automation, App Tag, Tile configuration, at custom na kagustuhan.
 • I-import ang Config: Madaling ibalik ang iyong naka-save na setup file nang hindi muling kino-configure ang mga indibidwal na setting. </string>
+    <string name="watch_builtin_watchface_title">Built-in na watchface</string>
+    <string name="watch_watchface_desc">Para sa Wear OS 5 at mas luma</string>
+    <string name="watch_complications_title">At a Glance na complication</string>
+    <string name="watch_complications_desc">Para sa anumang watchface</string>
+    <string name="watch_section_app">App ng relo</string>
+    <string name="watch_section_launcher">Launcher ng relo</string>
+    <string name="watchface_category_builtin_complications">Mga built-in na complication</string>
+    <string name="watch_watchface_inactive">Hindi ginagamit sa iyong relo</string>
+    <string name="watchface_builtin_notice">Para lang sa watchface na built-in sa Essentials app ng relo, para sa Wear OS 5 at mas luma. I-customize ang ibang watchface sa iyong relo, kasama ang Essentials mula sa Play Store.</string>
+    <string name="watchface_inactive_notice">Hindi ginagamit ang watchface na ito, kaya naka-off ang mga setting nito. Piliin ito sa iyong relo para baguhin ang mga ito.</string>
 </resources>

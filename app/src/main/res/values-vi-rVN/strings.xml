@@ -1396,7 +1396,7 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Tùy chỉnh</string>
+    <string name="feat_watch_controls_title">Điều khiển đồng hồ</string>
     <string name="feat_watch_controls_desc">Tùy chỉnh các điều khiển ứng dụng WearOS</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2364,4 +2364,14 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Mặt đồng hồ tích hợp</string>
+    <string name="watch_watchface_desc">Dành cho Wear OS 5 trở xuống</string>
+    <string name="watch_complications_title">Tiện ích At a Glance</string>
+    <string name="watch_complications_desc">Cho mọi mặt đồng hồ</string>
+    <string name="watch_section_app">Ứng dụng đồng hồ</string>
+    <string name="watch_section_launcher">Trình khởi chạy đồng hồ</string>
+    <string name="watchface_category_builtin_complications">Tiện ích tích hợp</string>
+    <string name="watch_watchface_inactive">Không được dùng trên đồng hồ</string>
+    <string name="watchface_builtin_notice">Chỉ dành cho mặt đồng hồ tích hợp trong ứng dụng Essentials trên đồng hồ, cho Wear OS 5 trở xuống. Hãy tùy chỉnh các mặt đồng hồ khác ngay trên đồng hồ, kể cả Essentials từ Play Store.</string>
+    <string name="watchface_inactive_notice">Mặt đồng hồ này không được dùng nên các cài đặt của nó đã bị tắt. Hãy chọn nó trên đồng hồ để thay đổi.</string>
 </resources>

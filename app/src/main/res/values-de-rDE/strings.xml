@@ -1428,7 +1428,7 @@ Es zeigt den Akkustand all Ihrer verbundenen Geräte in einer einzigen, permanen
     <string name="watch_help_title">Auf der Smartwatch installieren</string>
     <string name="watch_help_description">Um die Funktionen deiner Smartwatch nutzen zu können, musst du die Begleit-App „Essentials“ auf Ihrer Wear OS-Smartwatch installieren. Klicke auf die Schaltfläche unten, um den Play Store direkt auf deiner Smartwatch zu öffnen.</string>
     <string name="watch_help_open_play_store">Auf der Smartwatch öffnen</string>
-    <string name="feat_watch_controls_title">Anpassen</string>
+    <string name="feat_watch_controls_title">Uhr-Steuerung</string>
     <string name="feat_watch_controls_desc">WearOS-App Steuerelemente anpassen</string>
     <string name="watch_controls_long_press_hint">Zum Aktivieren oder Deaktivieren lange drücken</string>
     <string name="watch_controls_reorder_title">Uhrensteuerung neu anordnen</string>
@@ -2352,4 +2352,14 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Integriertes Zifferblatt</string>
+    <string name="watch_watchface_desc">Für Wear OS 5 und älter</string>
+    <string name="watch_complications_title">At a Glance-Komplikation</string>
+    <string name="watch_complications_desc">Für jedes Zifferblatt</string>
+    <string name="watch_section_app">Uhr-App</string>
+    <string name="watch_section_launcher">Uhr-Launcher</string>
+    <string name="watchface_category_builtin_complications">Integrierte Komplikationen</string>
+    <string name="watch_watchface_inactive">Wird auf deiner Uhr nicht verwendet</string>
+    <string name="watchface_builtin_notice">Nur für das in der Essentials-Uhr-App integrierte Zifferblatt, für Wear OS 5 und älter. Alle anderen Zifferblätter, auch Essentials aus dem Play Store, passt du auf deiner Uhr an.</string>
+    <string name="watchface_inactive_notice">Dieses Zifferblatt wird nicht verwendet, daher sind seine Einstellungen deaktiviert. Wähle es auf deiner Uhr aus, um sie zu ändern.</string>
 </resources>

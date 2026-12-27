@@ -9,6 +9,14 @@
 
 package com.sameerasw.essentials.ui.features.watch
 
+import com.sameerasw.essentials.viewmodels.WatchViewModel
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import androidx.compose.ui.draw.alpha
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
+import android.content.SharedPreferences
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,10 +53,59 @@ import com.sameerasw.essentials.ui.modifiers.highlight
 import java.util.Calendar
 
 @Composable
+fun rememberBuiltInFaceActive(): Boolean? {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE) }
+    val key = SettingsRepository.KEY_WATCH_BUILTIN_FACE_ACTIVE
+
+    fun read() = if (prefs.contains(key)) prefs.getBoolean(key, false) else null
+
+    var active by remember { mutableStateOf(read()) }
+    DisposableEffect(prefs) {
+        val listener =
+            SharedPreferences.OnSharedPreferenceChangeListener { _, changed ->
+                if (changed == key) active = read()
+            }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    return active
+}
+
+@Composable
+private fun WatchfaceNotice(isActive: Boolean?) {
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(24.dp))
+                .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (isActive == false) {
+            TranslatableText(
+                stringResId = R.string.watchface_inactive_notice,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+        }
+        TranslatableText(
+            stringResId = R.string.watchface_builtin_notice,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
+    }
+}
+
+@Composable
 fun WatchfaceSettingsUI(
+    viewModel: WatchViewModel,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val isActive = rememberBuiltInFaceActive()
+    val enabled = isActive != false
+    LaunchedEffect(Unit) { viewModel.check(context) }
     val prefs = remember {
         context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
     }
@@ -143,6 +200,8 @@ fun WatchfaceSettingsUI(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        WatchfaceNotice(isActive)
+
         // Section 0: Clock
         TranslatableText(
             stringResId = R.string.watchface_category_clock,
@@ -157,7 +216,8 @@ fun WatchfaceSettingsUI(
             SegmentedPicker(
                 items = clockFontOptions,
                 selectedItem = clockFont,
-                onItemSelected = { font ->
+                onItemSelected = select@{ font ->
+                    if (!enabled) return@select
                     clockFont = font
                     prefs.edit().putString("watchface_clock_font", font).apply()
                     DeviceInfoSyncManager.forceSync(context)
@@ -172,7 +232,7 @@ fun WatchfaceSettingsUI(
                         fontWeight = FontWeight.W400,
                     )
                 },
-                modifier = Modifier.fillMaxWidth().highlight("watchface_category_clock_picker"),
+                modifier = Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.5f).highlight("watchface_category_clock_picker"),
             )
 
             ConfigSliderItem(
@@ -187,6 +247,7 @@ fun WatchfaceSettingsUI(
                 },
                 valueRange = 70f..130f,
                 increment = 5f,
+                enabled = enabled,
                 iconRes = R.drawable.rounded_draw_24,
                 modifier = Modifier.highlight("watchface_clock_font_size"),
             )
@@ -195,6 +256,7 @@ fun WatchfaceSettingsUI(
                 iconRes = R.drawable.rounded_av_timer_24,
                 title = stringResource(R.string.watchface_clock_24h_title),
                 isChecked = clock24h,
+                enabled = enabled,
                 onCheckedChange = {
                     clock24h = it
                     prefs.edit().putBoolean("watchface_clock_24h", it).apply()
@@ -208,6 +270,7 @@ fun WatchfaceSettingsUI(
                 title = stringResource(R.string.watchface_clock_dual_tone_title),
                 description = stringResource(R.string.watchface_clock_dual_tone_desc),
                 isChecked = clockDualTone,
+                enabled = enabled,
                 onCheckedChange = {
                     clockDualTone = it
                     prefs.edit().putBoolean("watchface_clock_dual_tone", it).apply()
@@ -221,6 +284,7 @@ fun WatchfaceSettingsUI(
                 title = stringResource(R.string.watchface_clock_outline_title),
                 description = stringResource(R.string.watchface_clock_outline_desc),
                 isChecked = clockOutline,
+                enabled = enabled,
                 onCheckedChange = {
                     clockOutline = it
                     prefs.edit().putBoolean("watchface_clock_outline", it).apply()
@@ -242,6 +306,7 @@ fun WatchfaceSettingsUI(
                     },
                     valueRange = 1f..10f,
                     increment = 1f,
+                    enabled = enabled,
                     iconRes = R.drawable.rounded_line_weight_24,
                     modifier = Modifier.highlight("watchface_clock_outline_thickness"),
                 )
@@ -264,6 +329,7 @@ fun WatchfaceSettingsUI(
                 title = stringResource(R.string.watchface_hide_battery_title),
                 description = stringResource(R.string.watchface_hide_battery_desc),
                 isChecked = hideBattery,
+                enabled = enabled,
                 onCheckedChange = {
                     hideBattery = it
                     prefs.edit().putBoolean("watchface_hide_battery", it).apply()
@@ -276,6 +342,7 @@ fun WatchfaceSettingsUI(
                 title = stringResource(R.string.watchface_hide_device_icons_title),
                 description = stringResource(R.string.watchface_hide_device_icons_desc),
                 isChecked = hideDeviceIcons,
+                enabled = enabled,
                 onCheckedChange = {
                     hideDeviceIcons = it
                     prefs.edit().putBoolean("watchface_hide_device_icons", it).apply()
@@ -287,7 +354,7 @@ fun WatchfaceSettingsUI(
 
         // Section 2: Complications
         TranslatableText(
-            stringResId = R.string.watchface_category_complications,
+            stringResId = R.string.watchface_category_builtin_complications,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(start = 8.dp),
@@ -301,6 +368,7 @@ fun WatchfaceSettingsUI(
                 title = stringResource(R.string.watchface_show_complications_title),
                 description = stringResource(R.string.watchface_show_complications_desc),
                 isChecked = showComplications,
+                enabled = enabled,
                 onCheckedChange = {
                     showComplications = it
                     prefs.edit().putBoolean("watchface_show_complications", it).apply()
@@ -310,22 +378,11 @@ fun WatchfaceSettingsUI(
             )
             if (showComplications) {
                 IconToggleItem(
-                    iconRes = R.drawable.rounded_dark_mode_24,
-                    title = stringResource(R.string.watchface_complications_on_aod_title),
-                    description = stringResource(R.string.watchface_complications_on_aod_desc),
-                    isChecked = complicationsOnAod,
-                    onCheckedChange = {
-                        complicationsOnAod = it
-                        prefs.edit().putBoolean("watchface_complications_on_aod", it).apply()
-                        DeviceInfoSyncManager.forceSync(context)
-                    },
-                    modifier = Modifier.highlight("watchface_complications_on_aod_title"),
-                )
-                IconToggleItem(
                     iconRes = R.drawable.rounded_circles_24,
                     title = stringResource(R.string.watchface_complication_outline_title),
                     description = stringResource(R.string.watchface_complication_outline_desc),
                     isChecked = complicationOutline,
+                    enabled = enabled,
                     onCheckedChange = {
                         complicationOutline = it
                         prefs.edit().putBoolean("watchface_complication_outline", it).apply()
@@ -336,6 +393,7 @@ fun WatchfaceSettingsUI(
                 ConfigPickerItem(
                     title = stringResource(R.string.watchface_left_complication_title),
                     selectedValue = complicationLabels[leftComplication] ?: leftComplication,
+                    isEnabled = enabled,
                     iconRes = when (leftComplication) {
                         "DYNAMIC" -> R.drawable.rounded_auto_awesome_24
                         "HEART_RATE" -> R.drawable.rounded_favorite_24
@@ -366,6 +424,7 @@ fun WatchfaceSettingsUI(
                 ConfigPickerItem(
                     title = stringResource(R.string.watchface_right_complication_title),
                     selectedValue = complicationLabels[rightComplication] ?: rightComplication,
+                    isEnabled = enabled,
                     iconRes = when (rightComplication) {
                         "DYNAMIC" -> R.drawable.rounded_auto_awesome_24
                         "HEART_RATE" -> R.drawable.rounded_favorite_24
@@ -396,5 +455,29 @@ fun WatchfaceSettingsUI(
             }
         }
 
+        TranslatableText(
+            stringResId = R.string.watchface_category_complications,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+        RoundedCardContainer(
+            modifier = Modifier.fillMaxWidth(),
+            cornerRadius = 24.dp,
+        ) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_dark_mode_24,
+                title = stringResource(R.string.watchface_complications_on_aod_title),
+                description = stringResource(R.string.watchface_complications_on_aod_desc),
+                isChecked = complicationsOnAod,
+                enabled = enabled,
+                onCheckedChange = {
+                    complicationsOnAod = it
+                    prefs.edit().putBoolean("watchface_complications_on_aod", it).apply()
+                    DeviceInfoSyncManager.forceSync(context)
+                },
+                modifier = Modifier.highlight("watchface_complications_on_aod_title"),
+            )
+        }
     }
 }

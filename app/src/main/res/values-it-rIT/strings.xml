@@ -1374,7 +1374,7 @@
     <string name="watch_help_title">Installa sull\'orologio</string>
     <string name="watch_help_description">Per utilizzare le funzionalità dell\'orologio, devi installare l\'app complementare Essentials sul tuo orologio Wear OS. Tocca il pulsante qui sotto per aprire il Play Store direttamente sul tuo orologio.</string>
     <string name="watch_help_open_play_store">Apri sull\'orologio</string>
-    <string name="feat_watch_controls_title">Personalizza</string>
+    <string name="feat_watch_controls_title">Controlli dell\'orologio</string>
     <string name="feat_watch_controls_desc">Personalizza i controlli dell\'app WearOS</string>
     <string name="watch_controls_long_press_hint">Premi a lungo per abilitare o disabilitare i pulsanti</string>
     <string name="watch_controls_reorder_title">Riordina i controlli dell\'orologio</string>
@@ -2266,4 +2266,14 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Quadrante integrato</string>
+    <string name="watch_watchface_desc">Per Wear OS 5 e versioni precedenti</string>
+    <string name="watch_complications_title">Complicazione At a Glance</string>
+    <string name="watch_complications_desc">Per qualsiasi quadrante</string>
+    <string name="watch_section_app">App dell\'orologio</string>
+    <string name="watch_section_launcher">Launcher dell\'orologio</string>
+    <string name="watchface_category_builtin_complications">Complicazioni integrate</string>
+    <string name="watch_watchface_inactive">Non in uso sul tuo orologio</string>
+    <string name="watchface_builtin_notice">Solo per il quadrante integrato nell\'app Essentials dell\'orologio, per Wear OS 5 e versioni precedenti. Personalizza gli altri quadranti sull\'orologio, incluso Essentials del Play Store.</string>
+    <string name="watchface_inactive_notice">Questo quadrante non è in uso, quindi le sue impostazioni sono disattivate. Selezionalo sull\'orologio per modificarle.</string>
 </resources>
