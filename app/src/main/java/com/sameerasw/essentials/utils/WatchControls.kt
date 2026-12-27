@@ -12,6 +12,7 @@ package com.sameerasw.essentials.utils
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.media.AudioManager
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
@@ -25,12 +26,15 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.diy.ActionGsonAdapter
+import com.sameerasw.essentials.domain.diy.ActionToggle
+import com.sameerasw.essentials.services.DeviceInfoSyncManager
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
@@ -56,6 +60,7 @@ object WatchControls {
     const val RUN_PATH = "/run_watch_control"
     private const val TAG = "WatchControls"
     private const val SYNC_ICON_PX = 96
+    private val STATE_RECHECKS_MS = listOf(700L, 2_500L)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var syncJob: Job? = null
@@ -97,7 +102,9 @@ object WatchControls {
     fun label(
         context: Context,
         control: WatchControl,
-    ): String = control.actions.joinToString(" + ") { label(context, it) }
+    ): String =
+        ActionToggle.of(control.actions)?.let { context.getString(it.title) }
+            ?: control.actions.joinToString(" + ") { label(context, it) }
 
     private fun label(
         context: Context,
@@ -129,6 +136,7 @@ object WatchControls {
         val pickedRes =
             if (control.iconName.isBlank()) 0 else context.resources.getIdentifier(control.iconName, "drawable", context.packageName)
         if (pickedRes != 0) return tintedIcon(context, pickedRes, sizePx)
+        ActionToggle.of(control.actions)?.let { return tintedIcon(context, it.icon, sizePx) }
         val action = control.actions.firstOrNull() ?: return null
         val appIcon =
             when (action) {
@@ -156,8 +164,36 @@ object WatchControls {
     ) {
         val control = load(context).find { it.id == id } ?: return
         scope.launch {
-            CombinedActionExecutor.executeAll(ScreenOffAccessibilityService.instance ?: context.applicationContext, control.actions)
+            val app = context.applicationContext
+            val actions = ActionToggle.of(control.actions)?.let { listOfNotNull(it.nextAction(app)) } ?: control.actions
+            CombinedActionExecutor.executeAll(ScreenOffAccessibilityService.instance ?: app, actions)
+            STATE_RECHECKS_MS.forEach {
+                delay(it)
+                DeviceInfoSyncManager.refreshControlStates(app)
+            }
         }
+    }
+
+    fun states(context: Context): String {
+        val states = JsonObject()
+        load(context).forEach { control ->
+            isOn(context, control)?.let { states.addProperty(control.id, it) }
+        }
+        return states.toString()
+    }
+
+    private fun isOn(
+        context: Context,
+        control: WatchControl,
+    ): Boolean? {
+        ActionToggle.of(control.actions)?.let { return it.isOn(context) }
+        val soundMode = (control.actions.singleOrNull() as? Action.SoundMode)?.mode ?: return null
+        return context.getSystemService(AudioManager::class.java)?.ringerMode ==
+            when (soundMode) {
+                Action.SoundModeType.SOUND -> AudioManager.RINGER_MODE_NORMAL
+                Action.SoundModeType.VIBRATE -> AudioManager.RINGER_MODE_VIBRATE
+                Action.SoundModeType.SILENT -> AudioManager.RINGER_MODE_SILENT
+            }
     }
 
     @Synchronized

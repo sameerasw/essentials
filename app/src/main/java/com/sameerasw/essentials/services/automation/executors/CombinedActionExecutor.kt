@@ -1295,7 +1295,7 @@ object CombinedActionExecutor {
         }
     }
 
-    private fun isDarkTheme(context: Context): Boolean =
+    internal fun isDarkTheme(context: Context): Boolean =
         context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
             android.content.res.Configuration.UI_MODE_NIGHT_YES
 

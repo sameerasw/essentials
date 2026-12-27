@@ -17,6 +17,7 @@ import android.service.quicksettings.TileService
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
 import com.sameerasw.essentials.services.CaffeinateWakeLockService
+import com.sameerasw.essentials.services.DeviceInfoSyncManager
 import com.sameerasw.essentials.services.tiles.CaffeinateTileService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -164,6 +165,7 @@ object CaffeinateController {
         ContextCompat.startForegroundService(context, intent)
         isActive.value = true
         refreshTile(context)
+        DeviceInfoSyncManager.refreshControlStates(context)
     }
 
     fun cancelAll(context: Context) {
