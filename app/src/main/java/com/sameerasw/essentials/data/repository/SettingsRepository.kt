@@ -499,6 +499,8 @@ class SettingsRepository(
             "ambient_music_glance_respect_notifications"
         const val KEY_CALENDAR_SYNC_ENABLED = "calendar_sync_enabled"
         const val KEY_CALENDAR_SYNC_SELECTED_CALENDARS = "calendar_sync_selected_calendars"
+        const val KEY_CALENDAR_SYNC_ICONS = "calendar_sync_icons"
+        const val KEY_CALENDAR_SYNC_COLORS = "calendar_sync_colors"
         const val KEY_CALENDAR_SYNC_PERIODIC_ENABLED = "calendar_sync_periodic_enabled"
         const val KEY_REMOTE_LOCK_MODE = "remote_lock_mode" // 0: Screen off, 1: Lock
         const val KEY_LOCATION_REACHED_FULL_SCREEN_ALARM_ENABLED =
@@ -1743,6 +1745,38 @@ class SettingsRepository(
     fun setAppIcon(appIcon: AppIcon) {
         putString(KEY_APP_ICON, appIcon.key)
     }
+
+    private fun getCalendarMap(key: String): Map<Long, String> =
+        try {
+            val json = org.json.JSONObject(getString(key, "{}") ?: "{}")
+            json.keys().asSequence().mapNotNull { id -> id.toLongOrNull()?.let { it to json.getString(id) } }.toMap()
+        } catch (_: Exception) {
+            emptyMap()
+        }
+
+    private fun setCalendarMapValue(
+        key: String,
+        calendarId: Long,
+        value: String?,
+    ) {
+        val updated = getCalendarMap(key).toMutableMap()
+        if (value == null) updated.remove(calendarId) else updated[calendarId] = value
+        putString(key, org.json.JSONObject(updated.mapKeys { it.key.toString() }).toString())
+    }
+
+    fun getCalendarSyncIcons(): Map<Long, String> = getCalendarMap(KEY_ISLAND_CALENDAR_ICONS) + getCalendarMap(KEY_CALENDAR_SYNC_ICONS)
+
+    fun setCalendarSyncIcon(
+        calendarId: Long,
+        icon: String,
+    ) = setCalendarMapValue(KEY_CALENDAR_SYNC_ICONS, calendarId, icon)
+
+    fun getCalendarSyncColors(): Map<Long, String> = getCalendarMap(KEY_CALENDAR_SYNC_COLORS)
+
+    fun setCalendarSyncColor(
+        calendarId: Long,
+        colorHex: String?,
+    ) = setCalendarMapValue(KEY_CALENDAR_SYNC_COLORS, calendarId, colorHex)
 
     /**
      * Executes the get calendar sync selected calendars operation.

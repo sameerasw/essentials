@@ -148,6 +148,14 @@ object WatchControls {
         return appIcon?.let { WatchControlIcon(it, isTinted = false) } ?: tintedIcon(context, action.icon, sizePx)
     }
 
+    fun iconPng(
+        context: Context,
+        iconName: String,
+    ): ByteArray? {
+        val iconRes = context.resources.getIdentifier(iconName, "drawable", context.packageName)
+        return if (iconRes == 0) null else tintedIcon(context, iconRes, SYNC_ICON_PX)?.bitmap?.toPng()
+    }
+
     private fun tintedIcon(
         context: Context,
         iconRes: Int,
