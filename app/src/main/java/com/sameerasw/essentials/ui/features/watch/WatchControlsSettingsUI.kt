@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -40,18 +41,25 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.services.DeviceInfoSyncManager
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
+import com.sameerasw.essentials.ui.features.watch.sheets.WatchControlEditorSheet
+import com.sameerasw.essentials.ui.features.watch.sheets.WatchControlIconView
+import com.sameerasw.essentials.utils.WatchControl
+import com.sameerasw.essentials.utils.WatchControls
+import com.sameerasw.essentials.viewmodels.MainViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.math.min
 
 @Composable
 fun WatchControlsSettingsUI(
+    viewModel: MainViewModel,
     modifier: Modifier = Modifier,
     highlightSetting: String? = null,
 ) {
@@ -69,8 +77,11 @@ fun WatchControlsSettingsUI(
         )
     }
 
+    var customControls by remember { mutableStateOf(WatchControls.load(context)) }
+    var editedControl by remember { mutableStateOf<WatchControl?>(null) }
+
     val allPossible =
-        listOf("LOCK", "SOUND", "FLASHLIGHT", "FLASHLIGHT_PULSE", "AOD", "TAP_TO_WAKE")
+        listOf("LOCK", "SOUND", "FLASHLIGHT", "FLASHLIGHT_PULSE", "AOD", "TAP_TO_WAKE") + customControls.map { it.key }
     var disabledControls by remember {
         mutableStateOf(allPossible.filter { it !in activeControls })
     }
@@ -100,6 +111,74 @@ fun WatchControlsSettingsUI(
             putString("watch_controls_layout", activeControls.joinToString(","))
         }
         DeviceInfoSyncManager.forceSync(context)
+    }
+
+    fun saveCustom(controls: List<WatchControl>) {
+        customControls = controls
+        WatchControls.save(context, controls)
+        save()
+    }
+
+    editedControl?.let { control ->
+        val exists = customControls.any { it.id == control.id }
+        WatchControlEditorSheet(
+            viewModel = viewModel,
+            control = control,
+            onDismissRequest = { editedControl = null },
+            onSave = { saved ->
+                if (!exists) activeControls = activeControls + saved.key
+                saveCustom(if (exists) customControls.map { if (it.id == saved.id) saved else it } else customControls + saved)
+                editedControl = null
+            },
+            onDelete =
+                if (exists) {
+                    {
+                        activeControls = activeControls - control.key
+                        disabledControls = disabledControls - control.key
+                        if (activeControls.isEmpty() && disabledControls.isNotEmpty()) {
+                            activeControls = disabledControls.take(1)
+                            disabledControls = disabledControls.drop(1)
+                        }
+                        saveCustom(customControls.filter { it.id != control.id })
+                        editedControl = null
+                    }
+                } else {
+                    null
+                },
+        )
+    }
+
+    @Composable
+    fun ControlLabel(
+        key: String,
+        isActive: Boolean,
+        modifier: Modifier,
+    ) {
+        val custom = customControls.find { it.key == key }
+        if (custom != null) {
+            WatchControlIconView(custom, 24.dp)
+        } else {
+            Icon(
+                painter = painterResource(id = controlIcons[key] ?: R.drawable.rounded_watch_24),
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+                tint = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(modifier = Modifier.width(12.dp))
+        Text(
+            text =
+                if (custom != null) {
+                    remember(custom) { WatchControls.label(context, custom) }
+                } else {
+                    stringResource(controlNames[key] ?: R.string.feat_watch_controls_title)
+                },
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (isActive) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier,
+        )
     }
 
     val hapticFeedback = LocalHapticFeedback.current
@@ -177,7 +256,12 @@ fun WatchControlsSettingsUI(
                         Modifier
                             .fillMaxWidth()
                             .pointerInput(Unit) {
-                                detectTapGestures(onLongPress = {
+                                detectTapGestures(onTap = {
+                                    customControls.find { it.key == key }?.let {
+                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.ContextClick)
+                                        editedControl = it
+                                    }
+                                }, onLongPress = {
                                     if (activeControls.size > 1 && key in activeControls) {
                                         activeControls = activeControls - key
                                         disabledControls = disabledControls + key
@@ -191,21 +275,7 @@ fun WatchControlsSettingsUI(
                         modifier = Modifier.padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(
-                            painter =
-                                painterResource(
-                                    id = controlIcons[key] ?: R.drawable.rounded_watch_24,
-                                ),
-                            contentDescription = key,
-                            modifier = Modifier.size(24.dp),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            stringResource(controlNames[key] ?: R.string.feat_watch_controls_title),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
+                        ControlLabel(key, isActive = true, modifier = Modifier.weight(1f))
                         IconButton(
                             modifier =
                                 Modifier.draggableHandle(
@@ -255,7 +325,12 @@ fun WatchControlsSettingsUI(
                         Modifier
                             .fillMaxWidth()
                             .pointerInput(Unit) {
-                                detectTapGestures(onLongPress = {
+                                detectTapGestures(onTap = {
+                                    customControls.find { it.key == key }?.let {
+                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.ContextClick)
+                                        editedControl = it
+                                    }
+                                }, onLongPress = {
                                     if (key in disabledControls) {
                                         disabledControls = disabledControls - key
                                         activeControls = activeControls + key
@@ -269,22 +344,7 @@ fun WatchControlsSettingsUI(
                         modifier = Modifier.padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(
-                            painter =
-                                painterResource(
-                                    id = controlIcons[key] ?: R.drawable.rounded_watch_24,
-                                ),
-                            contentDescription = key,
-                            modifier = Modifier.size(24.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            stringResource(controlNames[key] ?: R.string.feat_watch_controls_title),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
+                        ControlLabel(key, isActive = false, modifier = Modifier.weight(1f))
                         IconButton(
                             modifier =
                                 Modifier.draggableHandle(
@@ -305,6 +365,34 @@ fun WatchControlsSettingsUI(
                             )
                         }
                     }
+                }
+            }
+        }
+
+        item(key = "add_control") {
+            Card(
+                onClick = {
+                    hapticFeedback.performHapticFeedback(HapticFeedbackType.ContextClick)
+                    editedControl = WatchControl()
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.rounded_add_24),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    TranslatableText(
+                        stringResId = R.string.button_remap_add_action,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
                 }
             }
         }

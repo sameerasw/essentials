@@ -1402,6 +1402,7 @@ private fun FeatureSettingsContent(
 
                             "Watch Controls" -> {
                                 WatchControlsSettingsUI(
+                                    viewModel = viewModel,
                                     modifier = Modifier.padding(top = 16.dp),
                                     highlightSetting = highlightSetting,
                                 )

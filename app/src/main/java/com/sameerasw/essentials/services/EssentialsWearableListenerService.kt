@@ -13,6 +13,7 @@ import android.content.Context
 import androidx.core.content.edit
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
+import com.sameerasw.essentials.utils.WatchControls
 import com.sameerasw.essentials.utils.WearUpdateManager
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -32,6 +33,10 @@ class EssentialsWearableListenerService : WearableListenerService() {
         when (messageEvent.path) {
             PATH_REQUEST_SYNC -> {
                 DeviceInfoSyncManager.forceSync(this)
+            }
+
+            WatchControls.RUN_PATH -> {
+                WatchControls.run(this, String(messageEvent.data))
             }
 
             "/toggle_flashlight" -> {

@@ -19,6 +19,7 @@ import android.os.Looper
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.utils.FlashlightUtil
+import com.sameerasw.essentials.utils.WatchControls
 import com.sameerasw.essentials.utils.PlayServices
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -101,6 +102,7 @@ object DeviceInfoSyncManager {
 
         // Initial sync
         syncDeviceInfo(context)
+        WatchControls.sync(context)
 
         // Start periodic sync
         handler.postDelayed(syncRunnable, 5 * 60 * 1000)
@@ -172,6 +174,7 @@ object DeviceInfoSyncManager {
         val p = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         prefChangeListener =
             android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                if (key == WatchControls.PREF_KEY) WatchControls.sync(context)
                 if (key == "flashlight_pulse_enabled" ||
                     key == "notification_glance_enabled" ||
                     key == "watch_controls_layout" ||
