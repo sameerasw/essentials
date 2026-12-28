@@ -484,23 +484,12 @@ private fun automationSummary(automation: Automation): String? {
                 is Trigger.WifiConnected -> trigger.ssid.ifBlank { null }
                 is Trigger.WifiDisconnected -> trigger.ssid.ifBlank { null }
                 is Trigger.NotificationReceived -> {
-                    val appSummary =
-                        when (val count = trigger.activeAppNames.size.coerceAtLeast(trigger.activePackageNames.size)) {
-                            0 -> null
-                            1 -> trigger.activeAppNames.firstOrNull() ?: trigger.activePackageNames.firstOrNull()
-                            2 -> trigger.activeAppNames.takeIf { it.size == 2 }?.joinToString(", ") ?: "$count"
-                            else ->
-                                trigger.activeAppNames.take(2)
-                                    .takeIf { it.isNotEmpty() }
-                                    ?.let { "${it.joinToString(", ")} +${count - it.size}" }
-                                    ?: "$count"
-                        }
                     val filterLabels =
                         trigger.activeContentFilters
                             .sortedBy { it.ordinal }
                             .map { stringResource(it.labelRes) }
                     listOfNotNull(
-                        appSummary,
+                        trigger.appSummary,
                         trigger.textContains.ifBlank { null }?.let { "\"$it\"" },
                         filterLabels.takeIf { it.isNotEmpty() }?.joinToString(", "),
                     ).joinToString(" · ").ifBlank { null }

@@ -21,11 +21,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -50,23 +52,33 @@ fun NotificationTriggerSheet(
     onSave: (Trigger.NotificationReceived) -> Unit,
 ) {
     val view = LocalView.current
+    val context = LocalContext.current
     var selectedPackages by remember { mutableStateOf(initialTrigger?.activePackageNames.orEmpty()) }
-    var selectedAppNames by remember { mutableStateOf(initialTrigger?.activeAppNames.orEmpty()) }
+    var appNames by remember {
+        val names = initialTrigger?.activeAppNames.orEmpty()
+        mutableStateOf(if (names.size == selectedPackages.size) selectedPackages.zip(names).toMap() else emptyMap())
+    }
+    val selectedAppNames = selectedPackages.map { appNames[it] ?: it }
     var textContains by remember { mutableStateOf(initialTrigger?.textContains.orEmpty()) }
     var selectedFilters by remember { mutableStateOf(initialTrigger?.activeContentFilters.orEmpty()) }
     var showAppPicker by remember { mutableStateOf(false) }
     val canSave = selectedPackages.isNotEmpty() || textContains.isNotBlank() || selectedFilters.isNotEmpty()
     val appDescription =
-        when (val count = selectedAppNames.size.coerceAtLeast(selectedPackages.size)) {
-            0 -> stringResource(R.string.diy_notification_trigger_any_app)
-            1 -> selectedAppNames.firstOrNull() ?: selectedPackages.first()
-            2 -> selectedAppNames.takeIf { it.size == 2 }?.joinToString(", ") ?: selectedPackages.joinToString(", ")
-            else ->
-                selectedAppNames.take(2)
-                    .takeIf { it.isNotEmpty() }
-                    ?.let { "${it.joinToString(", ")} +${count - it.size}" }
-                    ?: "$count"
-        }
+        Trigger.NotificationReceived.summarizeApps(selectedPackages, selectedAppNames)
+            ?: stringResource(R.string.diy_notification_trigger_any_app)
+
+    LaunchedEffect(selectedPackages) {
+        val missing = selectedPackages.filterNot { it in appNames }
+        if (missing.isEmpty()) return@LaunchedEffect
+        val pm = context.packageManager
+        val resolved =
+            withContext(Dispatchers.IO) {
+                missing.associateWith { pkg ->
+                    runCatching { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
+                }
+            }
+        appNames = appNames + resolved
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -107,7 +119,6 @@ fun NotificationTriggerSheet(
                                     onClick = {
                                         HapticUtil.performUIHaptic(view)
                                         selectedPackages = emptyList()
-                                        selectedAppNames = emptyList()
                                     },
                                 ) {
                                     Icon(
@@ -235,24 +246,10 @@ fun NotificationTriggerSheet(
             onLoadApps = {
                 selectedPackages.map { AppSelection(it, true) }
             },
-            onSaveApps = { ctx, selections ->
+            onSaveApps = { _, selections ->
                 val enabledPackages = selections.filter { it.isEnabled }.map { it.packageName }
                 withContext(Dispatchers.Main) {
                     selectedPackages = enabledPackages
-                }
-                val pm = ctx.packageManager
-                val resolvedNames =
-                    enabledPackages.map { pkg ->
-                        try {
-                            pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
-                        } catch (_: Exception) {
-                            pkg
-                        }
-                    }
-                withContext(Dispatchers.Main) {
-                    if (selectedPackages == enabledPackages) {
-                        selectedAppNames = resolvedNames
-                    }
                 }
             },
         )

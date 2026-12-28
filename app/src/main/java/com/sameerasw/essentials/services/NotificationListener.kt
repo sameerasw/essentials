@@ -31,6 +31,7 @@ import androidx.annotation.RequiresApi
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.MapsState
+import com.sameerasw.essentials.domain.diy.Trigger
 import com.sameerasw.essentials.domain.model.DashConfig
 import com.sameerasw.essentials.domain.model.NotificationLightingColorMode
 import com.sameerasw.essentials.domain.model.NotificationLightingSide
@@ -67,9 +68,10 @@ class NotificationListener : IslandNotificationListener() {
             "com.sameerasw.essentials.ACTION_REQUEST_AMBIENT_GLANCE"
 
         fun findNewestMatchingNotificationKey(
-            trigger: com.sameerasw.essentials.domain.diy.Trigger.NotificationReceived,
+            trigger: Trigger.NotificationReceived,
         ): String? {
             val listener = instance ?: return null
+            val packages = trigger.activePackageNames
             return runCatching {
                 val active = listener.safeActiveNotifications().orEmpty()
                 active
@@ -78,6 +80,7 @@ class NotificationListener : IslandNotificationListener() {
                         if (!sbn.isClearable || sbn.isOngoing || sbn.packageName == listener.packageName) {
                             return@firstNotNullOfOrNull null
                         }
+                        if (packages.isNotEmpty() && sbn.packageName !in packages) return@firstNotNullOfOrNull null
                         val isGroupSummary = (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0
                         if (isGroupSummary) {
                             val group = sbn.notification.group
@@ -105,6 +108,7 @@ class NotificationListener : IslandNotificationListener() {
                     }
             }.getOrNull()
         }
+
         fun getUnreadPackages(): List<String> =
             instance
                 ?.unreadNotifications

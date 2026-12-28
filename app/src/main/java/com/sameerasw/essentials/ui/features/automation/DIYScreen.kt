@@ -21,6 +21,7 @@ import com.sameerasw.essentials.ui.components.rememberPullTitleHeaderState
 import com.sameerasw.essentials.ui.components.PullTitleHeader
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -50,6 +51,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -307,7 +309,7 @@ fun DIYScreen(
                             key = { "group_${it.key.id}" },
                         ) { (groupKey, groupItems) ->
                             val openId = LocalOpenAutomationId.current
-                            var isGroupExpanded by androidx.compose.runtime.saveable.rememberSaveable(groupKey.id) {
+                            var isGroupExpanded by rememberSaveable(groupKey.id) {
                                 mutableStateOf(false)
                             }
                             LaunchedEffect(openId) {
@@ -315,7 +317,7 @@ fun DIYScreen(
                                     isGroupExpanded = true
                                 }
                             }
-                            val chevronRotation by androidx.compose.animation.core.animateFloatAsState(
+                            val chevronRotation by animateFloatAsState(
                                 targetValue = if (isGroupExpanded) 180f else 0f,
                                 label = "group_chevron_${groupKey.id}",
                             )
@@ -402,9 +404,7 @@ fun DIYScreen(
                                     enter = expandVertically() + fadeIn(),
                                     exit = shrinkVertically() + fadeOut(),
                                 ) {
-                                    Column(
-                                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                                    ) {
+                                    RoundedCardContainer(cornerRadius = 0.dp) {
                                         groupItems.forEach { automation ->
                                             AutomationRow(automation)
                                         }

@@ -39,6 +39,16 @@ class NotificationTriggerTest {
     }
 
     @Test
+    fun appSummaryShowsTwoAppsAndCountsTheRest() {
+        val summarize = Trigger.NotificationReceived.Companion::summarizeApps
+        assertEquals(null, summarize(emptyList(), emptyList()))
+        assertEquals("Chat", Trigger.NotificationReceived(packageName = chat, appName = "Chat").appSummary)
+        assertEquals("A, B", summarize(listOf("a", "b"), listOf("A", "B")))
+        assertEquals("A, B +2", summarize(listOf("a", "b", "c", "d"), listOf("A", "B", "C", "D")))
+        assertEquals("a, b", summarize(listOf("a", "b"), listOf("A")))
+    }
+
+    @Test
     fun textMatchesTitleOrBodyIgnoringCase() {
         val trigger = Trigger.NotificationReceived(textContains = "code")
         assertTrue(trigger.matches("any.app", "Your CODE", ""))
