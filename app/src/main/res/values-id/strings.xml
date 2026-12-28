@@ -797,4 +797,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="watchface_glow_style_tint">Rona</string>
     <string name="watchface_glow_shape_title">Bentuk cahaya</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
+    <string name="feat_biometrics_only_title">Biometrics only</string>
+    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
 </resources>

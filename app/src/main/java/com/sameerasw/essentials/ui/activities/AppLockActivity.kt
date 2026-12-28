@@ -44,6 +44,7 @@ import coil.compose.AsyncImage
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
+import com.sameerasw.essentials.utils.BiometricHelper
 import java.util.concurrent.Executor
 
 class AppLockActivity : AppCompatActivity() {
@@ -104,18 +105,12 @@ class AppLockActivity : AppCompatActivity() {
                 },
             )
 
-        val authenticators = com.sameerasw.essentials.utils.BiometricHelper.allowedAuthenticators(this)
-        val promptInfoBuilder =
-            BiometricPrompt.PromptInfo
-                .Builder()
-                .setTitle(getString(R.string.feat_app_lock_title))
-                .setSubtitle(getString(R.string.app_lock_unlock_to_access, appLabel))
-                .setAllowedAuthenticators(authenticators)
-                .setConfirmationRequired(false)
-        if (authenticators and androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL == 0) {
-            promptInfoBuilder.setNegativeButtonText(getString(R.string.action_cancel))
-        }
-        promptInfo = promptInfoBuilder.build()
+        promptInfo =
+            BiometricHelper.promptInfo(
+                this,
+                title = getString(R.string.feat_app_lock_title),
+                subtitle = getString(R.string.app_lock_unlock_to_access, appLabel),
+            )
 
         biometricPrompt.authenticate(promptInfo)
     }
