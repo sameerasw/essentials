@@ -489,7 +489,7 @@ private fun automationSummary(automation: Automation): String? {
                             .sortedBy { it.ordinal }
                             .map { stringResource(it.labelRes) }
                     listOfNotNull(
-                        trigger.appName.ifBlank { null },
+                        trigger.appSummary,
                         trigger.textContains.ifBlank { null }?.let { "\"$it\"" },
                         filterLabels.takeIf { it.isNotEmpty() }?.joinToString(", "),
                     ).joinToString(" · ").ifBlank { null }

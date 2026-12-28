@@ -26,11 +26,13 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import android.service.notification.StatusBarNotification
+import android.telecom.TelecomManager
 import android.util.Log
 import androidx.annotation.RequiresApi
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.HapticFeedbackType
 import com.sameerasw.essentials.domain.MapsState
+import com.sameerasw.essentials.domain.diy.Trigger
 import com.sameerasw.essentials.domain.model.DashConfig
 import com.sameerasw.essentials.domain.model.NotificationLightingColorMode
 import com.sameerasw.essentials.domain.model.NotificationLightingSide
@@ -65,6 +67,48 @@ class NotificationListener : IslandNotificationListener() {
         const val EXTRA_LIKE_TARGET_PACKAGE = "like_target_package"
         const val ACTION_REQUEST_AMBIENT_GLANCE =
             "com.sameerasw.essentials.ACTION_REQUEST_AMBIENT_GLANCE"
+
+        fun findNewestMatchingNotificationKey(
+            trigger: Trigger.NotificationReceived,
+        ): String? {
+            val listener = instance ?: return null
+            val packages = trigger.activePackageNames
+            return runCatching {
+                val active = listener.safeActiveNotifications().orEmpty()
+                active
+                    .sortedByDescending { it.postTime }
+                    .firstNotNullOfOrNull { sbn ->
+                        if (!sbn.isClearable || sbn.isOngoing || sbn.packageName == listener.packageName) {
+                            return@firstNotNullOfOrNull null
+                        }
+                        if (packages.isNotEmpty() && sbn.packageName !in packages) return@firstNotNullOfOrNull null
+                        val isGroupSummary = (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0
+                        if (isGroupSummary) {
+                            val group = sbn.notification.group
+                            val isAggregate = group != null && (group.startsWith("Aggregate_") || sbn.key.contains("Aggregate_"))
+                            val hasChildren =
+                                group != null &&
+                                    active.any {
+                                        it.key != sbn.key &&
+                                            it.packageName == sbn.packageName &&
+                                            it.notification.group == group &&
+                                            (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0
+                                    }
+                            if (isAggregate || hasChildren) return@firstNotNullOfOrNull null
+                        }
+
+                        val alert = listener.extractNotificationAlert(sbn) ?: return@firstNotNullOfOrNull null
+                        alert.key.takeIf {
+                            trigger.matches(
+                                alert.packageName,
+                                alert.title,
+                                alert.text,
+                                alert.expandedText.orEmpty(),
+                            )
+                        }
+                    }
+            }.getOrNull()
+        }
 
         fun getUnreadPackages(): List<String> =
             instance
@@ -1108,11 +1152,11 @@ class NotificationListener : IslandNotificationListener() {
             val pkg = sbn.packageName
             val isDialer =
                 pkg.contains("dialer") ||
+                    pkg.contains("incallui") ||
                     pkg.contains("telecom") ||
                     pkg.contains("phone") ||
-                    pkg.contains(
-                        "miui.voiceassist",
-                    )
+                    pkg.contains("miui.voiceassist") ||
+                    pkg == getSystemService(TelecomManager::class.java)?.defaultDialerPackage
             if (!isDialer) return
 
             val isOngoing = (notification.flags and Notification.FLAG_ONGOING_EVENT) != 0
@@ -1128,6 +1172,7 @@ class NotificationListener : IslandNotificationListener() {
                     HapticUtil.performHapticForService(
                         applicationContext,
                         HapticFeedbackType.DOUBLE,
+                        isCall = true,
                     )
                     lastCallVibrateTime[sbn.key] = now
                     Log.d(

@@ -396,6 +396,7 @@ class SettingsRepository(
         const val KEY_APP_LOCK_ENABLED = "app_lock_enabled"
         const val KEY_APP_LOCK_SELECTED_APPS = "app_lock_selected_apps"
         const val KEY_APP_LOCK_AUTO_LOCK_DELAY_INDEX = "app_lock_auto_lock_delay_index"
+        const val KEY_BIOMETRICS_ONLY = "biometrics_only"
 
         const val KEY_CONSCIOUS_GATE_ENABLED = "conscious_gate_enabled"
         const val KEY_CONSCIOUS_GATE_SELECTED_APPS = "conscious_gate_selected_apps"
@@ -418,6 +419,7 @@ class SettingsRepository(
         const val KEY_FREEZE_DONT_FREEZE_ACTIVE_APPS = "freeze_dont_freeze_active_apps"
         const val KEY_FREEZE_MODE = "freeze_mode"
         const val KEY_FREEZE_SHOW_IN_LAUNCHER = "freeze_show_in_launcher"
+        const val KEY_FREEZE_HIDE_FROM_RECENTS = "freeze_hide_from_recents"
         const val KEY_FREEZE_TAGS = "freeze_tags"
         const val KEY_FREEZE_SORT = "freeze_sort"
         const val KEY_FREEZE_SAVE_LAST_SELECTION = "freeze_save_last_selection"

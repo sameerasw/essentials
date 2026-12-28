@@ -521,6 +521,9 @@
     <string name="feat_screen_locked_security_title">Сигурност закључаног екрана</string>
     <string name="feat_app_lock_title">Закључавање апликације</string>
     <string name="feat_app_lock_desc">Сигурне апликације са биометријом</string>
+    <string name="feat_biometrics_only_title">Biometrics only</string>
+    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
     <string name="app_lock_auto_lock_delay_title">Auto lock delay</string>
     <string name="app_lock_auto_lock_delay_desc">After leaving the app</string>
     <string name="app_lock_auto_lock_delay_none">None</string>
@@ -2006,6 +2009,7 @@
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Stack individual timers</string>
     <string name="island_brief_live_activities_title">Live activities</string>
+    <string name="island_brief_charging_assistant_title">Charging Assistant</string>
     <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
     <string name="island_notif_peek_on_landscape_title">Line peek on landscape</string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
@@ -2194,6 +2198,7 @@
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
+    <string name="freeze_hide_from_recents_title">Hide activity from recents</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>

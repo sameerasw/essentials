@@ -22,6 +22,33 @@ class NotificationTriggerTest {
     }
 
     @Test
+    fun multipleAppsMatchAnySelectedApp() {
+        val mail = "com.example.mail"
+        val trigger =
+            Trigger.NotificationReceived(
+                packageNames = listOf(chat, mail),
+                appNames = listOf("Chat", "Mail"),
+                contentFilters = setOf(NotificationContentFilter.EMOJI),
+            )
+        assertTrue(trigger.isConfigured)
+        assertEquals(listOf(chat, mail), trigger.activePackageNames)
+        assertTrue(trigger.matches(chat, "Alex", "Hey 😊"))
+        assertTrue(trigger.matches(mail, "Promo", "Sale 🔥"))
+        assertFalse(trigger.matches(chat, "Alex", "Plain text"))
+        assertFalse(trigger.matches("com.example.other", "Other", "Hey 😊"))
+    }
+
+    @Test
+    fun appSummaryShowsTwoAppsAndCountsTheRest() {
+        val summarize = Trigger.NotificationReceived.Companion::summarizeApps
+        assertEquals(null, summarize(emptyList(), emptyList()))
+        assertEquals("Chat", Trigger.NotificationReceived(packageName = chat, appName = "Chat").appSummary)
+        assertEquals("A, B", summarize(listOf("a", "b"), listOf("A", "B")))
+        assertEquals("A, B +2", summarize(listOf("a", "b", "c", "d"), listOf("A", "B", "C", "D")))
+        assertEquals("a, b", summarize(listOf("a", "b"), listOf("A")))
+    }
+
+    @Test
     fun textMatchesTitleOrBodyIgnoringCase() {
         val trigger = Trigger.NotificationReceived(textContains = "code")
         assertTrue(trigger.matches("any.app", "Your CODE", ""))
@@ -44,6 +71,7 @@ class NotificationTriggerTest {
         assertTrue(trigger.matches(chat, "Alex", "Love it ❤️"))
         assertTrue(trigger.matches(chat, "Alex", "1️⃣ first place"))
         assertTrue(trigger.matches(chat, "Alex", "🇺🇸"))
+        assertTrue(trigger.matches(chat, "Status", "🟢 Online"))
         assertTrue(trigger.matches(chat, "Done ✅", ""))
         assertFalse(trigger.matches(chat, "Alex", "Order #12345 for $9.99"))
         assertFalse(trigger.matches(chat, "Alex", "Plain text message"))

@@ -21,11 +21,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -34,10 +36,13 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.diy.NotificationContentFilter
 import com.sameerasw.essentials.domain.diy.Trigger
+import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.utils.HapticUtil
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -47,12 +52,33 @@ fun NotificationTriggerSheet(
     onSave: (Trigger.NotificationReceived) -> Unit,
 ) {
     val view = LocalView.current
-    var packageName by remember { mutableStateOf(initialTrigger?.packageName.orEmpty()) }
-    var appName by remember { mutableStateOf(initialTrigger?.appName.orEmpty()) }
+    val context = LocalContext.current
+    var selectedPackages by remember { mutableStateOf(initialTrigger?.activePackageNames.orEmpty()) }
+    var appNames by remember {
+        val names = initialTrigger?.activeAppNames.orEmpty()
+        mutableStateOf(if (names.size == selectedPackages.size) selectedPackages.zip(names).toMap() else emptyMap())
+    }
+    val selectedAppNames = selectedPackages.map { appNames[it] ?: it }
     var textContains by remember { mutableStateOf(initialTrigger?.textContains.orEmpty()) }
     var selectedFilters by remember { mutableStateOf(initialTrigger?.activeContentFilters.orEmpty()) }
     var showAppPicker by remember { mutableStateOf(false) }
-    val canSave = packageName.isNotBlank() || textContains.isNotBlank() || selectedFilters.isNotEmpty()
+    val canSave = selectedPackages.isNotEmpty() || textContains.isNotBlank() || selectedFilters.isNotEmpty()
+    val appDescription =
+        Trigger.NotificationReceived.summarizeApps(selectedPackages, selectedAppNames)
+            ?: stringResource(R.string.diy_notification_trigger_any_app)
+
+    LaunchedEffect(selectedPackages) {
+        val missing = selectedPackages.filterNot { it in appNames }
+        if (missing.isEmpty()) return@LaunchedEffect
+        val pm = context.packageManager
+        val resolved =
+            withContext(Dispatchers.IO) {
+                missing.associateWith { pkg ->
+                    runCatching { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
+                }
+            }
+        appNames = appNames + resolved
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -83,17 +109,16 @@ fun NotificationTriggerSheet(
                 IconToggleItem(
                     iconRes = R.drawable.rounded_apps_24,
                     title = stringResource(R.string.diy_notification_trigger_app),
-                    description = appName.ifBlank { stringResource(R.string.diy_notification_trigger_any_app) },
+                    description = appDescription,
                     showToggle = false,
                     onClick = { showAppPicker = true },
                     trailingContent =
-                        if (packageName.isNotBlank()) {
+                        if (selectedPackages.isNotEmpty()) {
                             {
                                 IconButton(
                                     onClick = {
                                         HapticUtil.performUIHaptic(view)
-                                        packageName = ""
-                                        appName = ""
+                                        selectedPackages = emptyList()
                                     },
                                 ) {
                                     Icon(
@@ -190,10 +215,12 @@ fun NotificationTriggerSheet(
                         HapticUtil.performVirtualKeyHaptic(view)
                         onSave(
                             Trigger.NotificationReceived(
-                                packageName = packageName,
-                                appName = appName,
+                                packageName = selectedPackages.firstOrNull().orEmpty(),
+                                appName = selectedAppNames.firstOrNull().orEmpty(),
                                 textContains = textContains.trim(),
                                 contentFilters = selectedFilters,
+                                packageNames = selectedPackages,
+                                appNames = selectedAppNames,
                             ),
                         )
                     },
@@ -213,12 +240,17 @@ fun NotificationTriggerSheet(
     }
 
     if (showAppPicker) {
-        SingleAppSelectionSheet(
+        AppSelectionSheet(
             onDismissRequest = { showAppPicker = false },
-            onAppSelected = { app ->
-                packageName = app.packageName
-                appName = app.appName
-                showAppPicker = false
+            showInvertSelection = false,
+            onLoadApps = {
+                selectedPackages.map { AppSelection(it, true) }
+            },
+            onSaveApps = { _, selections ->
+                val enabledPackages = selections.filter { it.isEnabled }.map { it.packageName }
+                withContext(Dispatchers.Main) {
+                    selectedPackages = enabledPackages
+                }
             },
         )
     }

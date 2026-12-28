@@ -44,6 +44,7 @@ import coil.compose.AsyncImage
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
+import com.sameerasw.essentials.utils.BiometricHelper
 import java.util.concurrent.Executor
 
 class AppLockActivity : AppCompatActivity() {
@@ -105,13 +106,11 @@ class AppLockActivity : AppCompatActivity() {
             )
 
         promptInfo =
-            BiometricPrompt.PromptInfo
-                .Builder()
-                .setTitle(getString(R.string.feat_app_lock_title))
-                .setSubtitle(getString(R.string.app_lock_unlock_to_access, appLabel))
-                .setAllowedAuthenticators(com.sameerasw.essentials.utils.BiometricHelper.allowedAuthenticators)
-                .setConfirmationRequired(false)
-                .build()
+            BiometricHelper.promptInfo(
+                this,
+                title = getString(R.string.feat_app_lock_title),
+                subtitle = getString(R.string.app_lock_unlock_to_access, appLabel),
+            )
 
         biometricPrompt.authenticate(promptInfo)
     }

@@ -10,20 +10,56 @@
 package com.sameerasw.essentials.utils
 
 import com.sameerasw.essentials.R
+import android.content.Context
 import android.os.Build
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import com.sameerasw.essentials.data.repository.SettingsRepository
 
 object BiometricHelper {
-    val allowedAuthenticators: Int
+    private val biometricAuthenticators: Int
         get() =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                BiometricManager.Authenticators.BIOMETRIC_STRONG
             } else {
-                BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                BiometricManager.Authenticators.BIOMETRIC_WEAK
             }
+
+    fun canUseBiometrics(context: Context): Boolean =
+        BiometricManager.from(context).canAuthenticate(biometricAuthenticators) == BiometricManager.BIOMETRIC_SUCCESS
+
+    // Keeps the screen lock fallback when biometrics can't be used, or there would be no way in
+    private fun isBiometricsOnly(context: Context): Boolean =
+        SettingsRepository(context).getBoolean(SettingsRepository.KEY_BIOMETRICS_ONLY) && canUseBiometrics(context)
+
+    fun allowedAuthenticators(context: Context): Int =
+        if (isBiometricsOnly(context)) {
+            biometricAuthenticators
+        } else {
+            biometricAuthenticators or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+        }
+
+    fun promptInfo(
+        context: Context,
+        title: String,
+        subtitle: String,
+    ): BiometricPrompt.PromptInfo {
+        val authenticators = allowedAuthenticators(context)
+        val builder =
+            BiometricPrompt.PromptInfo
+                .Builder()
+                .setTitle(title)
+                .setSubtitle(subtitle)
+                .setAllowedAuthenticators(authenticators)
+                .setConfirmationRequired(false)
+        // Required without the screen lock option, and not allowed with it
+        if (authenticators and BiometricManager.Authenticators.DEVICE_CREDENTIAL == 0) {
+            builder.setNegativeButtonText(context.getString(R.string.action_cancel))
+        }
+        return builder.build()
+    }
 
     fun showBiometricPrompt(
         activity: FragmentActivity,
@@ -58,15 +94,6 @@ object BiometricHelper {
                 },
             )
 
-        val promptInfo =
-            BiometricPrompt.PromptInfo
-                .Builder()
-                .setTitle(title)
-                .setSubtitle(subtitle)
-                .setAllowedAuthenticators(allowedAuthenticators)
-                .setConfirmationRequired(false)
-                .build()
-
-        biometricPrompt.authenticate(promptInfo)
+        biometricPrompt.authenticate(promptInfo(activity, title, subtitle))
     }
 }

@@ -829,6 +829,7 @@ private fun FeatureSettingsContent(
                                                 listOf(
                                                     "Screen locked security",
                                                     "App lock",
+                                                    "Biometrics only",
                                                     "Shut-Up!",
                                                 ),
                                                 listOf(
@@ -1023,7 +1024,7 @@ private fun FeatureSettingsContent(
                                         onDisabledToggleClick = {
                                             if (child.id.startsWith("Hilight") && !DeviceUtils.isHilightDevice()) {
                                                 Toast.makeText(context, R.string.hilight_not_supported_toast, Toast.LENGTH_SHORT).show()
-                                            } else {
+                                            } else if (!child.onDisabledToggleClick(context)) {
                                                 permissionAwareToggle(true)
                                             }
                                         },

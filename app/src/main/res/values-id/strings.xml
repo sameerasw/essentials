@@ -70,7 +70,7 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="feat_always_on_display_title">Selalu Menampilkan</string>
     <string name="cat_navigation">Navigasi</string>
     <string name="feat_caffeinate_desc">Layar tetap menyala</string>
-    <string name="feat_smart_pixels_title">Pixel pintar </string>
+    <string name="feat_smart_pixels_title">Pixel pintar</string>
     <string name="feat_smart_pixels_desc">Matikan piksel untuk menghemat daya.</string>
     <string name="feat_pocket_mode_desc">Cegah sentuhan yang tidak disengaja saat berada di dalam saku.</string>
     <string name="caffeinate_battery_optimization_title">Abaikan pengoptimalan baterai</string>
@@ -92,7 +92,7 @@ Anda dapat menyesuaikan gaya animasi, warna, dan perilakunya. Fitur ini berfungs
     <string name="feat_screen_off_widget_desc">Widget tak terlihat untuk mematikan layar</string>
     <string name="feat_pixel_searchbar_desc">Atur Essentials sebagai penyedia pencarian default untuk bilah pencarian layar beranda di Pixel Launcher.</string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
-    <string name="show_bluetooth_devices">Perlihatkan perangkat bluetooth</string>
+    <string name="show_bluetooth_devices">Tampilkan perangkat Bluetooth</string>
     <string name="show_bluetooth_devices_summary">Menampilkan level baterai perangkat Bluetooth yang terhubung.</string>
     <string name="widget_background_summary">Tampilkan latar belakang widget</string>
     <string name="perm_write_secure_title">Pengaturan Tulis Aman</string>
@@ -240,7 +240,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="text_snippets_how_to_use">1. Turn on Text Snippets and grant the Accessibility permission so shortcuts can expand in any app.\n\n2. Pick a Trigger Prefix: ; : @@ or a space.\n\n3. Tap the + button to add a snippet. Enter a keyword without spaces and the text it should expand into.\n\n4. Type the prefix followed by the keyword, for example ;brb, to expand it. With the space prefix, type the keyword and press space.\n\nTips: keywords only expand at the start of a word, so URLs and times are left alone. Password fields are always ignored. Some apps do not allow text replacement and will not expand snippets.</string>
     <string name="island_navigation_hide_while_driving_title">Sembunyikan saat mengemudi</string>
     <string name="island_action_open_label">Open Island</string>
-    <string name="tile_accessibility">Accessibility</string>
+    <string name="tile_accessibility">Aksesibilitas</string>
     <string name="tile_accessibility_on">Services on</string>
     <string name="tile_accessibility_off">Services off</string>
     <string name="about_desc_accessibility_tile">Turn off all accessibility services with one tap and bring them back with another.\n\nUseful for apps that refuse to work while accessibility services are enabled.</string>
@@ -337,6 +337,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Stack individual timers</string>
     <string name="island_brief_live_activities_title">Aktivitas langsung</string>
+    <string name="island_brief_charging_assistant_title">Charging Assistant</string>
     <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
     <string name="island_notif_peek_on_landscape_title">Garis sekilas pada mode lanskap </string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
@@ -360,7 +361,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_camera_gap_toggle_title">Jarak antar kamera</string>
     <string name="island_starlink_status_color_title">Status colors</string>
     <string name="island_starlink_offline">Offline</string>
-    <string name="label_toolbar">Kostumisasi toolbar</string>
+    <string name="label_toolbar">Sesuaikan bilah alat</string>
     <string name="toolbar_section_hidden">Sembunyikan dari toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Tampilkan nama tab</string>
@@ -378,30 +379,30 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="modes_active_count">%1$d aktif</string>
     <string name="modes_empty">No modes yet</string>
     <string name="modes_unsupported">Mode perlu Android 15 atau terbaru</string>
-    <string name="action_new_mode">New mode</string>
+    <string name="action_new_mode">Mode baru</string>
     <string name="mode_editor_edit_title">Edit mode</string>
-    <string name="mode_name_hint">Mode name</string>
+    <string name="mode_name_hint">Nama mode</string>
     <string name="mode_system_settings">Open in system settings</string>
-    <string name="mode_section_features">While active</string>
-    <string name="mode_section_freeze">Freeze apps</string>
+    <string name="mode_section_features">Ketika aktif</string>
+    <string name="mode_section_freeze">Bekukan aplikasi</string>
     <string name="mode_feature_mobile_data">Mobile data</string>
     <string name="mode_feature_show_taps">Show taps</string>
-    <string name="mode_link_title">Link a system mode</string>
+    <string name="mode_link_title">Tautkan mode sistem</string>
     <string name="mode_link_none">No system modes left to link</string>
     <string name="mode_unlink">Unlink</string>
     <string name="mode_copy_id">Copy mode ID</string>
     <string name="mode_section_conditions">Turn on automatically</string>
-    <string name="mode_condition_add">Add condition</string>
+    <string name="mode_condition_add">Tambahkan kondisi</string>
     <string name="mode_condition_place">At a location</string>
     <string name="mode_condition_working_location_named">Working at %1$s</string>
     <string name="mode_condition_event_named">During “%1$s”</string>
-    <string name="mode_ask_before_activating">Ask before turning on</string>
+    <string name="mode_ask_before_activating">Tanyakan sebelum menyalakan</string>
     <string name="mode_confirm_title">Turn on %1$s?</string>
     <string name="mode_confirm_decline">Not now</string>
     <string name="mode_exit_trip">Start a trip to</string>
     <string name="mode_exit_trip_empty">No saved destinations yet. Add one in Are we there yet?</string>
-    <string name="mode_trip_on_start">When it starts</string>
-    <string name="mode_trip_on_end">When it ends</string>
+    <string name="mode_trip_on_start">Saat dimulai</string>
+    <string name="mode_trip_on_end">Saat selesai</string>
     <string name="mode_linked_to">Linked to %1$s</string>
     <string name="mode_owned">Essentials mode</string>
     <string name="tab_modes_desc">Turn Essentials and system modes into routines</string>
@@ -414,8 +415,8 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="diy_calendar_title_contains">Event title contains</string>
     <string name="diy_calendar_working_location">Working location only</string>
     <string name="diy_calendar_working_location_name">Location, like Office</string>
-    <string name="toolbar_tab_your_android_desc">Specs and track app updates</string>
-    <string name="toolbar_tab_freeze_no_apps">No apps</string>
+    <string name="toolbar_tab_your_android_desc">Spesifikasi dan lacak pembaruan aplikasi </string>
+    <string name="toolbar_tab_freeze_no_apps">Tidak ada aplikasi yang dipilih</string>
     <string name="tour_toolbar">Long press the toolbar to customize it</string>
     <string name="tour_feature_item">Long press any feature or category to favorite it or learn more</string>
     <string name="tour_search_fab">Search anything in Essentials</string>
@@ -480,7 +481,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_reorder_title">Susun ulang</string>
     <string name="shorten_copy_link">Salin</string>
     <string name="qr_code_title">Kode QR</string>
-    <string name="shorten_root_button">Perpendek</string>
+    <string name="shorten_root_button">Persingkat</string>
     <string name="label_settings">Pengaturan</string>
     <string name="link_preview_show_preview">Tampilkan pratinjau tautan</string>
     <string name="link_preview_show_images">Tampilkan gambar</string>
@@ -510,7 +511,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_max_width_title">Lebar maksimal</string>
     <string name="island_peek_width_title">Peek width</string>
     <string name="duo_camera_size_title">Ukuran kamera</string>
-    <string name="feat_location_reached_title">Apakah kita sudah sampai?</string>
+    <string name="feat_location_reached_title">Apakah kita sudah sampai? </string>
     <string name="app_volume_ignore_focus_title">Ignore audio focus</string>
     <string name="app_volume_focus_ignored_summary">%1$s · Ignores audio focus</string>
     <string name="feat_app_ops_title">App Ops</string>
@@ -601,7 +602,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="duo_outline_title">Outline</string>
     <string name="duo_outline_thickness_title">Outline thickness</string>
     <string name="duo_outline_opacity_title">Outline opacity</string>
-    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="feat_live_updates_desc">Informasi Anda di chip bilah status</string>
     <string name="feat_media_chip_title">Media chip</string>
     <string name="feat_media_chip_desc">Show the app and track in a system chip when media plays</string>
     <string name="about_desc_media_chip">Shows a system chip with the app icon and the track when media starts, changes or resumes. This is a very experimental feature built around a very strict system pop up, so the wording is fixed and it may behave differently across devices and Android versions. Requires Shizuku.</string>
@@ -630,7 +631,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
-    <string name="action_copy_link">Copy link</string>
+    <string name="action_copy_link">Salin tautan</string>
     <string name="action_set_value">Set value</string>
     <string name="face_unlock_button_position_title">Button position</string>
     <string name="duo_outline_color_title">Outline color</string>
@@ -652,7 +653,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_brief_app_search_title">Geser ke bawah pada ringkasan untuk mencari aplikasi</string>
     <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
     <string name="island_brief_app_search_hint">Cari aplikasi</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">Kecepatan gulir teks</string>
     <string name="island_available_when_title">Tersedia saat</string>
     <string name="wear_update_title">Pembaruan aplikasi jam</string>
     <string name="wear_update_action">Perbarui jam</string>
@@ -704,6 +705,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
+    <string name="freeze_hide_from_recents_title">Hide activity from recents</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>
@@ -797,4 +799,149 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="watchface_glow_style_tint">Rona</string>
     <string name="watchface_glow_shape_title">Bentuk cahaya</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
+    <string name="feat_biometrics_only_title">Biometrics only</string>
+    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
+    <string name="btn_import_config">Impor Konfigurasi</string>
+    <string name="btn_export_config">Ekspor Konfigurasi</string>
+    <string name="diy_category_battery_power">Baterai dan Daya</string>
+    <string name="diy_category_system_screen">Sistem dan Layar</string>
+    <string name="diy_category_connectivity">Konektivitas dan Jaringan</string>
+    <string name="diy_category_location">Lokasi</string>
+    <string name="diy_category_time_schedule">Waktu dan Jadwal</string>
+    <string name="diy_select_action">Pilih Aksi</string>
+    <string name="button_remap_add_action">Tambahkan aksi</string>
+    <string name="diy_editor_edit_title">Edit Otomatisasi</string>
+    <string name="diy_type_trigger">Pemicu</string>
+    <string name="diy_type_accessibility_shortcut">Pintasan aksesibilitas</string>
+    <string name="diy_type_action_shortcut">Pintasan aksi</string>
+    <string name="diy_type_app">Aplikasi</string>
+    <string name="diy_action_notification_lighting">Picu lampu notifikasi</string>
+    <string name="diy_type_state">Kondisi</string>
+    <string name="tab_your_android">Android-mu</string>
+    <string name="label_haptics_title">Getaran</string>
+    <string name="label_ripple_animation">Efek animasi riak air</string>
+    <string name="label_motion_blur">Efek blur gerakan</string>
+    <string name="app_color_variant_soft">Halus</string>
+    <string name="app_color_variant_bright">Cerah</string>
+    <string name="app_color_variant_neutral">Netral</string>
+    <string name="bug_report_view_existing_pr">Lihat PR yang ada</string>
+    <string name="freeze_tag_color_picker_label">Pilih warna</string>
+    <string name="freeze_tag_icon_picker_label">Pilih ikon</string>
+    <string name="diy_set_mode_disabled">Dinonaktifkan di Pengaturan</string>
+    <string name="button_remap_power_actions">Aksi kustom</string>
+    <string name="tile_location_reached">Apakah kita sudah sampai? </string>
+    <string name="action_refresh">Segarkan</string>
+    <string name="action_export">Ekspor</string>
+    <string name="action_backup_app_list">Daftar pencadangan aplikasi</string>
+    <string name="instruction_section_diy_title">Otomatisasi DIY</string>
+    <string name="instruction_section_diy_desc">Buat rutinitas kustom yang sesuai dengan penggunaan harianmu.
+• Picu otomatisasi: Buat aturan yang berjalan dibawah aksi tertentu setelah sesuatu terjadi (misal: saat pengisi daya dicabut, picu getaran haptik).
+• Atur otomatisasi: Aturan yang berjalan saat memasuki kondisi tertentu (misal: saat mengisi daya atau rentang waktu).
+• Otomatisasi aplikasi: Secara otomatis atur profil atau membekukan/menghentikan pembekuan tag tertentu saat membuka atau menutup aplikasi tertentu.</string>
+    <string name="instruction_section_about_title">Ini aplikasi apaan anjir?</string>
+    <string name="instruction_section_backup_desc">Amankan dan transfer pengaturan kustom-mu di beberapa perangkat.
+• Ekspor konfigurasi: Buat file backup JSON dari otomatisasi DIY, tag aplikasi, konfigurasi tombol, dan preferensi kustom.
+• Impor konfigurasi: Dengan mudah pulihkan konfigurasi yang sudah diekspor tanpa perlu mengatur ulang semuanya.</string>
+    <string name="instruction_section_freezetags_desc">Rapikan dan bekukan aplikasi latar belakang secara massal dengan tag kustom.
+• Tag kustom: Buat tag kustom dengan warna pilihanmu (misal: Sosial, Game, Kerja).
+• Aturan target: Cegah aplikasi kritis dibekukan dengan menggunakan proteksi pembekuan.
+• Integrasi otomatisasi: Picu pembekuan atau hentikan pembekuan untuk tag tertentu berdasarkan pemicu perangkat, waktu jendela, atau aplikasi yang dibuka.</string>
+    <string name="instruction_section_safe_volume_title">Kenapa harus mematikan peringatan volume aman?</string>
+    <string name="instruction_section_freeze_title">Apa itu pembekukan?</string>
+    <string name="instruction_section_maps_desc">Fitur ini secara otomatis mengaktifkan mode daya menghemat Maps pada perangkat Android yang didukung. Seorang member komunitas menemukan bahwa fitur ini masih bisa digunakan dengan meluncurkan aktivitas maps minMode dengan hak root.
+
+Lalu, Saya mengotomatisasi Tasker untuk memicunya saat layar mati selama sesi navigasi dan dengan begitu barulah bisa mencapai hasil yang sama hanya dengan izin runtime Shizuku.
+
+Ini dikhususkan untuk memasang overlay pada aktivitas navigasi, jadi kamu mungkin melihat pesan umum tentang mode lanskap tidak didukung. Ini tak bisa dihindari oleh aplikasi dan kamu dapat memilih untuk mengabaikannya.</string>
+    <string name="instruction_section_freeze_desc">Jeda dan jauhkan dari distraksi aplikasi saat menghemat baterai dengan mencegah aplikasi berjalan di latar belakang. Berguna untuk aplikasi yang jarang digunakan.
+
+Tidak direkomendasikan untuk layanan komunikasi karena aplikasi tersebut mungkin tidak bisa menampilkan notifikasi kepadamu saat darurat kecuali kamu menghentikan pembekuannya.
+
+Sangat disarankan untuk tidak membekukan aplikasi sistem karena dapat menyebabkan ketidakstabilan sistem. Lanjutkan dengan hati-hati, Kamu sudah diperingatkan.
+
+Terinspirasi oleh Hail &lt;3</string>
+    <string name="instruction_section_security_desc">Tentunya, tidak.
+
+Aplikasi pihak ketiga tidak dapat 100% menganggu interaksi perangkat pada umumnya dan kunci aplikasi hanya overlay diatas aplikasi terpilih untuk mencegah interaksi. Ada banyak cara untuk melewatinya dan ini tidak aman dari pembodohan.
+
+Sama halnya dengan fitur keamanan layar terkunci yang mendeteksi seseorang mencoba berinteraksi dengan tombol jaringan untuk alasan tertentu masih dapat diakses siapapun di Pixel. Jadi jika mereka mecoba cukup keras mereka mungkin masih bisa mengubahnya dan terlebih lagi jika kamu menambahkan tombol mode pesawat, aplikasi ini tidak dapat mencegah interaksinya.
+
+Fitur ini dibuat sebagai eksperimen untuk penggunaan ringan dan tidak direkomendasikan sebagai solusi untuk keamanan dan privasi.
+
+Alternatif keamanan:
+- Kunci aplikasi: Ruang Pribadi dan Folder aman pada Pixel dan Samsung
+- Mencegah akses internet: Pastikan proteksi pencurian dan temukan perangkat saya aktif. Kamu mungkin ingin melihat GrapheneOS.</string>
+    <string name="instruction_section_flashlight_desc">Hanya perangkat tertentu yang punya dukungan hardward dan software untuk mengatur intensitas senter.
+
+Versi minimal yang diperlukan adalah Android 13 (SDK33). Kontrol senter hanya mendukung versi HAL 3.8 atau yang lebih tinggi, diantara perangkat yang didukung, salah satunya yang terbaru (Contohnya, Pixel 6/7, Samsung S23, dll)
+
+polodarb/Flashlight-Tiramisu</string>
+    <string name="instruction_section_notification_snoozing_title">Bagaimana cara menggunakan penunda notifikasi?</string>
+    <string name="email_label">Surel</string>
+    <string name="instruction_section_about_desc">Pertanyaan yang bagus,
+
+Saya selalu ingin memaksimalkan potensi perangkat saya, mengingat saya sudah menjadi pengguna root sejak pertama kali memiliki perangkat Project Treble. Saya juga sangat menyukai aplikasi Tasker yang luar biasa andal dalam urusan otomatisasi serta memanfaatkan setiap API dan fitur internal Android yang ada.
+
+Saat ini saya sudah tidak lagi menggunakan root dan kembali ke pengalaman stock Android beta, namun tetap ingin memaksimalkan apa pun yang bisa dilakukan dengan hak akses yang tersedia. Jadi, sekalian saja saya bagikan. Bermodalkan pengetahuan dasar di Kotlin Jetpack, ditambah bantuan berbagai alat riset dan dukungan komunitas yang hebat, saya membangun aplikasi all-in-one yang mencakup semua fitur yang saya inginkan di Android dengan izin yang ada. Dan inilah hasilnya.
+
+Permintaan fitur sangat dipersilakan. Saya akan mempertimbangkannya dan melihat apakah hal tersebut bisa diwujudkan dengan izin yang tersedia serta kemampuan saya. Di zaman sekarang, tidak ada yang tidak mungkin. :)
+
+Mengapa tidak ada di Play Store?
+Saya tidak ingin mengambil risiko akun Developer saya diblokir karena izin dan API internal yang sangat sensitif yang digunakan di aplikasi ini. Namun, melihat arah perkembangan sideloading di Android saat ini, mari kita lihat bagaimana langkah selanjutnya nanti. Saya sangat memahami kekhawatiran terkait risiko keamanan dari aplikasi hasil sideload. Mumpung sedang membahas ini, silakan cek juga aplikasi saya yang lain, AirSync, jika Anda pengguna Mac + Android. *promosi sedikit*
+
+Selamat menikmati, dan tetaplah berkarya! (っ◕‿◕)っ</string>
+    <string name="instruction_section_button_desc">Beberapa OEM membatasi kemampuan layanan aksesibilitas setelah layar mati tapi mungkin masih bekerja saat AOD menyala.
+
+Alternatifnya, kamu akan membutuhkan izin Shizuku dan mengaktifkan \"gunakan Shizuku\" di bagian atur tombol yang akan mengidentifikasi dan mendengarkan input hardware. Ini tidak menjamin dapat bekerja pada semua perangkat dan diperlukan pengujian.
+
+Walaupun aktif, metode Shizuku hanya akan digunakan saat diperlukan. Jika tidak, ini akan kembali beralih ke aksesibilitas yang menangani pencegahan input saat tekan lama.</string>
+    <string name="instruction_section_lighting_desc">Tergantung OEM. Contohnya OneUI tidak mengizinkan overlay diatas AOD dan hal ini mencegah efek cahaya ditampilkan. Alternatifnya kamu bisa menggunakan ambient display.</string>
+    <string name="instruction_section_battery_saver_desc">Pengaturan ini langsung menimpa aturan internal hemat daya Android (tepatnya pada properti pengaturan global: battery_saver_constants).
+
+Ketika Android mengaktifkan mode hemat daya, Android membaca nilai ini untuk menentukan fitur mana yang harus dibatasi (seperti membatasi kecerahan layar, mematikan AOD, membatasi akses GPS, atau membuat aplikasi tidur).
+
+Jika kamu mengubah nilai ini, aturan hemat daya akan aktif saat kamu mengaktifkan mode hemat daya. Kamu bisa menghapusnya kapan saja dengan menekan tombol dibawah. Izin WRITE_SECURE_SETTINGS diperlukan untuk menulis nilai-nilai tersebut.</string>
+    <string name="instruction_section_shizuku_desc">Shizuku adalah alat yang memungkinkan user untuk menggunakan API sistem secara langsung lewat ADB atau root. Ini diperlukan untuk beberapa fitur seperti mode Maps min, juga pembekuan aplikasi. Dan akan dipandu dengan memberi izin seperti WRITE_SECURE_SETTINGS. 
+
+Namun, versi Play Store dari Shizuku mungkin lawas dan tidak dapat digunakan pada versi Android terbaru, oleh sebab itu, gunakan versi terbaru dari halaman GitHub atau fork terbarunya.</string>
+    <string name="tile_sound_mode">Mode Suara</string>
+    <string name="tile_notification_lighting">Cahaya Notifikasi</string>
+    <string name="tile_haptics">Getaran</string>
+    <string name="tile_restart_systemui">Mulai Ulang SystemUI</string>
+    <string name="tile_default_launcher">Peluncur Beranda Bawaan</string>
+    <string name="tile_scale_animations">Mode Sarung Tangan</string>
+    <string name="tile_lock">Kunci</string>
+    <string name="tile_locked_security">Keamanan Terkunci</string>
+    <string name="qs_tiles_widget_name">Ubin Favorit</string>
+    <string name="qs_tiles_widget_empty_state">Belum ada ubin favorit yang disematkan. Belum ada ubin yang disematkan. Tekan lama untuk menyematkan beberapa!! </string>
+    <string name="about_desc_quick_settings_tiles">Tambahkan ubin khusus ke panel Pengaturan Cepat Anda.
+
+Tekan lama salah satu ubin untuk mempelajari fungsinya.</string>
+    <string name="qs_tiles_long_press_add">Tekan lama untuk menambahkan</string>
+    <string name="qs_tiles_long_press_info">Tekan lama ubin untuk mengetahui apa fungsinya</string>
+    <string name="tile_adaptive_brightness">Kecerahan Adaptif</string>
+    <string name="tile_dynamic_night_light">Cahaya Malam Dinamis</string>
+    <string name="tile_heads_up_notifications">Pemberitahuan Penting</string>
+    <string name="tile_app_freezing">Pembekuan Aplikasi</string>
+    <string name="feat_shut_up_title">DIAM! </string>
+    <string name="feat_batteries_desc">Pantau level baterai perangkat Anda</string>
+    <string name="batteries_notification_title">Notifikasi baterai</string>
+    <string name="battery_show_percentage_title">Tampilkan persentase</string>
+    <string name="bt_device_icons_title">Urutan dan ikon</string>
+    <string name="limit_max_devices_summary">Sesuaikan jumlah maksimum perangkat yang terlihat di widget</string>
+    <string name="bt_order_separator">Entri di bawah ini disembunyikan</string>
+    <string name="about_desc_batteries">Pantau level baterai semua perangkat Anda yang terhubung.
+
+Lihat status baterai headphone Bluetooth, jam tangan, dan aksesori lainnya di satu tempat. Hubungkan dengan aplikasi AirSync untuk menampilkan status baterai Anda. </string>
+    <string name="label_defer_keyvalue_backup">Tunda Pencadangan Key-Value</string>
+    <string name="desc_defer_keyvalue_backup">Tunda pencadangan key-value.</string>
+    <string name="label_soundtrigger_mode">Mode Pemicu Suara</string>
+    <string name="desc_soundtrigger_mode">Batasi deteksi kata kunci asisten (misalnya, \"Ok Google\").</string>
+    <string name="label_location_mode">GPS/Mode Lokasi</string>
+    <string name="feat_text_snippets_title">Cuplikan Teks</string>
+    <string name="feat_text_snippets_desc">Perluas teks</string>
+    <string name="feat_back_gesture_title">Gesture kembali</string>
+    <string name="feat_back_gesture_desc">Lebar tepi dan gestur kembali per aplikasi</string>
+    <string name="action_preview_web">Pratinjau</string>
 </resources>

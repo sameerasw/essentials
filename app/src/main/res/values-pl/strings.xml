@@ -17,7 +17,7 @@
     <string name="check_pre_releases_label">Sprawdź wersje beta </string>
     <string name="check_pre_releases_desc">Mogą być niestabilne </string>
     <string name="label_default_tab">Domyślna karta </string>
-    <string name="label_toolbar">Customize toolbar</string>
+    <string name="label_toolbar">Edytuj pasek narzędzi</string>
     <string name="toolbar_section_hidden">Hidden from toolbar</string>
     <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Essentials tab.</string>
     <string name="toolbar_show_tab_names">Show tab names</string>
@@ -94,7 +94,7 @@
     <string name="flashlight_options_desc">Dostosuj zanikanie i inne ustawienia</string>
     <string name="setting_pitch_black_theme_title">Czarny motyw</string>
     <string name="setting_app_color_title">App color</string>
-    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="setting_use_system_font_title">Użyj czcionki systemowej</string>
     <string name="app_color_variant_soft">Soft</string>
     <string name="app_color_variant_bright">Bright</string>
     <string name="app_color_variant_neutral">Neutral</string>
@@ -484,6 +484,9 @@
     <string name="feat_screen_locked_security_title">Ekran blokady</string>
     <string name="feat_app_lock_title">Blokada aplikacji</string>
     <string name="feat_app_lock_desc">Zablokuj aplikacje za pomocą danych biometrycznych</string>
+    <string name="feat_biometrics_only_title">Biometrics only</string>
+    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
     <string name="app_lock_auto_lock_delay_title">Opóźnienie automatycznego blokowania</string>
     <string name="app_lock_auto_lock_delay_desc">Po opuszczeniu aplikacji</string>
     <string name="app_lock_auto_lock_delay_none">None</string>
@@ -1404,7 +1407,7 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <!-- Empty State Actions -->
     <string name="msg_no_apps_frozen">No apps selected to freeze.</string>
     <string name="action_get_started">Get Started</string>
-    <string name="action_new_automation">New Automation</string>
+    <string name="action_new_automation">Nowa Automatyzacja</string>
     <string name="action_add_repository">Dodaj repozytorium</string>
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Describe the issue or provide feedback…</string>
@@ -1673,7 +1676,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="setting_location_reached_full_screen_alarm_title">Pełnoekranowy alarm</string>
     <string name="setting_location_reached_full_screen_alarm_desc">Odtwórz dźwięk alarmu i pokaż pełnoekranowy alert gdy dotrzesz na miejsce</string>
     <string name="label_motion_blur_amount">Ilość</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">Prędkość przewijania tekstu</string>
     <string name="haptic_mode_stronger">Mocniejsze</string>
     <string name="label_ui_design">UI design</string>
     <string name="ui_design_expressive">Material Expressive</string>
@@ -1948,6 +1951,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Stack individual timers</string>
     <string name="island_brief_live_activities_title">Live activities</string>
+    <string name="island_brief_charging_assistant_title">Charging Assistant</string>
     <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
     <string name="island_notif_peek_on_landscape_title">Line peek on landscape</string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
@@ -2045,7 +2049,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="island_lock_mode_unlocked_keyguard">Odblokowany na ekranie blokady</string>
     <string name="island_device_state_unlocked">Odblokowane</string>
     <string name="island_device_state_desc">Pokazuj stan blokady urządzenia</string>
-    <string name="settings_permissions_all">Wszystkie permisje</string>
+    <string name="settings_permissions_all">Wszystkie uprawnienia</string>
     <string name="perm_install_packages_title">Instaluj nieznane aplikacje</string>
     <string name="perm_install_packages_desc">Wymagane, aby automatycznie pobierać i instalować aktualizacje aplikacji.</string>
     <string name="setting_force_flashlight_controls_title">Wymuszaj uruchamianie kontroli latarki</string>
@@ -2160,6 +2164,7 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
+    <string name="freeze_hide_from_recents_title">Hide activity from recents</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>
@@ -2234,4 +2239,6 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="settings_section_permissions">Uprawnienia</string>
+    <string name="diy_no_automations">Brak automatyzacji</string>
 </resources>

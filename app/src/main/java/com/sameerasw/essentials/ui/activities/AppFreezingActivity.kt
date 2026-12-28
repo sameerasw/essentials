@@ -9,6 +9,8 @@
 
 package com.sameerasw.essentials.ui.activities
 
+import android.app.ActivityManager
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -72,6 +74,7 @@ import com.sameerasw.essentials.ui.modifiers.AppRipple
 import com.sameerasw.essentials.ui.modifiers.BlurDirection
 import com.sameerasw.essentials.ui.modifiers.liquidRipple
 import com.sameerasw.essentials.ui.modifiers.progressiveBlur
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.ui.state.LocalMenuStateManager
 import com.sameerasw.essentials.ui.state.MenuStateManager
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
@@ -79,6 +82,28 @@ import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
 class AppFreezingActivity : ComponentActivity() {
+    companion object {
+        private const val LAUNCHER_ALIAS = "com.sameerasw.essentials.AppFreezingLauncher"
+
+        fun applyRecentsVisibility(context: Context) {
+            val hide = SettingsRepository(context).getBoolean(SettingsRepository.KEY_FREEZE_HIDE_FROM_RECENTS)
+            val names = setOf(AppFreezingActivity::class.java.name, LAUNCHER_ALIAS)
+            runCatching {
+                context
+                    .getSystemService(ActivityManager::class.java)
+                    .appTasks
+                    .filter { it.taskInfo?.baseIntent?.component?.className in names }
+                    .forEach { it.setExcludeFromRecents(hide) }
+            }
+        }
+    }
+
+    // The task keeps the flags of its last launch, so this is set again every time
+    override fun onStart() {
+        super.onStart()
+        applyRecentsVisibility(this)
+    }
+
     @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         WindowCompat.setDecorFitsSystemWindows(window, false)

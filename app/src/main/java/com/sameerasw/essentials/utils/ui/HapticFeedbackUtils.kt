@@ -26,6 +26,7 @@ import com.sameerasw.essentials.domain.HapticFeedbackType
 fun performHapticFeedback(
     vibrator: Vibrator,
     feedbackType: HapticFeedbackType,
+    isCall: Boolean = false,
 ) {
     if (!HapticUtil.isAppHapticsEnabled.value) return
     if (!vibrator.hasVibrator()) return
@@ -40,10 +41,10 @@ fun performHapticFeedback(
                 val effect = VibrationEffect.startComposition()
                     .addPrimitive(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, HapticUtil.boost(0.5f))
                     .composeBoosted(vibrator)
-                vibrateWithTouchAttributes(vibrator, effect)
+                vibrateWithAttributes(vibrator, effect, isCall)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val effect = VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK)
-                vibrateWithTouchAttributes(vibrator, effect)
+                vibrateWithAttributes(vibrator, effect, isCall)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val effect = VibrationEffect.createOneShot(10, 80)
                 vibrator.vibrate(effect)
@@ -57,10 +58,10 @@ fun performHapticFeedback(
                 val effect = VibrationEffect.startComposition()
                     .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, HapticUtil.boost(1.0f))
                     .composeBoosted(vibrator)
-                vibrateWithTouchAttributes(vibrator, effect)
+                vibrateWithAttributes(vibrator, effect, isCall)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val effect = VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK)
-                vibrateWithTouchAttributes(vibrator, effect)
+                vibrateWithAttributes(vibrator, effect, isCall)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val effect = VibrationEffect.createOneShot(12, 160)
                 vibrator.vibrate(effect)
@@ -74,10 +75,10 @@ fun performHapticFeedback(
                 val effect = VibrationEffect.startComposition()
                     .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, HapticUtil.boost(1.0f))
                     .composeBoosted(vibrator)
-                vibrateWithTouchAttributes(vibrator, effect)
+                vibrateWithAttributes(vibrator, effect, isCall)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val effect = VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK)
-                vibrateWithTouchAttributes(vibrator, effect)
+                vibrateWithAttributes(vibrator, effect, isCall)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val effect = VibrationEffect.createOneShot(20, 220)
                 vibrator.vibrate(effect)
@@ -92,10 +93,10 @@ fun performHapticFeedback(
                     .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, HapticUtil.boost(0.7f))
                     .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, HapticUtil.boost(1.0f), 60)
                     .composeBoosted(vibrator)
-                vibrateWithTouchAttributes(vibrator, effect)
+                vibrateWithAttributes(vibrator, effect, isCall)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val effect = VibrationEffect.createPredefined(VibrationEffect.EFFECT_DOUBLE_CLICK)
-                vibrateWithTouchAttributes(vibrator, effect)
+                vibrateWithAttributes(vibrator, effect, isCall)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val pattern = longArrayOf(0, 20, 50, 25)
                 val amplitudes = intArrayOf(0, 160, 0, 220)
@@ -107,15 +108,15 @@ fun performHapticFeedback(
 }
 
 @Suppress("DEPRECATION")
-private fun vibrateWithTouchAttributes(vibrator: Vibrator, effect: VibrationEffect) {
+private fun vibrateWithAttributes(vibrator: Vibrator, effect: VibrationEffect, isCall: Boolean) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         val attrs = VibrationAttributes.Builder()
-            .setUsage(VibrationAttributes.USAGE_TOUCH)
+            .setUsage(if (isCall) VibrationAttributes.USAGE_HARDWARE_FEEDBACK else VibrationAttributes.USAGE_TOUCH)
             .build()
         vibrator.vibrate(effect, attrs)
     } else {
         val attrs = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+            .setUsage(if (isCall) AudioAttributes.USAGE_NOTIFICATION else AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
             .build()
         vibrator.vibrate(effect, attrs)
     }

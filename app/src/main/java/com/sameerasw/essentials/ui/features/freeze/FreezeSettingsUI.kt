@@ -339,6 +339,16 @@ fun FreezeSettingsUI(
             )
 
             IconToggleItem(
+                iconRes = R.drawable.rounded_visibility_off_24,
+                title = stringResource(R.string.freeze_hide_from_recents_title),
+                isChecked = viewModel.isFreezeHideFromRecentsEnabled.value,
+                onCheckedChange = { enabled ->
+                    viewModel.setFreezeHideFromRecents(enabled, context)
+                },
+                modifier = Modifier.highlight("freeze_hide_from_recents_title", highlightKey),
+            )
+
+            IconToggleItem(
                 iconRes = R.drawable.rounded_history_24,
                 title = stringResource(R.string.freeze_save_last_selection_title),
                 subtitle = stringResource(R.string.freeze_save_last_selection_desc),

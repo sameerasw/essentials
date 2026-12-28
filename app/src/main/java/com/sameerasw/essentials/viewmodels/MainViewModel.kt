@@ -94,6 +94,7 @@ import com.sameerasw.essentials.services.receivers.SecurityDeviceAdminReceiver
 import com.sameerasw.essentials.services.receivers.SecurityReceiver
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.ui.activities.PixelSearchbarTapActivity
+import com.sameerasw.essentials.ui.activities.AppFreezingActivity
 import com.sameerasw.essentials.utils.AppIconUtil
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.DeviceUtils
@@ -389,6 +390,7 @@ class MainViewModel : ViewModel() {
     val dash = DashSettings { settingsRepository }
     val skipPersistentNotifications = mutableStateOf(false)
     val isAppLockEnabled = mutableStateOf(false)
+    val isBiometricsOnlyEnabled = mutableStateOf(false)
     val appLockAutoLockDelayIndex = mutableIntStateOf(0)
     val consciousGate = ConsciousGateSettings { settingsRepository }
     val isUseUsageAccess = mutableStateOf(false)
@@ -401,6 +403,7 @@ class MainViewModel : ViewModel() {
     val isFreezeDontFreezeActiveAppsEnabled = mutableStateOf(false)
     val freezeMode = mutableIntStateOf(0)
     val isFreezeShowInLauncherEnabled = mutableStateOf(true)
+    val isFreezeHideFromRecentsEnabled = mutableStateOf(false)
     val freezeTags = mutableStateOf<List<com.sameerasw.essentials.domain.model.AppTag>>(emptyList())
     val freezeAppTagMap = mutableStateOf<Map<String, List<String>>>(emptyMap())
     val isFreezeTagColorCodedEnabled = mutableStateOf(false)
@@ -755,6 +758,9 @@ class MainViewModel : ViewModel() {
                         appContext?.let { updateAppDetectionService(it) }
                     }
 
+                    SettingsRepository.KEY_BIOMETRICS_ONLY ->
+                        isBiometricsOnlyEnabled.value = settingsRepository.getBoolean(key)
+
                     SettingsRepository.KEY_USE_USAGE_ACCESS -> {
                         isUseUsageAccess.value = settingsRepository.getBoolean(key)
                         appContext?.let { updateAppDetectionService(it) }
@@ -779,6 +785,10 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_FREEZE_MODE -> {
                         freezeMode.intValue = settingsRepository.getFreezeMode()
+                    }
+
+                    SettingsRepository.KEY_FREEZE_HIDE_FROM_RECENTS -> {
+                        isFreezeHideFromRecentsEnabled.value = settingsRepository.getBoolean(key)
                     }
 
                     SettingsRepository.KEY_FREEZE_SHOW_IN_LAUNCHER -> {
@@ -2185,6 +2195,8 @@ class MainViewModel : ViewModel() {
             settingsRepository.getLong(SettingsRepository.KEY_LAST_UPDATE_CHECK_TIME)
         isAppLockEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_APP_LOCK_ENABLED)
+        isBiometricsOnlyEnabled.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_BIOMETRICS_ONLY, false)
         appLockAutoLockDelayIndex.intValue =
             settingsRepository.getInt(SettingsRepository.KEY_APP_LOCK_AUTO_LOCK_DELAY_INDEX, 0)
         consciousGate.load(context)
@@ -2197,6 +2209,8 @@ class MainViewModel : ViewModel() {
         freezeAutoExcludedApps.value = settingsRepository.getFreezeAutoExcludedApps()
         isFreezeShowInLauncherEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_SHOW_IN_LAUNCHER, true)
+        isFreezeHideFromRecentsEnabled.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_HIDE_FROM_RECENTS)
         freezeTags.value = settingsRepository.getFreezeTags()
         freezeAppTagMap.value = settingsRepository.getFreezeAppTagMap()
         isFreezeSaveLastSelection.value =
@@ -5219,6 +5233,11 @@ class MainViewModel : ViewModel() {
         updateAppDetectionService(context)
     }
 
+    fun setBiometricsOnlyEnabled(enabled: Boolean) {
+        isBiometricsOnlyEnabled.value = enabled
+        settingsRepository.putBoolean(SettingsRepository.KEY_BIOMETRICS_ONLY, enabled)
+    }
+
     /**
      * Executes the set app lock auto lock delay index operation.
      *
@@ -7115,6 +7134,15 @@ class MainViewModel : ViewModel() {
     fun setFreezeSelectedTag(tagId: String?) {
         freezeSelectedTagId.value = tagId
         if (isFreezeSaveLastSelection.value) settingsRepository.putString(SettingsRepository.KEY_FREEZE_SELECTED_TAG, tagId.orEmpty())
+    }
+
+    fun setFreezeHideFromRecents(
+        enabled: Boolean,
+        context: Context,
+    ) {
+        isFreezeHideFromRecentsEnabled.value = enabled
+        settingsRepository.putBoolean(SettingsRepository.KEY_FREEZE_HIDE_FROM_RECENTS, enabled)
+        AppFreezingActivity.applyRecentsVisibility(context)
     }
 
     fun setFreezeSaveLastSelection(enabled: Boolean) {

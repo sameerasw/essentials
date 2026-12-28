@@ -489,6 +489,9 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="feat_screen_locked_security_title">Seguridad con la pantalla bloqueada</string>
     <string name="feat_app_lock_title">Bloqueo de aplicaciones</string>
     <string name="feat_app_lock_desc">Proteger aplicaciones con biometría</string>
+    <string name="feat_biometrics_only_title">Biometrics only</string>
+    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
     <string name="app_lock_auto_lock_delay_title">Retraso del bloqueo automático</string>
     <string name="app_lock_auto_lock_delay_desc">Después de salir de la aplicación</string>
     <string name="app_lock_auto_lock_delay_none">Ninguno</string>
@@ -1977,7 +1980,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_border_outline_hide_expanded_title">Ocultar al Expandir</string>
     <string name="island_border_outline_hide_expanded_desc">Solo delinear la isla compacta y de vista previa</string>
     <string name="island_border_outline_desc">Muestra una línea alrededor de la isla</string>
-    <string name="island_pulse_shadow_spread_title">Ondas de Brillo</string>
+    <string name="island_pulse_shadow_spread_title">Suavidad</string>
     <string name="island_pulse_shadow_duration_title">Duración de la Animación</string>
     <string name="island_max_items_title">Número máximo de elementos a mostrar</string>
     <string name="island_sound_mode_keep_icon_title">Muestra el Icono</string>
@@ -2345,6 +2348,7 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="diy_paste_action_empty">No copied action to paste</string>
     <string name="island_timers_stack_title">Apilar temporizadores individuales</string>
     <string name="island_brief_live_activities_title">Live activities</string>
+    <string name="island_brief_charging_assistant_title">Charging Assistant</string>
     <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
     <string name="island_notif_peek_on_landscape_title">Line peek on landscape</string>
     <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded card lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
@@ -2382,7 +2386,7 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="hilight_hint">Los efectos se pausan por si solos después de la duración elegida, mayor a 30 segundos. Mientras que un efecto este ejecutándose, los efectos Hilight propios de Pixel como llamadas y de Gémini son pausados. </string>
     <string name="feat_hilight_progress_desc">Mostrar el progreso de descarga y actualización en vivo en los LEDs</string>
     <string name="feat_aod_wallpaper_disable_on_dnd">Desactivar en modo No Molestar</string>
-    <string name="feat_aod_wallpaper_opacity">Opacidad </string>
+    <string name="feat_aod_wallpaper_opacity">Opacidad:</string>
     <string name="feat_aod_wallpaper_vignette">Viñeta</string>
     <string name="feat_aod_wallpaper_black_threshold">Umbral de negro</string>
     <string name="feat_aod_wallpaper_timeout">Tiempo de espera del fondo de pantalla</string>
@@ -2408,7 +2412,7 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="island_notif_condensed_info_title">Estilo de muestra</string>
     <string name="island_notif_section_in_island">En la Isla</string>
     <string name="island_catch_up_timeout_title">Duración de la pausa</string>
-    <string name="island_pulse_shadow_offset_y_title">Desplazamiento vertical</string>
+    <string name="island_pulse_shadow_offset_y_title">Desplazamiento  vertical</string>
     <string name="island_otp_timeout_title">Mostrar códigos por</string>
     <string name="island_notif_section_lock_screen">Pantalla de bloqueo</string>
     <string name="duo_media_skip_apps_title">Seleccionar apps para saltar</string>
@@ -2698,6 +2702,7 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
+    <string name="freeze_hide_from_recents_title">Hide activity from recents</string>
     <string name="freeze_save_last_selection_title">Save last selection</string>
     <string name="freeze_save_last_selection_desc">Keep last used sort and filters in freeze apps</string>
     <string name="island_live_order_title">Ordering</string>
@@ -2706,17 +2711,17 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
     <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
     <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
-    <string name="island_shadow_title">Island shadow</string>
+    <string name="island_shadow_title">Sombra de la isla</string>
     <string name="island_shadow_blur_title">Blur</string>
     <string name="island_shadow_spread_title">Spread</string>
     <string name="island_shadow_offset_y_title">Vertical offset</string>
     <string name="island_shadow_opacity_title">Opacity</string>
-    <string name="island_shadow_dynamic_title">Use accent color</string>
-    <string name="island_shadow_when_title">Show shadow</string>
+    <string name="island_shadow_dynamic_title">Usar color de acento</string>
+    <string name="island_shadow_when_title">Mostrar sombra</string>
     <string name="island_shadow_when_always">Always</string>
     <string name="island_shadow_when_compact">Compact</string>
     <string name="island_shadow_when_expanded">Expanded</string>
-    <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+    <string name="island_shadow_invert_dark_title">Invertir con el tema oscuro</string>
     <string name="btn_wallpaper_both">Ambos</string>
     <string name="island_brief_sections_title">Secciones</string>
     <string name="island_brief_section_cards">Tarjetas de complementos</string>
