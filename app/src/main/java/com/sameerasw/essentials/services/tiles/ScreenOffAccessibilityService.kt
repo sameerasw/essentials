@@ -61,6 +61,7 @@ import com.sameerasw.essentials.services.handlers.ScreenshotAutoCleanHandler
 import com.sameerasw.essentials.services.handlers.ScreenshotShareCleanupHandler
 import com.sameerasw.essentials.services.handlers.AppVolumeOverlayHandler
 import com.sameerasw.essentials.services.handlers.StatusBarIconHandler
+import com.sameerasw.essentials.utils.StatusBarManager
 import com.sameerasw.essentials.services.handlers.LockscreenShortcutsHandler
 import com.sameerasw.essentials.services.handlers.StatusGlanceHandler
 import com.sameerasw.essentials.services.handlers.VolumeStepsHandler
@@ -939,8 +940,12 @@ class ScreenOffAccessibilityService :
             islandOverlayHandler?.setShadeExpanded(shadeExpanded)
             duoOverlayHandler?.setShadeExpanded(shadeExpanded)
             if (shadeExpandedNow != shadeExpanded) {
+                val wasExpanded = shadeExpandedNow
                 shadeExpandedNow = shadeExpanded
                 updateOmniOverlay()
+                if (wasExpanded && !shadeExpanded) {
+                    StatusBarManager.reassertOnShadeCollapse(this@ScreenOffAccessibilityService)
+                }
             }
             buttonRemapHandler.isVolumeDialogVisible = volumeDialogVisible
             appVolumeOverlayHandler.onWindowsChanged()
