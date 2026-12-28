@@ -151,7 +151,7 @@ private fun authenticate(
 ) {
     val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<FragmentActivity>().firstOrNull()
     val canAuthenticate =
-        BiometricManager.from(context).canAuthenticate(BiometricHelper.allowedAuthenticators) == BiometricManager.BIOMETRIC_SUCCESS
+        BiometricManager.from(context).canAuthenticate(BiometricHelper.allowedAuthenticators(context)) == BiometricManager.BIOMETRIC_SUCCESS
     if (activity == null || !canAuthenticate) {
         onSuccess()
     } else {
