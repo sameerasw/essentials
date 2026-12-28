@@ -59,17 +59,17 @@ class CallVibrationReceiver : BroadcastReceiver() {
             TelephonyManager.CALL_STATE_OFFHOOK -> {
                 if (lastState == TelephonyManager.CALL_STATE_RINGING) {
                     // Incoming call answered
-                    HapticUtil.performHapticForService(context, HapticFeedbackType.TICK)
+                    HapticUtil.performHapticForService(context, HapticFeedbackType.TICK, isCall = true)
                 } else if (lastState == TelephonyManager.CALL_STATE_IDLE) {
                     // Outgoing call started (dialing)
                     isOutgoing = true
-                    HapticUtil.performHapticForService(context, HapticFeedbackType.TICK)
+                    HapticUtil.performHapticForService(context, HapticFeedbackType.TICK, isCall = true)
                 }
             }
 
             TelephonyManager.CALL_STATE_IDLE -> {
                 // Call ended or declined
-                HapticUtil.performHapticForService(context, HapticFeedbackType.DOUBLE)
+                HapticUtil.performHapticForService(context, HapticFeedbackType.DOUBLE, isCall = true)
                 isOutgoing = false
             }
         }

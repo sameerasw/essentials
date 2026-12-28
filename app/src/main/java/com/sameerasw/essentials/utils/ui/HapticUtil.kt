@@ -214,10 +214,11 @@ object HapticUtil {
     fun performHapticForService(
         context: Context,
         type: HapticFeedbackType = HapticFeedbackType.SUBTLE,
+        isCall: Boolean = false,
     ) {
         if (!isAppHapticsEnabled.value) return
         val vibrator = getVibrator(context)
-        performHapticFeedback(vibrator, type)
+        performHapticFeedback(vibrator, type, isCall)
     }
 
     // Each call overlaps the last, so updates change the strength without leaving gaps

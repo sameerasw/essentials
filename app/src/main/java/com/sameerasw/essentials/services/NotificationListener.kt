@@ -26,6 +26,7 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import android.service.notification.StatusBarNotification
+import android.telecom.TelecomManager
 import android.util.Log
 import androidx.annotation.RequiresApi
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -1151,11 +1152,11 @@ class NotificationListener : IslandNotificationListener() {
             val pkg = sbn.packageName
             val isDialer =
                 pkg.contains("dialer") ||
+                    pkg.contains("incallui") ||
                     pkg.contains("telecom") ||
                     pkg.contains("phone") ||
-                    pkg.contains(
-                        "miui.voiceassist",
-                    )
+                    pkg.contains("miui.voiceassist") ||
+                    pkg == getSystemService(TelecomManager::class.java)?.defaultDialerPackage
             if (!isDialer) return
 
             val isOngoing = (notification.flags and Notification.FLAG_ONGOING_EVENT) != 0
@@ -1171,6 +1172,7 @@ class NotificationListener : IslandNotificationListener() {
                     HapticUtil.performHapticForService(
                         applicationContext,
                         HapticFeedbackType.DOUBLE,
+                        isCall = true,
                     )
                     lastCallVibrateTime[sbn.key] = now
                     Log.d(
