@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Congelar aplicativos automaticamente</string>
     <string name="freeze_automation_hint">Congele aplicativos selecionados quando o dispositivo for bloqueado. Escolha um atraso para evitar o congelamento de aplicativos se você desbloquear a tela logo após desligá-la.</string>
     <string name="freeze_warning">O congelamento de aplicativos do sistema pode ser perigoso e causar comportamento inesperado.</string>
+    <string name="freeze_system_apps_excluded_hint">Os aplicativos do sistema estão excluídos. Ative \"Recursos não compatíveis/restritos\" nas configurações.</string>
     <string name="action_enable_in_settings">Ativar nas configurações</string>
     <string name="freeze_dont_freeze_active_apps_title">Não congele aplicativos ativos</string>
     <string name="perm_usage_stats_title">Estatísticas de uso</string>
@@ -1552,7 +1553,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="whats_new_apps_desc">The Apps tab is now fully integrated into the Your Android feature, making it easier to manage all your app updates in one cohesive hub.</string>
     <string name="feat_daily_wallpaper_title">Papéis de parede</string>
     <string name="feat_daily_wallpaper_desc">Papéis de parede selecionados diariamente</string>
-    <string name="feat_watch_controls_title">Personalizar</string>
+    <string name="feat_watch_controls_title">Controles do relógio</string>
     <string name="feat_watch_controls_desc">Personalize os controles do app WearOS</string>
     <string name="feat_sync_sound_mode_title">Sincronizar modo de som</string>
     <string name="feat_sync_sound_mode_desc">Sincronizar automaticamente com o relógio</string>
@@ -1575,7 +1576,8 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="settings_translate_mode_desc">Pressione e segure qualquer texto para traduzir e contribuir com a comunidade. </string>
     <string name="settings_translated_texts">Traduzido</string>
     <string name="settings_translated_texts_desc">%d edições pendentes - toque para enviar ou descartar</string>
-    <string name="setting_enable_unsupported_features_title">Ativar recursos não compatíveis</string>
+    <string name="setting_enable_unsupported_features_title">Recursos não compatíveis/restritos</string>
+    <string name="unsupported_sheet_title">Ativar recursos não compatíveis/restritos?</string>
     <string name="setting_enable_unsupported_features_desc">Mostrar recursos específicos do fabricante ou redundantes que estão ocultos por padrão.</string>
     <string name="setting_swipe_tabs_title">Deslizar entre guias</string>
     <string name="setting_swipe_tabs_desc">Na tela inicial</string>
@@ -1855,9 +1857,16 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="island_calendar_priority_title">Prioridade ao fechar</string>
     <string name="status_glance_calendar_timeframe_title">Mostrar os próximos eventos em</string>
     <string name="watch_watchface_title">Mostrador de relógio</string>
-    <string name="watch_watchface_desc">customize seu mostrador de relógio (estranho)</string>
-    <string name="watch_complications_desc">Personalizar widgets de complicações</string>
-    <string name="watch_complications_title">compilações </string>
+    <string name="watch_builtin_watchface_title">Mostrador integrado</string>
+    <string name="watch_section_app">App do relógio</string>
+    <string name="watch_section_launcher">Launcher do relógio</string>
+    <string name="watchface_category_builtin_complications">Complicações integradas</string>
+    <string name="watch_watchface_inactive">Não está em uso no seu relógio</string>
+    <string name="watchface_builtin_notice">Somente para o mostrador integrado ao app Essentials do relógio, para Wear OS 5 e versões anteriores. Personalize outros mostradores no relógio, incluindo o Essentials da Play Store.</string>
+    <string name="watchface_inactive_notice">Este mostrador não está em uso, por isso suas configurações estão desativadas. Selecione-o no relógio para alterá-las.</string>
+    <string name="watch_watchface_desc">Para Wear OS 5 e versões anteriores</string>
+    <string name="watch_complications_desc">Para qualquer mostrador</string>
+    <string name="watch_complications_title">Complicação At a Glance</string>
     <string name="watch_esim_install_title">Instalar eSIM</string>
     <string name="watch_esim_install_desc">Mesmo em regiões sem suporte</string>
     <string name="watchface_clock_24h_title">24-hour clock</string>
@@ -1879,6 +1888,10 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="watchface_right_complication_title">compilação direita</string>
     <string name="watchface_show_glow_title">Mostrar brilho</string>
     <string name="watchface_show_glow_desc">Gradiente dinâmico de destaque superior para eventos e viagens.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tonalidade</string>
+    <string name="watchface_glow_shape_title">Forma do brilho</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watchface_glance_complications_desc">escolha o que mostrar</string>
     <string name="watchface_glance_comp_battery_alerts_title">alerta de bateria baixa</string>
     <string name="watchface_glance_comp_battery_alerts_desc">Exibir alerta quando a bateria do relógio ou do telefone estiver abaixo de 20%.</string>
@@ -2201,7 +2214,7 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="duo_section_style">Estilo</string>
     <string name="duo_section_what_to_show">O que mostrar</string>
     <string name="duo_section_behavior">Comportamento</string>
-    <string name="duo_aod_burn_in_protection_desc">As opções de Ambiente/AOD estão bloqueadas para evitar o efeito burn-in na tela. Ative \"Habilitar recursos não compatíveis\" nas configurações para personalizar.</string>
+    <string name="duo_aod_burn_in_protection_desc">As opções de Ambiente/AOD estão bloqueadas para evitar o efeito burn-in na tela. Ative \"Recursos não compatíveis/restritos\" nas configurações para personalizar.</string>
     <string name="duo_action_tap_title">Tocar</string>
     <string name="duo_section_actions">Ações</string>
     <string name="duo_enable_title">Ativar Duo</string>

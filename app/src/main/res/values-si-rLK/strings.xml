@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">යෙදුම් ස්වයංක්‍රීයව කැටි කිරීම</string>
     <string name="freeze_automation_hint">උපාංගය අගුලු දැමූ විට තෝරාගත් යෙදුම් නිශ්චල කරන්න. ඔබ තිරය ක්‍රියාවිරහිත කිරීමෙන් ටික වේලාවකට පසු එය අගුලු හරින්නේ නම් යෙදුම් කැටි කිරීම වැළැක්වීමට ප්‍රමාදයක් තෝරන්න.</string>
     <string name="freeze_warning">පද්ධති යෙදුම් කැටි කිරීම අනතුරුදායක විය හැකි අතර අනපේක්ෂිත හැසිරීම් ඇති කළ හැක.</string>
+    <string name="freeze_system_apps_excluded_hint">පද්ධති යෙදුම් ඇතුළත් නොවේ. සැකසීම් තුළ \"සහාය නොදක්වන/සීමා කළ විශේෂාංග\" සබල කරන්න.</string>
     <string name="action_enable_in_settings">සැකසීම් තුළ සබල කරන්න</string>
     <string name="freeze_dont_freeze_active_apps_title">සක්‍රිය යෙදුම් කැටි නොකරන්න\'t</string>
     <string name="perm_usage_stats_title">භාවිත සංඛ්යාලේඛන</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">සඳහා ප්‍රතිඵල නැත \"%1$s\"</string>
     <string name="search_results_title">සෙවුම් ප්‍රතිඵල</string>
     <string name="requires_following_permissions">%1$s පහත අවසර අවශ්‍ය වේ</string>
-    <string name="setting_enable_unsupported_features_title">සහාය නොදක්වන විශේෂාංග</string>
+    <string name="setting_enable_unsupported_features_title">සහාය නොදක්වන/සීමා කළ විශේෂාංග</string>
+    <string name="unsupported_sheet_title">සහාය නොදක්වන/සීමා කළ විශේෂාංග සබල කරන්නද?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1372,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">ඔරලෝසු පාලන</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2264,4 +2266,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">ගොඩනැඟූ ඔරලෝසු මුහුණත</string>
+    <string name="watch_watchface_desc">Wear OS 5 සහ පැරණි සඳහා</string>
+    <string name="watch_complications_title">At a Glance සංකූලතාව</string>
+    <string name="watch_complications_desc">ඕනෑම ඔරලෝසු මුහුණතකට</string>
+    <string name="watch_section_app">ඔරලෝසු යෙදුම</string>
+    <string name="watch_section_launcher">ඔරලෝසු දියත්කරණය</string>
+    <string name="watchface_category_builtin_complications">ගොඩනැඟූ සංකූලතා</string>
+    <string name="watch_watchface_inactive">ඔබේ ඔරලෝසුවේ භාවිතයේ නැත</string>
+    <string name="watchface_builtin_notice">Essentials ඔරලෝසු යෙදුමට ගොඩනැඟූ ඔරලෝසු මුහුණත සඳහා පමණි, Wear OS 5 සහ පැරණි සඳහා. Play Store හි Essentials ඇතුළු අනෙක් මුහුණත් ඔබේ ඔරලෝසුවේ අභිරුචිකරණය කරන්න.</string>
+    <string name="watchface_inactive_notice">මෙම ඔරලෝසු මුහුණත භාවිතයේ නැත, එබැවින් එහි සැකසීම් අක්‍රියයි. වෙනස් කිරීමට ඔබේ ඔරලෝසුවේ එය තෝරන්න.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">පැහැය</string>
+    <string name="watchface_glow_shape_title">දීප්තියේ හැඩය</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

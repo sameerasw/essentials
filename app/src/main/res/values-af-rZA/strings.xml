@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Autovries programme</string>
     <string name="freeze_automation_hint">Vries geselekteerde programme wanneer die toestel sluit. Kies \'n vertraging om te verhoed dat programme vries as jy die skerm ontsluit kort nadat jy dit afgeskakel het.</string>
     <string name="freeze_warning">Vries stelselprogramme kan gevaarlik wees en kan onverwagte gedrag veroorsaak.</string>
+    <string name="freeze_system_apps_excluded_hint">Stelselprogramme is uitgesluit. Aktiveer \"Nie-ondersteunde/beperkte kenmerke\" in instellings.</string>
     <string name="action_enable_in_settings">Aktiveer in Instellings</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t aktiewe toepassings vries</string>
     <string name="perm_usage_stats_title">Gebruik Statistiek</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Geen resultate vir \"%1$s\"</string>
     <string name="search_results_title">Soekresultate</string>
     <string name="requires_following_permissions">%1$s vereis volgende toestemmings</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Nie-ondersteunde/beperkte kenmerke</string>
+    <string name="unsupported_sheet_title">Aktiveer nie-ondersteunde/beperkte kenmerke?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1372,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Horlosiekontroles</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2264,4 +2266,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Ingeboude horlosievlak</string>
+    <string name="watch_watchface_desc">Vir Wear OS 5 en ouer</string>
+    <string name="watch_complications_title">At a Glance-komplikasie</string>
+    <string name="watch_complications_desc">Vir enige horlosievlak</string>
+    <string name="watch_section_app">Horlosieprogram</string>
+    <string name="watch_section_launcher">Horlosielanseerder</string>
+    <string name="watchface_category_builtin_complications">Ingeboude komplikasies</string>
+    <string name="watch_watchface_inactive">Nie op jou horlosie in gebruik nie</string>
+    <string name="watchface_builtin_notice">Slegs vir die horlosievlak wat in die Essentials-horlosieprogram ingebou is, vir Wear OS 5 en ouer. Pas enige ander horlosievlak op jou horlosie aan, insluitend Essentials van die Play Store.</string>
+    <string name="watchface_inactive_notice">Hierdie horlosievlak is nie in gebruik nie, so die instellings is afgeskakel. Kies dit op jou horlosie om dit te verander.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tint</string>
+    <string name="watchface_glow_shape_title">Gloedvorm</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

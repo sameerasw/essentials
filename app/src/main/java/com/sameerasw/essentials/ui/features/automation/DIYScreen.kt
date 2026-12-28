@@ -408,7 +408,7 @@ fun DIYScreen(
 }
 
 @Composable
-private fun SelectionActionButton(
+internal fun SelectionActionButton(
     icon: Int,
     text: String,
     modifier: Modifier = Modifier,

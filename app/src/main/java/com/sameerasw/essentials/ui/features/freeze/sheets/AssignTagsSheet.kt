@@ -23,13 +23,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
@@ -59,13 +60,21 @@ fun AssignTagsSheet(
     availableTags: List<AppTag>,
     assignedTagIds: List<String>,
     onDismissRequest: () -> Unit,
-    onSave: (List<String>) -> Unit,
+    partialTagIds: Set<String> = emptySet(),
+    onSave: (selected: List<String>, untouched: Set<String>) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val view = LocalView.current
     val context = LocalContext.current
 
     var selectedIds by remember { mutableStateOf(assignedTagIds.toSet()) }
+    var partialIds by remember { mutableStateOf(partialTagIds) }
+
+    fun toggle(tagId: String) {
+        HapticUtil.performVirtualKeyHaptic(view)
+        partialIds = partialIds - tagId
+        selectedIds = if (tagId in selectedIds) selectedIds - tagId else selectedIds + tagId
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -97,7 +106,6 @@ fun AssignTagsSheet(
             } else {
                 RoundedCardContainer(spacing = 2.dp) {
                     availableTags.forEach { tag ->
-                        val isChecked = selectedIds.contains(tag.id)
                         val color =
                             try {
                                 Color(android.graphics.Color.parseColor(tag.colorHex))
@@ -138,17 +146,14 @@ fun AssignTagsSheet(
                                 }
                             },
                             trailingContent = {
-                                Checkbox(
-                                    checked = isChecked,
-                                    onCheckedChange = { checked ->
-                                        HapticUtil.performVirtualKeyHaptic(view)
-                                        selectedIds =
-                                            if (checked) {
-                                                selectedIds + tag.id
-                                            } else {
-                                                selectedIds - tag.id
-                                            }
-                                    },
+                                TriStateCheckbox(
+                                    state =
+                                        when (tag.id) {
+                                            in selectedIds -> ToggleableState.On
+                                            in partialIds -> ToggleableState.Indeterminate
+                                            else -> ToggleableState.Off
+                                        },
+                                    onClick = { toggle(tag.id) },
                                 )
                             },
                             colors =
@@ -157,15 +162,7 @@ fun AssignTagsSheet(
                                 Modifier
                                     .fillMaxWidth()
                                     .clip(MaterialTheme.shapes.extraSmall)
-                                    .clickable {
-                                        HapticUtil.performVirtualKeyHaptic(view)
-                                        selectedIds =
-                                            if (isChecked) {
-                                                selectedIds - tag.id
-                                            } else {
-                                                selectedIds + tag.id
-                                            }
-                                    },
+                                    .clickable { toggle(tag.id) },
                         ) {
                             Text(
                                 text = tag.name,
@@ -193,7 +190,7 @@ fun AssignTagsSheet(
                 Button(
                     onClick = {
                         HapticUtil.performVirtualKeyHaptic(view)
-                        onSave(selectedIds.toList())
+                        onSave(selectedIds.toList(), partialIds)
                         onDismissRequest()
                     },
                 ) {

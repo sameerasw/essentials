@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.ui.composables
 
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
+import com.sameerasw.essentials.ui.core.sheets.AssignTagsSheet
 import com.sameerasw.essentials.ui.core.sheets.WhatIsThisButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -31,6 +32,7 @@ import com.sameerasw.essentials.ui.components.PullTitleHeader
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -98,6 +100,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -266,7 +270,35 @@ fun FreezeGridUI(
         }
     }
 
-    var appForTagAssignment by remember { mutableStateOf<NotificationApp?>(null) }
+    var packagesToTag by remember { mutableStateOf(emptySet<String>()) }
+    var selectionMode by remember { mutableStateOf(false) }
+    var selectedPackages by remember { mutableStateOf(emptySet<String>()) }
+
+    fun exitSelection() {
+        selectionMode = false
+        selectedPackages = emptySet()
+    }
+
+    fun toggleSelected(packageName: String) {
+        selectionMode = true
+        selectedPackages =
+            if (packageName in selectedPackages) selectedPackages - packageName else selectedPackages + packageName
+    }
+
+    fun runOnSelection(action: (Set<String>) -> Unit) {
+        if (!ensureShellPermission()) return
+        val targets = selectedPackages
+        runBulk { action(targets) }
+        exitSelection()
+    }
+
+    LaunchedEffect(pickedApps) {
+        selectedPackages = selectedPackages intersect pickedApps.mapTo(HashSet()) { it.packageName }
+        if (pickedApps.isEmpty()) exitSelection()
+    }
+
+    BackHandler(enabled = selectionMode) { exitSelection() }
+
     var isAppSelectionSheetOpen by remember { mutableStateOf(false) }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -356,6 +388,70 @@ fun FreezeGridUI(
                 }
 
                 item(key = "actions") {
+                    if (selectionMode) {
+                        Column(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            TranslatableText(
+                                stringResId = R.string.diy_selected_count,
+                                formatArgs = listOf(selectedPackages.size),
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.padding(start = 16.dp),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                SelectionActionButton(
+                                    icon = R.drawable.rounded_mode_cool_24,
+                                    text = stringResource(R.string.action_freeze),
+                                    enabled = selectedPackages.any { frozenStates[it] != true },
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    runOnSelection { FreezeManager.freezeAllManual(context, it) }
+                                }
+                                SelectionActionButton(
+                                    icon = R.drawable.rounded_mode_cool_off_24,
+                                    text = stringResource(R.string.action_unfreeze),
+                                    enabled = selectedPackages.any { frozenStates[it] == true },
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    runOnSelection { FreezeManager.unfreezeAllManual(context, it) }
+                                }
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                SelectionActionButton(
+                                    icon = R.drawable.rounded_close_24,
+                                    text = stringResource(R.string.action_cancel),
+                                    outlined = true,
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    exitSelection()
+                                }
+                                SelectionActionButton(
+                                    icon = R.drawable.rounded_interests_24,
+                                    text = stringResource(R.string.action_assign_tags),
+                                    enabled = selectedPackages.isNotEmpty(),
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    packagesToTag = selectedPackages
+                                }
+                            }
+                        }
+                        return@item
+                    }
                     SubcomposeLayout(
                         Modifier
                             .fillMaxWidth()
@@ -531,6 +627,9 @@ fun FreezeGridUI(
                                         tagColor = tagColor,
                                         isHighlighted = (app == bestMatch && searchQuery.isNotEmpty()),
                                         menuState = menuState,
+                                        selectionMode = selectionMode,
+                                        isSelected = app.packageName in selectedPackages,
+                                        onSelect = { toggleSelected(app.packageName) },
                                         onClick = {
                                             HapticUtil.performVirtualKeyHaptic(view)
                                             if (frozenStates[app.packageName] != true || ensureShellPermission()) {
@@ -570,7 +669,7 @@ fun FreezeGridUI(
                                             )
                                         },
                                         onAssignTags = {
-                                            appForTagAssignment = app
+                                            packagesToTag = setOf(app.packageName)
                                         },
                                         onRemove = {
                                             viewModel.updateFreezeAppEnabled(
@@ -625,14 +724,25 @@ fun FreezeGridUI(
             )
         }
 
-        appForTagAssignment?.let { targetApp ->
-            com.sameerasw.essentials.ui.core.sheets.AssignTagsSheet(
-                appName = targetApp.appName,
+        if (packagesToTag.isNotEmpty()) {
+            val current = packagesToTag.associateWith { freezeAppTagMap[it] ?: emptyList() }
+            val sharedTagIds = current.values.reduce { shared, ids -> shared.filter { it in ids } }
+            AssignTagsSheet(
+                appName =
+                    packagesToTag.singleOrNull()?.let { pkg -> pickedApps.find { it.packageName == pkg }?.appName ?: pkg }
+                        ?: stringResource(R.string.diy_selected_count, packagesToTag.size),
                 availableTags = freezeTags,
-                assignedTagIds = freezeAppTagMap[targetApp.packageName] ?: emptyList(),
-                onDismissRequest = { appForTagAssignment = null },
-                onSave = { selectedTagIds ->
-                    viewModel.setAppTags(context, targetApp.packageName, selectedTagIds)
+                assignedTagIds = sharedTagIds,
+                partialTagIds = current.values.flatten().toSet() - sharedTagIds.toSet(),
+                onDismissRequest = { packagesToTag = emptySet() },
+                onSave = { selected, untouched ->
+                    viewModel.setAppTags(
+                        context,
+                        current.mapValues { (_, ids) ->
+                            ids.filter { it in selected || it in untouched } + (selected - ids.toSet())
+                        },
+                    )
+                    exitSelection()
                 },
             )
         }
@@ -690,6 +800,9 @@ fun AppGridItem(
     tagColor: Color? = null,
     isHighlighted: Boolean = false,
     menuState: com.sameerasw.essentials.ui.state.MenuStateManager,
+    selectionMode: Boolean = false,
+    isSelected: Boolean = false,
+    onSelect: (() -> Unit)? = null,
     onClick: () -> Unit,
     onToggleFreeze: () -> Unit,
     onToggleAutoFreeze: (Boolean) -> Unit,
@@ -751,7 +864,7 @@ fun AppGridItem(
 
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = containerColor ?: MaterialTheme.colorScheme.surfaceBright,
+        color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else containerColor ?: MaterialTheme.colorScheme.surfaceBright,
         border = if (isHighlighted) BorderStroke(2.dp, borderColor) else null,
         modifier =
             Modifier
@@ -763,14 +876,15 @@ fun AppGridItem(
                     shape = RectangleShape
                     clip = true
                 }
+                .semantics { if (selectionMode) selected = isSelected }
                 .combinedClickable(
                     onClick = {
                         HapticUtil.performVirtualKeyHaptic(view)
-                        onClick()
+                        if (selectionMode) onSelect?.invoke() else onClick()
                     },
                     onLongClick = {
                         HapticUtil.performVirtualKeyHaptic(view)
-                        showMenu = true
+                        if (selectionMode) onSelect?.invoke() else showMenu = true
                     },
                 ),
     ) {
@@ -831,7 +945,7 @@ fun AppGridItem(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 8.dp),
-                color = MaterialTheme.colorScheme.onSurface,
+                color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
             )
 
             SegmentedDropdownMenu(
@@ -905,6 +1019,24 @@ fun AppGridItem(
                         )
                     },
                 )
+
+                if (onSelect != null) {
+                    SegmentedDropdownMenuItem(
+                        text = {
+                            TranslatableText(R.string.action_select)
+                        },
+                        onClick = {
+                            showMenu = false
+                            onSelect()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(id = R.drawable.rounded_check_circle_24),
+                                contentDescription = null,
+                            )
+                        },
+                    )
+                }
 
                 SegmentedDropdownMenuItem(
                     text = {

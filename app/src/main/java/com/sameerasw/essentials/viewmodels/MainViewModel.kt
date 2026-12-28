@@ -7075,12 +7075,19 @@ class MainViewModel : ViewModel() {
         context: Context,
         packageName: String,
         tagIds: List<String>,
+    ) = setAppTags(context, mapOf(packageName to tagIds))
+
+    fun setAppTags(
+        context: Context,
+        tagIdsByPackage: Map<String, List<String>>,
     ) {
         val currentMap = freezeAppTagMap.value.toMutableMap()
-        if (tagIds.isEmpty()) {
-            currentMap.remove(packageName)
-        } else {
-            currentMap[packageName] = tagIds
+        tagIdsByPackage.forEach { (packageName, tagIds) ->
+            if (tagIds.isEmpty()) {
+                currentMap.remove(packageName)
+            } else {
+                currentMap[packageName] = tagIds
+            }
         }
         freezeAppTagMap.value = currentMap
         settingsRepository.saveFreezeAppTagMap(currentMap)

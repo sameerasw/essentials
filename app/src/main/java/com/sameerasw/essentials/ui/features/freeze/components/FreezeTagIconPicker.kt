@@ -35,7 +35,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.utils.HapticUtil
 
-private val FREEZE_TAG_ICONS =
+internal val FREEZE_TAG_ICONS =
     listOf(
         "rounded_interests_24",
         "rounded_work_24",

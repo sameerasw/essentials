@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Autofrysa appar</string>
     <string name="freeze_automation_hint">Frys valda appar när enheten låser sig. Välj en fördröjning för att undvika att appar fryser om du låser upp skärmen kort efter att du stängt av den.</string>
     <string name="freeze_warning">Att frysa systemappar kan vara farligt och kan orsaka oväntat beteende.</string>
+    <string name="freeze_system_apps_excluded_hint">Systemappar är undantagna. Aktivera \"Funktioner som inte stöds/är begränsade\" i inställningarna.</string>
     <string name="action_enable_in_settings">Aktivera i Inställningar</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t frysa aktiva appar</string>
     <string name="perm_usage_stats_title">Användningsstatistik</string>
@@ -1995,7 +1996,8 @@
     <string name="settings_genai_automation_title">Aktivera GenAI</string>
     <string name="btn_export_config">Exportera konfig</string>
     <string name="btn_import_config">Importera konfig</string>
-    <string name="setting_enable_unsupported_features_title">Aktivera icke-stödda funktioner</string>
+    <string name="setting_enable_unsupported_features_title">Funktioner som inte stöds/är begränsade</string>
+    <string name="unsupported_sheet_title">Aktivera funktioner som inte stöds/är begränsade?</string>
     <string name="setting_enable_unsupported_features_desc">Visa OEM-specifika eller förlegade funktioner som normalt är dolda.</string>
     <string name="setting_show_legacy_features_title">Visa arvsfunktioner</string>
     <string name="setting_show_legacy_features_desc">Dessa funktioner blir troligen inte uppdaterade på grund av tekniska begränsningar eller vara icke essentiella. </string>
@@ -2041,4 +2043,19 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Inbyggd urtavla</string>
+    <string name="watch_watchface_desc">För Wear OS 5 och äldre</string>
+    <string name="watch_complications_title">At a Glance-komplikation</string>
+    <string name="watch_complications_desc">För alla urtavlor</string>
+    <string name="feat_watch_controls_title">Klockkontroller</string>
+    <string name="watch_section_app">Klockapp</string>
+    <string name="watch_section_launcher">Klockans startprogram</string>
+    <string name="watchface_category_builtin_complications">Inbyggda komplikationer</string>
+    <string name="watch_watchface_inactive">Används inte på din klocka</string>
+    <string name="watchface_builtin_notice">Endast för urtavlan som är inbyggd i Essentials-appen på klockan, för Wear OS 5 och äldre. Anpassa andra urtavlor på klockan, även Essentials från Play Butik.</string>
+    <string name="watchface_inactive_notice">Den här urtavlan används inte, så dess inställningar är avstängda. Välj den på klockan för att ändra dem.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Färgton</string>
+    <string name="watchface_glow_shape_title">Glödens form</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

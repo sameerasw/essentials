@@ -260,6 +260,7 @@
     <string name="freeze_auto_freeze_section">التجميد التلقائي للتطبيقات</string>
     <string name="freeze_automation_hint">قم بتجميد التطبيقات المحددة عند قفل الجهاز. اختر تأخيراً لتجنب تجميد التطبيقات إذا ألغيت قفل الشاشة بعد وقت قصير من إيقاف تشغيلها.</string>
     <string name="freeze_warning">قد يكون تجميد تطبيقات النظام خطيراً وقد يسبب سلوكاً غير متوقع.</string>
+    <string name="freeze_system_apps_excluded_hint">تطبيقات النظام مستثناة. فعّل \"الميزات غير المدعومة/المقيّدة\" في الإعدادات.</string>
     <string name="action_enable_in_settings">التمكين في الإعدادات</string>
     <string name="freeze_dont_freeze_active_apps_title">لا تجمد التطبيقات النشطة</string>
     <string name="perm_usage_stats_title">إحصائيات الاستخدام</string>
@@ -524,7 +525,7 @@
     <string name="search_no_results">لا توجد نتائج لـ \"%1$s\"</string>
     <string name="search_results_title">نتائج البحث</string>
     <string name="requires_following_permissions">%1$s يتطلب الأذونات التالية</string>
-    <string name="setting_enable_unsupported_features_title">تفعيل الميزات غير المدعومة</string>
+    <string name="setting_enable_unsupported_features_title">الميزات غير المدعومة/المقيّدة</string>
     <string name="setting_enable_unsupported_features_desc">إظهار الميزات الخاصة بالشركة المصنعة أو الميزات الزائدة المخفية افتراضياً.</string>
     <string name="unsupported_features_warning_title">تفعيل الميزات غير المدعومة؟</string>
     <string name="unsupported_features_warning_desc">قد لا تعمل هذه الميزات على جميع الأجهزة وقد تتطلب أذونات إضافية أو صلاحيات الجذر.</string>
@@ -1535,7 +1536,7 @@
     <string name="watch_update_required_title">تحديث Essentials Wear</string>
     <string name="watch_update_required_desc">يتوفر إصدار جديد من Essentials Wear لساعتك. قم بالتحديث لضمان التوافق الكامل.</string>
     <string name="watch_update_action">تحديث التطبيق</string>
-    <string name="feat_watch_controls_title">التخصيص</string>
+    <string name="feat_watch_controls_title">عناصر تحكم الساعة</string>
     <string name="feat_watch_controls_desc">تخصيص عناصر تحكم تطبيق WearOS</string>
     <string name="watch_controls_long_press_hint">اضغط مطولاً لتفعيل أو تعطيل الأزرار</string>
     <string name="watch_controls_reorder_title">إعادة ترتيب عناصر تحكم الساعة</string>
@@ -2237,7 +2238,14 @@
     <string name="qs_secure_sensitive_tiles_title">تأمين البلاطات الحساسة</string>
     <string name="qs_secure_sensitive_tiles_desc">طلب فتح القفل قبل تفعيل بلاطات QS الحساسة أثناء القفل</string>
     <string name="watch_watchface_title">واجهة الساعة</string>
-    <string name="watch_watchface_desc">تخصيص واجهة الساعة</string>
+    <string name="watch_builtin_watchface_title">واجهة الساعة المدمجة</string>
+    <string name="watch_section_app">تطبيق الساعة</string>
+    <string name="watch_section_launcher">مشغّل الساعة</string>
+    <string name="watchface_category_builtin_complications">الإضافات المدمجة</string>
+    <string name="watch_watchface_inactive">غير مستخدمة على ساعتك</string>
+    <string name="watchface_builtin_notice">لواجهة الساعة المدمجة في تطبيق Essentials للساعة فقط، على Wear OS 5 والأقدم. خصّص أي واجهة أخرى من ساعتك، بما فيها Essentials من متجر Play.</string>
+    <string name="watchface_inactive_notice">هذه الواجهة غير مستخدمة، لذا تم إيقاف إعداداتها. اخترها على ساعتك لتغييرها.</string>
+    <string name="watch_watchface_desc">لنظام Wear OS 5 والأقدم</string>
     <string name="watchface_clock_24h_title">ساعة 24 ساعة</string>
     <string name="watchface_clock_dual_tone_title">النغمة المزدوجة</string>
     <string name="watchface_clock_dual_tone_desc">ساعات في اللون الأبيض، دقائق بالألوان المميزة</string>
@@ -2255,8 +2263,8 @@
     <string name="watchface_complication_outline_desc">أظهر حدوداً دائرية رفيعة حول العناصر</string>
     <string name="watchface_left_complication_title">التعقيد الأيسر</string>
     <string name="watchface_right_complication_title">التعقيد الأيمن</string>
-    <string name="watch_complications_title">المضاعفات</string>
-    <string name="watch_complications_desc">تخصيص أدوات التعقيدات</string>
+    <string name="watch_complications_title">إضافة At a Glance</string>
+    <string name="watch_complications_desc">لأي واجهة ساعة</string>
     <string name="watchface_glance_complications_desc">اختر ما تريد عرضه</string>
     <string name="watchface_glance_comp_battery_alerts_title">تنبيه البطارية المنخفضة</string>
     <string name="watchface_glance_comp_battery_alerts_desc">عرض تنبيه عندما تكون بطارية الساعة أو الهاتف أقل من 20٪</string>
@@ -2266,6 +2274,10 @@
     <string name="watchface_glance_comp_alarm_desc">عرض وقت المنبه القادم عندما لا توجد أحداث</string>
     <string name="watchface_show_glow_title">إظهار التوهج</string>
     <string name="watchface_show_glow_desc">تدرج التشكيل الديناميكي مع الأحداث والسفر</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">صبغة</string>
+    <string name="watchface_glow_shape_title">شكل التوهج</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="setting_app_icon_title">أيقونة التطبيق</string>
     <string name="setting_app_icon_desc">تخصيص أيقونة مشغل الشاشة الرئيسية</string>
     <string name="app_icon_default">الافتراضية</string>
@@ -2871,7 +2883,7 @@
     <string name="feat_split_screen_gesture_title">إيماءة تقسيم الشاشة</string>
     <string name="feat_split_screen_gesture_desc">اسحب لأعلى بإصبعين من الأسفل لتقسيم التطبيق الحالي أو إلغاء تقسيمه</string>
     <string name="action_reorder">إعادة الترتيب</string>
-    <string name="unsupported_sheet_title">تفعيل الميزات غير المدعومة؟</string>
+    <string name="unsupported_sheet_title">تفعيل الميزات غير المدعومة/المقيّدة؟</string>
     <string name="unsupported_sheet_body">هذه الميزات غير مختبرة على جهازك. قد لا تعمل، وقد تتطلب صلاحيات إضافية أو وصول روت، وقد تتسبب في تعطّل الأشياء. تابع فقط إذا كنت تفهم المخاطر. يؤدي هذا إلى تفعيل:</string>
     <string name="unsupported_cap_hidden_title">ميزات مخفية</string>
     <string name="unsupported_cap_hidden_desc">ميزات خاصة بالشركة المصنّعة أو ميزات مكررة تكون مخفية افتراضيًا.</string>
@@ -3251,7 +3263,6 @@
     <string name="watchface_category_glance">لمحة سريعة وتوهج</string>
     <string name="watchface_show_glance_title">الإظهار في لمحة</string>
     <string name="watchface_show_glance_desc">إظهار معلومات سياقية أو المنبه التالي في الأعلى</string>
-    <string name="watchface_glance_complications_title">عناصر واجهة الساعة</string>
     <string name="watchface_glance_comp_flashlight_title">المصباح</string>
     <string name="watchface_glance_comp_flashlight_desc">الإظهار عند تشغيل مصباح الهاتف</string>
     <string name="watchface_glance_comp_travel_desc">إظهار الوقت/المسافة المتبقية إلى الوجهة</string>
@@ -3388,7 +3399,7 @@
     <string name="duo_network_options_title">خيارات الشبكة</string>
     <string name="duo_rotate_album_art_title">تدوير غلاف الألبوم</string>
     <string name="duo_section_behavior">السلوك</string>
-    <string name="duo_aod_burn_in_protection_desc">خيارات Ambient/AOD مقفلة لمنع احتراق الشاشة. فعّل \"تفعيل الميزات غير المدعومة\" في الإعدادات للتخصيص.</string>
+    <string name="duo_aod_burn_in_protection_desc">خيارات Ambient/AOD مقفلة لمنع احتراق الشاشة. فعّل \"الميزات غير المدعومة/المقيّدة\" في الإعدادات للتخصيص.</string>
     <string name="duo_section_actions">الإجراءات</string>
     <string name="duo_action_horizontal_slide_none">لا شيء</string>
     <string name="duo_action_horizontal_slide_volume">الصوت</string>

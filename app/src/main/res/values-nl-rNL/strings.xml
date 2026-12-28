@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Automatisch apps bevriezen</string>
     <string name="freeze_automation_hint">Bevries geselecteerde apps wanneer het apparaat vergrendeld. Kies een vertraging om te voorkomen dat apps bevroren worden als je het scherm kort na uitschakelen weer aanzet.</string>
     <string name="freeze_warning">Het bevriezen van systeemapps kan gevaarlijk zijn en kan voor onverwachts gedrag zorgen.</string>
+    <string name="freeze_system_apps_excluded_hint">Systeemapps zijn uitgesloten. Schakel \"Niet-ondersteunde/beperkte functies\" in bij de instellingen.</string>
     <string name="action_enable_in_settings">In de instellingen inschakelen</string>
     <string name="freeze_dont_freeze_active_apps_title">Niet actieve apps bevriezen</string>
     <string name="perm_usage_stats_title">Gebruiksstatistieken</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Geen resultaten voor \"%1$s\"</string>
     <string name="search_results_title">Zoekresultaten</string>
     <string name="requires_following_permissions">%1$s vereist de volgende machtiging:</string>
-    <string name="setting_enable_unsupported_features_title">Zet niet-ondersteunde functies aan</string>
+    <string name="setting_enable_unsupported_features_title">Niet-ondersteunde/beperkte functies</string>
+    <string name="unsupported_sheet_title">Niet-ondersteunde/beperkte functies inschakelen?</string>
     <string name="setting_enable_unsupported_features_desc">Toon OEM-specifieke of niet-relavante functies die standaard verborgen zijn.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1372,7 +1374,7 @@
     <string name="watch_help_title">Installeer op horloge</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open op horloge</string>
-    <string name="feat_watch_controls_title">Personalisatie</string>
+    <string name="feat_watch_controls_title">Horlogebediening</string>
     <string name="feat_watch_controls_desc">Personaliseer WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2264,4 +2266,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Ingebouwde wijzerplaat</string>
+    <string name="watch_watchface_desc">Voor Wear OS 5 en ouder</string>
+    <string name="watch_complications_title">At a Glance-complicatie</string>
+    <string name="watch_complications_desc">Voor elke wijzerplaat</string>
+    <string name="watch_section_app">Horloge-app</string>
+    <string name="watch_section_launcher">Horlogelauncher</string>
+    <string name="watchface_category_builtin_complications">Ingebouwde complicaties</string>
+    <string name="watch_watchface_inactive">Niet in gebruik op je horloge</string>
+    <string name="watchface_builtin_notice">Alleen voor de wijzerplaat die in de Essentials-horloge-app is ingebouwd, voor Wear OS 5 en ouder. Pas andere wijzerplaten aan op je horloge, ook Essentials uit de Play Store.</string>
+    <string name="watchface_inactive_notice">Deze wijzerplaat is niet in gebruik, dus de instellingen zijn uitgeschakeld. Selecteer hem op je horloge om ze te wijzigen.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tint</string>
+    <string name="watchface_glow_shape_title">Gloedvorm</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

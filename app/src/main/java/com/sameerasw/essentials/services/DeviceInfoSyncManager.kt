@@ -9,17 +9,29 @@
 
 package com.sameerasw.essentials.services
 
+import android.app.NotificationManager
+import android.bluetooth.BluetoothAdapter
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.hardware.camera2.CameraManager
+import android.location.LocationManager
+import android.net.wifi.WifiManager
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
+import android.provider.Settings
+import android.telephony.SubscriptionManager
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.toColorInt
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.FlashlightUtil
 import com.sameerasw.essentials.utils.PlayServices
+import com.sameerasw.essentials.utils.WatchControls
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -30,7 +42,11 @@ object DeviceInfoSyncManager {
     private val handler = Handler(Looper.getMainLooper())
     private var isInitialized = false
 
-    private var isTorchOn = false
+    @Volatile
+    var isTorchOn = false
+        private set
+    private var sentControlStates = ""
+    private var sentMaterialYouColor: Int? = null
     private var torchLevel = 1
     private var maxTorchLevel = 1
     private var isIntensitySupported = false
@@ -101,6 +117,7 @@ object DeviceInfoSyncManager {
 
         // Initial sync
         syncDeviceInfo(context)
+        WatchControls.sync(context)
 
         // Start periodic sync
         handler.postDelayed(syncRunnable, 5 * 60 * 1000)
@@ -172,6 +189,16 @@ object DeviceInfoSyncManager {
         val p = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         prefChangeListener =
             android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                if (key == WatchControls.PREF_KEY) {
+                    WatchControls.sync(context)
+                    refreshControlStates(context)
+                }
+                if (key == SettingsRepository.KEY_ISLAND_ENABLED ||
+                    key == SettingsRepository.KEY_DUO_ENABLED ||
+                    key == SettingsRepository.KEY_STATUS_GLANCE_ENABLED
+                ) {
+                    refreshControlStates(context)
+                }
                 if (key == "flashlight_pulse_enabled" ||
                     key == "notification_glance_enabled" ||
                     key == "watch_controls_layout" ||
@@ -183,6 +210,59 @@ object DeviceInfoSyncManager {
                 }
             }
         p.registerOnSharedPreferenceChangeListener(prefChangeListener)
+        observeControlStates(context.applicationContext)
+    }
+
+    private fun observeControlStates(context: Context) {
+        ContextCompat.registerReceiver(
+            context,
+            object : android.content.BroadcastReceiver() {
+                override fun onReceive(
+                    context: Context,
+                    intent: Intent,
+                ) = refreshControlStates(context)
+            },
+            IntentFilter().apply {
+                addAction(WifiManager.WIFI_STATE_CHANGED_ACTION)
+                addAction("android.net.wifi.WIFI_AP_STATE_CHANGED")
+                addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
+                addAction(LocationManager.MODE_CHANGED_ACTION)
+                addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+                addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
+                addAction(Intent.ACTION_CONFIGURATION_CHANGED)
+            },
+            ContextCompat.RECEIVER_EXPORTED,
+        )
+
+        val observer =
+            object : android.database.ContentObserver(handler) {
+                override fun onChange(selfChange: Boolean) = refreshControlStates(context)
+            }
+        val dataSubId = SubscriptionManager.getDefaultDataSubscriptionId()
+        listOf(
+            Settings.Global.getUriFor("mobile_data"),
+            Settings.Global.getUriFor("mobile_data$dataSubId"),
+            Settings.System.getUriFor("show_touches"),
+            Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS_MODE),
+            Settings.Secure.getUriFor(SettingsRepository.SECURE_BACK_GESTURE_INSET_SCALE_LEFT),
+            Settings.Secure.getUriFor(SettingsRepository.SECURE_BACK_GESTURE_INSET_SCALE_RIGHT),
+        ).forEach { context.contentResolver.registerContentObserver(it, false, observer) }
+    }
+
+    private val controlStatesCheck =
+        Runnable {
+            currentContext?.let {
+                if (WatchControls.states(it) != sentControlStates || materialYouColor(it) != sentMaterialYouColor) performSync(it)
+            }
+        }
+
+    private fun materialYouColor(context: Context): Int? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) context.getColor(android.R.color.system_accent1_200) else null
+
+    fun refreshControlStates(context: Context) {
+        if (currentContext == null) currentContext = context.applicationContext
+        handler.removeCallbacks(controlStatesCheck)
+        handler.postDelayed(controlStatesCheck, 300L)
     }
 
     private val syncDebouncer =
@@ -305,6 +385,8 @@ object DeviceInfoSyncManager {
         dataMap.putInt("aod_state", aodState)
         dataMap.putBoolean("tap_to_wake_enabled", tapToWakeEnabled)
         dataMap.putString("watch_controls_layout", watchControlsLayout)
+        sentControlStates = WatchControls.states(context)
+        dataMap.putString("watch_control_states", sentControlStates)
         dataMap.putBoolean("watch_sync_sound_mode_enabled", watchSyncSoundModeEnabled)
 
         dataMap.putBoolean("travel_active", travelActive)
@@ -332,6 +414,15 @@ object DeviceInfoSyncManager {
         dataMap.putBoolean("watchface_events_now_only", prefs.getBoolean("watchface_events_now_only", false))
         dataMap.putBoolean("watchface_glance_alarm", prefs.getBoolean("watchface_glance_alarm", true))
         dataMap.putBoolean("watchface_show_glow", prefs.getBoolean("watchface_show_glow", true))
+        val usesMaterialYou = prefs.getBoolean("watchface_material_you", false)
+        val customColor =
+            prefs.getString("watchface_custom_color", null)?.let { runCatching { it.toColorInt() }.getOrNull() }
+        sentMaterialYouColor = materialYouColor(context)
+        dataMap.putBoolean("watchface_material_you", usesMaterialYou || customColor != null)
+        (if (usesMaterialYou) sentMaterialYouColor else customColor)?.let { dataMap.putInt("watchface_material_you_color", it) }
+        dataMap.putBoolean("watchface_glow_dynamic_color", prefs.getBoolean("watchface_glow_dynamic_color", true))
+        dataMap.putString("watchface_glow_style", prefs.getString("watchface_glow_style", "IMAGE") ?: "IMAGE")
+        dataMap.putString("watchface_glow_shape", prefs.getString("watchface_glow_shape", "CIRCLE") ?: "CIRCLE")
 
         dataMap.putString("watchface_clock_font", prefs.getString("watchface_clock_font", "FLEX") ?: "FLEX")
         dataMap.putInt("watchface_clock_font_size", prefs.getInt("watchface_clock_font_size", 100))

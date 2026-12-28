@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Аутоматско замрзавање апликација</string>
     <string name="freeze_automation_hint">Замрзните изабране апликације када се уређај закључа. Одаберите одлагање да бисте избегли замрзавање апликација ако откључате екран убрзо након што га искључите.</string>
     <string name="freeze_warning">Замрзавање системских апликација може бити опасно и може изазвати неочекивано понашање.</string>
+    <string name="setting_enable_unsupported_features_title">Неподржане/ограничене функције</string>
+    <string name="unsupported_sheet_title">Омогућити неподржане/ограничене функције?</string>
+    <string name="freeze_system_apps_excluded_hint">Системске апликације су изузете. Омогућите „Неподржане/ограничене функције“ у подешавањима.</string>
     <string name="action_enable_in_settings">Омогућите у подешавањима</string>
     <string name="freeze_dont_freeze_active_apps_title">Дон\'т замрзавање активних апликација</string>
     <string name="perm_usage_stats_title">Усаге Статс</string>
@@ -2011,4 +2014,19 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Уграђени бројчаник</string>
+    <string name="watch_watchface_desc">За Wear OS 5 и старије</string>
+    <string name="watch_complications_title">At a Glance компликација</string>
+    <string name="watch_complications_desc">За сваки бројчаник</string>
+    <string name="feat_watch_controls_title">Контроле сата</string>
+    <string name="watch_section_app">Апликација на сату</string>
+    <string name="watch_section_launcher">Покретач на сату</string>
+    <string name="watchface_category_builtin_complications">Уграђене компликације</string>
+    <string name="watch_watchface_inactive">Не користи се на вашем сату</string>
+    <string name="watchface_builtin_notice">Само за бројчаник уграђен у апликацију Essentials на сату, за Wear OS 5 и старије. Остале бројчанике, укључујући Essentials из Play продавнице, прилагодите на сату.</string>
+    <string name="watchface_inactive_notice">Овај бројчаник се не користи, па су његова подешавања искључена. Изаберите га на сату да бисте их променили.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Нијанса</string>
+    <string name="watchface_glow_shape_title">Облик сјаја</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

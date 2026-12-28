@@ -351,6 +351,15 @@ fun FreezeSettingsUI(
             )
         }
 
+        if (!viewModel.isEnableUnsupportedFeatures.value) {
+            TranslatableText(
+                stringResId = R.string.freeze_system_apps_excluded_hint,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
         TranslatableText(
             stringResId = R.string.freeze_mode_title,
             style = MaterialTheme.typography.titleMedium,

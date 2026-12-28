@@ -9,20 +9,41 @@
 
 package com.sameerasw.essentials.services
 
+import android.content.ContentUris
 import android.content.Context
+import android.content.Intent
+import android.provider.CalendarContract
+import android.util.Log
 import androidx.core.content.edit
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
-import com.sameerasw.essentials.utils.WearUpdateManager
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.ScreenOffMethod
+import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.utils.DeviceLockUtils
+import com.sameerasw.essentials.utils.WatchControls
+import com.sameerasw.essentials.utils.WearUpdateManager
+import org.json.JSONObject
 
 class EssentialsWearableListenerService : WearableListenerService() {
     companion object {
         private const val TAG = "EssentialsWearableListener"
         private const val PATH_REQUEST_SYNC = "/request_device_info_sync"
+    }
+
+    private fun openEvent(json: String) {
+        try {
+            val event = JSONObject(json)
+            val intent =
+                Intent(Intent.ACTION_VIEW, ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, event.getLong("id")))
+                    .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, event.getLong("begin"))
+                    .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, event.getLong("end"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            (ScreenOffAccessibilityService.instance ?: this).startActivity(intent)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to open event from watch", e)
+        }
     }
 
     override fun onMessageReceived(messageEvent: MessageEvent) {
@@ -32,7 +53,14 @@ class EssentialsWearableListenerService : WearableListenerService() {
         when (messageEvent.path) {
             PATH_REQUEST_SYNC -> {
                 DeviceInfoSyncManager.forceSync(this)
+                CalendarSyncManager.syncStyles(this)
             }
+
+            WatchControls.RUN_PATH -> {
+                WatchControls.run(this, String(messageEvent.data))
+            }
+
+            "/open_event" -> openEvent(String(messageEvent.data))
 
             "/toggle_flashlight" -> {
                 val intent =
@@ -202,6 +230,11 @@ class EssentialsWearableListenerService : WearableListenerService() {
                             putBoolean("watch_write_secure_settings_granted", secureSettingsGranted)
                             if (version > 0) {
                                 putInt("watch_version_code", version)
+                            }
+                            if (jsonObj.has("builtin_watchface_active")) {
+                                putBoolean(SettingsRepository.KEY_WATCH_BUILTIN_FACE_ACTIVE, jsonObj.getBoolean("builtin_watchface_active"))
+                            } else {
+                                remove(SettingsRepository.KEY_WATCH_BUILTIN_FACE_ACTIVE)
                             }
                         }
                         WearUpdateManager.onWatchStatus(

@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">自動フリーズアプリ</string>
     <string name="freeze_automation_hint">デバイスのロック時に選択したアプリをフリーズします。電源を切った直後に画面ロックを解除した場合にアプリがフリーズするのを防ぐため、遅延時間を選択してください。</string>
     <string name="freeze_warning">システム アプリをフリーズすると危険な場合があり、予期しない動作が発生する可能性があります。</string>
+    <string name="freeze_system_apps_excluded_hint">システムアプリは除外されています。設定で「非対応/制限付きの機能」を有効にしてください。</string>
     <string name="action_enable_in_settings">設定で有効にする</string>
     <string name="freeze_dont_freeze_active_apps_title">アクティブなアプリをフリーズしない</string>
     <string name="perm_usage_stats_title">使用状況へのアクセス</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">「%1$s」の検索結果がありませんでした</string>
     <string name="search_results_title">検索結果</string>
     <string name="requires_following_permissions">%1$sを使用するには以下の権限が必要です</string>
-    <string name="setting_enable_unsupported_features_title">非対応の機能を有効化</string>
+    <string name="setting_enable_unsupported_features_title">非対応/制限付きの機能</string>
+    <string name="unsupported_sheet_title">非対応/制限付きの機能を有効にしますか？</string>
     <string name="setting_enable_unsupported_features_desc">デフォルトでは非表示になっている、OEM固有の機能や冗長な機能を表示します。</string>
     <string name="unsupported_features_warning_title">非対応の機能を有効化しますか？</string>
     <string name="unsupported_features_warning_desc">これらの機能は、すべてのデバイスで動作するとは限らず、追加の権限やルート権限が必要になる場合があります。</string>
@@ -1396,7 +1398,7 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="watch_help_title">ウォッチにインストール</string>
     <string name="watch_help_description">ウォッチの機能を利用するには、Wear OSウォッチにEssentialsコンパニオンアプリをインストールする必要があります。下のボタンをクリックすると、ウォッチでPlayストアが直接開きます。</string>
     <string name="watch_help_open_play_store">ウォッチで開く</string>
-    <string name="feat_watch_controls_title">カスタマイズ</string>
+    <string name="feat_watch_controls_title">ウォッチのコントロール</string>
     <string name="feat_watch_controls_desc">WearOSアプリのコントロールをカスタマイズする</string>
     <string name="watch_controls_long_press_hint">長押しでボタンの有効と無効を切り替える</string>
     <string name="watch_controls_reorder_title">ウォッチコントロールを並べ替え</string>
@@ -2365,4 +2367,18 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">内蔵ウォッチフェイス</string>
+    <string name="watch_watchface_desc">Wear OS 5 以前用</string>
+    <string name="watch_complications_title">At a Glance コンプリケーション</string>
+    <string name="watch_complications_desc">すべてのウォッチフェイス用</string>
+    <string name="watch_section_app">ウォッチアプリ</string>
+    <string name="watch_section_launcher">ウォッチのランチャー</string>
+    <string name="watchface_category_builtin_complications">内蔵コンプリケーション</string>
+    <string name="watch_watchface_inactive">ウォッチで使用されていません</string>
+    <string name="watchface_builtin_notice">Essentials ウォッチアプリに内蔵されたウォッチフェイス専用です（Wear OS 5 以前）。Play ストア版 Essentials を含む他のウォッチフェイスは、ウォッチ側でカスタマイズしてください。</string>
+    <string name="watchface_inactive_notice">このウォッチフェイスは使用されていないため、設定は無効です。変更するには、ウォッチで選択してください。</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">色合い</string>
+    <string name="watchface_glow_shape_title">グローの形</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

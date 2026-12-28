@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Jäädyttää sovellukset automaattisesti</string>
     <string name="freeze_automation_hint">Pysäytä valitut sovellukset, kun laite lukittuu. Valitse viive, jotta sovellukset eivät jäädy, jos avaat näytön lukituksen pian sen sammuttamisen jälkeen.</string>
     <string name="freeze_warning">Järjestelmäsovellusten jäädyttäminen voi olla vaarallista ja voi aiheuttaa odottamatonta toimintaa.</string>
+    <string name="freeze_system_apps_excluded_hint">Järjestelmäsovellukset on jätetty pois. Ota \"Ei-tuetut/rajoitetut ominaisuudet\" käyttöön asetuksissa.</string>
     <string name="action_enable_in_settings">Ota käyttöön asetuksissa</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t jäädyttää aktiiviset sovellukset</string>
     <string name="perm_usage_stats_title">Käyttötilastot</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Ei tuloksia haulle \"%1$s\"</string>
     <string name="search_results_title">Hakutulokset</string>
     <string name="requires_following_permissions">%1$s vaatii seuraavat luvat</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Ei-tuetut/rajoitetut ominaisuudet</string>
+    <string name="unsupported_sheet_title">Otetaanko ei-tuetut/rajoitetut ominaisuudet käyttöön?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1372,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Kellon säätimet</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2264,4 +2266,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Sisäänrakennettu kellotaulu</string>
+    <string name="watch_watchface_desc">Wear OS 5:lle ja vanhemmille</string>
+    <string name="watch_complications_title">At a Glance -komplikaatio</string>
+    <string name="watch_complications_desc">Kaikille kellotauluille</string>
+    <string name="watch_section_app">Kellosovellus</string>
+    <string name="watch_section_launcher">Kellon käynnistin</string>
+    <string name="watchface_category_builtin_complications">Sisäänrakennetut komplikaatiot</string>
+    <string name="watch_watchface_inactive">Ei käytössä kellossasi</string>
+    <string name="watchface_builtin_notice">Vain Essentials-kellosovelluksen sisäänrakennetulle kellotaululle, Wear OS 5:lle ja vanhemmille. Muokkaa muita kellotauluja kellossasi, myös Play Kaupan Essentialsia.</string>
+    <string name="watchface_inactive_notice">Tämä kellotaulu ei ole käytössä, joten sen asetukset on poistettu käytöstä. Valitse se kellossasi muuttaaksesi niitä.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Sävy</string>
+    <string name="watchface_glow_shape_title">Hehkun muoto</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

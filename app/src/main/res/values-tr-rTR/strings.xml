@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Uygulamaları otomatik dondurma</string>
     <string name="freeze_automation_hint">Cihaz kilitlendiğinde seçilen uygulamaları dondurun. Ekranı kapattıktan kısa bir süre sonra kilidini açarsanız uygulamaların donmasını önlemek için bir gecikme seçin.</string>
     <string name="freeze_warning">Sistem uygulamalarının dondurulması tehlikeli olabilir ve beklenmeyen davranışlara neden olabilir.</string>
+    <string name="freeze_system_apps_excluded_hint">Sistem uygulamaları hariç tutulur. Ayarlardan \"Desteklenmeyen/kısıtlı özellikler\" seçeneğini etkinleştirin.</string>
     <string name="action_enable_in_settings">Ayarlar\'da etkinleştirin</string>
     <string name="freeze_dont_freeze_active_apps_title">Aktif uygulamaları dondurmayın</string>
     <string name="perm_usage_stats_title">Kullanım İstatistikleri</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">\"%1$s\" için sonuç yok</string>
     <string name="search_results_title">Arama Sonuçları</string>
     <string name="requires_following_permissions">%1$s aşağıdaki izinleri gerektirir</string>
-    <string name="setting_enable_unsupported_features_title">Desteklenmeyen özellikleri etkinleştir</string>
+    <string name="setting_enable_unsupported_features_title">Desteklenmeyen/kısıtlı özellikler</string>
+    <string name="unsupported_sheet_title">Desteklenmeyen/kısıtlı özellikler etkinleştirilsin mi?</string>
     <string name="setting_enable_unsupported_features_desc">Varsayılan olarak gizlenmiş olan, üreticiye özgü veya gereksiz özellikleri göster.</string>
     <string name="unsupported_features_warning_title">Desteklenmeyen özellikler etkinleştirilsin mi?</string>
     <string name="unsupported_features_warning_desc">Bu özellikler her cihazda çalışmayabilir ve ek izinler veya root erişimi gerektirebilir.</string>
@@ -1385,7 +1387,7 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="watch_help_title">Saate yükle</string>
     <string name="watch_help_description">Saat özelliklerini kullanmak için Wear OS saatinize Essentials yardımcı uygulamasını yüklemeniz gerekir. Play Store\'u doğrudan saatinizde açmak için aşağıdaki düğmeye tıklayın.</string>
     <string name="watch_help_open_play_store">Saatte Aç</string>
-    <string name="feat_watch_controls_title">Özelleştirme</string>
+    <string name="feat_watch_controls_title">Saat kontrolleri</string>
     <string name="feat_watch_controls_desc">WearOS uygulama kontrollerini özelleştirin</string>
     <string name="watch_controls_long_press_hint">Düğmeleri etkinleştirmek veya devre dışı bırakmak için uzun basın</string>
     <string name="watch_controls_reorder_title">Saat kontrollerini yeniden sırala</string>
@@ -2339,4 +2341,18 @@ Sol ve sağ hareket alanları için kenar genişliklerini ayarlayın ve uygulama
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Yerleşik saat yüzü</string>
+    <string name="watch_watchface_desc">Wear OS 5 ve öncesi için</string>
+    <string name="watch_complications_title">At a Glance komplikasyonu</string>
+    <string name="watch_complications_desc">Tüm saat yüzleri için</string>
+    <string name="watch_section_app">Saat uygulaması</string>
+    <string name="watch_section_launcher">Saat başlatıcısı</string>
+    <string name="watchface_category_builtin_complications">Yerleşik komplikasyonlar</string>
+    <string name="watch_watchface_inactive">Saatinizde kullanılmıyor</string>
+    <string name="watchface_builtin_notice">Yalnızca Essentials saat uygulamasındaki yerleşik saat yüzü içindir (Wear OS 5 ve öncesi). Play Store\'daki Essentials dahil diğer saat yüzlerini saatinizden özelleştirin.</string>
+    <string name="watchface_inactive_notice">Bu saat yüzü kullanılmadığı için ayarları kapalı. Değiştirmek için saatinizde seçin.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Renk tonu</string>
+    <string name="watchface_glow_shape_title">Parıltı şekli</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

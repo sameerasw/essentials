@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Congelamento automatico delle app</string>
     <string name="freeze_automation_hint">Congela le app selezionate quando il dispositivo si blocca. Scegli un ritardo per evitare di congelare le app se sblocchi lo schermo subito dopo averlo spento.</string>
     <string name="freeze_warning">Il congelamento delle app di sistema potrebbe essere pericoloso e causare comportamenti imprevisti.</string>
+    <string name="freeze_system_apps_excluded_hint">Le app di sistema sono escluse. Attiva \"Funzionalità non supportate/limitate\" nelle impostazioni.</string>
     <string name="action_enable_in_settings">Abilita nelle Impostazioni</string>
     <string name="freeze_dont_freeze_active_apps_title">Non congelare le app attive</string>
     <string name="perm_usage_stats_title">Statistiche di utilizzo</string>
@@ -1549,7 +1550,8 @@
     <string name="feat_sync_location_reached_desc">Da mostrare nel pulsante del dispositivo</string>
     <string name="feat_daily_wallpaper_desc">Sfondo curato scelto a mano ogni giorno</string>
     <string name="settings_translated_texts">Tradotto</string>
-    <string name="setting_enable_unsupported_features_title">Attiva funzioni non supportate</string>
+    <string name="setting_enable_unsupported_features_title">Funzionalità non supportate/limitate</string>
+    <string name="unsupported_sheet_title">Attivare le funzionalità non supportate/limitate?</string>
     <string name="feat_daily_wallpaper_title">Sfondo</string>
     <string name="feat_pocket_mode_title">Modalità tasca</string>
     <string name="feat_pocket_mode_desc">Previene tocchi accidentali quando il telefono è in tasca</string>
@@ -1581,7 +1583,7 @@
     <string name="feat_standby_apps_title">App in standby</string>
     <string name="feat_mobile_data_always_on_title">Dati mobili sempre attivi</string>
     <string name="setting_location_reached_full_screen_alarm_title">Allarme a schermo intero</string>
-    <string name="feat_watch_controls_title">Personalizza</string>
+    <string name="feat_watch_controls_title">Controlli dell\'orologio</string>
     <string name="feat_watch_controls_desc">Personalizza i controlli</string>
     <string name="watch_call_sync_title">Chiamate</string>
     <string name="watch_notif_sync_title">Notifiche</string>
@@ -1678,7 +1680,7 @@
     <string name="feat_lockscreen_shortcuts_title">Scorciatoie della schermata di blocco</string>
     <string name="feat_widget_stack_title">Sovrapponi/Impila Widget</string>
     <string name="feat_widget_stack_desc">Sovrapponi widget e scorri da uno all\'altro</string>
-    <string name="watch_watchface_desc">Personalizza il quadrante orologio</string>
+    <string name="watch_watchface_desc">Per Wear OS 5 e versioni precedenti</string>
     <string name="feat_sync_sound_mode_title">Modalità audio</string>
     <string name="feat_sync_sound_mode_desc">Sincronizza automaticamente con l\'orologio</string>
     <string name="watch_notif_sync_desc">Solo per il launcher</string>
@@ -1777,8 +1779,8 @@
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
     <string name="label_device_battery">Batteria</string>
-    <string name="watch_complications_title">Complicazioni</string>
-    <string name="watch_complications_desc">Personalizza widget delle Complicazioni</string>
+    <string name="watch_complications_title">Complicazione At a Glance</string>
+    <string name="watch_complications_desc">Per qualsiasi quadrante</string>
     <string name="label_advertise_is_enabled">Mostra come abilitato</string>
     <string name="desc_advertise_is_enabled">Mostra alle app che il risparmio energetico è abilitato</string>
     <string name="label_enable_firewall">Abilita firewall</string>
@@ -1814,6 +1816,13 @@
     <string name="desc_low_power_trigger_level">per il risparmio energetico</string>
     <string name="feat_mobile_data_always_on_desc">Mantieni i dati mobili attivi anche quando il WiFi è connesso</string>
     <string name="watch_watchface_title">Quadrante Orologio</string>
+    <string name="watch_builtin_watchface_title">Quadrante integrato</string>
+    <string name="watch_section_app">App dell\'orologio</string>
+    <string name="watch_section_launcher">Launcher dell\'orologio</string>
+    <string name="watchface_category_builtin_complications">Complicazioni integrate</string>
+    <string name="watch_watchface_inactive">Non in uso sul tuo orologio</string>
+    <string name="watchface_builtin_notice">Solo per il quadrante integrato nell\'app Essentials dell\'orologio, per Wear OS 5 e versioni precedenti. Personalizza gli altri quadranti sull\'orologio, incluso Essentials del Play Store.</string>
+    <string name="watchface_inactive_notice">Questo quadrante non è in uso, quindi le sue impostazioni sono disattivate. Selezionalo sull\'orologio per modificarle.</string>
     <string name="feat_screenshots_title">Pulizia screenshot</string>
     <string name="island_media_use_art_color_title">Advertise album art color</string>
     <string name="island_media_player_style_title">Player style</string>
@@ -2140,7 +2149,7 @@
     <string name="icon_glove_mode">Modalità Guanti</string>
     <string name="icon_frame_rate">Freq. di Aggiornamento / Frame Rate</string>
     <string name="stb_clock_position">Posizione Orologio</string>
-    <string name="duo_aod_burn_in_protection_desc">Le opzioni per Mod. Ambient/AOD sono bloccate per prevenire il burn-in dello schermo. Attiva l\'opzione \"Abilita funzioni non supportate\" nelle impostazioni per personalizzare.</string>
+    <string name="duo_aod_burn_in_protection_desc">Le opzioni per Mod. Ambient/AOD sono bloccate per prevenire il burn-in dello schermo. Attiva l\'opzione \"Funzionalità non supportate/limitate\" nelle impostazioni per personalizzare.</string>
     <string name="feat_prefer_gpu_composing_title">Preferisci GPU per composizione schermo</string>
     <string name="feat_prefer_gpu_composing_desc">Disabilità overlay hardware per forzare la composizione schermo con la GPU. Si reimposta al riavvio.</string>
     <string name="pocket_mode_exclude_apps_desc">Scegli le app nelle quali Modalità Tasca non si attiverà. Per impostazione predefinita, Modalità Tasca non funzionerà durante lo streaming o in sessioni di gioco</string>
@@ -2344,4 +2353,8 @@
     <string name="diy_wait_duration">Durata</string>
     <string name="feature_reset_info_desc">Ripristina tutte le impostazioni di Essentials relative a questa funzionalità ai valori predefiniti. Le impostazioni di sistema e le autorizzazioni non vengono modificate.</string>
     <string name="duo_media_skip_apps_title">Seleziona le app da saltare</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tinta</string>
+    <string name="watchface_glow_shape_title">Forma del bagliore</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

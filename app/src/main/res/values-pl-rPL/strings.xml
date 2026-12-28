@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Automatyczne zamrażanie aplikacji</string>
     <string name="freeze_automation_hint">Zablokuj wybrane aplikacje, gdy urządzenie się zablokuje. Wybierz opóźnienie, aby uniknąć zawieszania aplikacji, jeśli odblokujesz ekran wkrótce po jego wyłączeniu.</string>
     <string name="freeze_warning">Zamrażanie aplikacji systemowych może być niebezpieczne i powodować nieoczekiwane zachowanie.</string>
+    <string name="freeze_system_apps_excluded_hint">Aplikacje systemowe są wykluczone. Włącz „Niewspierane/ograniczone funkcje” w ustawieniach.</string>
     <string name="action_enable_in_settings">Włącz w Ustawieniach</string>
     <string name="freeze_dont_freeze_active_apps_title">Nie \'nie zamrażaj aktywnych aplikacji</string>
     <string name="perm_usage_stats_title">Statystyki użytkowania</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Brak wyników dla \"%1$s\"</string>
     <string name="search_results_title">Wyniki wyszukiwania</string>
     <string name="requires_following_permissions">%1$s wymaga następujących uprawnień</string>
-    <string name="setting_enable_unsupported_features_title">Włącz niewspierane opcje </string>
+    <string name="setting_enable_unsupported_features_title">Niewspierane/ograniczone funkcje</string>
+    <string name="unsupported_sheet_title">Włączyć niewspierane/ograniczone funkcje?</string>
     <string name="setting_enable_unsupported_features_desc">Pokaż funkcje specyficzne dla producenta telefonu lub zbędne, które są domyślnie ukryte</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1374,7 +1376,7 @@ Jeśli Twoje urządzenie nie obsługuje nakładek w trybie AOD, możesz wybrać 
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Dostosuj </string>
+    <string name="feat_watch_controls_title">Sterowanie na zegarku</string>
     <string name="feat_watch_controls_desc">Dostosuj sterowanie aplikacjami WearOS</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2272,4 +2274,18 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Wbudowana tarcza</string>
+    <string name="watch_watchface_desc">Dla Wear OS 5 i starszych</string>
+    <string name="watch_complications_title">Komplikacja At a Glance</string>
+    <string name="watch_complications_desc">Dla każdej tarczy</string>
+    <string name="watch_section_app">Aplikacja na zegarku</string>
+    <string name="watch_section_launcher">Launcher zegarka</string>
+    <string name="watchface_category_builtin_complications">Wbudowane komplikacje</string>
+    <string name="watch_watchface_inactive">Nieużywana na Twoim zegarku</string>
+    <string name="watchface_builtin_notice">Tylko dla tarczy wbudowanej w aplikację Essentials na zegarku, dla Wear OS 5 i starszych. Pozostałe tarcze, w tym Essentials ze Sklepu Play, dostosujesz na zegarku.</string>
+    <string name="watchface_inactive_notice">Ta tarcza nie jest używana, więc jej ustawienia są wyłączone. Wybierz ją na zegarku, aby je zmienić.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Odcień</string>
+    <string name="watchface_glow_shape_title">Kształt poświaty</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

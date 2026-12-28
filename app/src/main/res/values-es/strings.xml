@@ -220,6 +220,7 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="freeze_auto_freeze_section">Congelar aplicaciones automáticamente</string>
     <string name="freeze_automation_hint">Congela las aplicaciones seleccionadas cuando el dispositivo se bloquee. Elige un retraso para evitar congelarlas si desbloqueas la pantalla poco después de apagarla.</string>
     <string name="freeze_warning">Congelar aplicaciones del sistema puede ser peligroso y provocar un comportamiento inesperado.</string>
+    <string name="freeze_system_apps_excluded_hint">Las aplicaciones del sistema están excluidas. Activa \"Funciones no compatibles/restringidas\" en los ajustes.</string>
     <string name="action_enable_in_settings">Activar en Ajustes</string>
     <string name="freeze_dont_freeze_active_apps_title">No congelar aplicaciones activas</string>
     <string name="perm_usage_stats_title">Estadísticas de uso</string>
@@ -1570,7 +1571,8 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="whats_new_apps_desc">La pestaña Aplicaciones ahora está completamente integrada en la función Tu Android, lo que facilita gestionar todas tus actualizaciones de aplicaciones desde un único y coherente centro unificado.</string>
     <string name="feat_safe_volume_title">Deshabilitar advertencia de volumen</string>
     <string name="feat_flashlight_title">Linterna</string>
-    <string name="setting_enable_unsupported_features_title">Habilitar funciones insoportadas</string>
+    <string name="setting_enable_unsupported_features_title">Funciones no compatibles/restringidas</string>
+    <string name="unsupported_sheet_title">¿Activar funciones no compatibles/restringidas?</string>
     <string name="setting_enable_unsupported_features_desc">Muestra las funciones específicas del fabricante o las redundantes que están ocultas de forma predeterminada.</string>
     <string name="settings_translate_mode">Modo de traducción</string>
     <string name="settings_translate_mode_desc">Mantén presionando cualquier texto para traducir y contribuye a la comunidad</string>
@@ -1590,7 +1592,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="feat_pocket_mode_title">Modo bolsillo</string>
     <string name="feat_pocket_mode_desc">Evita toques accidentales mientras está en el bolsillo</string>
     <string name="feat_sync_sound_mode_title">Sincronizar modo de sonido</string>
-    <string name="feat_watch_controls_title">Personalizar</string>
+    <string name="feat_watch_controls_title">Controles del reloj</string>
     <string name="feat_watch_controls_desc">Personalizar los controles de la app de WearOS</string>
     <string name="feat_sync_sound_mode_desc">Automáticamente sincroniza con el reloj</string>
     <string name="feat_sync_location_reached_title">Sincronización de ¿Ya llegamos?</string>
@@ -1655,7 +1657,14 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="watch_notif_sync_choose_apps">Selecciona las apps</string>
     <string name="watch_notif_sync_choose_apps_desc">Solo las apps seleccionadas se sincronizarán con el reloj</string>
     <string name="watch_watchface_title">Esfera de reloj </string>
-    <string name="watch_watchface_desc">Personaliza la esfera</string>
+    <string name="watch_builtin_watchface_title">Esfera integrada</string>
+    <string name="watch_section_app">App del reloj</string>
+    <string name="watch_section_launcher">Launcher del reloj</string>
+    <string name="watchface_category_builtin_complications">Complicaciones integradas</string>
+    <string name="watch_watchface_inactive">No se usa en tu reloj</string>
+    <string name="watchface_builtin_notice">Solo para la esfera integrada en la app Essentials del reloj, para Wear OS 5 y versiones anteriores. Personaliza cualquier otra esfera en tu reloj, incluida Essentials de Play Store.</string>
+    <string name="watchface_inactive_notice">Esta esfera no está en uso, por lo que sus ajustes están desactivados. Selecciónala en tu reloj para cambiarlos.</string>
+    <string name="watch_watchface_desc">Para Wear OS 5 y versiones anteriores</string>
     <string name="watchface_clock_font_size">Tamaño de fuente</string>
     <string name="watchface_clock_24h_title">24-hour clock</string>
     <string name="watchface_clock_dual_tone_title">Doble tono</string>
@@ -1857,11 +1866,15 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="screen_locked_disable_notification_interactions_desc">Bloquea las panel de notificaciones y los Ajustes Rapidos si se desliza hacia abajo mientras esta bloqueado</string>
     <string name="qs_secure_sensitive_tiles_desc">Solicitar desbloqueo antes de activar mosaicos sensibles de QS mientras el dispositivo está bloqueado</string>
     <string name="qs_secure_sensitive_tiles_title">Proteger mosaicos sensibles</string>
-    <string name="watch_complications_title">Complicaciones</string>
-    <string name="watch_complications_desc">Personalizar widgets de complicaciones</string>
+    <string name="watch_complications_title">Complicación At a Glance</string>
+    <string name="watch_complications_desc">Para cualquier esfera</string>
     <string name="watchface_glance_complications_desc">Seleccionar qué mostrar</string>
     <string name="watchface_show_glow_title">Mostrar brillo</string>
     <string name="watchface_show_glow_desc">Degradado dinámico en la parte superior para eventos y viajes</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tinte</string>
+    <string name="watchface_glow_shape_title">Forma del resplandor</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="setting_hidden_debugging_title">Ocultar soporte de Depuración</string>
     <string name="island_section_visuals">Visuales</string>
     <string name="island_section_duration">Tiempo</string>
@@ -2564,7 +2577,7 @@ Esto le permite a Essentials automatizarse y reiniciar Shizuku en demanda cuando
 Si el remapeo del botón tiene una acción de pulsación larga para una tecla de volumen, la tecla mantiene esa tecla que ejecuta la acción en lugar de cambiar el volumen, y una pulsación corta aún mueve el volumen por el tamaño de su escalón. Mientras se muestra el panel de volumen, el remapeo de botones se detiene de forma predeterminada, por lo que mantener presionada la tecla cambia el volumen. Desactivar \"Desactivado mientras se abre el cuadro de diálogo de volumen\" en el remapeo del botón si desea que la acción siempre gane.</string>
     <string name="volume_steps_hint">Cada pulsación de una tecla de volumen mueve el volumen de medios en muchos escalones. La tecla de retención la repite, a menos que el remapeo de botones tenga una acción de pulsaciones larga para esa tecla, lo cual tiene prioridad.</string>
     <string name="app_volume_hint">Las aplicaciones que reproducen sonido aparecen aquí automáticamente. Toque una aplicación para cambiar su volumen o elimínela para volver al volumen normal.</string>
-    <string name="duo_aod_burn_in_protection_desc">Las opciones de Ambient/AOD están bloqueadas para evitar el quemado de la pantalla. Active \"Habilitar funciones no compatibles\" en la configuración para personalizarla.</string>
+    <string name="duo_aod_burn_in_protection_desc">Las opciones de Ambient/AOD están bloqueadas para evitar el quemado de la pantalla. Active \"Funciones no compatibles/restringidas\" en la configuración para personalizarla.</string>
     <string name="about_desc_smart_pixels">Superpone un patrón a cuadros personalizable de píxeles oscurecidos en la pantalla utilizando el servicio de accesibilidad para ahorrar energía de visualización en las pantallas OLED. </string>
     <string name="about_desc_other_customizations">Funciones extra de la pantalla e interfaz del sistema se ajusta en un solo lugar.
 

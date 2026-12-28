@@ -100,6 +100,7 @@ class CaffeinateWakeLockService : Service() {
         super.onDestroy()
         wakeLock?.release()
         wakeLock = null
+        DeviceInfoSyncManager.refreshControlStates(this)
     }
 
     override fun onBind(intent: Intent?): IBinder? = null

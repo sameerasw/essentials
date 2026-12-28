@@ -266,6 +266,7 @@
     <string name="freeze_auto_freeze_section">自动冻结应用</string>
     <string name="freeze_automation_hint">设备锁定时冻结所选应用。选择一个延迟，以避免在关闭屏幕后很快解锁时冻结应用。</string>
     <string name="freeze_warning">冻结系统应用可能很危险，并可能导致意外行为。</string>
+    <string name="freeze_system_apps_excluded_hint">系统应用已排除。请在设置中启用“不支持/受限的功能”。</string>
     <string name="action_enable_in_settings">在设置中启用</string>
     <string name="freeze_dont_freeze_active_apps_title">不冻结正在使用的应用</string>
     <string name="perm_usage_stats_title">使用情况统计</string>
@@ -531,7 +532,8 @@
     <string name="search_no_results">没有「%1$s」的相关结果</string>
     <string name="search_results_title">搜索结果</string>
     <string name="requires_following_permissions">%1$s 需要以下权限</string>
-    <string name="setting_enable_unsupported_features_title">启用不支持的功能</string>
+    <string name="setting_enable_unsupported_features_title">不支持/受限的功能</string>
+    <string name="unsupported_sheet_title">启用不支持/受限的功能？</string>
     <string name="setting_enable_unsupported_features_desc">显示默认隐藏的 OEM 专属或冗余功能。</string>
     <string name="unsupported_features_warning_title">启用不支持的功能？</string>
     <string name="unsupported_features_warning_desc">这些功能可能无法在所有设备上使用，并且可能需要额外权限或 root 访问权限。</string>
@@ -1589,7 +1591,7 @@
     <string name="watch_update_required_title">更新 Essentials Wear</string>
     <string name="watch_update_required_desc">你的手表有新版 Essentials Wear 可用。请更新以确保完全兼容。</string>
     <string name="watch_update_action">更新应用</string>
-    <string name="feat_watch_controls_title">自定义</string>
+    <string name="feat_watch_controls_title">手表控件</string>
     <string name="feat_watch_controls_desc">自定义 WearOS 应用控制</string>
     <string name="watch_controls_long_press_hint">长按以启用或禁用按钮</string>
     <string name="watch_controls_reorder_title">重新排序手表控制</string>
@@ -2653,4 +2655,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">内置表盘</string>
+    <string name="watch_watchface_desc">适用于 Wear OS 5 及更早版本</string>
+    <string name="watch_complications_title">At a Glance 复杂功能</string>
+    <string name="watch_complications_desc">适用于任何表盘</string>
+    <string name="watch_section_app">手表应用</string>
+    <string name="watch_section_launcher">手表启动器</string>
+    <string name="watchface_category_builtin_complications">内置复杂功能</string>
+    <string name="watch_watchface_inactive">手表上未使用</string>
+    <string name="watchface_builtin_notice">仅适用于 Essentials 手表应用的内置表盘（Wear OS 5 及更早版本）。其他表盘（包括 Play 商店中的 Essentials）请在手表上自定义。</string>
+    <string name="watchface_inactive_notice">此表盘未在使用，因此其设置已停用。请在手表上选择此表盘以进行更改。</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">色调</string>
+    <string name="watchface_glow_shape_title">光晕形状</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

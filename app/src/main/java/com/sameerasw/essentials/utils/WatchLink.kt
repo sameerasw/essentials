@@ -19,7 +19,7 @@ import com.sameerasw.essentials.services.DeviceInfoSyncManager
 import com.sameerasw.essentials.services.WatchNotificationSyncManager
 
 object WatchLink {
-    private val syncedPaths = listOf("/device_info", "/calendar_events")
+    private val syncedPaths = listOf("/device_info", "/calendar_events", WatchControls.DATA_PATH)
 
     fun isUnlinked(context: Context): Boolean =
         SettingsRepository(context).getBoolean(SettingsRepository.KEY_WATCH_UNLINKED, false)
@@ -41,7 +41,13 @@ object WatchLink {
 
     fun link(context: Context) {
         SettingsRepository(context).putBoolean(SettingsRepository.KEY_WATCH_UNLINKED, false)
+        syncAll(context)
+    }
+
+    fun syncAll(context: Context) {
         DeviceInfoSyncManager.forceSync(context)
+        CalendarSyncManager.syncStyles(context)
         CalendarSyncManager.forceSync(context)
+        WatchControls.sync(context)
     }
 }

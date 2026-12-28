@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Автоматичне заморожування програм</string>
     <string name="freeze_automation_hint">Заморозити вибрані програми, коли пристрій заблоковано. Виберіть затримку, щоб уникнути зависання програм, якщо ви розблокуєте екран незабаром після його вимкнення.</string>
     <string name="freeze_warning">Заморожування системних програм може бути небезпечним і спричинити неочікувану поведінку.</string>
+    <string name="setting_enable_unsupported_features_title">Непідтримувані/обмежені функції</string>
+    <string name="unsupported_sheet_title">Увімкнути непідтримувані/обмежені функції?</string>
+    <string name="freeze_system_apps_excluded_hint">Системні програми виключено. Увімкніть «Непідтримувані/обмежені функції» у налаштуваннях.</string>
     <string name="action_enable_in_settings">Увімкнути в налаштуваннях</string>
     <string name="freeze_dont_freeze_active_apps_title">Не\'не заморожувати активні програми</string>
     <string name="perm_usage_stats_title">Статистика використання</string>
@@ -1557,7 +1560,7 @@
     <string name="feat_pixel_searchbar_title">Пошук Pixel</string>
     <string name="feat_pixel_searchbar_desc">Встанови Essentials як пошук за замовчуванням для домашнього екрану Pixel Launcher </string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
-    <string name="feat_watch_controls_title">Кастомізація</string>
+    <string name="feat_watch_controls_title">Керування на годиннику</string>
     <string name="feat_sync_sound_mode_title">Синхронізація режим звуку</string>
     <string name="feat_sync_sound_mode_desc">Автоматична синхронізація з годинником </string>
     <string name="feat_sync_location_reached_title">Синхронізація режиму \"Ми вже на місці\" </string>
@@ -1581,6 +1584,16 @@
     <string name="flashlight_overheat_desc">Зменшити яскравість під час довгих періодах використання</string>
     <string name="flashlight_pocket_desc">Вимкнути ліхтарик коли телефон в кармані</string>
     <string name="watch_watchface_title">Циферблат </string>
+    <string name="watch_builtin_watchface_title">Вбудований циферблат</string>
+    <string name="watch_watchface_desc">Для Wear OS 5 і старіших</string>
+    <string name="watch_complications_title">Розширення At a Glance</string>
+    <string name="watch_complications_desc">Для будь-якого циферблата</string>
+    <string name="watch_section_app">Додаток на годиннику</string>
+    <string name="watch_section_launcher">Лаунчер годинника</string>
+    <string name="watchface_category_builtin_complications">Вбудовані розширення</string>
+    <string name="watch_watchface_inactive">Не використовується на годиннику</string>
+    <string name="watchface_builtin_notice">Лише для циферблата, вбудованого в додаток Essentials на годиннику, для Wear OS 5 і старіших версій. Інші циферблати, зокрема Essentials із Play Маркету, налаштовуються на годиннику.</string>
+    <string name="watchface_inactive_notice">Цей циферблат не використовується, тому його налаштування вимкнено. Щоб змінити їх, виберіть його на годиннику.</string>
     <string name="watch_notif_sync_title">Сповіщення</string>
     <string name="watch_call_sync_title">Виклики</string>
     <string name="feat_networks_title">Мережі</string>
@@ -2076,4 +2089,8 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Відтінок</string>
+    <string name="watchface_glow_shape_title">Форма світіння</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

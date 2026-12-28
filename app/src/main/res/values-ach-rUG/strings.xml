@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Juku jami ma ki tiyo kwede</string>
     <string name="freeze_automation_hint">Juk jami ma ki yero ka jami ni ki juku. Yer kare me juku tic me gengo jami ma ki tiyo kwede ka i yabo gin ma ki neno ni cut cut inge juku ne.</string>
     <string name="freeze_warning">Gengo jami ma ki tiyo kwede i cim twero bedo gin marac ki twero kelo jami ma pi ki tamo.</string>
+    <string name="freeze_system_apps_excluded_hint">Purugram me system pe tye iye. Cak \"Jami ma pe kicwako/ma kigengo\" i ter.</string>
     <string name="action_enable_in_settings">Yab i yub</string>
     <string name="freeze_dont_freeze_active_apps_title">Pe\'Pe juku app ma tye ka tic</string>
     <string name="perm_usage_stats_title">Wel ma ki tiyo kwede</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Pe tye adwogi mo pi \"%1$s\"</string>
     <string name="search_results_title">Adwogi me yenyo</string>
     <string name="requires_following_permissions">%1$s mito twero ma lubo ni</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Jami ma pe kicwako/ma kigengo</string>
+    <string name="unsupported_sheet_title">Cak jami ma pe kicwako/ma kigengo?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1372,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Loyo cawa</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2264,4 +2266,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Watchface ma i app</string>
+    <string name="watch_watchface_desc">Pi Wear OS 5 ki ma con</string>
+    <string name="watch_complications_title">Complication me At a Glance</string>
+    <string name="watch_complications_desc">Pi watchface mo keken</string>
+    <string name="watch_section_app">App me cawa</string>
+    <string name="watch_section_launcher">Launcher me cawa</string>
+    <string name="watchface_category_builtin_complications">Complication ma i iye</string>
+    <string name="watch_watchface_inactive">Pe tye ka tic i cawa ni</string>
+    <string name="watchface_builtin_notice">Pi watchface ma tye i app me cawa me Essentials keken, pi Wear OS 5 ki ma con. Yub watchface mukene i cawa ni, medo ki Essentials me Play Store.</string>
+    <string name="watchface_inactive_notice">Watchface man pe tye ka tic, pi meno ter ne kicego. Yer i cawa ni me loko gi.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Rangi</string>
+    <string name="watchface_glow_shape_title">Kit pa mac</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

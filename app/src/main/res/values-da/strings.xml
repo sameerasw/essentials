@@ -215,6 +215,9 @@
     <string name="freeze_auto_freeze_section">Autofrys apps</string>
     <string name="freeze_automation_hint">Frys valgte apps, når enheden låser. Vælg en forsinkelse for at undgå at fryse apps, hvis du låser skærmen op kort efter at have slukket den.</string>
     <string name="freeze_warning">Frysning af systemapps kan være farligt og kan forårsage uventet adfærd.</string>
+    <string name="setting_enable_unsupported_features_title">Ikke-understøttede/begrænsede funktioner</string>
+    <string name="unsupported_sheet_title">Aktivér ikke-understøttede/begrænsede funktioner?</string>
+    <string name="freeze_system_apps_excluded_hint">Systemapps er udeladt. Aktivér \"Ikke-understøttede/begrænsede funktioner\" i indstillingerne.</string>
     <string name="action_enable_in_settings">Aktiver i Indstillinger</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t fryse aktive apps</string>
     <string name="perm_usage_stats_title">Brugsstatistik</string>
@@ -2011,4 +2014,19 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Indbygget urskive</string>
+    <string name="watch_watchface_desc">Til Wear OS 5 og ældre</string>
+    <string name="watch_complications_title">At a Glance-komplikation</string>
+    <string name="watch_complications_desc">Til alle urskiver</string>
+    <string name="feat_watch_controls_title">Urkontroller</string>
+    <string name="watch_section_app">Ur-app</string>
+    <string name="watch_section_launcher">Ur-launcher</string>
+    <string name="watchface_category_builtin_complications">Indbyggede komplikationer</string>
+    <string name="watch_watchface_inactive">Bruges ikke på dit ur</string>
+    <string name="watchface_builtin_notice">Kun til urskiven, der er indbygget i Essentials-appen på uret, til Wear OS 5 og ældre. Tilpas alle andre urskiver på dit ur, også Essentials fra Play Butik.</string>
+    <string name="watchface_inactive_notice">Denne urskive er ikke i brug, så dens indstillinger er slået fra. Vælg den på dit ur for at ændre dem.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Farvetone</string>
+    <string name="watchface_glow_shape_title">Glødens form</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

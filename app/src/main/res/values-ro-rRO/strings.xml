@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Înghețați automat aplicațiile</string>
     <string name="freeze_automation_hint">Înghețați aplicațiile selectate când dispozitivul se blochează. Alegeți o întârziere pentru a evita înghețarea aplicațiilor dacă deblocați ecranul la scurt timp după ce îl opriți.</string>
     <string name="freeze_warning">Înghețarea aplicațiilor de sistem poate fi periculoasă și poate provoca un comportament neașteptat.</string>
+    <string name="freeze_system_apps_excluded_hint">Aplicațiile de sistem sunt excluse. Activează „Funcții neacceptate/restricționate” în setări.</string>
     <string name="action_enable_in_settings">Activați în Setări</string>
     <string name="freeze_dont_freeze_active_apps_title">Nu\'Nu înghețați aplicațiile active</string>
     <string name="perm_usage_stats_title">Statistici de utilizare</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Niciun rezultat pentru \"%1$s\"</string>
     <string name="search_results_title">Rezultatele căutării</string>
     <string name="requires_following_permissions">%1$s necesită următoarele permisiuni</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Funcții neacceptate/restricționate</string>
+    <string name="unsupported_sheet_title">Activezi funcțiile neacceptate/restricționate?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1372,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Comenzile ceasului</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2264,4 +2266,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Cadran integrat</string>
+    <string name="watch_watchface_desc">Pentru Wear OS 5 și versiuni mai vechi</string>
+    <string name="watch_complications_title">Complicație At a Glance</string>
+    <string name="watch_complications_desc">Pentru orice cadran</string>
+    <string name="watch_section_app">Aplicația ceasului</string>
+    <string name="watch_section_launcher">Launcherul ceasului</string>
+    <string name="watchface_category_builtin_complications">Complicații integrate</string>
+    <string name="watch_watchface_inactive">Nu este folosit pe ceasul tău</string>
+    <string name="watchface_builtin_notice">Doar pentru cadranul integrat în aplicația Essentials de pe ceas, pentru Wear OS 5 și versiuni mai vechi. Personalizează celelalte cadrane pe ceas, inclusiv Essentials din Magazin Play.</string>
+    <string name="watchface_inactive_notice">Acest cadran nu este folosit, așa că setările lui sunt dezactivate. Selectează-l pe ceas pentru a le modifica.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Nuanță</string>
+    <string name="watchface_glow_shape_title">Forma strălucirii</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

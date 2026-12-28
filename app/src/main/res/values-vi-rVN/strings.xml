@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Tự động đóng băng ứng dụng</string>
     <string name="freeze_automation_hint">Đóng băng các ứng dụng đã chọn khi thiết bị khóa. Chọn độ trễ để tránh ứng dụng bị treo nếu bạn mở khóa màn hình ngay sau khi tắt.</string>
     <string name="freeze_warning">Việc đóng băng các ứng dụng hệ thống có thể nguy hiểm và có thể gây ra hành vi không mong muốn.</string>
+    <string name="freeze_system_apps_excluded_hint">Ứng dụng hệ thống bị loại trừ. Bật \"Tính năng không hỗ trợ/bị hạn chế\" trong cài đặt.</string>
     <string name="action_enable_in_settings">Bật trong Cài đặt</string>
     <string name="freeze_dont_freeze_active_apps_title">Không\'không đóng băng các ứng dụng đang hoạt động</string>
     <string name="perm_usage_stats_title">Thống kê sử dụng</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Không có kết quả cho \"%1$s\"</string>
     <string name="search_results_title">Kết quả tìm kiếm</string>
     <string name="requires_following_permissions">%1$s yêu cầu các quyền sau</string>
-    <string name="setting_enable_unsupported_features_title">Bật những tính năng không hỗ trợ</string>
+    <string name="setting_enable_unsupported_features_title">Tính năng không hỗ trợ/bị hạn chế</string>
+    <string name="unsupported_sheet_title">Bật tính năng không hỗ trợ/bị hạn chế?</string>
     <string name="setting_enable_unsupported_features_desc">Hiển thị các tính năng dành riêng cho nhà sản xuất thiết bị gốc (OEM) hoặc các tính năng dư thừa bị ẩn theo mặc định</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1394,7 +1396,7 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Tùy chỉnh</string>
+    <string name="feat_watch_controls_title">Điều khiển đồng hồ</string>
     <string name="feat_watch_controls_desc">Tùy chỉnh các điều khiển ứng dụng WearOS</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2362,4 +2364,18 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Mặt đồng hồ tích hợp</string>
+    <string name="watch_watchface_desc">Dành cho Wear OS 5 trở xuống</string>
+    <string name="watch_complications_title">Tiện ích At a Glance</string>
+    <string name="watch_complications_desc">Cho mọi mặt đồng hồ</string>
+    <string name="watch_section_app">Ứng dụng đồng hồ</string>
+    <string name="watch_section_launcher">Trình khởi chạy đồng hồ</string>
+    <string name="watchface_category_builtin_complications">Tiện ích tích hợp</string>
+    <string name="watch_watchface_inactive">Không được dùng trên đồng hồ</string>
+    <string name="watchface_builtin_notice">Chỉ dành cho mặt đồng hồ tích hợp trong ứng dụng Essentials trên đồng hồ, cho Wear OS 5 trở xuống. Hãy tùy chỉnh các mặt đồng hồ khác ngay trên đồng hồ, kể cả Essentials từ Play Store.</string>
+    <string name="watchface_inactive_notice">Mặt đồng hồ này không được dùng nên các cài đặt của nó đã bị tắt. Hãy chọn nó trên đồng hồ để thay đổi.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Sắc thái</string>
+    <string name="watchface_glow_shape_title">Hình dạng ánh sáng</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

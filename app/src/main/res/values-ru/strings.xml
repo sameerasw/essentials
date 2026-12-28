@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Автоматическое замораживание приложений</string>
     <string name="freeze_automation_hint">Заморозить выбранные приложения при блокировке устройства. Выберите задержку, чтобы избежать зависания приложений, если вы разблокируете экран вскоре после его выключения.</string>
     <string name="freeze_warning">Замораживание системных приложений опасно и может привести к неожиданным ошибкам.</string>
+    <string name="freeze_system_apps_excluded_hint">Системные приложения исключены. Включите «Неподдерживаемые/ограниченные функции» в настройках.</string>
     <string name="action_enable_in_settings">Включить в настройках</string>
     <string name="freeze_dont_freeze_active_apps_title">Не замораживать активные приложения</string>
     <string name="perm_usage_stats_title">Статистика использования</string>
@@ -1552,7 +1553,7 @@
     <string name="feat_power_battery_desc">Оптимизация энергопотребления</string>
     <string name="feat_pocket_mode_title">Карманный режим</string>
     <string name="feat_pocket_mode_desc">Предотвращать случайные касания, когда телефон находится в кармане</string>
-    <string name="feat_watch_controls_title">Настроить</string>
+    <string name="feat_watch_controls_title">Управление на часах</string>
     <string name="feat_watch_controls_desc">Настроить элементы управления</string>
     <string name="feat_sync_sound_mode_title">Синхронизация звукового режима</string>
     <string name="feat_sync_sound_mode_desc">Автоматически синхронизировать с часами</string>
@@ -1565,7 +1566,7 @@
     <string name="feat_daily_wallpaper_desc">Подборка обоев на каждый день и живые обои</string>
     <string name="settings_translate_mode">Режим перевода</string>
     <string name="settings_translate_mode_desc">Нажмите и удерживайте любой текст, чтобы перевести его и помочь сообществу</string>
-    <string name="setting_enable_unsupported_features_title">Включить неподдерживаемые функции</string>
+    <string name="setting_enable_unsupported_features_title">Неподдерживаемые/ограниченные функции</string>
     <string name="setting_enable_unsupported_features_desc">Показывать функции для отдельных производителей и дублирующие функции, скрытые по умолчанию.</string>
     <string name="settings_translated_texts">Переведённые строки</string>
     <string name="settings_translated_texts_desc">Ожидают отправки правки: %d — нажмите, чтобы отправить или отменить</string>
@@ -1763,9 +1764,16 @@
     <string name="notification_lighting_ripple_position_pick_desc">Тапните где угодно на экране что бы выбрать место старта ряби</string>
     <string name="notification_lighting_ripple_sparkle_title">Частицы</string>
     <string name="watch_watchface_title">Циферблат</string>
-    <string name="watch_watchface_desc">Настройка циферблата</string>
-    <string name="watch_complications_title">Виджеты</string>
-    <string name="watch_complications_desc">Настройка виджетов циферблата</string>
+    <string name="watch_builtin_watchface_title">Встроенный циферблат</string>
+    <string name="watch_section_app">Приложение на часах</string>
+    <string name="watch_section_launcher">Лаунчер часов</string>
+    <string name="watchface_category_builtin_complications">Встроенные расширения</string>
+    <string name="watch_watchface_inactive">Не используется на ваших часах</string>
+    <string name="watchface_builtin_notice">Только для циферблата, встроенного в приложение Essentials на часах, для Wear OS 5 и более ранних версий. Другие циферблаты, включая Essentials из Play Маркета, настраиваются на часах.</string>
+    <string name="watchface_inactive_notice">Этот циферблат не используется, поэтому его настройки отключены. Чтобы изменить их, выберите его на часах.</string>
+    <string name="watch_watchface_desc">Для Wear OS 5 и старше</string>
+    <string name="watch_complications_title">Расширение At a Glance</string>
+    <string name="watch_complications_desc">Для любого циферблата</string>
     <string name="qs_secure_sensitive_tiles_title">Защита конфиденциальных плиток</string>
     <string name="qs_secure_sensitive_tiles_desc">Требовать разблокировку перед запуском конфиденциальных плиток быстрых настроек</string>
     <string name="perm_write_secure_instructions">Это разрешение можно выдать с компьютера через ADB: скопируйте команду ниже и выполните её в оболочке ADB.\n\nТакже можно выдать разрешение через Shizuku с помощью кнопки ниже.\n\nЭто нужно сделать только один раз.</string>
@@ -1793,6 +1801,10 @@
     <string name="watchface_glance_complications_desc">Выберите, что показывать</string>
     <string name="watchface_show_glow_title">Показывать свечение</string>
     <string name="watchface_show_glow_desc">Динамический градиент акцентного цвета сверху при приближении событий и поездок</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Оттенок</string>
+    <string name="watchface_glow_shape_title">Форма свечения</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watchface_clock_24h_title">24-часовой формат времени</string>
     <string name="watchface_clock_dual_tone_title">Двойной тон</string>
     <string name="watchface_clock_dual_tone_desc">Часы белым, минуты акцентным цветом</string>
@@ -2399,7 +2411,7 @@
     <string name="feat_aod_wallpaper_extended_section_title">Расширенная информация</string>
     <string name="about_desc_aod_wallpaper">Показывает ваши обои за часами на Always On Display с помощью наложения. Можно настроить непрозрачность, размытие, виньетку и порог чёрного. Также можно выбрать своё изображение или показывать обложку альбома играющей музыки.\n\nРаботает только со статичными обоями. Живые и видеообои не поддерживаются.\n\nДля показа наложения требуется доступ к специальным возможностям, а для чтения текущих обоев — доступ к хранилищу. Доступ к уведомлениям нужен, только если включена обложка альбома.</string>
     <string name="stb_hide_entire_status_bar_title">Скрыть всю строку состояния</string>
-    <string name="duo_aod_burn_in_protection_desc">Параметры Ambient/AOD заблокированы, чтобы предотвратить выгорание экрана. Включите параметр «Включить неподдерживаемые функции» в настройках, чтобы настроить параметры под себя.</string>
+    <string name="duo_aod_burn_in_protection_desc">Параметры Ambient/AOD заблокированы, чтобы предотвратить выгорание экрана. Включите параметр «Неподдерживаемые/ограниченные функции» в настройках, чтобы настроить параметры под себя.</string>
     <string name="island_auto_align_camera">Автоматически построить островок под камеру</string>
     <string name="island_expanded_offset_y_title">Расширенное вертикальное смещение</string>
     <string name="island_section_hiding">Скрыть</string>
@@ -3110,7 +3122,7 @@
     <string name="stb_info_broken_android_16_qpr1">Может не работать после Android 16 QPR1</string>
     <string name="stb_info_not_effective">Известно, что не действует</string>
     <string name="action_reorder">Изменить порядок</string>
-    <string name="unsupported_sheet_title">Включить неподдерживаемые функции?</string>
+    <string name="unsupported_sheet_title">Включить неподдерживаемые/ограниченные функции?</string>
     <string name="unsupported_sheet_body">Эти функции не проверялись на вашем устройстве. Они могут не работать, требовать дополнительных разрешений или root и что-нибудь сломать. Продолжайте, только если понимаете риск. Будет включено:</string>
     <string name="unsupported_cap_hidden_title">Скрытые функции</string>
     <string name="unsupported_cap_hidden_desc">Функции для отдельных производителей и дублирующие функции, скрытые по умолчанию.</string>

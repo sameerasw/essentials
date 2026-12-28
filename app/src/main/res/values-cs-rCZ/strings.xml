@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Automatické zmrazení aplikací</string>
     <string name="freeze_automation_hint">Zmrazit vybrané aplikace, když se zařízení uzamkne. Zvolte zpoždění, abyste zabránili zamrznutí aplikací, pokud obrazovku odemknete krátce po jejím vypnutí.</string>
     <string name="freeze_warning">Zamrznutí systémových aplikací může být nebezpečné a může způsobit neočekávané chování.</string>
+    <string name="freeze_system_apps_excluded_hint">Systémové aplikace jsou vyloučeny. Povolte \"Nepodporované/omezené funkce\" v nastavení.</string>
     <string name="action_enable_in_settings">Povolit v Nastavení</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'• zmrazit aktivní aplikace</string>
     <string name="perm_usage_stats_title">Statistiky použití</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">Žádné výsledky pro \"%1$s\"</string>
     <string name="search_results_title">Výsledky vyhledávání</string>
     <string name="requires_following_permissions">%1$s vyžaduje následující oprávnění</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Nepodporované/omezené funkce</string>
+    <string name="unsupported_sheet_title">Povolit nepodporované/omezené funkce?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1372,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Ovládání hodinek</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2264,4 +2266,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Vestavěný ciferník</string>
+    <string name="watch_watchface_desc">Pro Wear OS 5 a starší</string>
+    <string name="watch_complications_title">Komplikace At a Glance</string>
+    <string name="watch_complications_desc">Pro jakýkoli ciferník</string>
+    <string name="watch_section_app">Aplikace v hodinkách</string>
+    <string name="watch_section_launcher">Launcher hodinek</string>
+    <string name="watchface_category_builtin_complications">Vestavěné komplikace</string>
+    <string name="watch_watchface_inactive">V hodinkách se nepoužívá</string>
+    <string name="watchface_builtin_notice">Pouze pro ciferník vestavěný v aplikaci Essentials pro hodinky, pro Wear OS 5 a starší. Ostatní ciferníky, včetně Essentials z Obchodu Play, upravíte v hodinkách.</string>
+    <string name="watchface_inactive_notice">Tento ciferník se nepoužívá, proto je jeho nastavení vypnuté. Chcete-li ho změnit, vyberte ciferník v hodinkách.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Odstín</string>
+    <string name="watchface_glow_shape_title">Tvar záře</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

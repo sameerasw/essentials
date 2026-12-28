@@ -518,6 +518,7 @@
     <string name="freeze_auto_freeze_section">Auto freeze apps</string>
     <string name="freeze_automation_hint">Freeze selected apps when the device locks. Choose a delay to avoid freezing apps if you unlock the screen shortly after turning it off.</string>
     <string name="freeze_warning">Freezing system apps might be dangerous and may cause unexpected behavior.</string>
+    <string name="freeze_system_apps_excluded_hint">System apps are excluded. Enable \"Unsupported/Restricted features\" in settings.</string>
     <string name="action_enable_in_settings">Enable in Settings</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t freeze active apps</string>
     <string name="perm_usage_stats_title">Usage Stats</string>
@@ -875,9 +876,9 @@
     <string name="search_no_results">No results for \"%1$s\"</string>
     <string name="search_results_title">Search Results</string>
     <string name="requires_following_permissions">%1$s requires following permissions</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Unsupported/Restricted features</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
-    <string name="unsupported_sheet_title">Enable unsupported features?</string>
+    <string name="unsupported_sheet_title">Enable unsupported/restricted features?</string>
     <string name="unsupported_sheet_body">These features are untested on your device. They may not work, could require extra permissions or root access, and can break things. Only continue if you understand the risk. This enables:</string>
     <string name="unsupported_cap_hidden_title">Hidden features</string>
     <string name="unsupported_cap_hidden_desc">OEM-specific or redundant features that are hidden by default.</string>
@@ -2281,7 +2282,7 @@
     <string name="watch_update_required_title">Update Essentials Wear</string>
     <string name="watch_update_required_desc">A new version of Essentials Wear is available for your watch. Update to ensure full compatibility.</string>
     <string name="watch_update_action">Update App</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Watch controls</string>
     <string name="feat_watch_controls_desc">Customize controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -3002,7 +3003,14 @@
     <string name="action_clear">Clear</string>
     <string name="action_send_to_mac">AirSync</string>
     <string name="watch_watchface_title">Watchface</string>
-    <string name="watch_watchface_desc">Customize the watchface</string>
+    <string name="watch_builtin_watchface_title">Built-in watchface</string>
+    <string name="watch_section_app">Watch app</string>
+    <string name="watch_section_launcher">Watch launcher</string>
+    <string name="watchface_category_builtin_complications">Built-in complications</string>
+    <string name="watch_watchface_inactive">Not in use on your watch</string>
+    <string name="watchface_builtin_notice">Only for the watchface built into the Essentials watch app, for Wear OS 5 and older. Customize any other watchface on your watch, including Essentials from the Play Store.</string>
+    <string name="watchface_inactive_notice">This watchface isn\'t in use, so its settings are turned off. Select it on your watch to change them.</string>
+    <string name="watch_watchface_desc">For Wear OS 5 and older</string>
     <string name="watchface_category_battery">Battery &amp; Icons</string>
     <string name="watchface_hide_battery_title">Hide battery</string>
     <string name="watchface_hide_battery_desc">Hide battery arc tracks and indicators</string>
@@ -3032,7 +3040,6 @@
     <string name="watchface_category_glance">At a Glance &amp; Glow</string>
     <string name="watchface_show_glance_title">Show at a glance</string>
     <string name="watchface_show_glance_desc">Show contextual info or next alarm at top</string>
-    <string name="watchface_glance_complications_title">Complications</string>
     <string name="watchface_glance_complications_desc">Choose what to show</string>
     <string name="watchface_glance_comp_battery_alerts_title">Low battery alert</string>
     <string name="watchface_glance_comp_battery_alerts_desc">Show alert when watch or phone battery is below 20%</string>
@@ -3046,6 +3053,10 @@
     <string name="watchface_glance_comp_alarm_desc">Show upcoming alarm time when no events</string>
     <string name="watchface_show_glow_title">Show glow</string>
     <string name="watchface_show_glow_desc">Dynamic top accent gradient approaching events and travel</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tint</string>
+    <string name="watchface_glow_shape_title">Glow shape</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watchface_category_clock">Clock</string>
     <string name="watchface_clock_font_size">Font size</string>
     <string name="watchface_clock_24h_title">24-hour clock</string>
@@ -3060,8 +3071,8 @@
     <string name="licenses_credits_subtitle" translatable="false">Open source projects powering Essentials</string>
     <string name="action_license" translatable="false">License</string>
     <string name="action_source_code" translatable="false">Source Code</string>
-    <string name="watch_complications_title">Complications</string>
-    <string name="watch_complications_desc">Customize complication widgets</string>
+    <string name="watch_complications_title">At a Glance complication</string>
+    <string name="watch_complications_desc">For any watchface</string>
     <string name="glance_complication_label">At a Glance</string>
 
     <!-- AOD Wallpaper -->
@@ -3249,7 +3260,7 @@
     <string name="duo_material_you_title">Use Material You colors</string>
     <string name="duo_hide_when_screen_off_title">Hide when screen off</string>
     <string name="duo_hide_when_screen_off_only_idle_title">Only hide on AOD while idle</string>
-    <string name="duo_aod_burn_in_protection_desc">Ambient/AOD options are locked to prevent screen burn-in. Turn on \"Enable unsupported features\" in settings to customize.</string>
+    <string name="duo_aod_burn_in_protection_desc">Ambient/AOD options are locked to prevent screen burn-in. Turn on \"Unsupported/Restricted features\" in settings to customize.</string>
     <string name="duo_section_actions">Actions</string>
     <string name="duo_action_tap_title">Tap</string>
     <string name="duo_action_double_tap_title">Double tap</string>

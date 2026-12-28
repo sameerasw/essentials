@@ -263,6 +263,7 @@
     <string name="freeze_auto_freeze_section">Қолданбаны автоматты түрде мұздату</string>
     <string name="freeze_automation_hint">Құрылғы құлыпталған кезде таңдалған қолданбаларды тоқтатыңыз. Экран өшірілгеннен кейін көп ұзамай оның құлпын ашсаңыз, қолданбалардың қатып қалмауы үшін кідірісті таңдаңыз.</string>
     <string name="freeze_warning">Жүйе қолданбаларын мұздату қауіпті және күтпеген қателерге әкелуі мүмкін.</string>
+    <string name="freeze_system_apps_excluded_hint">Жүйе қолданбалары қосылмаған. Параметрлерде \"Қолдау көрсетілмейтін/шектелген мүмкіндіктер\" қосыңыз.</string>
     <string name="action_enable_in_settings">Параметрлерде қосыңыз</string>
     <string name="freeze_dont_freeze_active_apps_title">Белсенді қолданбаларды қатырмаңыз</string>
     <string name="perm_usage_stats_title">Қолдану статистикасы</string>
@@ -532,7 +533,7 @@
     <string name="search_no_results">\"%1$s\" бойынша нәтижелер жоқ</string>
     <string name="search_results_title">Іздеу нәтижелері</string>
     <string name="requires_following_permissions">%1$s келесі рұқсаттарды қажет етеді</string>
-    <string name="setting_enable_unsupported_features_title">Қолдау көрсетілмейтін мүмкіндіктерді көрсету</string>
+    <string name="setting_enable_unsupported_features_title">Қолдау көрсетілмейтін/шектелген мүмкіндіктер</string>
     <string name="setting_enable_unsupported_features_desc">Әдепкі бойынша жасырылған OEM-арнайы және артық мүмкіндіктерді көрсетіңіз.</string>
     <string name="unsupported_features_warning_title">Қолдау көрсетілмейтін мүмкіндіктерді қосу керек пе?</string>
     <string name="unsupported_features_warning_desc">Бұл мүмкіндіктер әрбір құрылғыда жұмыс істемеуі мүмкін және қосымша рұқсаттарды немесе түбірлік қатынасты қажет етуі мүмкін.</string>
@@ -1631,7 +1632,7 @@
     <string name="watch_update_required_title">Essentials Wear жаңартыңыз</string>
     <string name="watch_update_required_desc">Essentials Wear қолданбасының жаңа нұсқасы сағатыңыз үшін қолжетімді. Толық үйлесімділікті қамтамасыз ету үшін жаңартыңыз.</string>
     <string name="watch_update_action">Қолданбаны жаңарту</string>
-    <string name="feat_watch_controls_title">Баптау</string>
+    <string name="feat_watch_controls_title">Сағатты басқару</string>
     <string name="feat_watch_controls_desc">Сағатыңыздың мүмкіндіктерін таңдаңыз</string>
     <string name="watch_controls_long_press_hint">Түймелерді қосу немесе өшіру үшін ұзақ басыңыз</string>
     <string name="watch_controls_reorder_title">Сағатты басқару элементтерін қайта реттеңіз</string>
@@ -2908,7 +2909,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="feat_split_screen_gesture_title">Экранды бөлу қимылы</string>
     <string name="feat_split_screen_gesture_desc">Ағымдағы қолданбаны бөлу немесе жалғастыру үшін екі саусақпен экранның төменгі жиегінен жоғары сырғытыңыз.</string>
     <string name="action_reorder">Қайта тапсырыс беру</string>
-    <string name="unsupported_sheet_title">Қолдау көрсетілмейтін мүмкіндіктерді қосу керек пе?</string>
+    <string name="unsupported_sheet_title">Қолдау көрсетілмейтін/шектелген мүмкіндіктерді қосу керек пе?</string>
     <string name="unsupported_sheet_body">Бұл мүмкіндіктер құрылғыңызда тексерілмеген. Олар жұмыс істемеуі мүмкін, қосымша рұқсаттарды немесе түбірлік қатынасты талап етуі мүмкін және заттарды бұзуы мүмкін. Тәуекелді түсінсеңіз ғана жалғастырыңыз. Бұл мүмкіндік береді:</string>
     <string name="unsupported_cap_hidden_title">Жасырын мүмкіндіктер</string>
     <string name="unsupported_cap_hidden_desc">Әдепкі бойынша жасырылған OEM-арнайы немесе артық мүмкіндіктер.</string>
@@ -3329,7 +3330,14 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="action_clear">Таза</string>
     <string name="action_send_to_mac">AirSync</string>
     <string name="watch_watchface_title">Теру</string>
-    <string name="watch_watchface_desc">Сағат бетін теңшеу</string>
+    <string name="watch_builtin_watchface_title">Кірістірілген циферблат</string>
+    <string name="watch_section_app">Сағат қолданбасы</string>
+    <string name="watch_section_launcher">Сағат лаунчері</string>
+    <string name="watchface_category_builtin_complications">Кірістірілген кеңейтімдер</string>
+    <string name="watch_watchface_inactive">Сағатыңызда қолданылмайды</string>
+    <string name="watchface_builtin_notice">Тек Essentials сағат қолданбасына кірістірілген циферблат үшін, Wear OS 5 және ескі нұсқаларда. Play Store-дағы Essentials-ты қоса, басқа циферблаттарды сағатта реттеңіз.</string>
+    <string name="watchface_inactive_notice">Бұл циферблат қолданылмайды, сондықтан оның параметрлері өшірілген. Өзгерту үшін оны сағатта таңдаңыз.</string>
+    <string name="watch_watchface_desc">Wear OS 5 және ескі нұсқалар үшін</string>
     <string name="watchface_category_battery">Батарея және белгішелер</string>
     <string name="watchface_hide_battery_title">Батарея индикаторын жасыру</string>
     <string name="watchface_hide_battery_desc">Доғаларды, жолдарды және батарея көрсеткіштерін жасырыңыз</string>
@@ -3359,7 +3367,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_category_glance">Бір қарағанда және жарқырау</string>
     <string name="watchface_show_glance_title">Бір қарағанда көрсету</string>
     <string name="watchface_show_glance_desc">Жоғарғы жағында мәтінмәндік ақпаратты немесе келесі дабылды көрсетіңіз</string>
-    <string name="watchface_glance_complications_title">Асқынулар</string>
     <string name="watchface_glance_complications_desc">Нені көрсету керектігін таңдаңыз</string>
     <string name="watchface_glance_comp_battery_alerts_title">Төмен батарея туралы ескерту</string>
     <string name="watchface_glance_comp_battery_alerts_desc">Сағат немесе телефон батареясы 20%-дан төмен болғанда ескерту көрсету</string>
@@ -3373,6 +3380,10 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_glance_comp_alarm_desc">Оқиғалар болмаған кезде алдағы дабыл уақытын көрсетіңіз</string>
     <string name="watchface_show_glow_title">Жарқырауды көрсетіңіз</string>
     <string name="watchface_show_glow_desc">Оқиғалар мен сапарлар жақындаған сайын үстіңгі жағындағы динамикалық екпін түс градиенті</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Реңк</string>
+    <string name="watchface_glow_shape_title">Жарқыл пішіні</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="watchface_category_clock">Сағат</string>
     <string name="watchface_clock_font_size">Қаріп өлшемі</string>
     <string name="watchface_clock_24h_title">Тәуліктік пішім</string>
@@ -3381,8 +3392,8 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="watchface_clock_outline_title">Тек контур</string>
     <string name="watchface_clock_outline_desc">Мәтінді толтырудың орнына тек қаріп контурларын көрсетіңіз</string>
     <string name="watchface_clock_outline_thickness">Контурдың қалыңдығы</string>
-    <string name="watch_complications_title">Виджеттер</string>
-    <string name="watch_complications_desc">Сағат беті виджеттерін орнату</string>
+    <string name="watch_complications_title">At a Glance кеңейтімі</string>
+    <string name="watch_complications_desc">Кез келген циферблат үшін</string>
     <string name="glance_complication_label">Бір қарағанда</string>
     <string name="feat_aod_wallpaper_section_title">Түсқағаз</string>
     <string name="feat_aod_wallpaper_title">AOD жүйесінде тұсқағазды көрсету</string>
@@ -3555,7 +3566,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="duo_material_you_title">Материалды өз түстеріңізді пайдаланыңыз</string>
     <string name="duo_hide_when_screen_off_title">Экран өшірулі кезде жасыру</string>
     <string name="duo_hide_when_screen_off_only_idle_title">AOD жүйесінде тек бос уақыт кезінде жасырыңыз</string>
-    <string name="duo_aod_burn_in_protection_desc">Экранның күйіп кетуін болдырмау үшін қоршаған орта/AOD опциялары құлыпталған. Реттеу үшін параметрлерде \"Қолдау көрсетілмейтін мүмкіндіктерді қосу\" қосыңыз.</string>
+    <string name="duo_aod_burn_in_protection_desc">Экранның күйіп кетуін болдырмау үшін қоршаған орта/AOD опциялары құлыпталған. Реттеу үшін параметрлерде \"Қолдау көрсетілмейтін/шектелген мүмкіндіктер\" қосыңыз.</string>
     <string name="duo_section_actions">Әрекеттер</string>
     <string name="duo_action_tap_title">түртіңіз</string>
     <string name="duo_action_double_tap_title">Екі рет түртіңіз</string>

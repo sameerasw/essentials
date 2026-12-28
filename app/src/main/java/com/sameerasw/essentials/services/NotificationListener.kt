@@ -38,6 +38,7 @@ import com.sameerasw.island.domain.model.ProgressNotificationData
 import com.sameerasw.essentials.domain.model.RippleConfig
 import com.sameerasw.island.service.IslandNotificationListener
 import com.sameerasw.island.service.LiveUpdateSnoozer
+import com.sameerasw.island.utils.chronometer.ChronometerRepository
 import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.services.widgets.PixelSearchbarWidget
@@ -1299,6 +1300,7 @@ class NotificationListener : IslandNotificationListener() {
         }
 
     override fun isNavigationNotification(sbn: StatusBarNotification): Boolean {
+        if (ChronometerRepository.isRecorder(sbn)) return false
         val notification = sbn.notification
         val channelId = notification.channelId
 

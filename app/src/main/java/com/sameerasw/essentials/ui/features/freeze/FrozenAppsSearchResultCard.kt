@@ -251,7 +251,7 @@ fun FrozenAppsSearchResultCard(
             availableTags = freezeTags,
             assignedTagIds = freezeAppTagMap[targetApp.packageName] ?: emptyList(),
             onDismissRequest = { appForTagAssignment = null },
-            onSave = { selectedTagIds ->
+            onSave = { selectedTagIds, _ ->
                 viewModel.setAppTags(context, targetApp.packageName, selectedTagIds)
             },
         )

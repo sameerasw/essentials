@@ -13,12 +13,16 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.provider.CalendarContract
 import android.util.Log
+import androidx.core.graphics.toColorInt
+import com.google.android.gms.wearable.Asset
 import com.google.android.gms.wearable.DataMap
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.sameerasw.essentials.data.repository.CalendarRepository
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.PlayServices
+import com.sameerasw.essentials.utils.WatchControls
+import com.sameerasw.island.plugins.calendar.CalendarIcons
 
 object CalendarSyncManager {
     private const val TAG = "CalendarSyncManager"
@@ -176,6 +180,17 @@ object CalendarSyncManager {
             Log.e(TAG, "Error configuring calendars visibility", e)
         }
 
+        pushEvents(context)
+    }
+
+    fun syncStyles(context: Context) {
+        syncExecutor.execute {
+            val isEnabled = SettingsRepository(context).getBoolean(SettingsRepository.KEY_CALENDAR_SYNC_ENABLED, false)
+            if (isEnabled && CalendarRepository.hasPermission(context)) pushEvents(context)
+        }
+    }
+
+    private fun pushEvents(context: Context) {
         Log.d(TAG, "Starting sync...")
         val events = queryUpcomingEvents(context)
 
@@ -199,14 +214,28 @@ object CalendarSyncManager {
     // The watch expects the provider's own all-day convention, so this keeps the raw times
     private fun queryUpcomingEvents(context: Context): List<CalendarEvent> {
         val nowMillis = System.currentTimeMillis()
-        val selectedIds = SettingsRepository(context).getCalendarSyncSelectedCalendars().mapNotNull { it.toLongOrNull() }.toSet()
+        val repository = SettingsRepository(context)
+        val selectedIds = repository.getCalendarSyncSelectedCalendars().mapNotNull { it.toLongOrNull() }.toSet()
+        val icons = repository.getCalendarSyncIcons()
+        val colors = repository.getCalendarSyncColors()
         return CalendarRepository
             .queryInstances(context, nowMillis - PAST_BUFFER_MS, nowMillis + FUTURE_WINDOW_MS)
             .asSequence()
             .filter { selectedIds.isEmpty() || it.calendarId in selectedIds }
             .filterNot { it.isDeclined }
             .filter { it.title.isNotBlank() }
-            .map { CalendarEvent(it.eventId, it.title, it.rawBegin, it.rawEnd, it.allDay, it.location) }
+            .map {
+                CalendarEvent(
+                    id = it.eventId,
+                    title = it.title,
+                    begin = it.rawBegin,
+                    end = it.rawEnd,
+                    allDay = it.allDay,
+                    location = it.location,
+                    icon = icons[it.calendarId]?.takeIf { icon -> icon != CalendarIcons.default },
+                    color = colors[it.calendarId]?.let { hex -> runCatching { hex.toColorInt() }.getOrNull() },
+                )
+            }
             .filter { it.end >= nowMillis || it.begin >= nowMillis }
             .sortedBy { it.begin }
             .distinctBy { "${it.id}_${it.begin}" }
@@ -234,10 +263,22 @@ object CalendarSyncManager {
             map.putLong("end", event.end)
             map.putBoolean("allDay", event.allDay)
             map.putString("location", event.location ?: "")
+            event.icon?.let { map.putString("icon", it) }
+            event.color?.let { map.putInt("color", it) }
             eventList.add(map)
         }
 
         dataMap.putDataMapArrayList("events", eventList)
+        val icons =
+            events.mapNotNull { it.icon }.distinct().mapNotNullTo(ArrayList<DataMap>()) { name ->
+                WatchControls.iconPng(context, name)?.let { png ->
+                    DataMap().apply {
+                        putString("name", name)
+                        putAsset("icon", Asset.createFromBytes(png))
+                    }
+                }
+            }
+        dataMap.putDataMapArrayList("icons", icons)
         primaryColor?.let { dataMap.putInt("theme_primary_color", it) }
         secondaryColor?.let { dataMap.putInt("theme_secondary_color", it) }
         tertiaryColor?.let { dataMap.putInt("theme_tertiary_color", it) }
@@ -263,5 +304,7 @@ object CalendarSyncManager {
         val end: Long,
         val allDay: Boolean,
         val location: String?,
+        val icon: String? = null,
+        val color: Int? = null,
     )
 }

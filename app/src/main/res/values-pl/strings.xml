@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Automatyczne zamrażanie aplikacji</string>
     <string name="freeze_automation_hint">Zablokuj wybrane aplikacje, gdy urządzenie się zablokuje. Wybierz opóźnienie, aby uniknąć zawieszania aplikacji, jeśli odblokujesz ekran wkrótce po jego wyłączeniu.</string>
     <string name="freeze_warning">Zamrażanie aplikacji systemowych może być niebezpieczne i powodować nieoczekiwane zachowanie.</string>
+    <string name="freeze_system_apps_excluded_hint">Aplikacje systemowe są wykluczone. Włącz „Niewspierane/ograniczone funkcje” w ustawieniach.</string>
     <string name="action_enable_in_settings">Włącz w Ustawieniach</string>
     <string name="freeze_dont_freeze_active_apps_title">Nie zamrażaj aktywnych aplikacji</string>
     <string name="perm_usage_stats_title">Statystyki użytkowania</string>
@@ -1554,7 +1555,7 @@ Użyj niestandardowych skrótów, aby upewnić się, że ustawienia są ukryte p
     <string name="feat_sync_location_reached_title">Synchronizuj status \"Czy już dotarliśmy?\" </string>
     <string name="feat_sync_sound_mode_title">Synchronizuj tryb dźwięku </string>
     <string name="feat_sync_sound_mode_desc">Automatycznie synchronizuj z zegarkiem </string>
-    <string name="feat_watch_controls_title">Dostosuj </string>
+    <string name="feat_watch_controls_title">Sterowanie na zegarku</string>
     <string name="feat_pocket_mode_title">Tryb kieszonkowy </string>
     <string name="feat_pocket_mode_desc">Zapobiega przypadkowym interakcjom, gdy telefon znajduje się w kieszeni</string>
     <string name="feat_notification_snoozing_title">Odkładanie powiadomień</string>
@@ -1593,7 +1594,8 @@ Pamiętaj, że włączenie tej opcji może spowodować awarię widżetów Pixel 
 Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</string>
     <string name="setting_swipe_tabs_title">Przesuwaj między kartami </string>
     <string name="setting_swipe_tabs_desc">Na głównym ekranie </string>
-    <string name="setting_enable_unsupported_features_title">Włącz niewspierane opcje </string>
+    <string name="setting_enable_unsupported_features_title">Niewspierane/ograniczone funkcje</string>
+    <string name="unsupported_sheet_title">Włączyć niewspierane/ograniczone funkcje?</string>
     <string name="settings_translated_texts">Przetłumaczone </string>
     <string name="settings_translated_texts_desc">%d edycji oczekujących — naciśnij by wysłać lub je odrzucić </string>
     <string name="settings_translate_mode">Tryb tłumaczenia</string>
@@ -1726,12 +1728,23 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="feat_conscious_gate_desc">Pauza przed otwarciem wybranych aplikacji</string>
     <string name="feat_navigation_desc">Pasek gestur, gestury nawigacji i poprawki paska nawigacyjnego</string>
     <string name="watch_watchface_title">Tarcza</string>
-    <string name="watch_watchface_desc">Personalizuj tarczę</string>
-    <string name="watch_complications_title">Komplikacje</string>
-    <string name="watch_complications_desc">Personalizuj widżety komplikacji</string>
+    <string name="watch_builtin_watchface_title">Wbudowana tarcza</string>
+    <string name="watch_section_app">Aplikacja na zegarku</string>
+    <string name="watch_section_launcher">Launcher zegarka</string>
+    <string name="watchface_category_builtin_complications">Wbudowane komplikacje</string>
+    <string name="watch_watchface_inactive">Nieużywana na Twoim zegarku</string>
+    <string name="watchface_builtin_notice">Tylko dla tarczy wbudowanej w aplikację Essentials na zegarku, dla Wear OS 5 i starszych. Pozostałe tarcze, w tym Essentials ze Sklepu Play, dostosujesz na zegarku.</string>
+    <string name="watchface_inactive_notice">Ta tarcza nie jest używana, więc jej ustawienia są wyłączone. Wybierz ją na zegarku, aby je zmienić.</string>
+    <string name="watch_watchface_desc">Dla Wear OS 5 i starszych</string>
+    <string name="watch_complications_title">Komplikacja At a Glance</string>
+    <string name="watch_complications_desc">Dla każdej tarczy</string>
     <string name="watchface_glance_complications_desc">Wybierz co pokazać</string>
     <string name="watchface_show_glow_title">Pokaż światło</string>
     <string name="watchface_show_glow_desc">Dynamiczny gradient na górze akcentu nadchodzące wydarzenia i podróże</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Odcień</string>
+    <string name="watchface_glow_shape_title">Kształt poświaty</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="tile_lockdown_mode">Zamykanie</string>
     <string name="feat_face_unlock_brightness_title">Oświetlenie twarzy</string>
     <string name="feat_face_unlock_brightness_desc">Zwiększenie jasności przy słabym oświetleniu</string>

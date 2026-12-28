@@ -3020,7 +3020,7 @@ object FeatureRegistry {
             },
             object : Feature(
                 id = "Watchface",
-                title = R.string.watch_watchface_title,
+                title = R.string.watch_builtin_watchface_title,
                 iconRes = R.drawable.rounded_watch_24,
                 category = R.string.cat_tools,
                 description = R.string.watch_watchface_desc,

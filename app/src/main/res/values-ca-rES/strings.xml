@@ -223,6 +223,7 @@
     <string name="freeze_auto_freeze_section">Congela automàticament les aplicacions</string>
     <string name="freeze_automation_hint">Congela les aplicacions seleccionades quan el dispositiu es bloqueja. Trieu un retard per evitar congelar les aplicacions si desbloquegeu la pantalla poc després d\'apagar-la.</string>
     <string name="freeze_warning">Congelar les aplicacions del sistema pot ser perillós i provocar un comportament inesperat.</string>
+    <string name="freeze_system_apps_excluded_hint">Les aplicacions del sistema estan excloses. Activa \"Funcions no compatibles/restringides\" a la configuració.</string>
     <string name="action_enable_in_settings">Activa a Configuració</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t congela les aplicacions actives</string>
     <string name="perm_usage_stats_title">Estadístiques d\'ús</string>
@@ -458,7 +459,8 @@
     <string name="search_no_results">No hi ha resultats per a \"%1$s\"</string>
     <string name="search_results_title">Resultats de la cerca</string>
     <string name="requires_following_permissions">%1$s requereix els següents permisos</string>
-    <string name="setting_enable_unsupported_features_title">Enable unsupported features</string>
+    <string name="setting_enable_unsupported_features_title">Funcions no compatibles/restringides</string>
+    <string name="unsupported_sheet_title">Vols activar les funcions no compatibles/restringides?</string>
     <string name="setting_enable_unsupported_features_desc">Show OEM-specific or redundant features that are hidden by default.</string>
     <string name="unsupported_features_warning_title">Enable unsupported features?</string>
     <string name="unsupported_features_warning_desc">These features may not work on every device and could require extra permissions or root access.</string>
@@ -1372,7 +1374,7 @@
     <string name="watch_help_title">Install on Watch</string>
     <string name="watch_help_description">To use Watch features, you need to install the Essentials companion app on your Wear OS watch. Click the button below to open the Play Store directly on your watch.</string>
     <string name="watch_help_open_play_store">Open on Watch</string>
-    <string name="feat_watch_controls_title">Customize</string>
+    <string name="feat_watch_controls_title">Controls del rellotge</string>
     <string name="feat_watch_controls_desc">Customize WearOS app controls</string>
     <string name="watch_controls_long_press_hint">Long press to enable or disable buttons</string>
     <string name="watch_controls_reorder_title">Reorder watch controls</string>
@@ -2264,4 +2266,18 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Esfera integrada</string>
+    <string name="watch_watchface_desc">Per a Wear OS 5 i anteriors</string>
+    <string name="watch_complications_title">Complicació At a Glance</string>
+    <string name="watch_complications_desc">Per a qualsevol esfera</string>
+    <string name="watch_section_app">Aplicació del rellotge</string>
+    <string name="watch_section_launcher">Llançador del rellotge</string>
+    <string name="watchface_category_builtin_complications">Complicacions integrades</string>
+    <string name="watch_watchface_inactive">No s\'utilitza al rellotge</string>
+    <string name="watchface_builtin_notice">Només per a l\'esfera integrada a l\'aplicació Essentials del rellotge, per a Wear OS 5 i anteriors. Personalitza qualsevol altra esfera al rellotge, inclosa Essentials de Play Store.</string>
+    <string name="watchface_inactive_notice">Aquesta esfera no s\'està utilitzant, així que la configuració està desactivada. Selecciona-la al rellotge per canviar-la.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tint</string>
+    <string name="watchface_glow_shape_title">Forma de la resplendor</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

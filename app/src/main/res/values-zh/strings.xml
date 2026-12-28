@@ -216,6 +216,7 @@
     <string name="freeze_auto_freeze_section">自动冻结应用</string>
     <string name="freeze_automation_hint">设备锁定时冻结所选应用。选择延迟时间，避免在关闭屏幕后不久解锁时冻结应用。</string>
     <string name="freeze_warning">冻结系统应用可能很危险，并可能导致意外行为。</string>
+    <string name="freeze_system_apps_excluded_hint">系統應用程式已排除。請在設定中啟用「不支援/受限制的功能」。</string>
     <string name="action_enable_in_settings">在设置中启用</string>
     <string name="freeze_dont_freeze_active_apps_title">不冻结正在使用的应用</string>
     <string name="perm_usage_stats_title">使用情况统计</string>
@@ -1562,7 +1563,7 @@
     <string name="whats_new_apps_desc">应用标签页现已完全集成到你的 Android 功能中，使你可以更容易地在统一中心管理所有应用更新。</string>
     <string name="settings_translate_mode_desc">长按任何文本即可翻译并为社区贡献内容</string>
     <string name="settings_translate_mode">翻译模块</string>
-    <string name="setting_enable_unsupported_features_title">啟用此裝置不支援的功能</string>
+    <string name="setting_enable_unsupported_features_title">不支援/受限制的功能</string>
     <string name="setting_enable_unsupported_features_desc">顯示預設情況下隱藏的OEM特定功能以及多餘功能</string>
     <string name="setting_swipe_tabs_title">在分頁之間滑動</string>
     <string name="setting_swipe_tabs_desc">在主屏幕上</string>
@@ -1631,7 +1632,7 @@
     <string name="feat_pixel_searchbar_title">Pixel 搜索栏</string>
     <string name="feat_pixel_searchbar_desc">将 Essentials 设置为 Pixel 启动器主屏幕搜索栏的默认搜索提供程序。</string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
-    <string name="feat_watch_controls_title">自定义</string>
+    <string name="feat_watch_controls_title">手錶控制項</string>
     <string name="feat_watch_controls_desc">自定义 WearOS 应用控件</string>
     <string name="feat_sync_sound_mode_desc">自动与手表同步</string>
     <string name="feat_sync_location_reached_desc">显示在设备磁贴中</string>
@@ -1733,7 +1734,16 @@
     <string name="conscious_gate_feel_every_second_title">感受每一秒的浪费</string>
     <string name="conscious_gate_preview_button">预览意识限制屏幕</string>
     <string name="watch_watchface_title">表盘</string>
-    <string name="watch_watchface_desc">自定义表盘</string>
+    <string name="watch_builtin_watchface_title">內建錶面</string>
+    <string name="watch_complications_title">At a Glance 小工具</string>
+    <string name="watch_complications_desc">適用於任何錶面</string>
+    <string name="watch_section_app">手錶應用程式</string>
+    <string name="watch_section_launcher">手錶啟動器</string>
+    <string name="watchface_category_builtin_complications">內建小工具</string>
+    <string name="watch_watchface_inactive">手錶上未使用</string>
+    <string name="watchface_builtin_notice">僅適用於 Essentials 手錶應用程式的內建錶面（Wear OS 5 及更早版本）。其他錶面（包括 Play 商店的 Essentials）請在手錶上自訂。</string>
+    <string name="watchface_inactive_notice">此錶面未在使用中，因此其設定已停用。請在手錶上選取此錶面以進行變更。</string>
+    <string name="watch_watchface_desc">適用於 Wear OS 5 及更早版本</string>
     <string name="setting_location_reached_full_screen_alarm_title">全螢幕鬧鐘</string>
     <string name="setting_location_reached_full_screen_alarm_desc">抵達時播放鬧鐘鈴聲並顯示全螢幕提醒</string>
     <string name="screen_locked_disable_notification_interactions_title">禁用通知交互</string>
@@ -2042,7 +2052,7 @@
     <string name="setting_hidden_debugging_auto_help">請確保已啟用開發者選項和 USB 偵錯模式</string>
     <string name="action_got_it">了解</string>
     <string name="settings_section_more">更多</string>
-    <string name="unsupported_sheet_title">啟用不支援的功能？</string>
+    <string name="unsupported_sheet_title">啟用不支援/受限制的功能？</string>
     <string name="unsupported_sheet_body">這些功能未經您的裝置測試。它們可能無法正常運作，可能需要額外的權限或root權限，並可能導致系統崩潰。請僅在您了解風險的情況下繼續操作。這將啟用：</string>
     <string name="unsupported_cap_hidden_title">隱藏功能</string>
     <string name="unsupported_cap_hidden_desc">預設隱藏的 OEM 特有功能或多餘功能。</string>
@@ -2274,7 +2284,7 @@
     <string name="duo_section_position">位置與尺寸</string>
     <string name="duo_section_style">樣式</string>
     <string name="duo_section_behavior">顯示行為</string>
-    <string name="duo_aod_burn_in_protection_desc">為防止螢幕烙印，息屏顯示 相關選項目前已被鎖定。請前往設定中開啟「啟用未支援的功能」以進行自訂。</string>
+    <string name="duo_aod_burn_in_protection_desc">為防止螢幕烙印，息屏顯示 相關選項目前已被鎖定。請前往設定中開啟「不支援/受限制的功能」以進行自訂。</string>
     <string name="duo_section_actions">手勢操作</string>
     <string name="diy_action_wifi_on">打開 WiFi</string>
     <string name="diy_action_wifi_off">關閉 WiFi</string>
@@ -2521,4 +2531,8 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">色调</string>
+    <string name="watchface_glow_shape_title">光晕形状</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

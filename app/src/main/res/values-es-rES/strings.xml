@@ -228,6 +228,7 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="freeze_auto_freeze_section">Congelar aplicaciones automáticamente</string>
     <string name="freeze_automation_hint">Congela las aplicaciones seleccionadas cuando el dispositivo se bloquee. Elige un retraso para evitar congelarlas si desbloqueas la pantalla poco después de apagarla.</string>
     <string name="freeze_warning">Congelar aplicaciones del sistema puede ser peligroso y provocar un comportamiento inesperado.</string>
+    <string name="freeze_system_apps_excluded_hint">Las aplicaciones del sistema están excluidas. Activa \"Funciones no compatibles/restringidas\" en los ajustes.</string>
     <string name="action_enable_in_settings">Activar en Ajustes</string>
     <string name="freeze_dont_freeze_active_apps_title">No congelar aplicaciones activas</string>
     <string name="perm_usage_stats_title">Estadísticas de uso</string>
@@ -463,7 +464,8 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="search_no_results">No hay resultados para \"%1$s\"</string>
     <string name="search_results_title">Resultados de la búsqueda</string>
     <string name="requires_following_permissions">%1$s requiere los siguientes permisos</string>
-    <string name="setting_enable_unsupported_features_title">Activar funciones no compatibles</string>
+    <string name="setting_enable_unsupported_features_title">Funciones no compatibles/restringidas</string>
+    <string name="unsupported_sheet_title">¿Activar funciones no compatibles/restringidas?</string>
     <string name="setting_enable_unsupported_features_desc">Mostrar funciones específicas del fabricante o redundantes que están ocultas de forma predeterminada.</string>
     <string name="unsupported_features_warning_title">¿Activar funciones no compatibles?</string>
     <string name="unsupported_features_warning_desc">Estas funciones pueden no funcionar en todos los dispositivos y podrían requerir permisos adicionales o acceso root.</string>
@@ -1390,7 +1392,7 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="watch_help_title">Instalar en el reloj</string>
     <string name="watch_help_description">Para usar las funciones del reloj, necesitas instalar la aplicación complementaria Essentials en tu reloj Wear OS. Pulsa el botón de abajo para abrir la Play Store directamente en tu reloj.</string>
     <string name="watch_help_open_play_store">Abrir en el reloj</string>
-    <string name="feat_watch_controls_title">Personalizar</string>
+    <string name="feat_watch_controls_title">Controles del reloj</string>
     <string name="feat_watch_controls_desc">Personalizar controles de la aplicación para Wear OS</string>
     <string name="watch_controls_long_press_hint">Mantén pulsado para activar o desactivar los botones</string>
     <string name="watch_controls_reorder_title">Reordenar los controles del reloj</string>
@@ -2306,4 +2308,18 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watch_builtin_watchface_title">Esfera integrada</string>
+    <string name="watch_watchface_desc">Para Wear OS 5 y versiones anteriores</string>
+    <string name="watch_complications_title">Complicación At a Glance</string>
+    <string name="watch_complications_desc">Para cualquier esfera</string>
+    <string name="watch_section_app">App del reloj</string>
+    <string name="watch_section_launcher">Launcher del reloj</string>
+    <string name="watchface_category_builtin_complications">Complicaciones integradas</string>
+    <string name="watch_watchface_inactive">No se usa en tu reloj</string>
+    <string name="watchface_builtin_notice">Solo para la esfera integrada en la app Essentials del reloj, para Wear OS 5 y versiones anteriores. Personaliza cualquier otra esfera en tu reloj, incluida Essentials de Play Store.</string>
+    <string name="watchface_inactive_notice">Esta esfera no está en uso, por lo que sus ajustes están desactivados. Selecciónala en tu reloj para cambiarlos.</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Tinte</string>
+    <string name="watchface_glow_shape_title">Forma del resplandor</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>

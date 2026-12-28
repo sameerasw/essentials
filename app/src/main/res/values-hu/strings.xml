@@ -215,6 +215,7 @@
     <string name="freeze_auto_freeze_section">Alkalmazások automatikus lefagyasztása</string>
     <string name="freeze_automation_hint">Lefagyasztja a kiválasztott alkalmazásokat, amikor az eszköz zárol. Válasszon késleltetést, hogy elkerülje az alkalmazások lefagyását, ha röviddel a kikapcsolása után oldja fel a képernyő zárolását.</string>
     <string name="freeze_warning">A rendszeralkalmazások lefagyása veszélyes lehet, és váratlan viselkedést okozhat.</string>
+    <string name="freeze_system_apps_excluded_hint">A rendszeralkalmazások ki vannak zárva. Engedélyezd a(z) „Nem támogatott/korlátozott funkciók” lehetőséget a beállításokban.</string>
     <string name="action_enable_in_settings">Engedélyezze a Beállításokban</string>
     <string name="freeze_dont_freeze_active_apps_title">Don\'t lefagyasztja az aktív alkalmazásokat</string>
     <string name="perm_usage_stats_title">Használati statisztika</string>
@@ -1555,9 +1556,10 @@
     <string name="feat_mobile_data_always_on_title">Mobiladat mindig be</string>
     <string name="feat_mobile_data_always_on_desc">Tartsd bekapcsolva a mobiladatot Wi-Fi mellett</string>
     <string name="feat_sync_location_reached_title">ott vagyunk már Státusz szinkronizálása</string>
-    <string name="feat_watch_controls_title">Testreszabás</string>
+    <string name="feat_watch_controls_title">Óra vezérlői</string>
     <string name="settings_translate_mode">Fordító mód</string>
-    <string name="setting_enable_unsupported_features_title">Nem támogatott funkciók engedélyezése</string>
+    <string name="setting_enable_unsupported_features_title">Nem támogatott/korlátozott funkciók</string>
+    <string name="unsupported_sheet_title">Engedélyezed a nem támogatott/korlátozott funkciókat?</string>
     <string name="cat_navigation">Navigáció</string>
     <string name="feat_smart_pixels_title">Okos pixelek</string>
     <string name="watch_call_sync_title">Hívások szinkronizálása</string>
@@ -1605,9 +1607,16 @@
     <string name="island_like_while_playing_title">Zene kedvelése lejátszás közben</string>
     <string name="duo_action_horizontal_slide_title">Vízszintes csúszka</string>
     <string name="watch_watchface_title">Óraszámlap</string>
-    <string name="watch_watchface_desc">Óraszámlap testreszabása</string>
-    <string name="watch_complications_title">Komplikációk</string>
-    <string name="watch_complications_desc">Komplikáció modulok testreszabása</string>
+    <string name="watch_builtin_watchface_title">Beépített óralap</string>
+    <string name="watch_section_app">Óraalkalmazás</string>
+    <string name="watch_section_launcher">Óra indítója</string>
+    <string name="watchface_category_builtin_complications">Beépített komplikációk</string>
+    <string name="watch_watchface_inactive">Nincs használatban az órádon</string>
+    <string name="watchface_builtin_notice">Csak az Essentials óraalkalmazás beépített óralapjához, Wear OS 5 és régebbi rendszeren. Minden más óralapot az órádon szabhatsz testre, a Play Áruházból származó Essentialst is.</string>
+    <string name="watchface_inactive_notice">Ez az óralap nincs használatban, ezért a beállításai ki vannak kapcsolva. A módosításukhoz válaszd ki az órádon.</string>
+    <string name="watch_watchface_desc">Wear OS 5 és régebbi rendszerhez</string>
+    <string name="watch_complications_title">At a Glance komplikáció</string>
+    <string name="watch_complications_desc">Bármely óralaphoz</string>
     <string name="feat_watch_controls_desc">Vezérlők testreszabása</string>
     <string name="feat_sync_sound_mode_title">Hang mód</string>
     <string name="feat_sync_sound_mode_desc">Automatikusan szinkronizálja az órájával</string>
@@ -2097,4 +2106,8 @@
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="watchface_glow_section">Watchface glow</string>
+    <string name="watchface_glow_style_tint">Árnyalat</string>
+    <string name="watchface_glow_shape_title">Ragyogás alakja</string>
+    <string name="watchface_glow_shape_squircle">Squircle</string>
 </resources>
