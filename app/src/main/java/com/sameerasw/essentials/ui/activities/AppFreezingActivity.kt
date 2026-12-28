@@ -92,7 +92,7 @@ class AppFreezingActivity : ComponentActivity() {
                 context
                     .getSystemService(ActivityManager::class.java)
                     .appTasks
-                    .filter { it.taskInfo.baseIntent.component?.className in names }
+                    .filter { it.taskInfo?.baseIntent?.component?.className in names }
                     .forEach { it.setExcludeFromRecents(hide) }
             }
         }
