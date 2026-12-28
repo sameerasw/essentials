@@ -124,10 +124,10 @@ android {
         applicationId = "com.sameerasw.essentials"
         minSdk = 26
         targetSdk = 37
-        versionCode = 81
-        versionName = "23.3-beta.3"
+        versionCode = 82
+        versionName = "23.3"
 
-        val whatsNewCounter = 12
+        val whatsNewCounter = 13
         buildConfigField("int", "WHATS_NEW_COUNTER", whatsNewCounter.toString())
         buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "10")
         buildConfigField("boolean", "DEV_BUILD", "false")
