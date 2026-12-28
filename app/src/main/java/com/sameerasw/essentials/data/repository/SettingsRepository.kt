@@ -419,6 +419,7 @@ class SettingsRepository(
         const val KEY_FREEZE_DONT_FREEZE_ACTIVE_APPS = "freeze_dont_freeze_active_apps"
         const val KEY_FREEZE_MODE = "freeze_mode"
         const val KEY_FREEZE_SHOW_IN_LAUNCHER = "freeze_show_in_launcher"
+        const val KEY_FREEZE_HIDE_FROM_RECENTS = "freeze_hide_from_recents"
         const val KEY_FREEZE_TAGS = "freeze_tags"
         const val KEY_FREEZE_SORT = "freeze_sort"
         const val KEY_FREEZE_SAVE_LAST_SELECTION = "freeze_save_last_selection"

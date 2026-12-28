@@ -2479,6 +2479,7 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
+    <string name="freeze_hide_from_recents_title">Hide activity from recents</string>
     <string name="freeze_save_last_selection_title">保存上次选择</string>
     <string name="freeze_save_last_selection_desc">在“冻结”应用中保留最近使用的排序和筛选条件</string>
     <string name="island_live_order_title">Ordering</string>

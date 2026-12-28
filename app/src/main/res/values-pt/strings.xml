@@ -2621,6 +2621,7 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="duo_island_combine_mode_single">Single</string>
     <string name="duo_island_combine_mode_dynamic">Dynamic</string>
     <string name="app_sort_recent">Recent</string>
+    <string name="freeze_hide_from_recents_title">Hide activity from recents</string>
     <string name="freeze_save_last_selection_title">Salvar última sessão </string>
     <string name="freeze_save_last_selection_desc">Manter a última ordenação e os filtros usados anteriormente</string>
     <string name="island_live_order_title">Ordering</string>

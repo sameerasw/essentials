@@ -2774,6 +2774,7 @@
     <string name="duo_island_combine_mode_single">Один</string>
     <string name="duo_island_combine_mode_dynamic">Динамический</string>
     <string name="app_sort_recent">Недавно использованные</string>
+    <string name="freeze_hide_from_recents_title">Hide activity from recents</string>
     <string name="freeze_save_last_selection_title">Сохранять последний выбор</string>
     <string name="freeze_save_last_selection_desc">Сохранять последние использованные сортировку и фильтры в разделе заморозки приложений</string>
     <string name="island_live_order_title">Порядок</string>

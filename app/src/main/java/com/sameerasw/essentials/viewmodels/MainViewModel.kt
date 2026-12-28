@@ -94,6 +94,7 @@ import com.sameerasw.essentials.services.receivers.SecurityDeviceAdminReceiver
 import com.sameerasw.essentials.services.receivers.SecurityReceiver
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.ui.activities.PixelSearchbarTapActivity
+import com.sameerasw.essentials.ui.activities.AppFreezingActivity
 import com.sameerasw.essentials.utils.AppIconUtil
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.DeviceUtils
@@ -402,6 +403,7 @@ class MainViewModel : ViewModel() {
     val isFreezeDontFreezeActiveAppsEnabled = mutableStateOf(false)
     val freezeMode = mutableIntStateOf(0)
     val isFreezeShowInLauncherEnabled = mutableStateOf(true)
+    val isFreezeHideFromRecentsEnabled = mutableStateOf(false)
     val freezeTags = mutableStateOf<List<com.sameerasw.essentials.domain.model.AppTag>>(emptyList())
     val freezeAppTagMap = mutableStateOf<Map<String, List<String>>>(emptyMap())
     val isFreezeTagColorCodedEnabled = mutableStateOf(false)
@@ -783,6 +785,10 @@ class MainViewModel : ViewModel() {
 
                     SettingsRepository.KEY_FREEZE_MODE -> {
                         freezeMode.intValue = settingsRepository.getFreezeMode()
+                    }
+
+                    SettingsRepository.KEY_FREEZE_HIDE_FROM_RECENTS -> {
+                        isFreezeHideFromRecentsEnabled.value = settingsRepository.getBoolean(key)
                     }
 
                     SettingsRepository.KEY_FREEZE_SHOW_IN_LAUNCHER -> {
@@ -2203,6 +2209,8 @@ class MainViewModel : ViewModel() {
         freezeAutoExcludedApps.value = settingsRepository.getFreezeAutoExcludedApps()
         isFreezeShowInLauncherEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_SHOW_IN_LAUNCHER, true)
+        isFreezeHideFromRecentsEnabled.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_FREEZE_HIDE_FROM_RECENTS)
         freezeTags.value = settingsRepository.getFreezeTags()
         freezeAppTagMap.value = settingsRepository.getFreezeAppTagMap()
         isFreezeSaveLastSelection.value =
@@ -7126,6 +7134,15 @@ class MainViewModel : ViewModel() {
     fun setFreezeSelectedTag(tagId: String?) {
         freezeSelectedTagId.value = tagId
         if (isFreezeSaveLastSelection.value) settingsRepository.putString(SettingsRepository.KEY_FREEZE_SELECTED_TAG, tagId.orEmpty())
+    }
+
+    fun setFreezeHideFromRecents(
+        enabled: Boolean,
+        context: Context,
+    ) {
+        isFreezeHideFromRecentsEnabled.value = enabled
+        settingsRepository.putBoolean(SettingsRepository.KEY_FREEZE_HIDE_FROM_RECENTS, enabled)
+        AppFreezingActivity.applyRecentsVisibility(context)
     }
 
     fun setFreezeSaveLastSelection(enabled: Boolean) {
