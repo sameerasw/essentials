@@ -189,6 +189,8 @@ sealed interface Trigger {
                 return listOfNotNull(appName.takeIf { it.isNotBlank() })
             }
 
+        val appSummary: String? get() = summarizeApps(activePackageNames, activeAppNames)
+
         // Gson can leave missing or unknown enum values null when deserializing saved JSON
         val activeContentFilters: Set<NotificationContentFilter>
             get() {
@@ -224,6 +226,21 @@ sealed interface Trigger {
                 if (filters.none { it.matches(combined) }) return false
             }
             return true
+        }
+
+        companion object {
+            private const val MAX_SUMMARY_APPS = 2
+
+            fun summarizeApps(
+                packages: List<String>,
+                names: List<String>,
+            ): String? {
+                val labels = if (names.size == packages.size) names else packages
+                if (labels.isEmpty()) return null
+                val shown = labels.take(MAX_SUMMARY_APPS).joinToString(", ")
+                val more = labels.size - MAX_SUMMARY_APPS
+                return if (more > 0) "$shown +$more" else shown
+            }
         }
     }
 
