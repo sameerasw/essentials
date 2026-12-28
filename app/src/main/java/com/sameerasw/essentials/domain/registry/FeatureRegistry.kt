@@ -23,6 +23,7 @@ import com.sameerasw.island.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE
 import com.sameerasw.island.ui.features.display.ISLAND_SUB_PAGE_IDS
 import com.sameerasw.island.ui.features.display.ISLAND_VISUALS_FEATURE_ID
 import android.content.Context
+import android.widget.Toast
 import android.content.Intent
 import android.os.Build
 import com.sameerasw.essentials.EssentialsApp
@@ -39,6 +40,7 @@ import com.sameerasw.essentials.ui.activities.PixelSearchbarSettingsActivity
 import com.sameerasw.essentials.ui.activities.WatermarkActivity
 import com.sameerasw.essentials.ui.features.consciousgate.CONSCIOUS_GATE_FEATURE_ID
 import com.sameerasw.essentials.ui.features.system.BACK_GESTURE_FEATURE_ID
+import com.sameerasw.essentials.utils.BiometricHelper
 import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.essentials.utils.hardware.HilightLights
 import com.sameerasw.essentials.utils.ShellUtils
@@ -2618,6 +2620,33 @@ object FeatureRegistry {
                     context: Context,
                     enabled: Boolean,
                 ) = viewModel.setAppLockEnabled(enabled, context)
+            },
+            object : Feature(
+                id = "Biometrics only",
+                title = R.string.feat_biometrics_only_title,
+                iconRes = R.drawable.rounded_shield_lock_24,
+                category = R.string.cat_protection,
+                description = R.string.feat_biometrics_only_desc,
+                hasMoreSettings = false,
+                parentFeatureId = "Security",
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = viewModel.isBiometricsOnlyEnabled.value
+
+                override fun isToggleEnabled(
+                    viewModel: MainViewModel,
+                    context: Context,
+                ) = BiometricHelper.canUseBiometrics(context)
+
+                override fun onDisabledToggleClick(context: Context): Boolean {
+                    Toast.makeText(context, R.string.biometrics_unavailable_toast, Toast.LENGTH_SHORT).show()
+                    return true
+                }
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) = viewModel.setBiometricsOnlyEnabled(enabled)
             },
             object : Feature(
                 id = CONSCIOUS_GATE_FEATURE_ID,

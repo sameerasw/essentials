@@ -1161,7 +1161,7 @@ fun SetupFeatures(
                                                     feature.onToggle(viewModel, context, true)
                                                 } else if (feature.id == "Screen locked security") {
                                                     feature.onClick(context, viewModel)
-                                                } else {
+                                                } else if (!feature.onDisabledToggleClick(context)) {
                                                     currentFeature = feature.title
                                                     showSheet = true
                                                 }
