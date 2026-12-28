@@ -17,6 +17,7 @@ import com.sameerasw.essentials.services.LiveUpdateOpSuppressor
 import com.sameerasw.essentials.ui.activities.BatteryDetailsActivity
 import com.sameerasw.essentials.ui.features.display.IslandExtraSettings
 import com.sameerasw.essentials.ui.features.display.IslandSettingLinks
+import com.sameerasw.essentials.ui.features.input.RECOMMENDED_SHORTENER_URL
 import com.sameerasw.essentials.utils.CallControlUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.call.CallerLookup
@@ -40,6 +41,12 @@ class EssentialsExtras(private val app: Context) : IslandExtras {
             nameRes = R.string.app_tasker_island,
             iconRes = R.drawable.rounded_bolt_24,
             installUrl = "https://github.com/Nes0x/TaskerIslandIntegration/releases",
+        ),
+        KnownProvider(
+            packageName = "com.balajitechlabs.btllink",
+            nameRes = R.string.app_btl_link,
+            iconRes = R.drawable.rounded_link_24,
+            installUrl = "$RECOMMENDED_SHORTENER_URL/releases",
         ),
     )
 
