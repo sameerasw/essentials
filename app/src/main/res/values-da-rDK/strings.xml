@@ -521,6 +521,9 @@
     <string name="feat_screen_locked_security_title">Skærmlåst sikkerhed</string>
     <string name="feat_app_lock_title">App lås</string>
     <string name="feat_app_lock_desc">Sikre apps med biometri</string>
+    <string name="feat_biometrics_only_title">Biometrics only</string>
+    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
     <string name="app_lock_auto_lock_delay_title">Auto lock delay</string>
     <string name="app_lock_auto_lock_delay_desc">After leaving the app</string>
     <string name="app_lock_auto_lock_delay_none">None</string>

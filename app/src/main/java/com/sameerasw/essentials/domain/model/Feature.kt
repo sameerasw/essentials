@@ -62,6 +62,9 @@ abstract class Feature(
         context: Context,
     ): Boolean = true
 
+    // Returns true when the feature handled the tap itself
+    open fun onDisabledToggleClick(context: Context): Boolean = false
+
     // Lives in the separate Island app
     open val isInIslandApp: Boolean = false
 
