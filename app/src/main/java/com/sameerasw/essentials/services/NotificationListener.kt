@@ -18,6 +18,7 @@ import com.sameerasw.essentials.utils.PriorityModeUtil
 import com.sameerasw.essentials.utils.DeviceUtils
 import android.app.Notification
 import android.app.NotificationManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -1337,9 +1338,10 @@ class NotificationListener : IslandNotificationListener() {
                     applicationContext.contentResolver,
                     Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
                 )
-            val serviceName =
-                "${applicationContext.packageName}/${ScreenOffAccessibilityService::class.java.name}"
-            enabledServices?.contains(serviceName) == true
+            PermissionUtils.isComponentListed(
+                enabledServices,
+                ComponentName(applicationContext, ScreenOffAccessibilityService::class.java),
+            )
         } catch (_: Exception) {
             false
         }
