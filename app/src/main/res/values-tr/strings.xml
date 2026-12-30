@@ -61,7 +61,7 @@
     <string name="how_to_use_tab_modes">Tap + to create a mode or link a system mode. Open a mode to choose what turns it on and what it changes. Use the switch to turn it on or off yourself.</string>
     <string name="about_desc_tab_diy">Build your own automations.\n\nRun actions when something happens, while a state holds, when an app opens, or from a shortcut.</string>
     <string name="how_to_use_tab_diy">Tap + to create an automation, pick what starts it, then add the actions to run.</string>
-    <string name="about_desc_tab_your_android">Cihazınızın özelliklerini bir bakışta görün ve GitHub\'ta takip ettiğiniz uygulamaların güncellemelerini izleyin.</string>
+    <string name="about_desc_tab_your_android">Cihazınızın özelliklerini bir bakışta görün ve GitHub\'da takip ettiğiniz uygulamaların güncellemelerini izleyin.</string>
     <string name="diy_calendar_match">Match</string>
     <string name="diy_calendar_title_contains">Event title contains</string>
     <string name="diy_calendar_working_location">Working location only</string>
@@ -484,8 +484,8 @@
     <string name="feat_screen_locked_security_title">Ekran kilitli güvenlik</string>
     <string name="feat_app_lock_title">Uygulama kilidi</string>
     <string name="feat_app_lock_desc">Biyometri ile uygulamaları güvenli hale getirin</string>
-    <string name="feat_biometrics_only_title">Biometrics only</string>
-    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="feat_biometrics_only_title">Sadece biyometrik</string>
+    <string name="feat_biometrics_only_desc">Ekran kilidi PIN\'ini, desenini veya parola özelliğini kaldırın</string>
     <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
     <string name="app_lock_auto_lock_delay_title">Otomatik kilitleme gecikmesi</string>
     <string name="app_lock_auto_lock_delay_desc">Uygulamadan çıktıktan sonra</string>
@@ -1122,7 +1122,7 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="status_up_to_date">Güncelsiniz</string>
     <string name="warning_pre_release">Bu, yayın öncesi bir sürümdür ve kararsız olabilir.</string>
     <string name="release_notes_format">Sürüm Notları %1$s</string>
-    <string name="action_view_on_github">GitHub\'ta görüntüle</string>
+    <string name="action_view_on_github">GitHub\'da görüntüle</string>
     <string name="action_download_apk">APK\'yi indir</string>
     <!-- Haptic Types -->
     <string name="haptic_none">Hiçbiri</string>
@@ -1174,7 +1174,7 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="bug_report_option_share_logs_desc">Günlükleri ve ayrıntıları ekleyin</string>
     <string name="bug_report_device_info">Cihaz Bilgisi</string>
     <string name="bug_report_raw_json">Ham Rapor</string>
-    <string name="action_report_github">GitHub\'ta Sorun oluştur</string>
+    <string name="action_report_github">GitHub\'da Sorun oluştur</string>
     <string name="action_report_email">E-posta Raporu</string>
     <string name="action_copy_clipboard">Panoya kopyala</string>
     <string name="bug_report_email_subject">Temel Hata Raporu</string>
@@ -1309,7 +1309,7 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="watch_no_companion_title">İzleme algılanmadı</string>
     <string name="watch_no_companion_desc">Saatinizde Essentials Wear yardımcı uygulamasının yüklü olmadığı anlaşılıyor.</string>
     <string name="watch_install_companion_action">Tamamlayıcıyı Yükle</string>
-    <string name="action_download_from_github">GitHub\'tan indir</string>
+    <string name="action_download_from_github">GitHub\'dan indir</string>
     <string name="watch_help_title">Saate yükle</string>
     <string name="watch_help_description">Saat özelliklerini kullanmak için Wear OS saatinize Essentials yardımcı uygulamasını yüklemeniz gerekir. Play Store\'u doğrudan saatinizde açmak için aşağıdaki düğmeye tıklayın.</string>
     <string name="watch_help_open_play_store">Saatte Aç</string>
@@ -1744,7 +1744,7 @@ Ve ayarın etkili olması için birden fazla kez uygulanması gerekebilir.</stri
     <string name="label_ripple_animation">Dalgalanma animasyonu</string>
     <string name="smart_pixels_disable_on_cast_title">Ekran kaydı sırasında devre dışı bırak</string>
     <string name="smart_pixels_disable_on_cast_desc">Ekranı yayınlarken veya kaydederken piksel ızgarası yerleşimini otomatik olarak duraklat</string>
-    <string name="watch_complications_title">At a Glance komplikasyonu</string>
+    <string name="watch_complications_title">Bir Bakışta komplikasyonu</string>
     <string name="watch_complications_desc">Tüm saat yüzleri için</string>
     <string name="watchface_glance_complications_desc">Ne gösterileceğini seçin</string>
     <string name="watchface_show_glow_title">Parıltı göster</string>
@@ -2732,7 +2732,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_dismissible_title">Dismissible island</string>
     <string name="duo_show_when_island_dismissed_title">Show when island dismissed</string>
     <string name="deep_link_unsupported">This link isn\'t supported by this version of Essentials</string>
-    <string name="action_copy_link">Copy link</string>
+    <string name="action_copy_link">Bağlantıyı kopyala</string>
     <string name="action_set_value">Set value</string>
     <string name="face_unlock_button_position_title">Button position</string>
     <string name="duo_outline_color_title">Outline color</string>
@@ -2882,4 +2882,5 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="shorten_root_button">Kısalt</string>
 </resources>
