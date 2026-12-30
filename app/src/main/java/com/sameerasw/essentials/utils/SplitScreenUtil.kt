@@ -47,8 +47,8 @@ object SplitScreenUtil {
         val targets = readSecure(context, GESTURE_TARGETS).withComponent(component, enabled)
         val commands =
             buildList {
-                add("settings put secure $ENABLED_SERVICES '$services'")
-                add("settings put secure $GESTURE_TARGETS '$targets'")
+                add("settings put secure $ENABLED_SERVICES ${ShellUtils.quoteArg(services)}")
+                add("settings put secure $GESTURE_TARGETS ${ShellUtils.quoteArg(targets)}")
                 if (enabled) add("settings put secure accessibility_enabled 1")
             }
         ShellUtils.runCommand(context, commands.joinToString("; "), context.getString(R.string.feat_split_screen_gesture_title))
