@@ -85,7 +85,7 @@ object ServiceUtils {
                 if (!constants.isNullOrBlank()) {
                     ShellUtils.runCommandWithOutput(
                         context,
-                        "settings put global battery_saver_constants \"$constants\"",
+                        "settings put global battery_saver_constants ${ShellUtils.quoteArg(constants)}",
                     )
                 }
             }

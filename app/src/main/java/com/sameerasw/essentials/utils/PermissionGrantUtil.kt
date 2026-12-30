@@ -47,7 +47,7 @@ object PermissionGrantUtil {
         val enabled = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
         if (!PermissionUtils.isComponentListed(enabled, accessibilityComponent)) {
             val updated = if (enabled.isBlank()) accessibility else "$enabled:$accessibility"
-            commands += "settings put secure enabled_accessibility_services '$updated'"
+            commands += "settings put secure enabled_accessibility_services ${ShellUtils.quoteArg(updated)}"
             commands += "settings put secure accessibility_enabled 1"
         }
 
