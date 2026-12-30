@@ -33,8 +33,10 @@ object SplitScreenUtil {
         ShellUtils.runCommand(context, TOGGLE_SCRIPT, context.getString(R.string.diy_action_split_screen))
     }
 
-    fun isGestureEnabled(context: Context): Boolean? =
-        readSecure(context, GESTURE_TARGETS)?.split(':')?.contains(gestureComponent(context))
+    fun isGestureEnabled(context: Context): Boolean? {
+        val raw = readSecure(context, GESTURE_TARGETS) ?: return null
+        return PermissionUtils.isComponentListed(raw, ComponentName(context, SplitScreenShortcutService::class.java))
+    }
 
     // The two-finger swipe is the system accessibility gesture, so binding our shortcut service to it is all that is needed.
     fun setGestureEnabled(
@@ -42,7 +44,7 @@ object SplitScreenUtil {
         enabled: Boolean,
     ) {
         if (enabled && ShortcutServiceVisibility.showSplitScreen(context)) SystemClock.sleep(500)
-        val component = gestureComponent(context)
+        val component = ComponentName(context, SplitScreenShortcutService::class.java)
         val services = readSecure(context, ENABLED_SERVICES).withComponent(component, enabled)
         val targets = readSecure(context, GESTURE_TARGETS).withComponent(component, enabled)
         val commands =
@@ -55,9 +57,6 @@ object SplitScreenUtil {
         if (!enabled) ShortcutServiceVisibility.sync(context)
     }
 
-    private fun gestureComponent(context: Context) =
-        ComponentName(context, SplitScreenShortcutService::class.java).flattenToString()
-
     private fun readSecure(
         context: Context,
         key: String,
@@ -66,10 +65,12 @@ object SplitScreenUtil {
         ?.takeIf { it != "null" }
 
     private fun String?.withComponent(
-        component: String,
+        component: ComponentName,
         include: Boolean,
     ): String {
-        val others = orEmpty().split(':').filter { it.isNotBlank() && it != component }
-        return (if (include) others + component else others).joinToString(":")
+        val others = orEmpty().split(':').filter { entry ->
+            entry.isNotBlank() && ComponentName.unflattenFromString(entry.trim()) != component
+        }
+        return (if (include) others + component.flattenToString() else others).joinToString(":")
     }
 }

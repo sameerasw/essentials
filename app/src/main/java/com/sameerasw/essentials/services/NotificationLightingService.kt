@@ -15,8 +15,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import com.sameerasw.essentials.utils.PermissionUtils
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Handler
@@ -452,8 +454,10 @@ class NotificationLightingService : Service() {
                     contentResolver,
                     Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
                 )
-            val serviceName = "$packageName/${ScreenOffAccessibilityService::class.java.name}"
-            enabledServices?.contains(serviceName) == true
+            PermissionUtils.isComponentListed(
+                enabledServices,
+                ComponentName(this, ScreenOffAccessibilityService::class.java),
+            )
         } catch (_: Exception) {
             false
         }
