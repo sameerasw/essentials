@@ -2241,4 +2241,5 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="flavor_change_title">Change flavor</string>
     <string name="settings_section_permissions">Uprawnienia</string>
     <string name="diy_no_automations">Brak automatyzacji</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
 </resources>

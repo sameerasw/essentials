@@ -192,6 +192,28 @@ fun BatteriesSettingsUI(
                     },
                     modifier = Modifier.highlight("battery_separate_channels_title"),
                 )
+
+                var keepFastPair by remember {
+                    mutableStateOf(
+                        com.sameerasw.essentials.data.repository
+                            .SettingsRepository(context)
+                            .isBatteryKeepFastPairEnabled(),
+                    )
+                }
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_earbuds_2_24,
+                    title = stringResource(R.string.battery_keep_fast_pair_title),
+                    isChecked = keepFastPair,
+                    onCheckedChange = { enabled ->
+                        keepFastPair = enabled
+                        com.sameerasw.essentials.data.repository
+                            .SettingsRepository(context)
+                            .setBatteryKeepFastPairEnabled(enabled)
+                        viewModel.setBluetoothDevicesEnabled(true, context)
+                        BatteriesPreviewTrigger.bump()
+                    },
+                    modifier = Modifier.highlight("battery_keep_fast_pair_title"),
+                )
             }
         }
 

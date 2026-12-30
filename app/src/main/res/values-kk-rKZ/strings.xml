@@ -4523,4 +4523,5 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="action_reinstall">Re-install</string>
     <string name="action_change_flavor_now">Change flavor now</string>
     <string name="flavor_change_title">Change flavor</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
 </resources>
