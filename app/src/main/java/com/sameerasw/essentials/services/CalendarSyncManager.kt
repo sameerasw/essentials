@@ -107,7 +107,7 @@ object CalendarSyncManager {
             return
         }
 
-        // Trigger system sync and set VISIBLE/SYNC_EVENTS for calendars like Day app
+        // Trigger system sync and ensure selected calendars have SYNC_EVENTS enabled without altering VISIBLE
         try {
             val repo = SettingsRepository(context)
             val selectedIds = repo.getCalendarSyncSelectedCalendars().mapNotNull { it.toLongOrNull() }.toSet()
@@ -116,12 +116,9 @@ object CalendarSyncManager {
                 val calId = calendar.id
                 val accountName = calendar.accountName
                 val accountType = calendar.accountType
-                val currentVisible = if (calendar.visible) 1 else 0
-                val currentSync = if (calendar.syncEvents) 1 else 0
                 val isEnabled = selectedIds.isEmpty() || selectedIds.contains(calId)
-                val targetValue = if (isEnabled) 1 else 0
 
-                if (currentVisible != targetValue || currentSync != targetValue) {
+                if (isEnabled && !calendar.syncEvents) {
                     val hasWritePermission = androidx.core.content.ContextCompat.checkSelfPermission(
                         context,
                         android.Manifest.permission.WRITE_CALENDAR,
@@ -130,8 +127,7 @@ object CalendarSyncManager {
                     if (hasWritePermission) {
                         try {
                             val values = android.content.ContentValues().apply {
-                                put(CalendarContract.Calendars.VISIBLE, targetValue)
-                                put(CalendarContract.Calendars.SYNC_EVENTS, targetValue)
+                                put(CalendarContract.Calendars.SYNC_EVENTS, 1)
                             }
 
                             var rows = 0
@@ -158,7 +154,7 @@ object CalendarSyncManager {
                                 )
                             }
                         } catch (e: Exception) {
-                            Log.w(TAG, "Could not update calendar $calId visibility: ${e.message}")
+                            Log.w(TAG, "Could not enable sync for calendar $calId: ${e.message}")
                         }
                     }
                 }
