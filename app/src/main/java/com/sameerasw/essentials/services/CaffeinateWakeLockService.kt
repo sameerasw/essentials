@@ -98,7 +98,7 @@ class CaffeinateWakeLockService : Service() {
         } catch (_: Exception) {
         }
         super.onDestroy()
-        wakeLock?.release()
+        wakeLock?.let { if (it.isHeld) it.release() }
         wakeLock = null
         DeviceInfoSyncManager.refreshControlStates(this)
     }

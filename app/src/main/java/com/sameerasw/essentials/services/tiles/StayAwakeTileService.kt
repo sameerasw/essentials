@@ -17,7 +17,7 @@ import com.sameerasw.essentials.R
 class StayAwakeTileService : BaseTileService() {
     override fun onTileClick() {
         val isActive = getTileState() == Tile.STATE_ACTIVE
-        val newValue = if (isActive) 0 else 3 // 3 = Battery + USB + Wireless (Stay awake on all)
+        val newValue = if (isActive) 0 else 7 // 7 = AC (1) | USB (2) | Wireless (4)
 
         putGlobalInt(Settings.Global.STAY_ON_WHILE_PLUGGED_IN, newValue)
         updateTile()
