@@ -121,12 +121,13 @@ object BluetoothBatteryUtils {
 
         val batteryList = mutableListOf<BluetoothDeviceBattery>()
         val reader = PartReader(context)
-        val separate = com.sameerasw.essentials.data.repository.SettingsRepository(context).isBatterySeparateChannelsEnabled()
+        val settings = com.sameerasw.essentials.data.repository.SettingsRepository(context)
+        val separate = settings.isBatterySeparateChannelsEnabled()
+        val keepFastPair = settings.isBatteryKeepFastPairEnabled()
 
         devices.forEach { device ->
             try {
-                // Skip explicitly disconnected devices so cached Fast Pair metadata doesn't show stale earbuds.
-                val connected = isDeviceConnected(device)
+                val connected = if (keepFastPair) null else isDeviceConnected(device)
                 if (connected == false) return@forEach
 
                 // Method 1: Reflection on device.getBatteryLevel()
@@ -134,7 +135,7 @@ object BluetoothBatteryUtils {
                 // Returns -1 if not supported or not connected.
                 val method = device.javaClass.getMethod("getBatteryLevel")
                 val level = method.invoke(device) as Int
-                if (connected == null && level == -1) return@forEach
+                if (!keepFastPair && connected == null && level == -1) return@forEach
                 val left = if (separate) reader.read(device, KEY_LEFT) else null
                 val right = if (separate) reader.read(device, KEY_RIGHT) else null
                 val case = if (separate) reader.read(device, KEY_CASE) else null
