@@ -157,10 +157,7 @@ fun LiveUpdatesSettingsUI(
                     showToggle = false,
                     onClick = {
                         HapticUtil.performVirtualKeyHaptic(view)
-                        try {
-                            context.startActivity(LiveUpdatesNotifier.promotionSettingsIntent(context))
-                        } catch (_: Exception) {
-                        }
+                        LiveUpdatesNotifier.openPromotionSettings(context)
                     },
                     modifier = Modifier.highlight("live_updates_promotion_blocked_title", highlightSetting),
                 )
