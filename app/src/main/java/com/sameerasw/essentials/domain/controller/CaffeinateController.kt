@@ -70,8 +70,6 @@ object CaffeinateController {
 
     private fun startSelection(context: Context) {
         val enabledPresets = getEnabledPresets(context)
-        if (enabledPresets.isEmpty()) return
-
         isStarting.value = true
         startingTimeLeft.value = 5
 

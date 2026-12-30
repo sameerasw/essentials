@@ -172,6 +172,7 @@ fun CaffeinateSettingsUI(
             MultiSegmentedPicker(
                 items = viewModel.timeoutPresets,
                 selectedItems = viewModel.enabledPresets.value,
+                allowEmpty = false,
                 onItemsSelected = { newSelection ->
                     // Correctly update presets via viewModel
                     // Since MultiSegmentedPicker manages the set, we can just sync it
