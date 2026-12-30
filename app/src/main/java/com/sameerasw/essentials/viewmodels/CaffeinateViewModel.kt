@@ -51,7 +51,9 @@ class CaffeinateViewModel : ViewModel() {
 
         val savedPresets =
             prefs.getStringSet("enabled_presets", timeoutPresets.map { it.toString() }.toSet())
-        enabledPresets.value = savedPresets?.map { it.toInt() }?.toSet() ?: timeoutPresets.toSet()
+        enabledPresets.value =
+            savedPresets?.mapNotNull { it.toIntOrNull() }?.toSet()?.ifEmpty { timeoutPresets.toSet() }
+                ?: timeoutPresets.toSet()
     }
 
     fun togglePreset(
