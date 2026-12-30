@@ -489,8 +489,8 @@ Sin embargo, sí te permite reanudarla desde la lista de aplicaciones del lanzad
     <string name="feat_screen_locked_security_title">Seguridad con la pantalla bloqueada</string>
     <string name="feat_app_lock_title">Bloqueo de aplicaciones</string>
     <string name="feat_app_lock_desc">Proteger aplicaciones con biometría</string>
-    <string name="feat_biometrics_only_title">Biometrics only</string>
-    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="feat_biometrics_only_title">Solo biometría</string>
+    <string name="feat_biometrics_only_desc">Eliminar el PIN, patrón o contraseña de bloqueo de pantalla</string>
     <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
     <string name="app_lock_auto_lock_delay_title">Retraso del bloqueo automático</string>
     <string name="app_lock_auto_lock_delay_desc">Después de salir de la aplicación</string>
@@ -1778,7 +1778,7 @@ Algunas configuraciones pueden requerir permisos avanzados o un reinicio de disp
     <string name="island_tap_action_title">Accion del toque</string>
     <string name="status_glance_show_calendar_title">Eventos del calendario</string>
     <string name="status_glance_calendar_show_all_day_title">Mostrar eventos de todo el dia</string>
-    <string name="status_glance_calendar_timeframe_title">Mostra eventos en</string>
+    <string name="status_glance_calendar_timeframe_title">Mostrar eventos en</string>
     <string name="feat_conscious_gate_title">Puerta consciente</string>
     <string name="conscious_gate_enable_title">Habilitar puerta consciente</string>
     <string name="conscious_gate_select_apps_title">Seleccionar aplicaciones restringidas</string>
@@ -1893,7 +1893,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_section_experimental">Experimental</string>
     <string name="island_section_placement">Posición</string>
     <string name="island_brief_show_alarm_title">Mostrar las siguientes alarmas</string>
-    <string name="island_brief_event_count_title">Calendar events</string>
+    <string name="island_brief_event_count_title">Eventos del calendario</string>
     <string name="diy_volume_channel_alarm">Alarmas</string>
     <string name="island_launcher_mode_title">Launcher</string>
     <string name="island_mode_default">Default</string>
@@ -2740,8 +2740,8 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="duo_shadow_title">Sombra</string>
     <string name="island_inline_peek_title">Usar vista rápida integrada</string>
     <string name="island_inline_peek_info">Muestra algunas alertas dentro de la isla, sin reemplazar las burbujas secundarias ni ocupar tanto espacio.</string>
-    <string name="feat_link_shorteners_title">Link shorteners</string>
-    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
+    <string name="feat_link_shorteners_title">Acortadores de enlaces</string>
+    <string name="feat_link_shorteners_desc">Enviar enlaces a aplicaciones acortadoras</string>
     <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
     <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
     <string name="link_shorteners_get">Get the app</string>
@@ -2753,10 +2753,10 @@ Se requiere accesibilidad para dibujar la superposición y se requiere acceso al
     <string name="island_notif_filter_mode_skip">Skip selected</string>
     <string name="action_show_categories">Show categories</string>
     <string name="island_section_notch">Notch</string>
-    <string name="flavor_title">Flavor</string>
+    <string name="flavor_title">Edición</string>
     <string name="flavor_full">Full</string>
-    <string name="flavor_default_desc">Island and Duo are no longer included in Essentials. Please install the Island app.</string>
-    <string name="flavor_full_desc">Island and Duo will be built-in.</string>
+    <string name="flavor_default_desc">Island y Duo ya no están incluidos en Essentials. Por favor, instale la app Island.</string>
+    <string name="flavor_full_desc">Island y Duo estarán integrados.</string>
     <string name="flavor_unavailable">This version is not ready to install yet. Check for updates to try again.</string>
     <string name="flavor_install_island">Get Island on Google Play</string>
     <string name="island_testing_title">Island Play Store closed testing</string>
@@ -2791,4 +2791,16 @@ Los niveles solo pueden bajar desde el volumen normal, nunca por encima de él. 
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="shorten_copy_link">Copiar</string>
+    <string name="action_preview_web">Vista previa</string>
+    <string name="qr_code_title">Código QR</string>
+    <string name="shorten_root_button">Acortar</string>
+    <string name="battery_status_full">Completo</string>
+    <string name="watchface_glance_comp_battery_alerts_title">Alerta de batería baja</string>
+    <string name="watchface_glance_comp_battery_alerts_desc">Mostrar alerta cuando la batería del reloj o del teléfono esté por debajo del 20%</string>
+    <string name="watchface_glance_comp_travel_title">¿Ya llegamos? (ETA de viaje)</string>
+    <string name="watchface_glance_comp_travel_desc">Mostrar tiempo/distancia restante hasta el destino</string>
+    <string name="watchface_glance_comp_events_desc">Mostrar las próximas reuniones de hoy</string>
+    <string name="watchface_glance_comp_alarm_title">Siguiente alarma</string>
+    <string name="watchface_glance_comp_alarm_desc">Mostrar la próxima hora de alarma cuando no haya eventos</string>
 </resources>
