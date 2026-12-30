@@ -70,8 +70,6 @@ object CaffeinateController {
 
     private fun startSelection(context: Context) {
         val enabledPresets = getEnabledPresets(context)
-        if (enabledPresets.isEmpty()) return
-
         isStarting.value = true
         startingTimeLeft.value = 5
 
@@ -126,7 +124,7 @@ object CaffeinateController {
         if (!isStarting.value) return
 
         val enabledPresets = getEnabledPresets(context)
-        val sortedPresets = timeoutPresets.filter { enabledPresets.contains(it) }
+        val sortedPresets = timeoutPresets.filter { enabledPresets.contains(it) }.ifEmpty { timeoutPresets }
         val currentIndex = sortedPresets.indexOf(selectedTimeout.value)
         val nextIndex = (currentIndex + 1) % sortedPresets.size
 
@@ -181,7 +179,7 @@ object CaffeinateController {
         val prefs = context.getSharedPreferences("caffeinate_prefs", Context.MODE_PRIVATE)
         val savedPresets =
             prefs.getStringSet("enabled_presets", timeoutPresets.map { it.toString() }.toSet())
-        return savedPresets?.map { it.toInt() }?.toSet() ?: timeoutPresets.toSet()
+        return savedPresets?.mapNotNull { it.toIntOrNull() }?.toSet()?.ifEmpty { timeoutPresets.toSet() } ?: timeoutPresets.toSet()
     }
 
     private fun isSkipCountdownEnabled(context: Context): Boolean {
