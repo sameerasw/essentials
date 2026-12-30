@@ -87,7 +87,7 @@ fun LikeSongSettingsSheet(
                     "enabled_notification_listeners",
                 )
             val hasNotificationAccess =
-                enabledListeners != null && enabledListeners.contains(componentName.flattenToString())
+                com.sameerasw.essentials.utils.PermissionUtils.isComponentListed(enabledListeners, componentName)
 
             if (!hasNotificationAccess) {
                 Button(

@@ -34,12 +34,6 @@ object PermissionUtils {
         }
     }
 
-    /**
-     * Executes the is accessibility service enabled operation.
-     *
-     * @param context [Context] Target context.
-     * @return The resulting Boolean data.
-     */
     fun isComponentListed(enabledServices: String?, target: ComponentName): Boolean {
         if (enabledServices.isNullOrBlank()) return false
         return enabledServices.split(':').any { entry ->
@@ -47,6 +41,12 @@ object PermissionUtils {
         }
     }
 
+    /**
+     * Executes the is accessibility service enabled operation.
+     *
+     * @param context [Context] Target context.
+     * @return The resulting Boolean data.
+     */
     fun isAccessibilityServiceEnabled(context: Context): Boolean {
         val enabledServices =
             Settings.Secure.getString(
@@ -78,18 +78,15 @@ object PermissionUtils {
     }
 
     fun isShortcutSlotTakenBySplitScreenGesture(context: Context, slot: Int): Boolean {
-        val targets =
-            Settings.Secure.getString(context.contentResolver, "accessibility_gesture_targets")
-                ?.split(':')
-                .orEmpty()
+        val targets = Settings.Secure.getString(context.contentResolver, "accessibility_gesture_targets")
         val slotClass =
             when (slot) {
                 1 -> com.sameerasw.essentials.services.AccessibilityShortcutService1::class.java
                 2 -> com.sameerasw.essentials.services.AccessibilityShortcutService2::class.java
                 else -> com.sameerasw.essentials.services.AccessibilityShortcutService3::class.java
             }
-        val split = ComponentName(context, com.sameerasw.essentials.services.SplitScreenShortcutService::class.java).flattenToString()
-        return split in targets && ComponentName(context, slotClass).flattenToString() in targets
+        val split = ComponentName(context, com.sameerasw.essentials.services.SplitScreenShortcutService::class.java)
+        return isComponentListed(targets, split) && isComponentListed(targets, ComponentName(context, slotClass))
     }
 
     /**
@@ -114,9 +111,8 @@ object PermissionUtils {
                 Settings.Secure.getString(
                     context.contentResolver,
                     "enabled_notification_listeners",
-                ) ?: return false
-            val componentName = ComponentName(context, NotificationListener::class.java)
-            enabledServices.contains(componentName.flattenToString())
+                )
+            isComponentListed(enabledServices, ComponentName(context, NotificationListener::class.java))
         } catch (_: Exception) {
             false
         }

@@ -18,7 +18,6 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import com.sameerasw.essentials.utils.PermissionUtils
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Handler
@@ -36,6 +35,7 @@ import com.sameerasw.essentials.domain.model.NotificationLightingStyle
 import com.sameerasw.essentials.domain.model.RippleConfig
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import com.sameerasw.essentials.utils.OverlayHelper
+import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.overlay.fromIntent
 import com.sameerasw.essentials.utils.overlay.writeTo
 
