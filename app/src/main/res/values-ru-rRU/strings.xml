@@ -3356,4 +3356,5 @@
     <string name="tile_never">Бессрочно</string>
     <string name="battery_plugged_wireless">Беспроводная</string>
     <string name="app_volume_percent">%1$d%%</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
 </resources>

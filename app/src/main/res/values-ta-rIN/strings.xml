@@ -2285,4 +2285,5 @@
     <string name="watchface_glow_style_tint">நிறச்சாயல்</string>
     <string name="watchface_glow_shape_title">ஒளிர்வு வடிவம்</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
 </resources>

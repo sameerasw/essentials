@@ -2389,4 +2389,5 @@ Mag-enjoy, Ipagpatuloy ang pagbuo! (っ◕‿◕)っ </string>
     <string name="watchface_glow_style_tint">Tint</string>
     <string name="watchface_glow_shape_title">Hugis ng glow</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
 </resources>

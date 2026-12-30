@@ -2293,4 +2293,5 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="watchface_glow_style_tint">Odcień</string>
     <string name="watchface_glow_shape_title">Kształt poświaty</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
 </resources>
