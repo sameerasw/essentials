@@ -1744,8 +1744,9 @@ class MainViewModel : ViewModel() {
                     val newServices =
                         if (enabledServices.isEmpty()) {
                             serviceName
-                        } else if (!enabledServices.contains(
-                                serviceName,
+                        } else if (!PermissionUtils.isComponentListed(
+                                enabledServices,
+                                ComponentName(context, ScreenOffAccessibilityService::class.java),
                             )
                         ) {
                             "$enabledServices:$serviceName"
