@@ -108,7 +108,7 @@ object RootUtils {
 
     fun newProcess(cmd: Array<String>): Process? =
         try {
-            Runtime.getRuntime().exec(arrayOf("su", "-c", cmd.joinToString(" ")))
+            Runtime.getRuntime().exec(arrayOf("su", "-c", cmd.joinToString(" ") { ShellUtils.quoteArg(it) }))
         } catch (e: Exception) {
             null
         }
