@@ -129,6 +129,7 @@ class DevicesLiveSource : LiveUpdateSource(LiveUpdatesPlugins.DEVICES) {
             val onlyLow = settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_DEVICES_ONLY_LOW, false)
             BluetoothDeviceOrder.visibleAddresses(context, devices.keys.toList()).firstNotNullOfOrNull { address ->
                 val device = devices[address] ?: return@firstNotNullOfOrNull null
+                if (!isConnected(device)) return@firstNotNullOfOrNull null
                 val level = batteryOf(device).takeIf { it >= 0 } ?: return@firstNotNullOfOrNull null
                 if (onlyLow && level > settings.getLiveUpdatesBatteryLowLevel()) return@firstNotNullOfOrNull null
                 deviceOf(device, level)
@@ -205,7 +206,7 @@ class DevicesLiveSource : LiveUpdateSource(LiveUpdatesPlugins.DEVICES) {
     private fun isConnected(device: BluetoothDevice): Boolean = try {
         device.javaClass.getMethod("isConnected").invoke(device) as Boolean
     } catch (_: Exception) {
-        true
+        false
     }
 
     private fun batteryOf(device: BluetoothDevice): Int = try {
