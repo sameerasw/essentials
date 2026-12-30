@@ -34,6 +34,13 @@ object PermissionUtils {
         }
     }
 
+    fun isComponentListed(enabledServices: String?, target: ComponentName): Boolean {
+        if (enabledServices.isNullOrBlank()) return false
+        return enabledServices.split(':').any { entry ->
+            ComponentName.unflattenFromString(entry.trim()) == target
+        }
+    }
+
     /**
      * Executes the is accessibility service enabled operation.
      *
@@ -46,8 +53,7 @@ object PermissionUtils {
                 context.contentResolver,
                 Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
             )
-        val serviceName = "${context.packageName}/${ScreenOffAccessibilityService::class.java.name}"
-        return enabledServices?.contains(serviceName) == true
+        return isComponentListed(enabledServices, ComponentName(context, ScreenOffAccessibilityService::class.java))
     }
 
     /**
@@ -62,29 +68,25 @@ object PermissionUtils {
                 context.contentResolver,
                 Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
             )
-        val className = when (slot) {
-            1 -> com.sameerasw.essentials.services.AccessibilityShortcutService1::class.java.name
-            2 -> com.sameerasw.essentials.services.AccessibilityShortcutService2::class.java.name
-            3 -> com.sameerasw.essentials.services.AccessibilityShortcutService3::class.java.name
-            else -> com.sameerasw.essentials.services.AccessibilityShortcutService1::class.java.name
+        val serviceClass = when (slot) {
+            1 -> com.sameerasw.essentials.services.AccessibilityShortcutService1::class.java
+            2 -> com.sameerasw.essentials.services.AccessibilityShortcutService2::class.java
+            3 -> com.sameerasw.essentials.services.AccessibilityShortcutService3::class.java
+            else -> com.sameerasw.essentials.services.AccessibilityShortcutService1::class.java
         }
-        val serviceName = "${context.packageName}/$className"
-        return enabledServices?.contains(serviceName) == true
+        return isComponentListed(enabledServices, ComponentName(context, serviceClass))
     }
 
     fun isShortcutSlotTakenBySplitScreenGesture(context: Context, slot: Int): Boolean {
-        val targets =
-            Settings.Secure.getString(context.contentResolver, "accessibility_gesture_targets")
-                ?.split(':')
-                .orEmpty()
+        val targets = Settings.Secure.getString(context.contentResolver, "accessibility_gesture_targets")
         val slotClass =
             when (slot) {
                 1 -> com.sameerasw.essentials.services.AccessibilityShortcutService1::class.java
                 2 -> com.sameerasw.essentials.services.AccessibilityShortcutService2::class.java
                 else -> com.sameerasw.essentials.services.AccessibilityShortcutService3::class.java
             }
-        val split = ComponentName(context, com.sameerasw.essentials.services.SplitScreenShortcutService::class.java).flattenToString()
-        return split in targets && ComponentName(context, slotClass).flattenToString() in targets
+        val split = ComponentName(context, com.sameerasw.essentials.services.SplitScreenShortcutService::class.java)
+        return isComponentListed(targets, split) && isComponentListed(targets, ComponentName(context, slotClass))
     }
 
     /**
@@ -109,9 +111,8 @@ object PermissionUtils {
                 Settings.Secure.getString(
                     context.contentResolver,
                     "enabled_notification_listeners",
-                ) ?: return false
-            val componentName = ComponentName(context, NotificationListener::class.java)
-            enabledServices.contains(componentName.flattenToString())
+                )
+            isComponentListed(enabledServices, ComponentName(context, NotificationListener::class.java))
         } catch (_: Exception) {
             false
         }
@@ -194,9 +195,7 @@ object PermissionUtils {
                     context.contentResolver,
                     Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
                 )
-            val serviceName =
-                "${context.packageName}/${ScreenOffAccessibilityService::class.java.name}"
-            enabledServices?.contains(serviceName) == true
+            isComponentListed(enabledServices, ComponentName(context, ScreenOffAccessibilityService::class.java))
         } catch (e: Exception) {
             false
         }

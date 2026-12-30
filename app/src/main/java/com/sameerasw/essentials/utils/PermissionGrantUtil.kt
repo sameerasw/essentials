@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.utils
 
 import android.app.AppOpsManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
@@ -41,9 +42,10 @@ object PermissionGrantUtil {
         commands += "cmd notification allow_dnd $pkg"
         commands += "cmd deviceidle whitelist +$pkg"
 
-        val accessibility = "$pkg/${ScreenOffAccessibilityService::class.java.name}"
+        val accessibilityComponent = ComponentName(context, ScreenOffAccessibilityService::class.java)
+        val accessibility = accessibilityComponent.flattenToString()
         val enabled = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
-        if (!enabled.split(':').contains(accessibility)) {
+        if (!PermissionUtils.isComponentListed(enabled, accessibilityComponent)) {
             val updated = if (enabled.isBlank()) accessibility else "$enabled:$accessibility"
             commands += "settings put secure enabled_accessibility_services '$updated'"
             commands += "settings put secure accessibility_enabled 1"
