@@ -81,6 +81,32 @@ sealed interface Action {
     }
 
     @Keep
+    enum class WallpaperTarget {
+        @SerializedName("HOME")
+        HOME,
+
+        @SerializedName("LOCK")
+        LOCK,
+
+        @SerializedName("BOTH")
+        BOTH,
+    }
+
+    @Keep
+    data class SetWallpaper(
+        @SerializedName("path") val path: String = "",
+        @SerializedName("target") val target: WallpaperTarget = WallpaperTarget.BOTH,
+    ) : Action {
+        override val title: Int get() = R.string.label_wallpaper_apply
+        override val icon: Int get() = R.drawable.rounded_image_24
+        override val isConfigurable: Boolean get() = true
+
+        // Gson leaves null behind for an unknown value despite the non-null type
+        @Suppress("USELESS_ELVIS")
+        val safeTarget: WallpaperTarget get() = target ?: WallpaperTarget.BOTH
+    }
+
+    @Keep
     data class DimWallpaper(
         @SerializedName("dimAmount") val dimAmount: Float = 0f,
     ) : Action {
