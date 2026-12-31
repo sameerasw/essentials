@@ -34,7 +34,7 @@ class AppBootReceiver : BroadcastReceiver() {
                 val pending = goAsync()
                 CoroutineScope(Dispatchers.IO).launch {
                     try {
-                        StatusBarInsetsUtils.apply(context, true)
+                        StatusBarInsetsUtils.reapplyIfNeeded(context)
                     } finally {
                         pending.finish()
                     }
