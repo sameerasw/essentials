@@ -2622,8 +2622,8 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="action_reset_snooze">Erteleme Seçeneklerini Sıfırla</string>
     <string name="charge_opt_long_press_title">Seçenekleri Değiştir</string>
     <string name="charge_opt_long_press_desc">Quick Tile a basıldığında modlar arası geçiş yaparken geçeceği modu/modları seçin</string>
-    <string name="diy_type_action_shortcut">Aksiyonlu kısayol</string>
-    <string name="diy_type_accessibility_shortcut">Erişebilirlikli kısayol</string>
+    <string name="diy_type_action_shortcut">Eylem kısayolu</string>
+    <string name="diy_type_accessibility_shortcut">Erişebilirlik kısayolu</string>
     <string name="diy_type_state">Durum</string>
     <string name="diy_type_app">Uygulama</string>
     <string name="diy_type_trigger">Tetikle</string>
