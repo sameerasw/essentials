@@ -11,9 +11,11 @@ package com.sameerasw.essentials.services.handlers
 
 import android.app.KeyguardManager
 import android.content.Context
+import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.Display
 import android.view.Surface
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -21,11 +23,13 @@ import com.sameerasw.essentials.input.InputEvent
 import com.sameerasw.essentials.input.InputEventReader
 import com.sameerasw.essentials.utils.AppBubble
 import com.sameerasw.essentials.utils.HapticUtil
-import com.sameerasw.essentials.utils.LauncherUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.concurrent.thread
 
@@ -114,16 +118,25 @@ class SwipeUpBubbleHandler(
         private var lifted = false
         private var secondFinger = false
 
-        private var target: String? = null
+        private var target: Deferred<AppBubble.Foreground?>? = null
+        private var reopenOnLift: String? = null
         private var tracking = false
         private var inTopZone = false
 
         private val hold =
             Runnable {
-                val packageName = target ?: return@Runnable
-                cancel()
-                HapticUtil.performDetachHaptic(context, HOLD_HAPTIC_STRENGTH)
-                bubble(packageName)
+                val query = target ?: return@Runnable
+                scope.launch {
+                    val foreground = query.await()
+                    Log.d(TAG, "Held at top: $foreground")
+                    if (foreground == null) return@launch
+                    if (target !== query || !inTopZone) return@launch
+                    HapticUtil.performDetachHaptic(context, HOLD_HAPTIC_STRENGTH)
+                    target = null
+                    if (foreground.isBubbled) reopenOnLift = foreground.packageName
+                    val toggled = AppBubble.toggle(context, foreground)
+                    Log.d(TAG, "Toggle ${foreground.packageName}: $toggled")
+                }
             }
 
         fun accept(event: InputEvent) {
@@ -168,17 +181,24 @@ class SwipeUpBubbleHandler(
             val top = position < maxY * TOP_ZONE
             if (top != inTopZone) {
                 inTopZone = top
-                if (top) main.postDelayed(hold, HOLD_MS) else main.removeCallbacks(hold)
+                if (top) {
+                    main.postDelayed(hold, HOLD_MS)
+                } else {
+                    main.removeCallbacks(hold)
+                }
             }
-            if (up) cancel()
+            if (up) {
+                val packageName = reopenOnLift
+                cancel()
+                if (packageName != null) reopen(packageName)
+            }
         }
 
         private fun begin(position: Int) {
             cancel()
             if (position < maxY * BOTTOM_ZONE || !isPortraitAndUnlocked()) return
             val packageName = foregroundPackage() ?: return
-            if (packageName == SYSTEM_UI || packageName == LauncherUtils.currentLauncher(context)) return
-            target = packageName
+            target = scope.async { AppBubble.foreground(context, packageName) }
             tracking = true
         }
 
@@ -187,6 +207,17 @@ class SwipeUpBubbleHandler(
             tracking = false
             inTopZone = false
             target = null
+            reopenOnLift = null
+        }
+    }
+
+    // Lifting after the swipe can send the full screen app home, so it is brought back
+    private fun reopen(packageName: String) {
+        scope.launch {
+            delay(SYSTEM_GESTURE_MS)
+            val intent = context.packageManager.getLaunchIntentForPackage(packageName) ?: return@launch
+            runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                .onFailure { Log.w(TAG, "Couldn't reopen $packageName", it) }
         }
     }
 
@@ -196,11 +227,8 @@ class SwipeUpBubbleHandler(
         return display?.rotation == Surface.ROTATION_0 && !locked
     }
 
-    private fun bubble(packageName: String) {
-        scope.launch { AppBubble.open(context, packageName) }
-    }
-
     private companion object {
+        const val TAG = "SwipeUpBubble"
         const val EV_SYN = 0
         const val SYN_REPORT = 0
         const val EV_ABS = 3
@@ -211,7 +239,7 @@ class SwipeUpBubbleHandler(
         const val TOP_ZONE = 0.2f
         const val HOLD_MS = 500L
         const val HOLD_HAPTIC_STRENGTH = 0.5f
-        const val SYSTEM_UI = "com.android.systemui"
+        const val SYSTEM_GESTURE_MS = 500L
         val PATH = Regex("/dev/input/event\\d+")
         val MAX_Y = Regex("ABS_MT_POSITION_Y\\s*:.*?max (\\d+)")
     }

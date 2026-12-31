@@ -607,7 +607,7 @@ object CombinedActionExecutor {
 
                 is Action.SplitScreen -> SplitScreenUtil.toggle(context)
 
-                is Action.BubbleForegroundApp -> AppBubble.openForeground(context)
+                is Action.BubbleForegroundApp -> AppBubble.toggleForeground(context)
 
                 is Action.ClearRecents ->
                     ShellUtils.runCommand(
