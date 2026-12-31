@@ -17,6 +17,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.ServiceUtils
 import com.sameerasw.essentials.utils.StatusBarInsetsUtils
 import kotlinx.coroutines.CoroutineScope
+import com.sameerasw.essentials.domain.controller.CaffeinateScreenTimeout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -27,6 +28,7 @@ class AppBootReceiver : BroadcastReceiver() {
     ) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             Log.d("AppBootReceiver", "Device rebooted, starting essential services")
+            CaffeinateScreenTimeout.restore(context)
             ServiceUtils.startRequiredServices(context)
             if (SettingsRepository(context).isIslandHideStatusBarInsetsEnabled()) {
                 val pending = goAsync()

@@ -1495,7 +1495,7 @@ object FeatureRegistry {
                 category = R.string.cat_tools,
                 description = R.string.feat_caffeinate_desc,
                 aboutDescription = R.string.about_desc_caffeinate,
-                permissionKeys = listOf("POST_NOTIFICATIONS"),
+                permissionKeys = listOf("POST_NOTIFICATIONS", "WRITE_SETTINGS"),
                 searchableSettings =
                     listOf(
                         SearchSetting(

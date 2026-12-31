@@ -44,6 +44,7 @@ object CaffeinateController {
 
     fun check(context: Context) {
         isActive.value = isWakeLockServiceRunning(context)
+        if (!isActive.value) CaffeinateScreenTimeout.restore(context)
     }
 
     fun toggle(context: Context) {
