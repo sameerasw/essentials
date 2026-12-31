@@ -42,7 +42,7 @@ object SharedSettingSchema {
             "show_conscious_gate", "show_time_battery", "time_show_seconds", "themed_text", "themed_app_icons",
             "chips", "time_chip", "icon_material_you", "time_leading_zero", "time_day_suffix",
             "time_tap_opens_clock", "show_battery", "show_flashlight", "battery_percentage", "slide_track",
-            "like_while_playing", "slide_invert_direction", "battery_percentage_conditional", "battery_status_icon",
+            "like_while_playing", "slide_invert_direction", "battery_percentage_conditional", "battery_status_icon", "battery_charging_theme",
             "battery_icon_conditional", "battery_only_low", "battery_peek_alerts", "devices_battery_only_low",
             "hide_in_owner_app", "hide_media_in_owner_app", "hide_on_shade", "keep_on_landscape",
             "keep_in_fullscreen", "disable_interactions_in_fullscreen", "bond_edge", "always_bond", "bond_keep_gap",
