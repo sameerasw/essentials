@@ -2338,4 +2338,5 @@ Les effets de la LED HiLight peuvent être aussi utilisés comme une action dans
     <string name="watchface_glow_shape_title">Forme de la lueur</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

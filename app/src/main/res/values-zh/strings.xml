@@ -2573,4 +2573,5 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="watchface_glance_comp_alarm_title">下一个闹钟</string>
     <string name="watchface_glance_comp_alarm_desc">没有事件时，显示即将到来的闹钟时间</string>
     <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

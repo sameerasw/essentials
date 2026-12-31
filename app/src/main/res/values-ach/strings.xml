@@ -2035,4 +2035,5 @@
     <string name="watchface_glow_shape_title">Kit pa mac</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

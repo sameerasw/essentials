@@ -2242,4 +2242,5 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="settings_section_permissions">Uprawnienia</string>
     <string name="diy_no_automations">Brak automatyzacji</string>
     <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

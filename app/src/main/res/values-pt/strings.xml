@@ -2708,4 +2708,5 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="label_thermal_throttling_status">Estado de Gargalo (dos componentes) </string>
     <string name="label_thermal_system_thermals">Temperaturas do Sistema</string>
     <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

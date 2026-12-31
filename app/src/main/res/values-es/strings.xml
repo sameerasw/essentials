@@ -2783,4 +2783,5 @@ Los niveles solo pueden bajar desde el volumen normal, nunca por encima de él. 
     <string name="island_catch_up_desc">Mantener la última notificación en la isla durante más tiempo</string>
     <string name="hilight_repeats_title">Repetir</string>
     <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

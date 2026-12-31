@@ -2163,4 +2163,5 @@
     <string name="label_motion_blur">Bevegelsesuskarphet</string>
     <string name="auto_backup_title">Sikkerhetskop. konfigurasjoner automatisk</string>
     <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>
