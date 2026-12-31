@@ -147,6 +147,19 @@ class SwipeUpBubbleHandler(
             }
         }
 
+        // Letting go on the island needs no hold, unless the hold has already triggered
+        private fun triggerOnLift() {
+            val query = target ?: return
+            cancel()
+            scope.launch {
+                val foreground = query.await() ?: return@launch
+                HapticUtil.performDetachHaptic(context, HOLD_HAPTIC_STRENGTH)
+                val toggled = AppBubble.toggle(context, foreground)
+                Log.d(TAG, "Toggle on lift ${foreground.packageName}: $toggled")
+                if (foreground.isBubbled) reopen(foreground.packageName)
+            }
+        }
+
         // The island is the target, so the finger is followed on the way there
         private fun followIsland(position: Int) {
             val height = position.toFloat() / maxY
@@ -210,9 +223,12 @@ class SwipeUpBubbleHandler(
                 return
             }
             if (useIsland && target != null) followIsland(position)
-            val top = position < maxY * if (useIsland) ISLAND_ZONE else TOP_ZONE
+            // Leaving takes a little further than entering, so a finger resting on the edge keeps its timer
+            val zone = if (useIsland) ISLAND_ZONE else TOP_ZONE
+            val top = position < maxY * if (inTopZone) zone + ZONE_SLACK else zone
             if (top != inTopZone) {
                 inTopZone = top
+                Log.d(TAG, "${if (top) "Entered" else "Left"} target at ${position.toFloat() / maxY}")
                 if (top) {
                     main.postDelayed(hold, if (useIsland) ISLAND_HOLD_MS else HOLD_MS)
                 } else {
@@ -220,6 +236,7 @@ class SwipeUpBubbleHandler(
                 }
             }
             if (up) {
+                if (useIsland && inTopZone) triggerOnLift()
                 val packageName = reopenOnLift
                 cancel()
                 if (packageName != null) reopen(packageName)
@@ -282,8 +299,9 @@ class SwipeUpBubbleHandler(
         const val BOTTOM_ZONE = 0.96f
         const val TOP_ZONE = 0.2f
         const val HINT_ZONE = 0.55f
-        const val PULL_ZONE = 0.38f
-        const val ISLAND_ZONE = 0.16f
+        const val PULL_ZONE = 0.42f
+        const val ISLAND_ZONE = 0.24f
+        const val ZONE_SLACK = 0.04f
         const val PULL_STEPS = 10
         const val HOLD_MS = 500L
         const val ISLAND_HOLD_MS = 1_000L
