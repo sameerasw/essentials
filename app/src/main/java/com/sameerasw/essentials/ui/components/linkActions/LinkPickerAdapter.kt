@@ -11,10 +11,12 @@ package com.sameerasw.essentials.ui.components.linkActions
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.text.Html
@@ -110,6 +112,7 @@ import com.sameerasw.essentials.ui.modifiers.scrollMotionBlur
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenu
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
+import com.sameerasw.essentials.utils.FreezeManager
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.WindowingUtils
@@ -817,12 +820,7 @@ fun LinkPickerScreen(
                                             onClick = {
                                                 HapticUtil.performVirtualKeyHaptic(view)
                                                 val intent = Intent(Intent.ACTION_VIEW, currentUri)
-                                                intent.setClassName(
-                                                    appInfo.resolveInfo.activityInfo.packageName,
-                                                    appInfo.resolveInfo.activityInfo.name,
-                                                )
-                                                context.startActivity(intent)
-                                                onFinish()
+                                                launchResolvedApp(context, appInfo, intent, onFinish)
                                             },
                                             onLongClick = {
                                                 togglePin(packageName)
@@ -834,11 +832,14 @@ fun LinkPickerScreen(
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     if (icon != null) {
-                                        AsyncImage(
-                                            model = icon,
-                                            contentDescription = appInfo.label,
-                                            modifier = Modifier.size(42.dp),
-                                        )
+                                        FrozenBadgeBox(appInfo.isFrozen) {
+                                            AsyncImage(
+                                                model = icon,
+                                                contentDescription = appInfo.label,
+                                                colorFilter = if (appInfo.isFrozen) FrozenIconFilter else null,
+                                                modifier = Modifier.size(42.dp),
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -1113,6 +1114,25 @@ fun LinkPickerScreen(
     }
 }
 
+private fun List<ResolveInfo>.filterLaunchable(context: Context): List<ResolveInfo> {
+    val pm = context.packageManager
+    val freezeList = SettingsRepository(context).loadFreezeSelectedApps().map { it.packageName }.toSet()
+    return filter {
+        val activity = it.activityInfo
+        runCatching {
+            val componentState = pm.getComponentEnabledSetting(ComponentName(activity.packageName, activity.name))
+            val componentEnabled =
+                componentState == PackageManager.COMPONENT_ENABLED_STATE_ENABLED ||
+                    (componentState == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && activity.enabled)
+            val packageState = pm.getApplicationEnabledSetting(activity.packageName)
+            val packageDisabled =
+                packageState == PackageManager.COMPONENT_ENABLED_STATE_DISABLED ||
+                    packageState == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER
+            componentEnabled && (!packageDisabled || activity.packageName in freezeList)
+        }.getOrDefault(false)
+    }
+}
+
 private fun queryOpenWithApps(
     context: Context,
     uri: Uri,
@@ -1131,10 +1151,11 @@ private fun queryOpenWithApps(
             try {
                 pm.queryIntentActivities(
                     intent,
-                    PackageManager.MATCH_ALL or PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS,
+                    PackageManager.MATCH_ALL or PackageManager.MATCH_DISABLED_COMPONENTS or
+                        PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS,
                 )
             } catch (_: Exception) {
-                Log.d(TAG, "MATCH_ALL | MATCH_DISABLED_UNTIL_USED_COMPONENTS failed, trying MATCH_ALL")
+                Log.d(TAG, "MATCH_ALL with disabled components failed, trying MATCH_ALL")
                 pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
             }
 
@@ -1142,6 +1163,7 @@ private fun queryOpenWithApps(
 
         val filtered =
             resolves
+                .filterLaunchable(context)
                 .filter {
                     val shouldInclude = it.activityInfo.packageName != ourPackageName
                     if (!shouldInclude) {
@@ -1157,7 +1179,11 @@ private fun queryOpenWithApps(
         val resolvedList =
             filtered
                 .map {
-                    ResolvedAppInfo(it, it.loadLabel(pm).toString())
+                    ResolvedAppInfo(
+                        it,
+                        it.loadLabel(pm).toString(),
+                        FreezeManager.isAppFrozen(context, it.activityInfo.packageName),
+                    )
                 }.sortedWith { o1, o2 ->
                     collator.compare(
                         o1.label.lowercase(Locale.getDefault()),
@@ -1194,10 +1220,11 @@ private fun queryShareWithApps(
             try {
                 pm.queryIntentActivities(
                     intent,
-                    PackageManager.MATCH_ALL or PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS,
+                    PackageManager.MATCH_ALL or PackageManager.MATCH_DISABLED_COMPONENTS or
+                        PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS,
                 )
             } catch (_: Exception) {
-                Log.d(TAG, "MATCH_ALL | MATCH_DISABLED_UNTIL_USED_COMPONENTS failed, trying MATCH_ALL")
+                Log.d(TAG, "MATCH_ALL with disabled components failed, trying MATCH_ALL")
                 pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
             }
 
@@ -1205,6 +1232,7 @@ private fun queryShareWithApps(
 
         val filtered =
             resolves
+                .filterLaunchable(context)
                 .filter {
                     val shouldInclude = it.activityInfo.packageName != ourPackageName
                     if (!shouldInclude) {
@@ -1223,7 +1251,11 @@ private fun queryShareWithApps(
         val resolvedList =
             filtered
                 .map {
-                    ResolvedAppInfo(it, it.loadLabel(pm).toString())
+                    ResolvedAppInfo(
+                        it,
+                        it.loadLabel(pm).toString(),
+                        FreezeManager.isAppFrozen(context, it.activityInfo.packageName),
+                    )
                 }.sortedWith { o1, o2 ->
                     val pkg1 = o1.resolveInfo.activityInfo.packageName
                     val pkg2 = o2.resolveInfo.activityInfo.packageName

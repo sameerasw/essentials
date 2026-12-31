@@ -10,6 +10,8 @@
 package com.sameerasw.essentials.ui.components.linkActions
 
 import androidx.compose.ui.res.stringResource
+import android.content.Context
+import android.content.Intent
 import android.content.pm.ResolveInfo
 import android.graphics.drawable.Drawable
 import android.util.Log
@@ -25,9 +27,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +46,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -52,13 +58,69 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.ui.modifiers.appMarquee
+import com.sameerasw.essentials.utils.FreezeManager
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 data class ResolvedAppInfo(
     val resolveInfo: ResolveInfo,
     val label: String,
+    val isFrozen: Boolean = false,
 )
+
+val FrozenIconFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
+
+@Composable
+fun FrozenBadgeBox(
+    isFrozen: Boolean,
+    content: @Composable () -> Unit,
+) {
+    Box {
+        content()
+        if (isFrozen) {
+            Box(
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = 4.dp, y = 4.dp)
+                        .size(20.dp)
+                        .background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.rounded_snowflake_24),
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+            }
+        }
+    }
+}
+
+fun launchResolvedApp(
+    context: Context,
+    info: ResolvedAppInfo,
+    intent: Intent,
+    onLaunched: () -> Unit,
+) {
+    val activity = info.resolveInfo.activityInfo
+    intent.setClassName(activity.packageName, activity.name)
+    CoroutineScope(Dispatchers.Main).launch {
+        if (info.isFrozen) {
+            withContext(Dispatchers.IO) {
+                FreezeManager.unfreezeApp(context, activity.packageName)
+                delay(500)
+            }
+        }
+        runCatching { context.startActivity(intent) }
+            .onSuccess { onLaunched() }
+            .onFailure { Log.e("LinkPicker", "Failed to launch ${activity.packageName}", it) }
+    }
+}
 
 @Composable
 fun AppPickerItem(
@@ -120,14 +182,17 @@ fun AppPickerItem(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            AsyncImage(
-                model = icon,
-                contentDescription = stringResource(R.string.content_desc_app_icon),
-                modifier =
-                    Modifier
-                        .size(42.dp)
-                        .clip(RoundedCornerShape(10.dp)),
-            )
+            FrozenBadgeBox(info.isFrozen) {
+                AsyncImage(
+                    model = icon,
+                    contentDescription = stringResource(R.string.content_desc_app_icon),
+                    colorFilter = if (info.isFrozen) FrozenIconFilter else null,
+                    modifier =
+                        Modifier
+                            .size(42.dp)
+                            .clip(RoundedCornerShape(10.dp)),
+                )
+            }
 
             Text(
                 text = info.label,
@@ -167,14 +232,17 @@ fun AppPickerItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            AsyncImage(
-                model = icon,
-                contentDescription = stringResource(R.string.content_desc_app_icon),
-                modifier =
-                    Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(8.dp)),
-            )
+            FrozenBadgeBox(info.isFrozen) {
+                AsyncImage(
+                    model = icon,
+                    contentDescription = stringResource(R.string.content_desc_app_icon),
+                    colorFilter = if (info.isFrozen) FrozenIconFilter else null,
+                    modifier =
+                        Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(8.dp)),
+                )
+            }
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
