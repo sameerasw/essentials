@@ -12,7 +12,8 @@ package com.sameerasw.essentials.services.handlers
 import android.app.NotificationManager
 import android.content.Context
 import android.media.AudioManager
-import com.sameerasw.essentials.utils.ShizukuUtils
+import com.sameerasw.essentials.R
+import com.sameerasw.essentials.utils.ShellUtils
 
 class SoundModeHandler(
     private val context: Context,
@@ -21,7 +22,7 @@ class SoundModeHandler(
     private val prefs get() = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
 
     fun isShizukuReady(): Boolean =
-        prefs.getBoolean("sound_mode_use_shizuku", true) && ShizukuUtils.isShizukuAvailable() && ShizukuUtils.hasPermission()
+        prefs.getBoolean("sound_mode_use_shizuku", true) && ShellUtils.isAvailable(context) && ShellUtils.hasPermission(context)
 
     fun canChangeMode(): Boolean {
         if (isShizukuReady()) return true
@@ -36,7 +37,7 @@ class SoundModeHandler(
         val orderString =
             prefs.getString("sound_mode_order", defaultOrder.joinToString(","))
                 ?: defaultOrder.joinToString(",")
-        val order = orderString.split(",")
+        val order = orderString.split(",").map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { defaultOrder }
 
         val currentMode =
             when (audioManager.ringerMode) {
@@ -71,7 +72,11 @@ class SoundModeHandler(
                     else -> "NORMAL"
                 }
             try {
-                ShizukuUtils.runCommand("cmd audio set-ringer-mode $shizukuArg")
+                ShellUtils.runCommand(
+                    context,
+                    "cmd audio set-ringer-mode $shizukuArg",
+                    featureName = context.getString(R.string.feat_sound_mode_tile_title),
+                )
                 return ringerMode
             } catch (_: Exception) {
             }
