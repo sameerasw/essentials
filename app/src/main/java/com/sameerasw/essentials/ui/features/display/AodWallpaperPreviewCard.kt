@@ -54,6 +54,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -177,6 +178,7 @@ fun AodWallpaperPreviewCard(
                         fontSize = 52.sp,
                         letterSpacing = 4.sp,
                         color = MaterialTheme.colorScheme.primary,
+                        textDirection = TextDirection.Ltr,
                     ),
                 textAlign = TextAlign.Center,
             )
