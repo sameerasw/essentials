@@ -33,6 +33,7 @@ object CalendarSyncManager {
 
     @Volatile private var isSyncEnabled = false
     private var listener: (() -> Unit)? = null
+    private var prefsListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
 
     fun forceSync(context: Context) {
         val repo = SettingsRepository(context)
@@ -42,36 +43,33 @@ object CalendarSyncManager {
     }
 
     fun init(context: Context) {
-        val repo = SettingsRepository(context)
+        val appContext = context.applicationContext
+        val repo = SettingsRepository(appContext)
         isSyncEnabled = repo.getBoolean(SettingsRepository.KEY_CALENDAR_SYNC_ENABLED, false)
 
         if (isSyncEnabled) {
-            startSync(context)
+            startSync(appContext)
         }
 
-        // Listen for preference changes to start/stop sync
-        repo.registerOnSharedPreferenceChangeListener(
-            object :
-                SharedPreferences.OnSharedPreferenceChangeListener {
-                override fun onSharedPreferenceChanged(
-                    sharedPreferences: SharedPreferences?,
-                    key: String?,
-                ) {
-                    if (key == SettingsRepository.KEY_CALENDAR_SYNC_ENABLED) {
-                        val enabled = repo.getBoolean(key, false)
-                        if (enabled != isSyncEnabled) {
-                            isSyncEnabled = enabled
-                            if (isSyncEnabled) {
-                                startSync(context)
-                                forceSync(context)
-                            } else {
-                                stopSync(context)
-                            }
+        // Keep a strong reference so SharedPreferences' WeakHashMap doesn't collect the listener.
+        prefsListener?.let { repo.unregisterOnSharedPreferenceChangeListener(it) }
+        val newListener =
+            SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                if (key == SettingsRepository.KEY_CALENDAR_SYNC_ENABLED) {
+                    val enabled = repo.getBoolean(key, false)
+                    if (enabled != isSyncEnabled) {
+                        isSyncEnabled = enabled
+                        if (isSyncEnabled) {
+                            startSync(appContext)
+                            forceSync(appContext)
+                        } else {
+                            stopSync(appContext)
                         }
                     }
                 }
-            },
-        )
+            }
+        prefsListener = newListener
+        repo.registerOnSharedPreferenceChangeListener(newListener)
     }
 
     private fun startSync(context: Context) {
