@@ -228,9 +228,9 @@ class BatteryNotificationService : Service() {
                 devices.forEach { device ->
                     if (device.hasParts) {
                         listOf(
-                            Triple(device.left, R.drawable.rounded_earbud_left_24, " L"),
-                            Triple(device.right, R.drawable.rounded_earbud_right_24, " R"),
-                            Triple(device.case, R.drawable.rounded_earbud_case_24, " Case"),
+                            Triple(device.left, BluetoothDeviceIcons.leftBud(device.name), " L"),
+                            Triple(device.right, BluetoothDeviceIcons.rightBud(device.name), " R"),
+                            Triple(device.case, BluetoothDeviceIcons.budCase(device.name), " Case"),
                         ).forEach { (level, icon, suffix) ->
                             if (level != null) {
                                 val status = if (level <= 15) R.drawable.rounded_battery_android_frame_alert_24 else null

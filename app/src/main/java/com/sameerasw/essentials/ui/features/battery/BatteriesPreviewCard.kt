@@ -98,9 +98,9 @@ private fun previewItems(
             }
         devices.forEach { device ->
             if (device.hasParts && settings.isBatterySeparateChannelsEnabled()) {
-                device.left?.let { keyed += device.address to PreviewItem(it, R.drawable.rounded_earbud_left_24, statusIcon(it, false)) }
-                device.right?.let { keyed += device.address to PreviewItem(it, R.drawable.rounded_earbud_right_24, statusIcon(it, false)) }
-                device.case?.let { keyed += device.address to PreviewItem(it, R.drawable.rounded_earbud_case_24, statusIcon(it, false)) }
+                device.left?.let { keyed += device.address to PreviewItem(it, BluetoothDeviceIcons.leftBud(device.name), statusIcon(it, false)) }
+                device.right?.let { keyed += device.address to PreviewItem(it, BluetoothDeviceIcons.rightBud(device.name), statusIcon(it, false)) }
+                device.case?.let { keyed += device.address to PreviewItem(it, BluetoothDeviceIcons.budCase(device.name), statusIcon(it, false)) }
             } else {
                 keyed += device.address to
                     PreviewItem(device.level, BluetoothDeviceIcons.resolve(context, device.address, device.name), statusIcon(device.level, false))

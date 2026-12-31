@@ -22,6 +22,10 @@ object BluetoothDeviceIcons {
                 BluetoothDeviceIcon("earbud_right", "Right earbud", R.drawable.rounded_earbud_right_24),
                 BluetoothDeviceIcon("earbud_case", "Earbud case", R.drawable.rounded_earbud_case_24),
                 BluetoothDeviceIcon("earbuds", "Buds", R.drawable.rounded_earbuds_24),
+                BluetoothDeviceIcon("pixel_buds", "Pixel Buds", R.drawable.rounded_pixel_buds_24),
+                BluetoothDeviceIcon("pixel_buds_left", "Left Pixel Bud", R.drawable.rounded_pixel_buds_left_24),
+                BluetoothDeviceIcon("pixel_buds_right", "Right Pixel Bud", R.drawable.rounded_pixel_buds_right_24),
+                BluetoothDeviceIcon("pixel_buds_case", "Pixel Buds case", R.drawable.rounded_pixel_buds_case_24),
                 BluetoothDeviceIcon("headset_mic", "Headset", R.drawable.rounded_headset_mic_24),
                 BluetoothDeviceIcon("speaker", "Speaker", R.drawable.rounded_speaker_24),
                 BluetoothDeviceIcon("speaker_group", "Speaker group", R.drawable.rounded_speaker_group_24),
@@ -186,9 +190,21 @@ object BluetoothDeviceIcons {
         return id?.let { byId[it]?.res } ?: auto(name)
     }
 
+    fun isPixelBuds(name: String): Boolean = name.contains("pixel buds", ignoreCase = true)
+
+    @DrawableRes
+    fun leftBud(name: String): Int = if (isPixelBuds(name)) R.drawable.rounded_pixel_buds_left_24 else R.drawable.rounded_earbud_left_24
+
+    @DrawableRes
+    fun rightBud(name: String): Int = if (isPixelBuds(name)) R.drawable.rounded_pixel_buds_right_24 else R.drawable.rounded_earbud_right_24
+
+    @DrawableRes
+    fun budCase(name: String): Int = if (isPixelBuds(name)) R.drawable.rounded_pixel_buds_case_24 else R.drawable.rounded_earbud_case_24
+
     fun auto(name: String): Int {
         fun has(vararg keys: String) = keys.any { name.contains(it, ignoreCase = true) }
         return when {
+            isPixelBuds(name) -> R.drawable.rounded_pixel_buds_24
             has("watch", "gear", "fit", "band", "amazfit", "garmin", "galaxy ring") -> R.drawable.rounded_watch_24
             has("bud", "pod", "ear", "tws", "freebuds", "wf-") -> R.drawable.rounded_earbuds_2_24
             has("soundbar") -> R.drawable.rounded_soundbar_24
