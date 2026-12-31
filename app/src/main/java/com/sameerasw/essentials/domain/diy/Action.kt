@@ -437,6 +437,13 @@ sealed interface Action {
     }
 
     @Keep
+    data object BubbleForegroundApp : Action {
+        override val title: Int = R.string.diy_action_bubble_foreground_app
+        override val icon: Int = R.drawable.rounded_bubble_24
+        override val permissions: List<String> = listOf("shizuku", "root")
+    }
+
+    @Keep
     data object EssentialSearch : Action {
         override val title: Int = R.string.essential_search_label
         override val icon: Int = R.drawable.rounded_search_24

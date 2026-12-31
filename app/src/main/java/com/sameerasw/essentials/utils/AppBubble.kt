@@ -30,4 +30,17 @@ object AppBubble {
                 ) ?: return@withContext false
             output.isBlank()
         }
+
+    suspend fun openForeground(context: Context): Boolean {
+        val packageName =
+            withContext(Dispatchers.IO) {
+                ShellUtils
+                    .runCommandWithOutput(context, "dumpsys activity activities | grep -m1 topResumedActivity", notifyOnError = false)
+                    ?.let { TOP_PACKAGE.find(it)?.groupValues?.get(1) }
+            } ?: return false
+        if (packageName == LauncherUtils.currentLauncher(context)) return false
+        return open(context, packageName)
+    }
+
+    private val TOP_PACKAGE = Regex("""\s([\w.]+)/\S+\s+t\d+""")
 }

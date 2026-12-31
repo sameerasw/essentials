@@ -80,6 +80,7 @@ object ActionRegistry {
                 Action.FreezeTag(),
                 Action.PinApp,
                 Action.SplitScreen,
+                Action.BubbleForegroundApp,
                 Action.ClearRecents,
                 Action.Keyboard(),
                 Action.OpenCamera,

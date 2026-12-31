@@ -2387,4 +2387,5 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="screen_off_method_device_admin">Device admin</string>
     <string name="island_notif_bubble_open_title">Open in bubble with</string>
     <string name="island_notif_bubble_open_never">Never</string>
+    <string name="diy_action_bubble_foreground_app">Bubble foreground app</string>
 </resources>
