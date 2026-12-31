@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.services.handlers
 
+import com.sameerasw.island.plugins.media.MediaSessionSource
 import com.sameerasw.island.service.IslandNotificationListener
 import android.app.WallpaperManager
 import android.content.BroadcastReceiver
@@ -49,6 +50,7 @@ class LockWallpaperAlbumArtHandler(
     private var isMediaListenerRegistered = false
     private var isReceiverRegistered = false
     private var lastSharedArtKey: String? = null
+    private var lastSharedArt: Bitmap? = null
     private var lastSelfWallpaperSetAt = 0L
     private var shareJob: Job? = null
 
@@ -280,7 +282,7 @@ class LockWallpaperAlbumArtHandler(
                 }
             }
         }
-        return IslandNotificationListener.getLatestArtwork()
+        return MediaSessionSource.embeddedArtwork(metadata)
     }
 
     private fun shareArtWithLockScreen(
@@ -292,8 +294,9 @@ class LockWallpaperAlbumArtHandler(
             "${metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)}|" +
                 "${metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)}|" +
                 "${metadata?.getString(MediaMetadata.METADATA_KEY_ALBUM)}"
-        if (key == lastSharedArtKey) return
+        if (key == lastSharedArtKey && MediaSessionSource.sameArtwork(art, lastSharedArt)) return
         lastSharedArtKey = key
+        lastSharedArt = art
         shareJob?.cancel()
         shareJob =
             scope.launch(Dispatchers.IO) {

@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services
 
+import com.sameerasw.island.plugins.media.MediaSessionSource
 import com.sameerasw.essentials.liveupdates.LiveUpdatesEngine
 import com.sameerasw.essentials.mediachip.MediaChipController
 import com.sameerasw.essentials.R
@@ -562,6 +563,7 @@ class NotificationListener : IslandNotificationListener() {
     )
 
     private val lastMediaStates = mutableMapOf<String, MediaState>()
+    private var lastWidgetArtwork: Bitmap? = null
 
     private fun triggerAmbientGlance(
         activeSession: android.media.session.MediaController,
@@ -712,11 +714,9 @@ class NotificationListener : IslandNotificationListener() {
                     artist != lastState.artist
 
                 // Extract and save album art
-                if (mediaContentChanged) {
-                    val artwork =
-                        metadata?.getBitmap(android.media.MediaMetadata.METADATA_KEY_ALBUM_ART)
-                            ?: metadata?.getBitmap(android.media.MediaMetadata.METADATA_KEY_ART)
-                            ?: metadata?.getBitmap(android.media.MediaMetadata.METADATA_KEY_DISPLAY_ICON)
+                val artwork = MediaSessionSource.embeddedArtwork(metadata)
+                if (mediaContentChanged || !MediaSessionSource.sameArtwork(artwork, lastWidgetArtwork)) {
+                    lastWidgetArtwork = artwork
 
                     val filesDirFile = File(filesDir, "music_artwork.png")
 

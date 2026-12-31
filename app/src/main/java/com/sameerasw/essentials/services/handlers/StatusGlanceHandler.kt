@@ -786,29 +786,18 @@ class StatusGlanceHandler(
             return
         }
 
-        if (currentMediaKey != mediaKey || cachedMediaArtwork == null) {
-            currentMediaKey = mediaKey
-            handlerScope.launch(Dispatchers.IO) {
-                val art = extractMediaArtwork(controller.metadata, controller)
-                withContext(Dispatchers.Main) {
-                    if (currentMediaKey == mediaKey && cachedIsMediaPlaying) {
-                        cachedMediaArtwork = art
-                        glanceView?.let { v ->
-                            v.isMediaPlaying = true
-                            v.mediaTitle = title
-                            v.mediaArtist = artist
-                            v.mediaArtworkBitmap = art
-                        }
+        currentMediaKey = mediaKey
+        handlerScope.launch(Dispatchers.IO) {
+            val art = extractMediaArtwork(controller.metadata, controller)
+            withContext(Dispatchers.Main) {
+                if (currentMediaKey == mediaKey && cachedIsMediaPlaying) {
+                    cachedMediaArtwork = art
+                    glanceView?.let { v ->
+                        v.isMediaPlaying = true
+                        v.mediaTitle = title
+                        v.mediaArtist = artist
+                        v.mediaArtworkBitmap = art
                     }
-                }
-            }
-        } else {
-            mainHandler.post {
-                glanceView?.let { v ->
-                    v.isMediaPlaying = isPlaying
-                    v.mediaTitle = title
-                    v.mediaArtist = artist
-                    v.mediaArtworkBitmap = cachedMediaArtwork
                 }
             }
         }
@@ -835,10 +824,6 @@ class StatusGlanceHandler(
                     }
                 }
             }
-        }
-
-        if (bitmap == null) {
-            bitmap = IslandNotificationListener.getLatestArtwork()
         }
 
         return bitmap
