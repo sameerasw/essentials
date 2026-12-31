@@ -97,7 +97,7 @@ object SharedSettingSchema {
                 "live_order" to choice("recent", "priority"),
                 "max_width" to FloatRange(150f, MAX_WIDTH_DP),
                 "peek_width" to FloatRange(150f, MAX_WIDTH_DP, zeroIsAuto = true),
-                "cutout_gap" to FloatRange(0f, 16f),
+                "cutout_gap" to FloatRange(0f, 64f),
                 "padding_around" to FloatRange(0f, 16f),
                 "landscape_top_spacing" to FloatRange(0f, 60f),
                 "bond_scale" to FloatRange(0.1f, 3f),
