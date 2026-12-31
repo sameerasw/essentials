@@ -4383,18 +4383,23 @@ class MainViewModel : ViewModel() {
             }
         }
 
-        if (!success) {
-            if (ShizukuUtils.hasPermission()) {
-                ShizukuUtils.runCommand(command)
-                success = true
-            } else if (RootUtils.isRootPermissionGranted()) {
-                RootUtils.runCommand(command)
-                success = true
-            }
-        }
-
         if (success) {
             lockScreenClockId.value = clockId
+        } else {
+            val appContext = context.applicationContext
+            viewModelScope.launch(Dispatchers.IO) {
+                val shellSuccess =
+                    if (ShellUtils.isRootEnabled(appContext)) {
+                        RootUtils.isRootPermissionGranted() && RootUtils.runCommand(command)
+                    } else {
+                        ShizukuUtils.hasPermission() && ShizukuUtils.runCommand(command)
+                    }
+                if (shellSuccess) {
+                    withContext(Dispatchers.Main) {
+                        lockScreenClockId.value = clockId
+                    }
+                }
+            }
         }
     }
 
@@ -4410,21 +4415,28 @@ class MainViewModel : ViewModel() {
             }
         }
 
-        if (!success) {
-            val command = "settings delete secure $key"
-            if (ShizukuUtils.hasPermission()) {
-                ShizukuUtils.runCommand(command)
-                success = true
-            } else if (RootUtils.isRootPermissionGranted()) {
-                RootUtils.runCommand(command)
-                success = true
-            }
-        }
-
         if (success) {
             lockScreenClockId.value = null
+            return true
         }
-        return success
+
+        val appContext = context.applicationContext
+        if (!ShellUtils.hasPermission(appContext)) return false
+        val command = "settings delete secure $key"
+        viewModelScope.launch(Dispatchers.IO) {
+            val shellSuccess =
+                if (ShellUtils.isRootEnabled(appContext)) {
+                    RootUtils.isRootPermissionGranted() && RootUtils.runCommand(command)
+                } else {
+                    ShizukuUtils.hasPermission() && ShizukuUtils.runCommand(command)
+                }
+            if (shellSuccess) {
+                withContext(Dispatchers.Main) {
+                    lockScreenClockId.value = null
+                }
+            }
+        }
+        return true
     }
 
     /**
