@@ -17,6 +17,7 @@ import com.sameerasw.essentials.services.tiles.AdaptiveBrightnessTileService
 import com.sameerasw.essentials.services.tiles.AlwaysOnDisplayTileService
 import com.sameerasw.essentials.services.tiles.AppFreezingTileService
 import com.sameerasw.essentials.services.tiles.AppLockTileService
+import com.sameerasw.essentials.services.tiles.ConsciousGateTileService
 import com.sameerasw.essentials.services.tiles.BubblesTileService
 import com.sameerasw.essentials.services.tiles.CaffeinateTileService
 import com.sameerasw.essentials.services.tiles.ChargeQuickTileService
@@ -176,6 +177,14 @@ object QSTileRegistry {
                 AppLockTileService::class.java,
                 if (isUseUsageStats) listOf("USAGE_STATS") else listOf("ACCESSIBILITY"),
                 R.string.about_desc_app_lock,
+                R.string.cat_privacy,
+            ),
+            QSTileInfo(
+                R.string.feat_conscious_gate_title,
+                R.drawable.rounded_pause_24,
+                ConsciousGateTileService::class.java,
+                if (isUseUsageStats) listOf("USAGE_STATS") else listOf("ACCESSIBILITY"),
+                R.string.about_desc_conscious_gate,
                 R.string.cat_privacy,
             ),
             QSTileInfo(

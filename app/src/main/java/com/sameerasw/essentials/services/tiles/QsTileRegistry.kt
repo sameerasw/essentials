@@ -74,6 +74,10 @@ object QsTileRegistry {
                 AppLockTileService::class.java,
             ),
             QsTileEntry(
+                R.drawable.rounded_pause_24,
+                ConsciousGateTileService::class.java,
+            ),
+            QsTileEntry(
                 R.drawable.rounded_headphones_24,
                 MonoAudioTileService::class.java,
             ),
