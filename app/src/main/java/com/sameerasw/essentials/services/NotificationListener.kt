@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services
 
+import com.sameerasw.island.plugins.media.MediaSessionSource
 import com.sameerasw.essentials.liveupdates.LiveUpdatesEngine
 import com.sameerasw.essentials.mediachip.MediaChipController
 import com.sameerasw.essentials.R
@@ -18,6 +19,7 @@ import com.sameerasw.essentials.utils.PriorityModeUtil
 import com.sameerasw.essentials.utils.DeviceUtils
 import android.app.Notification
 import android.app.NotificationManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -155,6 +157,7 @@ class NotificationListener : IslandNotificationListener() {
                     tag.contains("cast")
 
             if (isCapturePkg && isCaptureChannelOrTag) return true
+            if (pkg == "com.vivo.smartshot" && channelId == "smartshotfunc") return true
 
             val title =
                 notif.extras
@@ -180,6 +183,7 @@ class NotificationListener : IslandNotificationListener() {
     }
 
     private val activeGlanceNotifications = mutableSetOf<String>()
+    private val activeMapsNavNotifications = mutableSetOf<String>()
     private val unreadNotifications = mutableMapOf<String, String>() // key -> package name
     private var isScreenLocked = false
 
@@ -248,6 +252,7 @@ class NotificationListener : IslandNotificationListener() {
             }
 
             // Initial discovery from active notifications
+            activeMapsNavNotifications.clear()
             initialNotifications?.forEach { sbn ->
                 val pkg = sbn.packageName
                 val isSystem = pkg == "android" || pkg == "com.android.systemui"
@@ -257,8 +262,12 @@ class NotificationListener : IslandNotificationListener() {
                     discoverSystemChannel(pkg, sbn.notification.channelId, sbn.user)
                 } else if (isMaps) {
                     discoverMapsChannel(sbn.notification.channelId, sbn.user)
+                    if (isNavigationNotification(sbn)) {
+                        activeMapsNavNotifications.add(sbn.key)
+                    }
                 }
             }
+            MapsState.hasNavigationNotification = activeMapsNavNotifications.isNotEmpty()
         } catch (_: Exception) {
         }
     }
@@ -391,8 +400,23 @@ class NotificationListener : IslandNotificationListener() {
         }
     }
 
+    override fun onListenerDisconnected() {
+        super.onListenerDisconnected()
+        activeMapsNavNotifications.clear()
+        MapsState.hasNavigationNotification = false
+    }
+
+    override fun feedSnoozedRemoved(sbn: StatusBarNotification) {
+        super.feedSnoozedRemoved(sbn)
+        if (activeMapsNavNotifications.remove(sbn.key)) {
+            MapsState.hasNavigationNotification = activeMapsNavNotifications.isNotEmpty()
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        activeMapsNavNotifications.clear()
+        MapsState.hasNavigationNotification = false
         removeProgressNotificationListener(hilightProgress)
         LiveUpdatesEngine.detach()
         MediaChipController.detach()
@@ -539,6 +563,7 @@ class NotificationListener : IslandNotificationListener() {
     )
 
     private val lastMediaStates = mutableMapOf<String, MediaState>()
+    private var lastWidgetArtwork: Bitmap? = null
 
     private fun triggerAmbientGlance(
         activeSession: android.media.session.MediaController,
@@ -689,11 +714,9 @@ class NotificationListener : IslandNotificationListener() {
                     artist != lastState.artist
 
                 // Extract and save album art
-                if (mediaContentChanged) {
-                    val artwork =
-                        metadata?.getBitmap(android.media.MediaMetadata.METADATA_KEY_ALBUM_ART)
-                            ?: metadata?.getBitmap(android.media.MediaMetadata.METADATA_KEY_ART)
-                            ?: metadata?.getBitmap(android.media.MediaMetadata.METADATA_KEY_DISPLAY_ICON)
+                val artwork = MediaSessionSource.embeddedArtwork(metadata)
+                if (mediaContentChanged || !MediaSessionSource.sameArtwork(artwork, lastWidgetArtwork)) {
+                    lastWidgetArtwork = artwork
 
                     val filesDirFile = File(filesDir, "music_artwork.png")
 
@@ -850,7 +873,12 @@ class NotificationListener : IslandNotificationListener() {
         if (sbn.packageName == "com.google.android.apps.maps") {
             val channelId = sbn.notification.channelId
             discoverMapsChannel(channelId, sbn.user)
-            MapsState.hasNavigationNotification = isNavigationNotification(sbn)
+            if (isNavigationNotification(sbn)) {
+                activeMapsNavNotifications.add(sbn.key)
+            } else {
+                activeMapsNavNotifications.remove(sbn.key)
+            }
+            MapsState.hasNavigationNotification = activeMapsNavNotifications.isNotEmpty()
         }
 
         // Handle Snooze System Notifications
@@ -1191,6 +1219,9 @@ class NotificationListener : IslandNotificationListener() {
         super.onNotificationRemoved(sbn)
         HilightProgressTracker.onRemoved(sbn.key)
         unreadNotifications.remove(sbn.key)
+        if (activeMapsNavNotifications.remove(sbn.key)) {
+            MapsState.hasNavigationNotification = activeMapsNavNotifications.isNotEmpty()
+        }
         WatchNotificationSyncManager.onNotificationRemoved(applicationContext, sbn.key)
         lastCallVibrateTime.remove(sbn.key)
         if (!hasReadableExtras(sbn)) return
@@ -1217,9 +1248,6 @@ class NotificationListener : IslandNotificationListener() {
         } catch (_: Exception) {
         }
 
-        if (sbn.packageName == "com.google.android.apps.maps") {
-            MapsState.hasNavigationNotification = false
-        }
         handleNotificationGlance(sbn, false)
     }
 
@@ -1337,9 +1365,10 @@ class NotificationListener : IslandNotificationListener() {
                     applicationContext.contentResolver,
                     Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
                 )
-            val serviceName =
-                "${applicationContext.packageName}/${ScreenOffAccessibilityService::class.java.name}"
-            enabledServices?.contains(serviceName) == true
+            PermissionUtils.isComponentListed(
+                enabledServices,
+                ComponentName(applicationContext, ScreenOffAccessibilityService::class.java),
+            )
         } catch (_: Exception) {
             false
         }
@@ -1347,6 +1376,7 @@ class NotificationListener : IslandNotificationListener() {
     override fun isNavigationNotification(sbn: StatusBarNotification): Boolean {
         if (ChronometerRepository.isRecorder(sbn)) return false
         val notification = sbn.notification
+        if (!isPersistentNotification(notification)) return false
         val channelId = notification.channelId
 
         val prefs =
@@ -1383,8 +1413,7 @@ class NotificationListener : IslandNotificationListener() {
             return true
         }
 
-        // 2. Fallback to category & persistence check
-        if (!isPersistentNotification(notification)) return false
+        // 2. Fallback to category check
         return hasNavigationCategory(notification)
     }
 

@@ -127,8 +127,10 @@ class DevicesLiveSource : LiveUpdateSource(LiveUpdatesPlugins.DEVICES) {
         battery = if (settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_DEVICES_BATTERY, false)) {
             val devices = bonded().associateBy { it.address }
             val onlyLow = settings.getBoolean(SettingsRepository.KEY_LIVE_UPDATES_DEVICES_ONLY_LOW, false)
+            val keepFastPair = settings.isBatteryKeepFastPairEnabled()
             BluetoothDeviceOrder.visibleAddresses(context, devices.keys.toList()).firstNotNullOfOrNull { address ->
                 val device = devices[address] ?: return@firstNotNullOfOrNull null
+                if (!keepFastPair && !isConnected(device)) return@firstNotNullOfOrNull null
                 val level = batteryOf(device).takeIf { it >= 0 } ?: return@firstNotNullOfOrNull null
                 if (onlyLow && level > settings.getLiveUpdatesBatteryLowLevel()) return@firstNotNullOfOrNull null
                 deviceOf(device, level)

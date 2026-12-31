@@ -135,9 +135,9 @@ class BatteriesWidget : GlanceAppWidget() {
                 }
             devices.forEach { device ->
                 if (device.hasParts) {
-                    device.left?.let { items += Item(device.address, it, R.drawable.rounded_earbud_left_24, statusIcon(it, false)) }
-                    device.right?.let { items += Item(device.address, it, R.drawable.rounded_earbud_right_24, statusIcon(it, false)) }
-                    device.case?.let { items += Item(device.address, it, R.drawable.rounded_earbud_case_24, statusIcon(it, false)) }
+                    device.left?.let { items += Item(device.address, it, BluetoothDeviceIcons.leftBud(device.name), statusIcon(it, false)) }
+                    device.right?.let { items += Item(device.address, it, BluetoothDeviceIcons.rightBud(device.name), statusIcon(it, false)) }
+                    device.case?.let { items += Item(device.address, it, BluetoothDeviceIcons.budCase(device.name), statusIcon(it, false)) }
                 } else {
                     val icon = BluetoothDeviceIcons.resolve(context, device.address, device.name)
                     items += Item(device.address, device.level, icon, statusIcon(device.level, false))

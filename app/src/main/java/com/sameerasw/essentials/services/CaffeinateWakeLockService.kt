@@ -27,6 +27,7 @@ import androidx.core.app.NotificationCompat
 import com.sameerasw.essentials.MainActivity
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.controller.CaffeinateController
+import com.sameerasw.essentials.domain.controller.CaffeinateScreenTimeout
 
 class CaffeinateWakeLockService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
@@ -64,6 +65,9 @@ class CaffeinateWakeLockService : Service() {
                 if (intent?.action == Intent.ACTION_SCREEN_OFF && abortWithScreenOff) {
                     stopSelf()
                 }
+                if (intent?.action == Intent.ACTION_SHUTDOWN) {
+                    CaffeinateScreenTimeout.restore(this@CaffeinateWakeLockService)
+                }
             }
         }
 
@@ -81,8 +85,12 @@ class CaffeinateWakeLockService : Service() {
                 "Caffeinate::WakeLock",
             )
         wakeLock?.acquire()
+        CaffeinateScreenTimeout.apply(this)
 
-        registerReceiver(screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF))
+        registerReceiver(
+            screenOffReceiver,
+            IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_SHUTDOWN) },
+        )
 
         // Initial state - Always show notification for foreground service
         startForeground(2, createNotification())
@@ -98,7 +106,8 @@ class CaffeinateWakeLockService : Service() {
         } catch (_: Exception) {
         }
         super.onDestroy()
-        wakeLock?.release()
+        CaffeinateScreenTimeout.restore(this)
+        wakeLock?.let { if (it.isHeld) it.release() }
         wakeLock = null
         DeviceInfoSyncManager.refreshControlStates(this)
     }

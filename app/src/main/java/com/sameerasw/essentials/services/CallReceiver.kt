@@ -35,6 +35,8 @@ class CallReceiver : BroadcastReceiver() {
             return
         }
 
+        if (intent.action != TelephonyManager.ACTION_PHONE_STATE_CHANGED) return
+
         val stateStr = intent.getStringExtra(TelephonyManager.EXTRA_STATE)
         val incomingNumber = intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER)
 

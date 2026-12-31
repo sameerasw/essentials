@@ -837,6 +837,7 @@ class ScreenOffAccessibilityService :
         } else {
             applyDetectedPackage(detectedPackage)
         }
+        resolveIslandForegroundPackage()
 
         if (event.eventType == AccessibilityEvent.TYPE_VIEW_CLICKED) {
             screenshotShareCleanupHandler.onViewClicked(event, appFlowHandler.currentPackage)
@@ -875,20 +876,34 @@ class ScreenOffAccessibilityService :
             try {
                 val activePkg =
                     withContext(Dispatchers.Default) {
-                        try {
-                            windows
-                                ?.firstOrNull { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION && it.isFocused }
-                                ?.root?.packageName?.toString()
-                                ?: rootInActiveWindow?.packageName?.toString()
-                                ?: windows?.firstOrNull { it.isFocused }?.root?.packageName?.toString()
-                        } catch (_: Exception) {
-                            null
-                        }
+                        focusedWindowPackage()
                     }
                 if (activePkg != null) applyDetectedPackage(activePkg)
             } finally {
                 isResolvingPackage.set(false)
             }
+        }
+    }
+
+    private fun focusedWindowPackage(): String? =
+        try {
+            windows
+                ?.firstOrNull { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION && it.isFocused }
+                ?.root?.packageName?.toString()
+                ?: rootInActiveWindow?.packageName?.toString()
+                ?: windows?.firstOrNull { it.isFocused }?.root?.packageName?.toString()
+        } catch (_: Exception) {
+            null
+        }
+
+    private val isResolvingIslandPackage = AtomicBoolean(false)
+
+    private fun resolveIslandForegroundPackage() {
+        if (islandOverlayHandler == null || !isResolvingIslandPackage.compareAndSet(false, true)) return
+        windowHandler.post {
+            isResolvingIslandPackage.set(false)
+            val packageName = focusedWindowPackage()
+            if (packageName != null) uiHandler.post { islandOverlayHandler?.onForegroundPackage(packageName) }
         }
     }
 

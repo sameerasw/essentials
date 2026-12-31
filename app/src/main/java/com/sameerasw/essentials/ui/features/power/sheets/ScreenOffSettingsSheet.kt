@@ -9,6 +9,10 @@
 
 package com.sameerasw.essentials.ui.core.sheets
 
+import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -38,12 +42,14 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.ScreenOffMethod
 import com.sameerasw.essentials.domain.diy.Action
+import com.sameerasw.essentials.services.receivers.SecurityDeviceAdminReceiver
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.HapticFeedbackPicker
 import com.sameerasw.essentials.ui.core.pickers.ScreenOffMethodPicker
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.performHapticFeedback
 
@@ -87,6 +93,12 @@ fun ScreenOffSettingsSheet(
             RoundedCardContainer(spacing = 8.dp, cornerRadius = 24.dp) {
                 ScreenOffMethodPicker(
                     selectedMethod = selectedMethod,
+                    options =
+                        listOf(
+                            R.string.screen_off_method_accessibility to ScreenOffMethod.ACCESSIBILITY,
+                            R.string.screen_off_method_input to ScreenOffMethod.INPUT,
+                            R.string.screen_off_method_device_admin to ScreenOffMethod.DEVICE_ADMIN,
+                        ),
                     onMethodSelected = { type ->
                         HapticUtil.performUIHaptic(view)
                         if (type == ScreenOffMethod.INPUT && !ShellUtils.hasPermission(context)) {
@@ -96,6 +108,8 @@ fun ScreenOffSettingsSheet(
                                     context.getString(R.string.screen_off_input_permission_required),
                                     android.widget.Toast.LENGTH_SHORT,
                                 ).show()
+                        } else if (type == ScreenOffMethod.DEVICE_ADMIN && !PermissionUtils.isDeviceAdminActive(context)) {
+                            requestDeviceAdmin(context)
                         } else {
                             selectedMethod = type
                         }
@@ -167,4 +181,12 @@ fun ScreenOffSettingsSheet(
             }
         }
     }
+}
+
+private fun requestDeviceAdmin(context: Context) {
+    val intent =
+        Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
+            .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, ComponentName(context, SecurityDeviceAdminReceiver::class.java))
+            .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, context.getString(R.string.perm_device_admin_explanation))
+    runCatching { context.startActivity(intent) }
 }

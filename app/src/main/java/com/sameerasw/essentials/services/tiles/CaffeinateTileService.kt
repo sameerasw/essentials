@@ -29,6 +29,7 @@ class CaffeinateTileService : BaseTileService() {
         }
 
     override fun onStartListening() {
+        CaffeinateController.check(this)
         super.onStartListening()
         if (CaffeinateController.isStarting.value) {
             handler.removeCallbacks(refreshRunnable)

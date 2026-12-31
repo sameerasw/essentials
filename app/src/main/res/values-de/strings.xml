@@ -2915,4 +2915,6 @@ Für die Nutzung des Sperrmodus ist die Berechtigung des Geräteadministrators e
 Dadurch kann Essentials Shizuku bei Bedarf in Funktionen wie „Shut-Up“ automatisieren und neu starten.</string>
     <string name="shizuku_auth_token_label">Shizuku Authentifizierungstoken</string>
     <string name="battery_status_full">Voll</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

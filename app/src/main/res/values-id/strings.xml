@@ -944,4 +944,6 @@ Lihat status baterai headphone Bluetooth, jam tangan, dan aksesori lainnya di sa
     <string name="feat_back_gesture_title">Gesture kembali</string>
     <string name="feat_back_gesture_desc">Lebar tepi dan gestur kembali per aplikasi</string>
     <string name="action_preview_web">Pratinjau</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

@@ -49,7 +49,7 @@ object BluetoothBatteryUtils {
             for (line in text.lineSequence()) {
                 val device = deviceLine.find(line)
                 if (device != null) {
-                    current = device.groupValues[1].takeLast(5).uppercase()
+                    current = device.groupValues[1].uppercase()
                     inMetadata = false
                     continue
                 }
@@ -84,10 +84,18 @@ object BluetoothBatteryUtils {
                     android.util.Log.w(TAG, "metadata api blocked, using dump", e.cause ?: e)
                 }
             }
-            val value = dump[device.address.takeLast(5).uppercase()]?.get(key)?.toIntOrNull()?.takeIf { it in 0..100 }
+            val fullAddress = device.address.uppercase()
+            val entry = dump[fullAddress] ?: dump.entries.singleOrNull { it.key.takeLast(5) == fullAddress.takeLast(5) }?.value
+            val value = entry?.get(key)?.toIntOrNull()?.takeIf { it in 0..100 }
             android.util.Log.d(TAG, "${device.address} key=$key dump=$value")
             return value
         }
+    }
+
+    private fun isDeviceConnected(device: android.bluetooth.BluetoothDevice): Boolean? = try {
+        device.javaClass.getMethod("isConnected").invoke(device) as? Boolean
+    } catch (_: Exception) {
+        null
     }
 
     @SuppressLint("MissingPermission")
@@ -113,15 +121,21 @@ object BluetoothBatteryUtils {
 
         val batteryList = mutableListOf<BluetoothDeviceBattery>()
         val reader = PartReader(context)
-        val separate = com.sameerasw.essentials.data.repository.SettingsRepository(context).isBatterySeparateChannelsEnabled()
+        val settings = com.sameerasw.essentials.data.repository.SettingsRepository(context)
+        val separate = settings.isBatterySeparateChannelsEnabled()
+        val keepFastPair = settings.isBatteryKeepFastPairEnabled()
 
         devices.forEach { device ->
             try {
+                val connected = if (keepFastPair) null else isDeviceConnected(device)
+                if (connected == false) return@forEach
+
                 // Method 1: Reflection on device.getBatteryLevel()
                 // This is a hidden API, widely supported on many devices.
                 // Returns -1 if not supported or not connected.
                 val method = device.javaClass.getMethod("getBatteryLevel")
                 val level = method.invoke(device) as Int
+                if (!keepFastPair && connected == null && level == -1) return@forEach
                 val left = if (separate) reader.read(device, KEY_LEFT) else null
                 val right = if (separate) reader.read(device, KEY_RIGHT) else null
                 val case = if (separate) reader.read(device, KEY_CASE) else null

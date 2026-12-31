@@ -445,7 +445,7 @@ private fun FeatureSettingsContent(
                                     context,
                                 )
 
-                        "Caffeinate" -> !viewModel.isPostNotificationsEnabled.value
+                        "Caffeinate" -> !viewModel.isPostNotificationsEnabled.value || !viewModel.isWriteSettingsEnabled.value
                         LiveUpdatesNotifier.FEATURE_ID -> !isNotificationListenerEnabled || !viewModel.isPostNotificationsEnabled.value
                         "Text and animations" -> !viewModel.isWriteSettingsEnabled.value || !isWriteSecureSettingsEnabled
                         "Always on Display" -> !isWriteSecureSettingsEnabled
@@ -949,7 +949,7 @@ private fun FeatureSettingsContent(
                                                                 context,
                                                             )
 
-                                                    "Caffeinate" -> !viewModel.isPostNotificationsEnabled.value
+                                                    "Caffeinate" -> !viewModel.isPostNotificationsEnabled.value || !viewModel.isWriteSettingsEnabled.value
                                                     LiveUpdatesNotifier.FEATURE_ID -> !isNotificationListenerEnabled || !viewModel.isPostNotificationsEnabled.value
                                                     "Text and animations" ->
                                                         !viewModel.isWriteSettingsEnabled.value ||

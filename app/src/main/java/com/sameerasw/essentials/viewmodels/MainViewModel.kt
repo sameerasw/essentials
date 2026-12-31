@@ -107,6 +107,8 @@ import com.sameerasw.essentials.utils.ScreenshotCleaner
 import com.sameerasw.essentials.utils.PrivilegedMode
 import com.sameerasw.essentials.utils.QsTileBackup
 import com.sameerasw.essentials.utils.ShellUtils
+import org.json.JSONArray
+import org.json.JSONObject
 import com.sameerasw.essentials.utils.StatusBarInsetsUtils
 import com.sameerasw.essentials.utils.ShizukuUtils
 import com.sameerasw.essentials.utils.SplitScreenUtil
@@ -1744,8 +1746,9 @@ class MainViewModel : ViewModel() {
                     val newServices =
                         if (enabledServices.isEmpty()) {
                             serviceName
-                        } else if (!enabledServices.contains(
-                                serviceName,
+                        } else if (!PermissionUtils.isComponentListed(
+                                enabledServices,
+                                ComponentName(context, ScreenOffAccessibilityService::class.java),
                             )
                         ) {
                             "$enabledServices:$serviceName"
@@ -4344,13 +4347,27 @@ class MainViewModel : ViewModel() {
         context: Context,
     ) {
         val timestamp = System.currentTimeMillis()
+        val metadata =
+            JSONObject()
+                .put("metadataSelectedColorId", if (lockScreenClockSelectedColorId.value == "DEFAULT") "DEFAULT" else lockScreenClockSelectedColorId.value)
+                .put("metadataColorToneProgress", lockScreenClockColorTone.intValue)
+                .put("appliedTimestamp", timestamp)
+        val axes =
+            JSONArray()
+                .put(JSONObject().put("key", "wght").put("value", lockScreenClockWeight.intValue))
+                .put(JSONObject().put("key", "wdth").put("value", lockScreenClockWidth.intValue))
+                .put(JSONObject().put("key", "ROND").put("value", lockScreenClockRoundness.intValue))
         val json =
-            if (lockScreenClockSelectedColorId.value == "DEFAULT") {
-                "{\"clockId\":\"$clockId\",\"metadata\":{\"metadataSelectedColorId\":\"DEFAULT\",\"metadataColorToneProgress\":${lockScreenClockColorTone.intValue},\"appliedTimestamp\":$timestamp},\"axes\":[{\"key\":\"wght\",\"value\":${lockScreenClockWeight.intValue}},{\"key\":\"wdth\",\"value\":${lockScreenClockWidth.intValue}},{\"key\":\"ROND\",\"value\":${lockScreenClockRoundness.intValue}}]}"
-            } else {
-                "{\"clockId\":\"$clockId\",\"seedColor\":${lockScreenClockSeedColor.intValue},\"metadata\":{\"metadataSelectedColorId\":\"${lockScreenClockSelectedColorId.value}\",\"metadataColorToneProgress\":${lockScreenClockColorTone.intValue},\"appliedTimestamp\":$timestamp},\"axes\":[{\"key\":\"wght\",\"value\":${lockScreenClockWeight.intValue}},{\"key\":\"wdth\",\"value\":${lockScreenClockWidth.intValue}},{\"key\":\"ROND\",\"value\":${lockScreenClockRoundness.intValue}}]}"
-            }
-        val command = "settings put secure lock_screen_custom_clock_face '$json'"
+            JSONObject()
+                .put("clockId", clockId)
+                .apply {
+                    if (lockScreenClockSelectedColorId.value != "DEFAULT") {
+                        put("seedColor", lockScreenClockSeedColor.intValue)
+                    }
+                }.put("metadata", metadata)
+                .put("axes", axes)
+                .toString()
+        val command = "settings put secure lock_screen_custom_clock_face ${ShellUtils.quoteArg(json)}"
         var success = false
 
         if (PermissionUtils.canWriteSecureSettings(context)) {

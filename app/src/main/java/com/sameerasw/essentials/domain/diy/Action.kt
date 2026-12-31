@@ -209,7 +209,12 @@ sealed interface Action {
         override val icon: Int get() = R.drawable.rounded_mobile_off_24
         override val isConfigurable: Boolean = true
         override val permissions: List<String>
-            get() = if (method == ScreenOffMethod.INPUT) listOf("shizuku", "root") else emptyList()
+            get() =
+                when (method) {
+                    ScreenOffMethod.INPUT -> listOf("shizuku", "root")
+                    ScreenOffMethod.DEVICE_ADMIN -> listOf("DEVICE_ADMIN")
+                    ScreenOffMethod.ACCESSIBILITY -> emptyList()
+                }
     }
 
     @Keep

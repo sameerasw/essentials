@@ -1071,19 +1071,6 @@ class AodWallpaperOverlayHandler(
             }
         }
 
-        if (bitmap == null) {
-            bitmap = IslandNotificationListener.getLatestArtwork()
-        }
-        if (bitmap == null) {
-            val tempArtFile = File(service.cacheDir, "temp_album_art.png")
-            if (tempArtFile.exists()) {
-                try {
-                    bitmap = BitmapFactory.decodeFile(tempArtFile.absolutePath)
-                } catch (_: Exception) {
-                }
-            }
-        }
-
         return bitmap
     }
 

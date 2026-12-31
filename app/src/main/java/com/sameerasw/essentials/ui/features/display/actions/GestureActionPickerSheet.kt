@@ -115,6 +115,7 @@ fun GestureActionPickerSheet(
             when (permKey) {
                 "SHIZUKU" -> !viewModel.isShizukuPermissionGranted.value
                 "ROOT" -> !viewModel.isRootPermissionGranted.value
+                "DEVICE_ADMIN" -> !com.sameerasw.essentials.utils.PermissionUtils.isDeviceAdminActive(context)
                 "WRITE_SETTINGS" -> !viewModel.isWriteSettingsEnabled.value
                 "NOTIFICATION_POLICY" -> !viewModel.isNotificationPolicyAccessGranted.value
                 "WRITE_SECURE_SETTINGS" -> !viewModel.isWriteSecureSettingsEnabled.value

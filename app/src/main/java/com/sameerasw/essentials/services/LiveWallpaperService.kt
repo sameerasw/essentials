@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services
 
+import com.sameerasw.island.plugins.media.MediaSessionSource
 import android.R as AndroidR
 import android.animation.ValueAnimator
 import android.app.KeyguardManager
@@ -378,6 +379,7 @@ class LiveWallpaperService : WallpaperService() {
                 currentArtShade = darkAccentShade(art)
                 if (previous != null && artProgress > 0f) crossfadeArt(previous, previousShade)
             } else {
+                if (!MediaSessionSource.sameArtwork(art, currentArt)) currentArtShade = darkAccentShade(art)
                 currentArt = art
             }
             animateArtTo(artTarget())

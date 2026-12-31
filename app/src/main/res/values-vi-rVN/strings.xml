@@ -2383,4 +2383,6 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="watchface_glow_style_tint">Sắc thái</string>
     <string name="watchface_glow_shape_title">Hình dạng ánh sáng</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

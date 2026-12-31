@@ -476,6 +476,7 @@ class SettingsRepository(
         const val KEY_BLUETOOTH_DEVICES_BATTERY = "bluetooth_devices_battery"
         const val KEY_SHOW_BLUETOOTH_DEVICES = "show_bluetooth_devices"
         const val KEY_BATTERY_SEPARATE_CHANNELS = "battery_separate_channels"
+        const val KEY_BATTERY_KEEP_FAST_PAIR = "battery_keep_fast_pair"
         const val KEY_BATTERY_SHOW_PERCENTAGE = "battery_show_percentage"
         const val KEY_BATTERY_WIDGET_CENTER_ITEMS = "battery_widget_center_items"
         const val KEY_BATTERY_WIDGET_MAX_DEVICES = "battery_widget_max_devices"
@@ -707,6 +708,7 @@ class SettingsRepository(
         const val KEY_ISLAND_EXPANDED_DARK_NOTICE_DISMISSED = "island_expanded_dark_notice_dismissed"
         const val ISLAND_GLOW_DEFAULT_COLOR = "#FFFFFF"
         const val KEY_ISLAND_PREFER_STILL = "island_prefer_still"
+        const val KEY_ISLAND_NEVER_STILL = "island_never_still"
         const val KEY_ISLAND_STILL_HIDE_MEDIA_ICON = "island_still_hide_media_icon"
         const val KEY_ISLAND_NOTIF_THEMED_BUBBLE = "island_notif_themed_bubble"
         const val KEY_ISLAND_EXPANDED_WIDTH = "island_expanded_width"
@@ -757,6 +759,7 @@ class SettingsRepository(
         const val KEY_ISLAND_SLIDE_INVERT_DIRECTION = "island_slide_invert_direction"
         const val KEY_ISLAND_BATTERY_PERCENTAGE_CONDITIONAL = "island_battery_percentage_conditional"
         const val KEY_ISLAND_BATTERY_STATUS_ICON = "island_battery_status_icon"
+        const val KEY_ISLAND_BATTERY_CHARGING_THEME = "island_battery_charging_theme"
         const val KEY_ISLAND_BATTERY_ICON_CONDITIONAL = "island_battery_icon_conditional"
         const val KEY_ISLAND_BATTERY_ONLY_LOW = "island_battery_only_low"
         const val KEY_ISLAND_BATTERY_PEEK_ALERTS = "island_battery_peek_alerts"
@@ -767,6 +770,7 @@ class SettingsRepository(
         const val KEY_ISLAND_CALENDAR_MAX_HEIGHT = "island_calendar_max_height"
         const val KEY_ISLAND_FONT_SCALE = "island_font_scale"
         const val KEY_ISLAND_ANIMATION_SPEED = "island_animation_speed"
+        const val KEY_ISLAND_CLOSE_BOUNCE = "island_close_bounce"
         const val KEY_ISLAND_HIDE_IN_OWNER_APP = "island_hide_in_owner_app"
         const val KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP = "island_hide_media_in_owner_app"
         const val KEY_ISLAND_HIDE_ON_SHADE = "island_hide_on_shade"
@@ -2585,6 +2589,10 @@ class SettingsRepository(
     fun isBatterySeparateChannelsEnabled(): Boolean = getBoolean(KEY_BATTERY_SEPARATE_CHANNELS, false)
 
     fun setBatterySeparateChannelsEnabled(enabled: Boolean) = putBoolean(KEY_BATTERY_SEPARATE_CHANNELS, enabled)
+
+    fun isBatteryKeepFastPairEnabled(): Boolean = getBoolean(KEY_BATTERY_KEEP_FAST_PAIR, true)
+
+    fun setBatteryKeepFastPairEnabled(enabled: Boolean) = putBoolean(KEY_BATTERY_KEEP_FAST_PAIR, enabled)
 
     fun isBluetoothDevicesEnabled(): Boolean = getBoolean(KEY_SHOW_BLUETOOTH_DEVICES, false)
 

@@ -2674,4 +2674,6 @@
     <string name="watchface_glow_style_tint">色调</string>
     <string name="watchface_glow_shape_title">光晕形状</string>
     <string name="watchface_glow_shape_squircle">Squircle</string>
+    <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
+    <string name="screen_off_method_device_admin">Device admin</string>
 </resources>

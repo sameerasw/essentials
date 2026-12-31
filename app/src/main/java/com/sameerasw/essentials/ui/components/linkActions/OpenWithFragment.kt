@@ -68,12 +68,7 @@ fun OpenWithContent(
                         demo = demo,
                         onTapAction = {
                             val intent = Intent(Intent.ACTION_VIEW, uri)
-                            intent.setClassName(
-                                info.resolveInfo.activityInfo.packageName,
-                                info.resolveInfo.activityInfo.name,
-                            )
-                            context.startActivity(intent)
-                            onFinish()
+                            launchResolvedApp(context, info, intent, onFinish)
                         },
                     )
                 }
