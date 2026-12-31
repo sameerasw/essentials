@@ -484,8 +484,8 @@
     <string name="feat_screen_locked_security_title">Безопасность при заблокированном экране</string>
     <string name="feat_app_lock_title">Блокировка приложения</string>
     <string name="feat_app_lock_desc">Защитите приложения с помощью биометрии</string>
-    <string name="feat_biometrics_only_title">Biometrics only</string>
-    <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
+    <string name="feat_biometrics_only_title">только биометрический вход</string>
+    <string name="feat_biometrics_only_desc">Удалите ПИН-код для блокировки экрана, шаблон или запасной пароль</string>
     <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
     <string name="app_lock_auto_lock_delay_title">Задержка автоблокировки</string>
     <string name="app_lock_auto_lock_delay_desc">После выхода из приложения</string>
@@ -2823,8 +2823,8 @@
     <string name="app_tasker_island">Интеграция Tasker</string>
     <string name="island_inline_peek_title">Встроенный предпросмотр</string>
     <string name="island_inline_peek_info">Показывает некоторые оповещения внутри островка, не занимая место дополнительных пузырьков и не расширяясь так сильно.</string>
-    <string name="feat_link_shorteners_title">Link shorteners</string>
-    <string name="feat_link_shorteners_desc">Send links to shortener apps</string>
+    <string name="feat_link_shorteners_title">Сократители ссылок</string>
+    <string name="feat_link_shorteners_desc">Передаёт ссылки другому приложению</string>
     <string name="about_desc_link_shorteners">Shortener apps installed on this device appear in the link sheet. Tapping one sends the link to that app, which takes over from there.</string>
     <string name="link_shorteners_recommend_desc">Create temporary short links with timers, passcodes and one-time views straight from the link sheet.</string>
     <string name="link_shorteners_get">Get the app</string>
@@ -2838,8 +2838,8 @@
     <string name="island_section_notch">Чёлка</string>
     <string name="flavor_title">Flavor</string>
     <string name="flavor_full">Full</string>
-    <string name="flavor_default_desc">Island and Duo are no longer included in Essentials. Please install the Island app.</string>
-    <string name="flavor_full_desc">Island and Duo will be built-in.</string>
+    <string name="flavor_default_desc">Островок и Duo больше не поддерживаются в Essentials. Пожалуйста, установите приложение для поддержки Островка</string>
+    <string name="flavor_full_desc">Островок и Duo будут встроенны</string>
     <string name="flavor_unavailable">This version is not ready to install yet. Check for updates to try again.</string>
     <string name="flavor_install_island">Get Island on Google Play</string>
     <string name="island_testing_title">Island Play Store closed testing</string>
