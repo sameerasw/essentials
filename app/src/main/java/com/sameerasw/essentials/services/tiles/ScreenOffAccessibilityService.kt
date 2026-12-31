@@ -96,7 +96,20 @@ class ScreenOffAccessibilityService :
     private lateinit var volumeStepsHandler: VolumeStepsHandler
     private lateinit var appFlowHandler: AppFlowHandler
     private val swipeUpBubbleHandler by lazy {
-        com.sameerasw.essentials.services.handlers.SwipeUpBubbleHandler(this) { appFlowHandler.currentPackage }
+        com.sameerasw.essentials.services.handlers.SwipeUpBubbleHandler(
+            context = this,
+            foregroundPackage = { appFlowHandler.currentPackage },
+            islandAvailable = {
+                ExternalIsland.active || (islandOverlayHandler != null && SettingsRepository(this).isIslandEnabled())
+            },
+            showHint = { shown, expandsApp, proximity ->
+                if (ExternalIsland.active) {
+                    ExternalIsland.showSwipeHint(shown, expandsApp, proximity)
+                } else {
+                    islandOverlayHandler?.showSwipeHint(shown, expandsApp, proximity)
+                }
+            },
+        )
     }
     private lateinit var ambientGlanceHandler: AmbientGlanceHandler
     private lateinit var aodForceTurnOffHandler: AodForceTurnOffHandler

@@ -1186,6 +1186,7 @@ class SettingsRepository(
         const val KEY_TRANSPARENT_NAVIGATION_BAR = "transparent_navigation_bar"
         const val KEY_SPLIT_SCREEN_GESTURE = "split_screen_gesture"
         const val KEY_SWIPE_UP_BUBBLE = "swipe_up_bubble"
+        const val KEY_SWIPE_UP_BUBBLE_USE_ISLAND = "swipe_up_bubble_use_island"
         const val SECURE_BACK_GESTURE_INSET_SCALE_LEFT = "back_gesture_inset_scale_left"
         const val SECURE_BACK_GESTURE_INSET_SCALE_RIGHT = "back_gesture_inset_scale_right"
         const val KEY_BACK_GESTURE_OVERRIDE_OWNER = "back_gesture_override_owner"

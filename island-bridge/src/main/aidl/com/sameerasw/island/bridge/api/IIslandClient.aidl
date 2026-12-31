@@ -11,4 +11,5 @@ oneway interface IIslandClient {
     void onBackdropChanged(int backdrop);
     void setIslandEnabled(boolean enabled);
     void setDuoEnabled(boolean enabled);
+    void showSwipeHint(boolean shown, boolean expandsApp, float proximity);
 }

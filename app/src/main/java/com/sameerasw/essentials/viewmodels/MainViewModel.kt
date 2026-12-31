@@ -330,6 +330,7 @@ class MainViewModel : ViewModel() {
     val isTransparentNavigationBarEnabled = mutableStateOf(false)
     val isSplitScreenGestureEnabled = mutableStateOf(false)
     val isSwipeUpBubbleEnabled = mutableStateOf(false)
+    val isSwipeUpBubbleUsingIsland = mutableStateOf(true)
     val isPreferGpuComposingEnabled = mutableStateOf(false)
     val standbyAppsList = mutableStateOf<List<AppStandbyInfo>>(emptyList())
     val isStandbyAppsLoading = mutableStateOf(false)
@@ -1670,6 +1671,8 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_TRANSPARENT_NAVIGATION_BAR, false)
         isSplitScreenGestureEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_SPLIT_SCREEN_GESTURE, false)
+        isSwipeUpBubbleUsingIsland.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_SWIPE_UP_BUBBLE_USE_ISLAND, true)
         isSwipeUpBubbleEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_SWIPE_UP_BUBBLE, false)
         isPreferGpuComposingEnabled.value =
@@ -3680,6 +3683,11 @@ class MainViewModel : ViewModel() {
                 }
             }
         }
+    }
+
+    fun setSwipeUpBubbleUsingIsland(enabled: Boolean) {
+        isSwipeUpBubbleUsingIsland.value = enabled
+        settingsRepository.putBoolean(SettingsRepository.KEY_SWIPE_UP_BUBBLE_USE_ISLAND, enabled)
     }
 
     fun setSwipeUpBubbleEnabled(enabled: Boolean) {

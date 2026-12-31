@@ -36,6 +36,8 @@ import kotlin.concurrent.thread
 class SwipeUpBubbleHandler(
     private val context: Context,
     private val foregroundPackage: () -> String?,
+    private val islandAvailable: () -> Boolean,
+    private val showHint: (shown: Boolean, expandsApp: Boolean, proximity: Float) -> Unit,
 ) {
     private data class TouchDevice(
         val path: String,
@@ -120,24 +122,53 @@ class SwipeUpBubbleHandler(
 
         private var target: Deferred<AppBubble.Foreground?>? = null
         private var reopenOnLift: String? = null
+        private var useIsland = false
+        private var hintShown = false
+        private var hintProximity = 0f
+        private var expandsApp = false
         private var tracking = false
         private var inTopZone = false
 
-        private val hold =
-            Runnable {
-                val query = target ?: return@Runnable
-                scope.launch {
-                    val foreground = query.await()
-                    Log.d(TAG, "Held at top: $foreground")
-                    if (foreground == null) return@launch
-                    if (target !== query || !inTopZone) return@launch
-                    HapticUtil.performDetachHaptic(context, HOLD_HAPTIC_STRENGTH)
-                    target = null
-                    if (foreground.isBubbled) reopenOnLift = foreground.packageName
-                    val toggled = AppBubble.toggle(context, foreground)
-                    Log.d(TAG, "Toggle ${foreground.packageName}: $toggled")
-                }
+        private val hold = Runnable { trigger() }
+
+        private fun trigger() {
+            val query = target ?: return
+            scope.launch {
+                val foreground = query.await()
+                Log.d(TAG, "Held at top: $foreground")
+                if (foreground == null) return@launch
+                if (target !== query || !inTopZone) return@launch
+                hideHint()
+                HapticUtil.performDetachHaptic(context, HOLD_HAPTIC_STRENGTH)
+                target = null
+                if (foreground.isBubbled) reopenOnLift = foreground.packageName
+                val toggled = AppBubble.toggle(context, foreground)
+                Log.d(TAG, "Toggle ${foreground.packageName}: $toggled")
             }
+        }
+
+        // The island is the target, so the finger is followed on the way there
+        private fun followIsland(position: Int) {
+            val height = position.toFloat() / maxY
+            if (height > HINT_ZONE) {
+                hideHint()
+                return
+            }
+            val proximity = ((PULL_ZONE - height) / (PULL_ZONE - ISLAND_ZONE)).coerceIn(0f, 1f)
+            val stepped = (proximity * PULL_STEPS).toInt() / PULL_STEPS.toFloat()
+            if (!hintShown || stepped != hintProximity) {
+                hintShown = true
+                hintProximity = stepped
+                showHint(true, expandsApp, stepped)
+            }
+        }
+
+        private fun hideHint() {
+            if (!hintShown) return
+            hintShown = false
+            hintProximity = 0f
+            showHint(false, expandsApp, 0f)
+        }
 
         fun accept(event: InputEvent) {
             if (event.type == EV_ABS) {
@@ -178,11 +209,12 @@ class SwipeUpBubbleHandler(
                 cancel()
                 return
             }
-            val top = position < maxY * TOP_ZONE
+            if (useIsland && target != null) followIsland(position)
+            val top = position < maxY * if (useIsland) ISLAND_ZONE else TOP_ZONE
             if (top != inTopZone) {
                 inTopZone = top
                 if (top) {
-                    main.postDelayed(hold, HOLD_MS)
+                    main.postDelayed(hold, if (useIsland) ISLAND_HOLD_MS else HOLD_MS)
                 } else {
                     main.removeCallbacks(hold)
                 }
@@ -198,11 +230,23 @@ class SwipeUpBubbleHandler(
             cancel()
             if (position < maxY * BOTTOM_ZONE || !isPortraitAndUnlocked()) return
             val packageName = foregroundPackage() ?: return
-            target = scope.async { AppBubble.foreground(context, packageName) }
+            val query = scope.async { AppBubble.foreground(context, packageName) }
+            target = query
             tracking = true
+            useIsland =
+                SettingsRepository(context).getBoolean(SettingsRepository.KEY_SWIPE_UP_BUBBLE_USE_ISLAND, true) &&
+                    islandAvailable()
+            expandsApp = false
+            scope.launch {
+                val foreground = query.await() ?: return@launch
+                if (target !== query) return@launch
+                expandsApp = foreground.isBubbled
+                if (hintShown) showHint(true, expandsApp, hintProximity)
+            }
         }
 
         fun cancel() {
+            hideHint()
             main.removeCallbacks(hold)
             tracking = false
             inTopZone = false
@@ -237,7 +281,12 @@ class SwipeUpBubbleHandler(
         const val ABS_MT_TRACKING_ID = 57
         const val BOTTOM_ZONE = 0.96f
         const val TOP_ZONE = 0.2f
+        const val HINT_ZONE = 0.55f
+        const val PULL_ZONE = 0.38f
+        const val ISLAND_ZONE = 0.16f
+        const val PULL_STEPS = 10
         const val HOLD_MS = 500L
+        const val ISLAND_HOLD_MS = 1_000L
         const val HOLD_HAPTIC_STRENGTH = 0.5f
         const val SYSTEM_GESTURE_MS = 500L
         val PATH = Regex("/dev/input/event\\d+")
