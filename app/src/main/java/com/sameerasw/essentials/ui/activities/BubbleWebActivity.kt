@@ -130,11 +130,13 @@ class BubbleWebActivity : ComponentActivity() {
     override fun onPause() {
         super.onPause()
         webViewInstance?.onPause()
+        webViewInstance?.pauseTimers()
     }
 
     override fun onResume() {
         super.onResume()
         webViewInstance?.onResume()
+        webViewInstance?.resumeTimers()
     }
 
     override fun onDestroy() {
@@ -295,6 +297,7 @@ private fun BubbleWebScreen(
                                 }
                             }
 
+                            resumeTimers()
                             loadUrl(currentUrl)
                             webViewRef = this
                             onAttachWebView(this)
