@@ -9,6 +9,8 @@
 
 package com.sameerasw.essentials.ui.activities
 
+import com.sameerasw.essentials.ui.core.cards.IconToggleItem
+import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import androidx.compose.ui.platform.LocalContext
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.navigation.findFragmentActivity
@@ -279,6 +281,9 @@ fun AutomationEditorScreen(
             mutableStateOf(initialSlot)
         }
 
+        var shortcutHaptic by remember { mutableStateOf(existingAutomation?.hapticFeedback ?: false) }
+        var showShortcutSettings by remember { mutableStateOf(false) }
+
         // App Picker State
         var searchQuery by remember { mutableStateOf("") }
         var allApps by remember { mutableStateOf<List<NotificationApp>>(emptyList()) }
@@ -362,6 +367,7 @@ fun AutomationEditorScreen(
                 selectedState,
                 selectedApps,
                 selectedAccessibilitySlot,
+                shortcutHaptic,
                 selectedActions,
                 selectedInActions,
                 selectedOutActions,
@@ -577,6 +583,7 @@ fun AutomationEditorScreen(
                             isEnabled = existingAutomation?.isEnabled ?: true,
                             type = savedType,
                             actions = selectedActions,
+                            hapticFeedback = shortcutHaptic,
                         )
                     if (isEditMode) DIYRepository.updateAutomation(newAutomation) else DIYRepository.addAutomation(newAutomation)
                 } else if (
@@ -849,7 +856,8 @@ fun AutomationEditorScreen(
                                                 iconRes = slotIcon,
                                                 isSelected = isSelected,
                                                 enabled = isEnabled,
-                                                isConfigurable = false,
+                                                isConfigurable = true,
+                                                onSettingsClick = { showShortcutSettings = true },
                                                 onClick = {
                                                     if (!PermissionUtils.isAccessibilityShortcutServiceEnabled(context, slot)) {
                                                         val promptRes = when (slot) {
@@ -868,6 +876,18 @@ fun AutomationEditorScreen(
                                                     selectedAccessibilitySlot = slot
                                                 },
                                             )
+                                        }
+                                    }
+                                    if (showShortcutSettings) {
+                                        EssentialsBottomSheet(onDismissRequest = { showShortcutSettings = false }) {
+                                            RoundedCardContainer(modifier = Modifier.padding(16.dp)) {
+                                                IconToggleItem(
+                                                    iconRes = R.drawable.rounded_mobile_vibrate_24,
+                                                    title = stringResource(R.string.label_haptic_feedback),
+                                                    isChecked = shortcutHaptic,
+                                                    onCheckedChange = { shortcutHaptic = it },
+                                                )
+                                            }
                                         }
                                     }
                                     Spacer(

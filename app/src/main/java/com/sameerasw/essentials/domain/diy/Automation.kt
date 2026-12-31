@@ -26,6 +26,7 @@ data class Automation(
     @SerializedName("selectedApps") val selectedApps: List<String> = emptyList(),
     @SerializedName("entryActions") val entryActions: List<Action>? = null,
     @SerializedName("exitActions") val exitActions: List<Action>? = null,
+    @SerializedName("hapticFeedback") val hapticFeedback: Boolean = false,
 ) {
     // Gson leaves missing lists null despite the defaults, so older automations come back as null
     @Suppress("USELESS_ELVIS")

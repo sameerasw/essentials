@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.services.automation
 
+import com.sameerasw.essentials.utils.HapticUtil
 import android.content.Context
 import android.content.Intent
 import com.sameerasw.essentials.domain.diy.Automation
@@ -35,6 +36,8 @@ import java.util.concurrent.ConcurrentHashMap
 import com.sameerasw.essentials.domain.diy.State as DIYState
 
 object AutomationManager {
+    private const val SHORTCUT_HAPTIC_STRENGTH = 0.3f
+
     private val scope = CoroutineScope(Dispatchers.Main)
     private var service: AutomationService? = null
     private var applicationContext: Context? = null
@@ -85,13 +88,15 @@ object AutomationManager {
                 3 -> Automation.Type.ACCESSIBILITY_SHORTCUT_3
                 else -> Automation.Type.ACCESSIBILITY_SHORTCUT_1
             }
-            automations
-                .filter {
+            val matching =
+                automations.filter {
                     it.isEnabled && (
                         it.type == targetType ||
                         (slot == 1 && it.type == Automation.Type.ACCESSIBILITY_SHORTCUT)
                     )
                 }
+            if (matching.any { it.hapticFeedback }) HapticUtil.performDetachHaptic(context, SHORTCUT_HAPTIC_STRENGTH)
+            matching
                 .forEach { automation ->
                     CombinedActionExecutor.executeAll(context, automation.actionList)
                 }
