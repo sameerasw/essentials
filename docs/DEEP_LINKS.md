@@ -116,6 +116,10 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 
 - `https://sameerasw.com/essentials/open/batteries`
 
+### Biometrics only
+
+- `https://sameerasw.com/essentials/open/biometrics-only`
+
 ### Button remap
 
 - `https://sameerasw.com/essentials/open/button-remap`

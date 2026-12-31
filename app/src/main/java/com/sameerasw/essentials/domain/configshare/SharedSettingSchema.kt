@@ -155,6 +155,7 @@ object SharedSettingSchema {
                 "devices_battery_style" to choice("ring", "icon"),
                 "preview_stage" to choice("auto", "peek", "expanded"),
                 "call_show_mode" to choice("expanded", "peek", "compact"),
+                "notif_bubble_gesture" to choice("never", "long_press", "tap"),
                 "navigation_on_new" to choice("expand", "peek", "off"),
                 "notif_peek_style" to choice("full", "compact", "minimal", "expanded"),
                 "notif_hub_order" to choice("dynamic", "priority", "recent"),

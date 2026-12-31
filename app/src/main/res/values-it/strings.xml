@@ -2364,4 +2364,6 @@
     <string name="watchface_glow_shape_squircle">Squircle</string>
     <string name="battery_keep_fast_pair_title">Keep FastPair device battery available</string>
     <string name="screen_off_method_device_admin">Device admin</string>
+    <string name="island_notif_bubble_open_title">Open in bubble with</string>
+    <string name="island_notif_bubble_open_never">Never</string>
 </resources>
