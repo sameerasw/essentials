@@ -404,6 +404,13 @@ class NotificationListener : IslandNotificationListener() {
         MapsState.hasNavigationNotification = false
     }
 
+    override fun feedSnoozedRemoved(sbn: StatusBarNotification) {
+        super.feedSnoozedRemoved(sbn)
+        if (activeMapsNavNotifications.remove(sbn.key)) {
+            MapsState.hasNavigationNotification = activeMapsNavNotifications.isNotEmpty()
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         activeMapsNavNotifications.clear()
