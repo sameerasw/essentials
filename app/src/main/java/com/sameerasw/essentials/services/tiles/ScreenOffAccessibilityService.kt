@@ -9,6 +9,9 @@
 
 package com.sameerasw.essentials.services.tiles
 
+import com.sameerasw.island.utils.UnlockGrace
+import com.sameerasw.island.utils.KeyguardShadeWatcher
+import com.sameerasw.island.utils.BiometricPromptDetector
 import com.sameerasw.essentials.BuildConfig
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
@@ -519,6 +522,7 @@ class ScreenOffAccessibilityService :
         island.onVisibilityChanged = LiveUpdateSnoozer::onIslandVisibility
         island.onCameraOccupiedChanged = { duo.setIslandVisible(it) }
         island.onExpandedChanged = { duo.setIslandExpanded(it) }
+        island.onTouchOutside = { if (isScreenOn && keyguardManager.isKeyguardLocked) keyguardShade.onTouch() }
         island.onLauncherChanged = { duo.setOnLauncher(it) }
         island.onDismissedChanged = { if (!ExternalIsland.active) duo.setIslandDismissed(it) }
         ExternalIsland.onChanged = {
@@ -550,6 +554,7 @@ class ScreenOffAccessibilityService :
                     when (intent?.action) {
                         Intent.ACTION_SCREEN_ON -> {
                             isScreenOn = true
+                            unlockGrace.onScreenOn(keyguardManager.isKeyguardLocked)
                             swipeUpBubbleHandler.update(isScreenOn)
                             notificationLightingHandler.onScreenOn()
                             ambientGlanceHandler.dismissImmediately()
@@ -567,6 +572,7 @@ class ScreenOffAccessibilityService :
 
                         Intent.ACTION_SCREEN_OFF -> {
                             isScreenOn = false
+                            keyguardShade.reset()
                             swipeUpBubbleHandler.update(isScreenOn)
                             volumeStepsHandler.stop()
                             screenshotShareCleanupHandler.onScreenOff()
@@ -591,9 +597,7 @@ class ScreenOffAccessibilityService :
                         }
 
                         Intent.ACTION_USER_PRESENT -> {
-                            lastUnlockAt = android.os.SystemClock.elapsedRealtime()
-                            windowHandler.removeCallbacks(shadeRecheckRunnable)
-                            windowHandler.postDelayed(shadeRecheckRunnable, UNLOCK_SHADE_GRACE_MS + 100)
+                            unlockGrace.onUserPresent()
                             faceUnlockBrightnessHandler.onUserPresent()
                             aodWallpaperOverlayHandler.onUserPresent()
                             statusGlanceHandler.onUserPresent()
@@ -941,8 +945,8 @@ class ScreenOffAccessibilityService :
     private val windowScanQueued = AtomicBoolean(false)
     private val shadeRecheckRunnable = Runnable { requestWindowScan() }
 
-    @Volatile
-    private var lastUnlockAt = 0L
+    private val unlockGrace by lazy { UnlockGrace(windowHandler, ::requestWindowScan) }
+    private val keyguardShade by lazy { KeyguardShadeWatcher(this, windowHandler, ::requestWindowScan) }
     private var shadeExpandedNow = false
 
     // Window queries are binder calls, so they run on their own thread, once per burst of events, and only the results hop to main
@@ -959,9 +963,14 @@ class ScreenOffAccessibilityService :
         }
         val fullscreen = fullscreenOf(snapshot)
         val shadeExpanded = try {
-            isScreenOn && !keyguardManager.isKeyguardLocked &&
-                android.os.SystemClock.elapsedRealtime() - lastUnlockAt > UNLOCK_SHADE_GRACE_MS &&
-                isShadeWindowVisible(snapshot)
+            val locked = keyguardManager.isKeyguardLocked
+            val unlocking = unlockGrace.isActive(
+                locked,
+                snapshot?.any {
+                    it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION && it.isFocused
+                } == true,
+            )
+            isScreenOn && if (locked) keyguardShade.isOpen else !unlocking && isShadeWindowVisible(snapshot)
         } catch (_: Exception) {
             false
         }
@@ -1001,7 +1010,7 @@ class ScreenOffAccessibilityService :
             val titled = SHADE_WINDOW_TITLES.any { title.contains(it, ignoreCase = true) }
             window.getBoundsInScreen(bounds)
             bounds.height() >= screenHeight * (if (titled) 0.2f else 0.4f) &&
-                (titled || !BubbleWindowDetector.isBubbleWindow(window))
+                (titled || !BubbleWindowDetector.isBubbleWindow(window) && !BiometricPromptDetector.isBiometricPrompt(this, window))
         }
     }
 
@@ -1383,7 +1392,6 @@ class ScreenOffAccessibilityService :
 
     companion object {
         private val SHADE_WINDOW_TITLES = listOf("NotificationShade", "Notification shade", "Quick settings", "QuickSettings")
-        private const val UNLOCK_SHADE_GRACE_MS = 1500L
 
         var instance: ScreenOffAccessibilityService? = null
 
