@@ -95,6 +95,9 @@ class ScreenOffAccessibilityService :
     private lateinit var buttonRemapHandler: ButtonRemapHandler
     private lateinit var volumeStepsHandler: VolumeStepsHandler
     private lateinit var appFlowHandler: AppFlowHandler
+    private val swipeUpBubbleHandler by lazy {
+        com.sameerasw.essentials.services.handlers.SwipeUpBubbleHandler(this) { appFlowHandler.currentPackage }
+    }
     private lateinit var ambientGlanceHandler: AmbientGlanceHandler
     private lateinit var aodForceTurnOffHandler: AodForceTurnOffHandler
     private lateinit var aodWallpaperOverlayHandler: AodWallpaperOverlayHandler
@@ -335,6 +338,8 @@ class ScreenOffAccessibilityService :
         android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == SettingsRepository.KEY_DEBUG_UI_MARGIN_OVERLAY) {
                 statusBarSectionsDebugHandler.start()
+            } else if (key == SettingsRepository.KEY_SWIPE_UP_BUBBLE) {
+                swipeUpBubbleHandler.update(isScreenOn)
             } else if (key == "circle_to_search_gesture_enabled" ||
                 key == "circle_to_search_gesture_height" ||
                 key == "circle_to_search_gesture_width" ||
@@ -532,6 +537,7 @@ class ScreenOffAccessibilityService :
                     when (intent?.action) {
                         Intent.ACTION_SCREEN_ON -> {
                             isScreenOn = true
+                            swipeUpBubbleHandler.update(isScreenOn)
                             notificationLightingHandler.onScreenOn()
                             ambientGlanceHandler.dismissImmediately()
                             aodForceTurnOffHandler.removeOverlay()
@@ -548,6 +554,7 @@ class ScreenOffAccessibilityService :
 
                         Intent.ACTION_SCREEN_OFF -> {
                             isScreenOn = false
+                            swipeUpBubbleHandler.update(isScreenOn)
                             volumeStepsHandler.stop()
                             screenshotShareCleanupHandler.onScreenOff()
                             statusGlanceHandler.setShadeExpanded(false)
@@ -701,10 +708,17 @@ class ScreenOffAccessibilityService :
         statusBarSectionsDebugHandler.start()
         Shizuku.addBinderReceivedListenerSticky(shizukuBinderListener)
         restartInputEventListenerIfScreenOff()
+        swipeUpBubbleHandler.update(isInteractiveNow())
     }
 
     private val shizukuBinderListener =
-        Shizuku.OnBinderReceivedListener { restartInputEventListenerIfScreenOff() }
+        Shizuku.OnBinderReceivedListener {
+            restartInputEventListenerIfScreenOff()
+            swipeUpBubbleHandler.update(isInteractiveNow())
+        }
+
+    private fun isInteractiveNow() =
+        (getSystemService(POWER_SERVICE) as? android.os.PowerManager)?.isInteractive ?: true
 
     private fun restartInputEventListenerIfScreenOff() {
         val interactive =
@@ -755,6 +769,7 @@ class ScreenOffAccessibilityService :
     override fun onDestroy() {
         Shizuku.removeBinderReceivedListener(shizukuBinderListener)
         mediaSessionExecutor.shutdown()
+        swipeUpBubbleHandler.stop()
         try {
             unregisterReceiver(screenReceiver)
         } catch (_: Exception) {

@@ -2787,4 +2787,5 @@ Los niveles solo pueden bajar desde el volumen normal, nunca por encima de él. 
     <string name="island_notif_bubble_open_title">Open in bubble with</string>
     <string name="island_notif_bubble_open_never">Never</string>
     <string name="diy_action_bubble_foreground_app">Bubble foreground app</string>
+    <string name="feat_swipe_up_bubble_title">Swipe up to bubble</string>
 </resources>

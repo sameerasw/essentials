@@ -282,6 +282,25 @@ fun NavigationSettingsUI(
             )
 
             IconToggleItem(
+                title = stringResource(R.string.feat_swipe_up_bubble_title),
+                isChecked = viewModel.isSwipeUpBubbleEnabled.value,
+                onCheckedChange = { enabled ->
+                    HapticUtil.performUIHaptic(view)
+                    if (isShellGranted && isAccessibilityEnabled) {
+                        viewModel.setSwipeUpBubbleEnabled(enabled)
+                    } else {
+                        requestingPermissionFor = PermissionModule.CIRCLE_TO_SEARCH
+                    }
+                },
+                enabled = isShellGranted && isAccessibilityEnabled,
+                onDisabledClick = {
+                    requestingPermissionFor = PermissionModule.CIRCLE_TO_SEARCH
+                },
+                iconRes = R.drawable.rounded_bubble_24,
+                modifier = Modifier.highlight("swipe_up_bubble_toggle", highlightSetting),
+            )
+
+            IconToggleItem(
                 title = stringResource(R.string.feat_transparent_navigation_bar_title),
                 description = stringResource(R.string.feat_transparent_navigation_bar_desc),
                 isChecked = viewModel.isTransparentNavigationBarEnabled.value,

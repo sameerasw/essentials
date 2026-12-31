@@ -329,6 +329,7 @@ class MainViewModel : ViewModel() {
     val isStayOnWeakWifiEnabled = mutableStateOf(false)
     val isTransparentNavigationBarEnabled = mutableStateOf(false)
     val isSplitScreenGestureEnabled = mutableStateOf(false)
+    val isSwipeUpBubbleEnabled = mutableStateOf(false)
     val isPreferGpuComposingEnabled = mutableStateOf(false)
     val standbyAppsList = mutableStateOf<List<AppStandbyInfo>>(emptyList())
     val isStandbyAppsLoading = mutableStateOf(false)
@@ -1669,6 +1670,8 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_TRANSPARENT_NAVIGATION_BAR, false)
         isSplitScreenGestureEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_SPLIT_SCREEN_GESTURE, false)
+        isSwipeUpBubbleEnabled.value =
+            settingsRepository.getBoolean(SettingsRepository.KEY_SWIPE_UP_BUBBLE, false)
         isPreferGpuComposingEnabled.value =
             settingsRepository.getBoolean(SettingsRepository.KEY_PREFER_GPU_COMPOSING, false)
         isPixelSearchbarEnabled.value =
@@ -3677,6 +3680,11 @@ class MainViewModel : ViewModel() {
                 }
             }
         }
+    }
+
+    fun setSwipeUpBubbleEnabled(enabled: Boolean) {
+        isSwipeUpBubbleEnabled.value = enabled
+        settingsRepository.putBoolean(SettingsRepository.KEY_SWIPE_UP_BUBBLE, enabled)
     }
 
     fun setSplitScreenGestureEnabled(
