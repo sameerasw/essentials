@@ -2796,6 +2796,7 @@ Android がバッテリーセーバーモードを有効にすると、これら
     <string name="diy_action_set_mode">マナーモードを設定</string>
     <string name="diy_action_toggle_vibrate">バイブレーションを切り替える</string>
     <string name="diy_action_toggle_media_volume">メディア音量を切り替える</string>
+    <string name="diy_action_open_volume_panel">音量パネルを開く</string>
     <string name="diy_action_set_volume">音量を設定</string>
     <string name="diy_action_media_next">次へ</string>
     <string name="diy_action_media_previous">前へ</string>

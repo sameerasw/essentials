@@ -1915,6 +1915,7 @@ Cần có quyền quản trị thiết bị nếu sử dụng chế độ khóa.
     <string name="diy_action_toggle_mute">Chế độ im lặng</string>
     <string name="diy_action_toggle_vibrate">Chế độ rung</string>
     <string name="diy_action_toggle_media_volume">Bật/tắt âm lượng</string>
+    <string name="diy_action_open_volume_panel">Mở bảng âm lượng</string>
     <string name="diy_action_set_volume">Đặt mức âm lượng</string>
     <string name="diy_action_media_play_pause">Phát/Tạm dừng</string>
     <string name="diy_action_media_next">Chuyển bài hát tiếp theo</string>

@@ -940,6 +940,7 @@
     <string name="diy_action_ai_assistant">AI Assistant</string>
     <string name="diy_action_take_screenshot">Take Screenshot</string>
     <string name="diy_action_toggle_media_volume">Toggle Media Volume</string>
+    <string name="diy_action_open_volume_panel">Hangerőpanel megnyitása</string>
     <string name="diy_action_like_current_song">Like Current Song</string>
     <string name="diy_action_circle_to_search">Circle to Search</string>
     <string name="diy_action_pin_app">Pin Foreground App</string>

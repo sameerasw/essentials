@@ -1053,6 +1053,7 @@
     <string name="diy_action_ai_assistant">مساعد الذكاء الاصطناعي</string>
     <string name="diy_action_take_screenshot">التقاط لقطة شاشة</string>
     <string name="diy_action_toggle_media_volume">تبديل مستوى صوت الوسائط</string>
+    <string name="diy_action_open_volume_panel">فتح لوحة الصوت</string>
     <string name="diy_action_like_current_song">الإعجاب بالأغنية الحالية</string>
     <string name="diy_action_circle_to_search">Circle to Search</string>
     <string name="diy_action_pin_app">تثبيت التطبيق في المقدمة</string>

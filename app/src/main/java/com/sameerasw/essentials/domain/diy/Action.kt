@@ -281,6 +281,12 @@ sealed interface Action {
     }
 
     @Keep
+    data object OpenVolumePanel : Action {
+        override val title: Int = R.string.diy_action_open_volume_panel
+        override val icon: Int = R.drawable.rounded_volume_up_24
+    }
+
+    @Keep
     data object CycleSoundModes : Action {
         override val title: Int = R.string.diy_action_cycle_sound_modes
         override val icon: Int = R.drawable.rounded_volume_up_24

@@ -958,6 +958,7 @@ Cuando llegue un mensaje o alerta de una aplicación seleccionada, la Pantalla s
     <string name="diy_action_ai_assistant">Asistente de IA</string>
     <string name="diy_action_take_screenshot">Tomar captura de pantalla</string>
     <string name="diy_action_toggle_media_volume">Activar/desactivar el volumen multimedia</string>
+    <string name="diy_action_open_volume_panel">Abrir panel de volumen</string>
     <string name="diy_action_like_current_song">Me gusta la canción actual</string>
     <string name="diy_action_circle_to_search">Rodea para buscar</string>
     <string name="diy_action_pin_app">Fijar la aplicación en primer plano</string>

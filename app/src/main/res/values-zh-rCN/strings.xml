@@ -1070,6 +1070,7 @@
     <string name="diy_action_ai_assistant">AI 助手</string>
     <string name="diy_action_take_screenshot">截屏</string>
     <string name="diy_action_toggle_media_volume">切换媒体音量</string>
+    <string name="diy_action_open_volume_panel">打开音量面板</string>
     <string name="diy_action_like_current_song">点赞当前歌曲</string>
     <string name="diy_action_circle_to_search">圆圈搜索</string>
     <string name="diy_action_pin_app">固定前台应用</string>

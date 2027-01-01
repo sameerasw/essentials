@@ -2803,4 +2803,5 @@ Los niveles solo pueden bajar desde el volumen normal, nunca por encima de él. 
     <string name="watchface_glance_comp_events_desc">Mostrar las próximas reuniones de hoy</string>
     <string name="watchface_glance_comp_alarm_title">Siguiente alarma</string>
     <string name="watchface_glance_comp_alarm_desc">Mostrar la próxima hora de alarma cuando no haya eventos</string>
+    <string name="diy_action_open_volume_panel">Abrir panel de volumen</string>
 </resources>

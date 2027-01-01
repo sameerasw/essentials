@@ -253,6 +253,7 @@ class DIYViewModel(
                     "AIAssistant" -> Action.AIAssistant
                     "TakeScreenshot" -> Action.TakeScreenshot
                     "ToggleMediaVolume" -> Action.ToggleMediaVolume
+                    "OpenVolumePanel" -> Action.OpenVolumePanel
                     "LikeCurrentSong" -> Action.LikeCurrentSong
                     "OpenNowPlayingApp" -> Action.OpenNowPlayingApp
                     "CircleToSearch" -> Action.CircleToSearch()

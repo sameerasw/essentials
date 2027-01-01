@@ -952,6 +952,7 @@ Wi-Fi、Bluetooth、モバイルデータなどの個々のアイコンを非表
     <string name="diy_action_ai_assistant">アシスタント</string>
     <string name="diy_action_take_screenshot">スクリーンショット</string>
     <string name="diy_action_toggle_media_volume">メディア音量のオンオフ</string>
+    <string name="diy_action_open_volume_panel">音量パネルを開く</string>
     <string name="diy_action_like_current_song">再生中の曲をいいね</string>
     <string name="diy_action_circle_to_search">かこって検索</string>
     <string name="diy_action_pin_app">フォアグラウンドのアプリを固定</string>
