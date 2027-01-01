@@ -79,12 +79,12 @@ object ShellUtils {
         command: String,
         featureName: String? = null,
         notifyOnError: Boolean = true,
-    ) {
+    ): Boolean {
         if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
             commandExecutor.execute { runCommandBlocking(context, command, featureName, notifyOnError) }
-        } else {
-            runCommandBlocking(context, command, featureName, notifyOnError)
+            return true
         }
+        return runCommandBlocking(context, command, featureName, notifyOnError)
     }
 
     private fun runCommandBlocking(
@@ -92,9 +92,9 @@ object ShellUtils {
         command: String,
         featureName: String?,
         notifyOnError: Boolean,
-    ) {
+    ): Boolean {
         if (isRootEnabled(context)) {
-            RootUtils.runCommand(command)
+            return RootUtils.runCommand(command)
         } else {
             if (!ShizukuUtils.isShizukuAvailable()) {
                 if (notifyOnError) {
@@ -109,7 +109,7 @@ object ShellUtils {
                         message,
                     )
                 }
-                return
+                return false
             }
             if (!ShizukuUtils.hasPermission()) {
                 if (notifyOnError) {
@@ -124,9 +124,9 @@ object ShellUtils {
                         message,
                     )
                 }
-                return
+                return false
             }
-            ShizukuUtils.runCommand(command)
+            return ShizukuUtils.runCommand(command)
         }
     }
 

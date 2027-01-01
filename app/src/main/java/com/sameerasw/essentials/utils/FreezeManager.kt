@@ -351,7 +351,11 @@ object FreezeManager {
 
         if (!ShellUtils.hasPermission(context)) return false
         return try {
-            runChecked(context, "pm suspend --user 0 ${ShellUtils.quoteArg(packageName)}")
+            ShellUtils.runCommand(
+                context,
+                "pm suspend --user 0 ${ShellUtils.quoteArg(packageName)}",
+                featureName = context.getString(R.string.feat_freeze_title),
+            )
         } catch (e: Exception) {
             e.printStackTrace()
             false
@@ -368,7 +372,11 @@ object FreezeManager {
 
         if (!ShellUtils.hasPermission(context)) return false
         return try {
-            runChecked(context, "pm unsuspend --user 0 ${ShellUtils.quoteArg(packageName)}")
+            ShellUtils.runCommand(
+                context,
+                "pm unsuspend --user 0 ${ShellUtils.quoteArg(packageName)}",
+                featureName = context.getString(R.string.feat_freeze_title),
+            )
         } catch (e: Exception) {
             e.printStackTrace()
             false
@@ -620,29 +628,14 @@ object FreezeManager {
             }
 
         return try {
-            runChecked(context, cmd)
+            ShellUtils.runCommand(
+                context,
+                cmd,
+                featureName = context.getString(R.string.feat_freeze_title),
+            )
         } catch (e: Exception) {
             e.printStackTrace()
             false
-        }
-    }
-
-    private fun runChecked(
-        context: Context,
-        command: String,
-    ): Boolean {
-        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
-            ShellUtils.runCommand(
-                context,
-                command,
-                featureName = context.getString(R.string.feat_freeze_title),
-            )
-            return true
-        }
-        return if (ShellUtils.isRootEnabled(context)) {
-            RootUtils.isRootPermissionGranted() && RootUtils.runCommand(command)
-        } else {
-            ShizukuUtils.isShizukuAvailable() && ShizukuUtils.hasPermission() && ShizukuUtils.runCommand(command)
         }
     }
 }
