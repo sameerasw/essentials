@@ -1856,9 +1856,9 @@
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="feat_aod_wallpaper_extended_media">显示播放信息</string>
     <string name="feat_aod_wallpaper_extended_app_icon">将音符替换为应用图标</string>
-    <string name="feat_volume_steps_title">音量調整加大</string>
+    <string name="feat_volume_steps_title">音量调整加大</string>
     <string name="feat_volume_steps_desc">每次按鍵時更快地調節音量</string>
-    <string name="feat_app_volume_title">App音量隔離</string>
+    <string name="feat_app_volume_title">App音量隔离</string>
     <string name="feat_app_volume_desc">為每個應用單獨設置音量</string>
     <string name="volume_steps_enable_title">开启音量级数</string>
     <string name="volume_steps_per_press_title">每次按压音量的调节级数</string>
@@ -1867,7 +1867,7 @@
     <string name="app_volume_add_app_desc">为每个应用设置初始音量</string>
     <string name="feat_widget_stack_title">小部件叠放</string>
     <string name="feat_widget_stack_desc">将多个小部件叠放在一起，并在它们之间滑动切换</string>
-    <string name="feat_face_unlock_brightness_title">人脸捕光</string>
+    <string name="feat_face_unlock_brightness_title">人脸补光</string>
     <string name="feat_face_unlock_brightness_desc">在低光環境下調高螢幕亮度</string>
     <string name="island_preview_stage_title">预览</string>
     <string name="app_colors_auto">自动</string>
