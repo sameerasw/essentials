@@ -237,7 +237,7 @@
     <string name="flashlight_pulse_max_brightness">Brilho máximo</string>
     <string name="flashlight_pulse_preview">Preview pulse</string>
     <string name="settings_section_style">Estilo</string>
-    <string name="notification_lighting_stroke_adjustment_section">Ajuste de curso</string>
+    <string name="notification_lighting_stroke_adjustment_section">Ajuste do traço</string>
     <string name="notification_lighting_corner_radius_title">Raio de canto</string>
     <string name="notification_lighting_stroke_thickness_title">Espessura do traço</string>
     <string name="notification_lighting_glow_adjustment_section">Ajuste de brilho</string>
@@ -256,7 +256,7 @@
     <string name="notification_lighting_sweep_pos_center">Center</string>
     <string name="notification_lighting_sweep_pos_right">Right</string>
     <string name="settings_section_animation">Animação</string>
-    <string name="notification_lighting_pulse_count_title">Contagem de pulso</string>
+    <string name="notification_lighting_pulse_count_title">Repetições do pulso</string>
     <string name="notification_lighting_pulse_duration_title">Duração do pulso</string>
     <string name="settings_section_color_mode">Modo de cor</string>
     <string name="settings_section_ambient_display">Exibição ambiente</string>
@@ -2719,4 +2719,5 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="settings_section_more">Mais</string>
     <string name="action_view_all">Ver tudo</string>
     <string name="battery_status_full">Completo</string>
+    <string name="about_desc_notification_snoozing">Adiciona o botão \"Adiar\" às notificações, permitindo escolher após quanto tempo e por quanto tempo elas ficarão pausadas antes de voltar a aparecer.</string>
 </resources>
