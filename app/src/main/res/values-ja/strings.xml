@@ -692,7 +692,7 @@
     <string name="tab_app_updates_title">アプリアップデート</string>
     <string name="action_add_repo">レポジトリを追加</string>
     <string name="action_edit_repo">レポジトリを編集</string>
-    <string name="prompt_enter_repo_url">GitHubレポジトリのURLまたは オーナー名/レポジトリ名 を入力</string>
+    <string name="prompt_enter_repo_url">GitHubリポジトリのURLまたは オーナー名/リポジトリ名 を入力</string>
     <string name="action_track">追跡</string>
     <string name="error_no_apk_found">最新リリースにAPKがありませんでした</string>
     <string name="error_repo_not_found">レポジトリが見つかりませんでした</string>
