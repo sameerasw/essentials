@@ -34,6 +34,7 @@ import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.CustomSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.DeviceEffectsSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.DimWallpaperSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.SetWallpaperSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.FreezeTagSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.HilightEffectSettingsSheet
@@ -71,6 +72,7 @@ fun GestureActionPickerSheet(
     var showFlashlightOptions by remember { mutableStateOf(false) }
     val showLikeSongOptions = remember { mutableStateOf(false) }
     var showDimSettings by remember { mutableStateOf(false) }
+    var showSetWallpaperSettings by remember { mutableStateOf(false) }
     var showScreenOffSettings by remember { mutableStateOf(false) }
     var showDeviceEffectsSettings by remember { mutableStateOf(false) }
     var showSoundModeSettings by remember { mutableStateOf(false) }
@@ -201,7 +203,8 @@ fun GestureActionPickerSheet(
                             val needsTarget =
                                 (resolvedAction is Action.OpenActivity && resolvedAction.className.isBlank()) ||
                                     (resolvedAction is Action.OpenApp && resolvedAction.packageName.isBlank()) ||
-                                    (resolvedAction is Action.ExternalApp && !resolvedAction.isSet)
+                                    (resolvedAction is Action.ExternalApp && !resolvedAction.isSet) ||
+                                    (resolvedAction is Action.SetWallpaper && resolvedAction.path.isBlank())
 
                             fun showMissingPermissionSheet() {
                                 permissionKeysToShow = missing
@@ -223,6 +226,7 @@ fun GestureActionPickerSheet(
                                         when (resolvedAction) {
                                             is Action.OpenActivity -> showOpenActivitySettings = true
                                             is Action.ExternalApp -> showExternalAppSettings = true
+                                            is Action.SetWallpaper -> showSetWallpaperSettings = true
                                             else -> showOpenAppSettings = true
                                         }
                                         return@RemapActionItem
@@ -254,6 +258,7 @@ fun GestureActionPickerSheet(
 
                                     configAction = resolvedAction
                                     when (resolvedAction) {
+                                        is Action.SetWallpaper -> showSetWallpaperSettings = true
                                         is Action.DimWallpaper -> showDimSettings = true
                                         is Action.ScreenOff -> showScreenOffSettings = true
                                         is Action.DeviceEffects -> showDeviceEffectsSettings = true
@@ -347,6 +352,18 @@ fun GestureActionPickerSheet(
                 }
             }
         }
+    }
+
+    if (showSetWallpaperSettings && configAction is Action.SetWallpaper) {
+        SetWallpaperSettingsSheet(
+            initialAction = configAction as Action.SetWallpaper,
+            onDismiss = { showSetWallpaperSettings = false },
+            onSave = { newAction ->
+                showSetWallpaperSettings = false
+                onActionSelected(newAction)
+                configAction = null
+            },
+        )
     }
 
     if (showDimSettings && configAction is Action.DimWallpaper) {

@@ -61,6 +61,7 @@ object ActionRegistry {
                 add(Action.TurnOnAutoBrightness)
                 add(Action.TurnOffAutoBrightness)
                 add(Action.ToggleAutoBrightness)
+                add(Action.SetWallpaper())
                 add(Action.DimWallpaper())
                 add(Action.TurnOnCaffeinate)
                 add(Action.TurnOffCaffeinate)
@@ -79,6 +80,7 @@ object ActionRegistry {
                 Action.FreezeTag(),
                 Action.PinApp,
                 Action.SplitScreen,
+                Action.BubbleForegroundApp,
                 Action.ClearRecents,
                 Action.Keyboard(),
                 Action.OpenCamera,

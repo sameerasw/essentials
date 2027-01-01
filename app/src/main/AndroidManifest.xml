@@ -1296,6 +1296,20 @@
         </service>
 
         <service
+            android:name=".services.tiles.ConsciousGateTileService"
+            android:exported="true"
+            android:icon="@drawable/rounded_pause_24"
+            android:label="@string/feat_conscious_gate_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TILE_CATEGORY"
+                android:value="android.service.quicksettings.CATEGORY_PRIVACY" />
+        </service>
+
+        <service
             android:name=".services.NotificationLightingService"
             android:exported="false"
             android:foregroundServiceType="specialUse" />

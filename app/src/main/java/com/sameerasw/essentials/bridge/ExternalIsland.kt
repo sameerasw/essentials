@@ -347,6 +347,9 @@ object ExternalIsland {
 
     fun showDismissed() = send { it.showDismissed() }
 
+    fun showSwipeHint(shown: Boolean, expandsApp: Boolean, proximity: Float) =
+        send { it.showSwipeHint(shown, expandsApp, proximity) }
+
     fun reportBackdrop(backdrop: Int) = send { it.onBackdropChanged(backdrop) }
 
     private fun send(block: (IIslandClient) -> Unit) {

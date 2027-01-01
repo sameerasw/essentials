@@ -60,6 +60,7 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.AppSelectionSheet
 import com.sameerasw.essentials.ui.core.sheets.CustomSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.DimWallpaperSettingsSheet
+import com.sameerasw.essentials.ui.core.sheets.SetWallpaperSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.HilightEffectSettingsSheet
 import com.sameerasw.essentials.ui.core.sheets.ScreenOffSettingsSheet
@@ -106,6 +107,7 @@ fun ActionSequenceEditor(
 
     // Action Config Sheets State
     var showDimSettings by remember { mutableStateOf(false) }
+    var showSetWallpaperSettings by remember { mutableStateOf(false) }
     var showScreenOffSettings by remember { mutableStateOf(false) }
     var showDeviceEffectsSettings by remember { mutableStateOf(false) }
     var showSoundModeSettings by remember { mutableStateOf(false) }
@@ -215,6 +217,7 @@ fun ActionSequenceEditor(
         configIndex = index
         configAction = action
         when (action) {
+            is Action.SetWallpaper -> showSetWallpaperSettings = true
             is Action.DimWallpaper -> showDimSettings = true
             is Action.ScreenOff -> showScreenOffSettings = true
             is Action.DeviceEffects -> showDeviceEffectsSettings = true
@@ -423,6 +426,18 @@ fun ActionSequenceEditor(
                 }
             }
         }
+    }
+
+    if (showSetWallpaperSettings && configAction is Action.SetWallpaper) {
+        SetWallpaperSettingsSheet(
+            initialAction = configAction as Action.SetWallpaper,
+            onDismiss = { showSetWallpaperSettings = false },
+            onSave = { newAction ->
+                showSetWallpaperSettings = false
+                onActionSelected(newAction)
+                configAction = null
+            },
+        )
     }
 
     if (showDimSettings && configAction is Action.DimWallpaper) {

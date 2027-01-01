@@ -9,6 +9,9 @@
 
 package com.sameerasw.essentials.ui.features.system
 
+import com.sameerasw.essentials.bridge.ExternalIsland
+import androidx.compose.material3.MaterialTheme
+import com.sameerasw.essentials.translation.TranslatableText
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -355,6 +358,53 @@ fun NavigationSettingsUI(
                     },
                     iconRes = R.drawable.rounded_visibility_off_24,
                     modifier = Modifier.highlight("feat_circle_to_search_gesture_hide_on_shade", highlightSetting),
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        TranslatableText(
+            stringResId = R.string.tile_bubbles,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 16.dp, bottom = 8.dp),
+        )
+        RoundedCardContainer(
+            spacing = 2.dp,
+            cornerRadius = 24.dp,
+        ) {
+            IconToggleItem(
+                title = stringResource(R.string.feat_swipe_up_bubble_title),
+                isChecked = viewModel.isSwipeUpBubbleEnabled.value,
+                onCheckedChange = { enabled ->
+                    HapticUtil.performUIHaptic(view)
+                    if (isShellGranted && isAccessibilityEnabled) {
+                        viewModel.setSwipeUpBubbleEnabled(enabled)
+                    } else {
+                        requestingPermissionFor = PermissionModule.CIRCLE_TO_SEARCH
+                    }
+                },
+                enabled = isShellGranted && isAccessibilityEnabled,
+                onDisabledClick = {
+                    requestingPermissionFor = PermissionModule.CIRCLE_TO_SEARCH
+                },
+                iconRes = R.drawable.rounded_bubble_24,
+                modifier = Modifier.highlight("swipe_up_bubble_toggle", highlightSetting),
+            )
+
+            val islandUsable =
+                ExternalIsland.active || com.sameerasw.essentials.data.repository.SettingsRepository(context).isIslandEnabled()
+            if (viewModel.isSwipeUpBubbleEnabled.value && islandUsable) {
+                IconToggleItem(
+                    title = stringResource(R.string.feat_swipe_up_bubble_island_title),
+                    isChecked = viewModel.isSwipeUpBubbleUsingIsland.value,
+                    onCheckedChange = { enabled ->
+                        HapticUtil.performUIHaptic(view)
+                        viewModel.setSwipeUpBubbleUsingIsland(enabled)
+                    },
+                    iconRes = R.drawable.rounded_touch_app_24,
+                    modifier = Modifier.highlight("swipe_up_bubble_island_toggle", highlightSetting),
                 )
             }
         }

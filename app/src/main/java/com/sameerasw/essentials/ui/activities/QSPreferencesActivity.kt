@@ -178,6 +178,7 @@ class QSPreferencesActivity : ComponentActivity() {
                     "com.sameerasw.essentials.services.tiles.NotificationLightingTileService" -> "Notification lighting"
                     "com.sameerasw.essentials.services.tiles.DynamicNightLightTileService" -> "Dynamic night light"
                     "com.sameerasw.essentials.services.tiles.AppLockTileService" -> "App lock"
+                    "com.sameerasw.essentials.services.tiles.ConsciousGateTileService" -> "Conscious gate"
                     "com.sameerasw.essentials.services.tiles.ScreenLockedSecurityTileService" -> "Screen locked security"
                     "com.sameerasw.essentials.services.tiles.AppFreezingTileService" -> "Freeze"
                     "com.sameerasw.essentials.services.tiles.FlashlightPulseTileService" -> "Notification lighting"

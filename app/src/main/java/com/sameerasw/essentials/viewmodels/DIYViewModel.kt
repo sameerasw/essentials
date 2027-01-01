@@ -259,6 +259,7 @@ class DIYViewModel(
                     "EssentialSearch" -> Action.EssentialSearch
                     "PinApp" -> Action.PinApp
                     "SplitScreen" -> Action.SplitScreen
+                    "BubbleForegroundApp" -> Action.BubbleForegroundApp
                     "SometimesEssentials" ->
                         Action.SometimesEssentials(
                             changeNotificationLighting = suggestion.notificationLightingEnabled != null,

@@ -9,6 +9,8 @@
 
 package com.sameerasw.essentials.services.automation.executors
 
+import com.sameerasw.essentials.utils.AppBubble
+import com.sameerasw.essentials.utils.AutomationWallpaper
 import com.sameerasw.island.service.IslandNotificationListener
 import android.app.ActivityManager
 import android.app.KeyguardManager
@@ -227,6 +229,12 @@ object CombinedActionExecutor {
                         )
                     } catch (e: Exception) {
                         e.printStackTrace()
+                    }
+                }
+
+                is Action.SetWallpaper -> {
+                    withContext(Dispatchers.IO) {
+                        AutomationWallpaper.apply(context, action.path, action.safeTarget)
                     }
                 }
 
@@ -598,6 +606,8 @@ object CombinedActionExecutor {
                 }
 
                 is Action.SplitScreen -> SplitScreenUtil.toggle(context)
+
+                is Action.BubbleForegroundApp -> AppBubble.toggleForeground(context)
 
                 is Action.ClearRecents ->
                     ShellUtils.runCommand(

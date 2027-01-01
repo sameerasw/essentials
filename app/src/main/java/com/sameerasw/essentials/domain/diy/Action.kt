@@ -81,6 +81,32 @@ sealed interface Action {
     }
 
     @Keep
+    enum class WallpaperTarget {
+        @SerializedName("HOME")
+        HOME,
+
+        @SerializedName("LOCK")
+        LOCK,
+
+        @SerializedName("BOTH")
+        BOTH,
+    }
+
+    @Keep
+    data class SetWallpaper(
+        @SerializedName("path") val path: String = "",
+        @SerializedName("target") val target: WallpaperTarget = WallpaperTarget.BOTH,
+    ) : Action {
+        override val title: Int get() = R.string.label_wallpaper_apply
+        override val icon: Int get() = R.drawable.rounded_image_24
+        override val isConfigurable: Boolean get() = true
+
+        // Gson leaves null behind for an unknown value despite the non-null type
+        @Suppress("USELESS_ELVIS")
+        val safeTarget: WallpaperTarget get() = target ?: WallpaperTarget.BOTH
+    }
+
+    @Keep
     data class DimWallpaper(
         @SerializedName("dimAmount") val dimAmount: Float = 0f,
     ) : Action {
@@ -407,6 +433,13 @@ sealed interface Action {
     data object SplitScreen : Action {
         override val title: Int = R.string.diy_action_split_screen
         override val icon: Int = R.drawable.rounded_splitscreen_24
+        override val permissions: List<String> = listOf("shizuku", "root")
+    }
+
+    @Keep
+    data object BubbleForegroundApp : Action {
+        override val title: Int = R.string.diy_action_bubble_foreground_app
+        override val icon: Int = R.drawable.rounded_bubble_24
         override val permissions: List<String> = listOf("shizuku", "root")
     }
 

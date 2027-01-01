@@ -9,6 +9,9 @@
 
 package com.sameerasw.essentials.services.tiles
 
+import com.sameerasw.island.utils.UnlockGrace
+import com.sameerasw.island.utils.KeyguardShadeWatcher
+import com.sameerasw.island.utils.BiometricPromptDetector
 import com.sameerasw.essentials.BuildConfig
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
@@ -95,6 +98,22 @@ class ScreenOffAccessibilityService :
     private lateinit var buttonRemapHandler: ButtonRemapHandler
     private lateinit var volumeStepsHandler: VolumeStepsHandler
     private lateinit var appFlowHandler: AppFlowHandler
+    private val swipeUpBubbleHandler by lazy {
+        com.sameerasw.essentials.services.handlers.SwipeUpBubbleHandler(
+            context = this,
+            foregroundPackage = { appFlowHandler.currentPackage },
+            islandAvailable = {
+                ExternalIsland.active || (islandOverlayHandler != null && SettingsRepository(this).isIslandEnabled())
+            },
+            showHint = { shown, expandsApp, proximity ->
+                if (ExternalIsland.active) {
+                    ExternalIsland.showSwipeHint(shown, expandsApp, proximity)
+                } else {
+                    islandOverlayHandler?.showSwipeHint(shown, expandsApp, proximity)
+                }
+            },
+        )
+    }
     private lateinit var ambientGlanceHandler: AmbientGlanceHandler
     private lateinit var aodForceTurnOffHandler: AodForceTurnOffHandler
     private lateinit var aodWallpaperOverlayHandler: AodWallpaperOverlayHandler
@@ -335,6 +354,8 @@ class ScreenOffAccessibilityService :
         android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == SettingsRepository.KEY_DEBUG_UI_MARGIN_OVERLAY) {
                 statusBarSectionsDebugHandler.start()
+            } else if (key == SettingsRepository.KEY_SWIPE_UP_BUBBLE) {
+                swipeUpBubbleHandler.update(isScreenOn)
             } else if (key == "circle_to_search_gesture_enabled" ||
                 key == "circle_to_search_gesture_height" ||
                 key == "circle_to_search_gesture_width" ||
@@ -501,6 +522,7 @@ class ScreenOffAccessibilityService :
         island.onVisibilityChanged = LiveUpdateSnoozer::onIslandVisibility
         island.onCameraOccupiedChanged = { duo.setIslandVisible(it) }
         island.onExpandedChanged = { duo.setIslandExpanded(it) }
+        island.onTouchOutside = { if (isScreenOn && keyguardManager.isKeyguardLocked) keyguardShade.onTouch() }
         island.onLauncherChanged = { duo.setOnLauncher(it) }
         island.onDismissedChanged = { if (!ExternalIsland.active) duo.setIslandDismissed(it) }
         ExternalIsland.onChanged = {
@@ -532,6 +554,8 @@ class ScreenOffAccessibilityService :
                     when (intent?.action) {
                         Intent.ACTION_SCREEN_ON -> {
                             isScreenOn = true
+                            unlockGrace.onScreenOn(keyguardManager.isKeyguardLocked)
+                            swipeUpBubbleHandler.update(isScreenOn)
                             notificationLightingHandler.onScreenOn()
                             ambientGlanceHandler.dismissImmediately()
                             aodForceTurnOffHandler.removeOverlay()
@@ -548,6 +572,8 @@ class ScreenOffAccessibilityService :
 
                         Intent.ACTION_SCREEN_OFF -> {
                             isScreenOn = false
+                            keyguardShade.reset()
+                            swipeUpBubbleHandler.update(isScreenOn)
                             volumeStepsHandler.stop()
                             screenshotShareCleanupHandler.onScreenOff()
                             statusGlanceHandler.setShadeExpanded(false)
@@ -571,9 +597,7 @@ class ScreenOffAccessibilityService :
                         }
 
                         Intent.ACTION_USER_PRESENT -> {
-                            lastUnlockAt = android.os.SystemClock.elapsedRealtime()
-                            windowHandler.removeCallbacks(shadeRecheckRunnable)
-                            windowHandler.postDelayed(shadeRecheckRunnable, UNLOCK_SHADE_GRACE_MS + 100)
+                            unlockGrace.onUserPresent()
                             faceUnlockBrightnessHandler.onUserPresent()
                             aodWallpaperOverlayHandler.onUserPresent()
                             statusGlanceHandler.onUserPresent()
@@ -701,10 +725,17 @@ class ScreenOffAccessibilityService :
         statusBarSectionsDebugHandler.start()
         Shizuku.addBinderReceivedListenerSticky(shizukuBinderListener)
         restartInputEventListenerIfScreenOff()
+        swipeUpBubbleHandler.update(isInteractiveNow())
     }
 
     private val shizukuBinderListener =
-        Shizuku.OnBinderReceivedListener { restartInputEventListenerIfScreenOff() }
+        Shizuku.OnBinderReceivedListener {
+            restartInputEventListenerIfScreenOff()
+            swipeUpBubbleHandler.update(isInteractiveNow())
+        }
+
+    private fun isInteractiveNow() =
+        (getSystemService(POWER_SERVICE) as? android.os.PowerManager)?.isInteractive ?: true
 
     private fun restartInputEventListenerIfScreenOff() {
         val interactive =
@@ -755,6 +786,7 @@ class ScreenOffAccessibilityService :
     override fun onDestroy() {
         Shizuku.removeBinderReceivedListener(shizukuBinderListener)
         mediaSessionExecutor.shutdown()
+        swipeUpBubbleHandler.stop()
         try {
             unregisterReceiver(screenReceiver)
         } catch (_: Exception) {
@@ -913,8 +945,8 @@ class ScreenOffAccessibilityService :
     private val windowScanQueued = AtomicBoolean(false)
     private val shadeRecheckRunnable = Runnable { requestWindowScan() }
 
-    @Volatile
-    private var lastUnlockAt = 0L
+    private val unlockGrace by lazy { UnlockGrace(windowHandler, ::requestWindowScan) }
+    private val keyguardShade by lazy { KeyguardShadeWatcher(this, windowHandler, ::requestWindowScan) }
     private var shadeExpandedNow = false
 
     // Window queries are binder calls, so they run on their own thread, once per burst of events, and only the results hop to main
@@ -931,9 +963,14 @@ class ScreenOffAccessibilityService :
         }
         val fullscreen = fullscreenOf(snapshot)
         val shadeExpanded = try {
-            isScreenOn && !keyguardManager.isKeyguardLocked &&
-                android.os.SystemClock.elapsedRealtime() - lastUnlockAt > UNLOCK_SHADE_GRACE_MS &&
-                isShadeWindowVisible(snapshot)
+            val locked = keyguardManager.isKeyguardLocked
+            val unlocking = unlockGrace.isActive(
+                locked,
+                snapshot?.any {
+                    it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION && it.isFocused
+                } == true,
+            )
+            isScreenOn && if (locked) keyguardShade.isOpen else !unlocking && isShadeWindowVisible(snapshot)
         } catch (_: Exception) {
             false
         }
@@ -973,7 +1010,7 @@ class ScreenOffAccessibilityService :
             val titled = SHADE_WINDOW_TITLES.any { title.contains(it, ignoreCase = true) }
             window.getBoundsInScreen(bounds)
             bounds.height() >= screenHeight * (if (titled) 0.2f else 0.4f) &&
-                (titled || !BubbleWindowDetector.isBubbleWindow(window))
+                (titled || !BubbleWindowDetector.isBubbleWindow(window) && !BiometricPromptDetector.isBiometricPrompt(this, window))
         }
     }
 
@@ -1355,7 +1392,6 @@ class ScreenOffAccessibilityService :
 
     companion object {
         private val SHADE_WINDOW_TITLES = listOf("NotificationShade", "Notification shade", "Quick settings", "QuickSettings")
-        private const val UNLOCK_SHADE_GRACE_MS = 1500L
 
         var instance: ScreenOffAccessibilityService? = null
 
