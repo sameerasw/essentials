@@ -3214,4 +3214,14 @@ Islandアプリをインストールしてください。</string>
     <string name="island_provider_allow">許可</string>
     <string name="island_provider_detail_key">署名キー</string>
     <string name="island_provider_pair_title">Island と %1$s を接続しますか？</string>
+    <string name="genai_problem_unsupported">未対応: %1$s</string>
+    <string name="genai_problem_name_not_found">このスマートフォンに「%1$s」が見つかりません</string>
+    <string name="genai_problem_missing_value">詳細が必要です: %1$s</string>
+    <string name="genai_problem_dismiss">通知を消すには通知トリガーが必要です</string>
+    <string name="genai_problem_missing_trigger">トリガーを認識できませんでした</string>
+    <string name="genai_problem_missing_state">条件を認識できませんでした</string>
+    <string name="genai_problem_missing_apps">アプリを認識できませんでした</string>
+    <string name="genai_problem_missing_actions">アクションを認識できませんでした</string>
+    <string name="genai_incomplete_hint">編集をタップして自動化を完成させてください</string>
+    <string name="genai_saved_disabled">次を許可するまでオフで保存されます: %1$s</string>
 </resources>

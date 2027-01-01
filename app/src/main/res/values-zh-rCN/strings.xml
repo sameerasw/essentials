@@ -2684,4 +2684,14 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">不支持：%1$s</string>
+    <string name="genai_problem_name_not_found">在此手机上找不到“%1$s”</string>
+    <string name="genai_problem_missing_value">需要更多信息：%1$s</string>
+    <string name="genai_problem_dismiss">清除通知需要通知触发条件</string>
+    <string name="genai_problem_missing_trigger">未识别到触发条件</string>
+    <string name="genai_problem_missing_state">未识别到状态条件</string>
+    <string name="genai_problem_missing_apps">未识别到应用</string>
+    <string name="genai_problem_missing_actions">未识别到操作</string>
+    <string name="genai_incomplete_hint">点按“编辑”以完成此自动化</string>
+    <string name="genai_saved_disabled">授予以下权限前将以关闭状态保存：%1$s</string>
 </resources>

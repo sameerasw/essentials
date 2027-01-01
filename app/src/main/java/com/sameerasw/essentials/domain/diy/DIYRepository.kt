@@ -76,6 +76,9 @@ object DIYRepository {
 
     private var appContext: Context? = null
 
+    // An unsaved automation handed to the editor
+    var draft: Automation? = null
+
     fun init(context: Context) {
         DIYRuntimeStore.init(context)
         appContext = context.applicationContext

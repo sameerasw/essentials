@@ -20,7 +20,8 @@ import com.sameerasw.essentials.domain.diy.Automation
 import com.sameerasw.essentials.domain.diy.DIYRepository
 import com.sameerasw.essentials.domain.diy.State
 import com.sameerasw.essentials.domain.diy.Trigger
-import com.sameerasw.essentials.domain.genai.AutomationSuggestion
+import com.sameerasw.essentials.domain.diy.DIYShareManager
+import com.sameerasw.essentials.domain.genai.BuildResult
 import com.sameerasw.essentials.domain.genai.GenAIAutomationService
 import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.services.automation.executors.CombinedActionExecutor
@@ -39,7 +40,7 @@ sealed class GenAIState {
     object Loading : GenAIState()
 
     data class Success(
-        val suggestion: AutomationSuggestion,
+        val result: BuildResult,
     ) : GenAIState()
 
     data class Error(
@@ -161,144 +162,11 @@ class DIYViewModel(
     /**
      * Executes the confirm gen ai suggestion operation.
      *
-     * @param suggestion [AutomationSuggestion] Target suggestion.
+     * @param result [BuildResult] Target suggestion.
      */
-    fun confirmGenAISuggestion(suggestion: AutomationSuggestion) {
-        val automation = mapSuggestionToAutomation(suggestion)
-        repository.addAutomation(automation)
+    fun confirmGenAISuggestion(result: BuildResult) {
+        val missing = DIYShareManager.missingPermissions(getApplication(), result.automation)
+        repository.addAutomation(result.automation.copy(isEnabled = missing.isEmpty()))
         _genAIState.value = GenAIState.Idle
-    }
-
-    private fun mapSuggestionToAutomation(suggestion: AutomationSuggestion): Automation {
-        val id =
-            java.util.UUID
-                .randomUUID()
-                .toString()
-        val type =
-            when (suggestion.type.uppercase()) {
-                "STATE" -> Automation.Type.STATE
-                "APP" -> Automation.Type.APP
-                else -> Automation.Type.TRIGGER
-            }
-
-        val trigger =
-            when (suggestion.triggerType) {
-                "ScreenOff" -> Trigger.ScreenOff
-                "ScreenOn" -> Trigger.ScreenOn
-                "DeviceUnlock" -> Trigger.DeviceUnlock
-                "ChargerConnected" -> Trigger.ChargerConnected
-                "ChargerDisconnected" -> Trigger.ChargerDisconnected
-                "PowerSavingOn" -> Trigger.PowerSavingOn
-                "PowerSavingOff" -> Trigger.PowerSavingOff
-                "Schedule" ->
-                    Trigger.Schedule(
-                        hour = suggestion.hour ?: 0,
-                        minute = suggestion.minute ?: 0,
-                    )
-
-                "BluetoothConnected" -> Trigger.BluetoothConnected()
-                "BluetoothDisconnected" -> Trigger.BluetoothDisconnected()
-                "WifiConnected" -> Trigger.WifiConnected()
-                "WifiDisconnected" -> Trigger.WifiDisconnected()
-                "AndroidAutoConnected" -> Trigger.AndroidAutoConnected
-                "AndroidAutoDisconnected" -> Trigger.AndroidAutoDisconnected
-                else -> if (type == Automation.Type.TRIGGER) Trigger.ScreenOff else null
-            }
-
-        val state =
-            when (suggestion.stateType) {
-                "Charging" -> State.Charging
-                "ScreenOn" -> State.ScreenOn
-                "PowerSaving" -> State.PowerSaving
-                "TimePeriod" ->
-                    State.TimePeriod(
-                        startHour = suggestion.hour ?: 0,
-                        startMinute = suggestion.minute ?: 0,
-                        endHour = suggestion.endHour ?: 0,
-                        endMinute = suggestion.endMinute ?: 0,
-                    )
-
-                else -> if (type == Automation.Type.STATE) State.Charging else null
-            }
-
-        val actions =
-            suggestion.actionTypes.mapNotNull { actionName ->
-                when (actionName) {
-                    "HapticVibration" -> Action.HapticVibration
-                    "TurnOnFlashlight" -> Action.TurnOnFlashlight
-                    "TurnOffFlashlight" -> Action.TurnOffFlashlight
-                    "ToggleFlashlight" -> Action.ToggleFlashlight
-                    "DimWallpaper" ->
-                        Action.DimWallpaper(
-                            dimAmount = suggestion.dimWallpaperAmount ?: 0.5f,
-                        )
-
-                    "DeviceEffects" -> Action.DeviceEffects()
-                    "SoundMode" -> {
-                        val mode =
-                            when (suggestion.soundMode?.uppercase()) {
-                                "VIBRATE" -> Action.SoundModeType.VIBRATE
-                                "SILENT" -> Action.SoundModeType.SILENT
-                                else -> Action.SoundModeType.SOUND
-                            }
-                        Action.SoundMode(mode = mode)
-                    }
-
-                    "TurnOnLowPower" -> Action.TurnOnLowPower
-                    "TurnOffLowPower" -> Action.TurnOffLowPower
-                    "ScreenOff" -> Action.ScreenOff()
-                    "MediaPlayPause" -> Action.MediaPlayPause
-                    "MediaNext" -> Action.MediaNext
-                    "MediaPrevious" -> Action.MediaPrevious
-                    "AIAssistant" -> Action.AIAssistant
-                    "TakeScreenshot" -> Action.TakeScreenshot
-                    "ToggleMediaVolume" -> Action.ToggleMediaVolume
-                    "OpenVolumePanel" -> Action.OpenVolumePanel
-                    "LikeCurrentSong" -> Action.LikeCurrentSong
-                    "OpenNowPlayingApp" -> Action.OpenNowPlayingApp
-                    "CircleToSearch" -> Action.CircleToSearch()
-                    "EssentialSearch" -> Action.EssentialSearch
-                    "PinApp" -> Action.PinApp
-                    "SplitScreen" -> Action.SplitScreen
-                    "BubbleForegroundApp" -> Action.BubbleForegroundApp
-                    "SometimesEssentials" ->
-                        Action.SometimesEssentials(
-                            changeNotificationLighting = suggestion.notificationLightingEnabled != null,
-                            notificationLightingEnabled = suggestion.notificationLightingEnabled ?: true,
-                            changeFlashlightPulse = suggestion.flashlightPulseEnabled != null,
-                            flashlightPulseEnabled = suggestion.flashlightPulseEnabled ?: true,
-                            changeEssentialsOnDisplay = suggestion.essentialsOnDisplayMode != null,
-                            essentialsOnDisplayMode = suggestion.essentialsOnDisplayMode ?: "On",
-                            changeAlwaysOnDisplay = suggestion.alwaysOnDisplayMode != null,
-                            alwaysOnDisplayMode = suggestion.alwaysOnDisplayMode ?: "On",
-                            changeLockScreenClock = suggestion.lockScreenClockStyle != null,
-                            lockScreenClockStyle = suggestion.lockScreenClockStyle ?: "DEFAULT",
-                            changeSmartPixels = suggestion.smartPixelsEnabled != null,
-                            smartPixelsEnabled = suggestion.smartPixelsEnabled ?: true,
-                        )
-
-                    "FreezeTag" ->
-                        Action.FreezeTag(
-                            mode = suggestion.freezeTagMode ?: "Freeze",
-                            tagIds = suggestion.freezeTagIds,
-                        )
-
-                    "Keyboard" -> Action.Keyboard(suggestion.keyboard)
-
-                    else -> null
-                }
-            }
-
-        return Automation(
-            id = id,
-            type = type,
-            trigger = trigger,
-            state = state,
-            selectedApps = suggestion.selectedApps,
-            actions = if (type == Automation.Type.TRIGGER) actions else emptyList(),
-            entryActions = if (type == Automation.Type.STATE || type == Automation.Type.APP) listOfNotNull(actions.firstOrNull()) else null,
-            exitActions = if (type == Automation.Type.STATE || type == Automation.Type.APP) listOfNotNull(actions.getOrNull(1)) else null,
-            isEnabled = true,
-        )
     }
 }

@@ -2393,4 +2393,14 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Không được hỗ trợ: %1$s</string>
+    <string name="genai_problem_name_not_found">Không tìm thấy “%1$s” trên điện thoại này</string>
+    <string name="genai_problem_missing_value">Cần thêm chi tiết: %1$s</string>
+    <string name="genai_problem_dismiss">Muốn bỏ thông báo cần có trình kích hoạt thông báo</string>
+    <string name="genai_problem_missing_trigger">Không hiểu trình kích hoạt nào</string>
+    <string name="genai_problem_missing_state">Không hiểu điều kiện nào</string>
+    <string name="genai_problem_missing_apps">Không hiểu ứng dụng nào</string>
+    <string name="genai_problem_missing_actions">Không hiểu hành động nào</string>
+    <string name="genai_incomplete_hint">Nhấn sửa để hoàn tất tự động hóa này</string>
+    <string name="genai_saved_disabled">Sẽ được lưu ở trạng thái tắt cho đến khi bạn cấp: %1$s</string>
 </resources>

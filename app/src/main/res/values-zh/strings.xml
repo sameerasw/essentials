@@ -2605,4 +2605,14 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="island_expanded_timeout_title">展开超时</string>
     <string name="island_expanded_timeout_desc">恢复之前的持续时间（数值为0时表示不限时）</string>
     <string name="diy_action_open_volume_panel">打开音量面板</string>
+    <string name="genai_problem_unsupported">不支持：%1$s</string>
+    <string name="genai_problem_name_not_found">在此手机上找不到“%1$s”</string>
+    <string name="genai_problem_missing_value">需要更多信息：%1$s</string>
+    <string name="genai_problem_dismiss">清除通知需要通知触发条件</string>
+    <string name="genai_problem_missing_trigger">未识别到触发条件</string>
+    <string name="genai_problem_missing_state">未识别到状态条件</string>
+    <string name="genai_problem_missing_apps">未识别到应用</string>
+    <string name="genai_problem_missing_actions">未识别到操作</string>
+    <string name="genai_incomplete_hint">点按“编辑”以完成此自动化</string>
+    <string name="genai_saved_disabled">授予以下权限前将以关闭状态保存：%1$s</string>
 </resources>

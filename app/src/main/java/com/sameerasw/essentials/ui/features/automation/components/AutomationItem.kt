@@ -448,7 +448,7 @@ fun AutomationItem(
 
 // Short description of the configured trigger/state values, so users don't have to open the editor to recall them
 @Composable
-private fun automationSummary(automation: Automation): String? {
+internal fun automationSummary(automation: Automation): String? {
     val context = LocalContext.current
     val everyDay = stringResource(R.string.diy_summary_every_day)
     val allCalendars = stringResource(R.string.diy_summary_all_calendars)
@@ -536,6 +536,7 @@ fun ActionItem(
     action: Action?,
     modifier: Modifier = Modifier,
     moreCount: Int = 0,
+    detail: String? = null,
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -576,6 +577,13 @@ fun ActionItem(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                if (detail != null) {
+                    Text(
+                        text = detail,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 if (action is Action.OpenApp && action.packageName.isNotBlank()) {
                     val appName =
                         remember(action.packageName) {

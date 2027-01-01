@@ -2370,4 +2370,14 @@ Sol ve sağ hareket alanları için kenar genişliklerini ayarlayın ve uygulama
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Desteklenmiyor: %1$s</string>
+    <string name="genai_problem_name_not_found">Bu telefonda “%1$s” bulunamadı</string>
+    <string name="genai_problem_missing_value">Daha fazla ayrıntı gerekli: %1$s</string>
+    <string name="genai_problem_dismiss">Bir bildirimi kapatmak için bildirim tetikleyicisi gerekir</string>
+    <string name="genai_problem_missing_trigger">Tetikleyici anlaşılmadı</string>
+    <string name="genai_problem_missing_state">Koşul anlaşılmadı</string>
+    <string name="genai_problem_missing_apps">Uygulama anlaşılmadı</string>
+    <string name="genai_problem_missing_actions">Eylem anlaşılmadı</string>
+    <string name="genai_incomplete_hint">Bu otomasyonu tamamlamak için düzenle’ye dokunun</string>
+    <string name="genai_saved_disabled">Şu izni verene kadar kapalı kaydedilecek: %1$s</string>
 </resources>
