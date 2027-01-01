@@ -356,7 +356,6 @@ object FreezeManager {
                 "pm suspend --user 0 ${ShellUtils.quoteArg(packageName)}",
                 featureName = context.getString(R.string.feat_freeze_title),
             )
-            true
         } catch (e: Exception) {
             e.printStackTrace()
             false
@@ -378,7 +377,6 @@ object FreezeManager {
                 "pm unsuspend --user 0 ${ShellUtils.quoteArg(packageName)}",
                 featureName = context.getString(R.string.feat_freeze_title),
             )
-            true
         } catch (e: Exception) {
             e.printStackTrace()
             false
@@ -635,7 +633,6 @@ object FreezeManager {
                 cmd,
                 featureName = context.getString(R.string.feat_freeze_title),
             )
-            true
         } catch (e: Exception) {
             e.printStackTrace()
             false

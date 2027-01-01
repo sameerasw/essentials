@@ -16,8 +16,7 @@ import android.service.quicksettings.Tile
 import androidx.annotation.RequiresApi
 import com.sameerasw.essentials.FeatureSettingsActivity
 import com.sameerasw.essentials.R
-import com.sameerasw.essentials.utils.RootUtils
-import com.sameerasw.essentials.utils.ShizukuUtils
+import com.sameerasw.essentials.utils.ShellUtils
 
 @RequiresApi(Build.VERSION_CODES.N)
 class RestartSystemUiTileService : BaseTileService() {
@@ -57,11 +56,8 @@ class RestartSystemUiTileService : BaseTileService() {
             getString(R.string.tile_restart_systemui_subtitle_restart)
         }
 
-    override fun hasFeaturePermission(): Boolean {
-        val rootOk = RootUtils.isRootAvailable() && RootUtils.isRootPermissionGranted()
-        val shizukuOk = ShizukuUtils.isShizukuAvailable() && ShizukuUtils.hasPermission()
-        return rootOk || shizukuOk
-    }
+    override fun hasFeaturePermission(): Boolean =
+        ShellUtils.isAvailable(this) && ShellUtils.hasPermission(this)
 
     override fun getTileIcon(): Icon? = Icon.createWithResource(this, R.drawable.reopen_window_24px)
 
@@ -71,10 +67,10 @@ class RestartSystemUiTileService : BaseTileService() {
     }
 
     override fun onTileClick() {
-        if (ShizukuUtils.isShizukuAvailable() && ShizukuUtils.hasPermission()) {
-            ShizukuUtils.runCommand("am crash com.android.systemui")
-        } else if (RootUtils.isRootAvailable() && RootUtils.isRootPermissionGranted()) {
-            RootUtils.runCommand("am crash com.android.systemui")
-        }
+        ShellUtils.runCommand(
+            this,
+            "am crash com.android.systemui",
+            featureName = getString(R.string.tile_restart_systemui),
+        )
     }
 }

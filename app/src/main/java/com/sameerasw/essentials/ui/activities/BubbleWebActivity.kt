@@ -94,7 +94,8 @@ class BubbleWebActivity : ComponentActivity() {
 
         fun sanitizeUrl(raw: String): String {
             val trimmed = raw.trim()
-            return if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) trimmed
+            val lower = trimmed.lowercase()
+            return if (lower.startsWith("http://") || lower.startsWith("https://")) trimmed
             else "https://google.com"
         }
     }
@@ -266,6 +267,12 @@ private fun BubbleWebScreen(
                                                 addCategory(Intent.CATEGORY_BROWSABLE)
                                                 component = null
                                                 selector = null
+                                                flags = flags and (
+                                                    Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                                        Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                                                        Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or
+                                                        Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
+                                                    ).inv()
                                             }
                                             context.startActivity(intent)
                                         } catch (_: Exception) {}
@@ -290,6 +297,7 @@ private fun BubbleWebScreen(
                                 }
                             }
 
+                            resumeTimers()
                             loadUrl(currentUrl)
                             webViewRef = this
                             onAttachWebView(this)

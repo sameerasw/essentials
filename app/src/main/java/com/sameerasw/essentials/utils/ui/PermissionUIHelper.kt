@@ -18,12 +18,15 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import androidx.core.app.ActivityCompat
+import androidx.lifecycle.viewModelScope
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.model.AppPermission
 import com.sameerasw.essentials.domain.registry.PermissionRegistry
 import com.sameerasw.essentials.ui.core.sheets.PermissionItem
 import com.sameerasw.essentials.utils.PermissionUtils
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
 object PermissionUIHelper {
@@ -75,13 +78,19 @@ object PermissionUIHelper {
                                 .hasPermission()
                         },
                     shizukuAction = {
-                        if (viewModel.isRootEnabled.value) {
-                            if (RootUtils.runCommand("pm grant ${context.packageName} android.permission.WRITE_SECURE_SETTINGS")) {
-                                viewModel.check(context)
-                            }
-                        } else {
-                            if (ShizukuUtils.grantWriteSecureSettingsPermission()) {
-                                viewModel.check(context)
+                        val appContext = context.applicationContext
+                        val useRoot = viewModel.isRootEnabled.value
+                        viewModel.viewModelScope.launch(Dispatchers.IO) {
+                            val granted =
+                                if (useRoot) {
+                                    RootUtils.runCommand("pm grant ${appContext.packageName} android.permission.WRITE_SECURE_SETTINGS")
+                                } else {
+                                    ShizukuUtils.grantWriteSecureSettingsPermission()
+                                }
+                            if (granted) {
+                                withContext(Dispatchers.Main) {
+                                    viewModel.check(appContext)
+                                }
                             }
                         }
                     },
@@ -587,15 +596,22 @@ object PermissionUIHelper {
                             ShizukuUtils.hasPermission()
                         },
                     shizukuAction = {
+                        val appContext = context.applicationContext
+                        val useRoot = viewModel.isRootEnabled.value
                         val command =
-                            "cmd notification set_bubbles ${context.packageName} 1 && cmd notification set_bubbles_channel ${context.packageName} bubble_web_preview_channel true"
-                        if (viewModel.isRootEnabled.value) {
-                            if (RootUtils.runCommand(command)) {
-                                viewModel.check(context)
+                            "cmd notification set_bubbles ${appContext.packageName} 1 && cmd notification set_bubbles_channel ${appContext.packageName} bubble_web_preview_channel true"
+                        viewModel.viewModelScope.launch(Dispatchers.IO) {
+                            val granted =
+                                if (useRoot) {
+                                    RootUtils.runCommand(command)
+                                } else {
+                                    ShizukuUtils.runCommand(command)
+                                }
+                            if (granted) {
+                                withContext(Dispatchers.Main) {
+                                    viewModel.check(appContext)
+                                }
                             }
-                        } else {
-                            ShizukuUtils.runCommand(command)
-                            viewModel.check(context)
                         }
                     },
                     instructions = R.string.perm_bubbles_instructions,
