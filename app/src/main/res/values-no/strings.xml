@@ -2126,10 +2126,10 @@
     <string name="action_show_categories">Show categories</string>
     <string name="island_secondary_bubble_title">Secondary bubbles</string>
     <string name="island_section_notch">Notch</string>
-    <string name="flavor_title">Flavor</string>
+    <string name="flavor_title">Smak</string>
     <string name="flavor_full">Full</string>
     <string name="flavor_default_desc">Island and Duo are no longer included in Essentials. Please install the Island app.</string>
-    <string name="flavor_full_desc">Island and Duo will be built-in.</string>
+    <string name="flavor_full_desc">Island og Duo vil bli innbygget.</string>
     <string name="flavor_unavailable">This version is not ready to install yet. Check for updates to try again.</string>
     <string name="flavor_install_island">Get Island on Google Play</string>
     <string name="island_testing_title">Island Play Store closed testing</string>
@@ -2171,4 +2171,5 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="app_icon_default">Standard</string>
 </resources>
