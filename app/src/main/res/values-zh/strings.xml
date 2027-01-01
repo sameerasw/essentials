@@ -1213,7 +1213,7 @@
     <string name="setting_use_root_desc">替代Shizuku</string>
     <string name="root_not_available_toast">Root权限不可用。请检查您的root管理器。</string>
     <!-- System Keyboard -->
-    <string name="feat_system_keyboard_title">键盘</string>
+    <string name="feat_system_keyboard_title">选择键盘</string>
     <string name="feat_system_keys">按键</string>
     <string name="feat_system_keyboard_desc">自定义布局和行为</string>
     <string name="search_keyboard_height_title">键盘高度</string>
@@ -2084,9 +2084,9 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="translation_logged_in_as">以 %1$s 身份登入</string>
     <string name="label_developer_options">開發人員選項</string>
     <string name="setting_show_whats_new_title">Indicate what\'s new for a day</string>
-    <string name="auto_backup_title">自動備份配置</string>
+    <string name="auto_backup_title">自动备份配置</string>
     <string name="auto_backup_folder">備份資料夾</string>
-    <string name="btn_grant_all_permissions">授權所有權限</string>
+    <string name="btn_grant_all_permissions">授予所有权利</string>
     <string name="btn_reset_onboarding">重置使用流程</string>
     <string name="btn_clear_search_history">清除搜尋紀錄</string>
     <string name="btn_reset_update_note">重置更新說明</string>
