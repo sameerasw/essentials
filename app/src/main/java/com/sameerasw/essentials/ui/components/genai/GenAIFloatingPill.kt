@@ -313,6 +313,7 @@ fun GenAIFloatingPill(
                                             "AIAssistant" -> R.drawable.google
                                             "TakeScreenshot" -> R.drawable.rounded_screenshot_region_24
                                             "ToggleMediaVolume" -> R.drawable.rounded_mobile_sound_24
+                                            "OpenVolumePanel" -> R.drawable.rounded_volume_up_24
                                             "LikeCurrentSong" -> R.drawable.rounded_favorite_24
                                             "CircleToSearch" -> R.drawable.rounded_search_24
                                             "PinApp" -> R.drawable.rounded_shield_lock_24

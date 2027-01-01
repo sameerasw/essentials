@@ -123,6 +123,7 @@ object ActionRegistry {
                 add(Action.HapticVibration)
                 add(Action.ToggleMediaVolume)
                 add(Action.SetVolume())
+                add(Action.OpenVolumePanel)
                 add(Action.MediaPlayPause)
                 add(Action.MediaNext)
                 add(Action.MediaPrevious)

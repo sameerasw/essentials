@@ -2426,6 +2426,7 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em rec
     <string name="diy_action_set_mode">Definir Modo</string>
     <string name="diy_action_toggle_vibrate">Alternar a Vibração</string>
     <string name="diy_action_toggle_media_volume">Alternar Volume de Mídia</string>
+    <string name="diy_action_open_volume_panel">Abrir painel de volume</string>
     <string name="diy_action_set_volume">Definir Volume</string>
     <string name="diy_action_media_play_pause">Reproduzir/Pausar Mídia</string>
     <string name="diy_action_media_next">Próxima Mídia</string>

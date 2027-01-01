@@ -16,6 +16,7 @@ object SharedActionPolicy {
             Action.LikeCurrentSong,
             Action.OpenNowPlayingApp,
             Action.ToggleMediaVolume,
+            Action.OpenVolumePanel,
             Action.CycleSoundModes,
             Action.ToggleMute,
             Action.ToggleVibrate,

@@ -2348,6 +2348,7 @@
     <string name="diy_action_set_mode">Установить режим</string>
     <string name="diy_action_toggle_vibrate">Переключение вибрации</string>
     <string name="diy_action_toggle_media_volume">Переключить громкость медиа</string>
+    <string name="diy_action_open_volume_panel">Открыть панель громкости</string>
     <string name="diy_action_set_volume">Установить уровень громкости</string>
     <string name="diy_action_media_play_pause">Пауза/Воспроизведение</string>
     <string name="diy_action_media_next">Следующий трек</string>

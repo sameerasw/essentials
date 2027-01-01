@@ -1084,6 +1084,7 @@
     <string name="diy_action_ai_assistant">AI көмекшісі</string>
     <string name="diy_action_take_screenshot">Скриншот түсіру</string>
     <string name="diy_action_toggle_media_volume">Медиа дыбыс деңгейін ауыстырып-қосқыш</string>
+    <string name="diy_action_open_volume_panel">Дыбыс деңгейі тақтасын ашу</string>
     <string name="diy_action_like_current_song">Қазіргі ән сияқты</string>
     <string name="diy_action_circle_to_search">Іздеу үшін шеңбер</string>
     <string name="diy_action_pin_app">Қолданбаны бекітіңіз</string>

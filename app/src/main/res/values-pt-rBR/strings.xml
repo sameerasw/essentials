@@ -948,6 +948,7 @@ Leve em mente que nem sempre os cálculos de tempo e distância serão precisos.
     <string name="diy_action_ai_assistant">Assistente</string>
     <string name="diy_action_take_screenshot">Tirar uma Captura de Tela</string>
     <string name="diy_action_toggle_media_volume">Alternar Volume de Mídia</string>
+    <string name="diy_action_open_volume_panel">Abrir painel de volume</string>
     <string name="diy_action_like_current_song">Curtir Música Atual</string>
     <string name="diy_action_circle_to_search">Circular para Pesquisar</string>
     <string name="diy_action_pin_app">Fixar o Aplicativo em Primeiro Plano</string>
