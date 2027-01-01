@@ -2295,4 +2295,14 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Не підтримується: %1$s</string>
+    <string name="genai_problem_name_not_found">«%1$s» не знайдено на цьому телефоні</string>
+    <string name="genai_problem_missing_value">Потрібно більше подробиць: %1$s</string>
+    <string name="genai_problem_dismiss">Щоб відхилити сповіщення, потрібен тригер сповіщення</string>
+    <string name="genai_problem_missing_trigger">Тригер не розпізнано</string>
+    <string name="genai_problem_missing_state">Умову не розпізнано</string>
+    <string name="genai_problem_missing_apps">Застосунок не розпізнано</string>
+    <string name="genai_problem_missing_actions">Дію не розпізнано</string>
+    <string name="genai_incomplete_hint">Натисніть «Редагувати», щоб завершити автоматизацію</string>
+    <string name="genai_saved_disabled">Буде збережено вимкненою, доки ви не надасте: %1$s</string>
 </resources>

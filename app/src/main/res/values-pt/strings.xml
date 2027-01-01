@@ -2720,4 +2720,14 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="settings_section_more">Mais</string>
     <string name="action_view_all">Ver tudo</string>
     <string name="battery_status_full">Completo</string>
+    <string name="genai_problem_unsupported">Não compatível: %1$s</string>
+    <string name="genai_problem_name_not_found">Não foi possível encontrar “%1$s” neste telefone</string>
+    <string name="genai_problem_missing_value">Faltam detalhes: %1$s</string>
+    <string name="genai_problem_dismiss">Dispensar uma notificação exige um gatilho de notificação</string>
+    <string name="genai_problem_missing_trigger">Nenhum gatilho foi entendido</string>
+    <string name="genai_problem_missing_state">Nenhuma condição foi entendida</string>
+    <string name="genai_problem_missing_apps">Nenhum app foi entendido</string>
+    <string name="genai_problem_missing_actions">Nenhuma ação foi entendida</string>
+    <string name="genai_incomplete_hint">Toque em editar para concluir esta automação</string>
+    <string name="genai_saved_disabled">Será salva desativada até você conceder: %1$s</string>
 </resources>

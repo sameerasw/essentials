@@ -2319,4 +2319,14 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Não compatível: %1$s</string>
+    <string name="genai_problem_name_not_found">Não foi possível encontrar “%1$s” neste telefone</string>
+    <string name="genai_problem_missing_value">Faltam detalhes: %1$s</string>
+    <string name="genai_problem_dismiss">Dispensar uma notificação exige um gatilho de notificação</string>
+    <string name="genai_problem_missing_trigger">Nenhum gatilho foi entendido</string>
+    <string name="genai_problem_missing_state">Nenhuma condição foi entendida</string>
+    <string name="genai_problem_missing_apps">Nenhum app foi entendido</string>
+    <string name="genai_problem_missing_actions">Nenhuma ação foi entendida</string>
+    <string name="genai_incomplete_hint">Toque em editar para concluir esta automação</string>
+    <string name="genai_saved_disabled">Será salva desativada até você conceder: %1$s</string>
 </resources>

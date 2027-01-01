@@ -2295,4 +2295,14 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Niet ondersteund: %1$s</string>
+    <string name="genai_problem_name_not_found">“%1$s” is niet gevonden op deze telefoon</string>
+    <string name="genai_problem_missing_value">Meer details nodig: %1$s</string>
+    <string name="genai_problem_dismiss">Een melding sluiten vereist een meldingstrigger</string>
+    <string name="genai_problem_missing_trigger">Geen trigger begrepen</string>
+    <string name="genai_problem_missing_state">Geen voorwaarde begrepen</string>
+    <string name="genai_problem_missing_apps">Geen app begrepen</string>
+    <string name="genai_problem_missing_actions">Geen actie begrepen</string>
+    <string name="genai_incomplete_hint">Tik op bewerken om deze automatisering af te maken</string>
+    <string name="genai_saved_disabled">Wordt uitgeschakeld opgeslagen totdat je dit toestaat: %1$s</string>
 </resources>

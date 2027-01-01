@@ -4533,4 +4533,14 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Қолдау көрсетілмейді: %1$s</string>
+    <string name="genai_problem_name_not_found">Бұл телефоннан «%1$s» табылмады</string>
+    <string name="genai_problem_missing_value">Толығырақ мәлімет қажет: %1$s</string>
+    <string name="genai_problem_dismiss">Хабарландыруды жабу үшін хабарландыру триггері қажет</string>
+    <string name="genai_problem_missing_trigger">Триггер түсініксіз</string>
+    <string name="genai_problem_missing_state">Шарт түсініксіз</string>
+    <string name="genai_problem_missing_apps">Қолданба түсініксіз</string>
+    <string name="genai_problem_missing_actions">Әрекет түсініксіз</string>
+    <string name="genai_incomplete_hint">Автоматтандыруды аяқтау үшін өңдеуді түртіңіз</string>
+    <string name="genai_saved_disabled">Мына рұқсат берілгенше өшірулі сақталады: %1$s</string>
 </resources>

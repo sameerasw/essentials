@@ -2295,4 +2295,14 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">समर्थित नहीं: %1$s</string>
+    <string name="genai_problem_name_not_found">इस फ़ोन पर “%1$s” नहीं मिला</string>
+    <string name="genai_problem_missing_value">और जानकारी चाहिए: %1$s</string>
+    <string name="genai_problem_dismiss">सूचना हटाने के लिए सूचना ट्रिगर चाहिए</string>
+    <string name="genai_problem_missing_trigger">कोई ट्रिगर समझ नहीं आया</string>
+    <string name="genai_problem_missing_state">कोई शर्त समझ नहीं आई</string>
+    <string name="genai_problem_missing_apps">कोई ऐप समझ नहीं आया</string>
+    <string name="genai_problem_missing_actions">कोई क्रिया समझ नहीं आई</string>
+    <string name="genai_incomplete_hint">इस ऑटोमेशन को पूरा करने के लिए संपादित करें पर टैप करें</string>
+    <string name="genai_saved_disabled">यह अनुमति देने तक बंद रूप में सहेजा जाएगा: %1$s</string>
 </resources>

@@ -76,6 +76,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.DIYTabs
 import com.sameerasw.essentials.domain.diy.Automation
+import com.sameerasw.essentials.domain.diy.DIYRepository
 import com.sameerasw.essentials.domain.diy.State as DIYState
 import com.sameerasw.essentials.domain.diy.Trigger
 import com.sameerasw.essentials.ui.activities.AutomationEditorActivity
@@ -497,8 +498,8 @@ fun DIYScreen(
         }
 
         if (showGenAIPill) {
-            val currentSuggestion =
-                (genAIState as? com.sameerasw.essentials.viewmodels.GenAIState.Success)?.suggestion
+            val currentResult =
+                (genAIState as? com.sameerasw.essentials.viewmodels.GenAIState.Success)?.result
             com.sameerasw.essentials.ui.components.genai.GenAIFloatingPill(
                 onSend = { prompt ->
                     viewModel.requestGenAISuggestion(prompt, context)
@@ -507,15 +508,21 @@ fun DIYScreen(
                     showGenAIPill = false
                     viewModel.dismissGenAISuggestion()
                 },
-                onConfirm = { suggestion ->
-                    viewModel.confirmGenAISuggestion(suggestion)
+                onConfirm = { result ->
+                    viewModel.confirmGenAISuggestion(result)
                     showGenAIPill = false
+                },
+                onEdit = { result ->
+                    DIYRepository.draft = result.automation
+                    showGenAIPill = false
+                    viewModel.dismissGenAISuggestion()
+                    context.startActivity(AutomationEditorActivity.createIntent(context, result.automation.id))
                 },
                 onReset = {
                     viewModel.dismissGenAISuggestion()
                 },
                 isLoading = genAIState is com.sameerasw.essentials.viewmodels.GenAIState.Loading,
-                suggestion = currentSuggestion,
+                result = currentResult,
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         }

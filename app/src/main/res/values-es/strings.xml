@@ -2804,4 +2804,14 @@ Los niveles solo pueden bajar desde el volumen normal, nunca por encima de él. 
     <string name="watchface_glance_comp_alarm_title">Siguiente alarma</string>
     <string name="watchface_glance_comp_alarm_desc">Mostrar la próxima hora de alarma cuando no haya eventos</string>
     <string name="diy_action_open_volume_panel">Abrir panel de volumen</string>
+    <string name="genai_problem_unsupported">No compatible: %1$s</string>
+    <string name="genai_problem_name_not_found">No se encontró “%1$s” en este teléfono</string>
+    <string name="genai_problem_missing_value">Faltan detalles: %1$s</string>
+    <string name="genai_problem_dismiss">Para descartar una notificación se necesita un activador de notificación</string>
+    <string name="genai_problem_missing_trigger">No se entendió ningún activador</string>
+    <string name="genai_problem_missing_state">No se entendió ninguna condición</string>
+    <string name="genai_problem_missing_apps">No se entendió ninguna aplicación</string>
+    <string name="genai_problem_missing_actions">No se entendió ninguna acción</string>
+    <string name="genai_incomplete_hint">Toca editar para terminar esta automatización</string>
+    <string name="genai_saved_disabled">Se guardará desactivada hasta que concedas: %1$s</string>
 </resources>
