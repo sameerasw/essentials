@@ -2679,7 +2679,7 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="flavor_title">Canal</string>
     <string name="flavor_full">Full</string>
     <string name="flavor_default_desc">Ilha e Duo não estão mais inclusos no Essentials. Instale o aplicativo Island para utilizá-los.</string>
-    <string name="flavor_full_desc">Ilha e Duo serão embutidos no Essentials.</string>
+    <string name="flavor_full_desc">Island e Duo serão incorporados.</string>
     <string name="flavor_unavailable">This version is not ready to install yet. Check for updates to try again.</string>
     <string name="flavor_install_island">Baixar Island no Google Play</string>
     <string name="island_testing_title">Teste privado do Island na Play Store</string>
