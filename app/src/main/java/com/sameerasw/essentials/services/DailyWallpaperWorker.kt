@@ -61,43 +61,25 @@ class DailyWallpaperWorker(
                     if (applyLock) flags = flags or android.app.WallpaperManager.FLAG_LOCK
 
                     if (flags != 0 || liveDailyActive) {
-                        val applied =
-                            liveDailyActive ||
-                                wallpaperRepository.autoApplyWallpaper(
-                                    context,
-                                    todayWallpaper.urlMobile,
-                                    flags,
-                                )
-                        if (applied) {
+                        val handled =
+                            if (force) {
+                                val applied =
+                                    liveDailyActive ||
+                                        wallpaperRepository.autoApplyWallpaper(
+                                            context,
+                                            todayWallpaper.urlMobile,
+                                            flags,
+                                        )
+                                if (applied) {
+                                    DailyWallpaperPending.commit(context, settingsRepository, todayWallpaper)
+                                }
+                                applied
+                            } else {
+                                DailyWallpaperPending.stage(context, todayWallpaper)
+                                true
+                            }
+                        if (handled) {
                             newWallpaperApplied = true
-                            settingsRepository.putString(
-                                SettingsRepository.KEY_DAILY_WALLPAPER_LAST_ID,
-                                todayWallpaper.id,
-                            )
-                            settingsRepository.putString(
-                                SettingsRepository.KEY_DAILY_WALLPAPER_LAST_URL,
-                                todayWallpaper.url,
-                            )
-                            settingsRepository.putString(
-                                SettingsRepository.KEY_DAILY_WALLPAPER_LAST_URL_MOBILE,
-                                todayWallpaper.urlMobile,
-                            )
-                            settingsRepository.putString(
-                                SettingsRepository.KEY_DAILY_WALLPAPER_AUTHOR_NAME,
-                                todayWallpaper.authorName,
-                            )
-                            settingsRepository.putString(
-                                SettingsRepository.KEY_DAILY_WALLPAPER_AUTHOR_LINK,
-                                todayWallpaper.authorLink,
-                            )
-                            settingsRepository.putString(
-                                SettingsRepository.KEY_DAILY_WALLPAPER_PHOTO_LINK,
-                                todayWallpaper.photoLink,
-                            )
-                            settingsRepository.putString(
-                                SettingsRepository.KEY_DAILY_WALLPAPER_UPDATED_AT,
-                                todayWallpaper.updatedAt,
-                            )
 
                             val currentTime = LocalDateTime.now().toString()
                             settingsRepository.putString(
@@ -111,7 +93,7 @@ class DailyWallpaperWorker(
 
                             Log.d(
                                 "DailyWallpaperWorker",
-                                "Successfully auto-applied wallpaper (force=$force, flags=$flags): ${todayWallpaper.id}",
+                                "Handled new wallpaper (force=$force, flags=$flags): ${todayWallpaper.id}",
                             )
                         }
                     }
@@ -196,6 +178,7 @@ class DailyWallpaperWorker(
             val workManager = WorkManager.getInstance(context)
             workManager.cancelUniqueWork(PERIODIC_WORK_NAME)
             workManager.cancelUniqueWork(RETRY_WORK_NAME)
+            DailyWallpaperPending.clear(context)
         }
     }
 }

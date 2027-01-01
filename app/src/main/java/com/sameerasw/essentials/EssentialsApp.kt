@@ -24,6 +24,8 @@ import androidx.core.content.ContextCompat
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.modes.ModesController
 import com.sameerasw.essentials.domain.modes.ModesRepository
+import com.sameerasw.essentials.services.DailyWallpaperPending
+import com.sameerasw.essentials.services.receivers.DailyWallpaperScreenOffReceiver
 import com.sameerasw.essentials.services.receivers.SecurityReceiver
 import com.sameerasw.essentials.services.widgets.BatteriesWidgetReceiver
 import com.sameerasw.essentials.utils.ShizukuUtils
@@ -42,6 +44,7 @@ class EssentialsApp : Application() {
     }
 
     private val securityReceiver = SecurityReceiver()
+    private val dailyWallpaperReceiver = DailyWallpaperScreenOffReceiver()
     private val powerReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             context.sendBroadcast(Intent(context, BatteriesWidgetReceiver::class.java).setAction(BatteriesWidgetReceiver.ACTION_POWER_STATE_CHANGED))
@@ -118,6 +121,18 @@ class EssentialsApp : Application() {
             }
 
         ContextCompat.registerReceiver(this, securityReceiver, intentFilter, ContextCompat.RECEIVER_EXPORTED)
+        ContextCompat.registerReceiver(
+            this,
+            dailyWallpaperReceiver,
+            IntentFilter(Intent.ACTION_SCREEN_OFF),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        CoroutineScope(Dispatchers.IO).launch {
+            if (DailyWallpaperPending.get(SettingsRepository(this@EssentialsApp)) != null) {
+                DailyWallpaperPending.scheduleFallback(this@EssentialsApp)
+                DailyWallpaperPending.applyIfScreenOff(this@EssentialsApp, allowDownload = true)
+            }
+        }
 
         ContextCompat.registerReceiver(
             this,
@@ -133,6 +148,7 @@ class EssentialsApp : Application() {
     override fun onTerminate() {
         super.onTerminate()
         unregisterReceiver(securityReceiver)
+        unregisterReceiver(dailyWallpaperReceiver)
         unregisterReceiver(powerReceiver)
     }
 

@@ -86,6 +86,7 @@ import com.sameerasw.essentials.domain.registry.QSTileRegistry
 import com.sameerasw.essentials.domain.registry.SearchRegistry
 import com.sameerasw.essentials.services.AppUpdateWorker
 import com.sameerasw.essentials.services.CaffeinateWakeLockService
+import com.sameerasw.essentials.services.DailyWallpaperPending
 import com.sameerasw.essentials.services.DailyWallpaperWorker
 import com.sameerasw.essentials.services.LiveWallpaperService
 import com.sameerasw.essentials.services.NotificationLightingService
@@ -8487,34 +8488,16 @@ class MainViewModel : ViewModel() {
             val info = wallpaperRepository.fetchTodayWallpaper()
             if (info != null) {
                 dailyWallpaperInfo.value = info
-                settingsRepository.putString(
-                    SettingsRepository.KEY_DAILY_WALLPAPER_LAST_ID,
-                    info.id,
-                )
-                settingsRepository.putString(
-                    SettingsRepository.KEY_DAILY_WALLPAPER_LAST_URL,
-                    info.url,
-                )
-                settingsRepository.putString(
-                    SettingsRepository.KEY_DAILY_WALLPAPER_LAST_URL_MOBILE,
-                    info.urlMobile,
-                )
-                settingsRepository.putString(
-                    SettingsRepository.KEY_DAILY_WALLPAPER_AUTHOR_NAME,
-                    info.authorName,
-                )
-                settingsRepository.putString(
-                    SettingsRepository.KEY_DAILY_WALLPAPER_AUTHOR_LINK,
-                    info.authorLink,
-                )
-                settingsRepository.putString(
-                    SettingsRepository.KEY_DAILY_WALLPAPER_PHOTO_LINK,
-                    info.photoLink,
-                )
-                settingsRepository.putString(
-                    SettingsRepository.KEY_DAILY_WALLPAPER_UPDATED_AT,
-                    info.updatedAt,
-                )
+                val cachedId =
+                    settingsRepository.getString(SettingsRepository.KEY_DAILY_WALLPAPER_LAST_ID)
+                val isAutoApplied =
+                    settingsRepository.getBoolean(SettingsRepository.KEY_DAILY_WALLPAPER_AUTO_UPDATE, false) ||
+                        DailyWallpaperWorker.isDailyLiveSourceActive(context, settingsRepository)
+                if (isAutoApplied && !cachedId.isNullOrEmpty() && cachedId != info.id) {
+                    DailyWallpaperPending.stage(context.applicationContext, info)
+                } else {
+                    DailyWallpaperPending.commit(context, settingsRepository, info)
+                }
             }
             isWallpaperLoading.value = false
         }
@@ -8535,6 +8518,10 @@ class MainViewModel : ViewModel() {
         viewModelScope.launch {
             isWallpaperLoading.value = true
             val success = wallpaperRepository.applyWallpaper(context, url)
+            val pending = DailyWallpaperPending.get(settingsRepository)
+            if (success && pending != null && pending.id == dailyWallpaperInfo.value?.id) {
+                DailyWallpaperPending.commit(context, settingsRepository, pending)
+            }
             isWallpaperLoading.value = false
             onResult(success)
         }
