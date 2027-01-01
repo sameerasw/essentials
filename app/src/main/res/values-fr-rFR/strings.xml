@@ -2,12 +2,12 @@
 <resources>
     <string name="label_customization">Personnalisation</string>
     <string name="label_beta">BÊTA</string>
-    <string name="shut_up_attempt_shizuku_restart">Essayer de redémarrer de Shizuku</string>
+    <string name="shut_up_attempt_shizuku_restart">Essayer de redémarrer Shizuku</string>
     <string name="shut_up_shizuku_restart_warning_title">Avertissement du redémarrage de Shizuku</string>
     <string name="shut_up_shizuku_restart_warning_message">Comme le débogage sans fil a été activé, les services Shizuku n\'ont peut-être pas démarré automatiquement ce qui empêche la fonctionnalité de gel de fonctionner. Envisagez d\'activer la tentative de redémarrage de Shizuku également</string>
     <string name="shut_up_restore_delay_title">Délai de restauration</string>
-    <string name="shut_up_restore_delay_desc">Laisser un délai avant de restaurer les paramètres après quitter une application Tais-toi !</string>
-    <string name="accessibility_service_description"><b>Service d\'accessibilité Essentials</b>\n\nCe service est requis pour les fonctionnalités suivantes :\n\n<b>• Réattribution d\'un bouton physique :</b>\nDétecte les appuis sur le bouton volume même si l\'écran est éteint pour déclencher des actions comme allumer la lampe-torche.\n\n<b>• Réglage par appli :</b>\nSurveille les applications actives pour appliquer des profils spécifiques pour le mode éclairage nocturne dynamique, le réglage de couleurs des notifications lumineuses et le verrouillage d\'applis.\n\n<b>• Contrôler l\'écran :</b>\nAutorise l\'application à verrouiller l\'écran (par exemple en utilisant le Double Tap ou les Widgets) et détecter le changement d\'état de l\'écran.\n\n<b>• Sécurité :</b>\nPrévenir les changements non autorisé en détectant le contenu des fenêtres lorsque l\'appareil est verrouillé.\n\n<small>Aucun texte saisi ou de données utilisateur sensibles sont collectées ou transmises.</small></string>
+    <string name="shut_up_restore_delay_desc">Temps d\'attente avant de restaurer les paramètres après avoir quitté une application Tais-toi !</string>
+    <string name="accessibility_service_description"><b>Service d\'accessibilité Essentials</b>\n\nCe service est requis pour les fonctionnalités suivantes :\n\n<b>• Réattribution d\'un bouton physique :</b>\nDétecte les appuis sur le bouton volume même si l\'écran est éteint pour déclencher des actions comme allumer la lampe-torche.\n\n<b>• Réglage par appli :</b>\nSurveille les applications actives pour appliquer des profils spécifiques pour le mode éclairage nocturne dynamique, le réglage de couleurs des notifications lumineuses et le verrouillage d\'applis.\n\n<b>• Contrôle de l\'écran :</b>\nAutorise l\'application à verrouiller l\'écran (par exemple en utilisant le Double Tap ou les Widgets) et détecter le changement d\'état de l\'écran.\n\n<b>• Sécurité :</b>\nEmpêche les changements non autorisés en détectant le contenu des fenêtres lorsque l\'appareil est verrouillé.\n\n<small>Aucun texte saisi ni aucune donnée utilisateur sensible n\'est collecté ou transmis.</small></string>
     <string name="freeze_activity_title">Gel d\'applis</string>
     <string name="freeze_activity_subtitle">Désactiver les applis rarement utilisées</string>
     <string name="freeze_shortcut_short_label">Applis gelées</string>
@@ -17,7 +17,7 @@
     <string name="frozen_app_shortcut_label">Application gelée</string>
     <string name="screen_off_widget_label">Widget de verrouillage invisible </string>
     <string name="app_freezing_tile_label">Gel d\'applis</string>
-    <string name="flashlight_pulse_tile_label">Clignotement de la de lampe torche</string>
+    <string name="flashlight_pulse_tile_label">Clignotement de la lampe-torche</string>
     <string name="check_pre_releases_label">Obtenir les préversions (bêta)</string>
     <string name="check_pre_releases_desc">Peut-être instable</string>
     <string name="label_default_tab">Onglet par défaut</string>
@@ -90,7 +90,7 @@
     <string name="button_remap_use_shizuku_title">Utiliser Shizuku ou l\'accès racine (root)</string>
     <string name="button_remap_use_shizuku_desc">Fonctionne avec l\'écran éteint (Recommandé)</string>
     <string name="shizuku_not_running_toast">Shizuku n\'est pas actif</string>
-    <string name="shizuku_detected_prefix"> %1$s Détecté</string>
+    <string name="shizuku_detected_prefix">%1$s détecté</string>
     <string name="shizuku_status_prefix">Statut : %1$s</string>
     <string name="shizuku_open_button">Ouvrir Shizuku</string>
     <string name="settings_section_flashlight">Lampe-torche</string>
@@ -125,7 +125,7 @@
     <string name="like_song_toast_enabled">Afficher un message toast</string>
     <string name="like_song_aod_overlay_title">Afficher en superposition sur le mode Always-on</string>
     <string name="feat_essentials_on_display_title">Essentials On Display</string>
-    <string name="feat_essentials_on_display_desc">Aperçu du média joué et informations sur l\'écran Always-On</string>
+    <string name="feat_essentials_on_display_desc">Aperçu du média joué et informations sur l\'écran Always-on</string>
     <string name="essentials_on_display_docked_mode_title">Mode docké</string>
     <string name="essentials_on_display_docked_mode_desc">Aucun délai</string>
     <string name="essentials_on_display_respect_notifications_title">Respecter les nouvelles notifications</string>
@@ -140,7 +140,7 @@
     <string name="feat_notification_glance_title">Aperçu des notifications</string>
     <string name="feat_notification_glance_desc">Garder le mode Always-on tant qu\'il y a des notifications</string>
     <string name="notification_glance_same_as_lighting_title">Mêmes applis que les notifications lumineuses</string>
-    <string name="notification_glance_desc">Cette fonctionnalité va dynamiquement activé le mode Always-On quand une notification est reçue d\'une application sélectionnée et le désactiver quand toutes les notifications correspondantes sont effacées. Sélectionnez des applis ou utilisez la même liste d\'applis que pour la fonctionnalité \"Notifications lumineuses\".</string>
+    <string name="notification_glance_desc">Cette fonctionnalité active dynamiquement le mode Always-on quand une notification est reçue d\'une application sélectionnée et le désactive quand toutes les notifications correspondantes sont effacées. Sélectionnez des applis ou utilisez la même liste d\'applis que pour la fonctionnalité \"Notifications lumineuses\".</string>
     <string name="grant_notification_access">Accorder l\'accès aux notifications</string>
     <string name="action_toggle_media_volume">Activer/désactiver le volume du média</string>
     <string name="button_remap_screen_off_hint">Quand l\'écran est éteint, appuyez longuement sur le bouton sélectionné pour déclencher son action assignée. Sur les appareils Pixel, cette action ne se déclenche que si le mode Always-on est activé à cause de limitations systèmes.</string>
@@ -148,7 +148,7 @@
     <string name="flashlight_intensity_title">Intensité de la lampe-torche</string>
     <string name="flashlight_fade_title">Fondu d\'entrée et de sortie</string>
     <string name="flashlight_fade_desc">Allumer/éteindre de manière fluide la lampe-torche</string>
-    <string name="flashlight_global_title">Contrôles globlaux</string>
+    <string name="flashlight_global_title">Contrôles globaux</string>
     <string name="flashlight_global_desc">Fondu global de lampe-torche</string>
     <string name="flashlight_adjust_intensity_title">Ajuster l\'intensité</string>
     <string name="flashlight_adjust_intensity_desc">Les boutons Volume + et - ajustent l\'intensité de lampe-torche </string>
@@ -195,7 +195,7 @@
     <string name="action_freeze">Geler</string>
     <string name="action_unfreeze">Dégeler</string>
     <string name="action_remove">Supprimer</string>
-    <string name="action_create_shortcut">Créer raccourci</string>
+    <string name="action_create_shortcut">Créer un raccourci</string>
     <string name="action_app_info">Informations de l\'appli</string>
     <string name="freeze_mode_description_freeze_title">Qu\'est-ce que le gel d\'applis ?</string>
     <string name="freeze_mode_description_freeze_body">Le gel d\'appli désactive l\'activité de lancement de l\'application ce qui retire l\'appli de la liste et des mises à jour. Cela empêche l\'application d\'être lancée jusqu\'à ce qu\'elle soit dégelée,   cela économise des ressources mais vous devrez les dégeler d\'ici ou les réactiver manuellement.</string>
@@ -221,7 +221,7 @@
     <string name="delay_15m">15m</string>
     <string name="delay_manual">Manuel</string>
     <string name="freeze_auto_freeze_section">Geler automatiquement les applis</string>
-    <string name="freeze_automation_hint">Gèle les applis quand l\'appareil se verrouille. Choisissez un délai pour éviter le gel d\'applications si vous déverrouillez votre écran rapidement après l\'avoir étant.</string>
+    <string name="freeze_automation_hint">Gèle les applis quand l\'appareil se verrouille. Choisissez un délai pour éviter le gel des applis si vous déverrouillez votre écran rapidement après l\'avoir éteint.</string>
     <string name="freeze_warning">Geler des applications systèmes peut être dangereux et peut causer des comportements inattendus.</string>
     <string name="freeze_system_apps_excluded_hint">Les applications système sont exclues. Activez « Fonctionnalités non prises en charge/restreintes » dans les paramètres.</string>
     <string name="action_enable_in_settings">Activer dans les paramètres</string>
@@ -238,8 +238,8 @@
     <string name="notification_lighting_screen_off_title">Afficher seulement quand l\'écran est éteint</string>
     <string name="notification_lighting_skip_silent_title">Ignorer les notifications silencieuses</string>
     <string name="notification_lighting_skip_persistent_title">Ignorer les notifications persistantes </string>
-    <string name="settings_section_flashlight_pulse">Clignotement de la de lampe torche</string>
-    <string name="flashlight_pulse_title">Clignotement de la de lampe torche</string>
+    <string name="settings_section_flashlight_pulse">Clignotement de la lampe-torche</string>
+    <string name="flashlight_pulse_title">Clignotement de la lampe-torche</string>
     <string name="flashlight_pulse_facedown_title">Seulement quand l\'écran est tourné vers le bas</string>
     <string name="flashlight_pulse_same_as_lighting_title">Mêmes applis que les notifications lumineuses</string>
     <string name="flashlight_pulse_max_brightness">Luminosité maximale</string>
@@ -295,7 +295,7 @@
     <string name="tile_mono_audio">Audio mono</string>
     <string name="tile_flashlight">Lampe-torche</string>
     <string name="tile_app_freezing">Gel d\'applis</string>
-    <string name="tile_flashlight_pulse">Clignotement de la de lampe torche</string>
+    <string name="tile_flashlight_pulse">Clignotement de la lampe-torche</string>
     <string name="tile_stay_awake">Rester allumé</string>
     <string name="input_method_label">Clavier Essentials</string>
     <string name="subtype_en_us">Anglais (US)</string>
@@ -432,7 +432,7 @@
     <string name="feat_hide_gesture_bar_on_launcher_desc">Afficher la barre de gestes de manière dynamique uniquement sur l\'écran d\'accueil</string>
     <string name="feat_circle_to_search_gesture_title">Geste « Entourez pour rechercher »</string>
     <string name="feat_circle_to_search_gesture_desc">Appuyez longuement sur la zone inférieure pour lancer la fonction « Entourez pour rechercher »</string>
-    <string name="feat_circle_to_search_gesture_height_title">Hauteur de la zone de gesture</string>
+    <string name="feat_circle_to_search_gesture_height_title">Hauteur de la zone du geste</string>
     <string name="feat_circle_to_search_gesture_height_desc">Régler la hauteur de la zone de toucher en bas</string>
     <string name="feat_other_customizations_title">Autres personnalisations</string>
     <string name="feat_other_customizations_desc">Autres améliorations et modifications du système</string>
@@ -441,7 +441,7 @@
     <string name="network_type_other">Autre</string>
     <!-- Search -->
     <string name="search_clock_seconds_title">Secondes de l\'horloge</string>
-    <string name="search_clock_seconds_desc">Afficher les seconds dans l\'horloge de la barre d\'état</string>
+    <string name="search_clock_seconds_desc">Afficher les secondes dans l\'horloge de la barre d\'état</string>
     <string name="search_battery_percentage_title">Pourcentage de la batterie</string>
     <string name="search_battery_percentage_desc">Configurer la visibilité du pourcentage de la batterie</string>
     <string name="search_privacy_chip_title">Indicateurs de confidentialité</string>
@@ -487,7 +487,7 @@
     <string name="feat_flashlight_pulse_desc">Faire clignoter le flash à la réception de notifications</string>
     <string name="feat_sound_mode_tile_title">Raccourci de mode de sonnerie</string>
     <string name="feat_call_vibrations_title">Vibrations pour les appels</string>
-    <string name="feat_call_vibrations_desc">Faîtes vibrer l\'appareil avec les actions des appels (décrocher, raccrocher...)</string>
+    <string name="feat_call_vibrations_desc">Faites vibrer l\'appareil avec les actions des appels (décrocher, raccrocher...)</string>
     <string name="show_bluetooth_devices">Afficher les appareils Bluetooth</string>
     <string name="show_bluetooth_devices_summary">Afficher le niveau de batterie des appareils Bluetooth connectés</string>
     <string name="limit_max_devices">Nombre d\'appareils max</string>
@@ -625,7 +625,7 @@
     <string name="search_corner_radius_desc">Ajuster le rayon des coins des notifications lumineuses</string>
     <string name="search_skip_silent_title">Ignorer les notifications silencieuses</string>
     <string name="search_skip_silent_desc">Ne pas afficher de lumière pour les notifications silencieuses</string>
-    <string name="search_flashlight_pulse_title">Clignotement de la de lampe torche</string>
+    <string name="search_flashlight_pulse_title">Clignotement de la lampe-torche</string>
     <string name="search_flashlight_pulse_desc">Faire clignoter lentement la lampe-torche pour les nouvelles notifications</string>
     <string name="search_only_facing_down_title">Seulement quand l\'écran est tourné vers le bas</string>
     <string name="search_only_facing_down_desc">Faire clignoter la lampe-torche seulement quand l\'écran est tourné vers le bas</string>
@@ -641,7 +641,7 @@
     <string name="search_qs_aod_title">Mode Always-on</string>
     <string name="search_qs_aod_desc">Basculer le mode Always-on</string>
     <string name="search_qs_caffeinate_title">Caffeinate</string>
-    <string name="search_qs_caffeinate_desc">Basculer le maintient de l\'écran allumé</string>
+    <string name="search_qs_caffeinate_desc">Activer/désactiver le maintien de l\'écran allumé</string>
     <string name="search_qs_sound_title">Mode de sonnerie</string>
     <string name="search_qs_sound_desc">Changer le mode de sonnerie (Sonnerie/Vibreur/Silencieux)</string>
     <string name="search_qs_lighting_title">Notifications lumineuses</string>
@@ -656,7 +656,7 @@
     <string name="search_qs_flashlight_desc">Bouton lampe-torche dédié</string>
     <string name="search_qs_freeze_title">Gel d\'applis</string>
     <string name="search_qs_freeze_desc">Lancer la grille de gel d\'applis</string>
-    <string name="search_qs_pulse_title">Clignotement de la de lampe torche</string>
+    <string name="search_qs_pulse_title">Clignotement de la lampe-torche</string>
     <string name="search_qs_pulse_desc">Activer/désactiver le clignotement du flash</string>
     <string name="search_qs_stay_awake_desc">Basculer l\'option développeur \"Rester allumé\"</string>
     <string name="search_qs_private_dns_title">DNS Privé</string>
@@ -686,7 +686,7 @@
     <string name="search_freeze_locked_title">Geler au verrouillage</string>
     <string name="search_freeze_locked_desc">Geler les applications sélectionnées quand l\'appareil est verrouillé</string>
     <string name="search_freeze_delay_title">Délai avant de geler</string>
-    <string name="search_freeze_delay_desc">Délai avant le gel après le verrouilage de l\'appareil</string>
+    <string name="search_freeze_delay_desc">Délai avant le gel après le verrouillage de l\'appareil</string>
     <!-- Permissions metadata -->
     <string name="perm_shizuku_title">Shizuku</string>
     <string name="perm_shizuku_desc">Requis pour les commandes avancées. Installez Shizuku pour continuer.</string>
@@ -705,8 +705,8 @@
     <string name="perm_accessibility_desc_lighting">Requis pour déclencher l\'illumination lors de la réception d\'une nouvelle notification</string>
     <string name="perm_default_browser_title">Navigateur par défaut</string>
     <string name="perm_default_browser_desc">Requis pour gérer les liens efficacement</string>
-    <string name="perm_install_packages_title">Installation d\'applis inconnus</string>
-    <string name="perm_install_packages_desc">Requis pour installer les MàJ.</string>
+    <string name="perm_install_packages_title">Installation d\'applis inconnues</string>
+    <string name="perm_install_packages_desc">Requis pour télécharger et installer automatiquement les mises à jour.</string>
     <string name="action_install_update">Install Update</string>
     <string name="downloading_update_progress">Downloading update (%1$d%%)</string>
     <string name="update_download_failed">Download failed</string>
@@ -734,7 +734,7 @@
     <string name="perm_action_grant_root">Grant using Root</string>
     <string name="perm_write_secure_instructions">This permission can be granted either via a PC using ADB. Copy the ADB command and run on the shell.\n\nOr you can easily grant it using Shizuku from the below button.\n\nThis permission only needs to be granted once.</string>
     <string name="perm_battery_optimization_title">Optimisation de la batterie</string>
-    <string name="perm_battery_optimization_desc">Assure que le service ne soit pas fermé par le système pour économise de l\'énergie.</string>
+    <string name="perm_battery_optimization_desc">Empêche le système de fermer le service pour économiser de l\'énergie.</string>
     <!-- Tabs -->
     <string name="tab_freeze">Gel d\'applis</string>
     <string name="tab_freeze_title">Gel d\'applis</string>
@@ -747,7 +747,7 @@
     <string name="tab_apps_subtitle">Trouvez et gérez des applis</string>
     <string name="feat_app_updates_title">Mises à jour d\'applis</string>
     <string name="tab_app_updates_title">Mises à jour d\'applis</string>
-    <string name="action_add_repo">Ajouter le dépôt</string>
+    <string name="action_add_repo">Ajouter un dépôt</string>
     <string name="action_edit_repo">Modifier le dépôt</string>
     <string name="prompt_enter_repo_url">Entrez l\'URL du dépôt GitHub ou \"propriétaire/dépôt\"</string>
     <string name="action_track">Surveiller</string>
@@ -799,12 +799,12 @@
     <string name="welcome_developer_attribution">par sameerasw.com</string>
     <string name="action_lets_begin">C\'est parti !</string>
     <string name="acknowledgement_title">Avertissement</string>
-    <string name="acknowledgement_desc">Cette application est une collection d\'outils qui peuvent interagir en profondeur avec le système de votre appareil. L\'utilisation de certaines fonctionnalités peut modifier les paramètres ou le comportement de l\'appareil de manière inattendue. \n\nVous n\'avez qu\'à accorder les permissions requises pour les fonctionnalités que vous souhaitez utiliser, ce qui vous laisse un contrôle absolu sur le comportement de l\'application. \n\nDe plus, cette application ne surveille ou ne garder aucune de vos informations personnelles, je n\'en ai pas besoin... Veillez à rester en sécurité. Vous pouvez vous référer au code source pour plus d\'informations. \n\nLe code de cette application est entiérement ouvert et est libre d\'utilisation. Ne payez pas pour cette application et ne l\'installez pas de sources inconnues.</string>
-    <string name="acknowledgement_warning">ATTENTION : Procédez avec prudence. Le développeur n\'engage aucune responsabilité pour toute instabilité du système, perte de données, ou tout autre problème créé par l\'utilisation de cette appli. En continuant, vous comprenez ces risques.</string>
+    <string name="acknowledgement_desc">Cette application est une collection d\'outils qui peuvent interagir en profondeur avec le système de votre appareil. L\'utilisation de certaines fonctionnalités peut modifier les paramètres ou le comportement de l\'appareil de manière inattendue. \n\nVous n\'avez qu\'à accorder les permissions requises pour les fonctionnalités que vous souhaitez utiliser, ce qui vous laisse un contrôle absolu sur le comportement de l\'application. \n\nDe plus, cette application ne suit ni ne conserve aucune de vos données personnelles, je n\'en ai pas besoin... Veillez à rester en sécurité. Vous pouvez vous référer au code source pour plus d\'informations. \n\nLe code de cette application est entièrement ouvert ; elle est et restera toujours gratuite. Ne payez pas pour cette application et ne l\'installez pas de sources inconnues.</string>
+    <string name="acknowledgement_warning">ATTENTION : Procédez avec prudence. Le développeur décline toute responsabilité en cas d\'instabilité du système, de perte de données ou de tout autre problème causé par l\'utilisation de cette appli. En continuant, vous reconnaissez ces risques.</string>
     <string name="acknowledgement_footer">Je sais que vous n\'avez même pas lu ceci avec attention mais si jamais vous avez besoin d\'aide, n\'hésitez pas à contacter le développeur ou la communauté.</string>
     <string name="action_i_understand">J\'ai compris</string>
     <string name="feature_intro_desc">Si vous n\'avez aucune idée de ce que fait une fonctionnalité ou un bloc des réglages rapides ou des permissions qu\'ils nécessitent, il suffit d\'appuyer longuement dessus et cliquer sur \"Qu\'est-ce que c\'est ?\" pour en savoir plus.</string>
-    <string name="feature_intro_footer">Vous pouvez signaler des bogues ou trouvés des guides utiles à tout moment dans les paramètres de l\'appli.</string>
+    <string name="feature_intro_footer">Vous pouvez signaler des bogues ou trouver des guides utiles à tout moment dans les paramètres de l\'appli.</string>
     <string name="action_let_me_in">C\'est parti !</string>
     <string name="preferences_title">Préférences</string>
     <string name="preferences_desc">Configurez quelques paramètres de base pour débuter.</string>
@@ -813,9 +813,9 @@
     <string name="label_haptic_feedback">Retour haptique</string>
     <string name="label_updates">Mises à jour</string>
     <string name="label_auto_check_updates">Vérification automatique des mises à jour</string>
-    <string name="desc_auto_check_updates">Vérifier la disponibilité de mise à jour au lancement de l\'appli</string>
+    <string name="desc_auto_check_updates">Vérifier la disponibilité de mises à jour au lancement de l\'appli</string>
     <string name="action_all_set">C\'est prêt</string>
-    <string name="action_check_whats_new">Vérifier ce qu\'il y a de neuf ?</string>
+    <string name="action_check_whats_new">Voir les nouveautés</string>
     <string name="welcome_back_title">Bon retour sur Essentials</string>
     <string name="action_see_whats_new">Quoi de neuf ?</string>
     <string name="label_mode_default">Par défaut</string>
@@ -845,9 +845,9 @@
     <string name="action_help_guide">Guide d\'aide</string>
     <string name="action_what_is_this">Qu\'est-ce que c\'est ?</string>
     <string name="update_available_title">Mise à jour disponible</string>
-    <string name="about_desc_your_android">Jetez un coup d\'œil aux spécifications matérielles et logicielles détaillées de votre appareil. Ces informations sont obtenues GSMArena et des propriétés système pour vous fournir un aperçu complet sur votre appareil Android.</string>
+    <string name="about_desc_your_android">Jetez un coup d\'œil aux spécifications matérielles et logicielles détaillées de votre appareil. Ces informations sont obtenues à partir de GSMArena et des propriétés système pour vous fournir un aperçu complet sur votre appareil Android.</string>
     <string name="about_desc_essentials_on_display">Essentials On Display affiche une fenêtre contextuelle « En cours de lecture » sur votre écran de verrouillage lorsque de la musique est en cours de lecture et que la lecture change. \n\nSi votre appareil ne prend pas en charge les fenêtres contextuelles sur le mode Always-on, vous pouvez opter pour l\'économiseur d\'écran « Ambience », disponible dans les paramètres Android, comme alternative pendant la recharge.</string>
-    <string name="about_desc_notification_lighting">La fonctionnalité Notifications lumineuses ajoute un bel effet d\'éclairage des coins de l\'écran quand vous recevez une notification.\n\nYou pouvez personnaliser le style de l\'animation, les couleurs et le comportement. Cela marche même quand l\'écran est éteint (en fonction du constructeur de votre appareil) ou par dessus les applications actives. Choisissez des applis, des priorités de notifications, ou quoi que ce soit qui devrait la déclencher depuis les contrôles donnés. Si votre constructeur ne supporte pas les superpositions sur le mode Always-On, activez l\'option d\'éclairage ambiant trouvable ci-dessous.</string>
+    <string name="about_desc_notification_lighting">La fonctionnalité Notifications lumineuses ajoute un bel effet d\'éclairage des coins de l\'écran quand vous recevez une notification.\n\nVous pouvez personnaliser le style de l\'animation, les couleurs et le comportement. Cela marche même quand l\'écran est éteint (en fonction du constructeur de votre appareil) ou par-dessus les applications actives. Choisissez des applis, des priorités de notifications, ou quoi que ce soit qui devrait la déclencher depuis les contrôles donnés. Si votre constructeur ne supporte pas les superpositions sur le mode Always-on, activez l\'option d\'affichage ambiant ci-dessous.</string>
     <string name="about_desc_screen_off_widget">Éteignez facilement l\'écran avec un appui sur un widget transparent redimensionnable qui n\'ajoute aucune icône ou indice sur votre écran d\'accueil. </string>
     <string name="about_desc_statusbar_icons">Take full control over your status bar.\n\nHide individual icons like WiFi, Bluetooth, or cellular data, hide all system or notification icons at once, or only hide system icons while the device is locked. Smart visibility can hide mobile data automatically when WiFi is connected or in certain modes.\n\nYou can also show seconds in the clock, change its position or hide it, show the battery percentage, hide the camera and microphone chips, or hide the entire status bar. Some advanced flags need Shizuku or Root.\n\nThese are AOSP controls, so your device OS might not respect all of them.</string>
     <string name="about_desc_caffeinate">Caffeinate empêche votre écran de s\'éteindre automatiquement.\n\nGardez votre écran actif pour une durée spécifiée ou indéfiniment. Cela peut être utile quand vous lisez de longs articles ou suivez une recette.</string>
@@ -856,8 +856,8 @@
     <string name="about_desc_snooze_notifications">Mettez en attente les notifications système persistantes et gênantes qui ne peuvent pas être modifiées par défaut.\n\nAttendez que la notification arrive, puis ouvrez cette fonctionnalité : son canal de notification y sera listé. Sélectionnez-le pour la mettre en attente les prochaines fois.\n\nToute notification mise en attente reste accessible depuis l\'historique des notifications d\'Android.</string>
     <string name="about_desc_quick_settings_tiles">Ajoutez des blocs personnalisés à votre panneau de Réglages rapides.\n\nAppuyez longuement sur n\'importe lequel d\'entre eux pour savoir ce qu\'il fait.</string>
     <string name="about_desc_button_remap">Réattribuez les boutons physiques de l\'appareil pour exécuter des actions ou des raccourcis.\n\nPersonnalisez ce qui se produit quand vous appuyez longuement sur les boutons volumes dans certaines conditions. \n\nQuelques déclencheurs comme l\'extinction de l\'écran ou actions comme le contrôle de la lampe torche peuvent dépendre de l\'implémentation réalisée par le constructeur de votre appareil et peuvent ne pas marcher comme prévu sur tous les appareils. Dans certaines situations, on peut résoudre le problème avec les permissions Shizuku mais cela peut ne pas donner la même expérience dû aux implémentations différentes.</string>
-    <string name="about_desc_dynamic_night_light">Activez/désactivez automatiquement le filtre lumière bleu de votre écran en fonction de l\'application en avant plan.</string>
-    <string name="about_desc_screen_locked_security">Renforcez la sécurité quand l\'appareil est verrouillé.\n\nRestreignez l\'accès à quelques blocs de Réglages rapides sensibles pour empêcher la modification non autorisée de la configuration réseau et empêchez toute nouvelle tentative en ralentissant les animations pour empêcher les d\'appuis rapides pouvant contourner la protection.\n\nCette fonctionnalité n\'est pas robuste et peut être contournée de multiples façons comme en utilisant certains blocs n\'ouvrant pas de fenêtre lors de l\'interaction comme les blocs de Bluetooth ou de Mode avion, leur utilisation ne peut donc être empêchée.</string>
+    <string name="about_desc_dynamic_night_light">Activez/désactivez automatiquement le filtre lumière bleue de votre écran en fonction de l\'application en avant-plan.</string>
+    <string name="about_desc_screen_locked_security">Renforcez la sécurité quand l\'appareil est verrouillé.\n\nRestreignez l\'accès à quelques blocs de Réglages rapides sensibles pour empêcher la modification non autorisée de la configuration réseau et empêchez toute nouvelle tentative en ralentissant les animations pour empêcher les appuis rapides pouvant contourner la protection.\n\nCette fonctionnalité n\'est pas robuste et peut être contournée de multiples façons comme en utilisant certains blocs n\'ouvrant pas de fenêtre lors de l\'interaction comme les blocs de Bluetooth ou de Mode avion, leur utilisation ne peut donc être empêchée.</string>
     <string name="about_desc_app_lock">Protégez vos applis avec une seconde couche d\'authentification.\n\nLa méthode d\'authentification de déverrouillage de l\'appareil sera utilisée si elle remplit les critères de niveau de sécurité biométrique \"3\" selon les critères d\'Android.</string>
     <string name="about_desc_location_reached">Soyez notifiés quand vous vous approchez de votre destination pour être sûr de ne jamais rater votre arrêt.\n\nLancez Google Maps, appuyez longuement à proximité de votre destination et veillez à ce qu\'il soit écrit \"Repère placé\" (autrement, le calcul de la distance peut ne pas être précis) et faites partager la position dans l\'appli Essentials pour démarrer le suivi.</string>
     <string name="location_reached_add_title">Ajouter une destination</string>
@@ -885,11 +885,11 @@
     <string name="location_reached_eta_min">%1$dmin</string>
     <string name="location_reached_eta_hr_min">%1$dh %2$dmin</string>
     <string name="location_reached_service_remaining_with_eta">%1$s (%2$d%%) • encore %3$s</string>
-    <string name="about_desc_freeze">Gelez des applis pour les empêcher de tourner en arrière-plan.\n\nPrévenir l\'utilisation de la batterie et de données en gelant totalement les applis quand vous ne les utilisez pas. Elles seront dégelées instantanément quand vous les lancez. Les applis ne seront pas visibles dans le tirroir d\'applications et elles ne vont également pas apparaître dans les mises à jour du Play Store quand elles sont gelées.</string>
-    <string name="about_desc_system_keyboard">Une méthode d\'entrée personnalisée que personne n\'a demandé.\n\nC\'est juste une expérimentation. De multiples langues peuvent ne pas être supportés car c\'est une implémentation très complexe et chronophage.</string>
+    <string name="about_desc_freeze">Gelez des applis pour les empêcher de tourner en arrière-plan.\n\nÉvitez l\'utilisation de la batterie et des données en gelant totalement les applis quand vous ne les utilisez pas. Elles seront dégelées instantanément quand vous les lancez. Les applis ne seront pas visibles dans le tiroir d\'applications et elles ne vont également pas apparaître dans les mises à jour du Play Store quand elles sont gelées.</string>
+    <string name="about_desc_system_keyboard">Une méthode d\'entrée personnalisée que personne n\'a demandée.\n\nC\'est juste une expérimentation. De multiples langues peuvent ne pas être prises en charge car c\'est une implémentation très complexe et chronophage.</string>
     <string name="about_desc_batteries">Surveillez le niveau de batterie de vos appareils connectés.\n\nRegardez le statut de la batterie de vos écouteurs, casques, montres et autres accessoires dans un seul endroit. Connectez l\'application AirSync pour afficher le niveau de batterie de votre Mac également.</string>
     <string name="about_desc_watermark">Ajoutez une légende ou un filigrane personnalisé à vos photos avec les données EXIF et les informations de l\'appareil.\n\nPartagez directement une image depuis une autre appli vers Essentials pour ajouter facilement un filigrane.</string>
-    <string name="about_desc_calendar_sync">Synchronisez tous vos événements à venir de votre calendrier peu importe les restrictions sur les comptes Google qui ne peuvent être ajoutés à cause de politique de travail ou d\'études. \n\nVeillez à installer l\'application WearOS \"Essentials Companion\" pour afficher les événements dans l\'appli ainsi que dans un bloc ou en carte.</string>
+    <string name="about_desc_calendar_sync">Synchronisez tous vos événements à venir de votre calendrier peu importe les restrictions sur les comptes Google qui ne peuvent être ajoutés à cause de règles professionnelles ou scolaires. \n\nVeillez à installer l\'application WearOS \"Essentials Companion\" pour afficher les événements dans l\'appli ainsi que dans un bloc ou une complication.</string>
     <string name="about_desc_app_updates">Surveillez les mises à jour de vos applis installées.\n\nSoyez notifiés des mises à jour disponibles, regardez les notes de versions et installez-les facilement avec un appui.</string>
     <string name="about_desc_call_vibrations">Ajoutez un retour haptique à vos appels.\n\nL\'appareil vibre quand un appel est établi, terminé ou accepté, ce qui vous donne une confirmation tactile sans regarder l\'écran.</string>
     <string name="about_desc_sound_mode_tile">Changez rapidement entre les modes Son, Vibreur et Silencieux.\n\nUn bloc pratique pour changer votre mode de sonnerie sans utiliser les boutons volume ou les paramètres. Vous pouvez réordonner les modes ou les désactiver s\'ils ne sont pas utile pour personnaliser le comportement du bloc.</string>
@@ -898,14 +898,14 @@
     <string name="about_desc_sensitive_content">Masquer le contenu sensible sur l\'écran de verrouillage.\n\nChoisissez d\'afficher ou de masquer le contenu des notifications quand votre appareil est verrouillé.</string>
     <string name="about_desc_tap_to_wake">Activez ou désactivez la fonctionnalité \"Appuyer pour activer l\'écran\".\n\nActivez ou désactivez la capacité de rallumer votre écran avec un appui.</string>
     <string name="about_desc_aod">Control the Always On Display from one place. Turn it on or off, and quickly check the time, notifications and other info at a glance while the screen is off.\n\nYou can also force it to turn off when there are no notifications, and show your wallpaper behind the clock using an overlay.\n\nWriting secure settings permission is required to toggle it, and accessibility is needed for the force turn off option.</string>
-    <string name="about_desc_notification_glance">Contrôlez automatiquement le mode Always-On en fonction de vos notifications. Quand un message ou une alerte est reçu d\'une application choisie, le mode Always-On va rester activé jusqu\'à ce que vous supprimiez cette notification, pour être sûr que vous ne ratez aucune information importante sans gaspiller de la batterie quand cela n\'est pas nécessaire.</string>
+    <string name="about_desc_notification_glance">Contrôlez automatiquement le mode Always-on en fonction de vos notifications. Quand un message ou une alerte est reçu d\'une application choisie, le mode Always-on va rester activé jusqu\'à ce que vous supprimiez cette notification, pour être sûr que vous ne ratez aucune information importante sans gaspiller de la batterie quand cela n\'est pas nécessaire.</string>
     <string name="about_desc_mono_audio">Combinez les deux canaux audios en mono.\n\nCela peut être utile quand vous utilisez un seul écouteur ou pour l\'aide à l\'accessibilité.</string>
     <string name="about_desc_flashlight_tile">Activez ou désactivez la lampe torche.\n\nUn appui long ouvre les contrôles d\'intensité en fonction de l\'implémentation matérielle que certains appareils peuvent manquer.</string>
     <string name="about_desc_stay_awake">Gardez l\'écran allumé pendant la charge.\n\nEmpêchez l\'écran de s\'éteindre tant que l\'appareil est connecté à une source d\'énergie, ce qui est pratique pour le débogage.</string>
-    <string name="about_desc_nfc">Activez ou désactivez le NFC.\n\nActivez ou désactiver rapidement le NFC pour les paiements et l\'appairage.</string>
-    <string name="about_desc_adaptive_brightness">Activez ou désactivez la luminosité adaptative.\n\nActivez ou désactivez l\'ajustement automatiquement de la luminosité de l\'écran en fonction de la lumière ambiante.</string>
+    <string name="about_desc_nfc">Activez ou désactivez le NFC.\n\nActivez ou désactivez rapidement le NFC pour les paiements et l\'appairage.</string>
+    <string name="about_desc_adaptive_brightness">Activez ou désactivez la luminosité adaptative.\n\nActivez ou désactivez l\'ajustement automatique de la luminosité de l\'écran en fonction de la lumière ambiante.</string>
     <string name="about_desc_private_dns">Activez ou désactivez le DNS Privé.\n\nChangez entre les modes désactivé, automatique et nom d\'hôte. </string>
-    <string name="about_desc_usb_debugging">Activez ou désactivez le débogage USB.\n\nActivez ou désactiver l\'accès au débogage ADB directement depuis les \"Réglages rapides\".</string>
+    <string name="about_desc_usb_debugging">Activez ou désactivez le débogage USB.\n\nActivez ou désactivez l\'accès au débogage ADB directement depuis les \"Réglages rapides\".</string>
     <string name="about_desc_color_picker">Lancez l\'outil Eye Dropper introduit dans Android 17 BETA 2 pour sélectionner les couleurs. </string>
     <string name="about_desc_charge_optimization">Optimisez la durée de vie de votre batterie en limitant sa charge ou en utilisant la recharge adaptative. Ceci est spécialement fait pour les appareils Pixel afin d\'assurer leur longévité et des cycles de charges sains. \n\nCrédits : TebbeUbben/ChargeQuickTile</string>
     <string name="action_download">Télécharger</string>
@@ -1096,7 +1096,7 @@
     <string name="label_keyboard_always_dark">Toujours le mode sombre</string>
     <string name="label_keyboard_pitch_black">Thème noir absolu</string>
     <string name="label_keyboard_clipboard_enabled">Historique du presse-papiers</string>
-    <string name="label_keyboard_long_press_symbols">Appui long pour les symbôles</string>
+    <string name="label_keyboard_long_press_symbols">Appui long pour les symboles</string>
     <string name="label_keyboard_accented_characters">Caractères accentués</string>
     <string-array name="keywords_selection">
         <item>liste</item>
@@ -1213,24 +1213,24 @@
     <string name="instruction_step_perms_2">1. Allez dans la page d\'informations de l\'application Essentials.</string>
     <string name="instruction_step_perms_3">2. Ouvrez le menu à 3 points en haut à droite et sélectionnez \"Autoriser les paramètres restreints\". Vous devrez peut-être vous authentifier avec la biométrie. Une fois fait, réessayez d\'accorder la permission.</string>
     <string name="instruction_section_shizuku_title">Shizuku</string>
-    <string name="instruction_section_shizuku_desc">Shziuku est un outil puissant qui permet aux applications d\'utiliser directement les APIs système directement avec ADB ou l\'accès racine (root). Il est requis pour des fonctionnalités comme le mode économie d\'énergie maps ou le gel d\'applis. Il aide également à donner certaines permissions comme WRITE_SECURE_SETTINGS. \n\nMais la version de Shizuku disponible sur le Play Store peut-être obsolète et sera probablement inutilisable sur les versions récentes d\'Android. Dans ce cas, merci d\'installer la dernière version depuis le GitHub officiel ou un fork mis à jour.</string>
+    <string name="instruction_section_shizuku_desc">Shizuku est un outil puissant qui permet aux applications d\'utiliser directement les API système avec ADB ou l\'accès racine (root). Il est requis pour des fonctionnalités comme le mode économie d\'énergie Maps ou le gel d\'applis. Il aide également à donner certaines permissions comme WRITE_SECURE_SETTINGS. \n\nMais la version de Shizuku disponible sur le Play Store est peut-être obsolète et sera probablement inutilisable sur les versions récentes d\'Android. Dans ce cas, merci d\'installer la dernière version depuis le GitHub officiel ou un fork mis à jour.</string>
     <string name="instruction_section_maps_title">Économie d\'énergie Maps</string>
     <string name="instruction_section_maps_desc">Cette fonctionnalité déclenche automatiquement le mode économie d\'énergie de Google Maps sur les appareils Android compatibles. Un membre de la communauté a découvert qu\'il reste utilisable en lançant l\'activité minMode avec les privilèges racine (root). \n\nDonc, je l\'ai automatisé avec Tasker pour le déclencher automatiquement quand l\'écran est éteint pendant une session de navigation et j\'ai pu faire la même chose en n\'utilisant que les permissions Shizuku. \n\nCette fonctionnalité s\'affiche par-dessus la navigation, vous verrez donc parfois un message indiquant que le mode paysage n\'est pas pris en charge. L\'application ne peut pas l\'éviter et vous pouvez l\'ignorer.</string>
     <string name="instruction_section_freeze_title">Qu\'est-ce que le gel ?</string>
     <string name="instruction_section_freeze_desc">Faites une pause et séparez-vous des applis qui vous distraient tout en économisant un peu d\'énergie en empêchant les applis de tourner en arrière-plan. Convient pour les applis rarement utilisées. \n\nNon recommandé pour les services de communication car ils ne vous enverront aucune notification à moins de les dégeler. \n\nIl est fortement recommandé de ne pas geler des applis systèmes car cela peut causer une instabilité du système. Procédez avec prudence, vous avez été avertis. \n\nInspiré par Hail &lt;3</string>
     <string name="instruction_section_security_title">Est-ce que le verrouillage d\'applis et la protection de l\'écran de verrouillage sont réellement sécurisés ?</string>
-    <string name="instruction_section_security_desc">Absolument pas. \n\nAucune appli tierce ne peut interférer à 100% avec le comportement normale d\'un appareil et le verrouillage d\'applis n\'est qu\'une superposition pour empêcher d\'interagir avec les applications. Il y a toujours des moyens de le contourner et ce n\'est pas un système parfait. \n\nDe même pour la fonctionnalité de protection de l\'écran de verrouillage qui détecte simplement une tentative d\'action avec les blocs de réglages réseau dans les réglages rapides et se superpose pour empêcher leur utilisation, ils sont toujours disponibles pour quiconque sur les appareils Pixels et si quelqu\'un souhaite réellement désactiver le réseau il le pourra, surtout avec un bloc de réglage du Mode Avion que cette appli ne peut bloquer. \n\nCes fonctionnalités sont expérimentales et ne devraient pas être considérées comme sûres. \n\nAlternatives sécurisées :\n - Verrouillage d\'applis : Le \"Dossier Sécurisé\" et \"Espace privé\" sur les Pixels et Samsung.\n - Empêcher l\'accès aux réseaux mobiles : Vérifiez que les paramètres de protection contre le vol ainsi que ceux de localisation hors-ligne/éteint soient activés sur l\'appareil. Vous devriez également envisager d\'installer Graphene OS pour une meilleure sécurité.</string>
+    <string name="instruction_section_security_desc">Absolument pas. \n\nAucune appli tierce ne peut interférer à 100% avec le comportement normal d\'un appareil et le verrouillage d\'applis n\'est qu\'une superposition pour empêcher d\'interagir avec les applications. Il y a toujours des moyens de le contourner et ce n\'est pas un système parfait. \n\nDe même pour la fonctionnalité de protection de l\'écran de verrouillage qui détecte simplement une tentative d\'action avec les blocs de réglages réseau dans les réglages rapides et se superpose pour empêcher leur utilisation, ils sont toujours disponibles pour quiconque sur les appareils Pixel et si quelqu\'un souhaite réellement désactiver le réseau il le pourra, surtout avec un bloc de réglage du Mode Avion que cette appli ne peut bloquer. \n\nCes fonctionnalités sont expérimentales et ne devraient pas être considérées comme sûres. \n\nAlternatives sécurisées :\n - Verrouillage d\'applis : Le \"Dossier Sécurisé\" et \"Espace privé\" sur les Pixels et Samsung.\n - Empêcher l\'accès aux réseaux mobiles : Vérifiez que les paramètres de protection contre le vol ainsi que ceux de localisation hors-ligne/éteint soient activés sur l\'appareil. Vous devriez également envisager d\'installer Graphene OS pour une meilleure sécurité.</string>
     <string name="instruction_section_battery_saver_title">How does Power and Battery settings work?</string>
     <string name="instruction_section_battery_saver_desc">These settings directly override Android\'s internal Battery Saver policy constants (specifically the global settings table property: battery_saver_constants).\n\nWhen Android activates battery saver mode, it reads these keys to determine which system features should be restricted (such as lowering screen brightness, disabling AOD, restricting GPS location access, or putting applications to sleep).\n\nIf you modify these values, your custom battery saver policy will take effect the next time Battery Saver is turned on. You can reset to defaults at any time using the button at the bottom of the screen. WRITE_SECURE_SETTINGS permission is required to write these system configurations.</string>
     <string name="about_desc_power_battery">Fine-tune Android\'s internal Battery Saver constants policy. Customize behavior such as brightness limit, location throttling, vibration toggle, background sync deferrals, and sensor states when battery saver is turned on.</string>
     <string name="instruction_section_lighting_title">Les notifications lumineuses ne marchent pas</string>
     <string name="instruction_section_lighting_desc">Cela dépend du constructeur. Certains comme OneUI n\'ont pas l\'air d\'autoriser les superpositions au-dessus du mode Always-on ce qui empêche les effets de lumière d\'être affichés. Dans ce cas, essayez l\'éclairage ambiant comme solution. </string>
     <string name="instruction_section_button_title">La réattribution de boutons ne marche pas quand l\'écran est éteint</string>
-    <string name="instruction_section_button_desc">Certains constructeurs limitent le service d\'accessibilité quand l\'écran est éteint mais peuvent toujours marcher si le mode Always-on est actif. \nDans ce cas, vous pouvez peut-être utiliser les boutons réattribués avec le mode Always-on allumé, mais pas lorsqu\'il est éteint. \n\nComme solution, vous devrez utiliser la permission Shizuku et activer \"Utiliser Shizuku ou l\'accès racine (root)\" dans les paramètres de réattributions de boutons de l\'application ce qui permet d\'identifier des saisies physiques.\nCe n\'est pas garanti que cela fonctionne sur tous les appareils et a besoin d\'être testé.\n\nEt même si elle st activée, la méthode Shizuku ne sera utilisée qu\'en cas de besoin. Autrement, le service d\'accessibilité sera utilisé.</string>
+    <string name="instruction_section_button_desc">Certains constructeurs limitent le service d\'accessibilité quand l\'écran est éteint mais peuvent toujours marcher si le mode Always-on est actif. \nDans ce cas, vous pouvez peut-être utiliser les boutons réattribués avec le mode Always-on allumé, mais pas lorsqu\'il est éteint. \n\nComme solution, vous devrez utiliser la permission Shizuku et activer \"Utiliser Shizuku ou l\'accès racine (root)\" dans les paramètres de réattributions de boutons de l\'application ce qui permet d\'identifier des saisies physiques.\nCe n\'est pas garanti que cela fonctionne sur tous les appareils et a besoin d\'être testé.\n\nEt même si elle est activée, la méthode Shizuku ne sera utilisée qu\'en cas de besoin. Autrement, le service d\'accessibilité sera utilisé.</string>
     <string name="instruction_section_flashlight_title">Le contrôle de la luminosité de la lampe-torche ne marche pas</string>
-    <string name="instruction_section_flashlight_desc">Seul un nombre limité d\'appareil a le support matériel et logiciel pour ajuster la luminosité de lampe-torche. \n\nLa version minimum est Android 13 (SDK 33). \nLe contrôle de la luminosité de la lampe-torche supporte uniquement HAL 3.8 ou ultérieur, donc parmis les appareils supportés, les plus récents (Par exemple, Pixel 6/7, Galaxy S23, etc...)\'\npolodarb/Flashlight-Tiramisu</string>
+    <string name="instruction_section_flashlight_desc">Seul un nombre limité d\'appareils a le support matériel et logiciel pour ajuster la luminosité de la lampe-torche. \n\nLa version minimum est Android 13 (SDK 33). \nLe contrôle de la luminosité de la lampe-torche supporte uniquement HAL 3.8 ou ultérieur, donc parmi les appareils pris en charge, les plus récents (Par exemple, Pixel 6/7, Galaxy S23, etc...)\'\npolodarb/Flashlight-Tiramisu</string>
     <string name="instruction_section_about_title">À quoi sert cette application ?</string>
-    <string name="instruction_section_about_desc">Bonne question, \n\nJ\'ai toujours voulu obtenir le plus possible de mes appareils et j\'ai toujours été un utilisateur root depuis que j\'ai obtenu mon premier appareil Project Treble. J\'ai adoré l\'application Takser qui est comme un Dieu pour les automatiser et utiliser toutes les APIs et fonctionnalités internes disponibles dans Android. \n\nDonc j\'ai réinstallé la version d\'origine d\'Android en bêta pour essayer de faire le plus de choses possibles avec les permissions qu\'on accorde aux utilisateurs. Et de même partager mes trouvailles. Donc avec mes connaissances de débutant en Kotlin Jetpack et avec de nombreuses recherches et d\'outils d\'assistance ainsi qu\'une superbe communauté, j\'ai construit une application tout-en-un qui contiendrait tout ce que je veux dans Android avec les permissions disponibles. Et voilà.\n\nLes demandes de nouvelles fonctionnalités sont acceptées, je les étudierai et je les implémenterai dans la mesure du possible et de mes compétences. De nos jours, qu\'est-ce qui est impossible ? :)\n\nPourquoi ne pas être sur le Play Store ?\nJe ne veux pas risquer le bannissement de mon compte développeur car l\'application demande l\'accès à des permissions très sensibles . Je comprends que certains peuvent se méfier d\'application externes qui pourraient être malicieuses.\nD\'ailleurs en parlant de ça, jetez un coup d\'oeil à mon autre appli AirSync si vous êtes un utilisateur Mac + Android.\n\nProfitez bien ! (っ◕‿◕)っ</string>
+    <string name="instruction_section_about_desc">Bonne question, \n\nJ\'ai toujours voulu obtenir le plus possible de mes appareils et j\'ai toujours été un utilisateur root depuis que j\'ai obtenu mon premier appareil Project Treble. J\'ai adoré l\'application Tasker qui est comme un Dieu pour l\'automatisation et l\'utilisation de toutes les API et fonctionnalités internes disponibles dans Android. \n\nDonc j\'ai réinstallé la version d\'origine d\'Android en bêta pour essayer de faire le plus de choses possibles avec les permissions qu\'on accorde aux utilisateurs. Et autant partager mes trouvailles. Donc avec mes connaissances de débutant en Kotlin Jetpack et avec de nombreuses recherches et d\'outils d\'assistance ainsi qu\'une superbe communauté, j\'ai construit une application tout-en-un qui contiendrait tout ce que je veux dans Android avec les permissions disponibles. Et voilà.\n\nLes demandes de nouvelles fonctionnalités sont acceptées, je les étudierai et je les implémenterai dans la mesure du possible et de mes compétences. De nos jours, qu\'est-ce qui est impossible ? :)\n\nPourquoi ne pas être sur le Play Store ?\nJe ne veux pas risquer le bannissement de mon compte développeur car l\'application demande l\'accès à des permissions très sensibles. Je comprends que certains puissent se méfier d\'applications externes qui pourraient être malveillantes.\nD\'ailleurs, en parlant de ça, jetez un coup d\'œil à mon autre appli AirSync si vous êtes un utilisateur Mac + Android.\n\nProfitez bien ! (っ◕‿◕)っ</string>
     <!-- Bug Reporting -->
     <string name="toast_bug_report_copied">Signalement copié dans le presse-papiers</string>
     <string name="bug_report_title">Signalement de bogue</string>
@@ -1351,7 +1351,7 @@
     <string name="action_refresh">Actualiser</string>
     <!-- Added Missing Group Strings -->
     <string name="feat_sound_modes_title">Bloc de changement de mode de sonnerie</string>
-    <string name="feat_sound_modes_desc">Bloc dans les Réglages rapide pour changer le mode de sonnerie</string>
+    <string name="feat_sound_modes_desc">Bloc des Réglages rapides pour changer le mode de sonnerie</string>
     <string name="search_sound_mode_show_slider_title">Afficher le curseur</string>
     <string name="search_sound_mode_show_slider_desc">Afficher le curseur du volume dans le bloc</string>
     <string name="search_sound_mode_behavior_title">Comportement du changement de mode</string>
@@ -1418,7 +1418,7 @@
     <string name="label_enable_firewall">Activation d\'un pare-feu</string>
     <string name="desc_enable_firewall">Active un pare-feu pour restreindre l\'utilisation du réseau en arrière-plan</string>
     <string name="label_enable_brightness_adjustment">Activer la réduction de luminosité </string>
-    <string name="desc_enable_brightness_adjustment">Accepter de baisser la limite de luminosité quand l\'economiseur est actif</string>
+    <string name="desc_enable_brightness_adjustment">Permettre d\'abaisser la limite de luminosité quand l\'économiseur est actif</string>
     <string name="label_adjust_brightness_factor">Ajustement de la luminosité</string>
     <string name="label_force_all_apps_standby">Veille Forcée </string>
     <string name="desc_force_all_apps_standby">Mettre toutes les apps en Mode Veille quand actif </string>
@@ -1426,7 +1426,7 @@
     <string name="desc_force_background_check">Applique des limites strictes pour les applications en arrière-plan</string>
     <string name="label_disable_optional_sensors">Désactiver les capteurs optionnels</string>
     <string name="desc_disable_optional_sensors">Désactive les capteurs gourmands en énergie tels que le gyroscope, le capteur de proximité etc...</string>
-    <string name="label_disable_aod">Désactive Always-on Display</string>
+    <string name="label_disable_aod">Désactiver l\'Always-on Display</string>
     <string name="desc_disable_aod">Désactive la fonction Always-on Display/Toujours Allumé</string>
     <string name="label_enable_quick_doze">Enable Quick Doze</string>
     <string name="desc_enable_quick_doze">Enter Doze sleep mode faster when the screen turns off.</string>
@@ -1559,7 +1559,7 @@
     <string name="search_refresh_rate_reset_title">Réinitialiser la fréquence de rafraîchissement</string>
     <string name="search_refresh_rate_reset_desc">Effacer le remplacement du taux de rafraîchissement personnalisé</string>
     <string name="feat_aod_force_turn_off_title">Forcer la désactivation du mode Always-on</string>
-    <string name="feat_aod_force_turn_off_desc">Forcer la désactivation du mode Always-On quand il n\'y a aucune notification. Cela requiert la permission d\'accessibilité.</string>
+    <string name="feat_aod_force_turn_off_desc">Forcer la désactivation du mode Always-on quand il n\'y a aucune notification. Cela requiert la permission d\'accessibilité.</string>
     <string name="feat_auto_accessibility_title">Accessibilité Auto</string>
     <string name="feat_auto_accessibility_desc">Accorde automatiquement la permission d\'accessibilité au lancement de l\'appli si elle est manquante en utilisant la permission WRITE_SECURE_SETTINGS.</string>
     <string name="label_help_guide">Aide et Guides</string>
@@ -1575,12 +1575,12 @@
     <string name="msg_no_apps_frozen">Aucune appli à geler sélectionnée</string>
     <string name="action_get_started">Démarrer</string>
     <string name="action_new_automation">Nouvelle automatisation</string>
-    <string name="action_add_repository">Ajout un dépôt</string>
+    <string name="action_add_repository">Ajouter un dépôt</string>
     <!-- Bug Report Enhancement -->
     <string name="bug_report_feedback_placeholder">Décrivez le problème ou donnez un retour…</string>
     <string name="bug_report_contact_email_label">E-mail de contact</string>
     <!-- Pixel Diagnostics -->
-    <string name="label_diagnostics">Diagnostiques</string>
+    <string name="label_diagnostics">Diagnostics</string>
     <string name="label_device_check">Vérification de l\'appareil</string>
     <string name="msg_flashbang">Soyez prêts à vous prendre un flashbang !</string>
     <string name="action_abort">Annuler</string>
@@ -1656,7 +1656,7 @@
     <string name="shut_up_select_apps_desc">Choisissez les applis auxquelles appliquer la logique \"Tais-toi !\"</string>
     <string name="shut_up_settings_title">Paramètres de \"Tais-toi !\"</string>
     <string name="shut_up_per_app_settings">Fonctionnalités de \"Tais-toi !\"</string>
-    <string name="shut_up_disable_dev_options">Désactionner les options pour les développeurs</string>
+    <string name="shut_up_disable_dev_options">Désactiver les options pour les développeurs</string>
     <string name="shut_up_disable_usb_debugging">Désactiver le débogage USB</string>
     <string name="shut_up_disable_wireless_debugging">Désactiver le débogage sans fil</string>
     <string name="shut_up_disable_accessibility">Désactiver les services d\'accessibilité</string>
@@ -1666,10 +1666,10 @@
     <string name="feat_pixel_searchbar_title">Remplacer la barre de recherche</string>
     <string name="feat_pixel_searchbar_desc">Remplacer la barre de recherche par défaut de Pixel Launcher.</string>
     <string name="pixel_searchbar_provider_warning">On some devices, recent changes by Google may have broken this feature. If Essentials is not listed as a search engine provider on your device, it will not be able to replace the searchbar.</string>
-    <string name="shut_up_toast_active">L\'appli s\'est faîte taire</string>
+    <string name="shut_up_toast_active">L\'appli a été réduite au silence</string>
     <string name="shut_up_add_qs_tile">Add a QS tile for common use</string>
     <string name="shut_up_tile_config_title">Quick settings tile</string>
-    <string name="shut_up_toast_restored">Fonctionnalitées Tais-toi retournées</string>
+    <string name="shut_up_toast_restored">Fonctionnalités de Tais-toi ! rétablies</string>
     <string name="shut_up_custom_settings">Custom settings</string>
     <string name="shut_up_custom_setting_add">Add setting</string>
     <string name="shut_up_custom_setting_launch">On launch</string>
@@ -1732,10 +1732,7 @@
     <string name="pixel_searchbar_style_date">Date</string>
     <string name="pixel_searchbar_background_pill_title">Background pill</string>
     <string name="pixel_searchbar_background_pill_desc">Show the date inside a container</string>
-    <string name="about_desc_pixel_searchbar">Remplace la barre de recherche par défaut du launcher Pixel. Tu peux customiser le contenu pour y afficher rien du tout, ou la date actuelle.
-
-Note que en activant ça peut casser les widgets At a Glance du launcher (Comme les widgets de sports et finances.) et que ce paramètre peut nécessiter à être appliqué plusieurs fois pour prendre effet.
-</string>
+    <string name="about_desc_pixel_searchbar">Remplacez la barre de recherche par défaut du Pixel Launcher sur votre écran d\'accueil. Vous pouvez choisir de n\'y rien afficher (Vide) ou d\'y mettre la date du jour. \n\nCette option peut perturber les widgets « En un coup d\'œil » du Pixel Launcher (sports et finance, par exemple). \n\nIl faut parfois l\'appliquer plusieurs fois pour qu\'elle prenne effet.</string>
     <string name="label_replace_with">Replace with</string>
     <string name="pixel_searchbar_tap_action_title">Configure tap action</string>
     <string name="pixel_searchbar_tap_action_desc">Set up actions to trigger in DIY automations when tapped</string>
