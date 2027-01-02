@@ -4331,4 +4331,9 @@
     <string name="genai_saved_disabled">سيتم حفظها متوقفة إلى أن تمنح: %1$s</string>
     <string name="default_launcher_shortcuts_title">اختصارات التطبيق</string>
     <string name="default_launcher_shortcut_label">التبديل إلى %1$s</string>
+    <string name="duo_section_island">الجزيرة</string>
+    <string name="duo_section_colors">الألوان</string>
+    <string name="duo_section_battery_colors">ألوان البطارية</string>
+    <string name="duo_section_size">الحجم</string>
+    <string name="duo_section_outline">المخطط والظل</string>
 </resources>

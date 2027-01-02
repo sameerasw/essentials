@@ -2316,4 +2316,9 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="default_launcher_shortcuts_title">Skróty aplikacji</string>
     <string name="default_launcher_shortcut_label">Przełącz na %1$s</string>
     <string name="island_sound_mode_only_modes_title">Pokazuj tylko tryby</string>
+    <string name="duo_section_island">Wyspa</string>
+    <string name="duo_section_colors">Kolory</string>
+    <string name="duo_section_battery_colors">Kolory baterii</string>
+    <string name="duo_section_size">Rozmiar</string>
+    <string name="duo_section_outline">Obrys i cień</string>
 </resources>

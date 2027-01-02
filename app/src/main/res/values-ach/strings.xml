@@ -2057,4 +2057,9 @@
     <string name="default_launcher_shortcuts_title">App shortcuts</string>
     <string name="default_launcher_shortcut_label">Switch to %1$s</string>
     <string name="island_sound_mode_only_modes_title">Only show modes</string>
+    <string name="duo_section_island">Island</string>
+    <string name="duo_section_colors">Colors</string>
+    <string name="duo_section_battery_colors">Battery colors</string>
+    <string name="duo_section_size">Size</string>
+    <string name="duo_section_outline">Outline and shadow</string>
 </resources>

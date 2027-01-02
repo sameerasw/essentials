@@ -2353,4 +2353,9 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="default_launcher_shortcuts_title">Raccourcis d’application</string>
     <string name="default_launcher_shortcut_label">Passer à %1$s</string>
     <string name="island_sound_mode_only_modes_title">Afficher uniquement les modes</string>
+    <string name="duo_section_island">Île</string>
+    <string name="duo_section_colors">Couleurs</string>
+    <string name="duo_section_battery_colors">Couleurs de la batterie</string>
+    <string name="duo_section_size">Taille</string>
+    <string name="duo_section_outline">Contour et ombre</string>
 </resources>

@@ -2733,4 +2733,9 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="genai_saved_disabled">Será salva desativada até você conceder: %1$s</string>
     <string name="default_launcher_shortcuts_title">Atalhos do app</string>
     <string name="default_launcher_shortcut_label">Mudar para %1$s</string>
+    <string name="duo_section_island">Ilha</string>
+    <string name="duo_section_colors">Cores</string>
+    <string name="duo_section_battery_colors">Cores da bateria</string>
+    <string name="duo_section_size">Tamanho</string>
+    <string name="duo_section_outline">Contorno e sombra</string>
 </resources>

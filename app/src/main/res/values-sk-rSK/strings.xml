@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">Skratky aplikácie</string>
     <string name="default_launcher_shortcut_label">Prepnúť na %1$s</string>
     <string name="island_sound_mode_only_modes_title">Zobrazovať iba režimy</string>
+    <string name="duo_section_island">Ostrov</string>
+    <string name="duo_section_colors">Farby</string>
+    <string name="duo_section_battery_colors">Farby batérie</string>
+    <string name="duo_section_size">Veľkosť</string>
+    <string name="duo_section_outline">Obrys a tieň</string>
 </resources>

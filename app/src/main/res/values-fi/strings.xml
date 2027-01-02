@@ -2057,4 +2057,9 @@
     <string name="default_launcher_shortcuts_title">Sovelluksen pikakuvakkeet</string>
     <string name="default_launcher_shortcut_label">Vaihda: %1$s</string>
     <string name="island_sound_mode_only_modes_title">Näytä vain tilat</string>
+    <string name="duo_section_island">Saareke</string>
+    <string name="duo_section_colors">Värit</string>
+    <string name="duo_section_battery_colors">Akun värit</string>
+    <string name="duo_section_size">Koko</string>
+    <string name="duo_section_outline">Ääriviiva ja varjo</string>
 </resources>

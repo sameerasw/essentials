@@ -2920,4 +2920,9 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="genai_saved_disabled">Sẽ được lưu ở trạng thái tắt cho đến khi bạn cấp: %1$s</string>
     <string name="default_launcher_shortcuts_title">Lối tắt ứng dụng</string>
     <string name="default_launcher_shortcut_label">Chuyển sang %1$s</string>
+    <string name="duo_section_island">Đảo</string>
+    <string name="duo_section_colors">Màu sắc</string>
+    <string name="duo_section_battery_colors">Màu pin</string>
+    <string name="duo_section_size">Kích thước</string>
+    <string name="duo_section_outline">Viền và bóng</string>
 </resources>

@@ -2938,4 +2938,9 @@ Dadurch kann Essentials Shizuku bei Bedarf in Funktionen wie „Shut-Up“ autom
     <string name="genai_saved_disabled">Wird deaktiviert gespeichert, bis du Folgendes erlaubst: %1$s</string>
     <string name="default_launcher_shortcuts_title">App-Verknüpfungen</string>
     <string name="default_launcher_shortcut_label">Zu %1$s wechseln</string>
+    <string name="duo_section_island">Insel</string>
+    <string name="duo_section_colors">Farben</string>
+    <string name="duo_section_battery_colors">Akkufarben</string>
+    <string name="duo_section_size">Größe</string>
+    <string name="duo_section_outline">Umriss und Schatten</string>
 </resources>

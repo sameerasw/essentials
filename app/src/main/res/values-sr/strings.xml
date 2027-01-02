@@ -2057,4 +2057,9 @@
     <string name="default_launcher_shortcuts_title">Пречице апликације</string>
     <string name="default_launcher_shortcut_label">Пребаци на %1$s</string>
     <string name="island_sound_mode_only_modes_title">Прикажи само режиме</string>
+    <string name="duo_section_island">Острво</string>
+    <string name="duo_section_colors">Боје</string>
+    <string name="duo_section_battery_colors">Боје батерије</string>
+    <string name="duo_section_size">Величина</string>
+    <string name="duo_section_outline">Контура и сенка</string>
 </resources>

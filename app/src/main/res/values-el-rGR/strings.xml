@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">Συντομεύσεις εφαρμογής</string>
     <string name="default_launcher_shortcut_label">Εναλλαγή σε %1$s</string>
     <string name="island_sound_mode_only_modes_title">Εμφάνιση μόνο λειτουργιών</string>
+    <string name="duo_section_island">Νησίδα</string>
+    <string name="duo_section_colors">Χρώματα</string>
+    <string name="duo_section_battery_colors">Χρώματα μπαταρίας</string>
+    <string name="duo_section_size">Μέγεθος</string>
+    <string name="duo_section_outline">Περίγραμμα και σκιά</string>
 </resources>

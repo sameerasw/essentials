@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">קיצורי דרך של האפליקציה</string>
     <string name="default_launcher_shortcut_label">מעבר אל %1$s</string>
     <string name="island_sound_mode_only_modes_title">הצגת מצבים בלבד</string>
+    <string name="duo_section_island">אי</string>
+    <string name="duo_section_colors">צבעים</string>
+    <string name="duo_section_battery_colors">צבעי סוללה</string>
+    <string name="duo_section_size">גודל</string>
+    <string name="duo_section_outline">קו מתאר וצל</string>
 </resources>

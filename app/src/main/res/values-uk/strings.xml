@@ -2121,4 +2121,9 @@
     <string name="default_launcher_shortcuts_title">Ярлики застосунку</string>
     <string name="default_launcher_shortcut_label">Перемкнути на %1$s</string>
     <string name="island_sound_mode_only_modes_title">Показувати лише режими</string>
+    <string name="duo_section_island">Острівець</string>
+    <string name="duo_section_colors">Кольори</string>
+    <string name="duo_section_battery_colors">Кольори акумулятора</string>
+    <string name="duo_section_size">Розмір</string>
+    <string name="duo_section_outline">Контур і тінь</string>
 </resources>

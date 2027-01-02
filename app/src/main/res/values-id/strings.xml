@@ -967,4 +967,9 @@ Lihat status baterai headphone Bluetooth, jam tangan, dan aksesori lainnya di sa
     <string name="default_launcher_shortcuts_title">Pintasan aplikasi</string>
     <string name="default_launcher_shortcut_label">Beralih ke %1$s</string>
     <string name="island_sound_mode_only_modes_title">Hanya tampilkan mode</string>
+    <string name="duo_section_island">Island</string>
+    <string name="duo_section_colors">Warna</string>
+    <string name="duo_section_battery_colors">Warna baterai</string>
+    <string name="duo_section_size">Ukuran</string>
+    <string name="duo_section_outline">Garis luar dan bayangan</string>
 </resources>

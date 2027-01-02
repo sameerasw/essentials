@@ -2186,4 +2186,9 @@
     <string name="default_launcher_shortcuts_title">Appsnarveier</string>
     <string name="default_launcher_shortcut_label">Bytt til %1$s</string>
     <string name="island_sound_mode_only_modes_title">Vis bare moduser</string>
+    <string name="duo_section_island">Øy</string>
+    <string name="duo_section_colors">Farger</string>
+    <string name="duo_section_battery_colors">Batterifarger</string>
+    <string name="duo_section_size">Størrelse</string>
+    <string name="duo_section_outline">Omriss og skygge</string>
 </resources>

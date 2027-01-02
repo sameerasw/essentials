@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">ஆப்ஸ் குறுக்குவழிகள்</string>
     <string name="default_launcher_shortcut_label">%1$s க்கு மாறு</string>
     <string name="island_sound_mode_only_modes_title">பயன்முறைகளை மட்டும் காட்டு</string>
+    <string name="duo_section_island">ஐலண்ட்</string>
+    <string name="duo_section_colors">நிறங்கள்</string>
+    <string name="duo_section_battery_colors">பேட்டரி நிறங்கள்</string>
+    <string name="duo_section_size">அளவு</string>
+    <string name="duo_section_outline">வெளிக்கோடு மற்றும் நிழல்</string>
 </resources>

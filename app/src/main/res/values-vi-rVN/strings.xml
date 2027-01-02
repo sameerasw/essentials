@@ -2406,4 +2406,9 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="default_launcher_shortcuts_title">Lối tắt ứng dụng</string>
     <string name="default_launcher_shortcut_label">Chuyển sang %1$s</string>
     <string name="island_sound_mode_only_modes_title">Chỉ hiện chế độ</string>
+    <string name="duo_section_island">Đảo</string>
+    <string name="duo_section_colors">Màu sắc</string>
+    <string name="duo_section_battery_colors">Màu pin</string>
+    <string name="duo_section_size">Kích thước</string>
+    <string name="duo_section_outline">Viền và bóng</string>
 </resources>

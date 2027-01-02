@@ -2817,4 +2817,9 @@ Los niveles solo pueden bajar desde el volumen normal, nunca por encima de él. 
     <string name="genai_saved_disabled">Se guardará desactivada hasta que concedas: %1$s</string>
     <string name="default_launcher_shortcuts_title">Accesos directos de la app</string>
     <string name="default_launcher_shortcut_label">Cambiar a %1$s</string>
+    <string name="duo_section_island">Isla</string>
+    <string name="duo_section_colors">Colores</string>
+    <string name="duo_section_battery_colors">Colores de batería</string>
+    <string name="duo_section_size">Tamaño</string>
+    <string name="duo_section_outline">Contorno y sombra</string>
 </resources>

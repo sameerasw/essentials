@@ -2618,4 +2618,9 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="genai_saved_disabled">授予以下权限前将以关闭状态保存：%1$s</string>
     <string name="default_launcher_shortcuts_title">应用快捷方式</string>
     <string name="default_launcher_shortcut_label">切换到 %1$s</string>
+    <string name="duo_section_island">灵动岛</string>
+    <string name="duo_section_colors">颜色</string>
+    <string name="duo_section_battery_colors">电池颜色</string>
+    <string name="duo_section_size">大小</string>
+    <string name="duo_section_outline">轮廓与阴影</string>
 </resources>

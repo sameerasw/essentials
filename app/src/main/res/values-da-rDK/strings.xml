@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">Appgenveje</string>
     <string name="default_launcher_shortcut_label">Skift til %1$s</string>
     <string name="island_sound_mode_only_modes_title">Vis kun tilstande</string>
+    <string name="duo_section_island">Ø</string>
+    <string name="duo_section_colors">Farver</string>
+    <string name="duo_section_battery_colors">Batterifarver</string>
+    <string name="duo_section_size">Størrelse</string>
+    <string name="duo_section_outline">Omrids og skygge</string>
 </resources>

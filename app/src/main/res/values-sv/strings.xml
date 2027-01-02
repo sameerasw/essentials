@@ -2086,4 +2086,9 @@
     <string name="default_launcher_shortcuts_title">Appgenvägar</string>
     <string name="default_launcher_shortcut_label">Byt till %1$s</string>
     <string name="island_sound_mode_only_modes_title">Visa bara lägen</string>
+    <string name="duo_section_island">Ö</string>
+    <string name="duo_section_colors">Färger</string>
+    <string name="duo_section_battery_colors">Batterifärger</string>
+    <string name="duo_section_size">Storlek</string>
+    <string name="duo_section_outline">Kontur och skugga</string>
 </resources>

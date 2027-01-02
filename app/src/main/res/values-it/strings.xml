@@ -2385,4 +2385,9 @@
     <string name="default_launcher_shortcuts_title">Scorciatoie app</string>
     <string name="default_launcher_shortcut_label">Passa a %1$s</string>
     <string name="island_sound_mode_only_modes_title">Mostra solo le modalità</string>
+    <string name="duo_section_island">Isola</string>
+    <string name="duo_section_colors">Colori</string>
+    <string name="duo_section_battery_colors">Colori della batteria</string>
+    <string name="duo_section_size">Dimensioni</string>
+    <string name="duo_section_outline">Contorno e ombra</string>
 </resources>

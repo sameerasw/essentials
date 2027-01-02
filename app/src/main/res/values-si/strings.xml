@@ -2074,4 +2074,9 @@
     <string name="default_launcher_shortcuts_title">යෙදුම් කෙටිමං</string>
     <string name="default_launcher_shortcut_label">%1$s වෙත මාරු වන්න</string>
     <string name="island_sound_mode_only_modes_title">ආකාර පමණක් පෙන්වන්න</string>
+    <string name="duo_section_island">දූපත</string>
+    <string name="duo_section_colors">වර්ණ</string>
+    <string name="duo_section_battery_colors">බැටරි වර්ණ</string>
+    <string name="duo_section_size">ප්‍රමාණය</string>
+    <string name="duo_section_outline">දළ සටහන සහ සෙවනැල්ල</string>
 </resources>

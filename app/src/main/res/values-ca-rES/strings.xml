@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">Dreceres d’aplicació</string>
     <string name="default_launcher_shortcut_label">Canvia a %1$s</string>
     <string name="island_sound_mode_only_modes_title">Mostra només els modes</string>
+    <string name="duo_section_island">Illa</string>
+    <string name="duo_section_colors">Colors</string>
+    <string name="duo_section_battery_colors">Colors de la bateria</string>
+    <string name="duo_section_size">Mida</string>
+    <string name="duo_section_outline">Contorn i ombra</string>
 </resources>

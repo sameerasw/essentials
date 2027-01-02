@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">ऐप शॉर्टकट</string>
     <string name="default_launcher_shortcut_label">%1$s पर स्विच करें</string>
     <string name="island_sound_mode_only_modes_title">केवल मोड दिखाएँ</string>
+    <string name="duo_section_island">आइलैंड</string>
+    <string name="duo_section_colors">रंग</string>
+    <string name="duo_section_battery_colors">बैटरी के रंग</string>
+    <string name="duo_section_size">आकार</string>
+    <string name="duo_section_outline">आउटलाइन और छाया</string>
 </resources>

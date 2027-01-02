@@ -2057,4 +2057,9 @@
     <string name="default_launcher_shortcuts_title">Toepassingkortpaaie</string>
     <string name="default_launcher_shortcut_label">Skakel oor na %1$s</string>
     <string name="island_sound_mode_only_modes_title">Wys slegs modusse</string>
+    <string name="duo_section_island">Eiland</string>
+    <string name="duo_section_colors">Kleure</string>
+    <string name="duo_section_battery_colors">Batterykleure</string>
+    <string name="duo_section_size">Grootte</string>
+    <string name="duo_section_outline">Buitelyn en skaduwee</string>
 </resources>

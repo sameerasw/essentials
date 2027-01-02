@@ -2350,4 +2350,9 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="default_launcher_shortcuts_title">Accesos directos de la app</string>
     <string name="default_launcher_shortcut_label">Cambiar a %1$s</string>
     <string name="island_sound_mode_only_modes_title">Mostrar solo modos</string>
+    <string name="duo_section_island">Isla</string>
+    <string name="duo_section_colors">Colores</string>
+    <string name="duo_section_battery_colors">Colores de batería</string>
+    <string name="duo_section_size">Tamaño</string>
+    <string name="duo_section_outline">Contorno y sombra</string>
 </resources>

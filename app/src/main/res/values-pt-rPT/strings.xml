@@ -2332,4 +2332,9 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="default_launcher_shortcuts_title">Atalhos da aplicação</string>
     <string name="default_launcher_shortcut_label">Mudar para %1$s</string>
     <string name="island_sound_mode_only_modes_title">Mostrar apenas modos</string>
+    <string name="duo_section_island">Ilha</string>
+    <string name="duo_section_colors">Cores</string>
+    <string name="duo_section_battery_colors">Cores da bateria</string>
+    <string name="duo_section_size">Tamanho</string>
+    <string name="duo_section_outline">Contorno e sombra</string>
 </resources>

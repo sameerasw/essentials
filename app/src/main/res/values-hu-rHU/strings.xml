@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">Alkalmazás-parancsikonok</string>
     <string name="default_launcher_shortcut_label">Váltás erre: %1$s</string>
     <string name="island_sound_mode_only_modes_title">Csak a módok megjelenítése</string>
+    <string name="duo_section_island">Sziget</string>
+    <string name="duo_section_colors">Színek</string>
+    <string name="duo_section_battery_colors">Akkumulátorszínek</string>
+    <string name="duo_section_size">Méret</string>
+    <string name="duo_section_outline">Körvonal és árnyék</string>
 </resources>

@@ -2409,4 +2409,9 @@ Duoと組み合わせることで、単一の統合カメラエリアとして�
     <string name="default_launcher_shortcuts_title">アプリのショートカット</string>
     <string name="default_launcher_shortcut_label">%1$sに切り替え</string>
     <string name="island_sound_mode_only_modes_title">モードのみ表示</string>
+    <string name="duo_section_island">アイランド</string>
+    <string name="duo_section_colors">色</string>
+    <string name="duo_section_battery_colors">バッテリーの色</string>
+    <string name="duo_section_size">サイズ</string>
+    <string name="duo_section_outline">アウトラインと影</string>
 </resources>

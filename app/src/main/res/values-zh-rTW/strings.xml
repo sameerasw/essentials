@@ -2097,4 +2097,9 @@
     <string name="default_launcher_shortcuts_title">應用程式捷徑</string>
     <string name="default_launcher_shortcut_label">切換至 %1$s</string>
     <string name="island_sound_mode_only_modes_title">僅顯示模式</string>
+    <string name="duo_section_island">動態島</string>
+    <string name="duo_section_colors">顏色</string>
+    <string name="duo_section_battery_colors">電池顏色</string>
+    <string name="duo_section_size">大小</string>
+    <string name="duo_section_outline">輪廓與陰影</string>
 </resources>

@@ -2308,4 +2308,9 @@
     <string name="default_launcher_shortcuts_title">Comenzi rapide ale aplicației</string>
     <string name="default_launcher_shortcut_label">Comută la %1$s</string>
     <string name="island_sound_mode_only_modes_title">Afișează doar modurile</string>
+    <string name="duo_section_island">Insulă</string>
+    <string name="duo_section_colors">Culori</string>
+    <string name="duo_section_battery_colors">Culorile bateriei</string>
+    <string name="duo_section_size">Dimensiune</string>
+    <string name="duo_section_outline">Contur și umbră</string>
 </resources>
