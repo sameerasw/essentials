@@ -19,6 +19,7 @@ import com.sameerasw.island.ui.features.display.ISLAND_MEDIA_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_NOTIFICATIONS_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_NOTCH_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_STATUSBAR_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_SUB_PAGE_IDS
 import com.sameerasw.island.ui.features.display.ISLAND_VISUALS_FEATURE_ID
@@ -980,6 +981,52 @@ object FeatureRegistry {
                     context: Context,
                     enabled: Boolean,
                 ) = viewModel.setIslandEnabled(enabled)
+            },
+            object : Feature(
+                id = ISLAND_STATUSBAR_FEATURE_ID,
+                title = R.string.island_section_custom_statusbar,
+                iconRes = R.drawable.rounded_signal_cellular_alt_24,
+                category = R.string.cat_interface,
+                description = R.string.island_section_custom_statusbar,
+                showToggle = false,
+                parentFeatureId = "Island",
+                isVisibleInMain = false,
+                searchableSettings =
+                    listOf(
+                        SearchSetting(
+                            R.string.island_replicate_statusbar_title,
+                            R.string.island_section_custom_statusbar,
+                            "island_statusbar_replicate",
+                        ),
+                        SearchSetting(
+                            R.string.island_replicate_time_placement_title,
+                            R.string.island_section_custom_statusbar,
+                            "island_statusbar_replicate_time_side",
+                        ),
+                        SearchSetting(
+                            R.string.island_replicate_theme_title,
+                            R.string.island_section_custom_statusbar,
+                            "island_statusbar_replicate_theme",
+                        ),
+                        SearchSetting(
+                            R.string.island_replicate_items_title,
+                            R.string.island_section_custom_statusbar,
+                            "island_statusbar_replicate_items",
+                        ),
+                        SearchSetting(
+                            R.string.island_replicate_push_ends_title,
+                            R.string.island_section_custom_statusbar,
+                            "island_statusbar_replicate_push_ends",
+                        ),
+                    ),
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = true
+
+                override fun onToggle(
+                    viewModel: MainViewModel,
+                    context: Context,
+                    enabled: Boolean,
+                ) {}
             },
             object : Feature(
                 id = ISLAND_PLACEMENT_FEATURE_ID,

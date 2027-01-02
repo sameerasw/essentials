@@ -2355,6 +2355,12 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_provider_chip_title">Шағын белгі түрінде көрсету</string>
     <string name="island_tap_to_open_expanded_title">Кеңейтілген күйде түртіп ашу</string>
     <string name="island_statusbar_aware_width_title">Енін күй жолағына бейімдеу</string>
+    <string name="island_section_custom_statusbar">Custom statusbar</string>
+    <string name="island_replicate_statusbar_title">Replicate statusbar</string>
+    <string name="island_replicate_time_placement_title">Time placement</string>
+    <string name="island_replicate_theme_title">Statusbar theme</string>
+    <string name="island_replicate_items_title">Statusbar items</string>
+    <string name="island_replicate_push_ends_title">Push items towards the ends</string>
     <string name="debug_ui_margin_overlay_title">Интерфейс жиектерін жөндеу қабаты</string>
     <string name="island_statusbar_ignore_notifications_title">Хабарландыруларды елемеу</string>
     <string name="island_neural_expressive_title">Кеңейтілген аралдың Neural Expressive анимациялары</string>

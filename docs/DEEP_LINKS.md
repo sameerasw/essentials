@@ -345,6 +345,15 @@ Every link also works as `essentials://open/...` in place of `https://sameerasw.
 - `https://sameerasw.com/essentials/open/island-secondary-bubbles/island_secondary_bubbles_count`
 - `https://sameerasw.com/essentials/open/island-secondary-bubbles/island_move_live_activities`
 
+### Island statusbar
+
+- `https://sameerasw.com/essentials/open/island-statusbar`
+- `https://sameerasw.com/essentials/open/island-statusbar/island_statusbar_replicate`
+- `https://sameerasw.com/essentials/open/island-statusbar/island_statusbar_replicate_time_side`
+- `https://sameerasw.com/essentials/open/island-statusbar/island_statusbar_replicate_theme`
+- `https://sameerasw.com/essentials/open/island-statusbar/island_statusbar_replicate_items`
+- `https://sameerasw.com/essentials/open/island-statusbar/island_statusbar_replicate_push_ends`
+
 ### Island visuals
 
 - `https://sameerasw.com/essentials/open/island-visuals`
