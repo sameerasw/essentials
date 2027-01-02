@@ -3384,4 +3384,5 @@
     <string name="duo_section_battery_colors">Цвета батареи</string>
     <string name="duo_section_size">Размер</string>
     <string name="duo_section_outline">Контур и тень</string>
+    <string name="duo_theme_title">Ожидаемая тема системы</string>
 </resources>

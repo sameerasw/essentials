@@ -2902,4 +2902,5 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="duo_section_battery_colors">Pil renkleri</string>
     <string name="duo_section_size">Boyut</string>
     <string name="duo_section_outline">Dış çizgi ve gölge</string>
+    <string name="duo_theme_title">Beklenen sistem teması</string>
 </resources>

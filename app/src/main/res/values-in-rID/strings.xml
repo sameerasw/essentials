@@ -2686,4 +2686,5 @@ Izin aksesibilitas diperlukan untuk menampilkan overlay, dan izin penyimpanan di
     <string name="duo_section_battery_colors">Warna baterai</string>
     <string name="duo_section_size">Ukuran</string>
     <string name="duo_section_outline">Garis luar dan bayangan</string>
+    <string name="duo_theme_title">Tema sistem yang diharapkan</string>
 </resources>

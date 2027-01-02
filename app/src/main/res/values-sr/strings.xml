@@ -2062,4 +2062,5 @@
     <string name="duo_section_battery_colors">Боје батерије</string>
     <string name="duo_section_size">Величина</string>
     <string name="duo_section_outline">Контура и сенка</string>
+    <string name="duo_theme_title">Очекивана тема система</string>
 </resources>

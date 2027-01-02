@@ -4551,4 +4551,5 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="duo_section_battery_colors">Батарея түстері</string>
     <string name="duo_section_size">Өлшем</string>
     <string name="duo_section_outline">Контур мен көлеңке</string>
+    <string name="duo_theme_title">Күтілетін жүйе тақырыбы</string>
 </resources>

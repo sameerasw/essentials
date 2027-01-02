@@ -2313,4 +2313,5 @@
     <string name="duo_section_battery_colors">배터리 색상</string>
     <string name="duo_section_size">크기</string>
     <string name="duo_section_outline">윤곽선 및 그림자</string>
+    <string name="duo_theme_title">예상 시스템 테마</string>
 </resources>

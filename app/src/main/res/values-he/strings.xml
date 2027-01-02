@@ -2062,4 +2062,5 @@
     <string name="duo_section_battery_colors">צבעי סוללה</string>
     <string name="duo_section_size">גודל</string>
     <string name="duo_section_outline">קו מתאר וצל</string>
+    <string name="duo_theme_title">ערכת נושא צפויה של המערכת</string>
 </resources>

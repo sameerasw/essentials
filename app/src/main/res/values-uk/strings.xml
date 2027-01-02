@@ -2126,4 +2126,5 @@
     <string name="duo_section_battery_colors">Кольори акумулятора</string>
     <string name="duo_section_size">Розмір</string>
     <string name="duo_section_outline">Контур і тінь</string>
+    <string name="duo_theme_title">Очікувана тема системи</string>
 </resources>

@@ -2925,4 +2925,5 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="duo_section_battery_colors">Màu pin</string>
     <string name="duo_section_size">Kích thước</string>
     <string name="duo_section_outline">Viền và bóng</string>
+    <string name="duo_theme_title">Giao diện hệ thống dự kiến</string>
 </resources>

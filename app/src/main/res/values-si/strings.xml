@@ -2079,4 +2079,5 @@
     <string name="duo_section_battery_colors">බැටරි වර්ණ</string>
     <string name="duo_section_size">ප්‍රමාණය</string>
     <string name="duo_section_outline">දළ සටහන සහ සෙවනැල්ල</string>
+    <string name="duo_theme_title">අපේක්ෂිත පද්ධති තේමාව</string>
 </resources>

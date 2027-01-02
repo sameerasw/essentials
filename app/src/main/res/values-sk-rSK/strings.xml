@@ -2313,4 +2313,5 @@
     <string name="duo_section_battery_colors">Farby batérie</string>
     <string name="duo_section_size">Veľkosť</string>
     <string name="duo_section_outline">Obrys a tieň</string>
+    <string name="duo_theme_title">Očakávaný motív systému</string>
 </resources>

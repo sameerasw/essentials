@@ -2738,4 +2738,5 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="duo_section_battery_colors">Cores da bateria</string>
     <string name="duo_section_size">Tamanho</string>
     <string name="duo_section_outline">Contorno e sombra</string>
+    <string name="duo_theme_title">Tema do sistema esperado</string>
 </resources>

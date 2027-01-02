@@ -2062,4 +2062,5 @@
     <string name="duo_section_battery_colors">Akun värit</string>
     <string name="duo_section_size">Koko</string>
     <string name="duo_section_outline">Ääriviiva ja varjo</string>
+    <string name="duo_theme_title">Odotettu järjestelmän teema</string>
 </resources>

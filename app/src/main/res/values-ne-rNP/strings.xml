@@ -2314,4 +2314,5 @@
     <string name="duo_section_battery_colors">ब्याट्रीका रङहरू</string>
     <string name="duo_section_size">आकार</string>
     <string name="duo_section_outline">आउटलाइन र छाया</string>
+    <string name="duo_theme_title">अपेक्षित प्रणाली थिम</string>
 </resources>

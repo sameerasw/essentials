@@ -2313,4 +2313,5 @@
     <string name="duo_section_battery_colors">பேட்டரி நிறங்கள்</string>
     <string name="duo_section_size">அளவு</string>
     <string name="duo_section_outline">வெளிக்கோடு மற்றும் நிழல்</string>
+    <string name="duo_theme_title">எதிர்பார்க்கும் சிஸ்டம் தீம்</string>
 </resources>

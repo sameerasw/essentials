@@ -2412,4 +2412,5 @@
     <string name="duo_section_battery_colors">Batterijkleuren</string>
     <string name="duo_section_size">Grootte</string>
     <string name="duo_section_outline">Omtrek en schaduw</string>
+    <string name="duo_theme_title">Verwacht systeemthema</string>
 </resources>

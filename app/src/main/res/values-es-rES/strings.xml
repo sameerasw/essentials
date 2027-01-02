@@ -2355,4 +2355,5 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="duo_section_battery_colors">Colores de batería</string>
     <string name="duo_section_size">Tamaño</string>
     <string name="duo_section_outline">Contorno y sombra</string>
+    <string name="duo_theme_title">Tema del sistema esperado</string>
 </resources>

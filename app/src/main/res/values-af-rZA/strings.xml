@@ -2313,4 +2313,5 @@
     <string name="duo_section_battery_colors">Batterykleure</string>
     <string name="duo_section_size">Grootte</string>
     <string name="duo_section_outline">Buitelyn en skaduwee</string>
+    <string name="duo_theme_title">Verwagte stelseltema</string>
 </resources>

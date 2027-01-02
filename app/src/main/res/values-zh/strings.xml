@@ -2623,4 +2623,5 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="duo_section_battery_colors">电池颜色</string>
     <string name="duo_section_size">大小</string>
     <string name="duo_section_outline">轮廓与阴影</string>
+    <string name="duo_theme_title">预期系统主题</string>
 </resources>

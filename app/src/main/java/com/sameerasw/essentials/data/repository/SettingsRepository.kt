@@ -615,6 +615,10 @@ class SettingsRepository(
         const val KEY_DUO_OUTLINE_THICKNESS = "duo_outline_thickness"
         const val KEY_DUO_OUTLINE_OPACITY = "duo_outline_opacity"
         const val KEY_DUO_SHADOW = "duo_shadow"
+        const val KEY_DUO_THEME = "duo_theme"
+        const val DUO_THEME_AUTO = "auto"
+        const val DUO_THEME_LIGHT = "light"
+        const val DUO_THEME_DARK = "dark"
         const val KEY_DUO_OUTLINE_COLOR_MODE = "duo_outline_color_mode"
         const val DUO_OUTLINE_AUTO = 0
         const val DUO_OUTLINE_DARK = 1

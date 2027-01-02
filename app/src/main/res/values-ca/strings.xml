@@ -2223,4 +2223,5 @@
     <string name="duo_section_battery_colors">Colors de la bateria</string>
     <string name="duo_section_size">Mida</string>
     <string name="duo_section_outline">Contorn i ombra</string>
+    <string name="duo_theme_title">Tema del sistema previst</string>
 </resources>

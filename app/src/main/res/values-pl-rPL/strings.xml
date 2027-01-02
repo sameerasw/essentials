@@ -2321,4 +2321,5 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="duo_section_battery_colors">Kolory baterii</string>
     <string name="duo_section_size">Rozmiar</string>
     <string name="duo_section_outline">Obrys i cień</string>
+    <string name="duo_theme_title">Oczekiwany motyw systemu</string>
 </resources>

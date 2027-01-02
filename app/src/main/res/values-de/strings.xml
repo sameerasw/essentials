@@ -2943,4 +2943,5 @@ Dadurch kann Essentials Shizuku bei Bedarf in Funktionen wie „Shut-Up“ autom
     <string name="duo_section_battery_colors">Akkufarben</string>
     <string name="duo_section_size">Größe</string>
     <string name="duo_section_outline">Umriss und Schatten</string>
+    <string name="duo_theme_title">Erwartetes Systemdesign</string>
 </resources>

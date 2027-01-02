@@ -2313,4 +2313,5 @@
     <string name="duo_section_battery_colors">ব্যাটারির রং</string>
     <string name="duo_section_size">আকার</string>
     <string name="duo_section_outline">আউটলাইন ও ছায়া</string>
+    <string name="duo_theme_title">প্রত্যাশিত সিস্টেম থিম</string>
 </resources>

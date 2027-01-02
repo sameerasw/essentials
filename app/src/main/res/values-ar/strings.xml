@@ -4336,4 +4336,5 @@
     <string name="duo_section_battery_colors">ألوان البطارية</string>
     <string name="duo_section_size">الحجم</string>
     <string name="duo_section_outline">المخطط والظل</string>
+    <string name="duo_theme_title">سمة النظام المتوقعة</string>
 </resources>

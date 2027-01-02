@@ -2105,4 +2105,5 @@
     <string name="duo_section_battery_colors">Χρώματα μπαταρίας</string>
     <string name="duo_section_size">Μέγεθος</string>
     <string name="duo_section_outline">Περίγραμμα και σκιά</string>
+    <string name="duo_theme_title">Αναμενόμενο θέμα συστήματος</string>
 </resources>

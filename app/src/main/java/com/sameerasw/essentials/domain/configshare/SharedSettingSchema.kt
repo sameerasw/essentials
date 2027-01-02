@@ -197,6 +197,7 @@ object SharedSettingSchema {
                 "outline_thickness" to FloatRange(0.5f, 6f),
                 "outline_opacity" to FloatRange(0.1f, 1f),
                 "outline_color_mode" to IntRange(0, 2),
+                "theme" to choice("auto", "light", "dark"),
                 "battery_low_level" to IntRange(2, 99),
                 "battery_critical_level" to IntRange(1, 98),
                 "battery_charging_color" to HexColor(allowAuto = true),

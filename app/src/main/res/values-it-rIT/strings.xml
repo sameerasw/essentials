@@ -2313,4 +2313,5 @@
     <string name="duo_section_battery_colors">Colori della batteria</string>
     <string name="duo_section_size">Dimensioni</string>
     <string name="duo_section_outline">Contorno e ombra</string>
+    <string name="duo_theme_title">Tema di sistema previsto</string>
 </resources>

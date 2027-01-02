@@ -2313,4 +2313,5 @@
     <string name="duo_section_battery_colors">Batterifärger</string>
     <string name="duo_section_size">Storlek</string>
     <string name="duo_section_outline">Kontur och skugga</string>
+    <string name="duo_theme_title">Förväntat systemtema</string>
 </resources>
