@@ -9,10 +9,13 @@
 
 package com.sameerasw.essentials.ui.core.pickers
 
+import android.graphics.Matrix
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -33,6 +36,7 @@ import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -47,13 +51,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -61,6 +71,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -72,6 +83,8 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.toColorInt
+import androidx.graphics.shapes.Morph
+import androidx.graphics.shapes.toPath
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.utils.HapticUtil
 import kotlin.math.abs
@@ -82,6 +95,10 @@ private const val NEUTRAL_SPAN = 40f
 private const val NEUTRAL_BLEND = 8f
 private const val NEUTRAL_SATURATION = 0.08f
 private const val HAPTIC_STEP = 12f
+private const val DETENT_RADIUS = 8f
+private const val DETENT_GRIP = 0.4f
+
+private val STANDARD_HUES = listOf(4f, 36f, 54f, 122f, 187f, 207f, 291f, 340f)
 
 private const val WHITE = "#FFFFFF"
 
@@ -110,6 +127,31 @@ private fun positionOf(
     if (!isNeutral || neutrals.isEmpty()) return hsl[0].coerceIn(0f, MAX_HUE)
     val nearest = neutrals.indices.minBy { abs(neutrals[it].luminance() - color.luminance()) }
     return MAX_HUE + NEUTRAL_SPAN * (nearest + 0.5f)
+}
+
+private fun withFriction(
+    raw: Float,
+    detents: List<Float>,
+): Float {
+    val detent = detents.minBy { abs(raw - it) }
+    val offset = raw - detent
+    if (abs(offset) >= DETENT_RADIUS) return raw
+    return detent + offset * (DETENT_GRIP + (1f - DETENT_GRIP) * abs(offset) / DETENT_RADIUS)
+}
+
+private class MorphShape(
+    private val morph: Morph,
+    private val progress: Float,
+) : Shape {
+    override fun createOutline(
+        size: Size,
+        layoutDirection: LayoutDirection,
+        density: Density,
+    ): Outline {
+        val path = morph.toPath(progress)
+        path.transform(Matrix().apply { setScale(size.width, size.height) })
+        return Outline.Generic(path.asComposePath())
+    }
 }
 
 private fun spectrumStops(
@@ -157,13 +199,29 @@ fun ColorSpectrumPicker(
     var isDragging by remember { mutableStateOf(false) }
     val isActive = isDragging || !isAuto
     val thumbColor = savedColor?.takeUnless { isDragging } ?: pickedColor
+    var isPressed by remember { mutableStateOf(false) }
+    val thumbScale by animateFloatAsState(
+        if (isPressed || isDragging) 1.3f else 1f,
+        animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium),
+        label = "spectrumThumb",
+    )
+    val morph = remember { Morph(MaterialShapes.Square, MaterialShapes.Cookie4Sided) }
+    val morphProgress by animateFloatAsState(
+        if (isPressed || isDragging) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium),
+        label = "spectrumMorph",
+    )
+    val thumbShape = MorphShape(morph, morphProgress)
+    val detents =
+        remember(neutralColors) {
+            STANDARD_HUES + neutralColors.indices.map { MAX_HUE + NEUTRAL_SPAN * (it + 0.5f) }
+        }
 
     val surface = MaterialTheme.colorScheme.surfaceBright
     val background by animateColorAsState(
         if (isDragging) pickedColor.copy(alpha = 0.35f).compositeOver(surface) else surface,
         label = "spectrumBackground",
     )
-    val thumbScale by animateFloatAsState(if (isDragging) 1.25f else 1f, label = "spectrumThumb")
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val spectrum =
         remember(tone, neutralColors, isRtl) {
@@ -224,9 +282,14 @@ fun ColorSpectrumPicker(
         Slider(
             value = position,
             onValueChange = {
-                if ((it / HAPTIC_STEP).toInt() != (position / HAPTIC_STEP).toInt()) HapticUtil.performSliderHaptic(view)
+                val next = withFriction(it, detents)
+                if (detents.any { detent -> (position < detent) != (next < detent) }) {
+                    HapticUtil.performMediumHaptic(view)
+                } else if ((next / HAPTIC_STEP).toInt() != (position / HAPTIC_STEP).toInt()) {
+                    HapticUtil.performSliderHaptic(view)
+                }
                 isDragging = true
-                position = it
+                position = next
             },
             onValueChangeFinished = {
                 if (isDragging) {
@@ -238,7 +301,14 @@ fun ColorSpectrumPicker(
             modifier =
                 Modifier
                     .weight(1f)
-                    .semantics { contentDescription = sliderDescription },
+                    .pointerInput(Unit) {
+                        awaitPointerEventScope {
+                            while (true) {
+                                val event = awaitPointerEvent(PointerEventPass.Initial)
+                                isPressed = event.changes.any { it.pressed }
+                            }
+                        }
+                    }.semantics { contentDescription = sliderDescription },
             thumb = {
                 Box(modifier = Modifier.size(36.dp)) {
                     Box(
@@ -249,9 +319,9 @@ fun ColorSpectrumPicker(
                                     scaleX = thumbScale
                                     scaleY = thumbScale
                                     alpha = if (isActive) 1f else 0.5f
-                                }.clip(CircleShape)
+                                }.clip(thumbShape)
                                 .background(thumbColor)
-                                .border(3.dp, Color.White, CircleShape),
+                                .border(3.dp, Color.White, thumbShape),
                     )
                     ColorBubble(visible = isDragging, color = pickedColor)
                 }
