@@ -2056,4 +2056,5 @@
     <string name="genai_saved_disabled">Will be saved turned off until you grant: %1$s</string>
     <string name="default_launcher_shortcuts_title">Appgenveje</string>
     <string name="default_launcher_shortcut_label">Skift til %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Vis kun tilstande</string>
 </resources>

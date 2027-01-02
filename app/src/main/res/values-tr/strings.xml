@@ -2675,6 +2675,7 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
     <string name="island_calendar_show_ongoing_title">Devam eden etkinlikleri göster</string>
     <string name="status_glance_calendar_select_calendars_title">Gösterilcek etkinlikler</string>
     <string name="island_sound_mode_keep_icon_title">İkonu devamlı göster</string>
+    <string name="island_sound_mode_only_modes_title">Yalnızca modları göster</string>
     <string name="island_sound_mode_vibrate_shake_title">Titreşime geçerken sallan</string>
     <string name="island_sound_mode_options_title">Ses modu seçenekleri</string>
     <string name="status_glance_calendar_options_title">Takvim etkinlik seçenekleri</string>

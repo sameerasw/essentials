@@ -2411,4 +2411,5 @@ Mag-enjoy, Ipagpatuloy ang pagbuo! (っ◕‿◕)っ </string>
     <string name="genai_saved_disabled">Will be saved turned off until you grant: %1$s</string>
     <string name="default_launcher_shortcuts_title">Mga shortcut ng app</string>
     <string name="default_launcher_shortcut_label">Lumipat sa %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Mga mode lang ang ipakita</string>
 </resources>

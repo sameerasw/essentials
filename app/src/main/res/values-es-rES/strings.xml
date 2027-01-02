@@ -2349,4 +2349,5 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="genai_saved_disabled">Se guardará desactivada hasta que concedas: %1$s</string>
     <string name="default_launcher_shortcuts_title">Accesos directos de la app</string>
     <string name="default_launcher_shortcut_label">Cambiar a %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Mostrar solo modos</string>
 </resources>

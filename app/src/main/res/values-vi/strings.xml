@@ -2033,6 +2033,7 @@ Nút Tiếp tục sẽ bị vô hiệu hóa trong vài giây để bạn có th�
     <string name="island_section_notifications">Thông báo</string>
     <string name="diy_volume_channel_alarm">Báo thức</string>
     <string name="island_sound_mode_keep_icon_title">Tiếp tục hiển thị biểu tượng</string>
+    <string name="island_sound_mode_only_modes_title">Chỉ hiện chế độ</string>
     <string name="island_alarm_window_title">Hiển thị báo thức trong vòng</string>
     <string name="island_launcher_mode_title">Launcher</string>
     <string name="island_mode_default">Default</string>

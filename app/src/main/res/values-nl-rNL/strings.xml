@@ -2307,4 +2307,5 @@
     <string name="genai_saved_disabled">Wordt uitgeschakeld opgeslagen totdat je dit toestaat: %1$s</string>
     <string name="default_launcher_shortcuts_title">App-snelkoppelingen</string>
     <string name="default_launcher_shortcut_label">Overschakelen naar %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Alleen modi tonen</string>
 </resources>

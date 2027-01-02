@@ -2235,6 +2235,7 @@ Matikan ini untuk menyembunyikan lampiran dari setiap aplikasi. Kamu juga bisa m
     <string name="island_show_network_title">Jaringan</string>
     <string name="island_providers_title">Plug-in untuk island</string>
     <string name="island_sound_mode_keep_icon_title">Tetap tunjukkan ikon</string>
+    <string name="island_sound_mode_only_modes_title">Hanya tampilkan mode</string>
     <string name="island_call_show_mode_title">Cara menampilkan </string>
     <string name="island_call_sticky_title">Jangan ciutkan otomatis</string>
     <string name="island_time_leading_zero_title">Tampilkan awalan 0</string>

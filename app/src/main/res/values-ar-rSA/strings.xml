@@ -2307,4 +2307,5 @@
     <string name="genai_saved_disabled">سيتم حفظها متوقفة إلى أن تمنح: %1$s</string>
     <string name="default_launcher_shortcuts_title">اختصارات التطبيق</string>
     <string name="default_launcher_shortcut_label">التبديل إلى %1$s</string>
+    <string name="island_sound_mode_only_modes_title">إظهار الأوضاع فقط</string>
 </resources>

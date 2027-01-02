@@ -2061,4 +2061,5 @@
     <string name="genai_saved_disabled">Will be saved turned off until you grant: %1$s</string>
     <string name="default_launcher_shortcuts_title">Zkratky aplikace</string>
     <string name="default_launcher_shortcut_label">Přepnout na %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Zobrazovat jen režimy</string>
 </resources>

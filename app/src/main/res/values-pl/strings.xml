@@ -2263,4 +2263,5 @@ Aby ustawienie zadziałało, może być konieczne wielokrotne zastosowanie.</str
     <string name="genai_saved_disabled">Zostanie zapisana jako wyłączona, dopóki nie przyznasz: %1$s</string>
     <string name="default_launcher_shortcuts_title">Skróty aplikacji</string>
     <string name="default_launcher_shortcut_label">Przełącz na %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Pokazuj tylko tryby</string>
 </resources>

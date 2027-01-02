@@ -1984,6 +1984,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_pulse_shadow_duration_title">Duración de la Animación</string>
     <string name="island_max_items_title">Número máximo de elementos a mostrar</string>
     <string name="island_sound_mode_keep_icon_title">Muestra el Icono</string>
+    <string name="island_sound_mode_only_modes_title">Mostrar solo modos</string>
     <string name="island_battery_idle_color_title">Color Inactivo</string>
     <string name="island_brief_title">Actividades</string>
     <string name="duo_hide_when_locked_title">Esconder al Bloquear</string>

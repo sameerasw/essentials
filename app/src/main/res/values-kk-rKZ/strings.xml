@@ -3906,6 +3906,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_show_sound_mode_title">Дыбыс режимі</string>
     <string name="island_sound_mode_options_title">Дыбыс режимінің опциялары</string>
     <string name="island_sound_mode_keep_icon_title">Белгішені көрсетуді жалғастырыңыз</string>
+    <string name="island_sound_mode_only_modes_title">Тек режимдерді көрсету</string>
     <string name="island_show_alarm_title">Дабыл</string>
     <string name="island_alarm_options_title">Дабыл опциялары</string>
     <string name="island_brief_show_alarm_title">Басталу уақытын көрсетіңіз</string>

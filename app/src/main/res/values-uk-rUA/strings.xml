@@ -2307,4 +2307,5 @@
     <string name="genai_saved_disabled">Буде збережено вимкненою, доки ви не надасте: %1$s</string>
     <string name="default_launcher_shortcuts_title">Ярлики застосунку</string>
     <string name="default_launcher_shortcut_label">Перемкнути на %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Показувати лише режими</string>
 </resources>

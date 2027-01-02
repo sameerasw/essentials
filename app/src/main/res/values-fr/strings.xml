@@ -2352,4 +2352,5 @@ Réinitialiser permet d\'effacer les valeurs personnalisées et le système gér
     <string name="genai_saved_disabled">Sera enregistrée désactivée tant que vous n’accordez pas : %1$s</string>
     <string name="default_launcher_shortcuts_title">Raccourcis d’application</string>
     <string name="default_launcher_shortcut_label">Passer à %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Afficher uniquement les modes</string>
 </resources>

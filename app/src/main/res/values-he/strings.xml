@@ -2056,4 +2056,5 @@
     <string name="genai_saved_disabled">תישמר כבויה עד שתינתן ההרשאה: %1$s</string>
     <string name="default_launcher_shortcuts_title">קיצורי דרך של האפליקציה</string>
     <string name="default_launcher_shortcut_label">מעבר אל %1$s</string>
+    <string name="island_sound_mode_only_modes_title">הצגת מצבים בלבד</string>
 </resources>

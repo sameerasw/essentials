@@ -3702,6 +3702,7 @@
     <string name="island_show_sound_mode_title">وضع الصوت</string>
     <string name="island_sound_mode_options_title">خيارات وضع الصوت</string>
     <string name="island_sound_mode_keep_icon_title">الإبقاء على الأيقونة</string>
+    <string name="island_sound_mode_only_modes_title">إظهار الأوضاع فقط</string>
     <string name="island_show_alarm_title">المنبه</string>
     <string name="island_alarm_options_title">خيارات المنبه</string>
     <string name="island_brief_show_alarm_title">إظهار المنبه القادم</string>

@@ -2331,4 +2331,5 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="genai_saved_disabled">Será salva desativada até você conceder: %1$s</string>
     <string name="default_launcher_shortcuts_title">Atalhos do app</string>
     <string name="default_launcher_shortcut_label">Mudar para %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Mostrar apenas modos</string>
 </resources>

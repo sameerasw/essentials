@@ -2137,4 +2137,5 @@
     <string name="genai_saved_disabled">Will be saved turned off until you grant: %1$s</string>
     <string name="default_launcher_shortcuts_title">Alkalmazás-parancsikonok</string>
     <string name="default_launcher_shortcut_label">Váltás erre: %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Csak a módok megjelenítése</string>
 </resources>

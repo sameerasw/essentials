@@ -2405,4 +2405,5 @@ Mẹo: từ khóa chỉ được mở rộng khi nằm ở đầu một từ, v�
     <string name="genai_saved_disabled">Sẽ được lưu ở trạng thái tắt cho đến khi bạn cấp: %1$s</string>
     <string name="default_launcher_shortcuts_title">Lối tắt ứng dụng</string>
     <string name="default_launcher_shortcut_label">Chuyển sang %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Chỉ hiện chế độ</string>
 </resources>

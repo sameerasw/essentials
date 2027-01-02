@@ -2012,6 +2012,7 @@ Zugriff auf die Barrierefreiheit ist erforderlich, um die Überlagerung zu zeich
     <string name="setting_show_legacy_features_desc">Diese Funktionen erhalten möglicherweise keine zukünftigen Updates aufgrund technischer Einschränkungen oder weil sie nicht essentiell sind.</string>
     <string name="duo_action_horizontal_slide_sound_mode">Tonmodus</string>
     <string name="island_sound_mode_keep_icon_title">Symbol weiterhin anzeigen</string>
+    <string name="island_sound_mode_only_modes_title">Nur Modi anzeigen</string>
     <string name="island_preview_ring_title">Ausrichtungshinweis anzeigen</string>
     <string name="island_call_show_expanded">Erweitert</string>
     <string name="island_call_show_peek">Vorschau</string>
