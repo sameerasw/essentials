@@ -36,7 +36,7 @@ object ConfigShareRegistry {
             "orientation_profiles", "hide_portrait", "hide_landscape", "keep_on_landscape",
             "bond_edge", "bond_scale", "always_bond", "bond_keep_gap", "balance_compact", "secondary_bubble", "secondary_bubble_side", "secondary_bubble_split",
             "statusbar_aware_width", "statusbar_ignore_notifications", "max_items",
-            "statusbar_replicate", "statusbar_replicate_items", "statusbar_replicate_overflow", "statusbar_replicate_system_notifications", "statusbar_replicate_push_ends", "statusbar_replicate_time_side", "statusbar_replicate_theme",
+            "statusbar_replicate", "statusbar_replicate_items", "statusbar_replicate_switch_sides", "statusbar_replicate_overflow", "statusbar_replicate_system_notifications", "statusbar_replicate_push_ends", "statusbar_replicate_time_side", "statusbar_replicate_theme",
             "hide_status_bar_insets", "persistent_order",
         )
 

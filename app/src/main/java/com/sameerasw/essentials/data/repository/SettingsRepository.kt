@@ -805,6 +805,7 @@ class SettingsRepository(
         const val KEY_ISLAND_STATUSBAR_IGNORE_NOTIFICATIONS = "island_statusbar_ignore_notifications"
         const val KEY_ISLAND_STATUSBAR_REPLICATE = "island_statusbar_replicate"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_OVERFLOW = "island_statusbar_replicate_overflow"
+        const val KEY_ISLAND_STATUSBAR_REPLICATE_SWITCH_SIDES = "island_statusbar_replicate_switch_sides"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_ITEMS = "island_statusbar_replicate_items"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_SYSTEM_NOTIFICATIONS = "island_statusbar_replicate_system_notifications"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_PUSH_ENDS = "island_statusbar_replicate_push_ends"
