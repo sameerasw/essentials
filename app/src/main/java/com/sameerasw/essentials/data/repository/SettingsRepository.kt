@@ -804,6 +804,7 @@ class SettingsRepository(
         const val KEY_DEBUG_UI_MARGIN_OVERLAY_RESET_V1 = "debug_ui_margin_overlay_reset_v1"
         const val KEY_ISLAND_STATUSBAR_IGNORE_NOTIFICATIONS = "island_statusbar_ignore_notifications"
         const val KEY_ISLAND_STATUSBAR_REPLICATE = "island_statusbar_replicate"
+        const val KEY_ISLAND_STATUSBAR_REPLICATE_PUSH_ENDS = "island_statusbar_replicate_push_ends"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_TIME_SIDE = "island_statusbar_replicate_time_side"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_THEME = "island_statusbar_replicate_theme"
         const val KEY_ISLAND_SECONDARY_BUBBLE = "island_secondary_bubble"
