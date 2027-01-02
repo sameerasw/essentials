@@ -115,4 +115,4 @@ jobs:
               disable_web_page_preview: false
             }' > payload.json
 
-          curl -X POST -H "Content-Type: application/json" -d @payload.json https://api.telegram.org/bot$BOT_TOKEN/sendMessage
+          curl --fail-with-body -X POST -H "Content-Type: application/json" -d @payload.json https://api.telegram.org/bot$BOT_TOKEN/sendMessage

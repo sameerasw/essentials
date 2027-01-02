@@ -11,6 +11,19 @@ def escape_telegram_html(text: str) -> str:
             parts[i] = parts[i].replace("<", "&lt;").replace(">", "&gt;")
     return "".join(parts)
 
+def truncate_telegram_html(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    cut = cut[:cut.rfind("\n")] if "\n" in cut else re.sub(r"<[^>]*$|&[^;\s]*$", "", cut)
+    open_tags = []
+    for closing, name in re.findall(r"<(/?)(a|b|i|s|u|code|pre|blockquote)\b[^>]*>", cut, flags=re.IGNORECASE):
+        if not closing:
+            open_tags.append(name)
+        elif open_tags:
+            open_tags.pop()
+    return cut.rstrip() + "\n…" + "".join(f"</{name}>" for name in reversed(open_tags))
+
 def clean_release_notes(raw: str) -> str:
     text = re.sub(r"<img\b[^>]*\/?>", "", raw, flags=re.IGNORECASE)
     text = re.sub(r"<a\b[^>]*>\s*</a>", "", text, flags=re.IGNORECASE)
@@ -31,7 +44,7 @@ def clean_release_notes(raw: str) -> str:
     for line in text.splitlines():
         trimmed = line.lstrip()
         if trimmed.startswith(">"):
-            content = trimmed[1:].strip()
+            content = re.sub(r"^#+\s*", "", trimmed[1:].strip())
             if content:
                 quote_buf.append(content)
                 in_quote = True
@@ -61,7 +74,7 @@ def clean_release_notes(raw: str) -> str:
     text = re.sub(r"\n\s*\n\s*\n+", "\n\n", text).strip()
     text = escape_telegram_html(text)
 
-    return text[:3800]
+    return truncate_telegram_html(text, 3800)
 
 if __name__ == "__main__":
     raw_body = os.environ.get("RAW_BODY", "")
