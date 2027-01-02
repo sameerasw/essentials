@@ -2694,4 +2694,6 @@
     <string name="genai_problem_missing_actions">未识别到操作</string>
     <string name="genai_incomplete_hint">点按“编辑”以完成此自动化</string>
     <string name="genai_saved_disabled">授予以下权限前将以关闭状态保存：%1$s</string>
+    <string name="default_launcher_shortcuts_title">应用快捷方式</string>
+    <string name="default_launcher_shortcut_label">切换到 %1$s</string>
 </resources>

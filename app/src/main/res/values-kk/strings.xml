@@ -4543,4 +4543,6 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="genai_problem_missing_actions">Әрекет түсініксіз</string>
     <string name="genai_incomplete_hint">Автоматтандыруды аяқтау үшін өңдеуді түртіңіз</string>
     <string name="genai_saved_disabled">Мына рұқсат берілгенше өшірулі сақталады: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Қолданба таңбашалары</string>
+    <string name="default_launcher_shortcut_label">%1$s қолданбасына ауысу</string>
 </resources>

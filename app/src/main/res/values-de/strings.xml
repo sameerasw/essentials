@@ -2935,4 +2935,6 @@ Dadurch kann Essentials Shizuku bei Bedarf in Funktionen wie „Shut-Up“ autom
     <string name="genai_problem_missing_actions">Keine Aktion erkannt</string>
     <string name="genai_incomplete_hint">Tippe auf Bearbeiten, um die Automatisierung fertigzustellen</string>
     <string name="genai_saved_disabled">Wird deaktiviert gespeichert, bis du Folgendes erlaubst: %1$s</string>
+    <string name="default_launcher_shortcuts_title">App-Verknüpfungen</string>
+    <string name="default_launcher_shortcut_label">Zu %1$s wechseln</string>
 </resources>

@@ -2306,4 +2306,6 @@
     <string name="genai_problem_missing_actions">No action was understood</string>
     <string name="genai_incomplete_hint">Tap edit to finish this automation</string>
     <string name="genai_saved_disabled">Will be saved turned off until you grant: %1$s</string>
+    <string name="default_launcher_shortcuts_title">एप सर्टकटहरू</string>
+    <string name="default_launcher_shortcut_label">%1$s मा स्विच गर्नुहोस्</string>
 </resources>

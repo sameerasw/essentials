@@ -2305,4 +2305,6 @@
     <string name="genai_problem_missing_actions">कोई क्रिया समझ नहीं आई</string>
     <string name="genai_incomplete_hint">इस ऑटोमेशन को पूरा करने के लिए संपादित करें पर टैप करें</string>
     <string name="genai_saved_disabled">यह अनुमति देने तक बंद रूप में सहेजा जाएगा: %1$s</string>
+    <string name="default_launcher_shortcuts_title">ऐप शॉर्टकट</string>
+    <string name="default_launcher_shortcut_label">%1$s पर स्विच करें</string>
 </resources>

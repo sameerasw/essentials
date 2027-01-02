@@ -3376,4 +3376,6 @@
     <string name="genai_problem_missing_actions">Действие не распознано</string>
     <string name="genai_incomplete_hint">Нажмите «Изменить», чтобы завершить автоматизацию</string>
     <string name="genai_saved_disabled">Будет сохранена выключенной, пока вы не разрешите: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Ярлыки приложения</string>
+    <string name="default_launcher_shortcut_label">Переключиться на %1$s</string>
 </resources>

@@ -2347,4 +2347,6 @@ Consejos: Las palabras clave solo se expanden al comienzo de una palabra, por lo
     <string name="genai_problem_missing_actions">No se entendió ninguna acción</string>
     <string name="genai_incomplete_hint">Toca editar para terminar esta automatización</string>
     <string name="genai_saved_disabled">Se guardará desactivada hasta que concedas: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Accesos directos de la app</string>
+    <string name="default_launcher_shortcut_label">Cambiar a %1$s</string>
 </resources>

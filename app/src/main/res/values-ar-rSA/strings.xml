@@ -2305,4 +2305,6 @@
     <string name="genai_problem_missing_actions">لم يتم فهم أي إجراء</string>
     <string name="genai_incomplete_hint">اضغط على تعديل لإكمال هذه الأتمتة</string>
     <string name="genai_saved_disabled">سيتم حفظها متوقفة إلى أن تمنح: %1$s</string>
+    <string name="default_launcher_shortcuts_title">اختصارات التطبيق</string>
+    <string name="default_launcher_shortcut_label">التبديل إلى %1$s</string>
 </resources>

@@ -2305,4 +2305,6 @@
     <string name="genai_problem_missing_actions">Nessuna azione compresa</string>
     <string name="genai_incomplete_hint">Tocca modifica per completare questa automazione</string>
     <string name="genai_saved_disabled">Verrà salvata disattivata finché non concedi: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Scorciatoie app</string>
+    <string name="default_launcher_shortcut_label">Passa a %1$s</string>
 </resources>

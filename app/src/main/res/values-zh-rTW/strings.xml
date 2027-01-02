@@ -2094,4 +2094,6 @@
     <string name="genai_problem_missing_actions">無法辨識動作</string>
     <string name="genai_incomplete_hint">點按「編輯」以完成此自動化</string>
     <string name="genai_saved_disabled">授予以下權限前會以關閉狀態儲存：%1$s</string>
+    <string name="default_launcher_shortcuts_title">應用程式捷徑</string>
+    <string name="default_launcher_shortcut_label">切換至 %1$s</string>
 </resources>

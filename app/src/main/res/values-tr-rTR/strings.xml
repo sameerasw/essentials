@@ -2380,4 +2380,6 @@ Sol ve sağ hareket alanları için kenar genişliklerini ayarlayın ve uygulama
     <string name="genai_problem_missing_actions">Eylem anlaşılmadı</string>
     <string name="genai_incomplete_hint">Bu otomasyonu tamamlamak için düzenle’ye dokunun</string>
     <string name="genai_saved_disabled">Şu izni verene kadar kapalı kaydedilecek: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Uygulama kısayolları</string>
+    <string name="default_launcher_shortcut_label">%1$s uygulamasına geç</string>
 </resources>

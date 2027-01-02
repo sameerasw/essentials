@@ -19,6 +19,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.getValue
@@ -36,6 +37,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.theme.EssentialsTheme
 import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.utils.LauncherUtils
+import com.sameerasw.essentials.utils.ShortcutUtil
 
 class DefaultLauncherSettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,6 +59,7 @@ fun DefaultLauncherSettingsOverlay(onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val installed = remember { LauncherUtils.installedLaunchers(context) }
     var selected by remember { mutableStateOf(LauncherUtils.cycleLaunchers(context)) }
+    var shortcutsEnabled by remember { mutableStateOf(LauncherUtils.areShortcutsEnabled(context)) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -93,6 +96,7 @@ fun DefaultLauncherSettingsOverlay(onDismiss: () -> Unit) {
                                 if (next.isNotEmpty()) {
                                     selected = next
                                     LauncherUtils.saveCycleLaunchers(context, installed.filter { it in next })
+                                    ShortcutUtil.updateLauncherDynamicShortcuts(context)
                                 }
                             },
                     shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom),
@@ -109,6 +113,32 @@ fun DefaultLauncherSettingsOverlay(onDismiss: () -> Unit) {
                             modifier = Modifier.padding(start = 12.dp),
                         )
                     }
+                }
+            }
+            Card(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(top = 12.dp)
+                        .clickable {
+                            HapticUtil.performUIHaptic(view)
+                            shortcutsEnabled = !shortcutsEnabled
+                            LauncherUtils.setShortcutsEnabled(context, shortcutsEnabled)
+                            ShortcutUtil.updateLauncherDynamicShortcuts(context)
+                        },
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TranslatableText(
+                        stringResId = R.string.default_launcher_shortcuts_title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Switch(checked = shortcutsEnabled, onCheckedChange = null)
                 }
             }
         }

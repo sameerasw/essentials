@@ -16,12 +16,15 @@ import android.content.pm.ShortcutManager
 import android.graphics.Bitmap
 import android.graphics.drawable.Icon
 import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toBitmap
 import com.sameerasw.essentials.ShortcutHandlerActivity
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.model.NotificationApp
+import com.sameerasw.essentials.ui.activities.LauncherShortcutActivity
 import com.sameerasw.essentials.ui.activities.PinnedActionActivity
 import java.util.UUID
 
@@ -110,6 +113,26 @@ object ShortcutUtil {
     private const val ADAPTIVE_FULL_SIZE = 108
     private const val ADAPTIVE_VISIBLE_SIZE = 72
 
+    @RequiresApi(Build.VERSION_CODES.N_MR1)
+    private fun launcherShortcuts(context: Context): List<ShortcutInfo> {
+        if (!LauncherUtils.areShortcutsEnabled(context)) return emptyList()
+        return LauncherUtils.cycleLaunchers(context).map { pkg ->
+            val label = LauncherUtils.label(context, pkg)
+            val intent =
+                Intent(context, LauncherShortcutActivity::class.java).apply {
+                    action = Intent.ACTION_VIEW
+                    putExtra(LauncherShortcutActivity.EXTRA_PACKAGE_NAME, pkg)
+                }
+            ShortcutInfo
+                .Builder(context, "shortcut_launcher_$pkg")
+                .setShortLabel(label)
+                .setLongLabel(context.getString(com.sameerasw.essentials.R.string.default_launcher_shortcut_label, label))
+                .setIcon(Icon.createWithBitmap(context.packageManager.getApplicationIcon(pkg).toBitmap()))
+                .setIntent(intent)
+                .build()
+        }
+    }
+
     /**
      * Executes the update launcher dynamic shortcuts operation.
      *
@@ -178,7 +201,8 @@ object ShortcutUtil {
                 count++
             }
 
-            shortcutManager.dynamicShortcuts = shortcuts
+            val limit = shortcutManager.maxShortcutCountPerActivity - shortcutManager.manifestShortcuts.size
+            shortcutManager.dynamicShortcuts = (launcherShortcuts(context) + shortcuts).take(limit)
         }
     }
 }

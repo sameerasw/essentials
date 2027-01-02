@@ -2305,4 +2305,6 @@
     <string name="genai_problem_missing_actions">Geen actie begrepen</string>
     <string name="genai_incomplete_hint">Tik op bewerken om deze automatisering af te maken</string>
     <string name="genai_saved_disabled">Wordt uitgeschakeld opgeslagen totdat je dit toestaat: %1$s</string>
+    <string name="default_launcher_shortcuts_title">App-snelkoppelingen</string>
+    <string name="default_launcher_shortcut_label">Overschakelen naar %1$s</string>
 </resources>

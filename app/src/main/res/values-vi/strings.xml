@@ -2917,4 +2917,6 @@ Nếu bạn sửa đổi các giá trị này, chính sách tiết kiệm pin t�
     <string name="genai_problem_missing_actions">Không hiểu hành động nào</string>
     <string name="genai_incomplete_hint">Nhấn sửa để hoàn tất tự động hóa này</string>
     <string name="genai_saved_disabled">Sẽ được lưu ở trạng thái tắt cho đến khi bạn cấp: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Lối tắt ứng dụng</string>
+    <string name="default_launcher_shortcut_label">Chuyển sang %1$s</string>
 </resources>

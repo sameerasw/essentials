@@ -2329,4 +2329,6 @@ Dicas: Se a depuração sem fio estava desativada, o Shizuku pode parar de funci
     <string name="genai_problem_missing_actions">Nenhuma ação foi entendida</string>
     <string name="genai_incomplete_hint">Toque em editar para concluir esta automação</string>
     <string name="genai_saved_disabled">Será salva desativada até você conceder: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Atalhos da aplicação</string>
+    <string name="default_launcher_shortcut_label">Mudar para %1$s</string>
 </resources>

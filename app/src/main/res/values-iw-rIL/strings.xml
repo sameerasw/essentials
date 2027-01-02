@@ -2305,4 +2305,6 @@
     <string name="genai_problem_missing_actions">לא זוהתה פעולה</string>
     <string name="genai_incomplete_hint">יש להקיש על עריכה כדי להשלים את האוטומציה</string>
     <string name="genai_saved_disabled">תישמר כבויה עד שתינתן ההרשאה: %1$s</string>
+    <string name="default_launcher_shortcuts_title">קיצורי דרך של האפליקציה</string>
+    <string name="default_launcher_shortcut_label">מעבר אל %1$s</string>
 </resources>
