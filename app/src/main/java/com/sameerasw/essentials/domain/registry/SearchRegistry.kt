@@ -33,9 +33,31 @@ object SearchRegistry {
         includeUnsupportedFeatures: Boolean = false,
         includeLegacyFeatures: Boolean = true,
     ): List<SearchableItem> {
+        if (query.isBlank()) return emptyList()
+        return search(buildIndex(context, includeUnsupportedFeatures, includeLegacyFeatures), query)
+    }
+
+    fun search(
+        index: List<SearchableItem>,
+        query: String,
+    ): List<SearchableItem> {
         val q = query.trim().lowercase()
         if (q.isEmpty()) return emptyList()
 
+        return index
+            .filter { item ->
+                item.title.lowercase().contains(q) ||
+                    item.description.lowercase().contains(q) ||
+                    item.category.lowercase().contains(q) ||
+                    item.keywords.any { it.lowercase().contains(q) }
+            }.sortedByDescending { it.title.lowercase().startsWith(q) }
+    }
+
+    fun buildIndex(
+        context: Context,
+        includeUnsupportedFeatures: Boolean,
+        includeLegacyFeatures: Boolean,
+    ): List<SearchableItem> {
         val allItems = mutableListOf<SearchableItem>()
 
         // --- Index Features and Sub-settings ---
@@ -135,11 +157,5 @@ object SearchRegistry {
         }
 
         return allItems
-            .filter { item ->
-                item.title.lowercase().contains(q) ||
-                    item.description.lowercase().contains(q) ||
-                    item.category.lowercase().contains(q) ||
-                    item.keywords.any { it.lowercase().contains(q) }
-            }.sortedByDescending { it.title.lowercase().startsWith(q) }
     }
 }
