@@ -414,6 +414,9 @@ fun PixelSearchResultsScreen(
     var shortcutResults by remember { mutableStateOf<List<PixelSearchResultItem.ShortcutItem>>(emptyList()) }
     var isSearching by remember { mutableStateOf(false) }
     var refreshCount by remember { mutableIntStateOf(0) }
+    var settledQuery by remember { mutableStateOf<String?>(null) }
+    var appsQuery by remember { mutableStateOf<String?>(null) }
+    var pendingLaunchQuery by remember { mutableStateOf<String?>(null) }
     val searchableApps = remember { MutableStateFlow<List<NotificationApp>?>(null) }
     var settingsIndex by remember { mutableStateOf<Pair<Pair<Boolean, Boolean>, List<SearchableItem>>?>(null) }
 
@@ -446,6 +449,7 @@ fun PixelSearchResultsScreen(
             matchingQsTiles = emptyList()
             shortcutResults = emptyList()
             isSearching = false
+            settledQuery = q
             return
         }
 
@@ -459,6 +463,7 @@ fun PixelSearchResultsScreen(
                         topAppMatches(apps, trimmed) { FreezeManager.isAppFrozen(context, it) }
                             .map { if (it.isFrozen) it.copy(icon = it.icon?.let(::applyGrayscaleFilter)) else it }
                     }
+                    appsQuery = q
                 }
             }
 
@@ -528,6 +533,7 @@ fun PixelSearchResultsScreen(
             }
         }
         isSearching = false
+        settledQuery = q
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -535,9 +541,9 @@ fun PixelSearchResultsScreen(
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             settingsIndex = null
             if (isAppsEnabled) {
-                searchableApps.value = null
                 searchableApps.value = loadSearchableApps(context, repository)
             }
+            refreshCount++
         }
     }
 
@@ -640,6 +646,17 @@ fun PixelSearchResultsScreen(
                 }
                 onFinish()
             }
+        }
+    }
+
+    val isTopResultReady = selectedTab == PixelSearchTab.WEB ||
+        settledQuery == query ||
+        (hasApps && appsQuery == query)
+
+    LaunchedEffect(pendingLaunchQuery, query, isTopResultReady) {
+        if (pendingLaunchQuery == query && isTopResultReady) {
+            pendingLaunchQuery = null
+            launchTopmostOrWeb()
         }
     }
 
@@ -1346,7 +1363,10 @@ fun PixelSearchResultsScreen(
             ) {
                 OutlinedTextField(
                     value = query,
-                    onValueChange = { query = it },
+                    onValueChange = {
+                        pendingLaunchQuery = null
+                        query = it
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester),
@@ -1389,7 +1409,7 @@ fun PixelSearchResultsScreen(
                         onSearch = {
                             HapticUtil.performVirtualKeyHaptic(view)
                             keyboardController?.hide()
-                            launchTopmostOrWeb()
+                            pendingLaunchQuery = query
                         }
                     ),
                 )
