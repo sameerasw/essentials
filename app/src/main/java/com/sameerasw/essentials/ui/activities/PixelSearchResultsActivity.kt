@@ -77,6 +77,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
@@ -117,12 +118,16 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.NotificationApp
 import com.sameerasw.essentials.domain.model.PixelSearchResultItem
+import com.sameerasw.essentials.domain.model.SearchableItem
 import com.sameerasw.essentials.domain.registry.QSTileInfo
 import com.sameerasw.essentials.domain.registry.QSTileRegistry
 import com.sameerasw.essentials.domain.registry.SearchRegistry
@@ -147,10 +152,20 @@ import com.sameerasw.essentials.utils.WindowingUtils
 import com.sameerasw.essentials.utils.startActivityOrToast
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ReceiveChannel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+private const val SEARCH_DEBOUNCE_MS = 100L
+
 class PixelSearchResultsActivity : ComponentActivity() {
+    private val newQueries = Channel<String>(Channel.CONFLATED)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -183,9 +198,7 @@ class PixelSearchResultsActivity : ComponentActivity() {
             window.setDimAmount(if (isSystemDark) 0.35f else 0.15f)
         }
 
-        val initialQuery = intent.getStringExtra(SearchManager.QUERY)
-            ?: intent.getStringExtra("query")
-            ?: ""
+        val initialQuery = intent.searchQuery() ?: ""
 
         setContent {
             val repository = remember { SettingsRepository(this) }
@@ -194,6 +207,7 @@ class PixelSearchResultsActivity : ComponentActivity() {
             EssentialsTheme(pitchBlackTheme = isPitchBlack) {
                 PixelSearchResultsScreen(
                     initialQuery = initialQuery,
+                    newQueries = newQueries,
                     onFinish = { finish() },
                 )
             }
@@ -203,13 +217,17 @@ class PixelSearchResultsActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        intent.searchQuery()?.let { newQueries.trySend(it) }
     }
+
+    private fun Intent.searchQuery(): String? = getStringExtra(SearchManager.QUERY) ?: getStringExtra("query")
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun PixelSearchResultsScreen(
     initialQuery: String,
+    newQueries: ReceiveChannel<String>,
     onFinish: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -395,6 +413,12 @@ fun PixelSearchResultsScreen(
     var matchingQsTiles by remember { mutableStateOf<List<QSTileInfo>>(emptyList()) }
     var shortcutResults by remember { mutableStateOf<List<PixelSearchResultItem.ShortcutItem>>(emptyList()) }
     var isSearching by remember { mutableStateOf(false) }
+    var refreshCount by remember { mutableIntStateOf(0) }
+    var settledQuery by remember { mutableStateOf<String?>(null) }
+    var appsQuery by remember { mutableStateOf<String?>(null) }
+    var pendingLaunchQuery by remember { mutableStateOf<String?>(null) }
+    val searchableApps = remember { MutableStateFlow<List<NotificationApp>?>(null) }
+    var settingsIndex by remember { mutableStateOf<Pair<Pair<Boolean, Boolean>, List<SearchableItem>>?>(null) }
 
     val isAppsEnabled = remember { repository.isPixelSearchResultAppsEnabled() }
     val isContactsEnabled = remember { repository.isPixelSearchResultContactsEnabled() }
@@ -406,7 +430,14 @@ fun PixelSearchResultsScreen(
     val isBubblesWebEnabled = remember { repository.isPixelSearchBubblesWebEnabled() }
     val searchEngine = remember { repository.getPixelSearchEngine() }
 
-    fun performSearch(q: String) {
+    fun searchSettingsIndex(q: String): List<SearchableItem> {
+        val flags = repository.isEnableUnsupportedFeatures() to repository.isShowLegacyFeatures()
+        val index = settingsIndex?.takeIf { it.first == flags }?.second
+            ?: SearchRegistry.buildIndex(context, flags.first, flags.second).also { settingsIndex = flags to it }
+        return SearchRegistry.search(index, q)
+    }
+
+    suspend fun performSearch(q: String) {
         val trimmed = q.trim()
         if (trimmed.isEmpty()) {
             appResults = emptyList()
@@ -418,128 +449,113 @@ fun PixelSearchResultsScreen(
             matchingQsTiles = emptyList()
             shortcutResults = emptyList()
             isSearching = false
+            settledQuery = q
             return
         }
 
         isSearching = true
-        scope.launch(Dispatchers.IO) {
+        delay(SEARCH_DEBOUNCE_MS)
+        coroutineScope {
             if (isAppsEnabled) {
-                val installed = AppUtil.getInstalledApps(context, includeSelf = true)
-                val installedPkgs = installed.map { it.packageName }.toSet()
-                val freezeSelections = repository.loadFreezeSelectedApps()
-                val missingFrozenPkgs = freezeSelections
-                    .map { it.packageName }
-                    .filter { !installedPkgs.contains(it) }
-
-                val additionalFrozenApps = if (missingFrozenPkgs.isNotEmpty()) {
-                    AppUtil.getAppsByPackageNames(context, missingFrozenPkgs)
-                } else {
-                    emptyList()
-                }
-
-                val allApps = installed + additionalFrozenApps
-                val filteredApps = allApps
-                    .filter { app ->
-                        app.appName.contains(trimmed, ignoreCase = true)
+                launch {
+                    val apps = searchableApps.filterNotNull().first()
+                    appResults = withContext(Dispatchers.IO) {
+                        topAppMatches(apps, trimmed) { FreezeManager.isAppFrozen(context, it) }
+                            .map { if (it.isFrozen) it.copy(icon = it.icon?.let(::applyGrayscaleFilter)) else it }
                     }
-                    .map {
-                        val isFrozen = FreezeManager.isAppFrozen(context, it.packageName)
-                        val icon = if (isFrozen) {
-                            applyGrayscaleFilter(it.icon)
+                    appsQuery = q
+                }
+            }
+
+            if (isContactsEnabled) {
+                launch {
+                    contactResults = withContext(Dispatchers.IO) {
+                        val isGranted = ContextCompat.checkSelfPermission(
+                            context,
+                            android.Manifest.permission.READ_CONTACTS,
+                        ) == PackageManager.PERMISSION_GRANTED
+                        if (isGranted) loadContacts(context, trimmed) else emptyList()
+                    }
+                }
+            }
+
+            if (isMediaEnabled) {
+                launch {
+                    mediaResults = withContext(Dispatchers.IO) {
+                        if (PermissionUtils.hasMediaPermissions(context)) {
+                            FileSearchUtil.searchFiles(context, trimmed, limit = 6, searchMedia = true, searchDocs = false).mediaItems
                         } else {
-                            it.icon
+                            emptyList()
                         }
-                        PixelSearchResultItem.AppItem(
-                            appName = it.appName,
-                            packageName = it.packageName,
-                            icon = icon,
-                            isSystemApp = it.isSystemApp,
-                            isFrozen = isFrozen,
-                        )
                     }
-                    .sortedWith(compareBy({ !it.isFrozen }, { it.appName.lowercase() }))
-                    .take(6)
-                withContext(Dispatchers.Main) {
-                    appResults = filteredApps
                 }
             }
 
-            if (isContactsEnabled && ContextCompat.checkSelfPermission(
-                    context,
-                    android.Manifest.permission.READ_CONTACTS,
-                ) == PackageManager.PERMISSION_GRANTED
-            ) {
-                val contacts = loadContacts(context, trimmed)
-                withContext(Dispatchers.Main) {
-                    contactResults = contacts
-                }
-            }
-
-            if (isMediaEnabled && PermissionUtils.hasMediaPermissions(context)) {
-                val mediaSearchResults = FileSearchUtil.searchFiles(context, trimmed, limit = 6, searchMedia = true, searchDocs = false)
-                withContext(Dispatchers.Main) {
-                    mediaResults = mediaSearchResults.mediaItems
-                }
-            } else {
-                withContext(Dispatchers.Main) {
-                    mediaResults = emptyList()
-                }
-            }
-
-            if (isFilesEnabled && (PermissionUtils.hasManageExternalStoragePermission(context) || PermissionUtils.hasStoragePermission(context))) {
-                val fileSearchResults = FileSearchUtil.searchFiles(context, trimmed, limit = 6, searchMedia = false, searchDocs = true)
-                withContext(Dispatchers.Main) {
-                    fileResults = fileSearchResults.documentItems
-                }
-            } else {
-                withContext(Dispatchers.Main) {
-                    fileResults = emptyList()
+            if (isFilesEnabled) {
+                launch {
+                    fileResults = withContext(Dispatchers.IO) {
+                        if (PermissionUtils.hasManageExternalStoragePermission(context) || PermissionUtils.hasStoragePermission(context)) {
+                            FileSearchUtil.searchFiles(context, trimmed, limit = 6, searchMedia = false, searchDocs = true).documentItems
+                        } else {
+                            emptyList()
+                        }
+                    }
                 }
             }
 
             if (isSettingsEnabled) {
-                val systemSettings = loadSystemSettings(context, trimmed)
-                val results =
-                    SearchRegistry.search(
-                        context,
-                        trimmed,
-                        repository.isEnableUnsupportedFeatures(),
-                        repository.isShowLegacyFeatures(),
-                    )
-                val qsTiles = QSTileRegistry.searchTiles(
-                    context = context,
-                    query = trimmed,
-                    includeUnsupported = repository.isEnableUnsupportedFeatures(),
-                    isUseUsageStats = repository.getBoolean(SettingsRepository.KEY_USE_USAGE_ACCESS),
-                )
-                val mappedSettings = results
-                    .filter { it.featureKey != "Quick settings tiles" }
-                    .take(6)
-                    .map {
-                        PixelSearchResultItem.SettingItem(it)
+                launch {
+                    val (systemSettings, settings, qsTiles) = withContext(Dispatchers.IO) {
+                        Triple(
+                            loadSystemSettings(context, trimmed),
+                            searchSettingsIndex(trimmed)
+                                .filter { it.featureKey != "Quick settings tiles" }
+                                .take(6)
+                                .map { PixelSearchResultItem.SettingItem(it) },
+                            QSTileRegistry.searchTiles(
+                                context = context,
+                                query = trimmed,
+                                includeUnsupported = repository.isEnableUnsupportedFeatures(),
+                                isUseUsageStats = repository.getBoolean(SettingsRepository.KEY_USE_USAGE_ACCESS),
+                            ),
+                        )
                     }
-                withContext(Dispatchers.Main) {
                     systemSettingResults = systemSettings
-                    settingResults = mappedSettings
+                    settingResults = settings
                     matchingQsTiles = qsTiles
                 }
             }
 
             if (isShortcutsEnabled) {
-                val shortcuts = loadShortcuts(context, trimmed)
-                withContext(Dispatchers.Main) {
-                    shortcutResults = shortcuts
+                launch {
+                    shortcutResults = withContext(Dispatchers.IO) { loadShortcuts(context, trimmed) }
                 }
             }
-
-            withContext(Dispatchers.Main) {
-                isSearching = false
-            }
         }
+        isSearching = false
+        settledQuery = q
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            settingsIndex = null
+            if (isAppsEnabled) {
+                searchableApps.value = loadSearchableApps(context, repository)
+            }
+            refreshCount++
+        }
+    }
+
+    LaunchedEffect(newQueries) {
+        for (newQuery in newQueries) query = newQuery
     }
 
     LaunchedEffect(query) {
         userHasScrolled = false
+    }
+
+    LaunchedEffect(query, refreshCount) {
         performSearch(query)
     }
 
@@ -614,8 +630,10 @@ fun PixelSearchResultsScreen(
                 onFinish()
             }
             hasEssentials -> {
-                val setting = settingResults.first().searchableItem
-                context.startActivity(Destinations.featureIntent(context, setting.featureKey, setting.targetSettingHighlightKey))
+                val setting = settingResults.firstOrNull()?.searchableItem
+                context.startActivity(
+                    Destinations.featureIntent(context, setting?.featureKey ?: "Quick settings tiles", setting?.targetSettingHighlightKey),
+                )
                 onFinish()
             }
             hasShortcuts -> {
@@ -628,6 +646,17 @@ fun PixelSearchResultsScreen(
                 }
                 onFinish()
             }
+        }
+    }
+
+    val isTopResultReady = selectedTab == PixelSearchTab.WEB ||
+        settledQuery == query ||
+        (hasApps && appsQuery == query)
+
+    LaunchedEffect(pendingLaunchQuery, query, isTopResultReady) {
+        if (pendingLaunchQuery == query && isTopResultReady) {
+            pendingLaunchQuery = null
+            launchTopmostOrWeb()
         }
     }
 
@@ -799,10 +828,12 @@ fun PixelSearchResultsScreen(
                                                 text = { TranslatableText(R.string.action_unfreeze) },
                                                 onClick = {
                                                     onDismiss()
-                                                    scope.launch(Dispatchers.IO) {
-                                                        FreezeManager.unfreezeApp(context, app.packageName)
-                                                        viewModel.refreshFreezePickedApps(context, silent = true)
-                                                        performSearch(query)
+                                                    scope.launch {
+                                                        withContext(Dispatchers.IO) {
+                                                            FreezeManager.unfreezeApp(context, app.packageName)
+                                                            viewModel.refreshFreezePickedApps(context, silent = true)
+                                                        }
+                                                        refreshCount++
                                                     }
                                                 },
                                                 leadingIcon = {
@@ -1332,7 +1363,10 @@ fun PixelSearchResultsScreen(
             ) {
                 OutlinedTextField(
                     value = query,
-                    onValueChange = { query = it },
+                    onValueChange = {
+                        pendingLaunchQuery = null
+                        query = it
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester),
@@ -1375,7 +1409,7 @@ fun PixelSearchResultsScreen(
                         onSearch = {
                             HapticUtil.performVirtualKeyHaptic(view)
                             keyboardController?.hide()
-                            launchTopmostOrWeb()
+                            pendingLaunchQuery = query
                         }
                     ),
                 )
@@ -1429,6 +1463,34 @@ private fun SearchSectionHeader(
         modifier = modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp),
     )
 }
+
+private suspend fun loadSearchableApps(context: Context, repository: SettingsRepository): List<NotificationApp> {
+    val installed = AppUtil.getInstalledApps(context, includeSelf = true)
+    val installedPkgs = installed.map { it.packageName }.toSet()
+    val missingFrozenPkgs = withContext(Dispatchers.IO) { repository.loadFreezeSelectedApps() }
+        .map { it.packageName }
+        .filter { it !in installedPkgs }
+    return if (missingFrozenPkgs.isEmpty()) installed else installed + AppUtil.getAppsByPackageNames(context, missingFrozenPkgs)
+}
+
+internal fun topAppMatches(
+    apps: List<NotificationApp>,
+    query: String,
+    isFrozen: (String) -> Boolean,
+): List<PixelSearchResultItem.AppItem> =
+    apps
+        .filter { it.appName.contains(query, ignoreCase = true) }
+        .map {
+            PixelSearchResultItem.AppItem(
+                appName = it.appName,
+                packageName = it.packageName,
+                icon = it.icon,
+                isSystemApp = it.isSystemApp,
+                isFrozen = isFrozen(it.packageName),
+            )
+        }
+        .sortedWith(compareBy({ !it.isFrozen }, { it.appName.lowercase() }))
+        .take(6)
 
 private fun applyGrayscaleFilter(bitmap: ImageBitmap): ImageBitmap {
     val src = bitmap.asAndroidBitmap()
