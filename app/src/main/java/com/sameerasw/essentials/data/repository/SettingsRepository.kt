@@ -1016,6 +1016,7 @@ class SettingsRepository(
         const val KEY_ISLAND_LIVE_UPDATES_EXPANDED = "island_live_updates_expanded"
         const val KEY_ISLAND_LIVE_UPDATES_FILTER_APPS = "island_live_updates_filter_apps"
         const val KEY_ISLAND_LIVE_UPDATES_SELECTED_APPS = "island_live_updates_selected_apps"
+        const val KEY_ISLAND_NOTIF_BUBBLE = "island_notif_bubble"
         const val KEY_ISLAND_NOTIF_QUEUE = "island_notif_queue"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SIDE = "island_secondary_bubble_side"
         const val KEY_ISLAND_SECONDARY_BUBBLE_SPLIT = "island_secondary_bubble_split"
