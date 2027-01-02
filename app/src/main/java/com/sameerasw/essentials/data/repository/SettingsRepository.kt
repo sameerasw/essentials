@@ -808,6 +808,8 @@ class SettingsRepository(
         const val KEY_ISLAND_STATUSBAR_REPLICATE_SWITCH_SIDES = "island_statusbar_replicate_switch_sides"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_MAX_ICONS = "island_statusbar_replicate_max_icons"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_ICON_SIZE = "island_statusbar_replicate_icon_size"
+        const val KEY_ISLAND_STATUSBAR_REPLICATE_GROUP_APPS = "island_statusbar_replicate_group_apps"
+        const val KEY_ISLAND_STATUSBAR_REPLICATE_CHAT_ICONS = "island_statusbar_replicate_chat_icons"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_ITEMS = "island_statusbar_replicate_items"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_SYSTEM_NOTIFICATIONS = "island_statusbar_replicate_system_notifications"
         const val KEY_ISLAND_STATUSBAR_REPLICATE_PUSH_ENDS = "island_statusbar_replicate_push_ends"
