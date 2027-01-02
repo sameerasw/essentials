@@ -2525,7 +2525,7 @@
     <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
     <string name="action_reset_tour">Reset tour</string>
     <string name="tour_reset_toast">Tour reset</string>
-    <string name="label_ui_design">UI design</string>
+    <string name="label_ui_design">تصميم الواجهة</string>
     <string name="ui_design_expressive">Material Expressive</string>
     <string name="ui_design_one_ui">OneUI inspired</string>
     <string name="ui_design_experimental_info">Custom UI styles are experimental and might not be perfect</string>
@@ -3167,7 +3167,7 @@
     <string name="cat_sync">المزامنة</string>
     <string name="desc_ripple_animation">تفعيل رسوم التموّج السائل في جميع أنحاء الواجهة</string>
     <string name="label_motion_blur_amount">المقدار</string>
-    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="label_marquee_speed">سرعة تمرير النص</string>
     <string name="bug_report_issue_details">تفاصيل المشكلة</string>
     <string name="bug_report_field_severity">الخطورة</string>
     <string name="bug_report_field_area">المجال (اختياري)</string>
