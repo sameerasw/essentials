@@ -172,6 +172,7 @@ object SharedSettingSchema {
                 "brief_carousel_prefers" to choice("last", "notifications", "hidden"),
                 "shade_theme" to choice("auto", "light", "dark"),
                 "statusbar_replicate_items" to CsvList(setOf("time", "battery", "network", "notifications")),
+                "statusbar_replicate_overflow" to choice("number", "dot", "none"),
                 "statusbar_replicate_time_side" to choice("left", "right"),
                 "statusbar_replicate_theme" to choice("dynamic", "system", "light", "dark"),
                 "brief_section_order" to CsvList(briefSections),
