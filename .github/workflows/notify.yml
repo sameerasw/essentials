@@ -8,6 +8,11 @@ on:
   pull_request_target:
     types: [opened, closed, reopened]
   workflow_dispatch:
+    inputs:
+      prerelease:
+        description: 'Send the newest release, including pre-releases'
+        type: boolean
+        default: false
 
 jobs:
   notify:
@@ -34,6 +39,8 @@ jobs:
           EVENT_ACTION: ${{ github.event.action }}
           EVENT_SENDER: ${{ github.event.sender.login }}
           GH_TOKEN: ${{ github.token }}
+          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
+          INCLUDE_PRERELEASE: ${{ inputs.prerelease }}
         run: |
           echo "final_chat_id=${CHAT_ID:- -1001653455300}" >> $GITHUB_OUTPUT
           echo "final_topic_id=${TOPIC_ID:-71370}" >> $GITHUB_OUTPUT
@@ -48,22 +55,30 @@ jobs:
           
           if [[ "$EVENT" == "release" || "$EVENT" == "workflow_dispatch" ]]; then
             if [[ "$EVENT" == "workflow_dispatch" ]]; then
-              DATA=$(gh api repos/$REPO/releases/latest)
+              if [[ "$INCLUDE_PRERELEASE" == "true" ]]; then
+                DATA=$(gh api "repos/$REPO/releases?per_page=20" --jq '[.[] | select(.draft | not)] | max_by(.published_at)')
+              else
+                DATA=$(gh api repos/$REPO/releases/latest)
+              fi
               RAW_BODY=$(echo "$DATA" | jq -r .body)
               TAG=$(echo "$DATA" | jq -r .tag_name)
               URL=$(echo "$DATA" | jq -r .html_url)
+              PRERELEASE=$(echo "$DATA" | jq -r .prerelease)
             else
               RAW_BODY="$RELEASE_BODY"
               TAG="$RELEASE_TAG"
               URL="$RELEASE_URL"
+              PRERELEASE="$RELEASE_PRERELEASE"
             fi
             
+            KIND=$([[ "$PRERELEASE" == "true" ]] && echo "🧪 <b>New Pre-release:" || echo "🚀 <b>New Release:")
+
             export RAW_BODY
             CLEAN_BODY=$(python3 .github/scripts/clean_release_notes.py)
 
             {
               echo "full_message<<EOF"
-              echo "🚀 <b>New Release: $REPO $TAG</b>"
+              echo "$KIND $REPO $TAG</b>"
               echo "<a href='$URL'>View Release Details</a>"
               echo ""
               echo "<b>Release notes:</b>"
