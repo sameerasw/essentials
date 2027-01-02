@@ -1971,7 +1971,7 @@
     <string name="island_rotation_mode_landscape">Only when landscape</string>
     <string name="island_provider_chip_title">顯示為小卡片</string>
     <string name="debug_ui_margin_overlay_title">調試 UI 邊距疊加層</string>
-    <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
+    <string name="island_statusbar_ignore_notifications_title">忽略通知</string>
     <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
     <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
     <string name="island_dismiss_direction_title">Dismiss swipe</string>
@@ -2146,7 +2146,7 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="island_provider_pair_refused">This app doesn\'t trust this version of Essentials</string>
     <string name="island_persistent_order_title">Persistent ordering</string>
     <string name="island_persistent_order_info">This mode prioritizes the ordering of the island items rather than moving them around for best balance. This may lead to unexpected spacing.</string>
-    <string name="island_timeout_after_marquee_title">Wait for scrolling text to finish</string>
+    <string name="island_timeout_after_marquee_title">等待滚动文字完成</string>
     <string name="island_calendar_icon_only_title">Icon only</string>
     <string name="config_share_row_title">Share my config</string>
     <string name="config_share_action_share">Share</string>
@@ -2416,8 +2416,8 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="face_unlock_button_position_title">Button position</string>
     <string name="duo_outline_color_title">Outline color</string>
     <string name="duo_outline_color_auto">Auto</string>
-    <string name="duo_outline_color_dark">Dark</string>
-    <string name="duo_outline_color_light">Light</string>
+    <string name="duo_outline_color_dark">深色</string>
+    <string name="duo_outline_color_light">浅色</string>
     <string name="media_output_this_phone">This phone</string>
     <string name="media_output_wired">Wired</string>
     <string name="settings_play_services_missing_title">Google Play 服务不可用</string>
@@ -2485,9 +2485,9 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="island_live_order_title">Ordering</string>
     <string name="island_live_order_recent">Recent</string>
     <string name="island_live_order_priority">Priority</string>
-    <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
-    <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
-    <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
+    <string name="diy_action_bluetooth_on">打开蓝牙</string>
+    <string name="diy_action_bluetooth_off">关闭蓝牙</string>
+    <string name="diy_action_bluetooth_toggle">切换蓝牙</string>
     <string name="island_shadow_title">Island shadow</string>
     <string name="island_shadow_blur_title">Blur</string>
     <string name="island_shadow_spread_title">Spread</string>
@@ -2604,4 +2604,12 @@ Tips: 关键词仅在单词开头时才会展开，因此网址（URL）和时�
     <string name="island_section_hiding">隐藏</string>
     <string name="island_expanded_timeout_title">展开超时</string>
     <string name="island_expanded_timeout_desc">恢复之前的持续时间（数值为0时表示不限时）</string>
+    <string name="island_auto_align_camera">自动对齐摄像头</string>
+    <string name="disable_interactions_in_full_screen_title">全屏时禁用交互</string>
+    <string name="duo_slide_mirror_direction_title">镜像方向</string>
+    <string name="island_devices_battery_title">设备电量</string>
+    <string name="diy_category_calendar">日历</string>
+    <string name="island_reorder_title">排序</string>
+    <string name="app_colors_card_title">设置自定义颜色</string>
+    <string name="app_colors_card_desc">覆盖每个应用的灯光颜色</string>
 </resources>
