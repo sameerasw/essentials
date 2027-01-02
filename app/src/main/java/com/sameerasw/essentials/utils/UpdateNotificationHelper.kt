@@ -129,6 +129,10 @@ object UpdateNotificationHelper {
             .notify(WEAR_NOTIFICATION_ID, notification)
     }
 
+    fun cancelWearUpdateNotification(context: Context) {
+        context.getSystemService(NotificationManager::class.java).cancel(WEAR_NOTIFICATION_ID)
+    }
+
     fun showDownloadProgressNotification(
         context: Context,
         version: String,

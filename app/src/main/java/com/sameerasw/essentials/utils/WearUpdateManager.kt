@@ -145,6 +145,11 @@ object WearUpdateManager {
         context: Context,
         force: Boolean = false,
     ): UpdateInfo? {
+        if (WatchLink.isUnlinked(context)) {
+            available.value = null
+            lastCheckKey = null
+            return null
+        }
         val current = loadWatchApp(context).versionName ?: return null
         val isPreRelease = isPreReleaseEnabled(context)
         val key = "$current:$isPreRelease"

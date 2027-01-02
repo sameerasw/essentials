@@ -26,6 +26,8 @@ object WatchLink {
 
     fun unlink(context: Context) {
         SettingsRepository(context).putBoolean(SettingsRepository.KEY_WATCH_UNLINKED, true)
+        UpdateNotificationHelper.cancelWearUpdateNotification(context)
+        WearUpdateManager.available.value = null
         if (!PlayServices.isAvailable(context)) return
         val dataClient = Wearable.getDataClient(context)
         syncedPaths.forEach { path ->
