@@ -173,6 +173,8 @@ object SharedSettingSchema {
                 "shade_theme" to choice("auto", "light", "dark"),
                 "statusbar_replicate_items" to CsvList(setOf("time", "battery", "network", "notifications")),
                 "statusbar_replicate_overflow" to choice("number", "dot", "none"),
+                "statusbar_replicate_max_icons" to IntRange(2, 10),
+                "statusbar_replicate_icon_size" to FloatRange(10f, 20f),
                 "statusbar_replicate_time_side" to choice("left", "right"),
                 "statusbar_replicate_theme" to choice("dynamic", "system", "light", "dark"),
                 "brief_section_order" to CsvList(briefSections),
