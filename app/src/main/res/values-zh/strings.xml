@@ -484,7 +484,7 @@
     <string name="feat_screen_locked_security_title">锁屏安全</string>
     <string name="feat_app_lock_title">应用锁</string>
     <string name="feat_app_lock_desc">使用生物识别保护应用</string>
-    <string name="feat_biometrics_only_title">Biometrics only</string>
+    <string name="feat_biometrics_only_title">仅使用生物技术</string>
     <string name="feat_biometrics_only_desc">Remove the screen lock PIN, pattern or password fallback</string>
     <string name="biometrics_unavailable_toast">No usable biometrics on this device</string>
     <string name="app_lock_auto_lock_delay_title">自动锁定延迟</string>
@@ -1856,9 +1856,9 @@
     <string name="feat_aod_wallpaper_use_daily_live">Use today\'s wallpaper</string>
     <string name="feat_aod_wallpaper_extended_media">显示播放信息</string>
     <string name="feat_aod_wallpaper_extended_app_icon">将音符替换为应用图标</string>
-    <string name="feat_volume_steps_title">音量調整加大</string>
+    <string name="feat_volume_steps_title">音量调整加大</string>
     <string name="feat_volume_steps_desc">每次按鍵時更快地調節音量</string>
-    <string name="feat_app_volume_title">App音量隔離</string>
+    <string name="feat_app_volume_title">App音量隔离</string>
     <string name="feat_app_volume_desc">為每個應用單獨設置音量</string>
     <string name="volume_steps_enable_title">开启音量级数</string>
     <string name="volume_steps_per_press_title">每次按压音量的调节级数</string>
@@ -1867,7 +1867,7 @@
     <string name="app_volume_add_app_desc">为每个应用设置初始音量</string>
     <string name="feat_widget_stack_title">小部件叠放</string>
     <string name="feat_widget_stack_desc">将多个小部件叠放在一起，并在它们之间滑动切换</string>
-    <string name="feat_face_unlock_brightness_title">人脸捕光</string>
+    <string name="feat_face_unlock_brightness_title">人脸补光</string>
     <string name="feat_face_unlock_brightness_desc">在低光環境下調高螢幕亮度</string>
     <string name="island_preview_stage_title">预览</string>
     <string name="app_colors_auto">自动</string>
@@ -1998,7 +1998,15 @@
     <string name="what_is_this">这是什么？</string>
     <string name="label_feature_designed_by">Designed by</string>
     <string name="label_how_to_use">使用方法</string>
-    <string name="shut_up_how_to_use">1. Grant Write secure settings and Usage access from the permissions prompt. Shizuku is needed for freezing apps.\n\n2. Tap Select Apps and pick the apps that refuse to run with developer options, debugging or accessibility turned on, such as banking or payment apps.\n\n3. Tap an app to choose what gets hidden for it: Developer Options, USB Debugging, Wireless Debugging and Accessibility Services. You can also turn on Auto Freeze to freeze the app after you leave it, and Restore keyboard to switch back to your keyboard afterwards.\n\n4. Tap Create shortcut for each app and add it to your home screen. Always open the app from this shortcut, never from its normal icon, so the settings are turned off before the app starts and can check them.\n\n5. When you leave the app, Shut-Up! waits for the Restoration Delay and then shows a notification. Tap it to turn everything back on. Set Restore mode to Auto if you would rather have the settings restored on their own.\n\nTips: if wireless debugging was turned off, Shizuku may stop working, so enable Attempt Shizuku restart. Use the Keyboard option to pick the keyboard to restore, or leave it on Skip. With Auto Freeze, a notification counts down and lets you freeze now or abort.</string>
+    <string name="shut_up_how_to_use">1.在权限弹窗中授予\"写入安全设置\"和\"使用情况访问\"权限。冻结应用需要 Shizuku。
+
+2.点击\"选择应用\"，挑选那些在开发者选项、调试或无障碍服务开启时拒绝运行的应用，例如银行或支付类应用。
+
+3.点击某个应用，选择要为其隐藏哪些内容：开发者选项、USB 调试、无线调试和无障碍服务。你还可以开启\"自动冻结\"，在你离开该应用后冻结它；以及开启\"恢复键盘\"，以便之后切换回你使用的键盘。
+
+4.为每个应用点击\"创建快捷方式\"并将其添加到主屏幕。务必通过这个快捷方式打开应用，切勿从它原来的普通图标打开，这样相关设置在应用启动前就已被关闭，应用也就能对其进行检查。
+
+5.当你离开应用后，Shut-Up! 会等待\"恢复延迟\"，然后显示一条通知。点击该通知即可将所有设置恢复原状。如果你更希望这些设置自行恢复，可将\"恢复模式\"设为\"自动\"。</string>
     <string name="screenshot_auto_clean_title">自動清理截圖</string>
     <string name="screenshot_auto_clean_note">每張新截圖都會收到一則無聲通知供你選擇保留；已加星號的截圖則會永久保留。</string>
     <string name="screenshots_cleaned_count_title">已清理截圖</string>
