@@ -2000,6 +2000,12 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_neural_expressive_title">Animación expresiva</string>
     <string name="island_neural_expressive_always_title">Siempre mostrar al expandir </string>
     <string name="island_statusbar_aware_width_title">Ancho de la barra de estado</string>
+    <string name="island_section_custom_statusbar">Custom statusbar</string>
+    <string name="island_replicate_statusbar_title">Replicate statusbar</string>
+    <string name="island_replicate_time_placement_title">Time placement</string>
+    <string name="island_replicate_theme_title">Statusbar theme</string>
+    <string name="island_replicate_items_title">Statusbar items</string>
+    <string name="island_replicate_push_ends_title">Push items towards the ends</string>
     <string name="keep_in_full_screen_title">Mantenlo en pantalla completa</string>
     <string name="feat_volume_steps_title">Escalones de volumen</string>
     <string name="feat_volume_steps_desc">Cambia el volumen del medio más rápido con cada pulsación de tecla</string>

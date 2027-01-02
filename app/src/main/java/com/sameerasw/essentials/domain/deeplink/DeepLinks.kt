@@ -18,6 +18,7 @@ import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.island.ui.features.display.ISLAND_NOTCH_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
 import com.sameerasw.island.ui.features.display.ISLAND_SECONDARY_BUBBLES_FEATURE_ID
+import com.sameerasw.island.ui.features.display.ISLAND_STATUSBAR_FEATURE_ID
 
 sealed interface DeepLinkTarget {
     data class Feature(
@@ -81,6 +82,16 @@ object DeepLinks {
             "island_move_live_activities",
             "island_live_order_picker",
         ).associateWith { ISLAND_SECONDARY_BUBBLES_FEATURE_ID } +
+            listOf(
+                "island_statusbar_replicate",
+                "island_statusbar_replicate_time_side",
+                "island_statusbar_replicate_theme",
+                "island_statusbar_replicate_items",
+                "island_statusbar_replicate_overflow",
+                "island_statusbar_replicate_switch_sides",
+                "island_statusbar_replicate_system_notifications",
+                "island_statusbar_replicate_push_ends",
+            ).associateWith { ISLAND_STATUSBAR_FEATURE_ID } +
             listOf("island_bond_edge", "island_bond_scale", "island_always_bond", "island_bond_keep_gap")
                 .associateWith { ISLAND_NOTCH_FEATURE_ID }
 
