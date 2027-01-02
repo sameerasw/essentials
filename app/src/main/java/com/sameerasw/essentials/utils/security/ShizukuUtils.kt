@@ -69,6 +69,7 @@ object ShizukuUtils {
             binder = Shizuku.getBinder()
             try {
                 StatusBarManager.onShizukuBinderReceived(com.sameerasw.essentials.EssentialsApp.context)
+                StatusBarInsetsUtils.reapplyIfNeeded(com.sameerasw.essentials.EssentialsApp.context)
                 ExternalIsland.onPrivilegesChanged()
             } catch (_: Throwable) {
             }
