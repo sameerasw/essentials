@@ -39,6 +39,7 @@ fun FreezeTagColorPicker(
             selectedColorHex = selectedColorHex,
             onColorSelected = onColorSelected,
             tone = SpectrumTone.PASTEL,
+            liveUpdates = true,
         )
     }
 }

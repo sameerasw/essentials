@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.ui.core.pickers
 
 import android.graphics.Matrix
+import android.os.SystemClock
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.MutableTransitionState
@@ -42,6 +43,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -95,6 +97,7 @@ private const val NEUTRAL_SPAN = 40f
 private const val NEUTRAL_BLEND = 8f
 private const val NEUTRAL_SATURATION = 0.08f
 private const val HAPTIC_STEP = 12f
+private const val LIVE_INTERVAL_MS = 50L
 private const val DETENT_RADIUS = 8f
 private const val DETENT_GRIP = 0.4f
 
@@ -180,15 +183,17 @@ fun ColorSpectrumPicker(
     autoColor: Color? = null,
     tone: SpectrumTone = SpectrumTone.VIVID,
     neutrals: List<String> = listOf(WHITE),
+    liveUpdates: Boolean = false,
 ) {
     val view = LocalView.current
     val isAuto = allowAuto && selectedColorHex.equals("auto", ignoreCase = true)
     val savedColor = remember(selectedColorHex) { colorOf(selectedColorHex) }
     val neutralColors = remember(neutrals) { neutrals.mapNotNull(::colorOf) }
     val maxPosition = MAX_HUE + NEUTRAL_SPAN * neutralColors.size
-    var position by remember(selectedColorHex) {
+    var position by remember {
         mutableFloatStateOf(savedColor?.let { positionOf(it, neutralColors) } ?: 0f)
     }
+    val lastLiveUpdate = remember { longArrayOf(0L) }
     fun colorAt(value: Float): Color =
         if (value <= MAX_HUE) {
             tone.colorAt(value)
@@ -197,6 +202,11 @@ fun ColorSpectrumPicker(
         }
     val pickedColor = colorAt(position)
     var isDragging by remember { mutableStateOf(false) }
+    LaunchedEffect(selectedColorHex, neutralColors) {
+        if (!isDragging && !colorAt(position).toHex().equals(selectedColorHex, ignoreCase = true)) {
+            position = savedColor?.let { positionOf(it, neutralColors) } ?: 0f
+        }
+    }
     val isActive = isDragging || !isAuto
     val thumbColor = savedColor?.takeUnless { isDragging } ?: pickedColor
     var isPressed by remember { mutableStateOf(false) }
@@ -290,6 +300,11 @@ fun ColorSpectrumPicker(
                 }
                 isDragging = true
                 position = next
+                val now = SystemClock.uptimeMillis()
+                if (liveUpdates && now - lastLiveUpdate[0] >= LIVE_INTERVAL_MS) {
+                    lastLiveUpdate[0] = now
+                    onColorSelected(colorAt(next).toHex())
+                }
             },
             onValueChangeFinished = {
                 if (isDragging) {

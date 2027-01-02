@@ -352,6 +352,7 @@ private fun HilightProgressSection(
         ColorSpectrumPicker(
             selectedColorHex = String.format("#%06X", color and 0xFFFFFF),
             onColorSelected = { hex -> viewModel.setHilightProgressColor(hex.toColorInt()) },
+            liveUpdates = true,
         )
     }
 
