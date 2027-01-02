@@ -4,9 +4,12 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import kotlinx.coroutines.delay
 
 object LauncherUtils {
     const val KEY_CYCLE_LAUNCHERS = "default_launcher_cycle_packages"
+
+    private const val KEY_SHORTCUTS_ENABLED = "default_launcher_shortcuts_enabled"
 
     private fun homeIntent() = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
 
@@ -32,6 +35,27 @@ object LauncherUtils {
         } catch (_: Exception) {
             pkg
         }
+
+    fun areShortcutsEnabled(context: Context): Boolean =
+        SettingsRepository(context).getBoolean(KEY_SHORTCUTS_ENABLED, false)
+
+    fun setShortcutsEnabled(
+        context: Context,
+        enabled: Boolean,
+    ) {
+        SettingsRepository(context).putBoolean(KEY_SHORTCUTS_ENABLED, enabled)
+    }
+
+    fun canSwitchDirectly(context: Context): Boolean = ShellUtils.isAvailable(context) && ShellUtils.hasPermission(context)
+
+    suspend fun switchTo(
+        context: Context,
+        pkg: String,
+    ) {
+        ShellUtils.runCommand(context, "cmd role add-role-holder --user 0 android.app.role.HOME $pkg")
+        delay(300)
+        ShellUtils.runCommand(context, "input keyevent KEYCODE_HOME")
+    }
 
     fun cycleLaunchers(context: Context): List<String> {
         val installed = installedLaunchers(context)

@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials
 
+import com.sameerasw.essentials.domain.genai.GenAIEvaluator
 import com.sameerasw.essentials.ui.core.cards.FlavorPicker
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.DIYTabs
@@ -1146,6 +1147,18 @@ fun SettingsContent(
                     isChecked = isGenAIAutomationEnabled,
                     onCheckedChange = { viewModel.setGenAIAutomationEnabled(it, context) },
                 )
+                if (BuildConfig.DEBUG) {
+                    TextButton(
+                        onClick = {
+                            grantScope.launch {
+                                val (passed, total) = GenAIEvaluator.run(context.applicationContext)
+                                Toast.makeText(context, "AI request set: $passed of $total passed", Toast.LENGTH_LONG).show()
+                            }
+                        },
+                    ) {
+                        Text("Run AI request set")
+                    }
+                }
             }
         }
 

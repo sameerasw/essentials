@@ -103,6 +103,23 @@ class GitHubRepository {
             }
         }
 
+    suspend fun getTrackedRelease(
+        owner: String,
+        repo: String,
+        allowPreReleases: Boolean,
+        token: String? = null,
+    ): GitHubRelease? {
+        if (allowPreReleases) {
+            val releases = getReleases(owner, repo, token)
+            return releases.firstOrNull { it.hasApk() } ?: releases.firstOrNull()
+        }
+        val latest = getLatestRelease(owner, repo, token)
+        if (latest?.hasApk() == true) return latest
+        return getReleases(owner, repo, token).firstOrNull { !it.prerelease && it.hasApk() } ?: latest
+    }
+
+    private fun GitHubRelease.hasApk() = assets.any { it.name.endsWith(".apk") }
+
     suspend fun getReadme(
         owner: String,
         repo: String,

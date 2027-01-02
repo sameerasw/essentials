@@ -940,6 +940,7 @@
     <string name="diy_action_ai_assistant">AI Assistant</string>
     <string name="diy_action_take_screenshot">Take Screenshot</string>
     <string name="diy_action_toggle_media_volume">Toggle Media Volume</string>
+    <string name="diy_action_open_volume_panel">Відкрити панель гучності</string>
     <string name="diy_action_like_current_song">Like Current Song</string>
     <string name="diy_action_circle_to_search">Circle to Search</string>
     <string name="diy_action_pin_app">Pin Foreground App</string>
@@ -2294,4 +2295,23 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Не підтримується: %1$s</string>
+    <string name="genai_problem_name_not_found">«%1$s» не знайдено на цьому телефоні</string>
+    <string name="genai_problem_missing_value">Потрібно більше подробиць: %1$s</string>
+    <string name="genai_problem_dismiss">Щоб відхилити сповіщення, потрібен тригер сповіщення</string>
+    <string name="genai_problem_missing_trigger">Тригер не розпізнано</string>
+    <string name="genai_problem_missing_state">Умову не розпізнано</string>
+    <string name="genai_problem_missing_apps">Застосунок не розпізнано</string>
+    <string name="genai_problem_missing_actions">Дію не розпізнано</string>
+    <string name="genai_incomplete_hint">Натисніть «Редагувати», щоб завершити автоматизацію</string>
+    <string name="genai_saved_disabled">Буде збережено вимкненою, доки ви не надасте: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Ярлики застосунку</string>
+    <string name="default_launcher_shortcut_label">Перемкнути на %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Показувати лише режими</string>
+    <string name="duo_section_island">Острівець</string>
+    <string name="duo_section_colors">Кольори</string>
+    <string name="duo_section_battery_colors">Кольори акумулятора</string>
+    <string name="duo_section_size">Розмір</string>
+    <string name="duo_section_outline">Контур і тінь</string>
+    <string name="duo_theme_title">Очікувана тема системи</string>
 </resources>

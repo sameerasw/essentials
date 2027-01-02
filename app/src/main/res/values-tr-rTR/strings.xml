@@ -952,6 +952,7 @@ Bu özelliği etkinleştirmek için güvenli ayarlar yazma izni, zorla kapatma s
     <string name="diy_action_ai_assistant">Yapay Zeka Asistanı</string>
     <string name="diy_action_take_screenshot">Ekran görüntüsü al</string>
     <string name="diy_action_toggle_media_volume">Medya Ses Seviyesini Aç/Kapat</string>
+    <string name="diy_action_open_volume_panel">Ses panelini aç</string>
     <string name="diy_action_like_current_song">Şu anki şarkıyı beğen</string>
     <string name="diy_action_circle_to_search">Aramak için Daire</string>
     <string name="diy_action_pin_app">Ön Plan Uygulamasını Sabitle</string>
@@ -2369,4 +2370,23 @@ Sol ve sağ hareket alanları için kenar genişliklerini ayarlayın ve uygulama
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Desteklenmiyor: %1$s</string>
+    <string name="genai_problem_name_not_found">Bu telefonda “%1$s” bulunamadı</string>
+    <string name="genai_problem_missing_value">Daha fazla ayrıntı gerekli: %1$s</string>
+    <string name="genai_problem_dismiss">Bir bildirimi kapatmak için bildirim tetikleyicisi gerekir</string>
+    <string name="genai_problem_missing_trigger">Tetikleyici anlaşılmadı</string>
+    <string name="genai_problem_missing_state">Koşul anlaşılmadı</string>
+    <string name="genai_problem_missing_apps">Uygulama anlaşılmadı</string>
+    <string name="genai_problem_missing_actions">Eylem anlaşılmadı</string>
+    <string name="genai_incomplete_hint">Bu otomasyonu tamamlamak için düzenle’ye dokunun</string>
+    <string name="genai_saved_disabled">Şu izni verene kadar kapalı kaydedilecek: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Uygulama kısayolları</string>
+    <string name="default_launcher_shortcut_label">%1$s uygulamasına geç</string>
+    <string name="island_sound_mode_only_modes_title">Yalnızca modları göster</string>
+    <string name="duo_section_island">Ada</string>
+    <string name="duo_section_colors">Renkler</string>
+    <string name="duo_section_battery_colors">Pil renkleri</string>
+    <string name="duo_section_size">Boyut</string>
+    <string name="duo_section_outline">Dış çizgi ve gölge</string>
+    <string name="duo_theme_title">Beklenen sistem teması</string>
 </resources>

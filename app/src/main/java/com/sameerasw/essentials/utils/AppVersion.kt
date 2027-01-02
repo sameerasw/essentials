@@ -31,6 +31,10 @@ data class AppVersion(
     }
 
     companion object {
+        private val TAG_NUMBERS = Regex("\\d+(?:\\.\\d+)*")
+        private val TAG_PRE_RELEASE =
+            Regex("(?<![a-z])(alpha|beta|rc|preview|pre|dev|nightly)(?![a-z])[._-]?(\\d*)", RegexOption.IGNORE_CASE)
+
         val alwaysOfferDownload: Boolean
             get() = BuildConfig.DEBUG || parse(BuildConfig.VERSION_NAME).preRelease.isNotEmpty()
 
@@ -41,6 +45,23 @@ data class AppVersion(
                 preRelease = parts.getOrNull(1)?.split(".").orEmpty(),
             )
         }
+
+        fun parseTag(value: String): AppVersion {
+            val numbers = TAG_NUMBERS.findAll(value).map { it.value }.toList()
+            val core = numbers.firstOrNull { "." in it } ?: numbers.firstOrNull().orEmpty()
+            val preRelease = TAG_PRE_RELEASE.find(value)?.destructured?.let { (name, number) ->
+                listOf(name.lowercase(), number.ifEmpty { "0" })
+            }
+            return AppVersion(
+                numbers = core.split(".").map { it.toIntOrNull() ?: 0 },
+                preRelease = preRelease.orEmpty(),
+            )
+        }
+
+        fun isNewerTag(
+            installed: String,
+            tag: String,
+        ): Boolean = parseTag(tag) > parseTag(installed)
 
         fun isNewer(
             current: String,

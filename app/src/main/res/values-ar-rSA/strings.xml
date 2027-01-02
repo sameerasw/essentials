@@ -940,6 +940,7 @@
     <string name="diy_action_ai_assistant">مساعد الذكاء الاصطناعي</string>
     <string name="diy_action_take_screenshot">التقاط لقطة شاشة</string>
     <string name="diy_action_toggle_media_volume">تبديل مستوى صوت الوسائط</string>
+    <string name="diy_action_open_volume_panel">فتح لوحة الصوت</string>
     <string name="diy_action_like_current_song">الإعجاب بالأغنية الحالية</string>
     <string name="diy_action_circle_to_search">Circle to Search</string>
     <string name="diy_action_pin_app">تثبيت التطبيق في المقدمة</string>
@@ -2294,4 +2295,23 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">غير مدعوم: %1$s</string>
+    <string name="genai_problem_name_not_found">تعذّر العثور على «%1$s» في هذا الهاتف</string>
+    <string name="genai_problem_missing_value">مطلوب مزيد من التفاصيل: %1$s</string>
+    <string name="genai_problem_dismiss">يتطلب تجاهل الإشعار مشغّل إشعارات</string>
+    <string name="genai_problem_missing_trigger">لم يتم فهم أي مشغّل</string>
+    <string name="genai_problem_missing_state">لم يتم فهم أي شرط</string>
+    <string name="genai_problem_missing_apps">لم يتم فهم أي تطبيق</string>
+    <string name="genai_problem_missing_actions">لم يتم فهم أي إجراء</string>
+    <string name="genai_incomplete_hint">اضغط على تعديل لإكمال هذه الأتمتة</string>
+    <string name="genai_saved_disabled">سيتم حفظها متوقفة إلى أن تمنح: %1$s</string>
+    <string name="default_launcher_shortcuts_title">اختصارات التطبيق</string>
+    <string name="default_launcher_shortcut_label">التبديل إلى %1$s</string>
+    <string name="island_sound_mode_only_modes_title">إظهار الأوضاع فقط</string>
+    <string name="duo_section_island">الجزيرة</string>
+    <string name="duo_section_colors">الألوان</string>
+    <string name="duo_section_battery_colors">ألوان البطارية</string>
+    <string name="duo_section_size">الحجم</string>
+    <string name="duo_section_outline">المخطط والظل</string>
+    <string name="duo_theme_title">سمة النظام المتوقعة</string>
 </resources>

@@ -164,6 +164,29 @@ class WallpaperRepository {
             }
         }
 
+    suspend fun applyWallpaperFile(
+        context: Context,
+        file: File,
+        flags: Int,
+        canApply: () -> Boolean,
+    ): Boolean =
+        withContext(Dispatchers.IO) {
+            try {
+                val rawBitmap = BitmapFactory.decodeFile(file.absolutePath)
+                if (rawBitmap == null) {
+                    file.delete()
+                    return@withContext false
+                }
+                val bitmap = centerCropToScreen(context, rawBitmap)
+                if (!canApply()) return@withContext false
+                WallpaperManager.getInstance(context).setBitmap(bitmap, null, true, flags)
+                true
+            } catch (e: Exception) {
+                e.printStackTrace()
+                false
+            }
+        }
+
     private fun centerCropToScreen(
         context: Context,
         bitmap: Bitmap,

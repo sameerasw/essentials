@@ -8,9 +8,7 @@ import android.provider.Settings
 import android.service.quicksettings.Tile
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.utils.LauncherUtils
-import com.sameerasw.essentials.utils.ShellUtils
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -26,20 +24,13 @@ class DefaultLauncherTileService : BaseTileService() {
 
     override fun getTileState(): Int = Tile.STATE_INACTIVE
 
-    private fun canSwitchDirectly(): Boolean = ShellUtils.isAvailable(this) && ShellUtils.hasPermission(this)
-
     override fun onTileClick() {
         val launchers = LauncherUtils.cycleLaunchers(this)
-        if (launchers.size > 1 && canSwitchDirectly()) {
+        if (launchers.size > 1 && LauncherUtils.canSwitchDirectly(this)) {
             val current = LauncherUtils.currentLauncher(this)
             val next = launchers[(launchers.indexOf(current) + 1) % launchers.size]
             serviceScope.launch(Dispatchers.IO) {
-                ShellUtils.runCommand(
-                    this@DefaultLauncherTileService,
-                    "cmd role add-role-holder --user 0 android.app.role.HOME $next",
-                )
-                delay(300)
-                ShellUtils.runCommand(this@DefaultLauncherTileService, "input keyevent KEYCODE_HOME")
+                LauncherUtils.switchTo(this@DefaultLauncherTileService, next)
                 withContext(Dispatchers.Main) { updateTile() }
             }
             return

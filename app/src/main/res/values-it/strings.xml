@@ -2371,4 +2371,24 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="diy_action_open_volume_panel">Apri pannello volume</string>
+    <string name="genai_problem_unsupported">Non supportato: %1$s</string>
+    <string name="genai_problem_name_not_found">“%1$s” non trovato su questo telefono</string>
+    <string name="genai_problem_missing_value">Servono più dettagli: %1$s</string>
+    <string name="genai_problem_dismiss">Per ignorare una notifica serve un attivatore di notifica</string>
+    <string name="genai_problem_missing_trigger">Nessun attivatore compreso</string>
+    <string name="genai_problem_missing_state">Nessuna condizione compresa</string>
+    <string name="genai_problem_missing_apps">Nessuna app compresa</string>
+    <string name="genai_problem_missing_actions">Nessuna azione compresa</string>
+    <string name="genai_incomplete_hint">Tocca modifica per completare questa automazione</string>
+    <string name="genai_saved_disabled">Verrà salvata disattivata finché non concedi: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Scorciatoie app</string>
+    <string name="default_launcher_shortcut_label">Passa a %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Mostra solo le modalità</string>
+    <string name="duo_section_island">Isola</string>
+    <string name="duo_section_colors">Colori</string>
+    <string name="duo_section_battery_colors">Colori della batteria</string>
+    <string name="duo_section_size">Dimensioni</string>
+    <string name="duo_section_outline">Contorno e ombra</string>
+    <string name="duo_theme_title">Tema di sistema previsto</string>
 </resources>

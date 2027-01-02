@@ -1984,6 +1984,7 @@ Requiere permiso de administrador del dispositivo si se utiliza el bloqueo.</str
     <string name="island_pulse_shadow_duration_title">Duración de la Animación</string>
     <string name="island_max_items_title">Número máximo de elementos a mostrar</string>
     <string name="island_sound_mode_keep_icon_title">Muestra el Icono</string>
+    <string name="island_sound_mode_only_modes_title">Mostrar solo modos</string>
     <string name="island_battery_idle_color_title">Color Inactivo</string>
     <string name="island_brief_title">Actividades</string>
     <string name="duo_hide_when_locked_title">Esconder al Bloquear</string>
@@ -2803,4 +2804,23 @@ Los niveles solo pueden bajar desde el volumen normal, nunca por encima de él. 
     <string name="watchface_glance_comp_events_desc">Mostrar las próximas reuniones de hoy</string>
     <string name="watchface_glance_comp_alarm_title">Siguiente alarma</string>
     <string name="watchface_glance_comp_alarm_desc">Mostrar la próxima hora de alarma cuando no haya eventos</string>
+    <string name="diy_action_open_volume_panel">Abrir panel de volumen</string>
+    <string name="genai_problem_unsupported">No compatible: %1$s</string>
+    <string name="genai_problem_name_not_found">No se encontró “%1$s” en este teléfono</string>
+    <string name="genai_problem_missing_value">Faltan detalles: %1$s</string>
+    <string name="genai_problem_dismiss">Para descartar una notificación se necesita un activador de notificación</string>
+    <string name="genai_problem_missing_trigger">No se entendió ningún activador</string>
+    <string name="genai_problem_missing_state">No se entendió ninguna condición</string>
+    <string name="genai_problem_missing_apps">No se entendió ninguna aplicación</string>
+    <string name="genai_problem_missing_actions">No se entendió ninguna acción</string>
+    <string name="genai_incomplete_hint">Toca editar para terminar esta automatización</string>
+    <string name="genai_saved_disabled">Se guardará desactivada hasta que concedas: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Accesos directos de la app</string>
+    <string name="default_launcher_shortcut_label">Cambiar a %1$s</string>
+    <string name="duo_section_island">Isla</string>
+    <string name="duo_section_colors">Colores</string>
+    <string name="duo_section_battery_colors">Colores de batería</string>
+    <string name="duo_section_size">Tamaño</string>
+    <string name="duo_section_outline">Contorno y sombra</string>
+    <string name="duo_theme_title">Tema del sistema esperado</string>
 </resources>

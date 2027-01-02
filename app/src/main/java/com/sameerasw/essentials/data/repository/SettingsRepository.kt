@@ -255,6 +255,7 @@ class SettingsRepository(
         const val KEY_DAILY_WALLPAPER_APPLY_HOME = "daily_wallpaper_apply_home"
         const val KEY_DAILY_WALLPAPER_APPLY_LOCK = "daily_wallpaper_apply_lock"
         const val KEY_DAILY_WALLPAPER_RETRY_COUNT = "daily_wallpaper_retry_count"
+        const val KEY_DAILY_WALLPAPER_PENDING = "daily_wallpaper_pending"
 
         const val KEY_WIDGET_ENABLED = "widget_enabled"
         const val KEY_STATUS_BAR_ICON_CONTROL_ENABLED = "status_bar_icon_control_enabled"
@@ -614,6 +615,10 @@ class SettingsRepository(
         const val KEY_DUO_OUTLINE_THICKNESS = "duo_outline_thickness"
         const val KEY_DUO_OUTLINE_OPACITY = "duo_outline_opacity"
         const val KEY_DUO_SHADOW = "duo_shadow"
+        const val KEY_DUO_THEME = "duo_theme"
+        const val DUO_THEME_AUTO = "auto"
+        const val DUO_THEME_LIGHT = "light"
+        const val DUO_THEME_DARK = "dark"
         const val KEY_DUO_OUTLINE_COLOR_MODE = "duo_outline_color_mode"
         const val DUO_OUTLINE_AUTO = 0
         const val DUO_OUTLINE_DARK = 1
@@ -864,6 +869,7 @@ class SettingsRepository(
         const val KEY_ISLAND_SIGNAL_SHOW_MODE = "island_signal_show_mode"
         const val KEY_ISLAND_SHOW_SOUND_MODE = "island_show_sound_mode"
         const val KEY_ISLAND_SOUND_MODE_KEEP_ICON = "island_sound_mode_keep_icon"
+        const val KEY_ISLAND_SOUND_MODE_ONLY_MODES = "island_sound_mode_only_modes"
         const val KEY_ISLAND_SHOW_ALARM = "island_show_alarm"
         const val KEY_ISLAND_TIME_BATTERY_LAUNCHER_ONLY = "island_time_battery_launcher_only"
         const val KEY_ISLAND_CALENDAR_LAUNCHER_ONLY = "island_calendar_launcher_only"

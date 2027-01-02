@@ -30,6 +30,7 @@ import com.sameerasw.essentials.domain.model.github.GitHubOwner
 import com.sameerasw.essentials.domain.model.github.GitHubRelease
 import com.sameerasw.essentials.domain.model.github.GitHubRepo
 import com.sameerasw.essentials.utils.AppUtil
+import com.sameerasw.essentials.utils.AppVersion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -172,15 +173,10 @@ class AppUpdatesViewModel : ViewModel() {
                 if (repoInfo == null) {
                     _errorMessage.value = context.getString(R.string.error_repo_not_found)
                 } else {
-                    var release = gitHubRepository.getLatestRelease(owner, repo, token)
-                    var isPreRelease = false
+                    var release = gitHubRepository.getTrackedRelease(owner, repo, false, token)
 
-                    if (release == null) {
-                        val releases = gitHubRepository.getReleases(owner, repo, token)
-                        release = releases.firstOrNull()
-                        if (release != null) {
-                            isPreRelease = true
-                        }
+                    if (release?.assets?.any { it.name.endsWith(".apk") } != true) {
+                        release = gitHubRepository.getTrackedRelease(owner, repo, true, token)
                     }
 
                     if (release == null || !release.assets.any { it.name.endsWith(".apk") }) {
@@ -190,7 +186,7 @@ class AppUpdatesViewModel : ViewModel() {
                         _latestRelease.value = release
                         _readmeContent.value = gitHubRepository.getReadme(owner, repo, token)
 
-                        if (isPreRelease || release.prerelease) {
+                        if (release.prerelease) {
                             _allowPreReleases.value = true
                         }
 
@@ -339,7 +335,8 @@ class AppUpdatesViewModel : ViewModel() {
             try {
                 val token = SettingsRepository(context).getGitHubToken()
                 val repoInfo = gitHubRepository.getRepoInfo(repo.owner, repo.name, token)
-                val release = gitHubRepository.getLatestRelease(repo.owner, repo.name, token)
+                val release =
+                    gitHubRepository.getTrackedRelease(repo.owner, repo.name, repo.allowPreReleases, token)
 
                 if (repoInfo != null) {
                     _searchResult.value = repoInfo
@@ -467,12 +464,7 @@ class AppUpdatesViewModel : ViewModel() {
                 val token = SettingsRepository(context).getGitHubToken()
 
                 val release =
-                    if (repo.allowPreReleases) {
-                        val releases = gitHubRepository.getReleases(repo.owner, repo.name, token)
-                        releases.firstOrNull()
-                    } else {
-                        gitHubRepository.getLatestRelease(repo.owner, repo.name, token)
-                    }
+                    gitHubRepository.getTrackedRelease(repo.owner, repo.name, repo.allowPreReleases, token)
 
                 if (release != null) {
                     // Update the cached repo with new details
@@ -525,13 +517,7 @@ class AppUpdatesViewModel : ViewModel() {
                 val repo = updatedRepos[i]
                 try {
                     val release =
-                        if (repo.allowPreReleases) {
-                            val releases =
-                                gitHubRepository.getReleases(repo.owner, repo.name, token)
-                            releases.firstOrNull()
-                        } else {
-                            gitHubRepository.getLatestRelease(repo.owner, repo.name, token)
-                        }
+                        gitHubRepository.getTrackedRelease(repo.owner, repo.name, repo.allowPreReleases, token)
 
                     if (release != null) {
                         var isUpdateAvailable = false
@@ -540,10 +526,7 @@ class AppUpdatesViewModel : ViewModel() {
                             val installedVersion =
                                 AppUtil.getAppVersion(context, repo.mappedPackageName)
                             if (installedVersion != null) {
-                                isUpdateAvailable = compareVersions(
-                                    release.tagName,
-                                    installedVersion,
-                                ) > 0
+                                isUpdateAvailable = AppVersion.isNewerTag(installedVersion, release.tagName)
                             }
                         }
 
@@ -584,25 +567,6 @@ class AppUpdatesViewModel : ViewModel() {
                 _trackedRepos.value = updatedRepos
             }
         }
-    }
-
-    private fun compareVersions(
-        v1: String,
-        v2: String,
-    ): Int {
-        val cleanV1 = v1.replace(Regex("[^0-9.]"), "").split(".")
-        val cleanV2 = v2.replace(Regex("[^0-9.]"), "").split(".")
-
-        val length = maxOf(cleanV1.size, cleanV2.size)
-
-        for (i in 0 until length) {
-            val num1 = cleanV1.getOrNull(i)?.toIntOrNull() ?: 0
-            val num2 = cleanV2.getOrNull(i)?.toIntOrNull() ?: 0
-
-            if (num1 > num2) return 1
-            if (num1 < num2) return -1
-        }
-        return 0
     }
 
     /**

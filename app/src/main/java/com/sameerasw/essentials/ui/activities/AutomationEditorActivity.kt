@@ -134,12 +134,14 @@ fun AutomationEditorScreen(
     val automationId = route.automationId
     val automationTypeStr = route.automationType
 
-    val existingAutomation =
+    val savedAutomation =
         remember(automationId) { if (automationId != null) DIYRepository.getAutomation(automationId) else null }
-    val isEditMode = existingAutomation != null
+    val isEditMode = savedAutomation != null
+    val existingAutomation =
+        remember(automationId) { savedAutomation ?: DIYRepository.draft?.takeIf { it.id == automationId } }
 
     val initialAutomationType =
-        if (isEditMode) {
+        if (existingAutomation != null) {
             existingAutomation.type
         } else {
             try {
@@ -269,7 +271,7 @@ fun AutomationEditorScreen(
 
         var selectedAccessibilitySlot by remember {
             val initialSlot = if (isEditMode) {
-                when (existingAutomation.type) {
+                when (existingAutomation?.type) {
                     Automation.Type.ACCESSIBILITY_SHORTCUT, Automation.Type.ACCESSIBILITY_SHORTCUT_1 -> 1
                     Automation.Type.ACCESSIBILITY_SHORTCUT_2 -> 2
                     Automation.Type.ACCESSIBILITY_SHORTCUT_3 -> 3
@@ -550,13 +552,10 @@ fun AutomationEditorScreen(
                     val newAutomation =
                         Automation(
                             id =
-                                if (isEditMode) {
-                                    existingAutomation.id
-                                } else {
-                                    java.util.UUID
-                                        .randomUUID()
-                                        .toString()
-                                },
+                                existingAutomation?.id
+                                        ?: java.util.UUID
+                                            .randomUUID()
+                                            .toString(),
                             isEnabled = existingAutomation?.isEnabled ?: true,
                             type = Automation.Type.TRIGGER,
                             trigger = selectedTrigger,
@@ -573,13 +572,10 @@ fun AutomationEditorScreen(
                     val newAutomation =
                         Automation(
                             id =
-                                if (isEditMode) {
-                                    existingAutomation.id
-                                } else {
-                                    java.util.UUID
-                                        .randomUUID()
-                                        .toString()
-                                },
+                                existingAutomation?.id
+                                        ?: java.util.UUID
+                                            .randomUUID()
+                                            .toString(),
                             isEnabled = existingAutomation?.isEnabled ?: true,
                             type = savedType,
                             actions = selectedActions,
@@ -593,13 +589,10 @@ fun AutomationEditorScreen(
                     val newAutomation =
                         Automation(
                             id =
-                                if (isEditMode) {
-                                    existingAutomation.id
-                                } else {
-                                    java.util.UUID
-                                        .randomUUID()
-                                        .toString()
-                                },
+                                existingAutomation?.id
+                                        ?: java.util.UUID
+                                            .randomUUID()
+                                            .toString(),
                             isEnabled = existingAutomation?.isEnabled ?: true,
                             type = automationType,
                             actions = selectedActions,
@@ -609,13 +602,10 @@ fun AutomationEditorScreen(
                     val newAutomation =
                         Automation(
                             id =
-                                if (isEditMode) {
-                                    existingAutomation.id
-                                } else {
-                                    java.util.UUID
-                                        .randomUUID()
-                                        .toString()
-                                },
+                                existingAutomation?.id
+                                        ?: java.util.UUID
+                                            .randomUUID()
+                                            .toString(),
                             isEnabled = existingAutomation?.isEnabled ?: true,
                             type = Automation.Type.STATE,
                             state = selectedState,
@@ -627,13 +617,10 @@ fun AutomationEditorScreen(
                     val newAutomation =
                         Automation(
                             id =
-                                if (isEditMode) {
-                                    existingAutomation.id
-                                } else {
-                                    java.util.UUID
-                                        .randomUUID()
-                                        .toString()
-                                },
+                                existingAutomation?.id
+                                        ?: java.util.UUID
+                                            .randomUUID()
+                                            .toString(),
                             isEnabled = existingAutomation?.isEnabled ?: true,
                             type = Automation.Type.APP,
                             selectedApps = selectedApps,

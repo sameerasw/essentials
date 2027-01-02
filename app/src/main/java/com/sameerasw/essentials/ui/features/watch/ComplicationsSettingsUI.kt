@@ -33,6 +33,7 @@ import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.ColorSpectrumPicker
+import com.sameerasw.essentials.ui.core.pickers.SpectrumTone
 import com.sameerasw.essentials.ui.modifiers.highlight
 
 @Composable
@@ -209,6 +210,7 @@ fun ComplicationsSettingsUI(
                     },
                     allowAuto = true,
                     autoColor = MaterialTheme.colorScheme.primary,
+                    tone = SpectrumTone.PASTEL,
                 )
             }
         }

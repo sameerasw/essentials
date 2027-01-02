@@ -463,6 +463,11 @@ object CombinedActionExecutor {
                     }
                 }
 
+                is Action.OpenVolumePanel -> {
+                    val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                    am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_SAME, AudioManager.FLAG_SHOW_UI)
+                }
+
                 is Action.ToggleMediaVolume -> {
                     val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
                     val currentVolume = am.getStreamVolume(AudioManager.STREAM_MUSIC)

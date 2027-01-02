@@ -982,6 +982,7 @@ ADB-Debugging-Zugriff direkt über die Schnelleinstellungen aktivieren oder deak
     <string name="diy_action_ai_assistant">AI Assistant</string>
     <string name="diy_action_take_screenshot">Take Screenshot</string>
     <string name="diy_action_toggle_media_volume">Toggle Media Volume</string>
+    <string name="diy_action_open_volume_panel">Lautstärkeregler öffnen</string>
     <string name="diy_action_like_current_song">Like Current Song</string>
     <string name="diy_action_circle_to_search">Circle to Search</string>
     <string name="diy_action_pin_app">Pin Foreground App</string>
@@ -2380,4 +2381,23 @@ Passe die Breite der Ränder für die Gestenbereiche links und rechts an und leg
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Nicht unterstützt: %1$s</string>
+    <string name="genai_problem_name_not_found">„%1$s“ wurde auf diesem Telefon nicht gefunden</string>
+    <string name="genai_problem_missing_value">Mehr Angaben nötig: %1$s</string>
+    <string name="genai_problem_dismiss">Zum Verwerfen einer Benachrichtigung ist ein Benachrichtigungs-Auslöser nötig</string>
+    <string name="genai_problem_missing_trigger">Kein Auslöser erkannt</string>
+    <string name="genai_problem_missing_state">Keine Bedingung erkannt</string>
+    <string name="genai_problem_missing_apps">Keine App erkannt</string>
+    <string name="genai_problem_missing_actions">Keine Aktion erkannt</string>
+    <string name="genai_incomplete_hint">Tippe auf Bearbeiten, um die Automatisierung fertigzustellen</string>
+    <string name="genai_saved_disabled">Wird deaktiviert gespeichert, bis du Folgendes erlaubst: %1$s</string>
+    <string name="default_launcher_shortcuts_title">App-Verknüpfungen</string>
+    <string name="default_launcher_shortcut_label">Zu %1$s wechseln</string>
+    <string name="island_sound_mode_only_modes_title">Nur Modi anzeigen</string>
+    <string name="duo_section_island">Insel</string>
+    <string name="duo_section_colors">Farben</string>
+    <string name="duo_section_battery_colors">Akkufarben</string>
+    <string name="duo_section_size">Größe</string>
+    <string name="duo_section_outline">Umriss und Schatten</string>
+    <string name="duo_theme_title">Erwartetes Systemdesign</string>
 </resources>

@@ -2043,4 +2043,24 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="diy_action_open_volume_panel">Deschide panoul de volum</string>
+    <string name="genai_problem_unsupported">Not supported: %1$s</string>
+    <string name="genai_problem_name_not_found">Couldn’t find “%1$s” on this phone</string>
+    <string name="genai_problem_missing_value">More detail needed: %1$s</string>
+    <string name="genai_problem_dismiss">Dismissing a notification needs a notification trigger</string>
+    <string name="genai_problem_missing_trigger">No trigger was understood</string>
+    <string name="genai_problem_missing_state">No condition was understood</string>
+    <string name="genai_problem_missing_apps">No app was understood</string>
+    <string name="genai_problem_missing_actions">No action was understood</string>
+    <string name="genai_incomplete_hint">Tap edit to finish this automation</string>
+    <string name="genai_saved_disabled">Will be saved turned off until you grant: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Comenzi rapide ale aplicației</string>
+    <string name="default_launcher_shortcut_label">Comută la %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Afișează doar modurile</string>
+    <string name="duo_section_island">Insulă</string>
+    <string name="duo_section_colors">Culori</string>
+    <string name="duo_section_battery_colors">Culorile bateriei</string>
+    <string name="duo_section_size">Dimensiune</string>
+    <string name="duo_section_outline">Contur și umbră</string>
+    <string name="duo_theme_title">Tema de sistem așteptată</string>
 </resources>

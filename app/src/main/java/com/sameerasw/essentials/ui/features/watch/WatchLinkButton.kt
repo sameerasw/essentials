@@ -56,7 +56,7 @@ fun WatchLinkButton(
     val isUnlinked = viewModel.isUnlinked.value
     var showSheet by remember { mutableStateOf(false) }
 
-    if (!isUnlinked && !viewModel.isWatchDetected.value) return
+    if (!isUnlinked && !viewModel.isWatchDetected.value && !viewModel.hasPairedWatch.value) return
 
     if (isUnlinked) {
         Button(

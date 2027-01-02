@@ -940,6 +940,7 @@
     <string name="diy_action_ai_assistant">AI Assistant</string>
     <string name="diy_action_take_screenshot">Take Screenshot</string>
     <string name="diy_action_toggle_media_volume">Toggle Media Volume</string>
+    <string name="diy_action_open_volume_panel">Volumepaneel openen</string>
     <string name="diy_action_like_current_song">Like Current Song</string>
     <string name="diy_action_circle_to_search">Circle to Search</string>
     <string name="diy_action_pin_app">Pin Foreground App</string>
@@ -2294,4 +2295,23 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Niet ondersteund: %1$s</string>
+    <string name="genai_problem_name_not_found">“%1$s” is niet gevonden op deze telefoon</string>
+    <string name="genai_problem_missing_value">Meer details nodig: %1$s</string>
+    <string name="genai_problem_dismiss">Een melding sluiten vereist een meldingstrigger</string>
+    <string name="genai_problem_missing_trigger">Geen trigger begrepen</string>
+    <string name="genai_problem_missing_state">Geen voorwaarde begrepen</string>
+    <string name="genai_problem_missing_apps">Geen app begrepen</string>
+    <string name="genai_problem_missing_actions">Geen actie begrepen</string>
+    <string name="genai_incomplete_hint">Tik op bewerken om deze automatisering af te maken</string>
+    <string name="genai_saved_disabled">Wordt uitgeschakeld opgeslagen totdat je dit toestaat: %1$s</string>
+    <string name="default_launcher_shortcuts_title">App-snelkoppelingen</string>
+    <string name="default_launcher_shortcut_label">Overschakelen naar %1$s</string>
+    <string name="island_sound_mode_only_modes_title">Alleen modi tonen</string>
+    <string name="duo_section_island">Eiland</string>
+    <string name="duo_section_colors">Kleuren</string>
+    <string name="duo_section_battery_colors">Batterijkleuren</string>
+    <string name="duo_section_size">Grootte</string>
+    <string name="duo_section_outline">Omtrek en schaduw</string>
+    <string name="duo_theme_title">Verwacht systeemthema</string>
 </resources>

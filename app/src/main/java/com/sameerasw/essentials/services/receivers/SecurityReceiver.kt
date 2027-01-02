@@ -57,6 +57,12 @@ class SecurityReceiver : BroadcastReceiver() {
             StatusBarManager.requestRestore(context, REQUESTER_NOTIFICATION_INTERACTIONS)
         }
 
+        private fun restoreAfterUnlock(context: Context) {
+            restoreRestrictions(context)
+            StatusBarManager.requestRestore(context, "StatusBarIconAdvancedLocked")
+            StatusBarManager.reassertFlags(context)
+        }
+
         // Follows trust changes while the lock screen is showing
         fun refreshForTrust(context: Context) {
             val settings = SettingsRepository(context)
@@ -106,27 +112,15 @@ class SecurityReceiver : BroadcastReceiver() {
             }
 
             Intent.ACTION_SCREEN_ON -> {
-                if (disableOnExtendedUnlock(settingsRepository)) {
+                val keyguard = context.getSystemService(KeyguardManager::class.java)
+                if (keyguard?.isKeyguardLocked == false) {
+                    restoreAfterUnlock(context)
+                } else if (disableOnExtendedUnlock(settingsRepository)) {
                     TRUST_REFRESH_DELAYS_MS.forEach { handler.postDelayed({ refreshForTrust(context) }, it) }
                 }
             }
 
-            Intent.ACTION_USER_PRESENT -> {
-                // Restore QS and System Icons on unlock
-                StatusBarManager.requestRestore(
-                    context,
-                    "DisableQsWhenLocked",
-                )
-                StatusBarManager.requestRestore(
-                    context,
-                    "StatusBarIconAdvancedLocked",
-                )
-                StatusBarManager.requestRestore(
-                    context,
-                    REQUESTER_NOTIFICATION_INTERACTIONS,
-                )
-                StatusBarManager.reassertFlags(context)
-            }
+            Intent.ACTION_USER_PRESENT -> restoreAfterUnlock(context)
         }
     }
 }

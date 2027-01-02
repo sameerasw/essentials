@@ -28,13 +28,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.toColorInt
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.diy.Action
 import com.sameerasw.essentials.domain.model.NotificationLightingColorMode
@@ -43,20 +43,14 @@ import com.sameerasw.essentials.services.automation.executors.CombinedActionExec
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.pickers.ColorSpectrumPicker
 import com.sameerasw.essentials.ui.core.pickers.GlowSidesPicker
 import com.sameerasw.essentials.ui.core.pickers.NotificationLightingColorModePicker
 import com.sameerasw.essentials.ui.core.pickers.NotificationLightingStylePicker
 import com.sameerasw.essentials.ui.core.pickers.NotificationLightingSystemModePicker
-import com.sameerasw.essentials.ui.features.system.ColorCircle
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
 import androidx.compose.foundation.rememberScrollState
-
-private val presetColors =
-    listOf(
-        0xFFF44336, 0xFFFF9800, 0xFFFFEB3B, 0xFF4CAF50,
-        0xFF00BCD4, 0xFF2196F3, 0xFF6200EE, 0xFFE91E63, 0xFFFFFFFF,
-    ).map { it.toInt() }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -123,22 +117,10 @@ fun NotificationLightingActionSheet(
                     )
 
                     if (draft.colorMode == NotificationLightingColorMode.CUSTOM) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                        ) {
-                            presetColors.forEach { colorInt ->
-                                ColorCircle(
-                                    color = Color(colorInt),
-                                    isSelected = draft.customColor == colorInt,
-                                    size = 32.dp,
-                                    onClick = {
-                                        HapticUtil.performVirtualKeyHaptic(view)
-                                        draft = draft.copy(customColor = colorInt)
-                                    },
-                                )
-                            }
-                        }
+                        ColorSpectrumPicker(
+                            selectedColorHex = String.format("#%06X", 0xFFFFFF and draft.customColor),
+                            onColorSelected = { draft = draft.copy(customColor = it.toColorInt()) },
+                        )
                     }
                 }
 

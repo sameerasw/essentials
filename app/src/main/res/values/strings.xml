@@ -1632,6 +1632,7 @@
     <string name="diy_action_ai_assistant">AI Assistant</string>
     <string name="diy_action_take_screenshot">Take Screenshot</string>
     <string name="diy_action_toggle_media_volume">Toggle Media Volume</string>
+    <string name="diy_action_open_volume_panel">Open Volume Panel</string>
     <string name="diy_action_set_volume">Set Volume</string>
     <string name="diy_set_volume_level_label">Volume Level</string>
     <string name="diy_volume_channel_music">Music</string>
@@ -3655,6 +3656,7 @@
     <string name="island_show_sound_mode_title">Sound mode</string>
     <string name="island_sound_mode_options_title">Sound mode options</string>
     <string name="island_sound_mode_keep_icon_title">Keep showing the icon</string>
+    <string name="island_sound_mode_only_modes_title">Only show modes</string>
     <string name="island_show_alarm_title">Alarm</string>
     <string name="island_alarm_options_title">Alarm options</string>
     <string name="island_brief_show_alarm_title">Show upcoming alarm</string>
@@ -4502,4 +4504,22 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Not supported: %1$s</string>
+    <string name="genai_problem_name_not_found">Couldn’t find “%1$s” on this phone</string>
+    <string name="genai_problem_missing_value">More detail needed: %1$s</string>
+    <string name="genai_problem_dismiss">Dismissing a notification needs a notification trigger</string>
+    <string name="genai_problem_missing_trigger">No trigger was understood</string>
+    <string name="genai_problem_missing_state">No condition was understood</string>
+    <string name="genai_problem_missing_apps">No app was understood</string>
+    <string name="genai_problem_missing_actions">No action was understood</string>
+    <string name="genai_incomplete_hint">Tap edit to finish this automation</string>
+    <string name="genai_saved_disabled">Will be saved turned off until you grant: %1$s</string>
+    <string name="default_launcher_shortcuts_title">App shortcuts</string>
+    <string name="default_launcher_shortcut_label">Switch to %1$s</string>
+    <string name="duo_section_island">Island</string>
+    <string name="duo_section_colors">Colors</string>
+    <string name="duo_section_battery_colors">Battery colors</string>
+    <string name="duo_section_size">Size</string>
+    <string name="duo_section_outline">Outline and shadow</string>
+    <string name="duo_theme_title">Expected system theme</string>
 </resources>

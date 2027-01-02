@@ -1070,6 +1070,7 @@
     <string name="diy_action_ai_assistant">AI 助手</string>
     <string name="diy_action_take_screenshot">截屏</string>
     <string name="diy_action_toggle_media_volume">切换媒体音量</string>
+    <string name="diy_action_open_volume_panel">打开音量面板</string>
     <string name="diy_action_like_current_song">点赞当前歌曲</string>
     <string name="diy_action_circle_to_search">圆圈搜索</string>
     <string name="diy_action_pin_app">固定前台应用</string>
@@ -2683,4 +2684,23 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">不支持：%1$s</string>
+    <string name="genai_problem_name_not_found">在此手机上找不到“%1$s”</string>
+    <string name="genai_problem_missing_value">需要更多信息：%1$s</string>
+    <string name="genai_problem_dismiss">清除通知需要通知触发条件</string>
+    <string name="genai_problem_missing_trigger">未识别到触发条件</string>
+    <string name="genai_problem_missing_state">未识别到状态条件</string>
+    <string name="genai_problem_missing_apps">未识别到应用</string>
+    <string name="genai_problem_missing_actions">未识别到操作</string>
+    <string name="genai_incomplete_hint">点按“编辑”以完成此自动化</string>
+    <string name="genai_saved_disabled">授予以下权限前将以关闭状态保存：%1$s</string>
+    <string name="default_launcher_shortcuts_title">应用快捷方式</string>
+    <string name="default_launcher_shortcut_label">切换到 %1$s</string>
+    <string name="island_sound_mode_only_modes_title">仅显示模式</string>
+    <string name="duo_section_island">灵动岛</string>
+    <string name="duo_section_colors">颜色</string>
+    <string name="duo_section_battery_colors">电池颜色</string>
+    <string name="duo_section_size">大小</string>
+    <string name="duo_section_outline">轮廓与阴影</string>
+    <string name="duo_theme_title">预期系统主题</string>
 </resources>

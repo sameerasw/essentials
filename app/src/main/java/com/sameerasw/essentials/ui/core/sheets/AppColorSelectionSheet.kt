@@ -64,7 +64,7 @@ import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.model.AppSelection
 import com.sameerasw.essentials.domain.model.NotificationApp
 import com.sameerasw.essentials.translation.TranslatableText
-import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
+import com.sameerasw.essentials.ui.core.pickers.ColorSpectrumPicker
 import com.sameerasw.essentials.utils.AppColorUtil
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.HapticUtil
@@ -374,7 +374,7 @@ private fun AppColorRow(
             exit = shrinkVertically() + fadeOut(),
         ) {
             Box(modifier = Modifier.padding(bottom = 8.dp)) {
-                ColorSwatchPicker(
+                ColorSpectrumPicker(
                     selectedColorHex =
                         selectedColor?.let { String.format("#%06X", 0xFFFFFF and it) } ?: "auto",
                     onColorSelected = { hex ->

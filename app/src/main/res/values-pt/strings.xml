@@ -1784,6 +1784,7 @@ Use os atalhos customizados para ter certeza de que as configurações serão oc
     <string name="island_media_keep_when_paused_title">Manter em modo de recuperação quando pausado</string>
     <string name="island_media_show_previous_title">mostrar botão para voltar a música anterior</string>
     <string name="island_sound_mode_keep_icon_title">Continuar mostrando o ícone</string>
+    <string name="island_sound_mode_only_modes_title">Mostrar apenas modos</string>
     <string name="sound_mode_use_shizuku_desc">Usar Shizuku para ativar o modo de toque sem ativar o modo Não Perturbe.</string>
     <string name="flashlight_pocket_title">detecção de bolso</string>
     <string name="flashlight_pocket_desc">Desligua a lanterna quando o celular estiver no seu bolso.</string>
@@ -2426,6 +2427,7 @@ Isso permite que o Essentials automatize e reinicie o Shizuku sob demanda em rec
     <string name="diy_action_set_mode">Definir Modo</string>
     <string name="diy_action_toggle_vibrate">Alternar a Vibração</string>
     <string name="diy_action_toggle_media_volume">Alternar Volume de Mídia</string>
+    <string name="diy_action_open_volume_panel">Abrir painel de volume</string>
     <string name="diy_action_set_volume">Definir Volume</string>
     <string name="diy_action_media_play_pause">Reproduzir/Pausar Mídia</string>
     <string name="diy_action_media_next">Próxima Mídia</string>
@@ -2719,4 +2721,22 @@ Se o Remapeamento de botão tem uma ação de longo pressionamento para uma tecl
     <string name="settings_section_more">Mais</string>
     <string name="action_view_all">Ver tudo</string>
     <string name="battery_status_full">Completo</string>
+    <string name="genai_problem_unsupported">Não compatível: %1$s</string>
+    <string name="genai_problem_name_not_found">Não foi possível encontrar “%1$s” neste telefone</string>
+    <string name="genai_problem_missing_value">Faltam detalhes: %1$s</string>
+    <string name="genai_problem_dismiss">Dispensar uma notificação exige um gatilho de notificação</string>
+    <string name="genai_problem_missing_trigger">Nenhum gatilho foi entendido</string>
+    <string name="genai_problem_missing_state">Nenhuma condição foi entendida</string>
+    <string name="genai_problem_missing_apps">Nenhum app foi entendido</string>
+    <string name="genai_problem_missing_actions">Nenhuma ação foi entendida</string>
+    <string name="genai_incomplete_hint">Toque em editar para concluir esta automação</string>
+    <string name="genai_saved_disabled">Será salva desativada até você conceder: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Atalhos do app</string>
+    <string name="default_launcher_shortcut_label">Mudar para %1$s</string>
+    <string name="duo_section_island">Ilha</string>
+    <string name="duo_section_colors">Cores</string>
+    <string name="duo_section_battery_colors">Cores da bateria</string>
+    <string name="duo_section_size">Tamanho</string>
+    <string name="duo_section_outline">Contorno e sombra</string>
+    <string name="duo_theme_title">Tema do sistema esperado</string>
 </resources>

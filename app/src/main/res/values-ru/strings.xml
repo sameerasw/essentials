@@ -2209,6 +2209,7 @@
     <string name="island_calendar_show_ongoing_title">Покажите текущие события</string>
     <string name="island_caffeinate_show_time_title">Показывать время</string>
     <string name="island_sound_mode_keep_icon_title">Продолжайть показывать иконку</string>
+    <string name="island_sound_mode_only_modes_title">Показывать только режимы</string>
     <string name="island_battery_peek_alerts_title">Показывать оповещения о просмотре</string>
     <string name="island_battery_icon_conditional_title">Иконки только для нижеуказанных условий</string>
     <string name="duo_battery_low_color_title">Низкий заряд</string>
@@ -2348,6 +2349,7 @@
     <string name="diy_action_set_mode">Установить режим</string>
     <string name="diy_action_toggle_vibrate">Переключение вибрации</string>
     <string name="diy_action_toggle_media_volume">Переключить громкость медиа</string>
+    <string name="diy_action_open_volume_panel">Открыть панель громкости</string>
     <string name="diy_action_set_volume">Установить уровень громкости</string>
     <string name="diy_action_media_play_pause">Пауза/Воспроизведение</string>
     <string name="diy_action_media_next">Следующий трек</string>
@@ -3369,4 +3371,22 @@
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Не поддерживается: %1$s</string>
+    <string name="genai_problem_name_not_found">«%1$s» не найдено на этом телефоне</string>
+    <string name="genai_problem_missing_value">Нужно больше подробностей: %1$s</string>
+    <string name="genai_problem_dismiss">Чтобы скрыть уведомление, нужен триггер уведомления</string>
+    <string name="genai_problem_missing_trigger">Триггер не распознан</string>
+    <string name="genai_problem_missing_state">Условие не распознано</string>
+    <string name="genai_problem_missing_apps">Приложение не распознано</string>
+    <string name="genai_problem_missing_actions">Действие не распознано</string>
+    <string name="genai_incomplete_hint">Нажмите «Изменить», чтобы завершить автоматизацию</string>
+    <string name="genai_saved_disabled">Будет сохранена выключенной, пока вы не разрешите: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Ярлыки приложения</string>
+    <string name="default_launcher_shortcut_label">Переключиться на %1$s</string>
+    <string name="duo_section_island">Островок</string>
+    <string name="duo_section_colors">Цвета</string>
+    <string name="duo_section_battery_colors">Цвета батареи</string>
+    <string name="duo_section_size">Размер</string>
+    <string name="duo_section_outline">Контур и тень</string>
+    <string name="duo_theme_title">Ожидаемая тема системы</string>
 </resources>

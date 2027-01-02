@@ -1084,6 +1084,7 @@
     <string name="diy_action_ai_assistant">AI көмекшісі</string>
     <string name="diy_action_take_screenshot">Скриншот түсіру</string>
     <string name="diy_action_toggle_media_volume">Медиа дыбыс деңгейін ауыстырып-қосқыш</string>
+    <string name="diy_action_open_volume_panel">Дыбыс деңгейі тақтасын ашу</string>
     <string name="diy_action_like_current_song">Қазіргі ән сияқты</string>
     <string name="diy_action_circle_to_search">Іздеу үшін шеңбер</string>
     <string name="diy_action_pin_app">Қолданбаны бекітіңіз</string>
@@ -3905,6 +3906,7 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_show_sound_mode_title">Дыбыс режимі</string>
     <string name="island_sound_mode_options_title">Дыбыс режимінің опциялары</string>
     <string name="island_sound_mode_keep_icon_title">Белгішені көрсетуді жалғастырыңыз</string>
+    <string name="island_sound_mode_only_modes_title">Тек режимдерді көрсету</string>
     <string name="island_show_alarm_title">Дабыл</string>
     <string name="island_alarm_options_title">Дабыл опциялары</string>
     <string name="island_brief_show_alarm_title">Басталу уақытын көрсетіңіз</string>
@@ -4532,4 +4534,22 @@ SIM карталарын ажырату немесе сізге ұнамайты
     <string name="island_swipe_hint_bubble">Swipe here to bubble</string>
     <string name="island_swipe_hint_expand">Swipe here to expand</string>
     <string name="feat_swipe_up_bubble_island_title">Use island to trigger</string>
+    <string name="genai_problem_unsupported">Қолдау көрсетілмейді: %1$s</string>
+    <string name="genai_problem_name_not_found">Бұл телефоннан «%1$s» табылмады</string>
+    <string name="genai_problem_missing_value">Толығырақ мәлімет қажет: %1$s</string>
+    <string name="genai_problem_dismiss">Хабарландыруды жабу үшін хабарландыру триггері қажет</string>
+    <string name="genai_problem_missing_trigger">Триггер түсініксіз</string>
+    <string name="genai_problem_missing_state">Шарт түсініксіз</string>
+    <string name="genai_problem_missing_apps">Қолданба түсініксіз</string>
+    <string name="genai_problem_missing_actions">Әрекет түсініксіз</string>
+    <string name="genai_incomplete_hint">Автоматтандыруды аяқтау үшін өңдеуді түртіңіз</string>
+    <string name="genai_saved_disabled">Мына рұқсат берілгенше өшірулі сақталады: %1$s</string>
+    <string name="default_launcher_shortcuts_title">Қолданба таңбашалары</string>
+    <string name="default_launcher_shortcut_label">%1$s қолданбасына ауысу</string>
+    <string name="duo_section_island">Арал</string>
+    <string name="duo_section_colors">Түстер</string>
+    <string name="duo_section_battery_colors">Батарея түстері</string>
+    <string name="duo_section_size">Өлшем</string>
+    <string name="duo_section_outline">Контур мен көлеңке</string>
+    <string name="duo_theme_title">Күтілетін жүйе тақырыбы</string>
 </resources>

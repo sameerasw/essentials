@@ -49,7 +49,7 @@ import com.sameerasw.essentials.services.CalendarSyncManager
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
-import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
+import com.sameerasw.essentials.ui.core.pickers.ColorSpectrumPicker
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.utils.HapticUtil
@@ -259,7 +259,7 @@ private fun CalendarStyleSheet(
                 modifier = Modifier.padding(start = 8.dp),
             )
             RoundedCardContainer {
-                ColorSwatchPicker(
+                ColorSpectrumPicker(
                     selectedColorHex = colorHex ?: "auto",
                     onColorSelected = { hex -> onColorSelected(hex.takeUnless { it.equals("auto", ignoreCase = true) }) },
                     allowAuto = true,

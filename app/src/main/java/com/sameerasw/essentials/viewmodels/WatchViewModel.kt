@@ -29,6 +29,7 @@ class WatchViewModel : ViewModel() {
     val watchVersionCode = mutableStateOf(0)
     val isWearUpdateRequired = mutableStateOf(false)
     val isUnlinked = mutableStateOf(false)
+    val hasPairedWatch = mutableStateOf(false)
 
     fun setUnlinked(
         context: Context,
@@ -36,6 +37,7 @@ class WatchViewModel : ViewModel() {
     ) {
         if (unlinked) WatchLink.unlink(context) else WatchLink.link(context)
         isUnlinked.value = unlinked
+        if (unlinked) isWearUpdateRequired.value = false
     }
 
     fun load(repository: SettingsRepository) {
@@ -55,6 +57,7 @@ class WatchViewModel : ViewModel() {
         val storedVersion = prefs.getInt("watch_version_code", 0)
         watchVersionCode.value = storedVersion
         isUnlinked.value = WatchLink.isUnlinked(context)
+        hasPairedWatch.value = WearUpdateManager.loadWatchApp(context).versionName != null
         val appContext = context.applicationContext
         viewModelScope.launch { WearUpdateManager.refresh(appContext) }
         if (!PlayServices.isAvailable(context)) return
@@ -70,6 +73,7 @@ class WatchViewModel : ViewModel() {
                 // Wear app version is lower than required (or not yet reported)
                 isWearUpdateRequired.value =
                     detected &&
+                    !isUnlinked.value &&
                     storedVersion < com.sameerasw.essentials.BuildConfig.REQUIRED_WEAR_VERSION_CODE
 
                 if (detected && !isUnlinked.value) {
