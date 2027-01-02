@@ -191,6 +191,13 @@ object WindowingUtils {
                 )
             )
 
+        val contentPendingIntent = PendingIntent.getActivity(
+            context,
+            targetUrl.hashCode(),
+            if (isPrivate) bubbleIntent else Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+
         val builder = NotificationCompat.Builder(context, BUBBLE_CHANNEL_ID)
             .setContentTitle(context.getString(R.string.preview_web_title))
             .setContentText(host)
@@ -199,6 +206,7 @@ object WindowingUtils {
             .setShortcutInfo(shortcut)
             .setShortcutId(shortcutId)
             .setBubbleMetadata(bubbleMetadata)
+            .setContentIntent(contentPendingIntent)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
