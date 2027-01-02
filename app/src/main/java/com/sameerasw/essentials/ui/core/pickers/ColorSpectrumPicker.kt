@@ -4,29 +4,38 @@
  *
  * Feature Module: Core UI Pickers
  * File: ColorSpectrumPicker.kt
- * Description: Reusable pastel spectrum slider with an optional auto button and live preview.
+ * Description: Reusable hue and neutral slider with an optional auto button and a live preview bubble while dragging.
  */
 
 package com.sameerasw.essentials.ui.core.pickers
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,8 +46,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
@@ -50,27 +61,72 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.toColorInt
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.utils.HapticUtil
+import kotlin.math.abs
+import kotlin.math.acos
 
 private const val MAX_HUE = 359f
+private const val NEUTRAL_SPAN = 40f
+private const val NEUTRAL_BLEND = 8f
+private const val NEUTRAL_SATURATION = 0.08f
 private const val HAPTIC_STEP = 12f
 
-private fun pastel(hue: Float): Color = Color.hsl(hue.coerceIn(0f, 360f), 0.85f, 0.8f)
+private const val WHITE = "#FFFFFF"
+
+enum class SpectrumTone(
+    val saturation: Float,
+    val lightness: Float,
+) {
+    PASTEL(0.85f, 0.8f),
+    VIVID(0.9f, 0.55f),
+    ;
+
+    fun colorAt(hue: Float): Color = Color.hsl(hue.coerceIn(0f, MAX_HUE), saturation, lightness)
+}
 
 private fun Color.toHex(): String = String.format("#%06X", 0xFFFFFF and toArgb())
 
-private fun hueOf(colorHex: String): Float? =
-    runCatching {
-        val hsl = FloatArray(3)
-        ColorUtils.colorToHSL(colorHex.toColorInt(), hsl)
-        hsl[0].coerceIn(0f, MAX_HUE)
-    }.getOrNull()
+private fun colorOf(colorHex: String): Color? = runCatching { Color(colorHex.toColorInt()) }.getOrNull()
+
+private fun positionOf(
+    color: Color,
+    neutrals: List<Color>,
+): Float {
+    val hsl = FloatArray(3)
+    ColorUtils.colorToHSL(color.toArgb(), hsl)
+    val isNeutral = hsl[1] < NEUTRAL_SATURATION || hsl[2] > 0.98f
+    if (!isNeutral || neutrals.isEmpty()) return hsl[0].coerceIn(0f, MAX_HUE)
+    val nearest = neutrals.indices.minBy { abs(neutrals[it].luminance() - color.luminance()) }
+    return MAX_HUE + NEUTRAL_SPAN * (nearest + 0.5f)
+}
+
+private fun spectrumStops(
+    tone: SpectrumTone,
+    neutrals: List<Color>,
+    isRtl: Boolean,
+): Array<Pair<Float, Color>> {
+    val total = MAX_HUE + NEUTRAL_SPAN * neutrals.size
+    val hues = (0..12).map { it * MAX_HUE / 12f }.map { it / total to tone.colorAt(it) }
+    val ends =
+        neutrals.flatMapIndexed { index, color ->
+            val start = MAX_HUE + NEUTRAL_SPAN * index
+            listOf((start + NEUTRAL_BLEND) / total to color, (start + NEUTRAL_SPAN) / total to color)
+        }
+    val stops = hues + ends
+    return (if (isRtl) stops.asReversed().map { 1f - it.first to it.second } else stops).toTypedArray()
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -79,26 +135,44 @@ fun ColorSpectrumPicker(
     onColorSelected: (String) -> Unit,
     modifier: Modifier = Modifier,
     allowAuto: Boolean = false,
-    autoColor: Color = MaterialTheme.colorScheme.primary,
+    autoColor: Color? = null,
+    tone: SpectrumTone = SpectrumTone.VIVID,
+    neutrals: List<String> = listOf(WHITE),
 ) {
     val view = LocalView.current
     val isAuto = allowAuto && selectedColorHex.equals("auto", ignoreCase = true)
-    var hue by remember { mutableFloatStateOf(hueOf(selectedColorHex) ?: 0f) }
+    val savedColor = remember(selectedColorHex) { colorOf(selectedColorHex) }
+    val neutralColors = remember(neutrals) { neutrals.mapNotNull(::colorOf) }
+    val maxPosition = MAX_HUE + NEUTRAL_SPAN * neutralColors.size
+    var position by remember(selectedColorHex) {
+        mutableFloatStateOf(savedColor?.let { positionOf(it, neutralColors) } ?: 0f)
+    }
+    fun colorAt(value: Float): Color =
+        if (value <= MAX_HUE) {
+            tone.colorAt(value)
+        } else {
+            neutralColors[((value - MAX_HUE) / NEUTRAL_SPAN).toInt().coerceAtMost(neutralColors.lastIndex)]
+        }
+    val pickedColor = colorAt(position)
     var isDragging by remember { mutableStateOf(false) }
     val isActive = isDragging || !isAuto
+    val thumbColor = savedColor?.takeUnless { isDragging } ?: pickedColor
 
     val surface = MaterialTheme.colorScheme.surfaceBright
     val background by animateColorAsState(
-        if (isDragging) pastel(hue).copy(alpha = 0.35f).compositeOver(surface) else surface,
+        if (isDragging) pickedColor.copy(alpha = 0.35f).compositeOver(surface) else surface,
         label = "spectrumBackground",
     )
     val thumbScale by animateFloatAsState(if (isDragging) 1.25f else 1f, label = "spectrumThumb")
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val spectrum =
-        remember(isRtl) {
-            val colors = (0..12).map { pastel(it * MAX_HUE / 12f) }
-            Brush.horizontalGradient(if (isRtl) colors.reversed() else colors)
+        remember(tone, neutralColors, isRtl) {
+            Brush.horizontalGradient(*spectrumStops(tone, neutralColors, isRtl))
         }
+    val autoBrush =
+        Brush.linearGradient(
+            autoColor?.let { listOf(it, it) } ?: listOf(Color(0xFF00E676), Color(0xFF00E5FF)),
+        )
     val sliderDescription = stringResource(R.string.label_color)
 
     Row(
@@ -112,13 +186,18 @@ fun ColorSpectrumPicker(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (allowAuto) {
-            val contentColor = if (autoColor.luminance() > 0.5f) Color.Black else Color.White
+            val contentColor =
+                when {
+                    autoColor == null -> Color(0xFF003822)
+                    autoColor.luminance() > 0.5f -> Color.Black
+                    else -> Color.White
+                }
             Box(
                 modifier =
                     Modifier
                         .size(44.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(autoColor)
+                        .background(autoBrush)
                         .clickable {
                             HapticUtil.performVirtualKeyHaptic(view)
                             onColorSelected("auto")
@@ -143,34 +222,39 @@ fun ColorSpectrumPicker(
             }
         }
         Slider(
-            value = hue,
+            value = position,
             onValueChange = {
-                if ((it / HAPTIC_STEP).toInt() != (hue / HAPTIC_STEP).toInt()) HapticUtil.performSliderHaptic(view)
+                if ((it / HAPTIC_STEP).toInt() != (position / HAPTIC_STEP).toInt()) HapticUtil.performSliderHaptic(view)
                 isDragging = true
-                hue = it
+                position = it
             },
             onValueChangeFinished = {
-                isDragging = false
-                onColorSelected(pastel(hue).toHex())
+                if (isDragging) {
+                    isDragging = false
+                    onColorSelected(colorAt(position).toHex())
+                }
             },
-            valueRange = 0f..MAX_HUE,
+            valueRange = 0f..maxPosition,
             modifier =
                 Modifier
                     .weight(1f)
                     .semantics { contentDescription = sliderDescription },
             thumb = {
-                Box(
-                    modifier =
-                        Modifier
-                            .size(36.dp)
-                            .graphicsLayer {
-                                scaleX = thumbScale
-                                scaleY = thumbScale
-                                alpha = if (isActive) 1f else 0.5f
-                            }.clip(CircleShape)
-                            .background(pastel(hue))
-                            .border(3.dp, Color.White, CircleShape),
-                )
+                Box(modifier = Modifier.size(36.dp)) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    scaleX = thumbScale
+                                    scaleY = thumbScale
+                                    alpha = if (isActive) 1f else 0.5f
+                                }.clip(CircleShape)
+                                .background(thumbColor)
+                                .border(3.dp, Color.White, CircleShape),
+                    )
+                    ColorBubble(visible = isDragging, color = pickedColor)
+                }
             },
             track = {
                 Box(
@@ -184,5 +268,73 @@ fun ColorSpectrumPicker(
                 )
             },
         )
+    }
+}
+
+private val TeardropShape =
+    GenericShape { size, _ ->
+        val radius = size.width / 2f
+        val tipRadius = size.width / 8f
+        val tipCenter = size.height - tipRadius
+        val angle = Math.toDegrees(acos((radius - tipRadius) / (tipCenter - radius)).toDouble()).toFloat()
+        arcTo(Rect(0f, 0f, size.width, size.width), 90f + angle, 360f - 2 * angle, true)
+        arcTo(Rect(radius - tipRadius, size.height - 2 * tipRadius, radius + tipRadius, size.height), 90f - angle, 2 * angle, false)
+        close()
+    }
+
+@Composable
+private fun ColorBubble(
+    visible: Boolean,
+    color: Color,
+) {
+    val state = remember { MutableTransitionState(false) }
+    state.targetState = visible
+    if (!state.currentState && !state.targetState) return
+
+    val position =
+        remember {
+            object : PopupPositionProvider {
+                override fun calculatePosition(
+                    anchorBounds: IntRect,
+                    windowSize: IntSize,
+                    layoutDirection: LayoutDirection,
+                    popupContentSize: IntSize,
+                ): IntOffset {
+                    return IntOffset(
+                        anchorBounds.center.x - popupContentSize.width / 2,
+                        anchorBounds.top - popupContentSize.height,
+                    )
+                }
+            }
+        }
+
+    Popup(
+        popupPositionProvider = position,
+        properties = PopupProperties(clippingEnabled = false),
+    ) {
+        AnimatedVisibility(
+            visibleState = state,
+            enter = scaleIn(transformOrigin = TransformOrigin(0.5f, 1f)) + fadeIn(),
+            exit = scaleOut(transformOrigin = TransformOrigin(0.5f, 1f)) + fadeOut(),
+        ) {
+            Surface(
+                modifier = Modifier.padding(8.dp).size(width = 48.dp, height = 58.dp),
+                shape = TeardropShape,
+                color = color,
+                contentColor = if (color.luminance() > 0.4f) Color.Black else Color.White,
+                shadowElevation = 6.dp,
+            ) {
+                Box(
+                    modifier = Modifier.padding(bottom = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "Aa",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                    )
+                }
+            }
+        }
     }
 }

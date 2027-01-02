@@ -48,7 +48,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
-import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
+import com.sameerasw.essentials.ui.core.pickers.ColorSpectrumPicker
 import com.sameerasw.essentials.utils.HapticUtil
 import androidx.compose.foundation.rememberScrollState
 
@@ -99,7 +99,7 @@ fun HilightEffectEditor(
 
         // Rainbow cycles through every hue, so a colour choice would have no effect
         if (effect.pattern != HilightPattern.RAINBOW && !(effect.autoColor && appPackage != null)) {
-            ColorSwatchPicker(
+            ColorSpectrumPicker(
                 selectedColorHex = toHex(effect.color),
                 onColorSelected = { hex -> onEffectChange(effect.copy(color = Color.parseColor(hex))) },
             )

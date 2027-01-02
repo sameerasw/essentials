@@ -65,7 +65,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
-import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
+import com.sameerasw.essentials.ui.core.pickers.ColorSpectrumPicker
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
 import com.sameerasw.essentials.ui.core.sheets.HilightEffectSheet
 import com.sameerasw.essentials.ui.core.sheets.SingleAppSelectionSheet
@@ -349,7 +349,7 @@ private fun HilightProgressSection(
 
     // VIBGYOR gives every LED its own fixed hue, so a colour choice would have no effect
     if (mode != HilightProgressColorMode.VIBGYOR) {
-        ColorSwatchPicker(
+        ColorSpectrumPicker(
             selectedColorHex = String.format("#%06X", color and 0xFFFFFF),
             onColorSelected = { hex -> viewModel.setHilightProgressColor(hex.toColorInt()) },
         )

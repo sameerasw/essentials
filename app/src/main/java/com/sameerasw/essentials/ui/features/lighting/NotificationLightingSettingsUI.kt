@@ -12,9 +12,7 @@ package com.sameerasw.essentials.ui.features.system
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,10 +20,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -43,7 +37,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -52,8 +45,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.toColorInt
 import com.sameerasw.essentials.R
 import com.sameerasw.essentials.domain.model.NotificationLightingColorMode
 import com.sameerasw.essentials.domain.model.NotificationLightingRipplePosition
@@ -65,6 +58,7 @@ import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
 import com.sameerasw.essentials.ui.core.cards.FeatureCard
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.pickers.ColorSpectrumPicker
 import com.sameerasw.essentials.ui.core.pickers.GlowSidesPicker
 import com.sameerasw.essentials.ui.core.pickers.NotificationLightingColorModePicker
 import com.sameerasw.essentials.ui.core.pickers.NotificationLightingStylePicker
@@ -1011,138 +1005,13 @@ fun NotificationLightingSettingsUI(
                 }
 
                 if (viewModel.lighting.colorMode.value == NotificationLightingColorMode.CUSTOM) {
-                    Column(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .background(
-                                    color = MaterialTheme.colorScheme.surfaceBright,
-                                    shape = RoundedCornerShape(MaterialTheme.shapes.extraSmall.bottomEnd),
-                                ).padding(bottom = 16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        val allColors =
-                            remember {
-                                val colors = mutableListOf<Int>()
-                                val totalColumns = 21
-
-                                for (page in 0..2) {
-                                    val row1 = mutableListOf<Int>()
-                                    val row2 = mutableListOf<Int>()
-                                    val row3 = mutableListOf<Int>()
-
-                                    for (col in 0..6) {
-                                        val globalCol = page * 7 + col
-                                        val hue = (globalCol.toFloat() / totalColumns) * 360f
-
-                                        // Row 1: Light
-                                        row1.add(
-                                            android.graphics.Color.HSVToColor(
-                                                floatArrayOf(
-                                                    hue,
-                                                    0.4f,
-                                                    1.0f,
-                                                ),
-                                            ),
-                                        )
-                                        // Row 2: Regular
-                                        row2.add(
-                                            android.graphics.Color.HSVToColor(
-                                                floatArrayOf(
-                                                    hue,
-                                                    0.85f,
-                                                    1.0f,
-                                                ),
-                                            ),
-                                        )
-                                        // Row 3: Dark
-                                        row3.add(
-                                            android.graphics.Color.HSVToColor(
-                                                floatArrayOf(
-                                                    hue,
-                                                    1.0f,
-                                                    0.55f,
-                                                ),
-                                            ),
-                                        )
-                                    }
-                                    colors.addAll(row1)
-                                    colors.addAll(row2)
-                                    colors.addAll(row3)
-                                }
-                                colors
-                            }
-
-                        val pages = allColors.chunked(21)
-                        val pagerState = rememberPagerState(pageCount = { pages.size })
-                        val currentCustomColor = viewModel.lighting.customColor.intValue
-
-                        HorizontalPager(
-                            state = pagerState,
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .height(170.dp),
-                        ) { pageIndex ->
-                            val pageColors = pages[pageIndex]
-                            Column(
-                                modifier =
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 8.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                val rows = pageColors.chunked(7)
-                                rows.forEach { rowColors ->
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceEvenly,
-                                    ) {
-                                        rowColors.forEach { colorInt ->
-                                            ColorCircle(
-                                                color = Color(colorInt),
-                                                isSelected = currentCustomColor == colorInt,
-                                                size = 36.dp,
-                                                onClick = {
-                                                    HapticUtil.performVirtualKeyHaptic(view)
-                                                    viewModel.lighting.setCustomColor(colorInt)
-                                                    viewModel.triggerNotificationLighting(context)
-                                                },
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // Pager Indicator
-                        Row(
-                            Modifier
-                                .height(8.dp)
-                                .fillMaxWidth(),
-                            horizontalArrangement = Arrangement.Center,
-                        ) {
-                            repeat(pages.size) { iteration ->
-                                val color =
-                                    if (pagerState.currentPage ==
-                                        iteration
-                                    ) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.outlineVariant
-                                    }
-                                Box(
-                                    modifier =
-                                        Modifier
-                                            .padding(horizontal = 4.dp)
-                                            .clip(CircleShape)
-                                            .background(color)
-                                            .size(8.dp),
-                                )
-                            }
-                        }
-                    }
+                    ColorSpectrumPicker(
+                        selectedColorHex = String.format("#%06X", 0xFFFFFF and viewModel.lighting.customColor.intValue),
+                        onColorSelected = { hex ->
+                            viewModel.lighting.setCustomColor(hex.toColorInt())
+                            viewModel.triggerNotificationLighting(context)
+                        },
+                    )
                 }
             }
         }
@@ -1262,34 +1131,6 @@ fun NotificationLightingSettingsUI(
                         .fillMaxWidth()
                         .padding(16.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-fun ColorCircle(
-    color: Color,
-    isSelected: Boolean,
-    size: Dp = 40.dp,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier =
-            Modifier
-                .size(size)
-                .clip(CircleShape)
-                .background(color)
-                .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (isSelected) {
-            Box(
-                modifier =
-                    Modifier
-                        .size(size * 0.4f)
-                        .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.8f)),
             )
         }
     }
