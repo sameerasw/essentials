@@ -33,6 +33,7 @@ jobs:
           PR_DELETIONS: ${{ github.event.pull_request.deletions }}
           EVENT_ACTION: ${{ github.event.action }}
           EVENT_SENDER: ${{ github.event.sender.login }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           echo "final_chat_id=${CHAT_ID:- -1001653455300}" >> $GITHUB_OUTPUT
           echo "final_topic_id=${TOPIC_ID:-71370}" >> $GITHUB_OUTPUT
@@ -47,7 +48,7 @@ jobs:
           
           if [[ "$EVENT" == "release" || "$EVENT" == "workflow_dispatch" ]]; then
             if [[ "$EVENT" == "workflow_dispatch" ]]; then
-              DATA=$(curl -s https://api.github.com/repos/$REPO/releases/latest)
+              DATA=$(gh api repos/$REPO/releases/latest)
               RAW_BODY=$(echo "$DATA" | jq -r .body)
               TAG=$(echo "$DATA" | jq -r .tag_name)
               URL=$(echo "$DATA" | jq -r .html_url)
