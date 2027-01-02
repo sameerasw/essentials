@@ -147,10 +147,13 @@ import com.sameerasw.essentials.utils.WindowingUtils
 import com.sameerasw.essentials.utils.startActivityOrToast
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class PixelSearchResultsActivity : ComponentActivity() {
+    private val newQueries = Channel<String>(Channel.CONFLATED)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -183,9 +186,7 @@ class PixelSearchResultsActivity : ComponentActivity() {
             window.setDimAmount(if (isSystemDark) 0.35f else 0.15f)
         }
 
-        val initialQuery = intent.getStringExtra(SearchManager.QUERY)
-            ?: intent.getStringExtra("query")
-            ?: ""
+        val initialQuery = intent.searchQuery() ?: ""
 
         setContent {
             val repository = remember { SettingsRepository(this) }
@@ -194,6 +195,7 @@ class PixelSearchResultsActivity : ComponentActivity() {
             EssentialsTheme(pitchBlackTheme = isPitchBlack) {
                 PixelSearchResultsScreen(
                     initialQuery = initialQuery,
+                    newQueries = newQueries,
                     onFinish = { finish() },
                 )
             }
@@ -203,13 +205,17 @@ class PixelSearchResultsActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        intent.searchQuery()?.let { newQueries.trySend(it) }
     }
+
+    private fun Intent.searchQuery(): String? = getStringExtra(SearchManager.QUERY) ?: getStringExtra("query")
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun PixelSearchResultsScreen(
     initialQuery: String,
+    newQueries: ReceiveChannel<String>,
     onFinish: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -538,6 +544,10 @@ fun PixelSearchResultsScreen(
         }
     }
 
+    LaunchedEffect(newQueries) {
+        for (newQuery in newQueries) query = newQuery
+    }
+
     LaunchedEffect(query) {
         userHasScrolled = false
         performSearch(query)
@@ -614,8 +624,10 @@ fun PixelSearchResultsScreen(
                 onFinish()
             }
             hasEssentials -> {
-                val setting = settingResults.first().searchableItem
-                context.startActivity(Destinations.featureIntent(context, setting.featureKey, setting.targetSettingHighlightKey))
+                val setting = settingResults.firstOrNull()?.searchableItem
+                context.startActivity(
+                    Destinations.featureIntent(context, setting?.featureKey ?: "Quick settings tiles", setting?.targetSettingHighlightKey),
+                )
                 onFinish()
             }
             hasShortcuts -> {
